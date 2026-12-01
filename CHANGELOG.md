@@ -4,6 +4,7 @@
 
 - Two new dated shows are on the site with no ticket link yet: Boston January 16 and New York January 29, both at City Winery. Each has its own event page with a Notify Me button. On the home and tickets pages they appear as dated "Tickets coming soon" waitlist cards through the existing ranked five-market list, so a city shows there only while it ranks in the top five by email demand.
 - Setting the show's `url` in `src/data/events.ts` turns it into a normal buy card with no other edit. Event structured data for Google appears once the link exists.
+- The CI security audit started failing on every PR because of new advisories in astro, cross-spawn, glob and minimatch. Updated them inside their allowed version ranges (astro, `@astrojs/vercel` and its `@vercel/nft` chain, plus lockfile-only patches). The production audit now reports zero vulnerabilities.
 
 ## feat(events): seed tool and a manual seed job, ahead of the Shows admin (2026-11-22)
 

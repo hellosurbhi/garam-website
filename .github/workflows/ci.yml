@@ -49,7 +49,7 @@ jobs:
     name: Lint, Types, Test, Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           # WHY fetch-depth: 0 (not the default shallow clone): the patch-coverage
@@ -92,7 +92,7 @@ jobs:
     name: Firestore/Storage rules (emulator)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@v7

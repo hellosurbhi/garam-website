@@ -47,7 +47,7 @@ jobs:
         # The canary reuses one document and fixed photo slots, so the
         # read-back needs a start time to tell this run's writes from the last.
         run: echo "CANARY_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@v7
@@ -111,10 +111,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         # Missing when the canary died before it could upload; the pager
         # then reports the bare job result.
         continue-on-error: true

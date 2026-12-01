@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { events, type EventEntry } from "@/data/events";
-import { getTicketPageUpcoming } from "@/utils/eventFilters";
+import { getPurchasableUpcoming, getUpcomingDated } from "@/utils/eventFilters";
 import { rankWaitlistCities, selectWaitlistCards } from "./waitlistRanking";
 
 const today = "2026-11-11";
@@ -132,20 +132,19 @@ describe("five-market presentation", () => {
     count: Number(count),
   }));
 
-  it("shows the scheduled Boston show first, then the top demand cities, after removing Chicago and San Diego dates", () => {
-    const active = getTicketPageUpcoming(events, today, now);
+  it("shows five eligible cities including Chicago and San Diego after removing their dates", () => {
+    const active = getUpcomingDated(events, today);
     expect(active.map((event) => event.citySlug)).not.toContain("chicago");
     expect(active.map((event) => event.citySlug)).not.toContain("san-diego");
-    const cards = selectWaitlistCards(counts, events, today, now);
+    const cards = selectWaitlistCards(counts, events, today);
     expect(cards.map((event) => event.citySlug)).toEqual([
-      "boston",
       "chicago",
       "austin",
       "houston",
       "dallas",
+      "san-diego",
     ]);
-    expect(cards.every((event) => !event.url)).toBe(true);
-    expect(cards[0].isoDate).toBe("2027-01-16");
+    expect(cards.every((event) => !event.isoDate && !event.url)).toBe(true);
     expect(
       events.find((event) => event.slug === "chicago-2026-12-04")?.status,
     ).toBe("canceled");
@@ -154,7 +153,7 @@ describe("five-market presentation", () => {
     ).toBe("canceled");
   });
 
-  it("puts later ticketed shows before earlier waitlists and caps dated plus undated markets together", () => {
+  it("lists every dated show on the page and ranks only cities without one", () => {
     const inventory = [
       show("manhattan", {
         url: "https://tickets.example.test/nyc",
@@ -163,28 +162,37 @@ describe("five-market presentation", () => {
       show("austin", { isoDate: "2026-11-19" }),
       show("houston", { isoDate: "2026-11-20" }),
     ];
-    const active = getTicketPageUpcoming(inventory, today, now);
-    const waitlists = selectWaitlistCards(counts, inventory, today, now);
-    expect([...active, ...waitlists].map((event) => event.citySlug)).toEqual([
-      "manhattan",
-      "austin",
-      "houston",
+    expect(
+      getUpcomingDated(inventory, today).map((event) => event.citySlug),
+    ).toEqual(["austin", "houston", "manhattan"]);
+    const waitlists = selectWaitlistCards(counts, inventory, today);
+    expect(waitlists.map((event) => event.citySlug)).toEqual([
       "chicago",
       "dallas",
       "san-diego",
+      "seattle",
+      "washington-dc",
     ]);
-    expect(waitlists).toHaveLength(5);
+    expect(waitlists.every((event) => !event.isoDate && !event.url)).toBe(true);
   });
 
-  it("always shows a scheduled show even with zero email demand", () => {
-    const inventory = [show("boston", { isoDate: "2027-01-16", url: "" })];
-    const cards = selectWaitlistCards(counts, inventory, today, now);
-    expect(cards.map((event) => event.citySlug)).toContain("boston");
-    expect(cards[0].citySlug).toBe("boston");
-    expect(cards).toHaveLength(5);
+  it("lists a dated show with no ticket link in a city with zero signups, in any city", () => {
+    for (const citySlug of ["boston", "salt-lake-city", "denver"]) {
+      const inventory = [show(citySlug, { isoDate: "2027-01-16" })];
+      expect(
+        getUpcomingDated(inventory, today).map((event) => event.citySlug),
+      ).toEqual([citySlug]);
+      expect(
+        selectWaitlistCards(
+          [{ citySlug, count: 500 }, ...counts],
+          inventory,
+          today,
+        ).map((event) => event.citySlug),
+      ).not.toContain(citySlug);
+    }
   });
 
-  it("does not call presale, sold-out, hidden, canceled or placeholder URLs purchasable", () => {
+  it("does not call presale, sold-out, hidden, canceled or placeholder URLs purchasable, and lists only the displayable ones", () => {
     const inventory = [
       show("chicago", {
         url: "https://tickets.example.test/chicago",
@@ -204,18 +212,17 @@ describe("five-market presentation", () => {
         status: "canceled",
       }),
     ];
-    expect(getTicketPageUpcoming(inventory, today, now)).toEqual([]);
-    const selected = selectWaitlistCards(
-      counts.slice(1),
-      inventory,
-      today,
-      now,
-    );
-    expect(selected).toHaveLength(5);
-    expect(selected[0].onSaleAt).toBe("2026-12-01T00:00:00Z");
+    expect(getPurchasableUpcoming(inventory, today, now)).toEqual([]);
     expect(
-      selected.find((event) => event.citySlug === "houston")?.isoDate,
-    ).toBeUndefined();
+      getUpcomingDated(inventory, today).map((event) => event.citySlug),
+    ).toEqual(["chicago", "austin", "houston"]);
+    const selected = selectWaitlistCards(counts.slice(1), inventory, today);
+    expect(selected.map((event) => event.citySlug)).toEqual([
+      "dallas",
+      "san-diego",
+      "seattle",
+      "washington-dc",
+    ]);
   });
 
   it("suppresses the whole market for a live checkout, including Edison under New York", () => {
@@ -227,7 +234,6 @@ describe("five-market presentation", () => {
         [{ citySlug: "manhattan", count: 100 }],
         inventory,
         today,
-        now,
       ),
     ).toEqual([]);
   });
@@ -249,7 +255,6 @@ describe("five-market presentation", () => {
         ],
         inventory,
         today,
-        now,
       ).map((event) => event.citySlug),
     ).toEqual(["chicago"]);
   });

@@ -1,8 +1,10 @@
 # Changelog
 
-## fix(tickets): a scheduled show always appears on the home and tickets pages (2026-12-01)
+## fix(tickets): every dated show is listed on the home and tickets pages, with or without a ticket link (2026-12-01)
 
-- Boston Jan 16 was missing from the live pages. Cities with no ticket link only appeared if they ranked in the top five by email signups, and Boston had none yet. Every scheduled show now always appears, and the remaining slots (five total) fill by email demand. Manhattan Jan 29 stays hidden behind the existing ticketed Manhattan show by design.
+- Boston Jan 16 was missing from the live pages. A dated show with no ticket link was treated as a signup-ranked waitlist city, so it only appeared if it ranked in the top five by email demand and Boston had no signups yet. Now the page lists every upcoming dated show in date order (buy card when there is a link, Notify Me card when there is not) and the signup-ranked waitlist only fills cities with no scheduled show. This holds for any city, not just Boston.
+- Removed the home page rule that hid Salt Lake City and Denver by name; it would have hidden a real show there. The waitlist no longer takes a clock prop because it no longer depends on ticket timing.
+- Boston and Manhattan Jan descriptions no longer say tickets are not on sale (that text went stale the moment a link is added); venue, 7 to 9 PM time and address are confirmed, not placeholders. Boston venue now cites its source.
 
 ## fix(deploy): per-PR preview deployments are back on (2026-12-01)
 

@@ -6,7 +6,7 @@ import {
   WAITLIST_MARKET_ALIASES,
   WAITLIST_MARKET_LIMIT,
 } from "@/data/waitlistMarkets";
-import { getUpcomingDated, hasPurchasableTickets } from "@/utils/eventFilters";
+import { getUpcomingDated } from "@/utils/eventFilters";
 import { DEFAULT_LINEUP } from "@/data/lineup";
 
 export interface CityWaitlistCount {
@@ -120,59 +120,34 @@ export function rankWaitlistCities(
     );
 }
 
-/** Always show every scheduled waitlist show, then fill the remaining of five slots by demand; dated before undated. */
+/** Rank the cities that have no scheduled show yet; a dated show is listed by the page itself, never by demand. */
 export function selectWaitlistCards(
   counts: CityWaitlistCount[],
   events: EventEntry[],
   todayISO = new Date().toISOString().slice(0, 10),
-  now = new Date(),
 ): EventEntry[] {
-  const upcoming = getUpcomingDated(events, todayISO);
-  const ticketed = new Set(
-    upcoming
-      .filter((event) => hasPurchasableTickets(event, now))
-      .map((event) => resolveWaitlistMarket(event.citySlug ?? "", event.city)),
-  );
-  const demand = new Map(
-    counts.map(({ citySlug, count }) => [citySlug, count]),
-  );
-  const isEligible = (citySlug: string | undefined): citySlug is string =>
-    citySlug !== undefined &&
-    Object.hasOwn(cities, citySlug) &&
-    resolveWaitlistMarket(citySlug) === citySlug &&
-    !ticketed.has(citySlug);
-  const byDemand = (a: string, b: string) =>
-    (demand.get(b) ?? 0) - (demand.get(a) ?? 0) ||
-    cities[a].displayName.localeCompare(cities[b].displayName);
-  // WHY: a scheduled show must never be dropped for lack of email demand. Ranking
-  // only the cities with no show kept Boston Jan 16 off the page (zero signups yet).
-  const scheduled = [
-    ...new Set(
-      upcoming
-        .filter((event) => !event.soldOut)
-        .map((event) =>
-          resolveWaitlistMarket(event.citySlug ?? "", event.city),
-        ),
+  const scheduled = new Set(
+    getUpcomingDated(events, todayISO).map((event) =>
+      resolveWaitlistMarket(event.citySlug ?? "", event.city),
     ),
-  ]
-    .filter(isEligible)
-    .sort(byDemand);
-  const undated = counts
+  );
+  return counts
     .filter(
       ({ citySlug, count }) =>
-        count > 0 && isEligible(citySlug) && !scheduled.includes(citySlug),
+        count > 0 &&
+        Object.hasOwn(cities, citySlug) &&
+        resolveWaitlistMarket(citySlug) === citySlug &&
+        !scheduled.has(citySlug),
     )
-    .map(({ citySlug }) => citySlug)
-    .sort(byDemand)
-    .slice(0, Math.max(0, WAITLIST_MARKET_LIMIT - scheduled.length));
-  return [...scheduled, ...undated]
-    .map((citySlug): EventEntry => {
-      const dated = upcoming.find(
-        (event) =>
-          !event.soldOut &&
-          resolveWaitlistMarket(event.citySlug ?? "", event.city) === citySlug,
-      );
-      if (dated) return dated;
+    .sort(
+      (a, b) =>
+        b.count - a.count ||
+        cities[a.citySlug].displayName.localeCompare(
+          cities[b.citySlug].displayName,
+        ),
+    )
+    .slice(0, WAITLIST_MARKET_LIMIT)
+    .map(({ citySlug }): EventEntry => {
       const city = cities[citySlug];
       return {
         city: city.addressLocality,
@@ -186,14 +161,5 @@ export function selectWaitlistCards(
         ticketSource: "none",
         url: "",
       };
-    })
-    .sort((a, b) =>
-      a.isoDate && b.isoDate
-        ? a.isoDate.localeCompare(b.isoDate)
-        : a.isoDate
-          ? -1
-          : b.isoDate
-            ? 1
-            : 0,
-    );
+    });
 }

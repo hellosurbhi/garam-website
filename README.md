@@ -85,7 +85,7 @@ scripts/          # Build-time scripts (prerender, data migration)
 
 ## Deployment
 
-The site deploys to **Vercel**. Git deployments run from `main`; feature-branch previews are disabled through `git.deploymentEnabled` in `vercel.json` and the project-level `previewDeploymentsDisabled` setting to prevent older branches from creating previews. `npm run build` generates Astro's static pages and server function, then checks that the packaged server starts in isolation and handles ticket redirects and safe API requests. This check runs in CI and Vercel builds before release. It blocks external fetches except the authenticated, read-only Redis PING with one bounded retry and does not submit customer data. Security headers (CSP, HSTS, X-Frame-Options) are configured in `vercel.json`.
+The site deploys to **Vercel**. Every PR branch gets a Vercel preview deployment (Vercel's default; the project-level `previewDeploymentsDisabled` setting is off). The hourly `prune-vercel-deployments` workflow deletes finished deployments older than the live production build so previews cannot fill the 10 GB storage limit. `npm run build` generates Astro's static pages and server function, then checks that the packaged server starts in isolation and handles ticket redirects and safe API requests. This check runs in CI and Vercel builds before release. It blocks external fetches except the authenticated, read-only Redis PING with one bounded retry and does not submit customer data. Security headers (CSP, HSTS, X-Frame-Options) are configured in `vercel.json`.
 
 ## Contributing
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## fix(deploy): per-PR preview deployments are back on (2026-12-01)
+
+- Pull requests get a Vercel preview URL again. Previews had been switched off after the 10 GB deployment storage warning (PR 330), which left no way to look at a change before merging. Removed the `git.deploymentEnabled` block from `vercel.json` and turned off the project-level `previewDeploymentsDisabled` setting. Storage stays bounded by the existing hourly prune workflow.
+- Previews use the same Firebase and other secrets as production (unchanged from before they were turned off); a staging Firebase project would be the way to isolate them.
+
 ## feat(events): Boston Jan 16 and New York Jan 29 shows, tickets coming soon (2026-12-01)
 
 - Two new dated shows are on the site with no ticket link yet: Boston January 16 and New York January 29, both at City Winery. Each has its own event page with a Notify Me button. On the home and tickets pages they appear as dated "Tickets coming soon" waitlist cards through the existing ranked five-market list, so a city shows there only while it ranks in the top five by email demand.

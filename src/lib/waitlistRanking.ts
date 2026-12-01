@@ -120,7 +120,7 @@ export function rankWaitlistCities(
     );
 }
 
-/** Select five markets by demand, then present dated waitlists before undated ones. */
+/** Always show every scheduled waitlist show, then fill the remaining of five slots by demand; dated before undated. */
 export function selectWaitlistCards(
   counts: CityWaitlistCount[],
   events: EventEntry[],
@@ -133,23 +133,40 @@ export function selectWaitlistCards(
       .filter((event) => hasPurchasableTickets(event, now))
       .map((event) => resolveWaitlistMarket(event.citySlug ?? "", event.city)),
   );
-  return counts
+  const demand = new Map(
+    counts.map(({ citySlug, count }) => [citySlug, count]),
+  );
+  const isEligible = (citySlug: string | undefined): citySlug is string =>
+    citySlug !== undefined &&
+    Object.hasOwn(cities, citySlug) &&
+    resolveWaitlistMarket(citySlug) === citySlug &&
+    !ticketed.has(citySlug);
+  const byDemand = (a: string, b: string) =>
+    (demand.get(b) ?? 0) - (demand.get(a) ?? 0) ||
+    cities[a].displayName.localeCompare(cities[b].displayName);
+  // WHY: a scheduled show must never be dropped for lack of email demand. Ranking
+  // only the cities with no show kept Boston Jan 16 off the page (zero signups yet).
+  const scheduled = [
+    ...new Set(
+      upcoming
+        .filter((event) => !event.soldOut)
+        .map((event) =>
+          resolveWaitlistMarket(event.citySlug ?? "", event.city),
+        ),
+    ),
+  ]
+    .filter(isEligible)
+    .sort(byDemand);
+  const undated = counts
     .filter(
       ({ citySlug, count }) =>
-        count > 0 &&
-        Object.hasOwn(cities, citySlug) &&
-        resolveWaitlistMarket(citySlug) === citySlug &&
-        !ticketed.has(citySlug),
+        count > 0 && isEligible(citySlug) && !scheduled.includes(citySlug),
     )
-    .sort(
-      (a, b) =>
-        b.count - a.count ||
-        cities[a.citySlug].displayName.localeCompare(
-          cities[b.citySlug].displayName,
-        ),
-    )
-    .slice(0, WAITLIST_MARKET_LIMIT)
-    .map(({ citySlug }): EventEntry => {
+    .map(({ citySlug }) => citySlug)
+    .sort(byDemand)
+    .slice(0, Math.max(0, WAITLIST_MARKET_LIMIT - scheduled.length));
+  return [...scheduled, ...undated]
+    .map((citySlug): EventEntry => {
       const dated = upcoming.find(
         (event) =>
           !event.soldOut &&

@@ -132,19 +132,20 @@ describe("five-market presentation", () => {
     count: Number(count),
   }));
 
-  it("shows five eligible cities including Chicago and San Diego after removing their dates", () => {
+  it("shows the scheduled Boston show first, then the top demand cities, after removing Chicago and San Diego dates", () => {
     const active = getTicketPageUpcoming(events, today, now);
     expect(active.map((event) => event.citySlug)).not.toContain("chicago");
     expect(active.map((event) => event.citySlug)).not.toContain("san-diego");
     const cards = selectWaitlistCards(counts, events, today, now);
     expect(cards.map((event) => event.citySlug)).toEqual([
+      "boston",
       "chicago",
       "austin",
       "houston",
       "dallas",
-      "san-diego",
     ]);
-    expect(cards.every((event) => !event.isoDate && !event.url)).toBe(true);
+    expect(cards.every((event) => !event.url)).toBe(true);
+    expect(cards[0].isoDate).toBe("2027-01-16");
     expect(
       events.find((event) => event.slug === "chicago-2026-12-04")?.status,
     ).toBe("canceled");
@@ -173,6 +174,14 @@ describe("five-market presentation", () => {
       "san-diego",
     ]);
     expect(waitlists).toHaveLength(5);
+  });
+
+  it("always shows a scheduled show even with zero email demand", () => {
+    const inventory = [show("boston", { isoDate: "2027-01-16", url: "" })];
+    const cards = selectWaitlistCards(counts, inventory, today, now);
+    expect(cards.map((event) => event.citySlug)).toContain("boston");
+    expect(cards[0].citySlug).toBe("boston");
+    expect(cards).toHaveLength(5);
   });
 
   it("does not call presale, sold-out, hidden, canceled or placeholder URLs purchasable", () => {

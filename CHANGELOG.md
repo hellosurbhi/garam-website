@@ -1,5 +1,9 @@
 # Changelog
 
+## fix(tickets): a scheduled show always appears on the home and tickets pages (2026-12-01)
+
+- Boston Jan 16 was missing from the live pages. Cities with no ticket link only appeared if they ranked in the top five by email signups, and Boston had none yet. Every scheduled show now always appears, and the remaining slots (five total) fill by email demand. Manhattan Jan 29 stays hidden behind the existing ticketed Manhattan show by design.
+
 ## fix(deploy): per-PR preview deployments are back on (2026-12-01)
 
 - Pull requests get a Vercel preview URL again. Previews had been switched off after the 10 GB deployment storage warning (PR 330), which left no way to look at a change before merging. Removed the `git.deploymentEnabled` block from `vercel.json` and turned off the project-level `previewDeploymentsDisabled` setting. Storage stays bounded by the existing hourly prune workflow.

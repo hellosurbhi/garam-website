@@ -123,6 +123,15 @@ const VENUE_CITY_WINERY_NYC: EventVenue = {
   addressCountry: "US",
 };
 
+const VENUE_CITY_WINERY_BOSTON: EventVenue = {
+  name: "City Winery Boston",
+  streetAddress: "80 Beverly St",
+  addressLocality: "Boston",
+  addressRegion: "MA",
+  postalCode: "02114",
+  addressCountry: "US",
+};
+
 const VENUE_ELEPHANT_CASTLE: EventVenue = {
   name: "Elephant & Castle",
   streetAddress: "161 Devonshire Street",
@@ -787,6 +796,44 @@ export const events: EventEntry[] = [
     timezone: "America/Los_Angeles",
     previousDate: "2026-11-13",
     note: "Moved from Nov 13",
+  },
+  {
+    date: "Jan 16",
+    city: "Boston",
+    state: "Massachusetts",
+    stateAbbr: "MA",
+    citySlug: "boston",
+    slug: buildEventSlug("boston", "2027-01-16"),
+    description:
+      "Garam Masala Dating returns to Boston at City Winery Boston. Tickets are not on sale yet, join the list to be first to know when they drop.",
+    lineup: DEFAULT_LINEUP,
+    ticketSource: "none",
+    url: "",
+    isoDate: "2027-01-16",
+    startTime: "19:00",
+    endTime: "21:00",
+    venue: VENUE_CITY_WINERY_BOSTON,
+    price: "15",
+    note: "Added Dec 1 2026 without a ticket link; start time is a placeholder",
+  },
+  {
+    date: "Jan 29",
+    city: "Manhattan",
+    state: "New York",
+    stateAbbr: "NY",
+    citySlug: "manhattan",
+    slug: buildEventSlug("manhattan", "2027-01-29"),
+    description:
+      "Garam Masala Dating returns to The Loft at City Winery NYC. Tickets are not on sale yet, join the list to be first to know when they drop.",
+    lineup: DEFAULT_LINEUP,
+    ticketSource: "none",
+    url: "",
+    isoDate: "2027-01-29",
+    startTime: "19:00",
+    endTime: "21:00",
+    venue: VENUE_CITY_WINERY_NYC,
+    price: "15",
+    note: "Added Dec 1 2026 without a ticket link; start time is a placeholder",
   },
 ];
 

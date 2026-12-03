@@ -35,6 +35,7 @@ import AnalyticsDashboard from "./AnalyticsDashboard";
 import ContestantFunnel from "./ContestantFunnel";
 import TaskInbox from "./TaskInbox";
 import WaitlistTab from "./WaitlistTab";
+import ShowsTab from "./ShowsTab";
 import styles from "./AdminDashboard.module.css";
 
 interface AdminDashboardProps {
@@ -151,7 +152,7 @@ export type PendingAdminAction = {
 
 export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const [activeTab, setActiveTab] = useState<
-    "today" | "applicants" | "analytics" | "waitlist"
+    "today" | "applicants" | "analytics" | "waitlist" | "shows"
   >("applicants");
   const [applications, setApplications] = useState<Application[]>([]);
   const [loading, setLoading] = useState(true);
@@ -483,6 +484,13 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
               >
                 Waitlist
               </button>
+              <button
+                className={styles.tab}
+                data-active={activeTab === "shows" || undefined}
+                onClick={() => setActiveTab("shows")}
+              >
+                Shows
+              </button>
             </div>
           </div>
           <button onClick={onLogout} className={styles.logoutButton}>
@@ -602,6 +610,8 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
       )}
 
       {activeTab === "waitlist" && <WaitlistTab />}
+
+      {activeTab === "shows" && <ShowsTab />}
 
       {activeTab === "applicants" && (
         <main className={styles.main}>

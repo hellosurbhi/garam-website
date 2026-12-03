@@ -7,9 +7,8 @@ import { PAGES } from "@/data/copy";
 interface Props {
   events: EventEntry[];
   todayISO: string;
-  nowISO: string;
 }
-const { events, todayISO, nowISO } = Astro.props;
+const { events, todayISO } = Astro.props;
 ---
 
 <section class="shows" id="shows" aria-labelledby="shows-heading">
@@ -25,7 +24,6 @@ const { events, todayISO, nowISO } = Astro.props;
     <WaitlistCities
       server:defer
       todayISO={todayISO}
-      nowISO={nowISO}
       scheduledCount={events.length}
       sourcePage="home"
     >

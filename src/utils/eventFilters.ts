@@ -27,8 +27,8 @@ export function hasPurchasableTickets(
   );
 }
 
-/** Ticketed shows render immediately; ranked waitlists render in the shared island. */
-export function getTicketPageUpcoming(
+/** Shows with an open checkout. Used where only a buy action makes sense (hero CTAs). */
+export function getPurchasableUpcoming(
   events: EventEntry[],
   todayISO: string,
   now = new Date(),
@@ -36,16 +36,4 @@ export function getTicketPageUpcoming(
   return getUpcomingDated(events, todayISO).filter((event) =>
     hasPurchasableTickets(event, now),
   );
-}
-
-/** Keep static ticket cards and deferred waitlists on the same page inventory. */
-export function getListingInventory(
-  events: EventEntry[],
-  page: "home" | "tickets",
-): EventEntry[] {
-  return page === "home"
-    ? events.filter(
-        (event) => !["Salt Lake City", "Denver"].includes(event.city),
-      )
-    : events;
 }

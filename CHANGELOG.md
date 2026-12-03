@@ -1,5 +1,16 @@
 # Changelog
 
+## fix(tickets): every dated show is listed on the home and tickets pages, with or without a ticket link (2026-12-01)
+
+- Boston Jan 16 was missing from the live pages. A dated show with no ticket link was treated as a signup-ranked waitlist city, so it only appeared if it ranked in the top five by email demand and Boston had no signups yet. Now the page lists every upcoming dated show in date order (buy card when there is a link, Notify Me card when there is not) and the signup-ranked waitlist only fills cities with no scheduled show. This holds for any city, not just Boston.
+- Removed the home page rule that hid Salt Lake City and Denver by name; it would have hidden a real show there. The waitlist no longer takes a clock prop because it no longer depends on ticket timing.
+- Boston and Manhattan Jan descriptions no longer say tickets are not on sale (that text went stale the moment a link is added); venue, 7 to 9 PM time and address are confirmed, not placeholders. Boston venue now cites its source.
+
+## fix(deploy): per-PR preview deployments are back on (2026-12-01)
+
+- Pull requests get a Vercel preview URL again. Previews had been switched off after the 10 GB deployment storage warning (https://github.com/hellosurbhi/garam-website/pull/330), which left no way to look at a change before merging. Removed the `git.deploymentEnabled` block from `vercel.json` and turned off the project-level `previewDeploymentsDisabled` setting. Storage stays bounded by the existing hourly prune workflow.
+- Previews use the same Firebase and other secrets as production (unchanged from before they were turned off); a staging Firebase project would be the way to isolate them.
+
 ## feat(events): Boston Jan 16 and New York Jan 29 shows, tickets coming soon (2026-12-01)
 
 - Two new dated shows are on the site with no ticket link yet: Boston January 16 and New York January 29, both at City Winery. Each has its own event page with a Notify Me button. On the home and tickets pages they appear as dated "Tickets coming soon" waitlist cards through the existing ranked five-market list, so a city shows there only while it ranks in the top five by email demand.

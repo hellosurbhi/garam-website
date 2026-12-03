@@ -18,18 +18,15 @@ import { PAGES } from "@/data/copy";
 import { buildOrganizationJsonLd } from "@/utils/organizationSchema";
 import { YOUTUBE_VIDEO_ID, VIDEO_METADATA } from "@/lib/constants";
 import { events, allEvents } from "@/data/events";
-import {
-  getTicketPageUpcoming,
-  getListingInventory,
-} from "@/utils/eventFilters";
+import { getUpcomingDated, getPurchasableUpcoming } from "@/utils/eventFilters";
 import { buildEventSchemas } from "@/utils/eventSchema";
 
 const now = new Date();
 const today = now.toISOString().slice(0, 10);
-const candidates = getListingInventory(allEvents, "home");
-const upcomingEvents = getTicketPageUpcoming(candidates, today, now);
+// WHY: same rule as tickets.astro, every dated show is listed regardless of link.
+const upcomingEvents = getUpcomingDated(allEvents, today);
 const firstTicketUrl = "/tickets";
-const heroEvents = getTicketPageUpcoming(events, today, now).slice(0, 5);
+const heroEvents = getPurchasableUpcoming(events, today, now).slice(0, 5);
 
 // Organization JSON-LD
 const orgJsonLd = buildOrganizationJsonLd();
@@ -133,11 +130,7 @@ const speakableJsonLd = JSON.stringify({
     <HomeHero ticketsUrl={firstTicketUrl} heroEvents={heroEvents} />
     <HomeMarquee />
     <HomeExperience />
-    <HomeShows
-      events={upcomingEvents}
-      todayISO={today}
-      nowISO={now.toISOString()}
-    />
+    <HomeShows events={upcomingEvents} todayISO={today} />
     <HomeStats />
     <HomePress />
     <HomeTestimonials />

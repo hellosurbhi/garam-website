@@ -123,6 +123,7 @@ const VENUE_CITY_WINERY_NYC: EventVenue = {
   addressCountry: "US",
 };
 
+// Source: https://citywinery.com/boston (80 Beverly St, Boston, MA 02114).
 const VENUE_CITY_WINERY_BOSTON: EventVenue = {
   name: "City Winery Boston",
   streetAddress: "80 Beverly St",
@@ -805,7 +806,7 @@ export const events: EventEntry[] = [
     citySlug: "boston",
     slug: buildEventSlug("boston", "2027-01-16"),
     description:
-      "Garam Masala Dating returns to Boston at City Winery Boston. Tickets are not on sale yet, join the list to be first to know when they drop.",
+      "Garam Masala Dating returns to Boston at City Winery Boston, with two real singles on a blind date in front of a live audience.",
     lineup: DEFAULT_LINEUP,
     ticketSource: "none",
     url: "",
@@ -814,7 +815,7 @@ export const events: EventEntry[] = [
     endTime: "21:00",
     venue: VENUE_CITY_WINERY_BOSTON,
     price: "15",
-    note: "Added Dec 1 2026 without a ticket link; start time is a placeholder",
+    note: "Added Dec 1 2026 with venue and time confirmed; ticket link to come",
   },
   {
     date: "Jan 29",
@@ -824,7 +825,7 @@ export const events: EventEntry[] = [
     citySlug: "manhattan",
     slug: buildEventSlug("manhattan", "2027-01-29"),
     description:
-      "Garam Masala Dating returns to The Loft at City Winery NYC. Tickets are not on sale yet, join the list to be first to know when they drop.",
+      "Garam Masala Dating returns to The Loft at City Winery NYC, with two real singles on a blind date in front of a live audience.",
     lineup: DEFAULT_LINEUP,
     ticketSource: "none",
     url: "",
@@ -833,7 +834,7 @@ export const events: EventEntry[] = [
     endTime: "21:00",
     venue: VENUE_CITY_WINERY_NYC,
     price: "15",
-    note: "Added Dec 1 2026 without a ticket link; start time is a placeholder",
+    note: "Added Dec 1 2026 with venue and time confirmed; ticket link to come",
   },
 ];
 

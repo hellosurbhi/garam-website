@@ -104,6 +104,7 @@
     "@grpc/grpc-js": "^1.14.6",
     "@puppeteer/browsers": "^3.2.0",
     "qs": "^6.15.2",
+    "tar": "^8.1.8",
     "tmp": "^0.2.6",
     "uuid": ">=11.1.1",
     "@vercel/cli-config": {

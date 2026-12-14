@@ -11,7 +11,6 @@ fixed entries, [x] checkboxes or "Status: Fixed" records to this file. -->
 
 ## Open
 
-- [ ] HIGH: CI "Security audit" fails on every branch since Dec 3 2026 because of node-tar advisories (7 vulns, 1 high) | Why: `npm audit --audit-level=high --omit=dev` in ci.yml exits 1, so no PR can reach green or the `ready to merge` label, Dependabot PRs included | Files: package.json, package-lock.json | Plan: find which prod dependency pulls node-tar (`npm ls tar --all`), take the patched release of that parent or add an `overrides` entry for the fixed tar version, regenerate the lockfile | Verify: `npm audit --audit-level=high --omit=dev` exits 0 and CI Lint, Types, Test, Build passes
 - [ ] LOW: ESLint scans generated smoke build artifacts | Files: eslint.config.js, scripts/build-smoke-fixture.mjs
       Evidence: `eslint.config.js` excludes `dist` and `.astro` but not `.smoke-dist`. Running lint while `scripts/build-smoke-fixture.mjs` rebuilt that directory failed with ENOENT for a generated asset.
       Execution: the automated fixer denies config files. The overnight lane must prepare the exact patch and verification plan, then route implementation to a normal reviewed session worktree. Do not modify the build script as a workaround or mark this fixed after planning alone.

@@ -329,6 +329,28 @@ it("a failed repair test stays unflagged and logs the failing channel", async ()
   log.mockRestore();
   expect(patchBody(calls).body).not.toContain('"drilled":true');
 });
+it("a failed later drill clears an earlier successful drill record", async () => {
+  const { env, fetcher, calls } = reportFixture();
+  env.TEST_PAGER = "true";
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  const failing = async (url, init) =>
+    url.includes("alert-failure")
+      ? new Response('{"ok":true,"suppressed":true}')
+      : fetcher(url, init);
+  await expect(
+    report(
+      env,
+      withOpenNotificationIssue(failing, {
+        clean: 0,
+        run: "1",
+        accepted: true,
+        drilled: true,
+      }),
+    ),
+  ).rejects.toThrow("Notification verification incomplete");
+  log.mockRestore();
+  expect(patchBody(calls).body).toContain('"drilled":false');
+});
 it("the heartbeat probe is unique per run so the hourly dedupe cannot suppress it", async () => {
   const bodies = [];
   for (const id of ["1", "2"]) {

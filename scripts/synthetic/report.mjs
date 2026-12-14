@@ -79,6 +79,7 @@ export async function report(env = process.env, fetchImpl = fetch) {
     return;
   let notificationFailed = false;
   let repairDrilled = false;
+  let drillRan = false;
   // WHY: every channel failure used to be swallowed, so a notification
   // incident that stayed open for weeks never said which channel was failing.
   // Messages only, never the error object, so no credential can reach the log.
@@ -185,7 +186,7 @@ export async function report(env = process.env, fetchImpl = fetch) {
         ? await email(category)
         : Boolean(state.accepted);
     const clean = failing ? 0 : (Number(state.clean) || 0) + 1;
-    const marker = `<!-- monitor-state:${JSON.stringify({ clean, run: env.GITHUB_RUN_ID, accepted, escalated: Boolean(state.escalated || escalate), drilled: Boolean(state.drilled || (category === "notification" && repairDrilled)) })} -->`;
+    const marker = `<!-- monitor-state:${JSON.stringify({ clean, run: env.GITHUB_RUN_ID, accepted, escalated: Boolean(state.escalated || escalate), drilled: category === "notification" && drillRan ? repairDrilled : Boolean(state.drilled) })} -->`;
     const body = `${descriptions[category]}\n\nRun: ${env.RUN_URL}\n\n${marker}`;
     if (existing) {
       if (clean >= 2 && accepted) await email(category, true);
@@ -229,9 +230,10 @@ export async function report(env = process.env, fetchImpl = fetch) {
   // WHY once per incident: the repair drill used to run on every run while the
   // incident was open, and its own site heartbeat was then deduped for an hour
   // by /api/alert-failure, which failed the drill, which kept the incident open
-  // (stuck Nov 16 to Dec 14, a test email on every push and schedule). One
-  // fully successful drill is recorded in the incident marker; the next clean
-  // runs then close it. A failed drill leaves the flag unset and retries.
+  // (stuck Nov 16 to Dec 14, a test email on every push and schedule). Each
+  // drill records its own result in the incident marker (a failed drill clears
+  // an earlier success so the next run retries); runs that skip the drill keep
+  // the stored result, and clean runs then close the incident.
   const notificationIssue = issues.find(
     (issue) => issue.title === "[Monitor] notification",
   );
@@ -248,6 +250,7 @@ export async function report(env = process.env, fetchImpl = fetch) {
   }
   const repairingNotifications = Boolean(notificationIssue) && !drilledBefore;
   if (drill || repairingNotifications) {
+    drillRan = true;
     let gmail = false;
     let site = false;
     try {

@@ -125,7 +125,7 @@ const VENUE_CITY_WINERY_NYC: EventVenue = {
 
 // Source: https://citywinery.com/boston (80 Beverly St, Boston, MA 02114).
 const VENUE_CITY_WINERY_BOSTON: EventVenue = {
-  name: "Haymarket Lounge at City Winery Boston",
+  name: "City Winery Boston",
   streetAddress: "80 Beverly St",
   addressLocality: "Boston",
   addressRegion: "MA",

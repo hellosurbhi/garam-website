@@ -4,6 +4,8 @@ Permanent record of every show change: cancellations, date moves, time moves, ro
 
 ## Log
 
+- 2026-12-14: Boston Jan 16 2027 ticket link added (City Winery Boston, start moved from 7 PM to 7:30 PM, 9:30 PM end). Added Philadelphia Jan 31 2027 at Next In Line Comedy, 6:30 PM to 8 PM, Eventbrite.
+
 - 2026-12-01: Added Boston Jan 16 2027 (City Winery Boston) and Manhattan Jan 29 2027 (The Loft at City Winery NYC) with no ticket link yet. Both show as Notify Me cards until `url` is set. Venue, 7 PM start, 9 PM end and the Boston street address are confirmed; only the ticket link is pending.
 - 2026-11-11: Chicago December 4 and San Diego December 24 scheduled shows withdrawn. Both records retained as canceled. Both cities remain eligible for the ranked Notify Me list; no market exclusion was added.
 

@@ -535,3 +535,11 @@ Vercel's recovery window is not a continued billing window. Its Deployment Stora
 **Rule:** Automation that only reports must not open PRs. Either it alerts (email) only when something is wrong, or it does not exist. A scheduled job nobody acts on gets deleted, not routed to a PR.
 
 - 2026-11-11: A later ticket update does not revoke an earlier explicit instruction to resolve review findings in the same PR. Finish those authorized fixes rather than deferring them based on the latest message alone.
+
+## New advisories can turn CI red for the whole repo with no code change
+
+**What went wrong:** The CI security audit failed on every branch from Dec 3 (including Dependabot branches) because new node-tar advisories were published. Unrelated PRs, such as a show-date data change, could not reach green.
+
+**Why:** Assumed a failing check on a data-only PR meant the PR was at fault. The audit reads the live advisory database, so it can fail with no commit at all, and the patched `tar` was a major version that the only prod parent (`@mapbox/node-pre-gyp`, already at its latest release) does not accept.
+
+**Rule:** When a check fails on a change that cannot affect it, compare against other branches first. If the parent package has no release that allows the fix, use an `overrides` entry and prove it with a full build. Never loosen the audit level to get green.

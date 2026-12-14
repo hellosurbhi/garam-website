@@ -78,6 +78,16 @@ export async function report(env = process.env, fetchImpl = fetch) {
   )
     return;
   let notificationFailed = false;
+  let repairDrilled = false;
+  // WHY: every channel failure used to be swallowed, so a notification
+  // incident that stayed open for weeks never said which channel was failing.
+  // Messages only, never the error object, so no credential can reach the log.
+  function noteFailure(channel, error) {
+    notificationFailed = true;
+    console.error(
+      `[monitor] ${channel} failed: ${error instanceof Error ? error.message : "unknown error"}`,
+    );
+  }
   const weekly =
     env.EVENT_NAME === "schedule" &&
     env.SCHEDULE === "30 13 * * 1" &&
@@ -113,8 +123,8 @@ export async function report(env = process.env, fetchImpl = fetch) {
       if (page === 10)
         throw new Error("Incident listing exceeded its safe page limit");
     }
-  } catch {
-    notificationFailed = true;
+  } catch (error) {
+    noteFailure("incident listing", error);
   }
   async function email(category, recovery = false) {
     const message = recovery
@@ -133,16 +143,16 @@ export async function report(env = process.env, fetchImpl = fetch) {
         fetchImpl,
       );
       gmail = true;
-    } catch {
-      notificationFailed = true;
+    } catch (error) {
+      noteFailure("pager email", error);
     }
     // Site fallback is independent of the Gmail credential and the issue tracker.
     if (!gmail || drill) {
       try {
         await siteAlert(category, message, env, fetchImpl);
         site = true;
-      } catch {
-        notificationFailed = true;
+      } catch (error) {
+        noteFailure("site alert", error);
       }
     }
     return gmail || site;
@@ -156,8 +166,8 @@ export async function report(env = process.env, fetchImpl = fetch) {
         state = JSON.parse(
           existing.body.match(/<!-- monitor-state:(.*?) -->/)?.[1] ?? "{}",
         );
-      } catch {
-        notificationFailed = true;
+      } catch (error) {
+        noteFailure("incident state", error);
       }
     }
     if (!failing && !existing) return;
@@ -175,7 +185,7 @@ export async function report(env = process.env, fetchImpl = fetch) {
         ? await email(category)
         : Boolean(state.accepted);
     const clean = failing ? 0 : (Number(state.clean) || 0) + 1;
-    const marker = `<!-- monitor-state:${JSON.stringify({ clean, run: env.GITHUB_RUN_ID, accepted, escalated: Boolean(state.escalated || escalate) })} -->`;
+    const marker = `<!-- monitor-state:${JSON.stringify({ clean, run: env.GITHUB_RUN_ID, accepted, escalated: Boolean(state.escalated || escalate), drilled: Boolean(state.drilled || (category === "notification" && repairDrilled)) })} -->`;
     const body = `${descriptions[category]}\n\nRun: ${env.RUN_URL}\n\n${marker}`;
     if (existing) {
       if (clean >= 2 && accepted) await email(category, true);
@@ -212,38 +222,57 @@ export async function report(env = process.env, fetchImpl = fetch) {
                   checks.version === "success");
       if (active.includes(category) || healthy)
         await incident(category, active.includes(category));
-    } catch {
-      notificationFailed = true;
+    } catch (error) {
+      noteFailure("incident update", error);
     }
   }
-  const repairingNotifications = issues.some(
+  // WHY once per incident: the repair drill used to run on every run while the
+  // incident was open, and its own site heartbeat was then deduped for an hour
+  // by /api/alert-failure, which failed the drill, which kept the incident open
+  // (stuck Nov 16 to Dec 14, a test email on every push and schedule). One
+  // fully successful drill is recorded in the incident marker; the next clean
+  // runs then close it. A failed drill leaves the flag unset and retries.
+  const notificationIssue = issues.find(
     (issue) => issue.title === "[Monitor] notification",
   );
+  let drilledBefore = false;
+  try {
+    drilledBefore = Boolean(
+      JSON.parse(
+        notificationIssue?.body?.match(/<!-- monitor-state:(.*?) -->/)?.[1] ??
+          "{}",
+      ).drilled,
+    );
+  } catch {
+    // Unreadable marker: treat as not yet drilled so the channels get verified.
+  }
+  const repairingNotifications = Boolean(notificationIssue) && !drilledBefore;
   if (drill || repairingNotifications) {
     let gmail = false;
     let site = false;
     try {
       await sendPagerEmail("test", env, fetchImpl);
       gmail = true;
-    } catch {
-      notificationFailed = true;
+    } catch (error) {
+      noteFailure("drill pager email", error);
     }
     try {
       await siteAlert(
         "heartbeat",
-        "Labelled monitoring notification test. Receipt must be checked separately.",
+        `Labelled monitoring notification test (run ${env.GITHUB_RUN_ID}). Receipt must be checked separately.`,
         env,
         fetchImpl,
       );
       site = true;
-    } catch {
-      notificationFailed = true;
+    } catch (error) {
+      noteFailure("drill site alert", error);
     }
+    repairDrilled = gmail && site;
     if (weekly && gmail && site && env.WEEKLY_WATCHDOG_URL) {
       try {
         await ping(env.WEEKLY_WATCHDOG_URL, false, fetchImpl);
-      } catch {
-        notificationFailed = true;
+      } catch (error) {
+        noteFailure("weekly watchdog", error);
       }
     }
   }
@@ -261,14 +290,14 @@ export async function report(env = process.env, fetchImpl = fetch) {
         notificationFailed || active.includes("harness"),
         fetchImpl,
       );
-    } catch {
-      notificationFailed = true;
+    } catch (error) {
+      noteFailure("watchdog", error);
     }
   }
   try {
     await incident("notification", notificationFailed);
-  } catch {
-    notificationFailed = true;
+  } catch (error) {
+    noteFailure("notification incident", error);
   }
   if (!notificationFailed) await incident("reporting failure", false);
   if (notificationFailed)

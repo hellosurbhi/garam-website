@@ -251,3 +251,92 @@ it("does not hide cleanup failure when the deployed commit changes mid-run", () 
     }),
   ).toEqual([]);
 });
+function withOpenNotificationIssue(fetcher, marker) {
+  const issue = {
+    number: 420,
+    title: "[Monitor] notification",
+    body: `x\n\n<!-- monitor-state:${JSON.stringify(marker)} -->`,
+  };
+  return async (url, init) =>
+    url.includes("issues?")
+      ? new Response(JSON.stringify([issue]))
+      : fetcher(url, init);
+}
+const gmailCalls = (calls) =>
+  calls.filter((c) => new URL(c.url).hostname === "gmail.googleapis.com");
+const patchBody = (calls) =>
+  JSON.parse(calls.find((c) => c.init?.method === "PATCH").init.body);
+it("an open notification incident gets one repair test email, not one per run", async () => {
+  const first = reportFixture();
+  await report(
+    first.env,
+    withOpenNotificationIssue(first.fetcher, {
+      clean: 0,
+      run: "100",
+      accepted: true,
+    }),
+  );
+  expect(gmailCalls(first.calls)).toHaveLength(1);
+  expect(patchBody(first.calls).body).toContain('"drilled":true');
+  const next = reportFixture();
+  next.env.GITHUB_RUN_ID = "124";
+  await report(
+    next.env,
+    withOpenNotificationIssue(next.fetcher, {
+      clean: 0,
+      run: "123",
+      accepted: true,
+      drilled: true,
+    }),
+  );
+  expect(gmailCalls(next.calls)).toHaveLength(0);
+  expect(patchBody(next.calls).state).toBeUndefined();
+  const last = reportFixture();
+  last.env.GITHUB_RUN_ID = "125";
+  await report(
+    last.env,
+    withOpenNotificationIssue(last.fetcher, {
+      clean: 1,
+      run: "124",
+      accepted: true,
+      drilled: true,
+    }),
+  );
+  // The only email on the closing run is the one-off recovery notice.
+  expect(gmailCalls(last.calls)).toHaveLength(1);
+  expect(patchBody(last.calls).state).toBe("closed");
+});
+it("a failed repair test stays unflagged and logs the failing channel", async () => {
+  const { env, fetcher, calls } = reportFixture();
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  const failing = async (url, init) =>
+    url.includes("alert-failure")
+      ? new Response('{"ok":true,"suppressed":true}')
+      : fetcher(url, init);
+  await expect(
+    report(
+      env,
+      withOpenNotificationIssue(failing, {
+        clean: 0,
+        run: "1",
+        accepted: true,
+      }),
+    ),
+  ).rejects.toThrow("Notification verification incomplete");
+  expect(log).toHaveBeenCalledWith(
+    expect.stringContaining("drill site alert failed"),
+  );
+  log.mockRestore();
+  expect(patchBody(calls).body).not.toContain('"drilled":true');
+});
+it("the heartbeat probe is unique per run so the hourly dedupe cannot suppress it", async () => {
+  const bodies = [];
+  for (const id of ["1", "2"]) {
+    const { env, fetcher, calls } = reportFixture();
+    env.GITHUB_RUN_ID = id;
+    env.SCHEDULE = "30 13 * * 1";
+    await report(env, fetcher);
+    bodies.push(calls.find((c) => c.url.includes("alert-failure")).init.body);
+  }
+  expect(bodies[0]).not.toEqual(bodies[1]);
+});

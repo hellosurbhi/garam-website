@@ -1,5 +1,12 @@
 # Changelog
 
+## fix(monitor): the notification repair test sends once per incident, and failures name their channel (2026-12-14)
+
+- The "Weekly monitoring notification test" email arrived on every push and every scheduled run, not weekly. A monitoring incident (issue 420, open since Nov 16) turned on a repair test for every run, and the test's own site heartbeat used a fixed message that the site deduplicates for an hour. The second test inside the hour counted as a failure, which kept the incident open, which triggered another test.
+- The repair test now runs once per incident and is recorded in the incident marker only when every channel accepted it. A failed test retries on the next run. Two clean runs after a successful test close the incident, with the usual single recovery email.
+- The heartbeat message now carries the run id so the hourly dedupe cannot suppress it.
+- Channel failures in the report step used to be swallowed. They now log the channel name and error message (never credentials), so a stuck incident says what is failing.
+
 ## fix(tickets): shows with a ticket link always come before shows without one (2026-12-14)
 
 - Manhattan Jan 29 (Notify Me, no link yet) appeared between Boston Jan 16 and Philadelphia Jan 31 (both Grab My Spot) because the home and tickets pages sorted every show by date alone. Both pages now use one shared rule, `getListedShows`: open checkouts first, then shows without a buyable link, each group in date order. Sold-out and not-yet-on-sale shows count as not buyable.

@@ -1,50 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { runInNewContext } from "node:vm";
 const workflow = readFileSync(
   ".github/workflows/prune-vercel-deployments.yml",
   "utf8",
 );
-const expression = workflow
-  .match(/    if: >-\n([\s\S]*?)    runs-on:/)[1]
-  .trim();
-const eligible = (event_name, event = {}) =>
-  runInNewContext(
-    expression,
-    { github: { event_name, event } },
-    { timeout: 1000 },
-  );
+const triggers = workflow.match(/^on:\n([\s\S]*?)\npermissions:/m)[1];
 describe("deployment cleanup trigger", () => {
-  it.each(["schedule", "workflow_dispatch"])("retains %s fallback", (name) =>
-    expect(eligible(name)).toBe(true),
-  );
-  it.each([
-    ["vercel[bot]", "Production", "success", true],
-    ["vercel[bot]", "Preview", "success", false],
-    ["vercel[bot]", "Production", "failure", false],
-    ["other[bot]", "Production", "success", false],
-  ])("filters %s %s %s", (login, environment, state, expected) => {
-    expect(workflow).toContain("  deployment_status:");
-    expect(
-      eligible("deployment_status", {
-        deployment: {
-          creator: { login },
-          environment,
-          production_environment: false,
-        },
-        deployment_status: { state },
-      }),
-    ).toBe(expected);
+  it("runs hourly and on manual start", () => {
+    expect(triggers).toContain("schedule:");
+    expect(triggers).toContain("workflow_dispatch:");
   });
-  it("retains only successful Vercel classic statuses", () => {
-    expect(eligible("status", { context: "Vercel", state: "success" })).toBe(
-      true,
-    );
-    expect(eligible("status", { context: "Vercel", state: "failure" })).toBe(
-      false,
-    );
-    expect(eligible("status", { context: "unrelated", state: "success" })).toBe(
-      false,
-    );
+  // WHY: any Vercel status or deployment_status trigger fires for every PR
+  // preview build, leaving a meaningless skipped check on each PR.
+  it("never listens to Vercel status events, so PRs show no skipped check", () => {
+    expect(triggers).not.toMatch(/^\s*status:/m);
+    expect(triggers).not.toContain("deployment_status");
   });
 });

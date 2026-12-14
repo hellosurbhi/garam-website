@@ -48,4 +48,18 @@ describe("presale checkout reveal", () => {
     expect(document.querySelector<HTMLElement>("button")?.hidden).toBe(false);
     expect(document.querySelector<HTMLElement>("a")?.hidden).toBe(true);
   });
+
+  it("moves a newly live card ahead of Notify Me cards", () => {
+    document.body.innerHTML =
+      '<a id="open">Open</a>' +
+      '<button data-ph-cta="notify_me" id="plain">Notify Me</button>' +
+      '<button data-presale-notify="2000-01-01T00:00:00Z" data-ph-cta="notify_me" id="pre">Notify Me</button>' +
+      '<a data-presale-live hidden id="live">Get Tickets</a>';
+    revealPresales(document);
+    expect(
+      Array.from(document.body.children)
+        .filter((el) => !(el as HTMLElement).hidden)
+        .map((el) => el.id),
+    ).toEqual(["open", "live", "plain"]);
+  });
 });

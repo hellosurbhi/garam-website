@@ -18,13 +18,13 @@ import { PAGES } from "@/data/copy";
 import { buildOrganizationJsonLd } from "@/utils/organizationSchema";
 import { YOUTUBE_VIDEO_ID, VIDEO_METADATA } from "@/lib/constants";
 import { events, allEvents } from "@/data/events";
-import { getUpcomingDated, getPurchasableUpcoming } from "@/utils/eventFilters";
+import { getListedShows, getPurchasableUpcoming } from "@/utils/eventFilters";
 import { buildEventSchemas } from "@/utils/eventSchema";
 
 const now = new Date();
 const today = now.toISOString().slice(0, 10);
 // WHY: same rule as tickets.astro, every dated show is listed regardless of link.
-const upcomingEvents = getUpcomingDated(allEvents, today);
+const upcomingEvents = getListedShows(allEvents, today, now);
 const firstTicketUrl = "/tickets";
 const heroEvents = getPurchasableUpcoming(events, today, now).slice(0, 5);
 

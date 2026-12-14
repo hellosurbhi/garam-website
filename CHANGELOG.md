@@ -1,5 +1,11 @@
 # Changelog
 
+## fix(tickets): shows with a ticket link always come before shows without one (2026-12-14)
+
+- Manhattan Jan 29 (Notify Me, no link yet) appeared between Boston Jan 16 and Philadelphia Jan 31 (both Grab My Spot) because the home and tickets pages sorted every show by date alone. Both pages now use one shared rule, `getListedShows`: open checkouts first, then shows without a buyable link, each group in date order. Sold-out and not-yet-on-sale shows count as not buyable.
+- When a presale opens in the browser, the card now moves up into the live group instead of staying in its old spot.
+- The links page and city pages already list only shows with a link, so they were unaffected.
+
 ## fix(deps): CI security audit passes again by forcing patched tar 8.1.8 (2026-12-14)
 
 - The "Security audit" CI step (`npm audit --audit-level=high --omit=dev`) had failed on every branch since Dec 3 because of new node-tar advisories, so no PR could be marked ready to merge. Only `tar` was high severity; its fixes exist only in 8.0.2 and later.

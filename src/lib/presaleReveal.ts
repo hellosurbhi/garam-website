@@ -10,6 +10,23 @@ export function revealPresales(root: ParentNode): void {
     ) {
       btn.hidden = true;
       live.removeAttribute("hidden");
+      // WHY: server order puts open checkouts before Notify Me cards. A
+      // presale that opens after the page was built must join the live group,
+      // or the list is out of order until the next rebuild.
+      const firstNotify = Array.from(live.parentElement?.children ?? []).find(
+        (el) =>
+          el instanceof HTMLElement &&
+          !el.hidden &&
+          el.dataset.phCta === "notify_me",
+      );
+      if (
+        firstNotify &&
+        firstNotify.compareDocumentPosition(live) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ) {
+        // Move the hidden Notify Me button along so the pair stays adjacent.
+        firstNotify.before(btn, live);
+      }
     }
   });
 }

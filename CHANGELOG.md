@@ -4,6 +4,7 @@
 
 - The "Security audit" CI step (`npm audit --audit-level=high --omit=dev`) had failed on every branch since Dec 3 because of new node-tar advisories, so no PR could be marked ready to merge. Only `tar` was high severity; its fixes exist only in 8.0.2 and later.
 - The only production path to `tar` is `@vercel/nft` then `@mapbox/node-pre-gyp`, which still asks for `^7.4.0` at its latest release, so an `overrides` entry in `package.json` forces `^8.1.8`. Dev tools (`firebase-tools`, `node-gyp`) get it too.
+- Also bumped `protobufjs` 7.6.5 to 7.6.6 (lockfile only) for 2 open Dependabot alerts. One dev-only `glob` alert stays open: its only patched release (14.0.6 and later) cannot be used by the old Lighthouse and Chrome launcher tooling; Dependabot closes it once that tooling updates.
 - No site content or behavior changes. Added Boston Jan 16 ticket link and Philadelphia Jan 31 show in the same PR.
 
 ## fix(tickets): every dated show is listed on the home and tickets pages, with or without a ticket link (2026-12-01)

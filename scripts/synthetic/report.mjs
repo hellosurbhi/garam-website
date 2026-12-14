@@ -88,11 +88,11 @@ export async function report(env = process.env, fetchImpl = fetch) {
       `[monitor] ${channel} failed: ${error instanceof Error ? error.message : "unknown error"}`,
     );
   }
-  const weekly =
+  const monthly =
     env.EVENT_NAME === "schedule" &&
-    env.SCHEDULE === "30 13 * * 1" &&
+    env.SCHEDULE === "35 13 1 * *" &&
     env.RUN_ATTEMPT === "1";
-  const drill = weekly || env.TEST_PAGER === "true";
+  const drill = monthly || env.TEST_PAGER === "true";
   const headers = {
     Authorization: `Bearer ${env.GITHUB_TOKEN}`,
     Accept: "application/vnd.github+json",
@@ -259,7 +259,7 @@ export async function report(env = process.env, fetchImpl = fetch) {
     try {
       await siteAlert(
         "heartbeat",
-        `Labelled monitoring notification test (run ${env.GITHUB_RUN_ID}). Receipt must be checked separately.`,
+        `Monthly alarm check, nothing is wrong (run ${env.GITHUB_RUN_ID}). Receipt must be checked separately.`,
         env,
         fetchImpl,
       );
@@ -268,11 +268,11 @@ export async function report(env = process.env, fetchImpl = fetch) {
       noteFailure("drill site alert", error);
     }
     repairDrilled = gmail && site;
-    if (weekly && gmail && site && env.WEEKLY_WATCHDOG_URL) {
+    if (monthly && gmail && site && env.MONTHLY_WATCHDOG_URL) {
       try {
-        await ping(env.WEEKLY_WATCHDOG_URL, false, fetchImpl);
+        await ping(env.MONTHLY_WATCHDOG_URL, false, fetchImpl);
       } catch (error) {
-        noteFailure("weekly watchdog", error);
+        noteFailure("monthly watchdog", error);
       }
     }
   }

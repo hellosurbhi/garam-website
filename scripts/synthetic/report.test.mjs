@@ -73,7 +73,7 @@ function reportFixture() {
     SCHEDULE: "30 1,7,19 * * *",
     RUN_ATTEMPT: "1",
     WATCHDOG_URL: "https://hc-ping.com/01234567-89ab-4cde-8fab-0123456789ab",
-    WEEKLY_WATCHDOG_URL:
+    MONTHLY_WATCHDOG_URL:
       "https://hc-ping.com/11234567-89ab-4cde-8fab-0123456789ab",
     GMAIL_USER: "fixture@example.com",
     GMAIL_CLIENT_ID: "fixture",
@@ -104,9 +104,9 @@ it("does not notify on an ordinary successful run", async () => {
   ).toBe(false);
   expect(calls.filter((c) => c.url.includes("hc-ping"))).toHaveLength(1);
 });
-it("weekly heartbeat uses the scheduled slot even if execution is delayed", async () => {
+it("monthly heartbeat uses the scheduled slot even if execution is delayed", async () => {
   const { env, fetcher, calls } = reportFixture();
-  env.SCHEDULE = "30 13 * * 1";
+  env.SCHEDULE = "35 13 1 * *";
   await report(env, fetcher);
   expect(
     calls.filter((c) => new URL(c.url).hostname === "gmail.googleapis.com"),
@@ -135,18 +135,18 @@ it("a failed Gmail channel invokes the independent site fallback and creates a n
 it("a missing external watchdog does not raise a notification incident or fail the run", async () => {
   const { env, fetcher, calls } = reportFixture();
   delete env.WATCHDOG_URL;
-  delete env.WEEKLY_WATCHDOG_URL;
+  delete env.MONTHLY_WATCHDOG_URL;
   await report(env, fetcher);
   expect(calls.some((c) => c.url.includes("hc-ping"))).toBe(false);
   expect(
     calls.some((c) => c.init?.body?.includes("[Monitor] notification")),
   ).toBe(false);
 });
-it("the weekly notification drill succeeds without watchdog secrets and pings nothing", async () => {
+it("the monthly notification drill succeeds without watchdog secrets and pings nothing", async () => {
   const { env, fetcher, calls } = reportFixture();
   delete env.WATCHDOG_URL;
-  delete env.WEEKLY_WATCHDOG_URL;
-  env.SCHEDULE = "30 13 * * 1";
+  delete env.MONTHLY_WATCHDOG_URL;
+  env.SCHEDULE = "35 13 1 * *";
   await report(env, fetcher);
   expect(
     calls.filter((c) => new URL(c.url).hostname === "gmail.googleapis.com"),
@@ -156,7 +156,7 @@ it("the weekly notification drill succeeds without watchdog secrets and pings no
 it("a real failure still emails and opens an incident without a watchdog", async () => {
   const { env, fetcher, calls } = reportFixture();
   delete env.WATCHDOG_URL;
-  delete env.WEEKLY_WATCHDOG_URL;
+  delete env.MONTHLY_WATCHDOG_URL;
   env.CHECK_OUTCOMES = env.CHECK_OUTCOMES.replace(
     '"flow":"success"',
     '"flow":"failure"',
@@ -334,7 +334,7 @@ it("the heartbeat probe is unique per run so the hourly dedupe cannot suppress i
   for (const id of ["1", "2"]) {
     const { env, fetcher, calls } = reportFixture();
     env.GITHUB_RUN_ID = id;
-    env.SCHEDULE = "30 13 * * 1";
+    env.SCHEDULE = "35 13 1 * *";
     await report(env, fetcher);
     bodies.push(calls.find((c) => c.url.includes("alert-failure")).init.body);
   }

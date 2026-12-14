@@ -5,6 +5,7 @@
 - The "Weekly monitoring notification test" email arrived on every push and every scheduled run, not weekly. A monitoring incident (issue 420, open since Nov 16) turned on a repair test for every run, and the test's own site heartbeat used a fixed message that the site deduplicates for an hour. The second test inside the hour counted as a failure, which kept the incident open, which triggered another test.
 - The repair test now runs once per incident and is recorded in the incident marker only when every channel accepted it. A failed test retries on the next run. Two clean runs after a successful test close the incident, with the usual single recovery email.
 - The heartbeat message now carries the run id so the hourly dedupe cannot suppress it.
+- The alarm check now runs monthly (1st of the month) instead of weekly, and the email explains itself: subject "Monthly check: your website alarm email still works (no action needed)", with a body saying nothing is wrong and why it is sent. The optional Healthchecks secret is renamed `MONITOR_MONTHLY_WATCHDOG_URL` (it was never set).
 - Channel failures in the report step used to be swallowed. They now log the channel name and error message (never credentials), so a stuck incident says what is failing.
 
 ## fix(tickets): shows with a ticket link always come before shows without one (2026-12-14)

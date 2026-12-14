@@ -809,7 +809,7 @@ export const events: EventEntry[] = [
       "Garam Masala Dating returns to Boston at City Winery Boston, with two real singles on a blind date in front of a live audience.",
     lineup: DEFAULT_LINEUP,
     ticketSource: "other-platform",
-    url: "https://tickets.citywinery.com/event/garam-masala-comedy-dating-show-cbdk3l?utm_source=artist&utm_medium=referral&utm_campaign=bos-garam-masala-dating_01-16-27-artistwebsite",
+    url: "https://tickets.citywinery.com/event/garam-masala-comedy-dating-show-cbdk3l",
     isoDate: "2027-01-16",
     startTime: "19:30",
     endTime: "21:30",

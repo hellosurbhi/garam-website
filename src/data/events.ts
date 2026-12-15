@@ -123,6 +123,16 @@ const VENUE_CITY_WINERY_NYC: EventVenue = {
   addressCountry: "US",
 };
 
+// Source: https://citywinery.com/boston (80 Beverly St, Boston, MA 02114).
+const VENUE_CITY_WINERY_BOSTON: EventVenue = {
+  name: "City Winery Boston",
+  streetAddress: "80 Beverly St",
+  addressLocality: "Boston",
+  addressRegion: "MA",
+  postalCode: "02114",
+  addressCountry: "US",
+};
+
 const VENUE_ELEPHANT_CASTLE: EventVenue = {
   name: "Elephant & Castle",
   streetAddress: "161 Devonshire Street",
@@ -787,6 +797,63 @@ export const events: EventEntry[] = [
     timezone: "America/Los_Angeles",
     previousDate: "2026-11-13",
     note: "Moved from Nov 13",
+  },
+  {
+    date: "Jan 16",
+    city: "Boston",
+    state: "Massachusetts",
+    stateAbbr: "MA",
+    citySlug: "boston",
+    slug: buildEventSlug("boston", "2027-01-16"),
+    description:
+      "Garam Masala Dating returns to Boston at City Winery Boston, with two real singles on a blind date in front of a live audience.",
+    lineup: DEFAULT_LINEUP,
+    ticketSource: "other-platform",
+    url: "https://tickets.citywinery.com/event/garam-masala-comedy-dating-show-cbdk3l",
+    isoDate: "2027-01-16",
+    startTime: "19:30",
+    endTime: "21:30",
+    venue: VENUE_CITY_WINERY_BOSTON,
+    price: "36",
+    note: "Added Dec 1 2026; ticket link added Dec 14 2026, start moved from 7 PM to 7:30 PM",
+  },
+  {
+    date: "Jan 29",
+    city: "Manhattan",
+    state: "New York",
+    stateAbbr: "NY",
+    citySlug: "manhattan",
+    slug: buildEventSlug("manhattan", "2027-01-29"),
+    description:
+      "Garam Masala Dating returns to The Loft at City Winery NYC, with two real singles on a blind date in front of a live audience.",
+    lineup: DEFAULT_LINEUP,
+    ticketSource: "none",
+    url: "",
+    isoDate: "2027-01-29",
+    startTime: "19:00",
+    endTime: "21:00",
+    venue: VENUE_CITY_WINERY_NYC,
+    price: "15",
+    note: "Added Dec 1 2026 with venue and time confirmed; ticket link to come",
+  },
+  {
+    date: "Jan 31",
+    city: "Philadelphia",
+    state: "Pennsylvania",
+    stateAbbr: "PA",
+    citySlug: "philadelphia",
+    slug: buildEventSlug("philadelphia", "2027-01-31"),
+    description:
+      "Garam Masala Dating returns to Next In Line Comedy in Philadelphia to close out January. A BYOB Sunday evening, two real singles meeting for the first time on stage and an audience that decides how it ends.",
+    lineup: DEFAULT_LINEUP,
+    ticketSource: "their-eventbrite",
+    url: "https://www.eventbrite.com/e/garam-masala-1-desi-dating-show-byob-tickets-2006131708945",
+    isoDate: "2027-01-31",
+    startTime: "18:30",
+    endTime: "20:00",
+    venue: VENUE_NEXT_IN_LINE,
+    price: "15",
+    eventbriteId: "2006131708945",
   },
 ];
 

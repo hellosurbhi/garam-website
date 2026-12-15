@@ -1,8 +1,12 @@
 name: Keep current Vercel deployment
 
+# WHY hourly only: this used to also fire on every Vercel `status` and
+# `deployment_status` event, which includes each PR preview build, so every PR
+# listed a grey "skipped" check that meant nothing. Filtering inside the job
+# cannot hide a skipped job; only removing the trigger does. Cost: cleanup after
+# a production deploy waits up to an hour. Re-adding those triggers brings the
+# noise back on every PR.
 on:
-  status:
-  deployment_status:
   schedule:
     - cron: "23 * * * *"
   workflow_dispatch:
@@ -16,11 +20,6 @@ concurrency:
 
 jobs:
   cleanup:
-    if: >-
-      github.event_name == 'schedule' ||
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'status' && github.event.context == 'Vercel' && github.event.state == 'success') ||
-      (github.event_name == 'deployment_status' && github.event.deployment.creator.login == 'vercel[bot]' && github.event.deployment.environment == 'Production' && github.event.deployment_status.state == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

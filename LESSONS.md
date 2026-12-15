@@ -1,5 +1,17 @@
 # Lessons
 
+## A repair test that can fail on its own side effects never ends
+
+**What went wrong:** The monitor's "[Monitor] notification" incident stayed open for four weeks and emailed a test message on every run.
+**Why:** The wrong assumption was that a verification probe is free to repeat. The probe posted a fixed-message alert that the site deduplicates for an hour, so any second probe inside the hour was "suppressed", counted as a channel failure and re-opened the incident that scheduled the next probe.
+**Rule:** A recovery probe runs once per incident and records success in the incident state. Its payload must be unique per run so server-side dedupe cannot turn it into a failure, and every failed channel must log its name and message instead of a bare catch.
+
+## Chrome reports an accepted upload as failed when nobody reads the reply
+
+**What went wrong:** The apply canary's first live run failed Android Chrome and the Instagram browser with "direct upload to the bucket was blocked", while every photo had been filed.
+**Why:** The wrong assumption was that Playwright's `requestfailed` means the request never landed. Chromium also fires it (`net::ERR_ABORTED`) when the server already answered 200 and the page never read the empty reply body. WebKit does not, so only the Chromium profiles failed.
+**Rule:** Only for an upload whose reply body is empty and unread (the signed Storage PUT), a check that treats `requestfailed` as a failure must first ask `request.response()`: a 2xx answer means the upload landed, and only a missing answer or an error status is a real block. A download or any request whose body matters can still fail after a 200, so it keeps treating `requestfailed` as a failure.
+
 ## A pager step inside the job it watches can never page a hung job
 
 **What went wrong:** The canary workflow paged from `failure()` steps in the same job as the browser run. A job that timed out or was cancelled skips every remaining step, so the one case a hung production site produces paged nobody.
@@ -510,7 +522,7 @@ The real XSS guards on this site are Firebase security rules and Firestore field
 
 **Why:** Assumed 7-day retention alone would bound storage, but about 40 deployments landed in 5 days, which is already past 10 GB inside the retention window.
 
-**Rule:** Retention bounds age, not volume. Keep `git.deploymentEnabled` in `vercel.json` configured to enable `main` and disable feature-branch deployments. The limit is in bytes, so when the usage email returns check the Usage page, not just the `vercel ls` count. Before deleting old deployments, resolve which one the production alias points to and keep it. Before turning Previews off, grep `package.json` for scripts that need a Preview URL (like `test:smoke:preview`).
+**Rule:** Retention bounds age, not volume. Previews are on again (2026-12-01, owner decision) because the hourly prune workflow caps storage; if the usage email returns, tighten the prune job before disabling previews. The limit is in bytes, so when the usage email returns check the Usage page, not just the `vercel ls` count. Before deleting old deployments, resolve which one the production alias points to and keep it. Before turning Previews off, grep `package.json` for scripts that need a Preview URL (like `test:smoke:preview`).
 
 ## 2026-11-05: Smoke tests must intercept the actual persistence boundary
 
@@ -529,3 +541,11 @@ Vercel's recovery window is not a continued billing window. Its Deployment Stora
 **Rule:** Automation that only reports must not open PRs. Either it alerts (email) only when something is wrong, or it does not exist. A scheduled job nobody acts on gets deleted, not routed to a PR.
 
 - 2026-11-11: A later ticket update does not revoke an earlier explicit instruction to resolve review findings in the same PR. Finish those authorized fixes rather than deferring them based on the latest message alone.
+
+## New advisories can turn CI red for the whole repo with no code change
+
+**What went wrong:** The CI security audit failed on every branch from Dec 3 (including Dependabot branches) because new node-tar advisories were published. Unrelated PRs, such as a show-date data change, could not reach green.
+
+**Why:** Assumed a failing check on a data-only PR meant the PR was at fault. The audit reads the live advisory database, so it can fail with no commit at all, and the patched `tar` was a major version that the only prod parent (`@mapbox/node-pre-gyp`, already at its latest release) does not accept.
+
+**Rule:** When a check fails on a change that cannot affect it, compare against other branches first. If the parent package has no release that allows the fix, use an `overrides` entry and prove it with a full build. Never loosen the audit level to get green.

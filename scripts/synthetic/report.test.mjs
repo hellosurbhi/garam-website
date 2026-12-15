@@ -73,7 +73,7 @@ function reportFixture() {
     SCHEDULE: "30 1,7,19 * * *",
     RUN_ATTEMPT: "1",
     WATCHDOG_URL: "https://hc-ping.com/01234567-89ab-4cde-8fab-0123456789ab",
-    WEEKLY_WATCHDOG_URL:
+    MONTHLY_WATCHDOG_URL:
       "https://hc-ping.com/11234567-89ab-4cde-8fab-0123456789ab",
     GMAIL_USER: "fixture@example.com",
     GMAIL_CLIENT_ID: "fixture",
@@ -104,9 +104,9 @@ it("does not notify on an ordinary successful run", async () => {
   ).toBe(false);
   expect(calls.filter((c) => c.url.includes("hc-ping"))).toHaveLength(1);
 });
-it("weekly heartbeat uses the scheduled slot even if execution is delayed", async () => {
+it("monthly heartbeat uses the scheduled slot even if execution is delayed", async () => {
   const { env, fetcher, calls } = reportFixture();
-  env.SCHEDULE = "30 13 * * 1";
+  env.SCHEDULE = "35 13 1 * *";
   await report(env, fetcher);
   expect(
     calls.filter((c) => new URL(c.url).hostname === "gmail.googleapis.com"),
@@ -135,18 +135,18 @@ it("a failed Gmail channel invokes the independent site fallback and creates a n
 it("a missing external watchdog does not raise a notification incident or fail the run", async () => {
   const { env, fetcher, calls } = reportFixture();
   delete env.WATCHDOG_URL;
-  delete env.WEEKLY_WATCHDOG_URL;
+  delete env.MONTHLY_WATCHDOG_URL;
   await report(env, fetcher);
   expect(calls.some((c) => c.url.includes("hc-ping"))).toBe(false);
   expect(
     calls.some((c) => c.init?.body?.includes("[Monitor] notification")),
   ).toBe(false);
 });
-it("the weekly notification drill succeeds without watchdog secrets and pings nothing", async () => {
+it("the monthly notification drill succeeds without watchdog secrets and pings nothing", async () => {
   const { env, fetcher, calls } = reportFixture();
   delete env.WATCHDOG_URL;
-  delete env.WEEKLY_WATCHDOG_URL;
-  env.SCHEDULE = "30 13 * * 1";
+  delete env.MONTHLY_WATCHDOG_URL;
+  env.SCHEDULE = "35 13 1 * *";
   await report(env, fetcher);
   expect(
     calls.filter((c) => new URL(c.url).hostname === "gmail.googleapis.com"),
@@ -156,7 +156,7 @@ it("the weekly notification drill succeeds without watchdog secrets and pings no
 it("a real failure still emails and opens an incident without a watchdog", async () => {
   const { env, fetcher, calls } = reportFixture();
   delete env.WATCHDOG_URL;
-  delete env.WEEKLY_WATCHDOG_URL;
+  delete env.MONTHLY_WATCHDOG_URL;
   env.CHECK_OUTCOMES = env.CHECK_OUTCOMES.replace(
     '"flow":"success"',
     '"flow":"failure"',
@@ -250,4 +250,115 @@ it("does not hide cleanup failure when the deployed commit changes mid-run", () 
       cleanup: "success",
     }),
   ).toEqual([]);
+});
+function withOpenNotificationIssue(fetcher, marker) {
+  const issue = {
+    number: 420,
+    title: "[Monitor] notification",
+    body: `x\n\n<!-- monitor-state:${JSON.stringify(marker)} -->`,
+  };
+  return async (url, init) =>
+    url.includes("issues?")
+      ? new Response(JSON.stringify([issue]))
+      : fetcher(url, init);
+}
+const gmailCalls = (calls) =>
+  calls.filter((c) => new URL(c.url).hostname === "gmail.googleapis.com");
+const patchBody = (calls) =>
+  JSON.parse(calls.find((c) => c.init?.method === "PATCH").init.body);
+it("an open notification incident gets one repair test email, not one per run", async () => {
+  const first = reportFixture();
+  await report(
+    first.env,
+    withOpenNotificationIssue(first.fetcher, {
+      clean: 0,
+      run: "100",
+      accepted: true,
+    }),
+  );
+  expect(gmailCalls(first.calls)).toHaveLength(1);
+  expect(patchBody(first.calls).body).toContain('"drilled":true');
+  const next = reportFixture();
+  next.env.GITHUB_RUN_ID = "124";
+  await report(
+    next.env,
+    withOpenNotificationIssue(next.fetcher, {
+      clean: 0,
+      run: "123",
+      accepted: true,
+      drilled: true,
+    }),
+  );
+  expect(gmailCalls(next.calls)).toHaveLength(0);
+  expect(patchBody(next.calls).state).toBeUndefined();
+  const last = reportFixture();
+  last.env.GITHUB_RUN_ID = "125";
+  await report(
+    last.env,
+    withOpenNotificationIssue(last.fetcher, {
+      clean: 1,
+      run: "124",
+      accepted: true,
+      drilled: true,
+    }),
+  );
+  // The only email on the closing run is the one-off recovery notice.
+  expect(gmailCalls(last.calls)).toHaveLength(1);
+  expect(patchBody(last.calls).state).toBe("closed");
+});
+it("a failed repair test stays unflagged and logs the failing channel", async () => {
+  const { env, fetcher, calls } = reportFixture();
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  const failing = async (url, init) =>
+    url.includes("alert-failure")
+      ? new Response('{"ok":true,"suppressed":true}')
+      : fetcher(url, init);
+  await expect(
+    report(
+      env,
+      withOpenNotificationIssue(failing, {
+        clean: 0,
+        run: "1",
+        accepted: true,
+      }),
+    ),
+  ).rejects.toThrow("Notification verification incomplete");
+  expect(log).toHaveBeenCalledWith(
+    expect.stringContaining("drill site alert failed"),
+  );
+  log.mockRestore();
+  expect(patchBody(calls).body).not.toContain('"drilled":true');
+});
+it("a failed later drill clears an earlier successful drill record", async () => {
+  const { env, fetcher, calls } = reportFixture();
+  env.TEST_PAGER = "true";
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  const failing = async (url, init) =>
+    url.includes("alert-failure")
+      ? new Response('{"ok":true,"suppressed":true}')
+      : fetcher(url, init);
+  await expect(
+    report(
+      env,
+      withOpenNotificationIssue(failing, {
+        clean: 0,
+        run: "1",
+        accepted: true,
+        drilled: true,
+      }),
+    ),
+  ).rejects.toThrow("Notification verification incomplete");
+  log.mockRestore();
+  expect(patchBody(calls).body).toContain('"drilled":false');
+});
+it("the heartbeat probe is unique per run so the hourly dedupe cannot suppress it", async () => {
+  const bodies = [];
+  for (const id of ["1", "2"]) {
+    const { env, fetcher, calls } = reportFixture();
+    env.GITHUB_RUN_ID = id;
+    env.SCHEDULE = "35 13 1 * *";
+    await report(env, fetcher);
+    bodies.push(calls.find((c) => c.url.includes("alert-failure")).init.body);
+  }
+  expect(bodies[0]).not.toEqual(bodies[1]);
 });

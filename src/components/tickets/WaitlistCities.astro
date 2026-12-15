@@ -1,7 +1,6 @@
 ---
 import { PAGES } from "@/data/copy";
 import { allEvents } from "@/data/events";
-import { getListingInventory } from "@/utils/eventFilters";
 import HomeShowCards from "@/components/home/HomeShowCards.astro";
 import { getWaitlistRanking } from "@/lib/waitlistRanking.server";
 import { selectWaitlistCards } from "@/lib/waitlistRanking";
@@ -9,26 +8,15 @@ import TicketCard from "./TicketCard.astro";
 
 interface Props {
   todayISO: string;
-  nowISO: string;
   scheduledCount: number;
   sourcePage?: "tickets" | "home";
 }
-const {
-  todayISO,
-  nowISO,
-  scheduledCount,
-  sourcePage = "tickets",
-} = Astro.props;
+const { todayISO, scheduledCount, sourcePage = "tickets" } = Astro.props;
 let cards: ReturnType<typeof selectWaitlistCards> = [];
 try {
-  // WHY: match the static ticket list snapshot. Advancing only this island
-  // can add a waitlist beneath a still-rendered purchase card for the same market.
-  cards = selectWaitlistCards(
-    await getWaitlistRanking(),
-    getListingInventory(allEvents, sourcePage),
-    todayISO,
-    new Date(nowISO),
-  );
+  // WHY: only cities with no scheduled show are ranked here. Dated shows are
+  // listed by the page itself, so a show can never depend on signups to appear.
+  cards = selectWaitlistCards(await getWaitlistRanking(), allEvents, todayISO);
   Astro.response.headers.set(
     "Cache-Control",
     "public, max-age=0, s-maxage=3600",

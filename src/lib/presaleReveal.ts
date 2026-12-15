@@ -1,3 +1,10 @@
+function isOpenCheckout(el: HTMLElement): boolean {
+  return (
+    el.matches("[data-go-ticket]") ||
+    el.querySelector("[data-go-ticket]") !== null
+  );
+}
+
 /** Reveal checkout links when cached presale markup arrives after sales open. */
 export function revealPresales(root: ParentNode): void {
   root.querySelectorAll<HTMLElement>("[data-presale-notify]").forEach((btn) => {
@@ -10,6 +17,22 @@ export function revealPresales(root: ParentNode): void {
     ) {
       btn.hidden = true;
       live.removeAttribute("hidden");
+      // WHY: server order is open checkouts by date, then everything else.
+      // A presale that opens after the page was built must slot into the open
+      // group at its date, or the list is out of order until the next rebuild.
+      // The first card that is not an earlier-or-equal open checkout marks the
+      // spot; the hidden Notify Me button moves with it so the pair stays
+      // adjacent.
+      const myDate = btn.dataset.eventDate ?? "";
+      const spot = Array.from(live.parentElement?.children ?? []).find(
+        (el) =>
+          el instanceof HTMLElement &&
+          el !== btn &&
+          el !== live &&
+          !el.hidden &&
+          !(isOpenCheckout(el) && (el.dataset.eventDate ?? "") <= myDate),
+      );
+      if (spot) spot.before(btn, live);
     }
   });
 }

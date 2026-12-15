@@ -6,7 +6,7 @@ import {
   WAITLIST_MARKET_ALIASES,
   WAITLIST_MARKET_LIMIT,
 } from "@/data/waitlistMarkets";
-import { getUpcomingDated, hasPurchasableTickets } from "@/utils/eventFilters";
+import { getUpcomingDated } from "@/utils/eventFilters";
 import { DEFAULT_LINEUP } from "@/data/lineup";
 
 export interface CityWaitlistCount {
@@ -120,18 +120,16 @@ export function rankWaitlistCities(
     );
 }
 
-/** Select five markets by demand, then present dated waitlists before undated ones. */
+/** Rank the cities that have no scheduled show yet; a dated show is listed by the page itself, never by demand. */
 export function selectWaitlistCards(
   counts: CityWaitlistCount[],
   events: EventEntry[],
   todayISO = new Date().toISOString().slice(0, 10),
-  now = new Date(),
 ): EventEntry[] {
-  const upcoming = getUpcomingDated(events, todayISO);
-  const ticketed = new Set(
-    upcoming
-      .filter((event) => hasPurchasableTickets(event, now))
-      .map((event) => resolveWaitlistMarket(event.citySlug ?? "", event.city)),
+  const scheduled = new Set(
+    getUpcomingDated(events, todayISO).map((event) =>
+      resolveWaitlistMarket(event.citySlug ?? "", event.city),
+    ),
   );
   return counts
     .filter(
@@ -139,7 +137,7 @@ export function selectWaitlistCards(
         count > 0 &&
         Object.hasOwn(cities, citySlug) &&
         resolveWaitlistMarket(citySlug) === citySlug &&
-        !ticketed.has(citySlug),
+        !scheduled.has(citySlug),
     )
     .sort(
       (a, b) =>
@@ -150,12 +148,6 @@ export function selectWaitlistCards(
     )
     .slice(0, WAITLIST_MARKET_LIMIT)
     .map(({ citySlug }): EventEntry => {
-      const dated = upcoming.find(
-        (event) =>
-          !event.soldOut &&
-          resolveWaitlistMarket(event.citySlug ?? "", event.city) === citySlug,
-      );
-      if (dated) return dated;
       const city = cities[citySlug];
       return {
         city: city.addressLocality,
@@ -169,14 +161,5 @@ export function selectWaitlistCards(
         ticketSource: "none",
         url: "",
       };
-    })
-    .sort((a, b) =>
-      a.isoDate && b.isoDate
-        ? a.isoDate.localeCompare(b.isoDate)
-        : a.isoDate
-          ? -1
-          : b.isoDate
-            ? 1
-            : 0,
-    );
+    });
 }

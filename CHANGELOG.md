@@ -7,6 +7,63 @@
 - The server finalize step now keeps a draft as Draft unless name, a valid email, phone, Instagram and the terms agreement are present. It still never rejects the applicant. Previously any finalize became New, so a card with no email or Instagram could look submitted.
 - Phone is now required on the apply form (label, required attribute and field check), matching the server gate. The smoke and canary specs fill it in.
 - Tests: incomplete finalizes for each missing field stay Draft, a complete one becomes New, and a draft completed later is promoted. Existing finalize tests now use complete applications.
+## fix: security alerts, monitor import crash and PostHog noise (2026-12-14)
+
+- Upgraded css-what to 8.1 (override, since svgo still asks for 7) and @lhci/cli to 0.17, which drops the old rimraf and glob 7 chain. npm audit now reports 0 vulnerabilities, closing the 4 open Dependabot alerts.
+- The synthetic monitor's ticket checks imported the removed getTicketPageUpcoming and crashed on load, keeping the signup and redirect incidents open. They now import getPurchasableUpcoming.
+- PostHog "Loading chunk failed" and ".findLast is not a function" errors now classify as third party noise like the other injected-browser signatures.
+- A test now requires every Notify Me trigger to be a native button, so keyboard users can always open the signup.
+- Issues 427, 430 and 431 were already fixed on main (trailing-slash sitemap match, aborted waitlist refresh keeping the cached ranking, runtime smoke fixture errors outside the retry loop).
+
+## fix(monitor): the notification repair test sends once per incident, and failures name their channel (2026-12-14)
+
+- The "Weekly monitoring notification test" email arrived on every push and every scheduled run, not weekly. A monitoring incident (issue 420, open since Nov 16) turned on a repair test for every run, and the test's own site heartbeat used a fixed message that the site deduplicates for an hour. The second test inside the hour counted as a failure, which kept the incident open, which triggered another test.
+- The repair test now runs once per incident and is recorded in the incident marker only when every channel accepted it. A failed test retries on the next run. Two clean runs after a successful test close the incident, with the usual single recovery email.
+- The heartbeat message now carries the run id so the hourly dedupe cannot suppress it.
+- The Vercel cleanup workflow now runs hourly only. It used to wake on every Vercel preview build, which put a meaningless "skipped" check on every PR. Cleanup after a production deploy can now lag up to an hour.
+- The alarm check now runs monthly (1st of the month) instead of weekly, and the email explains itself: subject "Monthly check: your website alarm email still works (no action needed)", with a body saying nothing is wrong and why it is sent. The optional Healthchecks secret is renamed `MONITOR_MONTHLY_WATCHDOG_URL` (it was never set).
+- Channel failures in the report step used to be swallowed. They now log the channel name and error message (never credentials), so a stuck incident says what is failing.
+
+## fix(tickets): shows with a ticket link always come before shows without one (2026-12-14)
+
+- Manhattan Jan 29 (Notify Me, no link yet) appeared between Boston Jan 16 and Philadelphia Jan 31 (both Grab My Spot) because the home and tickets pages sorted every show by date alone. Both pages now use one shared rule, `getListedShows`: open checkouts first, then shows without a buyable link, each group in date order. Sold-out and not-yet-on-sale shows count as not buyable.
+- When a presale opens in the browser, the card now moves up into the live group instead of staying in its old spot.
+- The links page and city pages already list only shows with a link, so they were unaffected.
+
+## fix(deps): CI security audit passes again by forcing patched tar 8.1.8 (2026-12-14)
+
+- The "Security audit" CI step (`npm audit --audit-level=high --omit=dev`) had failed on every branch since Dec 3 because of new node-tar advisories, so no PR could be marked ready to merge. Only `tar` was high severity; its fixes exist only in 8.0.2 and later.
+- The only production path to `tar` is `@vercel/nft` then `@mapbox/node-pre-gyp`, which still asks for `^7.4.0` at its latest release, so an `overrides` entry in `package.json` forces `^8.1.8`. Dev tools (`firebase-tools`, `node-gyp`) get it too.
+- Also bumped `protobufjs` 7.6.5 to 7.6.6 (lockfile only) for 2 open Dependabot alerts. One dev-only `glob` alert stays open: its only patched release (14.0.6 and later) cannot be used by the old Lighthouse and Chrome launcher tooling; Dependabot closes it once that tooling updates.
+- No site content or behavior changes. Added Boston Jan 16 ticket link and Philadelphia Jan 31 show in the same PR.
+
+## fix(tickets): every dated show is listed on the home and tickets pages, with or without a ticket link (2026-12-01)
+
+- Boston Jan 16 was missing from the live pages. A dated show with no ticket link was treated as a signup-ranked waitlist city, so it only appeared if it ranked in the top five by email demand and Boston had no signups yet. Now the page lists every upcoming dated show in date order (buy card when there is a link, Notify Me card when there is not) and the signup-ranked waitlist only fills cities with no scheduled show. This holds for any city, not just Boston.
+- Removed the home page rule that hid Salt Lake City and Denver by name; it would have hidden a real show there. The waitlist no longer takes a clock prop because it no longer depends on ticket timing.
+- Boston and Manhattan Jan descriptions no longer say tickets are not on sale (that text went stale the moment a link is added); venue, 7 to 9 PM time and address are confirmed, not placeholders. Boston venue now cites its source.
+
+## fix(deploy): per-PR preview deployments are back on (2026-12-01)
+
+- Pull requests get a Vercel preview URL again. Previews had been switched off after the 10 GB deployment storage warning (https://github.com/hellosurbhi/garam-website/pull/330), which left no way to look at a change before merging. Removed the `git.deploymentEnabled` block from `vercel.json` and turned off the project-level `previewDeploymentsDisabled` setting. Storage stays bounded by the existing hourly prune workflow.
+- Previews use the same Firebase and other secrets as production (unchanged from before they were turned off); a staging Firebase project would be the way to isolate them.
+
+## feat(events): Boston Jan 16 and New York Jan 29 shows, tickets coming soon (2026-12-01)
+
+- Two new dated shows are on the site with no ticket link yet: Boston January 16 and New York January 29, both at City Winery. Each has its own event page with a Notify Me button. On the home and tickets pages they appear as dated "Tickets coming soon" waitlist cards through the existing ranked five-market list, so a city shows there only while it ranks in the top five by email demand.
+- Setting the show's `url` in `src/data/events.ts` turns it into a normal buy card with no other edit. Event structured data for Google appears once the link exists.
+- The CI security audit started failing on every PR because of new advisories in astro, cross-spawn, glob and minimatch. Updated them inside their allowed version ranges (astro, `@astrojs/vercel` and its `@vercel/nft` chain, plus lockfile-only patches). The production audit now reports zero vulnerabilities. Also cleared every open Dependabot alert and every finding in the full audit including developer tools: updated the speed-test tool (`@lhci/cli` 0.16.1) and the mutation-test tool (Stryker 10.1.1), and pinned the vulnerable glob, minimatch and OpenTelemetry versions inside the Firebase, link-checker and Stryker tool chains with scoped overrides in `package.json`. The full audit now reports zero vulnerabilities.
+
+## feat(events): seed tool and a manual seed job, ahead of the Shows admin (2026-11-22)
+
+- The Shows admin needs today's show list copied into the database once before it merges. This adds the copy tool (`scripts/seed-events-firestore.mjs`, `npm run events:seed`), plus `npm run events:pull` to refresh the saved list from the database (reads only), the saved show list it copies and a manual-only GitHub job (`Events Seed`) with a practice setting that writes nothing. The tool refuses to overwrite: if a show list document already exists, nothing is written.
+- Nothing on the live site changes and the build is untouched. Tests cover the dry run, the one three-document write, the already-seeded refusal, the public read-back check and the bad project id and baseline refusals.
+
+## fix(canary): a photo the bucket accepted no longer counts as a blocked upload on Android (2026-11-12)
+
+- The apply canary failed Android Chrome and the Instagram browser on its first live run, saying the direct photo upload to the bucket was blocked. Every photo had in fact been filed. Chrome reports an upload as failed when the bucket answers "OK" with an empty reply the page never reads, and the canary counted that as a block. iPhone Safari does not do this, which is why only the two Android profiles failed.
+- The canary now counts an upload as blocked only when the bucket never answered, or answered with an error. A real block (site security policy, bucket CORS rule, dropped connection) never gets an answer, so it is still caught. Reproduced locally in Chrome and Safari: an accepted upload whose reply goes unread shows as aborted after a 200 answer, and a CORS block shows as failed with no answer.
+- Tests: an aborted upload after a 200 answer passes; an upload with no answer, or with an error answer, fails the canary.
 
 ## fix(monitor): the ticket redirect check no longer reports a healthy page as broken (2026-11-12)
 
@@ -201,7 +258,7 @@ Closes the BUGS.md entries UNBOUNDED-SYNC-RUNTIME (both) and PERMANENT-RETRY-STA
 
 ## fix(test): runtime smoke check fails open instantly, and lint stops scanning session worktrees (2026-11-05)
 
-- `scripts/check-server-runtime.mjs` faked Upstash being offline by throwing a network error. `@upstash/redis` retries thrown fetch errors 5 times with exponential backoff, which outlasted the 1500ms ceiling in `src/lib/rateLimit.ts`, so every `postbuild` run logged "Timeout: Upstash rate limit check" instead of failing open at once. The stub now returns a 503 response, which is not retried and matches how a real outage looks. Production traffic was never affected.
+- `scripts/check-server-runtime.mjs` faked Upstash being offline by throwing a network error. `@upstash/redis` retries thrown fetch errors 5 times with exponential backoff, which outlasted the 1500ms ceiling in `src/lib/rateLimit.ts`, so every `postbuild` run logged "Timeout: Upstash rate limit check" instead of failing open at once. The stub now returns a 503 response, which is not retried and matches how a real outage looks. The log lines came from the isolated build copy (`gmd-server-runtime-*` temp directory) that `postbuild` loads, not from live requests.
 - `eslint.config.js` now ignores `.claude/worktrees`. Nested session checkouts each carry a tsconfig and made `npm run lint` fail with "multiple candidate TSConfigRootDirs", which blocked pre-push.
 - Verified: `npm run test:runtime` exits 0 with no timeout lines, `npm run lint` exits 0, Codex tier E review APPROVED.
 

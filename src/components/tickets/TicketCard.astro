@@ -165,6 +165,7 @@ const notifyTrackingAttrs = {
   <div
     class={`ticket-card ticket-card--live${isSoldOut ? " ticket-card--soldout" : ""}`}
     style={`--stagger-delay: ${staggerDelay}`}
+    data-event-date={event.isoDate ?? event.date}
   >
     <a
       href={isSoldOut ? ticketUrl : goHref}

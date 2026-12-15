@@ -82,7 +82,7 @@ const notifyTrackingAttrs = {
   <>
     <button
       type="button"
-      class="ticket-card ticket-card--tba"
+      class="ticket-card ticket-card--tba ticket-card--soon"
       style={`--stagger-delay: ${staggerDelay}`}
       data-notify-city={cityLabel}
       data-notify-city-slug={`presale-${event.isoDate}`}
@@ -362,11 +362,11 @@ const notifyTrackingAttrs = {
     background: var(--cream-warm);
   }
 
-  .ticket-card--soon .ticket-card__date--tba {
+  .ticket-card--soon .ticket-card__date {
     color: var(--brand-red-dark);
   }
 
-  .ticket-card--soon .ticket-card__city--tba {
+  .ticket-card--soon .ticket-card__city {
     color: var(--charcoal);
   }
 
@@ -427,9 +427,10 @@ const notifyTrackingAttrs = {
     align-items: center;
     gap: 6px;
     font-family: var(--font-body);
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 500;
     color: var(--brand-red);
+    min-height: var(--touch-target);
     padding: 8px 14px;
     border: 1px solid rgba(var(--brand-red-rgb), 0.35);
     border-radius: 8px;
@@ -469,8 +470,6 @@ const notifyTrackingAttrs = {
   }
 
   .ticket-card--soon .ticket-card__cta--notify {
-    min-height: var(--touch-target);
-    font-size: 16px;
     color: var(--brand-red-dark);
     background: white;
     border-color: rgba(var(--brand-red-rgb), 0.5);

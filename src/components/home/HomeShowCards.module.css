@@ -95,6 +95,19 @@
 .ticket-label--notify {
   color: rgba(255, 255, 255, 0.45);
 }
+/* WHY: dated shows without tickets yet must not read like undated waitlist
+   cities (45% white, no border). Yellow outline + brighter status line keep
+   them clearly active on the charcoal section. */
+.ticket-label--soon {
+  color: var(--electric-yellow);
+  border: 1px solid rgba(255, 214, 0, 0.6);
+  border-radius: 8px;
+  padding: 0 14px;
+  min-height: var(--touch-target);
+}
+.show-info--soon span {
+  color: rgba(255, 255, 255, 0.85);
+}
 .ticket-label--soldout {
   color: rgba(255, 255, 255, 0.35);
 }

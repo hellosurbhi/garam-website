@@ -381,14 +381,16 @@ async function captureOnce(browser, viewport, url, route, headers) {
     const response = await page.goto(new URL(route, url).href, {
       waitUntil: "networkidle",
     });
-    // WHY: if the bypass cookie was refused, Vercel redirects to its login
-    // page, which answers 200 and would be screenshotted as if it were the site.
-    if (new URL(page.url()).origin !== origin) {
+    // WHY only the Vercel login host fails: a refused bypass lands on
+    // vercel.com's login page, which answers 200 and would be screenshotted as
+    // if it were the site. Redirects the site makes on purpose, including to
+    // its own production domain (/sponsorship), are normal and captured as is.
+    const landedOn = new URL(page.url()).hostname;
+    if (/(^|\.)vercel\.com$/.test(landedOn)) {
       throw new Error(
-        `${origin}${route} sent the browser to ${new URL(page.url()).origin}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
+        `${origin}${route} sent the browser to ${landedOn}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
       );
     }
-    const status = response?.status() ?? 0;
     // WHY: the 404 page itself answers 404 by design, so that status is the
     // expected result for it, not a missing page.
     const kind =

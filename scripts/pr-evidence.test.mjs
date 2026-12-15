@@ -4,7 +4,6 @@ import {
   BLOCK_START,
   buildEvidenceBlock,
   classifyStatus,
-  headersForRequest,
   findChangedBands,
   replaceEvidenceBlock,
   routeForPageFile,
@@ -131,39 +130,6 @@ describe("evidence block", () => {
 
   it("handles an empty or missing body", () => {
     expect(replaceEvidenceBlock(null, block)).toContain(BLOCK_START);
-  });
-});
-
-describe("headersForRequest", () => {
-  const origin = "https://preview.vercel.app";
-  const secret = { "x-vercel-protection-bypass": "s3cret" };
-  it("sends the bypass headers to the preview origin only", () => {
-    expect(headersForRequest(`${origin}/tickets`, origin, secret)).toEqual(
-      secret,
-    );
-    expect(
-      headersForRequest(
-        "https://www.googletagmanager.com/gtm.js",
-        origin,
-        secret,
-      ),
-    ).toEqual({});
-    expect(
-      headersForRequest(
-        "https://connect.facebook.net/fbevents.js",
-        origin,
-        secret,
-      ),
-    ).toEqual({});
-  });
-  it("does not treat a look-alike host as the preview", () => {
-    expect(
-      headersForRequest(
-        "https://preview.vercel.app.evil.test/",
-        origin,
-        secret,
-      ),
-    ).toEqual({});
   });
 });
 

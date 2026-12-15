@@ -72,15 +72,6 @@ export function findChangedBands(rowDiffs, options = {}) {
   return { bands };
 }
 
-/**
- * Headers may only go to the origin they were meant for. Playwright's
- * extraHTTPHeaders would also send the Vercel bypass secret to Google Tag
- * Manager, Meta Pixel and every other third party the page loads.
- */
-export function headersForRequest(requestUrl, allowedOrigin, extraHeaders) {
-  return new URL(requestUrl).origin === allowedOrigin ? extraHeaders : {};
-}
-
 /** A 404 means "this page does not exist on that side"; anything else non-OK is a real failure. */
 export function classifyStatus(status) {
   if (status >= 200 && status < 300) return "ok";
@@ -226,21 +217,36 @@ async function capture(browser, viewport, url, route, headers) {
     viewport: { width: viewport.width, height: viewport.height },
     reducedMotion: "reduce",
   });
-  // WHY route-level headers instead of extraHTTPHeaders: see headersForRequest.
   const origin = new URL(url).origin;
-  await context.route("**/*", (intercepted, request) =>
-    intercepted.continue({
-      headers: {
-        ...request.headers(),
-        ...headersForRequest(request.url(), origin, headers),
-      },
-    }),
-  );
   try {
+    if (Object.keys(headers).length > 0) {
+      // WHY one request with no redirects instead of extraHTTPHeaders or
+      // route.continue: both attach the Vercel bypass secret to every request
+      // the page makes, including Google Tag Manager and Meta Pixel, and
+      // route.continue overrides also survive cross-origin redirects. Vercel
+      // answers this single request with a cookie scoped to the preview host,
+      // and that cookie alone authorises the browsing that follows.
+      const bypass = await context.request.get(new URL(route, url).href, {
+        headers,
+        maxRedirects: 0,
+      });
+      if (bypass.status() >= 300 && bypass.status() < 400) {
+        throw new Error(
+          `${origin}${route} redirected to ${bypass.headers().location ?? "another page"}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
+        );
+      }
+    }
     const page = await context.newPage();
     const response = await page.goto(new URL(route, url).href, {
       waitUntil: "networkidle",
     });
+    // WHY: if the bypass cookie was refused, Vercel redirects to its login
+    // page, which answers 200 and would be screenshotted as if it were the site.
+    if (new URL(page.url()).origin !== origin) {
+      throw new Error(
+        `${origin}${route} sent the browser to ${new URL(page.url()).origin}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
+      );
+    }
     const status = response?.status() ?? 0;
     const kind = classifyStatus(status);
     if (kind === "missing") return { missing: true };
@@ -251,6 +257,17 @@ async function capture(browser, viewport, url, route, headers) {
     }
     await page.addStyleTag({
       content: `${HIDDEN_SELECTORS} { display: none !important; }`,
+    });
+    // WHY eager images: full-page screenshots do not scroll, so lazy images
+    // below the fold stay blank and look like differences or hide real ones.
+    await page.evaluate(async () => {
+      const images = [...document.querySelectorAll("img")];
+      for (const img of images) img.loading = "eager";
+      await Promise.all(
+        images.map((img) =>
+          img.complete ? undefined : img.decode().catch(() => undefined),
+        ),
+      );
     });
     // WHY animations disabled: the ticket cards fade in with staggered delays,
     // and a capture mid-fade reports a false difference.

@@ -1,47 +1,24 @@
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   BLOCK_END,
   BLOCK_START,
+  assertLocalUrl,
+  changedAssetNames,
+  classifyPageChange,
+  listRoutes,
+  templateFinder,
+  pageFingerprint,
+  sampleRoutes,
+  selectRoutesToShoot,
   buildEvidenceBlock,
-  buildImporters,
-  dynamicPrefixForPageFile,
-  routesFromSitemap,
-  selectDynamicPrefixes,
   classifyStatus,
   findChangedBands,
   replaceEvidenceBlock,
-  routeForPageFile,
-  selectRoutes,
   shotFileName,
 } from "./pr-evidence.mjs";
-
-describe("routeForPageFile", () => {
-  it("maps static pages and index files", () => {
-    expect(routeForPageFile("src/pages/faq.astro")).toBe("/faq");
-    expect(routeForPageFile("src/pages/index.astro")).toBe("/");
-    expect(routeForPageFile("src/pages/journal/index.astro")).toBe("/journal");
-  });
-  it("skips dynamic, api, login-gated and non-page files", () => {
-    expect(routeForPageFile("src/pages/cities/[slug].astro")).toBeNull();
-    expect(routeForPageFile("src/pages/api/go/[slug].ts")).toBeNull();
-    expect(routeForPageFile("src/pages/admin.astro")).toBeNull();
-    expect(
-      routeForPageFile("src/components/tickets/TicketCard.astro"),
-    ).toBeNull();
-  });
-});
-
-describe("selectRoutes", () => {
-  it("always includes home and tickets, then changed pages, without duplicates", () => {
-    expect(
-      selectRoutes(["src/pages/tickets.astro", "src/pages/hosts.astro"]),
-    ).toEqual(["/", "/tickets", "/hosts"]);
-  });
-  it("never drops a changed page", () => {
-    const files = Array.from({ length: 20 }, (_, i) => `src/pages/p${i}.astro`);
-    expect(selectRoutes(files)).toHaveLength(22);
-  });
-});
 
 describe("findChangedBands", () => {
   const rows = (length, changed) =>
@@ -160,7 +137,7 @@ describe("new and removed pages", () => {
     sha: "abc1234def",
   });
   it("shows the lone image for each and says why", () => {
-    expect(block).toContain("new page, no live version to compare");
+    expect(block).toContain("new page, no earlier version to compare");
     expect(block).toContain(
       `/${shotFileName("/new", "mobile", "new", "after")}`,
     );
@@ -172,80 +149,205 @@ describe("new and removed pages", () => {
   });
 });
 
-describe("routes reached through imports", () => {
-  const sources = {
-    "src/pages/apply.astro": 'import ApplyPage from "@/components/ApplyPage";',
-    "src/pages/faq.astro": 'import Layout from "../layouts/Base.astro";',
-    "src/components/ApplyPage.tsx":
-      'import styles from "./ApplyPage.module.css";',
-    "src/components/ApplyPage.module.css": "",
-    "src/layouts/Base.astro": 'import "@/index.css";',
-    "src/index.css": "",
-    "src/pages/admin/index.astro":
-      'import ApplyPage from "@/components/ApplyPage";',
-  };
-  const importers = buildImporters(sources);
-  const pages = Object.keys(sources).filter((f) => f.startsWith("src/pages/"));
-  it("maps a component stylesheet to the page that renders it", () => {
-    const routes = selectRoutes(
-      ["src/components/ApplyPage.module.css"],
-      importers,
-      pages,
-    );
-    expect(routes).toContain("/apply");
-    expect(routes).not.toContain("/faq");
+describe("screenshots never reach the live site or a preview", () => {
+  it("accepts only this machine", () => {
+    expect(() => assertLocalUrl("http://127.0.0.1:4331")).not.toThrow();
+    expect(() => assertLocalUrl("http://localhost:4332")).not.toThrow();
   });
-  it("maps a global stylesheet to every page through the layout", () => {
-    const routes = selectRoutes(["src/index.css"], importers, pages);
-    expect(routes).toEqual(expect.arrayContaining(["/faq"]));
-  });
-  it("sends every static page for a public asset", () => {
-    const routes = selectRoutes(["public/images/logo.svg"], importers, pages);
-    expect(routes).toEqual(expect.arrayContaining(["/apply", "/faq"]));
-  });
-  it("never screenshots the admin page", () => {
-    const routes = selectRoutes(
-      ["src/components/ApplyPage.tsx"],
-      importers,
-      pages,
-    );
-    expect(routes).not.toContain("/admin");
+
+  it("refuses the live site, a Vercel preview and look-alike hosts", () => {
+    for (const url of [
+      "https://garammasaladating.com",
+      "https://garam-website-git-fix-x.vercel.app",
+      "http://127.0.0.1.evil.example",
+      "http://localhost.evil.example",
+    ]) {
+      expect(() => assertLocalUrl(url)).toThrow(/not a local address/);
+    }
   });
 });
 
-describe("dynamic templates", () => {
-  it("finds the URL prefix of a single [param] template", () => {
-    expect(dynamicPrefixForPageFile("src/pages/cities/[slug].astro")).toBe(
-      "/cities/",
+describe("only pages that changed are photographed", () => {
+  const read = (files) => (ref) => files[ref] ?? null;
+
+  it("ignores a rebuilt asset filename when nothing inside it changed", () => {
+    const a = pageFingerprint(
+      '<link href="/_astro/index.AAAAAAAA.css">',
+      read({ "/_astro/index.AAAAAAAA.css": "x" }),
     );
-    expect(dynamicPrefixForPageFile("src/pages/[slug].astro")).toBe("/");
-    expect(dynamicPrefixForPageFile("src/pages/api/go/[slug].ts")).toBeNull();
-    expect(dynamicPrefixForPageFile("src/pages/tickets.astro")).toBeNull();
+    const b = pageFingerprint(
+      '<link href="/_astro/index.BBBBBBBB.css">',
+      read({ "/_astro/index.BBBBBBBB.css": "x" }),
+    );
+    expect(classifyPageChange(a, b)).toBe("same");
   });
-  it("picks a template when a component it imports changes", () => {
-    const sources = {
-      "src/pages/cities/[slug].astro":
-        'import Hero from "@/components/CityHero.astro";',
-      "src/components/CityHero.astro": "",
-    };
-    expect(
-      selectDynamicPrefixes(
-        ["src/components/CityHero.astro"],
-        buildImporters(sources),
-        Object.keys(sources),
-      ),
-    ).toEqual(["/cities/"]);
+
+  it("separates a markup change from a stylesheet-only change", () => {
+    const base = pageFingerprint(
+      '<p>a</p><link href="/_astro/i.AAAAAAAA.css">',
+      read({ "/_astro/i.AAAAAAAA.css": "x" }),
+    );
+    const markup = pageFingerprint(
+      '<p>b</p><link href="/_astro/i.AAAAAAAA.css">',
+      read({ "/_astro/i.AAAAAAAA.css": "x" }),
+    );
+    const style = pageFingerprint(
+      '<p>a</p><link href="/_astro/i.BBBBBBBB.css">',
+      read({ "/_astro/i.BBBBBBBB.css": "y" }),
+    );
+    expect(classifyPageChange(base, markup)).toBe("html");
+    expect(classifyPageChange(base, style)).toBe("assets");
   });
-  it("expands a prefix to every concrete route in the sitemap", () => {
-    const xml = `<urlset>
-      <url><loc>https://x.test/cities/austin/</loc></url>
-      <url><loc>https://x.test/cities/chicago</loc></url>
-      <url><loc>https://x.test/cities/austin/deep</loc></url>
-      <url><loc>https://x.test/events/nyc</loc></url>
-    </urlset>`;
-    expect(routesFromSitemap(xml, ["/cities/"]).sort()).toEqual([
-      "/cities/austin",
-      "/cities/chicago",
+
+  it("catches a replaced public image that keeps its file name", () => {
+    const html = '<img src="/images/hosts/hosts.webp"><a href="/tickets">t</a>';
+    const before = pageFingerprint(
+      html,
+      read({ "/images/hosts/hosts.webp": "old" }),
+    );
+    const after = pageFingerprint(
+      html,
+      read({ "/images/hosts/hosts.webp": "new" }),
+    );
+    expect(classifyPageChange(before, after)).toBe("assets");
+  });
+
+  it("does not treat an absolute external image as a local asset", () => {
+    const html = '<img src="https://i.ytimg.com/vi/x/hq.jpg">';
+    const reads = [];
+    pageFingerprint(html, (ref) => (reads.push(ref), null));
+    expect(reads).toEqual([]);
+  });
+
+  it("keeps a separate photo for pages whose different images changed", () => {
+    const changes = new Map(
+      ["a", "b", "c", "d"].map((x) => [`/events/${x}`, "assets"]),
+    );
+    const signatures = new Map(
+      ["a", "b", "c", "d"].map((x) => [`/events/${x}`, `/images/${x}.webp`]),
+    );
+    const chosen = selectRoutesToShoot({
+      changes,
+      templateOf: (route) => (route.startsWith("/events/") ? "/events/" : null),
+      always: [],
+      signatures,
+    });
+    expect(chosen.sort()).toEqual([
+      "/events/a",
+      "/events/b",
+      "/events/c",
+      "/events/d",
     ]);
+  });
+
+  it("gives each page shape in a template its own sample", () => {
+    const open = pageFingerprint('<p class="a b">x</p>', read({}));
+    const soldOut = pageFingerprint('<p class="a sold">x</p>', read({}));
+    const twin = pageFingerprint('<p class="b a">y</p>', read({}));
+    expect(open.shape).not.toBe(soldOut.shape);
+    expect(open.shape).toBe(twin.shape);
+  });
+
+  it("names which asset files differ", () => {
+    const before = pageFingerprint(
+      '<img src="/images/a.webp"><img src="/images/b.webp">',
+      read({ "/images/a.webp": "1", "/images/b.webp": "2" }),
+    );
+    const after = pageFingerprint(
+      '<img src="/images/a.webp"><img src="/images/b.webp">',
+      read({ "/images/a.webp": "1", "/images/b.webp": "3" }),
+    );
+    expect(changedAssetNames(before, after)).toEqual(["/images/b.webp"]);
+  });
+
+  it("treats a page that exists on one side only as new or removed", () => {
+    const page = pageFingerprint("<p>a</p>", read({}));
+    expect(classifyPageChange(null, page)).toBe("new");
+    expect(classifyPageChange(page, null)).toBe("removed");
+  });
+
+  it("samples evenly across a template and never exceeds its size", () => {
+    const routes = Array.from({ length: 10 }, (_, i) => `/cities/c${i}`);
+    expect(sampleRoutes(routes)).toEqual([
+      "/cities/c0",
+      "/cities/c5",
+      "/cities/c9",
+    ]);
+    expect(sampleRoutes(["/cities/a", "/cities/b"])).toHaveLength(2);
+  });
+
+  it("photographs every markup change but only a sample of style-only template pages", () => {
+    const changes = new Map([
+      ["/about", "assets"],
+      ["/cities/boston", "html"],
+      ["/cities/a", "assets"],
+      ["/cities/b", "assets"],
+      ["/cities/c", "assets"],
+      ["/cities/d", "assets"],
+      ["/cities/e", "same"],
+    ]);
+    const chosen = selectRoutesToShoot({
+      changes,
+      templateOf: (route) => (route.startsWith("/cities/") ? "/cities/" : null),
+      always: ["/", "/tickets"],
+    });
+    expect(chosen).toEqual(
+      expect.arrayContaining(["/", "/tickets", "/about", "/cities/boston"]),
+    );
+    expect(chosen).not.toContain("/cities/e");
+    expect(chosen.filter((r) => r.startsWith("/cities/"))).toHaveLength(1 + 3);
+  });
+});
+
+describe("pages are found from the built output", () => {
+  it("lists every built page as its public route", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "pages-"));
+    await mkdir(path.join(dir, "cities", "nyc"), { recursive: true });
+    await writeFile(path.join(dir, "index.html"), "");
+    await writeFile(path.join(dir, "faq.html"), "");
+    await writeFile(path.join(dir, "cities", "nyc", "index.html"), "");
+    await writeFile(path.join(dir, "cities", "style.css"), "");
+    expect((await listRoutes(dir)).sort()).toEqual([
+      "/",
+      "/cities/nyc",
+      "/faq",
+    ]);
+  });
+
+  it("treats a folder with many pages as one template and a small one as static", () => {
+    const cities = Array.from({ length: 9 }, (_, i) => `/cities/c${i}`);
+    const templateOf = templateFinder([
+      ...cities,
+      "/journal/a",
+      "/journal/b",
+      "/faq",
+    ]);
+    expect(templateOf("/cities/c3")).toBe("/cities/");
+    expect(templateOf("/journal/a")).toBeNull();
+    expect(templateOf("/faq")).toBeNull();
+  });
+});
+
+describe("the description says what the before image is", () => {
+  const block = buildEvidenceBlock({
+    previewUrl: null,
+    baseSha: "1234567890",
+    imageBase: "https://raw.example/pr-1/abc1234",
+    results: [
+      {
+        route: "/",
+        viewport: "mobile",
+        state: "changed",
+        bands: [{ top: 0, bottom: 9 }],
+      },
+    ],
+    sha: "abc1234def",
+  });
+  it("names the start commit, discloses local builds and sampling, and omits a missing preview link", () => {
+    expect(block).toContain("`1234567`");
+    expect(block).not.toContain("live now");
+    expect(block).toContain("local builds");
+    expect(block).toContain("up to 3 examples");
+    expect(block).not.toContain("Open the live preview");
   });
 });

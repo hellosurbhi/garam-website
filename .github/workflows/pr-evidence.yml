@@ -1,7 +1,8 @@
 name: PR screenshots
 
-# Puts the Vercel preview link and phone + desktop screenshots into the PR
-# description for every PR that changes something visible.
+# Puts phone + desktop screenshots of the changed areas, and the Vercel preview
+# link when there is one, into the PR description for every PR that changes
+# something visible.
 #
 # WHY pull_request + polling instead of a deployment_status trigger: a
 # deployment_status workflow fires for every preview build of every PR and
@@ -14,41 +15,55 @@ name: PR screenshots
 # starts blocks the PR forever (see the note at the top of ci.yml). It reports
 # evidence; it does not gate merges.
 #
-# WHY same-repo only: the job holds a Vercel bypass secret and write access.
-# Forked PRs get neither from GitHub, and pull_request_target is never used.
+# WHY both sides are built on the runner and served on localhost: every
+# request to the live site or a Vercel preview counts against the monthly CDN
+# request quota. The first version loaded about 640 pages on both per push and
+# used 375,000 of the 1,000,000 free requests in one day (2026-12-15). Local
+# builds cost nothing. "Before" is the commit this PR branched from, so only
+# the PR's own changes show, not unrelated work that landed on main since.
+#
+# WHY two jobs: "capture" installs packages and runs the PR's build, so any
+# install script in a dependency runs there. It holds a read-only token, so
+# nothing it runs can write to the repo. "publish" holds the write token but
+# never installs packages or builds; it only validates the capture's output and
+# pushes images and text. Merging them would hand the write token to every
+# install script.
+#
+# WHY same-repo only: forked PRs get no write access from GitHub, and
+# pull_request_target is never used.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
       # WHY all of src/: utilities and libs (for example eventCity.ts, which
       # formats the city names on every card) change rendered output too, and a
-      # narrower list silently produces no screenshots for them.
+      # narrower list silently produces no screenshots for them. The config and
+      # dependency files change every page's output without touching src/.
       - "src/**"
       - "public/**"
+      - "astro.config.mjs"
+      - "package.json"
+      - "package-lock.json"
 
-permissions:
-  contents: write # push screenshots to the pr-screenshots branch
-  pull-requests: write # rewrite the evidence block in the PR description
-  deployments: read # find the Vercel preview for this commit
+permissions: {}
 
 concurrency:
   group: pr-evidence-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
-  evidence:
-    name: PR screenshots
+  capture:
+    name: PR screenshots (capture)
     if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
-    # WHY 90: waiting for the preview takes up to 15 minutes, and capturing every
-    # page a shared change touches (about 300 city and event pages) takes
-    # longer than that again. 30 total left no room after a late deployment.
-    timeout-minutes: 90
+    timeout-minutes: 30
+    permissions:
+      contents: read # read-only on purpose, see the two-jobs note above
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
       SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -59,48 +74,116 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: Wait for the Vercel preview of this exact commit
-        run: |
-          set -euo pipefail
-          for attempt in $(seq 1 45); do
-            id=$(gh api "repos/$REPO/deployments?sha=$SHA&environment=Preview" --jq '.[0].id // empty')
-            if [ -n "$id" ]; then
-              state=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].state // empty')
-              case "$state" in
-                success)
-                  url=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].environment_url')
-                  echo "PREVIEW_URL=$url" >> "$GITHUB_ENV"
-                  exit 0
-                  ;;
-                failure|error)
-                  echo "Vercel preview failed for $SHA" >&2
-                  exit 1
-                  ;;
-              esac
-            fi
-            sleep 20
-          done
-          echo "No finished Vercel preview for $SHA after 15 minutes" >&2
-          exit 1
-
-      - name: List changed files
-        run: |
-          gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename' > "$RUNNER_TEMP/changed.txt"
-          echo "CHANGED_FILES_PATH=$RUNNER_TEMP/changed.txt" >> "$GITHUB_ENV"
-          echo "OUT_DIR=$RUNNER_TEMP/shots" >> "$GITHUB_ENV"
-
       - run: npm ci
       - run: npx playwright install --with-deps chromium
 
-      - name: Take screenshots
-        env:
-          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+      - name: Build the site as it was before this PR and as it is in this PR
         run: |
-          if [ -z "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then
-            echo "Secret VERCEL_AUTOMATION_BYPASS_SECRET is not set. Add it in GitHub repo settings (see PR operator steps)." >&2
+          set -euo pipefail
+          base=$(gh api "repos/$REPO/compare/$BASE_SHA...$SHA" --jq .merge_base_commit.sha)
+          mkdir -p "$RUNNER_TEMP/shots"
+          echo "$base" > "$RUNNER_TEMP/shots/base-sha.txt"
+          git fetch --depth=1 origin "$base"
+          git worktree add "$RUNNER_TEMP/before" "$base"
+          # WHY a second install only when the lockfile differs: the common PR
+          # changes no dependency, so the base build can share node_modules.
+          if git diff --quiet "$base" "$SHA" -- package-lock.json; then
+            ln -s "$PWD/node_modules" "$RUNNER_TEMP/before/node_modules"
+          else
+            (cd "$RUNNER_TEMP/before" && npm ci)
+          fi
+          # WHY each side runs its own build script: the script resolves astro
+          # and vite from its own folder, so a base with a different lockfile
+          # must build with its own install. A base old enough not to have one
+          # gets a copy of the head script placed inside it, so its imports still
+          # resolve from the base's own install.
+          head_script="$PWD/scripts/build-smoke-fixture.mjs"
+          node "$head_script"
+          if [ -f "$RUNNER_TEMP/before/scripts/build-smoke-fixture.mjs" ]; then
+            (cd "$RUNNER_TEMP/before" && node scripts/build-smoke-fixture.mjs)
+          else
+            mkdir -p "$RUNNER_TEMP/before/scripts"
+            cp "$head_script" "$RUNNER_TEMP/before/scripts/build-smoke-fixture.mjs"
+            (cd "$RUNNER_TEMP/before" && node scripts/build-smoke-fixture.mjs)
+          fi
+          echo "BEFORE_DIR=$RUNNER_TEMP/before/.smoke-dist/client" >> "$GITHUB_ENV"
+          echo "AFTER_DIR=$PWD/.smoke-dist/client" >> "$GITHUB_ENV"
+
+      - name: Take screenshots from the two local builds
+        env:
+          OUT_DIR: ${{ runner.temp }}/shots
+        run: |
+          set -euo pipefail
+          node tests/smoke/static-preview.mjs 4331 "$BEFORE_DIR" &
+          node tests/smoke/static-preview.mjs 4332 "$AFTER_DIR" &
+          for port in 4331 4332; do
+            for attempt in $(seq 1 30); do
+              curl -fsS "http://127.0.0.1:$port/" -o /dev/null && break
+              sleep 1
+              [ "$attempt" -lt 30 ] || { echo "Local server on $port did not start" >&2; exit 1; }
+            done
+          done
+          BEFORE_URL=http://127.0.0.1:4331 AFTER_URL=http://127.0.0.1:4332 node scripts/pr-evidence.mjs shoot
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pr-screenshots
+          path: ${{ runner.temp }}/shots
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    name: PR screenshots (publish)
+    needs: capture
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # push screenshots to the pr-screenshots branch
+      pull-requests: write # rewrite the evidence block in the PR description
+      deployments: read # find the Vercel preview for this commit
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_BRANCH_SHA: ${{ github.event.pull_request.base.sha }}
+      OUT_DIR: ${{ github.workspace }}/shots
+    steps:
+      # WHY no npm here: this job holds the write token, so no dependency
+      # install script may run in it. The script it runs uses only Node built-ins.
+      # WHY the PR's own copy of the script is acceptable: on a pull_request run
+      # the workflow file itself comes from the PR, so its author already
+      # controls what this job does. A trusted copy from main would need
+      # pull_request_target, which this repo never uses. What the split does
+      # stop is dependency install scripts, which run only in the capture job.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: pr-screenshots
+          path: ${{ github.workspace }}/shots
+
+      - name: Check the capture output before using it
+        run: |
+          set -euo pipefail
+          # WHY: the capture job runs PR code, so its output is untrusted data.
+          # Only plain image and data file names are allowed through.
+          if find "$OUT_DIR" -type f | sed "s|^$OUT_DIR/||" | grep -vE '^[A-Za-z0-9._-]+\.(png|json|txt)$'; then
+            echo "Unexpected file in the capture output" >&2
             exit 1
           fi
-          node scripts/pr-evidence.mjs shoot
+          base=$(cat "$OUT_DIR/base-sha.txt")
+          [[ "$base" =~ ^[0-9a-f]{40}$ ]] || { echo "Bad base commit in capture output" >&2; exit 1; }
+          # WHY recompute it here: the capture job runs PR code, so the value it
+          # wrote is only trusted when it matches what GitHub says.
+          expected=$(gh api "repos/$REPO/compare/$BASE_BRANCH_SHA...$SHA" --jq .merge_base_commit.sha)
+          [ "$base" = "$expected" ] || { echo "Base commit in capture output does not match GitHub" >&2; exit 1; }
+          echo "BASE_SHA=$base" >> "$GITHUB_ENV"
 
       # WHY a long-lived pr-screenshots branch despite "main is the only
       # long-lived branch": the owner chose it explicitly (2026-12-14) as the
@@ -148,7 +231,33 @@ jobs:
           echo "Could not push screenshots after 3 tries" >&2
           exit 1
 
-      - name: Write preview link and screenshots into the PR description
+      # WHY optional: the screenshots come from local builds and do not need
+      # the preview. A slow or failed Vercel build must not stop them reaching
+      # the description, so a missing preview only drops the link.
+      - name: Find the Vercel preview link for this exact commit
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 15); do
+            id=$(gh api "repos/$REPO/deployments?sha=$SHA&environment=Preview" --jq '.[0].id // empty' || true)
+            if [ -n "$id" ]; then
+              state=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].state // empty' || true)
+              case "$state" in
+                success)
+                  url=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].environment_url' || true)
+                  [ -n "$url" ] && echo "PREVIEW_URL=$url" >> "$GITHUB_ENV"
+                  exit 0
+                  ;;
+                failure|error)
+                  echo "::warning::Vercel preview failed for $SHA; the description gets no preview link"
+                  exit 0
+                  ;;
+              esac
+            fi
+            sleep 20
+          done
+          echo "::warning::No finished Vercel preview for $SHA after 5 minutes; the description gets no preview link"
+
+      - name: Write screenshots and the preview link into the PR description
         run: node scripts/pr-evidence.mjs body
         env:
           GITHUB_TOKEN: ${{ github.token }}

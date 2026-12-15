@@ -1,5 +1,5 @@
-import { execFileSync } from "node:child_process";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -7,7 +7,22 @@ export const BLOCK_START = "<!-- pr-evidence:start -->";
 export const BLOCK_END = "<!-- pr-evidence:end -->";
 const CONCURRENCY = 6;
 const ALWAYS_ROUTES = ["/", "/tickets"];
-export const BASELINE_URL = "https://garammasaladating.com";
+
+/**
+ * WHY a hard guard: every request to the live site or a Vercel preview counts
+ * against the monthly CDN request quota. The first version of this job opened
+ * about 640 pages on both of them per push and used 375,000 of the 1,000,000
+ * free requests in one day. Both sides are now builds served on this machine,
+ * and this check makes that impossible to undo by a wrong environment value.
+ */
+export function assertLocalUrl(url) {
+  const { hostname } = new URL(url);
+  if (hostname !== "127.0.0.1" && hostname !== "localhost") {
+    throw new Error(
+      `${url} is not a local address; screenshots must never load the live site or a Vercel preview`,
+    );
+  }
+}
 // WHY: these differ between two captures for reasons that are not the PR.
 // The cookie banner and sticky bar depend on consent and scroll state, and the
 // Instagram reel embeds are third-party widgets that finish loading at random
@@ -22,135 +37,6 @@ export const VIEWPORTS = [
   { name: "mobile", width: 375, height: 812 },
   { name: "desktop", width: 1280, height: 800 },
 ];
-
-/** Map one changed src/pages file to its public route, or null when it is dynamic, an API route or login-gated. */
-export function routeForPageFile(file) {
-  const match = /^src\/pages\/(.+)\.astro$/.exec(file);
-  if (!match) return null;
-  const segments = match[1].split("/");
-  if (segments.some((s) => s.startsWith("[") || s === "api")) return null;
-  if (segments[0] === "admin" || segments[0] === "contestant-prep") return null;
-  if (segments.at(-1) === "index") segments.pop();
-  return `/${segments.join("/")}`;
-}
-
-/**
- * Routes to screenshot: the two money pages always, every static page the PR
- * changed, and every static page that imports (directly or through other
- * files) something the PR changed. `importers` maps a file to the files that
- * import it; `allPages` is every static page file, used when a public asset
- * changes because nothing imports those.
- */
-export function affectedFiles(
-  changedFiles,
-  importers = new Map(),
-  allPages = [],
-) {
-  const seen = new Set();
-  const queue = [...changedFiles];
-  while (queue.length > 0) {
-    const file = queue.pop();
-    if (seen.has(file)) continue;
-    seen.add(file);
-    for (const parent of importers.get(file) ?? []) queue.push(parent);
-    if (file.startsWith("public/")) {
-      for (const page of allPages) queue.push(page);
-    }
-  }
-  return seen;
-}
-
-export function selectRoutes(
-  changedFiles,
-  importers = new Map(),
-  allPages = [],
-) {
-  const routes = new Set(ALWAYS_ROUTES);
-  for (const file of affectedFiles(changedFiles, importers, allPages)) {
-    const route = routeForPageFile(file);
-    if (route) routes.add(route);
-  }
-  return [...routes];
-}
-
-/**
- * A template such as src/pages/cities/[slug].astro renders many concrete
- * pages. Returns the URL prefix ("/cities/") for each affected template that
- * has exactly one trailing [param] segment; the concrete routes come from the
- * preview's sitemap so none are skipped.
- */
-export function dynamicPrefixForPageFile(file) {
-  const match = /^src\/pages\/(.+)\.astro$/.exec(file);
-  if (!match) return null;
-  const segments = match[1].split("/");
-  if (segments[0] === "api" || segments[0] === "admin") return null;
-  const last = segments.pop();
-  if (!/^\[[^\].]+\]$/.test(last)) return null;
-  if (segments.some((seg) => seg.startsWith("["))) return null;
-  return `/${segments.join("/")}/`.replace("//", "/");
-}
-
-export function selectDynamicPrefixes(
-  changedFiles,
-  importers = new Map(),
-  allPages = [],
-) {
-  const prefixes = new Set();
-  for (const file of affectedFiles(changedFiles, importers, allPages)) {
-    const prefix = dynamicPrefixForPageFile(file);
-    if (prefix) prefixes.add(prefix);
-  }
-  return [...prefixes];
-}
-
-/** Concrete routes under each prefix, read from sitemap <loc> entries. */
-export function routesFromSitemap(xml, prefixes) {
-  const routes = new Set();
-  for (const match of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
-    const pathname = new URL(match[1]).pathname.replace(/(.)\/$/, "$1");
-    for (const prefix of prefixes) {
-      const rest = pathname.slice(prefix.length);
-      if (pathname.startsWith(prefix) && rest && !rest.includes("/")) {
-        routes.add(pathname);
-      }
-    }
-  }
-  return [...routes];
-}
-
-const IMPORT_PATTERN = /(?:from|import)\s*\(?\s*["']([^"']+)["']/g;
-
-/** Resolve an import specifier written in `fromFile` to a repo path, or null for packages. */
-export function resolveImport(fromFile, specifier, existing) {
-  let base;
-  if (specifier.startsWith("@/")) base = `src/${specifier.slice(2)}`;
-  else if (specifier.startsWith(".")) {
-    base = path.posix.normalize(
-      path.posix.join(path.posix.dirname(fromFile), specifier),
-    );
-  } else return null;
-  const candidates = [
-    base,
-    ...[".ts", ".tsx", ".astro", ".css", ".js", ".mjs"].map((e) => base + e),
-    ...["index.ts", "index.tsx", "index.astro"].map((e) => `${base}/${e}`),
-  ];
-  return candidates.find((c) => existing.has(c)) ?? null;
-}
-
-/** Build file -> importing files from the contents of every source file. */
-export function buildImporters(sources) {
-  const existing = new Set(Object.keys(sources));
-  const importers = new Map();
-  for (const [file, text] of Object.entries(sources)) {
-    for (const match of text.matchAll(IMPORT_PATTERN)) {
-      const target = resolveImport(file, match[1], existing);
-      if (!target) continue;
-      if (!importers.has(target)) importers.set(target, new Set());
-      importers.get(target).add(file);
-    }
-  }
-  return importers;
-}
 
 export function shotFileName(route, viewport, band, side) {
   const slug = route === "/" ? "home" : route.slice(1).replaceAll("/", "-");
@@ -192,13 +78,23 @@ export function classifyStatus(status) {
 const VIEWPORT_LABEL = { mobile: "Phone", desktop: "Desktop" };
 
 /** Render the markdown that lives between the evidence markers in the PR description. */
-export function buildEvidenceBlock({ previewUrl, imageBase, results, sha }) {
+export function buildEvidenceBlock({
+  previewUrl,
+  baseSha = "",
+  imageBase,
+  results,
+  sha,
+}) {
   const lines = [
     BLOCK_START,
     "## Preview and screenshots",
     "",
-    `**[Open the live preview](${previewUrl})** (sign in to Vercel if asked)`,
-    "",
+    ...(previewUrl
+      ? [
+          `**[Open the live preview](${previewUrl})** (sign in to Vercel if asked)`,
+          "",
+        ]
+      : []),
   ];
   const routes = [...new Set(results.map((r) => r.route))];
   const changedRoutes = routes.filter((route) =>
@@ -211,7 +107,12 @@ export function buildEvidenceBlock({ previewUrl, imageBase, results, sha }) {
   lines.push(
     changedRoutes.length === 0
       ? `Checked ${routes.length} pages at commit \`${sha.slice(0, 7)}\`: no visible change on any of them.`
-      : `Checked ${routes.length} pages at commit \`${sha.slice(0, 7)}\`: ${changedRoutes.length} changed. Only the changed areas are shown. Left is live now, right is this PR.`,
+      : `Checked ${routes.length} pages at commit \`${sha.slice(0, 7)}\`: ${changedRoutes.length} changed. Only the changed areas are shown. Left is the commit this PR started from${baseSha ? ` (\`${baseSha.slice(0, 7)}\`)` : ""}, right is this PR.`,
+    "",
+    // WHY a standing disclosure: the images come from local test builds, and
+    // pages whose built files are identical are skipped, so the reader needs
+    // to know what "checked" covers.
+    "_Photographed from local builds with test data, not the live site. Pages whose built files are identical are skipped. When only a shared style or script changed, a page type with many pages (cities, events) shows up to 3 examples._",
     "",
   );
   for (const route of changedRoutes) {
@@ -221,7 +122,7 @@ export function buildEvidenceBlock({ previewUrl, imageBase, results, sha }) {
       if (state === "new" || state === "removed") {
         const side = state === "new" ? "after" : "before";
         lines.push(
-          `**${VIEWPORT_LABEL[viewport]}**: ${state === "new" ? "new page, no live version to compare" : "page removed by this PR, live version shown"}`,
+          `**${VIEWPORT_LABEL[viewport]}**: ${state === "new" ? "new page, no earlier version to compare" : "page removed by this PR, earlier version shown"}`,
           "",
           `![${side}](${imageBase}/${shotFileName(route, viewport, state, side)})`,
           "",
@@ -334,71 +235,40 @@ async function cropInBrowser(page, b64, top, bottom) {
  * otherwise throw away the whole run. Only timeouts retry; a wrong status or a
  * rejected secret is a real failure and surfaces immediately.
  */
-async function capture(browser, viewport, url, route, headers) {
+async function capture(browser, viewport, url, route) {
   for (let attempt = 1; ; attempt++) {
     try {
-      return await captureOnce(browser, viewport, url, route, headers);
+      return await captureOnce(browser, viewport, url, route);
     } catch (error) {
       if (attempt >= 3 || !/Timeout/i.test(String(error))) throw error;
     }
   }
 }
 
-async function captureOnce(browser, viewport, url, route, headers) {
+async function captureOnce(browser, viewport, url, route) {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     reducedMotion: "reduce",
   });
   const origin = new URL(url).origin;
   try {
-    if (Object.keys(headers).length > 0) {
-      // WHY one request with no redirects instead of extraHTTPHeaders or
-      // route.continue: both attach the Vercel bypass secret to every request
-      // the page makes, including Google Tag Manager and Meta Pixel, and
-      // route.continue overrides also survive cross-origin redirects. Vercel
-      // answers this single request with a cookie scoped to the preview host,
-      // and that cookie alone authorises the browsing that follows.
-      // WHY "/" and not the route being captured: some routes redirect on
-      // purpose (/stage-waiver goes to /waiver), and a stable root keeps that
-      // from looking like a failed bypass.
-      const bypass = await context.request.get(new URL("/", url).href, {
-        headers,
-        maxRedirects: 0,
-      });
-      // WHY same-origin redirects pass: with x-vercel-set-bypass-cookie Vercel
-      // answers 307 back to the same address and sets the cookie on that
-      // response (seen on the first real preview run). Only a redirect to
-      // another host, such as the Vercel login page, means the secret failed.
-      const location = bypass.headers().location;
-      const leavesPreview =
-        bypass.status() >= 300 &&
-        bypass.status() < 400 &&
-        new URL(location ?? "/", origin).origin !== origin;
-      if (leavesPreview || bypass.status() >= 400) {
-        throw new Error(
-          `${origin}/ answered ${bypass.status()}${location ? ` and redirected to ${location}` : ""}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
-        );
-      }
-    }
     // WHY /api/geo blocked: the page fills the city field from the visitor's
     // IP when that call answers, and it answers at a random moment, so one
     // capture shows "New York City" and the other the placeholder. That is a
     // false difference (seen on /cities/boston), not a change by the PR.
-    await context.route("**/api/geo", (blocked) => blocked.abort());
+    // WHY only this build's own origin is allowed: the pages also call Google
+    // Tag Manager, Meta Pixel and PostHog. Letting them load made captures
+    // differ at random and sent hundreds of needless requests from the runner.
+    await context.route("**/*", (request) => {
+      const target = new URL(request.request().url());
+      return target.origin === origin && target.pathname !== "/api/geo"
+        ? request.continue()
+        : request.abort();
+    });
     const page = await context.newPage();
     const response = await page.goto(new URL(route, url).href, {
       waitUntil: "networkidle",
     });
-    // WHY only the Vercel login host fails: a refused bypass lands on
-    // vercel.com's login page, which answers 200 and would be screenshotted as
-    // if it were the site. Redirects the site makes on purpose, including to
-    // its own production domain (/sponsorship), are normal and captured as is.
-    const landedOn = new URL(page.url()).hostname;
-    if (/(^|\.)vercel\.com$/.test(landedOn)) {
-      throw new Error(
-        `${origin}${route} sent the browser to ${landedOn}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
-      );
-    }
     const status = response?.status() ?? 0;
     // WHY: the 404 page itself answers 404 by design, so that status is the
     // expected result for it, not a missing page.
@@ -406,9 +276,7 @@ async function captureOnce(browser, viewport, url, route, headers) {
       route === "/404" && status === 404 ? "ok" : classifyStatus(status);
     if (kind === "missing") return { missing: true };
     if (kind === "error") {
-      throw new Error(
-        `${origin}${route} answered ${status || "nothing"}${Object.keys(headers).length ? "; check VERCEL_AUTOMATION_BYPASS_SECRET" : ""}`,
-      );
+      throw new Error(`${origin}${route} answered ${status || "nothing"}`);
     }
     await page.addStyleTag({
       content: `${HIDDEN_SELECTORS} { display: none !important; }`,
@@ -451,63 +319,264 @@ async function captureOnce(browser, viewport, url, route, headers) {
   }
 }
 
-/** Every concrete route under the given template prefixes, from the preview's own sitemap. */
-async function sitemapRoutes(baseUrl, headers, prefixes) {
-  const get = async (pathname) => {
-    // redirect: "manual" so the secret never follows a redirect off the host.
-    const response = await fetch(new URL(pathname, baseUrl), {
-      headers,
-      redirect: "manual",
-    });
-    if (!response.ok) {
-      throw new Error(
-        `${new URL(pathname, baseUrl).href} answered ${response.status}${Object.keys(headers).length ? "; check VERCEL_AUTOMATION_BYPASS_SECRET" : ""}`,
-      );
-    }
-    return response.text();
-  };
-  const index = await get("/sitemap-index.xml");
-  const found = new Set();
-  for (const match of index.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
-    const child = new URL(match[1]).pathname;
-    for (const route of routesFromSitemap(await get(child), prefixes)) {
-      found.add(route);
-    }
+/**
+ * WHY compare the two builds as files before opening a browser: a shared edit
+ * (copy.ts, a layout) reaches about 300 city and event pages, but a given PR
+ * usually changes the rendered output of only a few. Chromatic's TurboSnap and
+ * Percy likewise photograph only what a change affects. Opening every page
+ * took 28 minutes and 1,280 photos for a three-page change.
+ */
+// WHY images and fonts too, not only /_astro/: a replaced file in public/ keeps
+// its name, so the page markup is identical and only the file's bytes tell the
+// change apart. The lookbehind skips absolute URLs such as https://host/a.png.
+const ASSET_REFERENCE =
+  /(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|mp4|webm|css|m?js))/g;
+const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
+const SAMPLE_PER_TEMPLATE = 3;
+
+/**
+ * Two views of one built page. `structure` swaps each hashed asset name for
+ * its unhashed name, so it differs only when the page's own markup differs.
+ * `withAssets` swaps each reference for the asset's content hash, so it also
+ * differs when a stylesheet or script the page loads changed.
+ */
+export function pageFingerprint(html, readAsset) {
+  const structure = html.replace(ASSET_REFERENCE, (ref) =>
+    ref.replace(HASHED_ASSET, "$1.$2"),
+  );
+  const assets = new Map();
+  const withAssets = html.replace(ASSET_REFERENCE, (ref) => {
+    const content = readAsset(ref);
+    if (content === null) return ref;
+    const hash = createHash("sha1").update(content).digest("hex");
+    assets.set(ref.replace(HASHED_ASSET, "$1.$2"), hash);
+    return hash;
+  });
+  // WHY the class names: a sold-out city page and an open one use different
+  // classes, so a style change may touch only one kind. Grouping by the class
+  // set makes the sample include each kind.
+  const classes = new Set(
+    [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)),
+  );
+  const shape = createHash("sha1")
+    .update([...classes].sort().join(" "))
+    .digest("hex");
+  return { structure, withAssets, assets, shape };
+}
+
+/** The asset files whose bytes differ, by unhashed name. Empty unless "assets". */
+export function changedAssetNames(before, after) {
+  const names = new Set([...before.assets.keys(), ...after.assets.keys()]);
+  return [...names]
+    .filter((name) => before.assets.get(name) !== after.assets.get(name))
+    .sort();
+}
+
+/** new and removed pages always count; "html" means the markup itself differs. */
+export function classifyPageChange(before, after) {
+  if (!before && !after) return "same";
+  if (!before) return "new";
+  if (!after) return "removed";
+  if (before.structure !== after.structure) return "html";
+  if (before.withAssets !== after.withAssets) return "assets";
+  return "same";
+}
+
+/** Evenly spaced picks so a sample spans the template, not just its first pages. */
+export function sampleRoutes(routes, count = SAMPLE_PER_TEMPLATE) {
+  const sorted = [...routes].sort();
+  if (sorted.length <= count) return sorted;
+  const picks = new Set();
+  for (let i = 0; i < count; i += 1) {
+    picks.add(sorted[Math.round((i * (sorted.length - 1)) / (count - 1))]);
   }
-  return [...found];
+  return [...picks];
 }
 
 /**
- * WHY both sitemaps: a page this PR deletes is gone from the preview's
- * sitemap, so only the live site's sitemap still lists it for the
- * removed-page comparison. The live sitemap is public and gets no secret.
+ * Pages to photograph. Markup changes, new and removed pages and the always
+ * pages are photographed in full. A page that differs only because a shared
+ * stylesheet or script changed is photographed for static pages, but for a
+ * template with many instances (cities, events) only a sample is, since they
+ * share one layout and the same style change shows on all of them alike.
  */
-async function dynamicRoutes(previewUrl, bypass, prefixes) {
-  if (prefixes.length === 0) return [];
-  const [after, before] = await Promise.all([
-    sitemapRoutes(
-      previewUrl,
-      { "x-vercel-protection-bypass": bypass },
-      prefixes,
-    ),
-    sitemapRoutes(BASELINE_URL, {}, prefixes),
-  ]);
-  return [...new Set([...after, ...before])];
+export function selectRoutesToShoot({
+  changes,
+  templateOf,
+  always,
+  signatures = new Map(),
+}) {
+  const chosen = new Set(always);
+  const assetOnlyByTemplate = new Map();
+  for (const [route, kind] of changes) {
+    if (kind === "same") continue;
+    const prefix = templateOf(route);
+    if (kind === "assets" && prefix) {
+      // WHY grouped by which files changed: pages that differ by the same
+      // stylesheet look alike, so a sample covers them. Pages that differ by
+      // different files (four event images replaced) each need their own photo.
+      const group = `${prefix}|${signatures.get(route) ?? ""}`;
+      assetOnlyByTemplate.set(group, [
+        ...(assetOnlyByTemplate.get(group) ?? []),
+        route,
+      ]);
+    } else {
+      chosen.add(route);
+    }
+  }
+  for (const routes of assetOnlyByTemplate.values()) {
+    for (const route of sampleRoutes(routes)) chosen.add(route);
+  }
+  return [...chosen];
 }
 
-async function shoot({
-  previewUrl,
-  bypass,
-  routes: staticRoutes,
-  prefixes,
-  outDir,
-}) {
-  const routes = [
+/** Where a reference found inside a stylesheet or script points, as a path under the build folder. */
+function resolveReference(from, reference) {
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|data:|#)/i.test(reference)) return null;
+  const clean = reference.split(/[?#]/)[0];
+  return clean.startsWith("/")
+    ? clean
+    : path.posix.join(path.posix.dirname(from), clean);
+}
+
+// WHY follow references inside stylesheets and scripts, to a depth: a font or
+// image replaced in place under public/ changes neither the page markup nor
+// the stylesheet or script that points at it. A file that cannot be read is
+// recorded as missing, so a file present on one side only counts as a change.
+async function readAssetDeep(dir, ref, seen = new Set(), depth = 0) {
+  if (seen.has(ref)) return Buffer.alloc(0);
+  seen.add(ref);
+  let content;
+  try {
+    content = await readFile(path.join(dir, ref));
+  } catch {
+    return Buffer.from(`missing:${ref}`);
+  }
+  if (depth >= 3 || !/\.(?:css|m?js)$/.test(ref)) return content;
+  const text = content.toString("utf8");
+  const found = new Set();
+  for (const m of text.matchAll(/url\(\s*["']?([^)"'\s]+)/g)) found.add(m[1]);
+  for (const m of text.matchAll(/@import\s+["']([^"']+)/g)) found.add(m[1]);
+  for (const m of text.matchAll(ASSET_REFERENCE)) found.add(m[0]);
+  const parts = [content];
+  for (const reference of found) {
+    const target = resolveReference(ref, reference);
+    if (target) parts.push(await readAssetDeep(dir, target, seen, depth + 1));
+  }
+  return Buffer.concat(parts);
+}
+
+/** Every built page under a build folder, as the public route it is served at. */
+export async function listRoutes(dir) {
+  const routes = new Set();
+  const walk = async (relative) => {
+    for (const entry of await readdir(path.join(dir, relative), {
+      withFileTypes: true,
+    })) {
+      const child = path.posix.join(relative, entry.name);
+      if (entry.isDirectory()) await walk(child);
+      else if (entry.name.endsWith(".html")) {
+        const route =
+          "/" +
+          child
+            .replace(/\.html$/, "")
+            .replace(/(?:^|\/)index$/, "")
+            .replace(/\/$/, "");
+        routes.add(route);
+      }
+    }
+  };
+  await walk("");
+  return [...routes];
+}
+
+/**
+ * WHY pages sharing a folder are one template: cities and events render
+ * hundreds of pages from one layout. A folder holding this many pages is
+ * treated as a template, so a style-only change shows a sample, not all.
+ */
+const TEMPLATE_MIN_PAGES = 8;
+export function templateFinder(routes) {
+  const perFolder = new Map();
+  for (const route of routes) {
+    const folder = route.slice(0, route.lastIndexOf("/") + 1);
+    if (folder !== "/") perFolder.set(folder, (perFolder.get(folder) ?? 0) + 1);
+  }
+  return (route) => {
+    const folder = route.slice(0, route.lastIndexOf("/") + 1);
+    return (perFolder.get(folder) ?? 0) >= TEMPLATE_MIN_PAGES ? folder : null;
+  };
+}
+
+// Admin and contestant pages sit behind a login, so a photo would only show
+// the login screen on both sides.
+const NOT_PHOTOGRAPHED = /^\/(?:admin|contestant-prep)(?:\/|$)/;
+
+async function fingerprintRoute(dir, route) {
+  const candidates =
+    route === "/"
+      ? ["index.html"]
+      : [`${route.slice(1)}/index.html`, `${route.slice(1)}.html`];
+  for (const relative of candidates) {
+    let html;
+    try {
+      html = await readFile(path.join(dir, relative), "utf8");
+    } catch {
+      continue;
+    }
+    const assets = new Map();
+    for (const ref of html.match(ASSET_REFERENCE) ?? []) {
+      assets.set(ref, await readAssetDeep(dir, ref));
+    }
+    return pageFingerprint(html, (ref) => assets.get(ref) ?? null);
+  }
+  return null;
+}
+
+async function changedRoutes({ beforeDir, afterDir, routes, templateOf }) {
+  const changes = new Map();
+  const signatures = new Map();
+  for (const route of routes) {
+    const before = await fingerprintRoute(beforeDir, route);
+    const after = await fingerprintRoute(afterDir, route);
+    const kind = classifyPageChange(before, after);
+    changes.set(route, kind);
+    if (kind === "assets") {
+      signatures.set(
+        route,
+        `${changedAssetNames(before, after).join(",")}|${after.shape}`,
+      );
+    }
+  }
+  return selectRoutesToShoot({
+    changes,
+    templateOf,
+    always: ALWAYS_ROUTES,
+    signatures,
+  });
+}
+
+async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
+  assertLocalUrl(beforeUrl);
+  assertLocalUrl(afterUrl);
+  // WHY every page of both builds, not a guess from which source files
+  // changed: the built output is the truth. A change to a data file, a
+  // dependency or a build config shows up here even when no import points at it.
+  const candidates = [
     ...new Set([
-      ...staticRoutes,
-      ...(await dynamicRoutes(previewUrl, bypass, prefixes)),
+      ...(await listRoutes(beforeDir)),
+      ...(await listRoutes(afterDir)),
     ]),
-  ];
+  ].filter((route) => !NOT_PHOTOGRAPHED.test(route));
+  const routes = await changedRoutes({
+    beforeDir,
+    afterDir,
+    routes: candidates,
+    templateOf: templateFinder(candidates),
+  });
+  process.stdout.write(
+    `${routes.length} of ${candidates.length} pages changed between the two builds\n`,
+  );
   // WHY dynamic import: unit tests import this file for the pure helpers and
   // must not need a Playwright browser installed.
   const { chromium } = await import("@playwright/test");
@@ -517,9 +586,8 @@ async function shoot({
   try {
     // A blank page is only used as a canvas to compare and crop PNGs, so no
     // image library is added to the project.
-    // WHY a worker pool: a shared change (copy.ts, a layout) reaches about 300
-    // pages, two screen sizes, two sites each. One at a time that outlasted the
-    // 90 minute job. Every page is still captured; only the waiting overlaps.
+    // WHY a worker pool: pages and screen sizes are independent, so only the
+    // waiting overlaps; every selected page is still captured.
     // Each worker owns a canvas page because compare and crop share page state.
     const tasks = VIEWPORTS.flatMap((viewport) =>
       routes.map((route) => ({ viewport, route })),
@@ -539,22 +607,9 @@ async function shoot({
         }
       }
     };
-    // WHY the bypass header + set-cookie on the preview only: previews are
-    // behind Vercel Deployment Protection (they share production secrets),
-    // so a bare request is redirected to the Vercel login page. The live
-    // site is public and must not receive the secret.
     const shootOne = async (canvasPage, viewport, route) => {
-      const afterShot = await capture(browser, viewport, previewUrl, route, {
-        "x-vercel-protection-bypass": bypass,
-        "x-vercel-set-bypass-cookie": "true",
-      });
-      const beforeShot = await capture(
-        browser,
-        viewport,
-        BASELINE_URL,
-        route,
-        {},
-      );
+      const afterShot = await capture(browser, viewport, afterUrl, route);
+      const beforeShot = await capture(browser, viewport, beforeUrl, route);
       // A page that exists on only one side is a new or removed page. Record
       // it and keep going so the other routes still publish.
       const lone = afterShot.missing
@@ -649,29 +704,12 @@ function requireEnv(name) {
 }
 
 async function main(command) {
-  const changed = (await readFile(requireEnv("CHANGED_FILES_PATH"), "utf8"))
-    .split("\n")
-    .filter(Boolean);
-  // WHY an import graph: a change to a shared component or stylesheet shows up
-  // on every page that uses it, not only on the two always-captured pages.
-  const tracked = execFileSync("git", ["ls-files", "src"], { encoding: "utf8" })
-    .split("\n")
-    .filter((f) => /\.(astro|tsx?|css|m?js)$/.test(f));
-  const allPageFiles = tracked.filter((f) => f.startsWith("src/pages/"));
-  const sources = {};
-  for (const file of tracked) sources[file] = await readFile(file, "utf8");
-  const routes = selectRoutes(changed, buildImporters(sources), allPageFiles);
-  const prefixes = selectDynamicPrefixes(
-    changed,
-    buildImporters(sources),
-    allPageFiles,
-  );
   if (command === "shoot") {
     await shoot({
-      previewUrl: requireEnv("PREVIEW_URL"),
-      bypass: requireEnv("VERCEL_AUTOMATION_BYPASS_SECRET"),
-      routes,
-      prefixes,
+      beforeUrl: requireEnv("BEFORE_URL"),
+      afterUrl: requireEnv("AFTER_URL"),
+      beforeDir: requireEnv("BEFORE_DIR"),
+      afterDir: requireEnv("AFTER_DIR"),
       outDir: requireEnv("OUT_DIR"),
     });
     return;
@@ -680,7 +718,8 @@ async function main(command) {
     const repo = requireEnv("REPO");
     const sha = requireEnv("SHA");
     const block = buildEvidenceBlock({
-      previewUrl: requireEnv("PREVIEW_URL"),
+      previewUrl: process.env.PREVIEW_URL || null,
+      baseSha: requireEnv("BASE_SHA"),
       imageBase: `https://raw.githubusercontent.com/${repo}/pr-screenshots/pr-${requireEnv("PR_NUMBER")}/${sha.slice(0, 7)}`,
       results: JSON.parse(
         await readFile(

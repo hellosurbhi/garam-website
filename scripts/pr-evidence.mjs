@@ -40,23 +40,78 @@ export function routeForPageFile(file) {
  * import it; `allPages` is every static page file, used when a public asset
  * changes because nothing imports those.
  */
-export function selectRoutes(
+export function affectedFiles(
   changedFiles,
   importers = new Map(),
   allPages = [],
 ) {
-  const routes = new Set(ALWAYS_ROUTES);
   const seen = new Set();
   const queue = [...changedFiles];
   while (queue.length > 0) {
     const file = queue.pop();
     if (seen.has(file)) continue;
     seen.add(file);
-    const route = routeForPageFile(file);
-    if (route) routes.add(route);
     for (const parent of importers.get(file) ?? []) queue.push(parent);
     if (file.startsWith("public/")) {
       for (const page of allPages) queue.push(page);
+    }
+  }
+  return seen;
+}
+
+export function selectRoutes(
+  changedFiles,
+  importers = new Map(),
+  allPages = [],
+) {
+  const routes = new Set(ALWAYS_ROUTES);
+  for (const file of affectedFiles(changedFiles, importers, allPages)) {
+    const route = routeForPageFile(file);
+    if (route) routes.add(route);
+  }
+  return [...routes];
+}
+
+/**
+ * A template such as src/pages/cities/[slug].astro renders many concrete
+ * pages. Returns the URL prefix ("/cities/") for each affected template that
+ * has exactly one trailing [param] segment; the concrete routes come from the
+ * preview's sitemap so none are skipped.
+ */
+export function dynamicPrefixForPageFile(file) {
+  const match = /^src\/pages\/(.+)\.astro$/.exec(file);
+  if (!match) return null;
+  const segments = match[1].split("/");
+  if (segments[0] === "api" || segments[0] === "admin") return null;
+  const last = segments.pop();
+  if (!/^\[[^\].]+\]$/.test(last)) return null;
+  if (segments.some((seg) => seg.startsWith("["))) return null;
+  return `/${segments.join("/")}/`.replace("//", "/");
+}
+
+export function selectDynamicPrefixes(
+  changedFiles,
+  importers = new Map(),
+  allPages = [],
+) {
+  const prefixes = new Set();
+  for (const file of affectedFiles(changedFiles, importers, allPages)) {
+    const prefix = dynamicPrefixForPageFile(file);
+    if (prefix) prefixes.add(prefix);
+  }
+  return [...prefixes];
+}
+
+/** Concrete routes under each prefix, read from sitemap <loc> entries. */
+export function routesFromSitemap(xml, prefixes) {
+  const routes = new Set();
+  for (const match of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
+    const pathname = new URL(match[1]).pathname.replace(/(.)\/$/, "$1");
+    for (const prefix of prefixes) {
+      const rest = pathname.slice(prefix.length);
+      if (pathname.startsWith(prefix) && rest && !rest.includes("/")) {
+        routes.add(pathname);
+      }
     }
   }
   return [...routes];
@@ -266,7 +321,22 @@ async function cropInBrowser(page, b64, top, bottom) {
   );
 }
 
+/**
+ * WHY retries: with every city page captured, one slow network-idle wait would
+ * otherwise throw away the whole run. Only timeouts retry; a wrong status or a
+ * rejected secret is a real failure and surfaces immediately.
+ */
 async function capture(browser, viewport, url, route, headers) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await captureOnce(browser, viewport, url, route, headers);
+    } catch (error) {
+      if (attempt >= 3 || !/Timeout/i.test(String(error))) throw error;
+    }
+  }
+}
+
+async function captureOnce(browser, viewport, url, route, headers) {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     reducedMotion: "reduce",
@@ -280,16 +350,24 @@ async function capture(browser, viewport, url, route, headers) {
       // route.continue overrides also survive cross-origin redirects. Vercel
       // answers this single request with a cookie scoped to the preview host,
       // and that cookie alone authorises the browsing that follows.
-      const bypass = await context.request.get(new URL(route, url).href, {
+      // WHY "/" and not the route being captured: some routes redirect on
+      // purpose (/stage-waiver goes to /waiver), and a stable root keeps that
+      // from looking like a failed bypass.
+      const bypass = await context.request.get(new URL("/", url).href, {
         headers,
         maxRedirects: 0,
       });
       if (bypass.status() >= 300 && bypass.status() < 400) {
         throw new Error(
-          `${origin}${route} redirected to ${bypass.headers().location ?? "another page"}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
+          `${origin}/ redirected to ${bypass.headers().location ?? "another page"}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
         );
       }
     }
+    // WHY /api/geo blocked: the page fills the city field from the visitor's
+    // IP when that call answers, and it answers at a random moment, so one
+    // capture shows "New York City" and the other the placeholder. That is a
+    // false difference (seen on /cities/boston), not a change by the PR.
+    await context.route("**/api/geo", (blocked) => blocked.abort());
     const page = await context.newPage();
     const response = await page.goto(new URL(route, url).href, {
       waitUntil: "networkidle",
@@ -338,7 +416,46 @@ async function capture(browser, viewport, url, route, headers) {
   }
 }
 
-async function shoot({ previewUrl, bypass, routes, outDir }) {
+/** Every concrete route under the given template prefixes, from the preview's own sitemap. */
+async function dynamicRoutes(previewUrl, bypass, prefixes) {
+  if (prefixes.length === 0) return [];
+  const get = async (pathname) => {
+    // redirect: "manual" so the secret never follows a redirect off the preview.
+    const response = await fetch(new URL(pathname, previewUrl), {
+      headers: { "x-vercel-protection-bypass": bypass },
+      redirect: "manual",
+    });
+    if (!response.ok) {
+      throw new Error(
+        `${pathname} answered ${response.status}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
+      );
+    }
+    return response.text();
+  };
+  const index = await get("/sitemap-index.xml");
+  const found = new Set();
+  for (const match of index.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
+    const child = new URL(match[1]).pathname;
+    for (const route of routesFromSitemap(await get(child), prefixes)) {
+      found.add(route);
+    }
+  }
+  return [...found];
+}
+
+async function shoot({
+  previewUrl,
+  bypass,
+  routes: staticRoutes,
+  prefixes,
+  outDir,
+}) {
+  const routes = [
+    ...new Set([
+      ...staticRoutes,
+      ...(await dynamicRoutes(previewUrl, bypass, prefixes)),
+    ]),
+  ];
   // WHY dynamic import: unit tests import this file for the pure helpers and
   // must not need a Playwright browser installed.
   const { chromium } = await import("@playwright/test");
@@ -470,18 +587,21 @@ async function main(command) {
   const tracked = execFileSync("git", ["ls-files", "src"], { encoding: "utf8" })
     .split("\n")
     .filter((f) => /\.(astro|tsx?|css|m?js)$/.test(f));
+  const allPageFiles = tracked.filter((f) => f.startsWith("src/pages/"));
   const sources = {};
   for (const file of tracked) sources[file] = await readFile(file, "utf8");
-  const routes = selectRoutes(
+  const routes = selectRoutes(changed, buildImporters(sources), allPageFiles);
+  const prefixes = selectDynamicPrefixes(
     changed,
     buildImporters(sources),
-    tracked.filter((f) => routeForPageFile(f)),
+    allPageFiles,
   );
   if (command === "shoot") {
     await shoot({
       previewUrl: requireEnv("PREVIEW_URL"),
       bypass: requireEnv("VERCEL_AUTOMATION_BYPASS_SECRET"),
       routes,
+      prefixes,
       outDir: requireEnv("OUT_DIR"),
     });
     return;

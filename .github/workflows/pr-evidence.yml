@@ -20,11 +20,10 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - "src/components/**"
-      - "src/pages/**"
-      - "src/layouts/**"
-      - "src/data/**"
-      - "src/**/*.css"
+      # WHY all of src/: utilities and libs (for example eventCity.ts, which
+      # formats the city names on every card) change rendered output too, and a
+      # narrower list silently produces no screenshots for them.
+      - "src/**"
       - "public/**"
 
 permissions:

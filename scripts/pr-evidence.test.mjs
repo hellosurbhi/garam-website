@@ -4,6 +4,9 @@ import {
   BLOCK_START,
   buildEvidenceBlock,
   buildImporters,
+  dynamicPrefixForPageFile,
+  routesFromSitemap,
+  selectDynamicPrefixes,
   classifyStatus,
   findChangedBands,
   replaceEvidenceBlock,
@@ -205,5 +208,42 @@ describe("routes reached through imports", () => {
       pages,
     );
     expect(routes).not.toContain("/admin");
+  });
+});
+
+describe("dynamic templates", () => {
+  it("finds the URL prefix of a single [param] template", () => {
+    expect(dynamicPrefixForPageFile("src/pages/cities/[slug].astro")).toBe(
+      "/cities/",
+    );
+    expect(dynamicPrefixForPageFile("src/pages/[slug].astro")).toBe("/");
+    expect(dynamicPrefixForPageFile("src/pages/api/go/[slug].ts")).toBeNull();
+    expect(dynamicPrefixForPageFile("src/pages/tickets.astro")).toBeNull();
+  });
+  it("picks a template when a component it imports changes", () => {
+    const sources = {
+      "src/pages/cities/[slug].astro":
+        'import Hero from "@/components/CityHero.astro";',
+      "src/components/CityHero.astro": "",
+    };
+    expect(
+      selectDynamicPrefixes(
+        ["src/components/CityHero.astro"],
+        buildImporters(sources),
+        Object.keys(sources),
+      ),
+    ).toEqual(["/cities/"]);
+  });
+  it("expands a prefix to every concrete route in the sitemap", () => {
+    const xml = `<urlset>
+      <url><loc>https://x.test/cities/austin/</loc></url>
+      <url><loc>https://x.test/cities/chicago</loc></url>
+      <url><loc>https://x.test/cities/austin/deep</loc></url>
+      <url><loc>https://x.test/events/nyc</loc></url>
+    </urlset>`;
+    expect(routesFromSitemap(xml, ["/cities/"]).sort()).toEqual([
+      "/cities/austin",
+      "/cities/chicago",
+    ]);
   });
 });

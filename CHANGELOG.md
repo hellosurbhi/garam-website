@@ -1,5 +1,12 @@
 # Changelog
 
+## fix(admin): every applicant is visible, drafts stop burying them, and "New" means complete (2026-11-12)
+
+- The admin loaded only the newest 50 records behind a small unstyled "Load more" button, so with unfinished drafts at the top most real applicants looked missing. It now loads the whole roster (a few hundred records) with no button. Nothing was deleted: a live count showed 147 active, 15 participated and 16 soft-deleted.
+- Draft is now the last section and starts collapsed, so New applicants show first.
+- The server finalize step now keeps a draft as Draft unless name, a valid email, phone, Instagram and the terms agreement are present. It still never rejects the applicant. Previously any finalize became New, so a card with no email or Instagram could look submitted.
+- Phone is now required on the apply form (label, required attribute and field check), matching the server gate. The smoke and canary specs fill it in.
+- Tests: incomplete finalizes for each missing field stay Draft, a complete one becomes New, and a draft completed later is promoted. Existing finalize tests now use complete applications.
 ## fix: security alerts, monitor import crash and PostHog noise (2026-12-14)
 
 - Upgraded css-what to 8.1 (override, since svgo still asks for 7) and @lhci/cli to 0.17, which drops the old rimraf and glob 7 chain. npm audit now reports 0 vulnerabilities, closing the 4 open Dependabot alerts.

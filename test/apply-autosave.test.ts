@@ -392,6 +392,69 @@ describe("AutosaveController: finalize", () => {
     expect(err.message).toBe("save_draft: HTTP 500: Database unavailable");
   });
 
+  const incompleteReply = (call: Call) =>
+    call.body.finalize
+      ? new Response(
+          JSON.stringify({
+            ok: false,
+            error: "incomplete",
+            status: "Draft",
+            incomplete: ["phone", "termsAgreed"],
+          }),
+          { status: 422 },
+        )
+      : ok();
+
+  it("an incomplete finalize (422) is an error naming what is missing: the draft and token are kept, no retry loop", async () => {
+    const { calls, fetchImpl } = harness(incompleteReply);
+    const c = new AutosaveController({ fetchImpl });
+    c.setField("name", "A");
+    const result = c.finalize().catch((e: unknown) => e);
+    await vi.advanceTimersByTimeAsync(10);
+    const err = await result;
+    expect(err).toBeInstanceOf(ApplyRequestError);
+    expect((err as ApplyRequestError).stage).toBe("finalize");
+    expect((err as ApplyRequestError).detail).toContain("phone");
+    expect((err as ApplyRequestError).detail).toContain("termsAgreed");
+    // The answer is final, so waiting and resending would only delay the message.
+    expect(calls.filter((x) => x.body.finalize)).toHaveLength(1);
+    expect(c.hasDraft).toBe(true);
+    expect(window.localStorage.getItem("apply-draft-v2")).not.toBeNull();
+  });
+
+  it("an incomplete finalize keeps the token the server issued, so the next send updates that draft", async () => {
+    const { calls, fetchImpl } = harness((call) =>
+      call.body.finalize
+        ? new Response(
+            JSON.stringify({
+              ok: false,
+              error: "incomplete",
+              status: "Draft",
+              incomplete: ["phone"],
+              token: "tok-from-422",
+              draftId: "draft-1",
+            }),
+            { status: 422 },
+          )
+        : // No token here: only the 422 may supply it.
+          new Response(
+            JSON.stringify({ ok: true, draftId: "draft-1", maxRev: 1 }),
+            { status: 200 },
+          ),
+    );
+    const c = new AutosaveController({ fetchImpl });
+    c.setField("name", "A");
+    const first = c.finalize().catch((e: unknown) => e);
+    await vi.advanceTimersByTimeAsync(10);
+    await first;
+    const second = c.finalize().catch((e: unknown) => e);
+    await vi.advanceTimersByTimeAsync(10);
+    await second;
+    // Before the fix the 422 threw before the token was adopted, so this
+    // second request carried no token and the server made a duplicate draft.
+    expect(calls[calls.length - 1].body.token).toBe("tok-from-422");
+  });
+
   it("a failed finalize leaves the fields queued so nothing is lost", async () => {
     const { fetchImpl } = harness(
       () => new Response(JSON.stringify({ error: "x" }), { status: 500 }),

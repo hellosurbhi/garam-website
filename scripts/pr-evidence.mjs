@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 
 export const BLOCK_START = "<!-- pr-evidence:start -->";
 export const BLOCK_END = "<!-- pr-evidence:end -->";
+const CONCURRENCY = 6;
 const ALWAYS_ROUTES = ["/", "/tickets"];
 export const BASELINE_URL = "https://garammasaladating.com";
 // WHY: these differ between two captures for reasons that are not the PR.
@@ -494,80 +495,98 @@ async function shoot({
   try {
     // A blank page is only used as a canvas to compare and crop PNGs, so no
     // image library is added to the project.
-    const canvasPage = await (await browser.newContext()).newPage();
-    for (const viewport of VIEWPORTS) {
-      for (const route of routes) {
-        // WHY the bypass header + set-cookie on the preview only: previews are
-        // behind Vercel Deployment Protection (they share production secrets),
-        // so a bare request is redirected to the Vercel login page. The live
-        // site is public and must not receive the secret.
-        const afterShot = await capture(browser, viewport, previewUrl, route, {
-          "x-vercel-protection-bypass": bypass,
-          "x-vercel-set-bypass-cookie": "true",
-        });
-        const beforeShot = await capture(
-          browser,
-          viewport,
-          BASELINE_URL,
-          route,
-          {},
-        );
-        // A page that exists on only one side is a new or removed page. Record
-        // it and keep going so the other routes still publish.
-        const lone = afterShot.missing
-          ? beforeShot
-          : beforeShot.missing
-            ? afterShot
-            : null;
-        // WHY throw: a page this PR changed that answers 404 on both sides is
-        // a broken page or a wrong route mapping, and skipping it would hide that.
-        if (afterShot.missing && beforeShot.missing) {
-          throw new Error(
-            `${route} answered 404 on the preview and on the live site`,
-          );
+    // WHY a worker pool: a shared change (copy.ts, a layout) reaches about 300
+    // pages, two screen sizes, two sites each. One at a time that outlasted the
+    // 90 minute job. Every page is still captured; only the waiting overlaps.
+    // Each worker owns a canvas page because compare and crop share page state.
+    const tasks = VIEWPORTS.flatMap((viewport) =>
+      routes.map((route) => ({ viewport, route })),
+    );
+    const slots = new Array(tasks.length);
+    let next = 0;
+    let failure = null;
+    const worker = async () => {
+      const canvasPage = await (await browser.newContext()).newPage();
+      while (failure === null && next < tasks.length) {
+        const index = next++;
+        const { viewport, route } = tasks[index];
+        try {
+          slots[index] = await shootOne(canvasPage, viewport, route);
+        } catch (error) {
+          failure ??= error;
         }
-        if (lone) {
-          const state = beforeShot.missing ? "new" : "removed";
-          const side = state === "new" ? "after" : "before";
-          await writeFile(
-            path.join(outDir, shotFileName(route, viewport.name, state, side)),
-            Buffer.from(lone.png, "base64"),
-          );
-          results.push({ route, viewport: viewport.name, state, bands: [] });
-          continue;
-        }
-        const before = beforeShot.png;
-        const after = afterShot.png;
-        const rows = await compareInBrowser(canvasPage, before, after);
-        const { bands } = findChangedBands(rows);
-        for (const [i, band] of bands.entries()) {
-          for (const [side, data] of [
-            ["before", before],
-            ["after", after],
-          ]) {
-            const png = await cropInBrowser(
-              canvasPage,
-              data,
-              band.top,
-              band.bottom,
-            );
-            await writeFile(
-              path.join(
-                outDir,
-                shotFileName(route, viewport.name, i + 1, side),
-              ),
-              Buffer.from(png, "base64"),
-            );
-          }
-        }
-        results.push({
-          route,
-          viewport: viewport.name,
-          state: "changed",
-          bands,
-        });
       }
-    }
+    };
+    // WHY the bypass header + set-cookie on the preview only: previews are
+    // behind Vercel Deployment Protection (they share production secrets),
+    // so a bare request is redirected to the Vercel login page. The live
+    // site is public and must not receive the secret.
+    const shootOne = async (canvasPage, viewport, route) => {
+      const afterShot = await capture(browser, viewport, previewUrl, route, {
+        "x-vercel-protection-bypass": bypass,
+        "x-vercel-set-bypass-cookie": "true",
+      });
+      const beforeShot = await capture(
+        browser,
+        viewport,
+        BASELINE_URL,
+        route,
+        {},
+      );
+      // A page that exists on only one side is a new or removed page. Record
+      // it and keep going so the other routes still publish.
+      const lone = afterShot.missing
+        ? beforeShot
+        : beforeShot.missing
+          ? afterShot
+          : null;
+      // WHY throw: a page this PR changed that answers 404 on both sides is
+      // a broken page or a wrong route mapping, and skipping it would hide that.
+      if (afterShot.missing && beforeShot.missing) {
+        throw new Error(
+          `${route} answered 404 on the preview and on the live site`,
+        );
+      }
+      if (lone) {
+        const state = beforeShot.missing ? "new" : "removed";
+        const side = state === "new" ? "after" : "before";
+        await writeFile(
+          path.join(outDir, shotFileName(route, viewport.name, state, side)),
+          Buffer.from(lone.png, "base64"),
+        );
+        return { route, viewport: viewport.name, state, bands: [] };
+      }
+      const before = beforeShot.png;
+      const after = afterShot.png;
+      const rows = await compareInBrowser(canvasPage, before, after);
+      const { bands } = findChangedBands(rows);
+      for (const [i, band] of bands.entries()) {
+        for (const [side, data] of [
+          ["before", before],
+          ["after", after],
+        ]) {
+          const png = await cropInBrowser(
+            canvasPage,
+            data,
+            band.top,
+            band.bottom,
+          );
+          await writeFile(
+            path.join(outDir, shotFileName(route, viewport.name, i + 1, side)),
+            Buffer.from(png, "base64"),
+          );
+        }
+      }
+      return {
+        route,
+        viewport: viewport.name,
+        state: "changed",
+        bands,
+      };
+    };
+    await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+    if (failure !== null) throw failure;
+    results.push(...slots);
   } finally {
     await browser.close();
   }

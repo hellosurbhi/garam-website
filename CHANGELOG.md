@@ -1,5 +1,13 @@
 # Changelog
 
+## fix: security alerts, monitor import crash and PostHog noise (2026-12-14)
+
+- Upgraded css-what to 8.1 (override, since svgo still asks for 7) and @lhci/cli to 0.17, which drops the old rimraf and glob 7 chain. npm audit now reports 0 vulnerabilities, closing the 4 open Dependabot alerts.
+- The synthetic monitor's ticket checks imported the removed getTicketPageUpcoming and crashed on load, keeping the signup and redirect incidents open. They now import getPurchasableUpcoming.
+- PostHog "Loading chunk failed" and ".findLast is not a function" errors now classify as third party noise like the other injected-browser signatures.
+- A test now requires every Notify Me trigger to be a native button, so keyboard users can always open the signup.
+- Issues 427, 430 and 431 were already fixed on main (trailing-slash sitemap match, aborted waitlist refresh keeping the cached ranking, runtime smoke fixture errors outside the retry loop).
+
 ## fix(monitor): the notification repair test sends once per incident, and failures name their channel (2026-12-14)
 
 - The "Weekly monitoring notification test" email arrived on every push and every scheduled run, not weekly. A monitoring incident (issue 420, open since Nov 16) turned on a repair test for every run, and the test's own site heartbeat used a fixed message that the site deduplicates for an hour. The second test inside the hour counted as a failure, which kept the incident open, which triggered another test.

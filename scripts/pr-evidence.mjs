@@ -357,9 +357,18 @@ async function captureOnce(browser, viewport, url, route, headers) {
         headers,
         maxRedirects: 0,
       });
-      if (bypass.status() >= 300 && bypass.status() < 400) {
+      // WHY same-origin redirects pass: with x-vercel-set-bypass-cookie Vercel
+      // answers 307 back to the same address and sets the cookie on that
+      // response (seen on the first real preview run). Only a redirect to
+      // another host, such as the Vercel login page, means the secret failed.
+      const location = bypass.headers().location;
+      const leavesPreview =
+        bypass.status() >= 300 &&
+        bypass.status() < 400 &&
+        new URL(location ?? "/", origin).origin !== origin;
+      if (leavesPreview || bypass.status() >= 400) {
         throw new Error(
-          `${origin}/ redirected to ${bypass.headers().location ?? "another page"}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
+          `${origin}/ answered ${bypass.status()}${location ? ` and redirected to ${location}` : ""}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
         );
       }
     }

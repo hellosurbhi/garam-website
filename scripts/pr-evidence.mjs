@@ -199,17 +199,24 @@ export function buildEvidenceBlock({ previewUrl, imageBase, results, sha }) {
     "",
     `**[Open the live preview](${previewUrl})** (sign in to Vercel if asked)`,
     "",
-    `Only the areas that differ from the live site, at commit \`${sha.slice(0, 7)}\`. Left is live now, right is this PR.`,
-    "",
   ];
   const routes = [...new Set(results.map((r) => r.route))];
-  for (const route of routes) {
+  const changedRoutes = routes.filter((route) =>
+    results.some(
+      (r) => r.route === route && (r.state !== "changed" || r.bands.length > 0),
+    ),
+  );
+  // WHY only changed pages are listed: a shared change is checked on hundreds
+  // of pages, and a heading for every unchanged one buried the real changes.
+  lines.push(
+    changedRoutes.length === 0
+      ? `Checked ${routes.length} pages at commit \`${sha.slice(0, 7)}\`: no visible change on any of them.`
+      : `Checked ${routes.length} pages at commit \`${sha.slice(0, 7)}\`: ${changedRoutes.length} changed. Only the changed areas are shown. Left is live now, right is this PR.`,
+    "",
+  );
+  for (const route of changedRoutes) {
     const shots = results.filter((r) => r.route === route);
     lines.push(`### \`${route}\``, "");
-    if (shots.every((r) => r.state === "changed" && r.bands.length === 0)) {
-      lines.push("No visible change.", "");
-      continue;
-    }
     for (const { viewport, bands, state } of shots) {
       if (state === "new" || state === "removed") {
         const side = state === "new" ? "after" : "before";
@@ -406,6 +413,21 @@ async function captureOnce(browser, viewport, url, route, headers) {
     await page.addStyleTag({
       content: `${HIDDEN_SELECTORS} { display: none !important; }`,
     });
+    // WHY scroll the whole page first: a full-page screenshot never scrolls, so
+    // sections that reveal on scroll stay blurred or blank and CSS background
+    // photos further down never start loading (the sponsorship stats section
+    // showed an unloaded background on the PR side). Scrolling top to bottom
+    // triggers both, the same on each side, then we wait for the network.
+    await page.evaluate(async () => {
+      const step = Math.max(200, Math.floor(window.innerHeight / 2));
+      for (let y = 0; y < document.body.scrollHeight; y += step) {
+        window.scrollTo(0, y);
+        await new Promise((resolve) => setTimeout(resolve, 120));
+      }
+      window.scrollTo(0, 0);
+    });
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(500);
     // WHY eager images: full-page screenshots do not scroll, so lazy images
     // below the fold stay blank and look like differences or hide real ones.
     await page.evaluate(async () => {

@@ -102,8 +102,10 @@ describe("evidence block", () => {
     expect(block).toContain(`/${shotFileName("/", "mobile", 1, "after")}`);
   });
 
-  it("says so when a route has no visible change and shows no images for it", () => {
-    expect(block).toContain("### `/faq`\n\nNo visible change.");
+  it("lists only changed pages and counts the rest in one line", () => {
+    expect(block).not.toContain("### `/faq`");
+    expect(block).toContain("pages at commit");
+    expect(block).not.toContain("No visible change.");
     expect(block).not.toContain("faq-mobile");
     expect(block).not.toContain("home-desktop");
   });

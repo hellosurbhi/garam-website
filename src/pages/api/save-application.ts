@@ -291,7 +291,15 @@ export const POST: APIRoute = async ({ request }) => {
         {
           ok: false,
           error: "incomplete",
+          // WHY detail: a tab opened before this deploy shows `detail ?? error`
+          // and ignores `incomplete`, so without a sentence naming the gaps
+          // the applicant saw only "incomplete" and retrying could not help.
+          detail: `Please answer these required questions: ${incomplete.join(", ")}. Reload the page if you do not see them.`,
           draftId,
+          // WHY the token: this draft was just created and saved. Leaving the
+          // token out meant the caller could not update it and the next
+          // request made a duplicate draft.
+          ...(issueToken ? { token: issueDraftToken(draftId) } : {}),
           rev,
           maxRev: Math.max(storedMaxRev, rev),
           status,

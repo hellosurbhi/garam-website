@@ -422,6 +422,39 @@ describe("AutosaveController: finalize", () => {
     expect(window.localStorage.getItem("apply-draft-v2")).not.toBeNull();
   });
 
+  it("an incomplete finalize keeps the token the server issued, so the next send updates that draft", async () => {
+    const { calls, fetchImpl } = harness((call) =>
+      call.body.finalize
+        ? new Response(
+            JSON.stringify({
+              ok: false,
+              error: "incomplete",
+              status: "Draft",
+              incomplete: ["phone"],
+              token: "tok-from-422",
+              draftId: "draft-1",
+            }),
+            { status: 422 },
+          )
+        : // No token here: only the 422 may supply it.
+          new Response(
+            JSON.stringify({ ok: true, draftId: "draft-1", maxRev: 1 }),
+            { status: 200 },
+          ),
+    );
+    const c = new AutosaveController({ fetchImpl });
+    c.setField("name", "A");
+    const first = c.finalize().catch((e: unknown) => e);
+    await vi.advanceTimersByTimeAsync(10);
+    await first;
+    const second = c.finalize().catch((e: unknown) => e);
+    await vi.advanceTimersByTimeAsync(10);
+    await second;
+    // Before the fix the 422 threw before the token was adopted, so this
+    // second request carried no token and the server made a duplicate draft.
+    expect(calls[calls.length - 1].body.token).toBe("tok-from-422");
+  });
+
   it("a failed finalize leaves the fields queued so nothing is lost", async () => {
     const { fetchImpl } = harness(
       () => new Response(JSON.stringify({ error: "x" }), { status: 500 }),

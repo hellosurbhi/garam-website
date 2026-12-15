@@ -48,6 +48,28 @@ describe("InfiniteGrid", () => {
     expect(screen.getAllByTestId("row")).toHaveLength(60);
   });
 
+  it("keeps loading while the sentinel stays on screen (a tall monitor)", () => {
+    // A real observer reports its initial state when it starts watching. This
+    // one reports "visible" every time, so the list only fills if a fresh
+    // observer is created after each batch; without `count` in the hook's
+    // effect dependencies it would stop after the second batch.
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        private readonly cb: ObserverCallback;
+        constructor(cb: ObserverCallback) {
+          this.cb = cb;
+        }
+        observe() {
+          this.cb([{ isIntersecting: true }]);
+        }
+        disconnect() {}
+      },
+    );
+    render(<InfiniteGrid items={rows(100)} renderItem={renderRow} />);
+    expect(screen.getAllByTestId("row")).toHaveLength(100);
+  });
+
   it("does not load more while the sentinel is off screen", () => {
     stubObserver();
     render(<InfiniteGrid items={rows(60)} renderItem={renderRow} />);

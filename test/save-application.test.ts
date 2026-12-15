@@ -430,6 +430,29 @@ describe("save-application: finalize completeness gate", () => {
     expect(mocks.sendMail).not.toHaveBeenCalled();
   });
 
+  it("a first-ever finalize with a missing answer saves the draft, hands back its token and names the gap in detail", async () => {
+    const res = await post({
+      rev: 1,
+      fields: { ...complete, phone: "" },
+      finalize: true,
+    });
+    const done = await json(res);
+    expect(res.status).toBe(422);
+    // The token lets the caller update this same draft instead of creating a
+    // second one; detail is what a tab opened before this deploy displays.
+    expect(typeof done.token).toBe("string");
+    expect(done.detail).toContain("phone");
+    expect(stored(done.draftId as string)?.status).toBe("Draft");
+    const again = await json(
+      await post({
+        token: done.token,
+        rev: 2,
+        fields: { phone: "5551230100" },
+      }),
+    );
+    expect(again.draftId).toBe(done.draftId);
+  });
+
   it("a complete finalize becomes New with nothing missing", async () => {
     const first = await json(await post({ rev: 1, fields: complete }));
     const done = await json(

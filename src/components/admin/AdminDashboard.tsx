@@ -27,6 +27,7 @@ import { adminSelectStyles } from "@/utils/reactSelectStyles";
 import Skeleton from "../ui/Skeleton";
 import ApplicantCard from "./ApplicantCard";
 import ApplicantModal from "./ApplicantModal";
+import { InfiniteGrid } from "./InfiniteGrid";
 import AnalyticsDashboard from "./AnalyticsDashboard";
 import ContestantFunnel from "./ContestantFunnel";
 import TaskInbox from "./TaskInbox";
@@ -103,8 +104,9 @@ function StatusSection({
           {apps.length === 0 ? (
             <p className={styles.emptySection}>No applications</p>
           ) : (
-            <div className={styles.grid}>
-              {apps.map((app) => (
+            <InfiniteGrid
+              items={apps}
+              renderItem={(app) => (
                 <ApplicantCard
                   key={app.id}
                   app={app}
@@ -117,8 +119,8 @@ function StatusSection({
                   }
                   actionsDisabled={pendingAction !== null}
                 />
-              ))}
-            </div>
+              )}
+            />
           )}
         </div>
       )}
@@ -673,15 +675,17 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                   </button>
 
                   {participatedOpen && (
-                    <div id="participated-apps-list" className={styles.grid}>
-                      {participatedApps.map((app) => (
+                    <InfiniteGrid
+                      id="participated-apps-list"
+                      items={participatedApps}
+                      renderItem={(app) => (
                         <ApplicantCard
                           key={app.id}
                           app={app}
                           onClick={() => setSelectedApp(app)}
                         />
-                      ))}
-                    </div>
+                      )}
+                    />
                   )}
                 </div>
               )}
@@ -703,8 +707,10 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                   </button>
 
                   {deletedOpen && (
-                    <div id="deleted-apps-list" className={styles.grid}>
-                      {deletedApps.map((app) => (
+                    <InfiniteGrid
+                      id="deleted-apps-list"
+                      items={deletedApps}
+                      renderItem={(app) => (
                         <ApplicantCard
                           key={app.id}
                           app={app}
@@ -718,8 +724,8 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                           }
                           actionsDisabled={pendingAction !== null}
                         />
-                      ))}
-                    </div>
+                      )}
+                    />
                   )}
                 </div>
               )}

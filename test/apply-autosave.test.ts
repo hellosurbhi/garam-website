@@ -422,24 +422,6 @@ describe("AutosaveController: finalize", () => {
     expect(window.localStorage.getItem("apply-draft-v2")).not.toBeNull();
   });
 
-  it("compatibility: the pre-deploy client logic rejects the 422 and keeps its token", () => {
-    // origin/main src/lib/applyAutosave.ts:383 throws for `!res.ok ||
-    // data.ok !== true`, before markFinalized (line 434) can run, and only
-    // lines 356 (401 invalid_token) and 374 (409 finalized) clear the token.
-    // Reproduced here with the exact condition, since that module is gone.
-    const res = { ok: false, status: 422 };
-    const data = { ok: false, error: "incomplete" } as {
-      ok?: boolean;
-      error?: string;
-    };
-    const clearsToken =
-      (res.status === 401 && data.error === "invalid_token") ||
-      (res.status === 409 && data.error === "finalized");
-    const rejected = !res.ok || data.ok !== true;
-    expect(clearsToken).toBe(false);
-    expect(rejected).toBe(true);
-  });
-
   it("a failed finalize leaves the fields queued so nothing is lost", async () => {
     const { fetchImpl } = harness(
       () => new Response(JSON.stringify({ error: "x" }), { status: 500 }),

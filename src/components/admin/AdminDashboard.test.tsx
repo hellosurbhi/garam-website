@@ -109,6 +109,11 @@ describe("AdminDashboard", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    // WHY reset these two: clearAllMocks keeps custom implementations, so the
+    // fake Firestore the "60 applications" test installs on getDocs and limit
+    // would leak into every test that runs after it.
+    mockGetDocs.mockReset();
+    vi.mocked(limit).mockReset();
     mockUpdateDoc.mockResolvedValue(undefined);
   });
 

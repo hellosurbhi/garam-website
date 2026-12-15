@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -32,14 +33,67 @@ export function routeForPageFile(file) {
   return `/${segments.join("/")}`;
 }
 
-/** Routes to screenshot: the two money pages always, plus every static page the PR changed. */
-export function selectRoutes(changedFiles) {
+/**
+ * Routes to screenshot: the two money pages always, every static page the PR
+ * changed, and every static page that imports (directly or through other
+ * files) something the PR changed. `importers` maps a file to the files that
+ * import it; `allPages` is every static page file, used when a public asset
+ * changes because nothing imports those.
+ */
+export function selectRoutes(
+  changedFiles,
+  importers = new Map(),
+  allPages = [],
+) {
   const routes = new Set(ALWAYS_ROUTES);
-  for (const file of changedFiles) {
+  const seen = new Set();
+  const queue = [...changedFiles];
+  while (queue.length > 0) {
+    const file = queue.pop();
+    if (seen.has(file)) continue;
+    seen.add(file);
     const route = routeForPageFile(file);
     if (route) routes.add(route);
+    for (const parent of importers.get(file) ?? []) queue.push(parent);
+    if (file.startsWith("public/")) {
+      for (const page of allPages) queue.push(page);
+    }
   }
   return [...routes];
+}
+
+const IMPORT_PATTERN = /(?:from|import)\s*\(?\s*["']([^"']+)["']/g;
+
+/** Resolve an import specifier written in `fromFile` to a repo path, or null for packages. */
+export function resolveImport(fromFile, specifier, existing) {
+  let base;
+  if (specifier.startsWith("@/")) base = `src/${specifier.slice(2)}`;
+  else if (specifier.startsWith(".")) {
+    base = path.posix.normalize(
+      path.posix.join(path.posix.dirname(fromFile), specifier),
+    );
+  } else return null;
+  const candidates = [
+    base,
+    ...[".ts", ".tsx", ".astro", ".css", ".js", ".mjs"].map((e) => base + e),
+    ...["index.ts", "index.tsx", "index.astro"].map((e) => `${base}/${e}`),
+  ];
+  return candidates.find((c) => existing.has(c)) ?? null;
+}
+
+/** Build file -> importing files from the contents of every source file. */
+export function buildImporters(sources) {
+  const existing = new Set(Object.keys(sources));
+  const importers = new Map();
+  for (const [file, text] of Object.entries(sources)) {
+    for (const match of text.matchAll(IMPORT_PATTERN)) {
+      const target = resolveImport(file, match[1], existing);
+      if (!target) continue;
+      if (!importers.has(target)) importers.set(target, new Set());
+      importers.get(target).add(file);
+    }
+  }
+  return importers;
 }
 
 export function shotFileName(route, viewport, band, side) {
@@ -248,7 +302,10 @@ async function capture(browser, viewport, url, route, headers) {
       );
     }
     const status = response?.status() ?? 0;
-    const kind = classifyStatus(status);
+    // WHY: the 404 page itself answers 404 by design, so that status is the
+    // expected result for it, not a missing page.
+    const kind =
+      route === "/404" && status === 404 ? "ok" : classifyStatus(status);
     if (kind === "missing") return { missing: true };
     if (kind === "error") {
       throw new Error(
@@ -408,7 +465,18 @@ async function main(command) {
   const changed = (await readFile(requireEnv("CHANGED_FILES_PATH"), "utf8"))
     .split("\n")
     .filter(Boolean);
-  const routes = selectRoutes(changed);
+  // WHY an import graph: a change to a shared component or stylesheet shows up
+  // on every page that uses it, not only on the two always-captured pages.
+  const tracked = execFileSync("git", ["ls-files", "src"], { encoding: "utf8" })
+    .split("\n")
+    .filter((f) => /\.(astro|tsx?|css|m?js)$/.test(f));
+  const sources = {};
+  for (const file of tracked) sources[file] = await readFile(file, "utf8");
+  const routes = selectRoutes(
+    changed,
+    buildImporters(sources),
+    tracked.filter((f) => routeForPageFile(f)),
+  );
   if (command === "shoot") {
     await shoot({
       previewUrl: requireEnv("PREVIEW_URL"),

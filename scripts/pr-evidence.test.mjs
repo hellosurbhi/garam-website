@@ -3,6 +3,7 @@ import {
   BLOCK_END,
   BLOCK_START,
   buildEvidenceBlock,
+  buildImporters,
   classifyStatus,
   findChangedBands,
   replaceEvidenceBlock,
@@ -163,5 +164,46 @@ describe("new and removed pages", () => {
       `/${shotFileName("/gone", "desktop", "removed", "before")}`,
     );
     expect(block).not.toContain("No visible change");
+  });
+});
+
+describe("routes reached through imports", () => {
+  const sources = {
+    "src/pages/apply.astro": 'import ApplyPage from "@/components/ApplyPage";',
+    "src/pages/faq.astro": 'import Layout from "../layouts/Base.astro";',
+    "src/components/ApplyPage.tsx":
+      'import styles from "./ApplyPage.module.css";',
+    "src/components/ApplyPage.module.css": "",
+    "src/layouts/Base.astro": 'import "@/index.css";',
+    "src/index.css": "",
+    "src/pages/admin/index.astro":
+      'import ApplyPage from "@/components/ApplyPage";',
+  };
+  const importers = buildImporters(sources);
+  const pages = Object.keys(sources).filter((f) => f.startsWith("src/pages/"));
+  it("maps a component stylesheet to the page that renders it", () => {
+    const routes = selectRoutes(
+      ["src/components/ApplyPage.module.css"],
+      importers,
+      pages,
+    );
+    expect(routes).toContain("/apply");
+    expect(routes).not.toContain("/faq");
+  });
+  it("maps a global stylesheet to every page through the layout", () => {
+    const routes = selectRoutes(["src/index.css"], importers, pages);
+    expect(routes).toEqual(expect.arrayContaining(["/faq"]));
+  });
+  it("sends every static page for a public asset", () => {
+    const routes = selectRoutes(["public/images/logo.svg"], importers, pages);
+    expect(routes).toEqual(expect.arrayContaining(["/apply", "/faq"]));
+  });
+  it("never screenshots the admin page", () => {
+    const routes = selectRoutes(
+      ["src/components/ApplyPage.tsx"],
+      importers,
+      pages,
+    );
+    expect(routes).not.toContain("/admin");
   });
 });

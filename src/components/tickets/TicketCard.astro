@@ -23,6 +23,8 @@ const isSoldOut = event.soldOut ?? false;
 // A dated show whose tickets are not out yet gets its own look so it does not
 // read as an undated waitlist city.
 const isSoon = Boolean(event.isoDate);
+// The badge already says "tickets soon", so a tagline that only repeats it is dropped.
+const showTagline = Boolean(tagline) && !/coming soon/i.test(tagline ?? "");
 
 // Countdown badge: only for dated upcoming shows within 21 days
 const daysUntil = event.isoDate
@@ -99,6 +101,7 @@ const notifyTrackingAttrs = {
       <div class="ticket-card__info">
         <span class="ticket-card__date">{event.date}</span>
         <span class="ticket-card__city">{cityLabel}</span>
+        <span class="ticket-card__soon-badge">{PAGES.tickets.soonBadge}</span>
         <span class="ticket-card__tagline">On sale {onSaleLabel}</span>
       </div>
       <span class="ticket-card__cta ticket-card__cta--notify">
@@ -271,10 +274,10 @@ const notifyTrackingAttrs = {
     <div class="ticket-card__info">
       <span class="ticket-card__date ticket-card__date--tba">{event.date}</span>
       <span class="ticket-card__city ticket-card__city--tba">{cityLabel}</span>
-      {tagline && <span class="ticket-card__tagline">{tagline}</span>}
-      {isSoon && !tagline && (
+      {isSoon && (
         <span class="ticket-card__soon-badge">{PAGES.tickets.soonBadge}</span>
       )}
+      {showTagline && <span class="ticket-card__tagline">{tagline}</span>}
     </div>
     <span class="ticket-card__cta ticket-card__cta--notify">
       Notify Me

@@ -4,6 +4,7 @@ import { buildTicketUrl } from "@/utils/eventUrl";
 import { formatEventLocation } from "@/utils/eventCity";
 import { formatOnSaleDate } from "@/utils/eventDate";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
+import { PAGES } from "@/data/copy";
 
 interface Props {
   event: EventEntry;
@@ -19,6 +20,9 @@ const isPresale =
   Boolean(event.onSaleAt) && new Date(event.onSaleAt!) > new Date();
 const isLive = !!event.url && event.url !== "#";
 const isSoldOut = event.soldOut ?? false;
+// A dated show whose tickets are not out yet gets its own look so it does not
+// read as an undated waitlist city.
+const isSoon = Boolean(event.isoDate);
 
 // Countdown badge: only for dated upcoming shows within 21 days
 const daysUntil = event.isoDate
@@ -252,7 +256,7 @@ const notifyTrackingAttrs = {
 {!isPresale && !isLive && (
   <button
     type="button"
-    class="ticket-card ticket-card--tba"
+    class={`ticket-card ticket-card--tba${isSoon ? " ticket-card--soon" : ""}`}
     style={`--stagger-delay: ${staggerDelay}`}
     data-notify-city={cityLabel}
     data-notify-city-slug={event.citySlug}
@@ -268,6 +272,9 @@ const notifyTrackingAttrs = {
       <span class="ticket-card__date ticket-card__date--tba">{event.date}</span>
       <span class="ticket-card__city ticket-card__city--tba">{cityLabel}</span>
       {tagline && <span class="ticket-card__tagline">{tagline}</span>}
+      {isSoon && !tagline && (
+        <span class="ticket-card__soon-badge">{PAGES.tickets.soonBadge}</span>
+      )}
     </div>
     <span class="ticket-card__cta ticket-card__cta--notify">
       Notify Me
@@ -343,6 +350,36 @@ const notifyTrackingAttrs = {
   .ticket-card--tba:hover {
     border-color: rgba(var(--brand-red-rgb), 0.3);
     background: rgba(var(--brand-red-rgb), 0.02);
+  }
+
+  .ticket-card--soon {
+    border-color: rgba(var(--brand-red-rgb), 0.25);
+    background: var(--cream-warm);
+  }
+
+  .ticket-card--soon:hover {
+    border-color: rgba(var(--brand-red-rgb), 0.5);
+    background: var(--cream-warm);
+  }
+
+  .ticket-card--soon .ticket-card__date--tba {
+    color: var(--brand-red-dark);
+  }
+
+  .ticket-card--soon .ticket-card__city--tba {
+    color: var(--charcoal);
+  }
+
+  .ticket-card__soon-badge {
+    align-self: flex-start;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--charcoal);
+    background: var(--electric-yellow);
+    padding: 2px 8px;
+    border-radius: 999px;
   }
 
   .ticket-card__info {
@@ -429,6 +466,24 @@ const notifyTrackingAttrs = {
     background: rgba(var(--brand-red-rgb), 0.08);
     border-color: rgba(var(--brand-red-rgb), 0.35);
     color: var(--brand-red);
+  }
+
+  .ticket-card--soon .ticket-card__cta--notify {
+    min-height: var(--touch-target);
+    font-size: 16px;
+    color: var(--brand-red-dark);
+    background: white;
+    border-color: rgba(var(--brand-red-rgb), 0.5);
+  }
+
+  .ticket-card--soon:hover .ticket-card__cta--notify {
+    background: rgba(var(--brand-red-rgb), 0.08);
+    border-color: var(--brand-red-dark);
+    color: var(--brand-red-dark);
+  }
+
+  .ticket-card--soon:active .ticket-card__cta--notify {
+    transform: scale(0.97);
   }
 
   .ticket-card__inner {

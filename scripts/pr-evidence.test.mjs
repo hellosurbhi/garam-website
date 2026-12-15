@@ -3,6 +3,8 @@ import {
   BLOCK_END,
   BLOCK_START,
   buildEvidenceBlock,
+  classifyStatus,
+  headersForRequest,
   findChangedBands,
   replaceEvidenceBlock,
   routeForPageFile,
@@ -76,10 +78,15 @@ describe("evidence block", () => {
     previewUrl: "https://preview.example.vercel.app",
     imageBase: "https://raw.example/pr-1/abc1234",
     results: [
-      { route: "/", viewport: "mobile", bands: [changedBand] },
-      { route: "/", viewport: "desktop", bands: [] },
-      { route: "/faq", viewport: "mobile", bands: [] },
-      { route: "/faq", viewport: "desktop", bands: [] },
+      {
+        route: "/",
+        viewport: "mobile",
+        state: "changed",
+        bands: [changedBand],
+      },
+      { route: "/", viewport: "desktop", state: "changed", bands: [] },
+      { route: "/faq", viewport: "mobile", state: "changed", bands: [] },
+      { route: "/faq", viewport: "desktop", state: "changed", bands: [] },
     ],
     sha: "abc1234def",
   });
@@ -110,7 +117,9 @@ describe("evidence block", () => {
     const next = buildEvidenceBlock({
       previewUrl: "https://new.example",
       imageBase: "https://raw.example/pr-1/fff0000",
-      results: [{ route: "/", viewport: "mobile", bands: [] }],
+      results: [
+        { route: "/", viewport: "mobile", state: "changed", bands: [] },
+      ],
       sha: "fff0000aaa",
     });
     const second = replaceEvidenceBlock(`${first}\nTrailing text`, next);
@@ -122,5 +131,71 @@ describe("evidence block", () => {
 
   it("handles an empty or missing body", () => {
     expect(replaceEvidenceBlock(null, block)).toContain(BLOCK_START);
+  });
+});
+
+describe("headersForRequest", () => {
+  const origin = "https://preview.vercel.app";
+  const secret = { "x-vercel-protection-bypass": "s3cret" };
+  it("sends the bypass headers to the preview origin only", () => {
+    expect(headersForRequest(`${origin}/tickets`, origin, secret)).toEqual(
+      secret,
+    );
+    expect(
+      headersForRequest(
+        "https://www.googletagmanager.com/gtm.js",
+        origin,
+        secret,
+      ),
+    ).toEqual({});
+    expect(
+      headersForRequest(
+        "https://connect.facebook.net/fbevents.js",
+        origin,
+        secret,
+      ),
+    ).toEqual({});
+  });
+  it("does not treat a look-alike host as the preview", () => {
+    expect(
+      headersForRequest(
+        "https://preview.vercel.app.evil.test/",
+        origin,
+        secret,
+      ),
+    ).toEqual({});
+  });
+});
+
+describe("classifyStatus", () => {
+  it("separates a missing page from real failures", () => {
+    expect(classifyStatus(200)).toBe("ok");
+    expect(classifyStatus(404)).toBe("missing");
+    for (const status of [0, 401, 403, 500, 502]) {
+      expect(classifyStatus(status)).toBe("error");
+    }
+  });
+});
+
+describe("new and removed pages", () => {
+  const block = buildEvidenceBlock({
+    previewUrl: "https://p.example",
+    imageBase: "https://raw.example/pr-1/abc1234",
+    results: [
+      { route: "/new", viewport: "mobile", state: "new", bands: [] },
+      { route: "/gone", viewport: "desktop", state: "removed", bands: [] },
+    ],
+    sha: "abc1234def",
+  });
+  it("shows the lone image for each and says why", () => {
+    expect(block).toContain("new page, no live version to compare");
+    expect(block).toContain(
+      `/${shotFileName("/new", "mobile", "new", "after")}`,
+    );
+    expect(block).toContain("page removed by this PR");
+    expect(block).toContain(
+      `/${shotFileName("/gone", "desktop", "removed", "before")}`,
+    );
+    expect(block).not.toContain("No visible change");
   });
 });

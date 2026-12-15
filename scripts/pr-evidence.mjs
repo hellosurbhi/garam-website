@@ -72,6 +72,22 @@ export function findChangedBands(rowDiffs, options = {}) {
   return { bands };
 }
 
+/**
+ * Headers may only go to the origin they were meant for. Playwright's
+ * extraHTTPHeaders would also send the Vercel bypass secret to Google Tag
+ * Manager, Meta Pixel and every other third party the page loads.
+ */
+export function headersForRequest(requestUrl, allowedOrigin, extraHeaders) {
+  return new URL(requestUrl).origin === allowedOrigin ? extraHeaders : {};
+}
+
+/** A 404 means "this page does not exist on that side"; anything else non-OK is a real failure. */
+export function classifyStatus(status) {
+  if (status >= 200 && status < 300) return "ok";
+  if (status === 404) return "missing";
+  return "error";
+}
+
 const VIEWPORT_LABEL = { mobile: "Phone", desktop: "Desktop" };
 
 /** Render the markdown that lives between the evidence markers in the PR description. */
@@ -89,11 +105,21 @@ export function buildEvidenceBlock({ previewUrl, imageBase, results, sha }) {
   for (const route of routes) {
     const shots = results.filter((r) => r.route === route);
     lines.push(`### \`${route}\``, "");
-    if (shots.every((r) => r.bands.length === 0)) {
+    if (shots.every((r) => r.state === "changed" && r.bands.length === 0)) {
       lines.push("No visible change.", "");
       continue;
     }
-    for (const { viewport, bands } of shots) {
+    for (const { viewport, bands, state } of shots) {
+      if (state === "new" || state === "removed") {
+        const side = state === "new" ? "after" : "before";
+        lines.push(
+          `**${VIEWPORT_LABEL[viewport]}**: ${state === "new" ? "new page, no live version to compare" : "page removed by this PR, live version shown"}`,
+          "",
+          `![${side}](${imageBase}/${shotFileName(route, viewport, state, side)})`,
+          "",
+        );
+        continue;
+      }
       if (bands.length === 0) continue;
       lines.push(
         `**${VIEWPORT_LABEL[viewport]}**`,
@@ -199,22 +225,40 @@ async function capture(browser, viewport, url, route, headers) {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     reducedMotion: "reduce",
-    extraHTTPHeaders: headers,
   });
+  // WHY route-level headers instead of extraHTTPHeaders: see headersForRequest.
+  const origin = new URL(url).origin;
+  await context.route("**/*", (intercepted, request) =>
+    intercepted.continue({
+      headers: {
+        ...request.headers(),
+        ...headersForRequest(request.url(), origin, headers),
+      },
+    }),
+  );
   try {
     const page = await context.newPage();
     const response = await page.goto(new URL(route, url).href, {
       waitUntil: "networkidle",
     });
-    if (!response || !response.ok()) {
+    const status = response?.status() ?? 0;
+    const kind = classifyStatus(status);
+    if (kind === "missing") return { missing: true };
+    if (kind === "error") {
       throw new Error(
-        `${url}${route} answered ${response?.status() ?? "nothing"}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
+        `${origin}${route} answered ${status || "nothing"}${Object.keys(headers).length ? "; check VERCEL_AUTOMATION_BYPASS_SECRET" : ""}`,
       );
     }
     await page.addStyleTag({
       content: `${HIDDEN_SELECTORS} { display: none !important; }`,
     });
-    return (await page.screenshot({ fullPage: true })).toString("base64");
+    // WHY animations disabled: the ticket cards fade in with staggered delays,
+    // and a capture mid-fade reports a false difference.
+    const png = await page.screenshot({
+      fullPage: true,
+      animations: "disabled",
+    });
+    return { png: png.toString("base64") };
   } finally {
     await context.close();
   }
@@ -237,17 +281,43 @@ async function shoot({ previewUrl, bypass, routes, outDir }) {
         // behind Vercel Deployment Protection (they share production secrets),
         // so a bare request is redirected to the Vercel login page. The live
         // site is public and must not receive the secret.
-        const after = await capture(browser, viewport, previewUrl, route, {
+        const afterShot = await capture(browser, viewport, previewUrl, route, {
           "x-vercel-protection-bypass": bypass,
           "x-vercel-set-bypass-cookie": "true",
         });
-        const before = await capture(
+        const beforeShot = await capture(
           browser,
           viewport,
           BASELINE_URL,
           route,
           {},
         );
+        // A page that exists on only one side is a new or removed page. Record
+        // it and keep going so the other routes still publish.
+        const lone = afterShot.missing
+          ? beforeShot
+          : beforeShot.missing
+            ? afterShot
+            : null;
+        // WHY throw: a page this PR changed that answers 404 on both sides is
+        // a broken page or a wrong route mapping, and skipping it would hide that.
+        if (afterShot.missing && beforeShot.missing) {
+          throw new Error(
+            `${route} answered 404 on the preview and on the live site`,
+          );
+        }
+        if (lone) {
+          const state = beforeShot.missing ? "new" : "removed";
+          const side = state === "new" ? "after" : "before";
+          await writeFile(
+            path.join(outDir, shotFileName(route, viewport.name, state, side)),
+            Buffer.from(lone.png, "base64"),
+          );
+          results.push({ route, viewport: viewport.name, state, bands: [] });
+          continue;
+        }
+        const before = beforeShot.png;
+        const after = afterShot.png;
         const rows = await compareInBrowser(canvasPage, before, after);
         const { bands } = findChangedBands(rows);
         for (const [i, band] of bands.entries()) {
@@ -270,7 +340,12 @@ async function shoot({ previewUrl, bypass, routes, outDir }) {
             );
           }
         }
-        results.push({ route, viewport: viewport.name, bands });
+        results.push({
+          route,
+          viewport: viewport.name,
+          state: "changed",
+          bands,
+        });
       }
     }
   } finally {

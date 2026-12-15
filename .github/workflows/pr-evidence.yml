@@ -126,7 +126,13 @@ jobs:
             if [ "${#files[@]}" -eq 0 ]; then exit 0; fi
             cp "${files[@]}" "$dest/"
             git add "$dest"
-            git commit -q -m "screenshots for PR $PR_NUMBER at ${SHA:0:7}"
+            # WHY the diff check: a rerun after a failed description update
+            # copies identical PNGs, and a plain commit then exits 1 under set -e
+            # so the rerun never reached the push or the body step. The push
+            # still runs because an earlier push may have failed.
+            if ! git diff --cached --quiet; then
+              git commit -q -m "screenshots for PR $PR_NUMBER at ${SHA:0:7}"
+            fi
             if git -c "http.https://github.com/.extraheader=$auth" push -q origin pr-screenshots; then
               exit 0
             fi

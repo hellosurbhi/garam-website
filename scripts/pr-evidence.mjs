@@ -391,6 +391,7 @@ async function captureOnce(browser, viewport, url, route, headers) {
         `${origin}${route} sent the browser to ${landedOn}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
       );
     }
+    const status = response?.status() ?? 0;
     // WHY: the 404 page itself answers 404 by design, so that status is the
     // expected result for it, not a missing page.
     const kind =

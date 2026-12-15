@@ -3,6 +3,7 @@ import {
   BLOCK_END,
   BLOCK_START,
   buildEvidenceBlock,
+  findChangedBands,
   replaceEvidenceBlock,
   routeForPageFile,
   selectRoutes,
@@ -37,20 +38,68 @@ describe("selectRoutes", () => {
   });
 });
 
+describe("findChangedBands", () => {
+  const rows = (length, changed) =>
+    Array.from({ length }, (_, y) => (changed.includes(y) ? 10 : 0));
+
+  it("returns nothing when no row differs", () => {
+    expect(findChangedBands(rows(500, []))).toEqual({ bands: [], omitted: 0 });
+  });
+  it("ignores rows below the noise threshold", () => {
+    const noisy = Array.from({ length: 300 }, () => 1);
+    expect(findChangedBands(noisy).bands).toEqual([]);
+  });
+  it("merges nearby rows into one padded band", () => {
+    const { bands } = findChangedBands(rows(1000, [200, 201, 230]));
+    expect(bands).toEqual([{ top: 176, bottom: 255, truncated: false }]);
+  });
+  it("keeps distant changes as separate bands and clamps to the page", () => {
+    const { bands } = findChangedBands(rows(1000, [5, 600]));
+    expect(bands).toEqual([
+      { top: 0, bottom: 30, truncated: false },
+      { top: 576, bottom: 625, truncated: false },
+    ]);
+  });
+  it("caps band height and flags it as truncated", () => {
+    const all = Array.from({ length: 3000 }, () => 10);
+    const { bands } = findChangedBands(all);
+    expect(bands).toEqual([{ top: 0, bottom: 900, truncated: true }]);
+  });
+  it("caps the number of bands and reports the rest", () => {
+    const { bands, omitted } = findChangedBands(
+      rows(3000, [100, 400, 700, 1000, 1300]),
+    );
+    expect(bands).toHaveLength(3);
+    expect(omitted).toBe(2);
+  });
+});
+
 describe("evidence block", () => {
+  const changedBand = { top: 0, bottom: 100, truncated: false };
   const block = buildEvidenceBlock({
     previewUrl: "https://preview.example.vercel.app",
     imageBase: "https://raw.example/pr-1/abc1234",
-    routes: ["/", "/faq"],
+    results: [
+      { route: "/", viewport: "mobile", bands: [changedBand], omitted: 0 },
+      { route: "/", viewport: "desktop", bands: [], omitted: 0 },
+      { route: "/faq", viewport: "mobile", bands: [], omitted: 0 },
+      { route: "/faq", viewport: "desktop", bands: [], omitted: 0 },
+    ],
     sha: "abc1234def",
   });
 
-  it("puts the preview link first and one image pair per route", () => {
+  it("puts the preview link first and a before and after pair per changed band", () => {
     expect(block.startsWith(BLOCK_START)).toBe(true);
     expect(block.endsWith(BLOCK_END)).toBe(true);
     expect(block).toContain("(https://preview.example.vercel.app)");
-    expect(block).toContain(`/${shotFileName("/", "mobile")}`);
-    expect(block).toContain(`/${shotFileName("/faq", "desktop")}`);
+    expect(block).toContain(`/${shotFileName("/", "mobile", 1, "before")}`);
+    expect(block).toContain(`/${shotFileName("/", "mobile", 1, "after")}`);
+  });
+
+  it("says so when a route has no visible change and shows no images for it", () => {
+    expect(block).toContain("### `/faq`\n\nNo visible change.");
+    expect(block).not.toContain("faq-mobile");
+    expect(block).not.toContain("home-desktop");
   });
 
   it("appends when absent and keeps the hand-written body", () => {
@@ -65,7 +114,7 @@ describe("evidence block", () => {
     const next = buildEvidenceBlock({
       previewUrl: "https://new.example",
       imageBase: "https://raw.example/pr-1/fff0000",
-      routes: ["/"],
+      results: [{ route: "/", viewport: "mobile", bands: [], omitted: 0 }],
       sha: "fff0000aaa",
     });
     const second = replaceEvidenceBlock(`${first}\nTrailing text`, next);

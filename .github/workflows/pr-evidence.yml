@@ -119,7 +119,12 @@ jobs:
               git checkout -q --orphan pr-screenshots
             fi
             mkdir -p "$dest"
-            cp "$OUT_DIR"/*.png "$dest/"
+            # WHY nullglob: a PR with no visible change produces no images, and a
+            # plain glob would pass the literal pattern to cp and fail the job.
+            shopt -s nullglob
+            files=("$OUT_DIR"/*.png)
+            if [ "${#files[@]}" -eq 0 ]; then exit 0; fi
+            cp "${files[@]}" "$dest/"
             git add "$dest"
             git commit -q -m "screenshots for PR $PR_NUMBER at ${SHA:0:7}"
             if git -c "http.https://github.com/.extraheader=$auth" push -q origin pr-screenshots; then

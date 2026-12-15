@@ -477,6 +477,18 @@ describe("save-application: finalize completeness gate", () => {
     );
     expect(done.status).toBe("New");
   });
+
+  it("a status the admin already set is never overwritten by a later finalize", async () => {
+    const first = await json(await post({ rev: 1, fields: { ...complete } }));
+    // The admin moved this draft on before the applicant finished.
+    const doc = mocks.state.docs.get(`applications/${first.draftId}`);
+    if (doc) doc.fields.status = "Contacted";
+    const done = await json(
+      await post({ token: first.token, rev: 2, fields: {}, finalize: true }),
+    );
+    expect(done.status).toBe("Contacted");
+    expect(stored(first.draftId as string)?.status).toBe("Contacted");
+  });
 });
 
 describe("save-application: finalize", () => {

@@ -1,5 +1,11 @@
 # Changelog
 
+## feat(tickets): coming-soon show cards stand out, and every UI PR gets screenshots (2026-12-14)
+
+- Dated shows without tickets yet (Manhattan Jan 29 and the pre-sale cards) no longer look like undated waitlist cities. They get a red date, a full-strength city name, a "Tickets soon" badge and a red-outlined Notify Me button on the tickets page, and a yellow-outlined Notify Me on the home page. Undated waitlist cards stay muted.
+- Ticket card buttons now use 16px text and a 48px touch height.
+- New "PR screenshots" workflow: on any PR that changes pages, components, styles, data or public files, it waits for the Vercel preview, takes phone and desktop screenshots of the home page, the tickets page and any changed page, and writes them plus a clickable preview link into the PR description. Images live on the `pr-screenshots` branch. Needs the `VERCEL_AUTOMATION_BYPASS_SECRET` repo secret because previews sit behind Vercel login.
+
 ## fix: security alerts, monitor import crash and PostHog noise (2026-12-14)
 
 - Upgraded css-what to 8.1 (override, since svgo still asks for 7) and @lhci/cli to 0.17, which drops the old rimraf and glob 7 chain. npm audit now reports 0 vulnerabilities, closing the 4 open Dependabot alerts.

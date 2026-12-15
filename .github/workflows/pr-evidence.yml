@@ -1,0 +1,137 @@
+name: PR screenshots
+
+# Puts the Vercel preview link and phone + desktop screenshots into the PR
+# description for every PR that changes something visible.
+#
+# WHY pull_request + polling instead of a deployment_status trigger: a
+# deployment_status workflow fires for every preview build of every PR and
+# leaves a grey skipped check on the ones it filters out (the same reason
+# prune-vercel-deployments.yml dropped that trigger). The path filter below
+# means PRs that cannot change a page never see this check at all.
+#
+# WHY this must NOT become a required check: the path filter means it never
+# starts on PRs that cannot change a page, and a required check that never
+# starts blocks the PR forever (see the note at the top of ci.yml). It reports
+# evidence; it does not gate merges.
+#
+# WHY same-repo only: the job holds a Vercel bypass secret and write access.
+# Forked PRs get neither from GitHub, and pull_request_target is never used.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "src/components/**"
+      - "src/pages/**"
+      - "src/layouts/**"
+      - "src/data/**"
+      - "src/**/*.css"
+      - "public/**"
+
+permissions:
+  contents: write # push screenshots to the pr-screenshots branch
+  pull-requests: write # rewrite the evidence block in the PR description
+  deployments: read # find the Vercel preview for this commit
+
+concurrency:
+  group: pr-evidence-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  evidence:
+    name: PR screenshots
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Wait for the Vercel preview of this exact commit
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 90); do
+            id=$(gh api "repos/$REPO/deployments?sha=$SHA&environment=Preview" --jq '.[0].id // empty')
+            if [ -n "$id" ]; then
+              state=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].state // empty')
+              case "$state" in
+                success)
+                  url=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].environment_url')
+                  echo "PREVIEW_URL=$url" >> "$GITHUB_ENV"
+                  exit 0
+                  ;;
+                failure|error)
+                  echo "Vercel preview failed for $SHA" >&2
+                  exit 1
+                  ;;
+              esac
+            fi
+            sleep 20
+          done
+          echo "No finished Vercel preview for $SHA after 30 minutes" >&2
+          exit 1
+
+      - name: List changed files
+        run: |
+          gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename' > "$RUNNER_TEMP/changed.txt"
+          echo "CHANGED_FILES_PATH=$RUNNER_TEMP/changed.txt" >> "$GITHUB_ENV"
+          echo "OUT_DIR=$RUNNER_TEMP/shots" >> "$GITHUB_ENV"
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Take screenshots
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          if [ -z "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then
+            echo "Secret VERCEL_AUTOMATION_BYPASS_SECRET is not set. Add it in GitHub repo settings (see PR operator steps)." >&2
+            exit 1
+          fi
+          node scripts/pr-evidence.mjs shoot
+
+      - name: Publish images to the pr-screenshots branch
+        run: |
+          set -euo pipefail
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          dest="pr-$PR_NUMBER/${SHA:0:7}"
+          work="$RUNNER_TEMP/screenshots-repo"
+          git init -q "$work"
+          cd "$work"
+          git remote add origin "https://github.com/$REPO.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            if git -c "http.https://github.com/.extraheader=$auth" ls-remote --exit-code --heads origin pr-screenshots >/dev/null; then
+              git -c "http.https://github.com/.extraheader=$auth" fetch -q --depth 1 origin pr-screenshots
+              git checkout -q -B pr-screenshots FETCH_HEAD
+            else
+              git checkout -q --orphan pr-screenshots
+            fi
+            mkdir -p "$dest"
+            cp "$OUT_DIR"/*.png "$dest/"
+            git add "$dest"
+            git commit -q -m "screenshots for PR $PR_NUMBER at ${SHA:0:7}"
+            if git -c "http.https://github.com/.extraheader=$auth" push -q origin pr-screenshots; then
+              exit 0
+            fi
+            git reset -q --hard
+            sleep $((attempt * 5))
+          done
+          echo "Could not push screenshots after 3 tries" >&2
+          exit 1
+
+      - name: Write preview link and screenshots into the PR description
+        run: node scripts/pr-evidence.mjs body
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

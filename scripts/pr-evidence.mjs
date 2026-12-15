@@ -5,7 +5,6 @@ import { pathToFileURL } from "node:url";
 export const BLOCK_START = "<!-- pr-evidence:start -->";
 export const BLOCK_END = "<!-- pr-evidence:end -->";
 const ALWAYS_ROUTES = ["/", "/tickets"];
-const MAX_ROUTES = 6;
 export const BASELINE_URL = "https://garammasaladating.com";
 // WHY: these differ between two captures for reasons that are not the PR.
 // The cookie banner and sticky bar depend on consent and scroll state, and the
@@ -16,8 +15,6 @@ const BAND_DEFAULTS = {
   minPixels: 3,
   mergeGap: 40,
   pad: 24,
-  maxBandHeight: 900,
-  maxBands: 3,
 };
 export const VIEWPORTS = [
   { name: "mobile", width: 375, height: 812 },
@@ -42,7 +39,7 @@ export function selectRoutes(changedFiles) {
     const route = routeForPageFile(file);
     if (route) routes.add(route);
   }
-  return [...routes].slice(0, MAX_ROUTES);
+  return [...routes];
 }
 
 export function shotFileName(route, viewport, band, side) {
@@ -52,11 +49,12 @@ export function shotFileName(route, viewport, band, side) {
 
 /**
  * Turn per-row changed-pixel counts into crop bands: rows with enough changed
- * pixels are merged when close together, padded, and capped in height and count.
+ * pixels are merged when close together and padded. Never capped: every changed
+ * area is returned, because a hidden change is a missed bug.
  * Pure so it can be tested without a browser.
  */
 export function findChangedBands(rowDiffs, options = {}) {
-  const { minPixels, mergeGap, pad, maxBandHeight, maxBands } = {
+  const { minPixels, mergeGap, pad } = {
     ...BAND_DEFAULTS,
     ...options,
   };
@@ -67,20 +65,11 @@ export function findChangedBands(rowDiffs, options = {}) {
     if (last && y - last.bottom <= mergeGap) last.bottom = y;
     else runs.push({ top: y, bottom: y });
   });
-  const bands = runs.map(({ top, bottom }) => {
-    const paddedTop = Math.max(0, top - pad);
-    const paddedBottom = Math.min(rowDiffs.length, bottom + 1 + pad);
-    const truncated = paddedBottom - paddedTop > maxBandHeight;
-    return {
-      top: paddedTop,
-      bottom: truncated ? paddedTop + maxBandHeight : paddedBottom,
-      truncated,
-    };
-  });
-  return {
-    bands: bands.slice(0, maxBands),
-    omitted: Math.max(0, bands.length - maxBands),
-  };
+  const bands = runs.map(({ top, bottom }) => ({
+    top: Math.max(0, top - pad),
+    bottom: Math.min(rowDiffs.length, bottom + 1 + pad),
+  }));
+  return { bands };
 }
 
 const VIEWPORT_LABEL = { mobile: "Phone", desktop: "Desktop" };
@@ -104,7 +93,7 @@ export function buildEvidenceBlock({ previewUrl, imageBase, results, sha }) {
       lines.push("No visible change.", "");
       continue;
     }
-    for (const { viewport, bands, omitted } of shots) {
+    for (const { viewport, bands } of shots) {
       if (bands.length === 0) continue;
       lines.push(
         `**${VIEWPORT_LABEL[viewport]}**`,
@@ -119,14 +108,7 @@ export function buildEvidenceBlock({ previewUrl, imageBase, results, sha }) {
           `| ![before](${file("before")}) | ![after](${file("after")}) |`,
         );
       });
-      const notes = [];
-      if (bands.some((b) => b.truncated))
-        notes.push("a tall area is cut short, the layout shifted below it");
-      if (omitted > 0)
-        notes.push(
-          `${omitted} more changed area${omitted === 1 ? "" : "s"} not shown`,
-        );
-      lines.push("", ...(notes.length ? [`_${notes.join("; ")}_`, ""] : []));
+      lines.push("");
     }
   }
   lines.push(BLOCK_END);
@@ -267,7 +249,7 @@ async function shoot({ previewUrl, bypass, routes, outDir }) {
           {},
         );
         const rows = await compareInBrowser(canvasPage, before, after);
-        const { bands, omitted } = findChangedBands(rows);
+        const { bands } = findChangedBands(rows);
         for (const [i, band] of bands.entries()) {
           for (const [side, data] of [
             ["before", before],
@@ -288,7 +270,7 @@ async function shoot({ previewUrl, bypass, routes, outDir }) {
             );
           }
         }
-        results.push({ route, viewport: viewport.name, bands, omitted });
+        results.push({ route, viewport: viewport.name, bands });
       }
     }
   } finally {
@@ -307,10 +289,19 @@ async function updatePrBody({ repo, pr, token, block }) {
   const current = await fetch(url, { headers });
   if (!current.ok) throw new Error(`Read PR failed: ${current.status}`);
   const { body } = await current.json();
+  const next = replaceEvidenceBlock(body, block);
+  // WHY: GitHub rejects PR descriptions over 65536 characters. Failing loudly
+  // beats silently dropping changed areas, which is the bug this tool exists
+  // to prevent.
+  if (next.length > 65536) {
+    throw new Error(
+      `Evidence block makes the PR description ${next.length} characters; GitHub allows 65536. Too many changed areas to list.`,
+    );
+  }
   const update = await fetch(url, {
     method: "PATCH",
     headers,
-    body: JSON.stringify({ body: replaceEvidenceBlock(body, block) }),
+    body: JSON.stringify({ body: next }),
   });
   if (!update.ok) throw new Error(`Update PR failed: ${update.status}`);
 }

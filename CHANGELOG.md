@@ -4,7 +4,7 @@
 
 - Dated shows without tickets yet (Manhattan Jan 29 and the pre-sale cards) no longer look like undated waitlist cities. They get a red date, a full-strength city name, a "Tickets soon" badge and a red-outlined Notify Me button on the tickets page, and a yellow-outlined Notify Me on the home page. Undated waitlist cards stay muted.
 - Ticket card buttons now use 16px text and a 48px touch height.
-- New "PR screenshots" workflow: on any PR that changes pages, components, styles, data or public files, it waits for the Vercel preview, screenshots the home page, the tickets page and any changed page on phone and desktop, compares each against the live site and writes a clickable preview link plus only the areas that differ (before on the left, after on the right) into the PR description. Pages with no visible change say so in one line. Images live on the `pr-screenshots` branch. Needs the `VERCEL_AUTOMATION_BYPASS_SECRET` repo secret because previews sit behind Vercel login.
+- New "PR screenshots" workflow: on any PR that changes pages, components, styles, data or public files, it waits for the Vercel preview, screenshots the home page, the tickets page and any changed page on phone and desktop, compares each against the live site and writes a clickable preview link plus only the areas that differ (before on the left, after on the right) into the PR description. Every changed area is shown and nothing is capped. Pages with no visible change say so in one line. Images live on the `pr-screenshots` branch. Needs the `VERCEL_AUTOMATION_BYPASS_SECRET` repo secret because previews sit behind Vercel login.
 
 ## fix: security alerts, monitor import crash and PostHog noise (2026-12-14)
 

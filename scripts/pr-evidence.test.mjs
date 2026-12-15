@@ -32,9 +32,9 @@ describe("selectRoutes", () => {
       selectRoutes(["src/pages/tickets.astro", "src/pages/hosts.astro"]),
     ).toEqual(["/", "/tickets", "/hosts"]);
   });
-  it("caps the number of routes", () => {
+  it("never drops a changed page", () => {
     const files = Array.from({ length: 20 }, (_, i) => `src/pages/p${i}.astro`);
-    expect(selectRoutes(files)).toHaveLength(6);
+    expect(selectRoutes(files)).toHaveLength(22);
   });
 });
 
@@ -43,7 +43,7 @@ describe("findChangedBands", () => {
     Array.from({ length }, (_, y) => (changed.includes(y) ? 10 : 0));
 
   it("returns nothing when no row differs", () => {
-    expect(findChangedBands(rows(500, []))).toEqual({ bands: [], omitted: 0 });
+    expect(findChangedBands(rows(500, []))).toEqual({ bands: [] });
   });
   it("ignores rows below the noise threshold", () => {
     const noisy = Array.from({ length: 300 }, () => 1);
@@ -51,39 +51,35 @@ describe("findChangedBands", () => {
   });
   it("merges nearby rows into one padded band", () => {
     const { bands } = findChangedBands(rows(1000, [200, 201, 230]));
-    expect(bands).toEqual([{ top: 176, bottom: 255, truncated: false }]);
+    expect(bands).toEqual([{ top: 176, bottom: 255 }]);
   });
   it("keeps distant changes as separate bands and clamps to the page", () => {
     const { bands } = findChangedBands(rows(1000, [5, 600]));
     expect(bands).toEqual([
-      { top: 0, bottom: 30, truncated: false },
-      { top: 576, bottom: 625, truncated: false },
+      { top: 0, bottom: 30 },
+      { top: 576, bottom: 625 },
     ]);
   });
-  it("caps band height and flags it as truncated", () => {
-    const all = Array.from({ length: 3000 }, () => 10);
-    const { bands } = findChangedBands(all);
-    expect(bands).toEqual([{ top: 0, bottom: 900, truncated: true }]);
-  });
-  it("caps the number of bands and reports the rest", () => {
-    const { bands, omitted } = findChangedBands(
-      rows(3000, [100, 400, 700, 1000, 1300]),
+  it("never caps: a tall change and many bands are all returned in full", () => {
+    const tall = findChangedBands(Array.from({ length: 3000 }, () => 10));
+    expect(tall.bands).toEqual([{ top: 0, bottom: 3000 }]);
+    const many = findChangedBands(
+      rows(3000, [100, 400, 700, 1000, 1300, 1600]),
     );
-    expect(bands).toHaveLength(3);
-    expect(omitted).toBe(2);
+    expect(many.bands).toHaveLength(6);
   });
 });
 
 describe("evidence block", () => {
-  const changedBand = { top: 0, bottom: 100, truncated: false };
+  const changedBand = { top: 0, bottom: 100 };
   const block = buildEvidenceBlock({
     previewUrl: "https://preview.example.vercel.app",
     imageBase: "https://raw.example/pr-1/abc1234",
     results: [
-      { route: "/", viewport: "mobile", bands: [changedBand], omitted: 0 },
-      { route: "/", viewport: "desktop", bands: [], omitted: 0 },
-      { route: "/faq", viewport: "mobile", bands: [], omitted: 0 },
-      { route: "/faq", viewport: "desktop", bands: [], omitted: 0 },
+      { route: "/", viewport: "mobile", bands: [changedBand] },
+      { route: "/", viewport: "desktop", bands: [] },
+      { route: "/faq", viewport: "mobile", bands: [] },
+      { route: "/faq", viewport: "desktop", bands: [] },
     ],
     sha: "abc1234def",
   });
@@ -114,7 +110,7 @@ describe("evidence block", () => {
     const next = buildEvidenceBlock({
       previewUrl: "https://new.example",
       imageBase: "https://raw.example/pr-1/fff0000",
-      results: [{ route: "/", viewport: "mobile", bands: [], omitted: 0 }],
+      results: [{ route: "/", viewport: "mobile", bands: [] }],
       sha: "fff0000aaa",
     });
     const second = replaceEvidenceBlock(`${first}\nTrailing text`, next);

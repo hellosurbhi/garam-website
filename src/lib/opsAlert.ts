@@ -229,6 +229,9 @@ async function pushWebhook(report: OpsAlertReport): Promise<void> {
  * Address-free summary of why a channel failed: the error name plus the
  * transport fields nodemailer and fetch set (code, command, responseCode).
  */
+const SAFE_CHANNEL_MESSAGE =
+  /^(ZOHO_SMTP_USER and ZOHO_SMTP_PASS are required|alert webhook responded HTTP \d{3})$/;
+
 export function describeChannelError(reason: unknown): string {
   if (!(reason instanceof Error)) return "non-error rejection";
   const fields = reason as Error & {
@@ -236,8 +239,16 @@ export function describeChannelError(reason: unknown): string {
     command?: unknown;
     responseCode?: unknown;
   };
+  // WHY an allowlist of messages: these two failures are plain Errors with no
+  // transport fields, so without their text the log says only "Error". Both
+  // messages are constants we wrote, so they hold no address. Any other message
+  // (SMTP errors list recipients) stays out of the log.
+  const safeMessage = SAFE_CHANNEL_MESSAGE.test(reason.message)
+    ? reason.message
+    : undefined;
   return [
     reason.name,
+    ...(safeMessage ? [`message=${safeMessage}`] : []),
     ...(["code", "command", "responseCode"] as const).flatMap((key) =>
       typeof fields[key] === "string" || typeof fields[key] === "number"
         ? [`${key}=${String(fields[key])}`]

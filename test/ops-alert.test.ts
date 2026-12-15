@@ -204,6 +204,24 @@ describe("alertOps push webhook", () => {
     expect(lines.join("\n")).not.toContain("priya@example.com");
   });
 
+  it("logs a missing mail setting and a rejected webhook by their safe messages", async () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    mockSend.mockRejectedValue(
+      new Error("ZOHO_SMTP_USER and ZOHO_SMTP_PASS are required"),
+    );
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response("no", { status: 502 }),
+    );
+    await alertOps({ flow: "ops", stage: "x", errorMessage: "y" });
+    const lines = logged.mock.calls.map((call) => call.join(" "));
+    expect(lines).toContain(
+      "[ops-alert] email channel failed: Error message=ZOHO_SMTP_USER and ZOHO_SMTP_PASS are required",
+    );
+    expect(lines).toContain(
+      "[ops-alert] webhook channel failed: Error message=alert webhook responded HTTP 502",
+    );
+  });
+
   it("a hung or failing incident record never blocks or fails the page", async () => {
     vi.useFakeTimers();
     try {

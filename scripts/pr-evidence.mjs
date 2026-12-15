@@ -417,17 +417,16 @@ async function captureOnce(browser, viewport, url, route, headers) {
 }
 
 /** Every concrete route under the given template prefixes, from the preview's own sitemap. */
-async function dynamicRoutes(previewUrl, bypass, prefixes) {
-  if (prefixes.length === 0) return [];
+async function sitemapRoutes(baseUrl, headers, prefixes) {
   const get = async (pathname) => {
-    // redirect: "manual" so the secret never follows a redirect off the preview.
-    const response = await fetch(new URL(pathname, previewUrl), {
-      headers: { "x-vercel-protection-bypass": bypass },
+    // redirect: "manual" so the secret never follows a redirect off the host.
+    const response = await fetch(new URL(pathname, baseUrl), {
+      headers,
       redirect: "manual",
     });
     if (!response.ok) {
       throw new Error(
-        `${pathname} answered ${response.status}; check VERCEL_AUTOMATION_BYPASS_SECRET`,
+        `${new URL(pathname, baseUrl).href} answered ${response.status}${Object.keys(headers).length ? "; check VERCEL_AUTOMATION_BYPASS_SECRET" : ""}`,
       );
     }
     return response.text();
@@ -441,6 +440,24 @@ async function dynamicRoutes(previewUrl, bypass, prefixes) {
     }
   }
   return [...found];
+}
+
+/**
+ * WHY both sitemaps: a page this PR deletes is gone from the preview's
+ * sitemap, so only the live site's sitemap still lists it for the
+ * removed-page comparison. The live sitemap is public and gets no secret.
+ */
+async function dynamicRoutes(previewUrl, bypass, prefixes) {
+  if (prefixes.length === 0) return [];
+  const [after, before] = await Promise.all([
+    sitemapRoutes(
+      previewUrl,
+      { "x-vercel-protection-bypass": bypass },
+      prefixes,
+    ),
+    sitemapRoutes(BASELINE_URL, {}, prefixes),
+  ]);
+  return [...new Set([...after, ...before])];
 }
 
 async function shoot({

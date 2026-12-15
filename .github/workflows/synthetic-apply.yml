@@ -26,7 +26,7 @@ jobs:
     outputs:
       state: ${{ steps.gate.outputs.state }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with: { persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 24 }
@@ -51,7 +51,7 @@ jobs:
     outputs:
       outcomes: ${{ steps.results.outputs.outcomes }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with: { persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
@@ -133,7 +133,7 @@ jobs:
       cancel-in-progress: false
       queue: max
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         id: checkout
         with: { persist-credentials: false }
       - uses: actions/setup-node@v7
@@ -161,7 +161,7 @@ jobs:
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
       - name: Independent fallback when reporting cannot start
         if: failure() && steps.report.outcome != 'success'
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const title = '[Monitor] reporting failure';

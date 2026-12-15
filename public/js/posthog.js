@@ -31,6 +31,17 @@ function loadPostHog() {
       return "third_party_error";
     if (msg.indexOf("__firefox__") !== -1) return "third_party_error";
     if (msg.indexOf("standardSelectors") !== -1) return "third_party_error";
+    // WHY: PostHog lazy-loads its own extension chunks (identify.js,
+    // recorder.js) from its asset host, and the proxy rewrites in vercel.json
+    // match its documented setup. A blocked or interrupted chunk fetch (ad
+    // blocker, flaky network) is the visitor's environment, not our code.
+    // Same for ".findLast is not a function": no first-party or bundled
+    // dependency source calls findLast, so it comes from a vendored SDK script
+    // running on a browser older than Safari 15.4 / Chrome 97.
+    if (/Loading chunk \S+ failed/.test(msg) && msg.indexOf("/static/") !== -1)
+      return "third_party_error";
+    if (msg.indexOf(".findLast is not a function") !== -1)
+      return "third_party_error";
     return "client_error";
   }
 

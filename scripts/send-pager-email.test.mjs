@@ -185,7 +185,7 @@ describe("sendPagerEmail", () => {
 
   it("test mode is unmistakably a drill", async () => {
     const { subject } = await sendPagerEmail("test", env, mockFetch);
-    expect(subject).toContain("notification test");
+    expect(subject).toContain("no action needed");
     expect(subject).not.toContain("likely broken");
     expect(subject).not.toContain("FAILED");
   });

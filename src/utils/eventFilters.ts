@@ -37,3 +37,24 @@ export function getPurchasableUpcoming(
     hasPurchasableTickets(event, now),
   );
 }
+
+/**
+ * Every dated show for display: open checkouts first, then announced shows
+ * without a buyable link, each group in date order.
+ *
+ * WHY: #440 started listing no-link shows and sorted all of them by date
+ * alone, which put "Notify Me" Manhattan Jan 29 between two live shows. This
+ * is the one place that owns the rule. Do not re-sort a display list by
+ * isoDate inline.
+ */
+export function getListedShows(
+  events: EventEntry[],
+  todayISO: string,
+  now = new Date(),
+): EventEntry[] {
+  const dated = getUpcomingDated(events, todayISO);
+  return [
+    ...dated.filter((event) => hasPurchasableTickets(event, now)),
+    ...dated.filter((event) => !hasPurchasableTickets(event, now)),
+  ];
+}

@@ -1,6 +1,6 @@
 import { expect, type Page, type APIRequestContext } from "@playwright/test";
 import type { EventEntry } from "../../src/data/events";
-import { getTicketPageUpcoming } from "../../src/utils/eventFilters";
+import { getPurchasableUpcoming } from "../../src/utils/eventFilters";
 import { applyUtmsToUrl } from "../../src/utils/utmForwarding";
 
 interface CheckoutLink {
@@ -37,7 +37,7 @@ export async function checkTicketListings(
   events: EventEntry[],
   now = new Date(),
 ) {
-  const available = getTicketPageUpcoming(
+  const available = getPurchasableUpcoming(
     events,
     now.toISOString().slice(0, 10),
   ).filter(

@@ -9,7 +9,7 @@
  *
  * Modes:
  *   page: a monitor failure. Subject names the outage, body links the run.
- *   test: the weekly liveness drill and manual test_pager dispatches, so a
+ *   test: the monthly alarm check and manual test_pager dispatches, so a
  *         drill is never mistaken for a real outage.
  *
  * WHY the Gmail REST API and not SMTP: v1 of this script used nodemailer
@@ -82,7 +82,7 @@ export async function sendPagerEmail(mode, env, fetchImpl) {
             "production canary could not file an application"
           }`
         : "Website monitor needs attention"
-      : "Weekly monitoring notification test");
+      : "Monthly check: your website alarm email still works (no action needed)");
   const text =
     mode === "page"
       ? [
@@ -96,7 +96,13 @@ export async function sendPagerEmail(mode, env, fetchImpl) {
           `Workflow run with full logs: ${runUrl || "(run URL unavailable)"}`,
         ].join("\n")
       : [
-          "This is a labelled notification test. Receiving it confirms delivery to this inbox.",
+          [
+            "Nothing is wrong. You do not need to do anything.",
+            "",
+            "Once a month the website monitor sends this on purpose. It watches the signup form and the ticket links, and emails you if they break. This message proves that alarm email can still reach you, so a broken email login never hides a real outage.",
+            "",
+            "If this ever stops arriving, the alarm email itself is broken and needs fixing.",
+          ].join("\n"),
           "",
           runUrl
             ? `Sent by workflow run: ${runUrl}`

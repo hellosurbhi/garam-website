@@ -48,4 +48,39 @@ describe("presale checkout reveal", () => {
     expect(document.querySelector<HTMLElement>("button")?.hidden).toBe(false);
     expect(document.querySelector<HTMLElement>("a")?.hidden).toBe(true);
   });
+
+  const visibleIds = (): string[] =>
+    Array.from(document.body.children)
+      .filter((el) => !(el as HTMLElement).hidden)
+      .map((el) => el.id);
+
+  it("slots a newly live card ahead of Notify Me cards", () => {
+    document.body.innerHTML =
+      '<a id="open" data-go-ticket data-event-date="2027-01-10">Open</a>' +
+      '<button data-ph-cta="notify_me" id="plain" data-event-date="2027-01-29">Notify Me</button>' +
+      '<button data-presale-notify="2000-01-01T00:00:00Z" data-event-date="2027-01-31" data-ph-cta="notify_me" id="pre">Notify Me</button>' +
+      '<a data-presale-live data-go-ticket hidden id="live">Get Tickets</a>';
+    revealPresales(document);
+    expect(visibleIds()).toEqual(["open", "live", "plain"]);
+  });
+
+  it("keeps date order inside the open group with no Notify Me card left", () => {
+    document.body.innerHTML =
+      '<a id="jan10" data-go-ticket data-event-date="2027-01-10">A</a>' +
+      '<a id="jan31" data-go-ticket data-event-date="2027-01-31">B</a>' +
+      '<button data-presale-notify="2000-01-01T00:00:00Z" data-event-date="2027-01-16" id="pre">Notify Me</button>' +
+      '<a data-presale-live data-go-ticket hidden id="live">Get Tickets</a>';
+    revealPresales(document);
+    expect(visibleIds()).toEqual(["jan10", "live", "jan31"]);
+  });
+
+  it("keeps date order when a later Notify Me card follows", () => {
+    document.body.innerHTML =
+      '<a id="jan31" data-go-ticket data-event-date="2027-01-31">B</a>' +
+      '<button data-ph-cta="notify_me" id="jan20" data-event-date="2027-01-20">N</button>' +
+      '<button data-presale-notify="2000-01-01T00:00:00Z" data-event-date="2027-01-16" id="pre">Notify Me</button>' +
+      '<a data-presale-live data-go-ticket hidden id="live">Get Tickets</a>';
+    revealPresales(document);
+    expect(visibleIds()).toEqual(["live", "jan31", "jan20"]);
+  });
 });

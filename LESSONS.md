@@ -1,5 +1,11 @@
 # Lessons
 
+## A repair test that can fail on its own side effects never ends
+
+**What went wrong:** The monitor's "[Monitor] notification" incident stayed open for four weeks and emailed a test message on every run.
+**Why:** The wrong assumption was that a verification probe is free to repeat. The probe posted a fixed-message alert that the site deduplicates for an hour, so any second probe inside the hour was "suppressed", counted as a channel failure and re-opened the incident that scheduled the next probe.
+**Rule:** A recovery probe runs once per incident and records success in the incident state. Its payload must be unique per run so server-side dedupe cannot turn it into a failure, and every failed channel must log its name and message instead of a bare catch.
+
 ## Chrome reports an accepted upload as failed when nobody reads the reply
 
 **What went wrong:** The apply canary's first live run failed Android Chrome and the Instagram browser with "direct upload to the bucket was blocked", while every photo had been filed.

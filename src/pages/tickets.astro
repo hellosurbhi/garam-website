@@ -6,7 +6,7 @@ import { allEvents } from "@/data/events";
 import { buildEventSchemas } from "@/utils/eventSchema";
 import LeadCaptureModal from "@/components/LeadCaptureModal.astro";
 import { buildTaglineMap } from "@/utils/eventTaglines";
-import { getUpcomingDated } from "@/utils/eventFilters";
+import { getListedShows } from "@/utils/eventFilters";
 import { PAGES } from "@/data/copy";
 import TicketCard from "@/components/tickets/TicketCard.astro";
 import WaitlistCities from "@/components/tickets/WaitlistCities.astro";
@@ -21,7 +21,7 @@ const today = now.toISOString().slice(0, 10);
 // WHY: every dated show is listed here, with or without a ticket link yet.
 // It previously listed only purchasable shows, which pushed a dated show with no
 // link into the signup-ranked waitlist and hid Boston Jan 16 (zero signups).
-const upcomingEvents = getUpcomingDated(allEvents, today);
+const upcomingEvents = getListedShows(allEvents, today, now);
 
 const taglineMap = buildTaglineMap(upcomingEvents);
 

@@ -73,7 +73,7 @@
     "@axe-core/playwright": "^4.13.0",
     "@eslint/js": "^10.0.1",
     "@firebase/rules-unit-testing": "^6.0.0",
-    "@lhci/cli": "^0.16.1",
+    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.64.0",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/jest-runner": "^10.1.1",
@@ -103,6 +103,7 @@
   "overrides": {
     "@grpc/grpc-js": "^1.14.6",
     "@puppeteer/browsers": "^3.2.0",
+    "css-what": "^8.1.0",
     "qs": "^6.15.2",
     "tar": "^8.1.8",
     "tmp": "^0.2.6",

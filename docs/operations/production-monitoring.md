@@ -31,6 +31,18 @@ Implementation does not authorize an agent to bypass repository restrictions on 
 
 The implementation agent owns preparing and checking these gates. Missing access or approval must be reported explicitly. Do not call monitoring operational while rules, notification receipt or cleanup acceptance remain unverified. Watchdog configuration is optional and its absence must be stated, not hidden.
 
+## Starting the canary every 30 minutes (outside scheduler)
+
+GitHub's own cron starts the canary only about twice a day, so cron-job.org starts it instead. One-time setup:
+
+1. In GitHub, open Settings, Developer settings, Fine-grained tokens, Generate new token. Name it `canary-trigger`, set the repository to only this repo, and under Repository permissions set Actions to Read and write. Leave everything else off. Copy the token.
+2. In cron-job.org (free account), create a cron job. URL: `https://api.github.com/repos/hellosurbhi/garam-website/actions/workflows/apply-canary.yml/dispatches`. Schedule: every 30 minutes. Request method: POST. Request body: `{"ref":"main"}`.
+3. Add three headers: `Authorization: Bearer <the token>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`.
+4. Save, then press "Test run". GitHub answers 204 with an empty body and a new run appears in the Actions tab.
+5. Check after 24 hours: `gh run list --workflow apply-canary.yml` shows a run at least every 30 minutes.
+
+The token lives only in cron-job.org. Never put it in the repo or in chat. If it expires, the GitHub cron in the workflow still starts the canary a few times a day, so the gap shows up as fewer runs, not as silence.
+
 ## Incident interpretation
 
 Deployment mismatch means the intended release was not verified. Harness failure means testing itself failed. A signup check failure can be a form error or shared-runner rate limiting; customer impact needs investigation. A changed commit during testing makes the flow result inconclusive but does not suppress cleanup failure.

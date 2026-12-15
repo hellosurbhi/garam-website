@@ -2,6 +2,7 @@
 
 ## feat(tickets): coming-soon show cards stand out, and every UI PR gets screenshots (2026-12-14)
 
+- Monitoring: the alert sender now logs why a channel failed (error name, code and command only, never an address). The monitor's notification drill returned 503 on 15 Dec with no recorded cause. The apply canary setup now documents an outside scheduler (cron-job.org) because GitHub's own cron started it only about twice a day.
 - Dated shows without tickets yet (Manhattan Jan 29 and the pre-sale cards) no longer look like undated waitlist cities. They get a red date, a full-strength city name, a "Tickets soon" badge and a red-outlined Notify Me button on the tickets page, and a yellow-outlined Notify Me on the home page. Undated waitlist cards stay muted.
 - Ticket card buttons now use 16px text and a 48px touch height.
 - New "PR screenshots" workflow: on any PR that changes pages, components, styles, data or public files, it waits for the Vercel preview, screenshots the home page, the tickets page and any changed page on phone and desktop, compares each against the live site and writes a clickable preview link plus only the areas that differ (before on the left, after on the right) into the PR description. Every changed area is shown and nothing is capped. The description lists only pages that changed, with one summary line for the rest. Pages are scrolled top to bottom before the screenshot so lazy images and reveal-on-scroll sections are loaded on both sides. Pages new or removed by the PR show the one image that exists. Shared changes (copy, layout, CSS) are checked on every page they reach, including city, event and journal pages, six at a time. Images live on the `pr-screenshots` branch. Needs the `VERCEL_AUTOMATION_BYPASS_SECRET` repo secret because previews sit behind Vercel login.
@@ -13,6 +14,7 @@
 - The server finalize step now keeps a draft as Draft unless name, a valid email, phone, Instagram and the terms agreement are present. It still never rejects the applicant. Previously any finalize became New, so a card with no email or Instagram could look submitted.
 - Phone is now required on the apply form (label, required attribute and field check), matching the server gate. The smoke and canary specs fill it in.
 - Tests: incomplete finalizes for each missing field stay Draft, a complete one becomes New, and a draft completed later is promoted. Existing finalize tests now use complete applications.
+
 ## fix: security alerts, monitor import crash and PostHog noise (2026-12-14)
 
 - Upgraded css-what to 8.1 (override, since svgo still asks for 7) and @lhci/cli to 0.17, which drops the old rimraf and glob 7 chain. npm audit now reports 0 vulnerabilities, closing the 4 open Dependabot alerts.

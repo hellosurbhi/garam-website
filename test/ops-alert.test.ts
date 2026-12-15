@@ -183,6 +183,27 @@ describe("alertOps push webhook", () => {
     expect(delivered).toBe(true);
   });
 
+  it("logs why the mail channel failed without leaking the address", async () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    const failure = Object.assign(
+      new Error("Invalid recipients: priya@example.com"),
+      { code: "EAUTH", command: "AUTH PLAIN", responseCode: 535 },
+    );
+    mockSend.mockRejectedValue(failure);
+    const delivered = await alertOps({
+      flow: "ops",
+      stage: "monitor_heartbeat",
+      errorMessage: "heartbeat",
+    });
+    // The webhook still delivered, so the page itself is not lost.
+    expect(delivered).toBe(true);
+    const lines = logged.mock.calls.map((call) => call.join(" "));
+    expect(lines).toContain(
+      "[ops-alert] email channel failed: Error code=EAUTH command=AUTH PLAIN responseCode=535",
+    );
+    expect(lines.join("\n")).not.toContain("priya@example.com");
+  });
+
   it("a hung or failing incident record never blocks or fails the page", async () => {
     vi.useFakeTimers();
     try {

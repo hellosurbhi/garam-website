@@ -40,7 +40,11 @@ export const VIEWPORTS = [
 
 export function shotFileName(route, viewport, band, side) {
   const slug = route === "/" ? "home" : route.slice(1).replaceAll("/", "-");
-  return `${slug}-${viewport}-${band}-${side}.png`;
+  // WHY the hash: "/about-us" and "/about/us" flatten to the same slug, so one
+  // image silently overwrote the other. The hash of the full route keeps every
+  // route's files distinct. Both the writer and the markdown use this helper.
+  const id = createHash("sha1").update(route).digest("hex").slice(0, 6);
+  return `${slug}-${id}-${viewport}-${band}-${side}.png`;
 }
 
 /**
@@ -179,6 +183,11 @@ async function compareInBrowser(page, beforeB64, afterB64) {
       const [x, y] = [await load(a), await load(b)];
       const width = Math.min(x.width, y.width);
       const height = Math.max(x.height, y.height);
+      // Full-page shots include horizontal overflow, so a different width means
+      // added or removed columns that the common-width compare cannot see.
+      if (x.width !== y.width) {
+        return new Array(height).fill(Math.max(x.width, y.width));
+      }
       const rows = new Array(height).fill(0);
       const common = Math.min(x.height, y.height);
       const px = x.ctx.getImageData(0, 0, width, common).data;

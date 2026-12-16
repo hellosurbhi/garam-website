@@ -204,6 +204,10 @@ jobs:
             if git -c "http.https://github.com/.extraheader=$auth" ls-remote --exit-code --heads origin pr-screenshots >/dev/null; then
               git -c "http.https://github.com/.extraheader=$auth" fetch -q --depth 1 origin pr-screenshots
               git checkout -q -B pr-screenshots FETCH_HEAD
+            elif git show-ref --verify --quiet refs/heads/pr-screenshots; then
+              # WHY: a failed first push leaves the local branch behind, and a
+              # second --orphan of the same name exits before the retry push.
+              git checkout -q pr-screenshots
             else
               git checkout -q --orphan pr-screenshots
             fi

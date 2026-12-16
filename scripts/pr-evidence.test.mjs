@@ -21,6 +21,12 @@ import {
 } from "./pr-evidence.mjs";
 
 describe("findChangedBands", () => {
+  it("gives routes that flatten to the same slug different file names", () => {
+    expect(shotFileName("/about-us", "mobile", 1, "after")).not.toBe(
+      shotFileName("/about/us", "mobile", 1, "after"),
+    );
+  });
+
   const rows = (length, changed) =>
     Array.from({ length }, (_, y) => (changed.includes(y) ? 10 : 0));
 

@@ -53,12 +53,12 @@ const taglineMap = buildTaglineMap(events);
           <div class={styles["month"]}>{parseMonth(event.date)}</div>
           <div class={styles["day"]}>{parseDay(event.date)}</div>
         </div>
-        <div class={styles["show-info"]}>
+        <div class={[styles["show-info"], styles["show-info--soon"]].join(" ")}>
           <h3>{cityLabel}</h3>
           <span>On sale {onSaleLabel}</span>
         </div>
         <span
-          class={[styles["ticket-label"], styles["ticket-label--notify"]].join(
+          class={[styles["ticket-label"], styles["ticket-label--soon"]].join(
             " ",
           )}
         >
@@ -133,14 +133,20 @@ const taglineMap = buildTaglineMap(events);
           <div class={[styles["day"], styles["day--tba"]].join(" ")}>TBA</div>
         )}
       </div>
-      <div class={styles["show-info"]}>
+      <div
+        class={[
+          styles["show-info"],
+          event.isoDate ? styles["show-info--soon"] : "",
+        ].join(" ")}
+      >
         <h3>{cityLabel}</h3>
         <span>{waitlistTagline}</span>
       </div>
       <span
-        class={[styles["ticket-label"], styles["ticket-label--notify"]].join(
-          " ",
-        )}
+        class={[
+          styles["ticket-label"],
+          styles[event.isoDate ? "ticket-label--soon" : "ticket-label--notify"],
+        ].join(" ")}
       >
         Notify Me
       </span>

@@ -19,6 +19,14 @@
 name: Apply Canary
 
 on:
+  # WHY the cron stays but is not the clock: GitHub throttles scheduled
+  # workflows on busy runners, and the run history showed this one starting
+  # only about twice a day (gaps of 9 to 14 hours, Dec 2026) instead of every
+  # 30 minutes. An outside scheduler (cron-job.org, setup in
+  # docs/operations/production-monitoring.md) calls workflow_dispatch every 30
+  # minutes, which GitHub does not throttle. Removing this cron would leave no
+  # backup if that scheduler stops; the concurrency group below keeps the two
+  # triggers from overlapping.
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:

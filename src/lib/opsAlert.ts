@@ -225,6 +225,38 @@ async function pushWebhook(report: OpsAlertReport): Promise<void> {
   if (!res.ok) throw new Error(`alert webhook responded HTTP ${res.status}`);
 }
 
+/**
+ * Address-free summary of why a channel failed: the error name plus the
+ * transport fields nodemailer and fetch set (code, command, responseCode).
+ */
+const SAFE_CHANNEL_MESSAGE =
+  /^(ZOHO_SMTP_USER and ZOHO_SMTP_PASS are required|alert webhook responded HTTP \d{3})$/;
+
+export function describeChannelError(reason: unknown): string {
+  if (!(reason instanceof Error)) return "non-error rejection";
+  const fields = reason as Error & {
+    code?: unknown;
+    command?: unknown;
+    responseCode?: unknown;
+  };
+  // WHY an allowlist of messages: these two failures are plain Errors with no
+  // transport fields, so without their text the log says only "Error". Both
+  // messages are constants we wrote, so they hold no address. Any other message
+  // (SMTP errors list recipients) stays out of the log.
+  const safeMessage = SAFE_CHANNEL_MESSAGE.test(reason.message)
+    ? reason.message
+    : undefined;
+  return [
+    reason.name,
+    ...(safeMessage ? [`message=${safeMessage}`] : []),
+    ...(["code", "command", "responseCode"] as const).flatMap((key) =>
+      typeof fields[key] === "string" || typeof fields[key] === "number"
+        ? [`${key}=${String(fields[key])}`]
+        : [],
+    ),
+  ].join(" ");
+}
+
 /** How long a finished alert waits for its incident record before returning. */
 const INCIDENT_RECORD_WAIT_MS = 2000;
 
@@ -272,6 +304,22 @@ export async function alertOps(rawReport: OpsAlertReport): Promise<boolean> {
     // truncates.
     pushWebhook(rawReport),
   ]);
+  // WHY log why a channel failed: allSettled swallows the rejection, so a dead
+  // mail channel only ever surfaced as "delivery failed on every channel" with
+  // no cause (the monitor's drill 503 on 2026-12-15 could not be diagnosed from
+  // the logs). Only the error name and transport codes are logged, never the
+  // message: SMTP errors list recipient addresses, and logs are not a place for
+  // applicant or producer contact details.
+  for (const [channel, result] of [
+    ["email", mailResult],
+    ["webhook", webhookResult],
+  ] as const) {
+    if (result.status === "rejected") {
+      console.error(
+        `[ops-alert] ${channel} channel failed: ${describeChannelError(result.reason)}`,
+      );
+    }
+  }
   let timer: ReturnType<typeof setTimeout> | undefined;
   await Promise.race([
     persisted,

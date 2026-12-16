@@ -1,0 +1,359 @@
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  BLOCK_END,
+  BLOCK_START,
+  assertLocalUrl,
+  changedAssetNames,
+  classifyPageChange,
+  listRoutes,
+  templateFinder,
+  pageFingerprint,
+  sampleRoutes,
+  selectRoutesToShoot,
+  buildEvidenceBlock,
+  classifyStatus,
+  findChangedBands,
+  replaceEvidenceBlock,
+  shotFileName,
+} from "./pr-evidence.mjs";
+
+describe("findChangedBands", () => {
+  it("gives routes that flatten to the same slug different file names", () => {
+    expect(shotFileName("/about-us", "mobile", 1, "after")).not.toBe(
+      shotFileName("/about/us", "mobile", 1, "after"),
+    );
+  });
+
+  const rows = (length, changed) =>
+    Array.from({ length }, (_, y) => (changed.includes(y) ? 10 : 0));
+
+  it("returns nothing when no row differs", () => {
+    expect(findChangedBands(rows(500, []))).toEqual({ bands: [] });
+  });
+  it("ignores rows below the noise threshold", () => {
+    const noisy = Array.from({ length: 300 }, () => 1);
+    expect(findChangedBands(noisy).bands).toEqual([]);
+  });
+  it("merges nearby rows into one padded band", () => {
+    const { bands } = findChangedBands(rows(1000, [200, 201, 230]));
+    expect(bands).toEqual([{ top: 176, bottom: 255 }]);
+  });
+  it("keeps distant changes as separate bands and clamps to the page", () => {
+    const { bands } = findChangedBands(rows(1000, [5, 600]));
+    expect(bands).toEqual([
+      { top: 0, bottom: 30 },
+      { top: 576, bottom: 625 },
+    ]);
+  });
+  it("never caps: a tall change and many bands are all returned in full", () => {
+    const tall = findChangedBands(Array.from({ length: 3000 }, () => 10));
+    expect(tall.bands).toEqual([{ top: 0, bottom: 3000 }]);
+    const many = findChangedBands(
+      rows(3000, [100, 400, 700, 1000, 1300, 1600]),
+    );
+    expect(many.bands).toHaveLength(6);
+  });
+});
+
+describe("evidence block", () => {
+  const changedBand = { top: 0, bottom: 100 };
+  const block = buildEvidenceBlock({
+    previewUrl: "https://preview.example.vercel.app",
+    imageBase: "https://raw.example/pr-1/abc1234",
+    results: [
+      {
+        route: "/",
+        viewport: "mobile",
+        state: "changed",
+        bands: [changedBand],
+      },
+      { route: "/", viewport: "desktop", state: "changed", bands: [] },
+      { route: "/faq", viewport: "mobile", state: "changed", bands: [] },
+      { route: "/faq", viewport: "desktop", state: "changed", bands: [] },
+    ],
+    sha: "abc1234def",
+  });
+
+  it("puts the preview link first and a before and after pair per changed band", () => {
+    expect(block.startsWith(BLOCK_START)).toBe(true);
+    expect(block.endsWith(BLOCK_END)).toBe(true);
+    expect(block).toContain("(https://preview.example.vercel.app)");
+    expect(block).toContain(`/${shotFileName("/", "mobile", 1, "before")}`);
+    expect(block).toContain(`/${shotFileName("/", "mobile", 1, "after")}`);
+  });
+
+  it("lists only changed pages and counts the rest in one line", () => {
+    expect(block).not.toContain("### `/faq`");
+    expect(block).toContain("pages at commit");
+    expect(block).not.toContain("No visible change.");
+    expect(block).not.toContain("faq-mobile");
+    expect(block).not.toContain("home-desktop");
+  });
+
+  it("appends when absent and keeps the hand-written body", () => {
+    const body = "## What\nHand written\n\n## Operator steps\n1. Do it";
+    const out = replaceEvidenceBlock(body, block);
+    expect(out.startsWith(body)).toBe(true);
+    expect(out).toContain(block);
+  });
+
+  it("replaces in place on a second run instead of duplicating", () => {
+    const first = replaceEvidenceBlock("Intro\n", block);
+    const next = buildEvidenceBlock({
+      previewUrl: "https://new.example",
+      imageBase: "https://raw.example/pr-1/fff0000",
+      results: [
+        { route: "/", viewport: "mobile", state: "changed", bands: [] },
+      ],
+      sha: "fff0000aaa",
+    });
+    const second = replaceEvidenceBlock(`${first}\nTrailing text`, next);
+    expect(second.match(/pr-evidence:start/g)).toHaveLength(1);
+    expect(second).toContain("https://new.example");
+    expect(second).not.toContain("preview.example.vercel.app");
+    expect(second.endsWith("\nTrailing text")).toBe(true);
+  });
+
+  it("handles an empty or missing body", () => {
+    expect(replaceEvidenceBlock(null, block)).toContain(BLOCK_START);
+  });
+});
+
+describe("classifyStatus", () => {
+  it("separates a missing page from real failures", () => {
+    expect(classifyStatus(200)).toBe("ok");
+    expect(classifyStatus(404)).toBe("missing");
+    for (const status of [0, 401, 403, 500, 502]) {
+      expect(classifyStatus(status)).toBe("error");
+    }
+  });
+});
+
+describe("new and removed pages", () => {
+  const block = buildEvidenceBlock({
+    previewUrl: "https://p.example",
+    imageBase: "https://raw.example/pr-1/abc1234",
+    results: [
+      { route: "/new", viewport: "mobile", state: "new", bands: [] },
+      { route: "/gone", viewport: "desktop", state: "removed", bands: [] },
+    ],
+    sha: "abc1234def",
+  });
+  it("shows the lone image for each and says why", () => {
+    expect(block).toContain("new page, no earlier version to compare");
+    expect(block).toContain(
+      `/${shotFileName("/new", "mobile", "new", "after")}`,
+    );
+    expect(block).toContain("page removed by this PR");
+    expect(block).toContain(
+      `/${shotFileName("/gone", "desktop", "removed", "before")}`,
+    );
+    expect(block).not.toContain("No visible change");
+  });
+});
+
+describe("screenshots never reach the live site or a preview", () => {
+  it("accepts only this machine", () => {
+    expect(() => assertLocalUrl("http://127.0.0.1:4331")).not.toThrow();
+    expect(() => assertLocalUrl("http://localhost:4332")).not.toThrow();
+  });
+
+  it("refuses the live site, a Vercel preview and look-alike hosts", () => {
+    for (const url of [
+      "https://garammasaladating.com",
+      "https://garam-website-git-fix-x.vercel.app",
+      "http://127.0.0.1.evil.example",
+      "http://localhost.evil.example",
+    ]) {
+      expect(() => assertLocalUrl(url)).toThrow(/not a local address/);
+    }
+  });
+});
+
+describe("only pages that changed are photographed", () => {
+  const read = (files) => (ref) => files[ref] ?? null;
+
+  it("ignores a rebuilt asset filename when nothing inside it changed", () => {
+    const a = pageFingerprint(
+      '<link href="/_astro/index.AAAAAAAA.css">',
+      read({ "/_astro/index.AAAAAAAA.css": "x" }),
+    );
+    const b = pageFingerprint(
+      '<link href="/_astro/index.BBBBBBBB.css">',
+      read({ "/_astro/index.BBBBBBBB.css": "x" }),
+    );
+    expect(classifyPageChange(a, b)).toBe("same");
+  });
+
+  it("separates a markup change from a stylesheet-only change", () => {
+    const base = pageFingerprint(
+      '<p>a</p><link href="/_astro/i.AAAAAAAA.css">',
+      read({ "/_astro/i.AAAAAAAA.css": "x" }),
+    );
+    const markup = pageFingerprint(
+      '<p>b</p><link href="/_astro/i.AAAAAAAA.css">',
+      read({ "/_astro/i.AAAAAAAA.css": "x" }),
+    );
+    const style = pageFingerprint(
+      '<p>a</p><link href="/_astro/i.BBBBBBBB.css">',
+      read({ "/_astro/i.BBBBBBBB.css": "y" }),
+    );
+    expect(classifyPageChange(base, markup)).toBe("html");
+    expect(classifyPageChange(base, style)).toBe("assets");
+  });
+
+  it("catches a replaced public image that keeps its file name", () => {
+    const html = '<img src="/images/hosts/hosts.webp"><a href="/tickets">t</a>';
+    const before = pageFingerprint(
+      html,
+      read({ "/images/hosts/hosts.webp": "old" }),
+    );
+    const after = pageFingerprint(
+      html,
+      read({ "/images/hosts/hosts.webp": "new" }),
+    );
+    expect(classifyPageChange(before, after)).toBe("assets");
+  });
+
+  it("does not treat an absolute external image as a local asset", () => {
+    const html = '<img src="https://i.ytimg.com/vi/x/hq.jpg">';
+    const reads = [];
+    pageFingerprint(html, (ref) => (reads.push(ref), null));
+    expect(reads).toEqual([]);
+  });
+
+  it("keeps a separate photo for pages whose different images changed", () => {
+    const changes = new Map(
+      ["a", "b", "c", "d"].map((x) => [`/events/${x}`, "assets"]),
+    );
+    const signatures = new Map(
+      ["a", "b", "c", "d"].map((x) => [`/events/${x}`, `/images/${x}.webp`]),
+    );
+    const chosen = selectRoutesToShoot({
+      changes,
+      templateOf: (route) => (route.startsWith("/events/") ? "/events/" : null),
+      always: [],
+      signatures,
+    });
+    expect(chosen.sort()).toEqual([
+      "/events/a",
+      "/events/b",
+      "/events/c",
+      "/events/d",
+    ]);
+  });
+
+  it("gives each page shape in a template its own sample", () => {
+    const open = pageFingerprint('<p class="a b">x</p>', read({}));
+    const soldOut = pageFingerprint('<p class="a sold">x</p>', read({}));
+    const twin = pageFingerprint('<p class="b a">y</p>', read({}));
+    expect(open.shape).not.toBe(soldOut.shape);
+    expect(open.shape).toBe(twin.shape);
+  });
+
+  it("names which asset files differ", () => {
+    const before = pageFingerprint(
+      '<img src="/images/a.webp"><img src="/images/b.webp">',
+      read({ "/images/a.webp": "1", "/images/b.webp": "2" }),
+    );
+    const after = pageFingerprint(
+      '<img src="/images/a.webp"><img src="/images/b.webp">',
+      read({ "/images/a.webp": "1", "/images/b.webp": "3" }),
+    );
+    expect(changedAssetNames(before, after)).toEqual(["/images/b.webp"]);
+  });
+
+  it("treats a page that exists on one side only as new or removed", () => {
+    const page = pageFingerprint("<p>a</p>", read({}));
+    expect(classifyPageChange(null, page)).toBe("new");
+    expect(classifyPageChange(page, null)).toBe("removed");
+  });
+
+  it("samples evenly across a template and never exceeds its size", () => {
+    const routes = Array.from({ length: 10 }, (_, i) => `/cities/c${i}`);
+    expect(sampleRoutes(routes)).toEqual([
+      "/cities/c0",
+      "/cities/c5",
+      "/cities/c9",
+    ]);
+    expect(sampleRoutes(["/cities/a", "/cities/b"])).toHaveLength(2);
+  });
+
+  it("photographs every markup change but only a sample of style-only template pages", () => {
+    const changes = new Map([
+      ["/about", "assets"],
+      ["/cities/boston", "html"],
+      ["/cities/a", "assets"],
+      ["/cities/b", "assets"],
+      ["/cities/c", "assets"],
+      ["/cities/d", "assets"],
+      ["/cities/e", "same"],
+    ]);
+    const chosen = selectRoutesToShoot({
+      changes,
+      templateOf: (route) => (route.startsWith("/cities/") ? "/cities/" : null),
+      always: ["/", "/tickets"],
+    });
+    expect(chosen).toEqual(
+      expect.arrayContaining(["/", "/tickets", "/about", "/cities/boston"]),
+    );
+    expect(chosen).not.toContain("/cities/e");
+    expect(chosen.filter((r) => r.startsWith("/cities/"))).toHaveLength(1 + 3);
+  });
+});
+
+describe("pages are found from the built output", () => {
+  it("lists every built page as its public route", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "pages-"));
+    await mkdir(path.join(dir, "cities", "nyc"), { recursive: true });
+    await writeFile(path.join(dir, "index.html"), "");
+    await writeFile(path.join(dir, "faq.html"), "");
+    await writeFile(path.join(dir, "cities", "nyc", "index.html"), "");
+    await writeFile(path.join(dir, "cities", "style.css"), "");
+    expect((await listRoutes(dir)).sort()).toEqual([
+      "/",
+      "/cities/nyc",
+      "/faq",
+    ]);
+  });
+
+  it("treats a folder with many pages as one template and a small one as static", () => {
+    const cities = Array.from({ length: 9 }, (_, i) => `/cities/c${i}`);
+    const templateOf = templateFinder([
+      ...cities,
+      "/journal/a",
+      "/journal/b",
+      "/faq",
+    ]);
+    expect(templateOf("/cities/c3")).toBe("/cities/");
+    expect(templateOf("/journal/a")).toBeNull();
+    expect(templateOf("/faq")).toBeNull();
+  });
+});
+
+describe("the description says what the before image is", () => {
+  const block = buildEvidenceBlock({
+    previewUrl: null,
+    baseSha: "1234567890",
+    imageBase: "https://raw.example/pr-1/abc1234",
+    results: [
+      {
+        route: "/",
+        viewport: "mobile",
+        state: "changed",
+        bands: [{ top: 0, bottom: 9 }],
+      },
+    ],
+    sha: "abc1234def",
+  });
+  it("names the start commit, discloses local builds and sampling, and omits a missing preview link", () => {
+    expect(block).toContain("`1234567`");
+    expect(block).not.toContain("live now");
+    expect(block).toContain("local builds");
+    expect(block).toContain("up to 3 examples");
+    expect(block).not.toContain("Open the live preview");
+  });
+});

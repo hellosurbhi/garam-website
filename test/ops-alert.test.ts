@@ -183,6 +183,45 @@ describe("alertOps push webhook", () => {
     expect(delivered).toBe(true);
   });
 
+  it("logs why the mail channel failed without leaking the address", async () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    const failure = Object.assign(
+      new Error("Invalid recipients: priya@example.com"),
+      { code: "EAUTH", command: "AUTH PLAIN", responseCode: 535 },
+    );
+    mockSend.mockRejectedValue(failure);
+    const delivered = await alertOps({
+      flow: "ops",
+      stage: "monitor_heartbeat",
+      errorMessage: "heartbeat",
+    });
+    // The webhook still delivered, so the page itself is not lost.
+    expect(delivered).toBe(true);
+    const lines = logged.mock.calls.map((call) => call.join(" "));
+    expect(lines).toContain(
+      "[ops-alert] email channel failed: Error code=EAUTH command=AUTH PLAIN responseCode=535",
+    );
+    expect(lines.join("\n")).not.toContain("priya@example.com");
+  });
+
+  it("logs a missing mail setting and a rejected webhook by their safe messages", async () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    mockSend.mockRejectedValue(
+      new Error("ZOHO_SMTP_USER and ZOHO_SMTP_PASS are required"),
+    );
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response("no", { status: 502 }),
+    );
+    await alertOps({ flow: "ops", stage: "x", errorMessage: "y" });
+    const lines = logged.mock.calls.map((call) => call.join(" "));
+    expect(lines).toContain(
+      "[ops-alert] email channel failed: Error message=ZOHO_SMTP_USER and ZOHO_SMTP_PASS are required",
+    );
+    expect(lines).toContain(
+      "[ops-alert] webhook channel failed: Error message=alert webhook responded HTTP 502",
+    );
+  });
+
   it("a hung or failing incident record never blocks or fails the page", async () => {
     vi.useFakeTimers();
     try {

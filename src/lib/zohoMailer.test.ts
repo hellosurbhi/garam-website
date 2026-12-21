@@ -108,4 +108,53 @@ describe("zohoMailer sendMail", () => {
     mockSendMail.mockRejectedValue(new Error("SMTP connection refused"));
     await expect(sendMail(baseOpts)).rejects.toThrow("SMTP connection refused");
   });
+
+  describe("MAIL_PROVIDER", () => {
+    afterEach(() => {
+      delete import.meta.env.MAIL_PROVIDER;
+      vi.unstubAllGlobals();
+    });
+
+    it("rejects an unknown provider instead of silently using Zoho", async () => {
+      import.meta.env.MAIL_PROVIDER = "sendgrid";
+      await expect(sendMail(baseOpts)).rejects.toThrow(
+        'MAIL_PROVIDER must be "zoho" or "gmail"',
+      );
+      expect(mockCreateTransport).not.toHaveBeenCalled();
+    });
+
+    it("sends through the Gmail API and never touches Zoho SMTP when set to gmail", async () => {
+      import.meta.env.MAIL_PROVIDER = "gmail";
+      import.meta.env.GMAIL_USER = "garammasaladating@gmail.com";
+      import.meta.env.GMAIL_CLIENT_ID = "client-id";
+      import.meta.env.GMAIL_CLIENT_SECRET = "client-secret";
+      import.meta.env.GMAIL_REFRESH_TOKEN = "refresh-token";
+      mockSendMail.mockResolvedValue({ message: Buffer.from("RAW") });
+      const fetchMock = vi.fn((url: string) =>
+        Promise.resolve(
+          new Response(
+            JSON.stringify(
+              url === "https://oauth2.googleapis.com/token"
+                ? { access_token: "t", expires_in: 3600 }
+                : { id: "m1" },
+            ),
+            { status: 200 },
+          ),
+        ),
+      );
+      vi.stubGlobal("fetch", fetchMock);
+      try {
+        await sendMail(baseOpts);
+        expect(fetchMock).toHaveBeenCalledTimes(2);
+        expect(mockCreateTransport).not.toHaveBeenCalledWith(
+          expect.objectContaining({ host: "smtp.zoho.com" }),
+        );
+      } finally {
+        delete import.meta.env.GMAIL_USER;
+        delete import.meta.env.GMAIL_CLIENT_ID;
+        delete import.meta.env.GMAIL_CLIENT_SECRET;
+        delete import.meta.env.GMAIL_REFRESH_TOKEN;
+      }
+    });
+  });
 });

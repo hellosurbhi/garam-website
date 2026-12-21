@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { sendViaGmail } from "@/lib/gmailSender";
 
 export interface MailOptions {
   to: string;
@@ -21,7 +22,23 @@ function getSmtpConfig() {
   return { user, pass, fromName };
 }
 
+// WHY this file keeps its Zoho name and all Zoho code: Zoho can be switched
+// back on by setting MAIL_PROVIDER=zoho (or unsetting it) once the block on the
+// mailbox is lifted. Zoho is the default so nothing changes until Gmail is
+// explicitly selected.
 export async function sendMail(opts: MailOptions): Promise<void> {
+  const provider = import.meta.env.MAIL_PROVIDER ?? "zoho";
+  if (provider !== "zoho" && provider !== "gmail") {
+    throw new Error('MAIL_PROVIDER must be "zoho" or "gmail"');
+  }
+
+  if (provider === "gmail") {
+    const fromName =
+      import.meta.env.ZOHO_FROM_NAME ?? "Surbhi from Garam Masala Dating";
+    await sendViaGmail(opts, fromName);
+    return;
+  }
+
   const { user, pass, fromName } = getSmtpConfig();
 
   const transport = nodemailer.createTransport({

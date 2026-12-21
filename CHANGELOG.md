@@ -1,5 +1,10 @@
 # Changelog
 
+## feat(admin): Shows tab lists upcoming and past shows (2026-12-21)
+
+- The admin panel has a new Shows tab with Upcoming (soonest first), Past (newest first) and No date sections, read from the show list. Canceled and hidden shows stay listed with a label, and a show whose sale has not opened yet reads "Sale not open".
+- Dependencies: ran `npm audit fix` for the cross-spawn, glob and minimatch advisories that failed the CI security audit. Lockfile only.
+
 ## feat(tickets): coming-soon show cards stand out, and every UI PR gets screenshots (2026-12-14)
 
 - Monitoring: the alert sender now logs why a channel failed (error name, code and command only, never an address). The monitor's notification drill returned 503 on 15 Dec with no recorded cause. The apply canary setup now documents an outside scheduler (cron-job.org) because GitHub's own cron started it only about twice a day.

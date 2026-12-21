@@ -25,6 +25,9 @@ function statusLabel(e: EventEntry): string {
   if (e.hidden) return "Hidden";
   if (e.soldOut) return "Sold out";
   if (e.ticketSource === "none") return "Placeholder";
+  if (e.onSaleAt && new Date(e.onSaleAt).getTime() > Date.now()) {
+    return "Sale not open";
+  }
   return "Tickets on sale";
 }
 

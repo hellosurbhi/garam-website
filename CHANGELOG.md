@@ -1,5 +1,9 @@
 # Changelog
 
+## fix(email): site email can send through Gmail while Zoho is blocked (2026-12-21)
+
+- Zoho blocked the site's mailbox after promotional mail went out through a transactional-only account, so the daily digest, alerts and applicant notices stopped sending. A new `MAIL_PROVIDER` setting picks the sender: `zoho` (default, unchanged) or `gmail`. The Gmail path sends through the Gmail API with the existing `GMAIL_*` OAuth credentials, because that token only has the send scope and cannot log in over SMTP. All Zoho code and settings are kept so switching back is one variable.
+
 ## feat(tickets): coming-soon show cards stand out, and every UI PR gets screenshots (2026-12-14)
 
 - Monitoring: the alert sender now logs why a channel failed (error name, code and command only, never an address). The monitor's notification drill returned 503 on 15 Dec with no recorded cause. The apply canary setup now documents an outside scheduler (cron-job.org) because GitHub's own cron started it only about twice a day.

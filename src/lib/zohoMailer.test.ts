@@ -134,7 +134,7 @@ describe("zohoMailer sendMail", () => {
         Promise.resolve(
           new Response(
             JSON.stringify(
-              url.includes("oauth2")
+              url === "https://oauth2.googleapis.com/token"
                 ? { access_token: "t", expires_in: 3600 }
                 : { id: "m1" },
             ),

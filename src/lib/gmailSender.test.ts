@@ -20,6 +20,8 @@ const baseOpts = {
   html: "<p>Test body</p>",
 };
 
+const TOKEN_URL = "https://oauth2.googleapis.com/token";
+
 function jsonResponse(status: number, body: unknown) {
   return new Response(JSON.stringify(body), {
     status,
@@ -41,7 +43,7 @@ describe("gmailSender sendViaGmail", () => {
     mockSendMail.mockResolvedValue({ message: Buffer.from("RAW MIME BODY") });
     fetchMock.mockImplementation((url: string) =>
       Promise.resolve(
-        url.includes("oauth2.googleapis.com")
+        url === TOKEN_URL
           ? jsonResponse(200, { access_token: "access-1", expires_in: 3600 })
           : jsonResponse(200, { id: "gmail-msg-1" }),
       ),
@@ -115,9 +117,7 @@ describe("gmailSender sendViaGmail", () => {
   it("reuses the access token for a second send instead of refreshing again", async () => {
     await sendViaGmail(baseOpts, "Sender");
     await sendViaGmail(baseOpts, "Sender");
-    const tokenCalls = fetchMock.mock.calls.filter(([u]) =>
-      String(u).includes("oauth2.googleapis.com"),
-    );
+    const tokenCalls = fetchMock.mock.calls.filter(([u]) => u === TOKEN_URL);
     expect(tokenCalls).toHaveLength(1);
   });
 
@@ -141,7 +141,7 @@ describe("gmailSender sendViaGmail", () => {
   it("names the Gmail API error when the send fails", async () => {
     fetchMock.mockImplementation((url: string) =>
       Promise.resolve(
-        url.includes("oauth2.googleapis.com")
+        url === TOKEN_URL
           ? jsonResponse(200, { access_token: "access-1", expires_in: 3600 })
           : jsonResponse(403, { error: { message: "Daily limit exceeded" } }),
       ),

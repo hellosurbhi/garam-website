@@ -13,6 +13,7 @@ import {
   pageFingerprint,
   sampleRoutes,
   selectRoutesToShoot,
+  markupEditSignature,
   buildEvidenceBlock,
   classifyStatus,
   findChangedBands,
@@ -244,6 +245,54 @@ describe("only pages that changed are photographed", () => {
       "/events/c",
       "/events/d",
     ]);
+  });
+
+  it("samples template pages that got the identical markup edit", () => {
+    const routes = Array.from({ length: 20 }, (_, i) => `/journal/p${i}`);
+    const changes = new Map(routes.map((r) => [r, "html"]));
+    const edit = markupEditSignature(
+      "<ul><li>a</li></ul>",
+      "<ul><li>a</li><li>b</li></ul>",
+    );
+    const signatures = new Map(routes.map((r) => [r, edit]));
+    const chosen = selectRoutesToShoot({
+      changes,
+      templateOf: (route) =>
+        route.startsWith("/journal/") ? "/journal/" : null,
+      always: [],
+      signatures,
+    });
+    expect(chosen).toHaveLength(3);
+  });
+
+  it("still photographs a template page whose edit differs from the rest", () => {
+    const routes = [
+      ...Array.from({ length: 10 }, (_, i) => `/cities/c${i}`),
+      "/cities/toronto",
+    ];
+    const changes = new Map(routes.map((r) => [r, "html"]));
+    const shared = markupEditSignature("<p>a</p>", "<p>a</p><p>link</p>");
+    const own = markupEditSignature(
+      "<p>a</p>",
+      "<p>a</p><p>link</p><h1>live</h1>",
+    );
+    const signatures = new Map(
+      routes.map((r) => [r, r === "/cities/toronto" ? own : shared]),
+    );
+    const chosen = selectRoutesToShoot({
+      changes,
+      templateOf: (route) => (route.startsWith("/cities/") ? "/cities/" : null),
+      always: [],
+      signatures,
+    });
+    expect(chosen).toContain("/cities/toronto");
+    expect(chosen).toHaveLength(4);
+  });
+
+  it("treats a whitespace-only reformat as no change", () => {
+    const before = pageFingerprint("<div><p>a</p></div>", read({}));
+    const after = pageFingerprint("<div>\n    <p>a</p>\n  </div>", read({}));
+    expect(classifyPageChange(before, after)).toBe("same");
   });
 
   it("gives each page shape in a template its own sample", () => {

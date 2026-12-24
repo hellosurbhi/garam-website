@@ -349,7 +349,11 @@ const SAMPLE_PER_TEMPLATE = 3;
  * `withAssets` swaps each reference for the asset's content hash, so it also
  * differs when a stylesheet or script the page loads changed.
  */
-export function pageFingerprint(html, readAsset) {
+export function pageFingerprint(rawHtml, readAsset) {
+  // WHY whitespace between tags is collapsed: a formatter pass over a template
+  // re-indents the built HTML on hundreds of pages without changing a pixel, and
+  // every one of them would then be photographed as "changed".
+  const html = rawHtml.replace(/\s+/g, " ").replace(/> </g, "><");
   const structure = html.replace(ASSET_REFERENCE, (ref) =>
     ref.replace(HASHED_ASSET, "$1.$2"),
   );
@@ -371,6 +375,34 @@ export function pageFingerprint(html, readAsset) {
     .update([...classes].sort().join(" "))
     .digest("hex");
   return { structure, withAssets, assets, shape };
+}
+
+/**
+ * WHY an edit signature: a data change that reaches a whole template (adding a
+ * show adds one city link to 288 journal pages and 308 city pages) edits every
+ * page in the same way, so photographing all of them proves nothing the first
+ * few do not. Pages that received the identical added and removed lines share a
+ * signature and are sampled; a page with its own distinct edit has its own
+ * signature and is still photographed. Lines are split on tag boundaries so the
+ * minified one-line HTML still diffs.
+ */
+export function markupEditSignature(beforeHtml, afterHtml, route = "") {
+  // WHY the page's own slug is masked: tracking attributes such as
+  // data-article-slug carry it, so the same added link would otherwise look
+  // different on every page and nothing would ever group.
+  const slug = route.slice(route.lastIndexOf("/") + 1);
+  const mask = (line) =>
+    slug.length > 2 ? line.replaceAll(slug, "{page}") : line;
+  const split = (html) => html.replace(/></g, ">\n<").split("\n");
+  const before = split(beforeHtml);
+  const after = split(afterHtml);
+  const beforeSet = new Set(before);
+  const afterSet = new Set(after);
+  const edits = [
+    ...before.filter((l) => !afterSet.has(l)).map((l) => `-${mask(l)}`),
+    ...after.filter((l) => !beforeSet.has(l)).map((l) => `+${mask(l)}`),
+  ];
+  return createHash("sha1").update(edits.join("\n")).digest("hex");
 }
 
 /** The asset files whose bytes differ, by unhashed name. Empty unless "assets". */
@@ -403,8 +435,10 @@ export function sampleRoutes(routes, count = SAMPLE_PER_TEMPLATE) {
 }
 
 /**
- * Pages to photograph. Markup changes, new and removed pages and the always
- * pages are photographed in full. A page that differs only because a shared
+ * Pages to photograph. New and removed pages and the always pages are
+ * photographed in full, as is a page whose markup edit is unlike its
+ * template's others. Template pages that received the identical markup edit are
+ * sampled, like those that differ only because a shared
  * stylesheet or script changed is photographed for static pages, but for a
  * template with many instances (cities, events) only a sample is, since they
  * share one layout and the same style change shows on all of them alike.
@@ -420,11 +454,11 @@ export function selectRoutesToShoot({
   for (const [route, kind] of changes) {
     if (kind === "same") continue;
     const prefix = templateOf(route);
-    if (kind === "assets" && prefix) {
+    if ((kind === "assets" || kind === "html") && prefix) {
       // WHY grouped by which files changed: pages that differ by the same
       // stylesheet look alike, so a sample covers them. Pages that differ by
       // different files (four event images replaced) each need their own photo.
-      const group = `${prefix}|${signatures.get(route) ?? ""}`;
+      const group = `${prefix}|${kind}|${signatures.get(route) ?? ""}`;
       assetOnlyByTemplate.set(group, [
         ...(assetOnlyByTemplate.get(group) ?? []),
         route,
@@ -550,7 +584,12 @@ async function changedRoutes({ beforeDir, afterDir, routes, templateOf }) {
     const after = await fingerprintRoute(afterDir, route);
     const kind = classifyPageChange(before, after);
     changes.set(route, kind);
-    if (kind === "assets") {
+    if (kind === "html") {
+      signatures.set(
+        route,
+        markupEditSignature(before.structure, after.structure, route),
+      );
+    } else if (kind === "assets") {
       signatures.set(
         route,
         `${changedAssetNames(before, after).join(",")}|${after.shape}`,

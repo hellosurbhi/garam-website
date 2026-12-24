@@ -58,8 +58,8 @@ export interface EventEntry {
   url: string;
   hidden?: boolean;
   isoDate?: string; // YYYY-MM-DD — present only for events with a specific date
-  startTime?: string; // HH:MM 24h format, ET (default: "20:00")
-  endTime?: string; // HH:MM 24h format, ET (default: "22:00")
+  startTime?: string; // HH:MM 24h format, in the show's own zone (default: "20:00")
+  endTime?: string; // HH:MM 24h format, in the show's own zone (default: "22:00")
   venue?: EventVenue;
   price?: string; // Amount in `priceCurrency`, e.g. "15": JSON-LD (offers.price) only, never rendered in UI
   priceCurrency?: string; // ISO 4217 code for `price` (default "USD"); set "CAD" for Canadian shows

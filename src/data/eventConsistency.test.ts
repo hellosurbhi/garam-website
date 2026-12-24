@@ -110,8 +110,12 @@ describe("every announced show is complete", () => {
       if (e.venue && !EASTERN_REGIONS.has(e.venue.addressRegion)) {
         expect(e.timezone, "non-Eastern venue needs a timezone").toBeTruthy();
       }
-      expect(getEventZone(e)).toMatch(/^[A-Za-z_]+\/[A-Za-z_]+/);
-      if (e.startTime && e.endTime) expect(e.startTime < e.endTime).toBe(true);
+      // Throws RangeError on an invalid IANA zone.
+      expect(
+        () => new Intl.DateTimeFormat("en", { timeZone: getEventZone(e) }),
+      ).not.toThrow();
+      expect(e.startTime, "startTime is required").toBeTruthy();
+      expect(e.endTime, "endTime is required").toBeTruthy();
     },
   );
 });
@@ -138,7 +142,9 @@ describe("slugs and history", () => {
       );
       expect(
         lines.some(
-          (l) => l.includes(e.city) && stamps.some((s) => l.includes(s)),
+          (l) =>
+            l.includes(e.city) &&
+            stamps.some((s) => new RegExp(`\\b${s}\\b`).test(l)),
         ),
         `EVENTS-HISTORY.md needs a line naming "${e.city}" and "${stamps[0]}"`,
       ).toBe(true);
@@ -160,8 +166,10 @@ describe("a live city never shows copy about some other show", () => {
         copy.metaDescription,
         ...copy.faqItems.map((f) => `${f.q} ${f.a}`),
       ].join("\n");
+      // Independent of the filter's own regex on purpose: a broader net so a
+      // new stale phrasing in stored copy fails here instead of shipping.
       expect(text).not.toMatch(
-        /no date confirmed|venue tbd|join the waitlist/i,
+        /waitlist|presale|\btbd\b|no (confirmed )?date|not (yet )?(been )?(confirmed|announced)|first show|first to know|when we (announce|confirm)/i,
       );
       const [, m, d] = live.isoDate!.split("-").map(Number);
       const month = new Date(Date.UTC(2000, m - 1, 1)).toLocaleString("en-US", {

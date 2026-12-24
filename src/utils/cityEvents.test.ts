@@ -10,6 +10,7 @@ import {
 } from "./cityEvents";
 import { cities } from "../data/cities";
 import type { EventEntry } from "@/data/events";
+import { events } from "../data/events";
 
 function makeEvent(overrides: Partial<EventEntry> = {}): EventEntry {
   return {
@@ -296,5 +297,16 @@ describe("isStaleCityAnswer (real stored copy against live shows)", () => {
         allVenues,
       ),
     ).toBe(false);
+  });
+});
+
+describe("real stored Toronto copy once a show is live", () => {
+  it("drops every waitlist-era answer and keeps no stale claim", () => {
+    const toronto = cities.toronto;
+    const live = events.find((e) => e.citySlug === "toronto")!;
+    const copy = buildLiveCityCopy(toronto, "2027-01-01", [live])!;
+    const text = copy.faqItems.map((f) => `${f.q} ${f.a}`).join("\n");
+    expect(text).not.toMatch(/waitlist|presale|first show|go public/i);
+    expect(text).toMatch(/April 3, 2027/);
   });
 });

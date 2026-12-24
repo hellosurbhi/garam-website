@@ -1,4 +1,6 @@
-import { isDisplayable } from "@/data/events";
+// WHY: relative, not "@/": cityEvents.ts imports this file and astro.config.mjs
+// imports cityEvents.ts, and Astro's config loader cannot resolve the alias.
+import { isDisplayable } from "../data/events";
 
 const MONTHS: Record<string, number> = {
   Jan: 0,

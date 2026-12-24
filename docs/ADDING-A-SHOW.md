@@ -1,6 +1,6 @@
 # Adding a show
 
-One edit in `src/data/events.ts` updates the whole site. Nothing else is hand-edited per show.
+One edit in `src/data/events.ts` updates the whole site. Beyond the history and changelog lines in step 5, nothing else is hand-edited per show.
 
 ## Steps
 
@@ -16,7 +16,7 @@ One edit in `src/data/events.ts` updates the whole site. Nothing else is hand-ed
 - The city page: "Upcoming show" box, ticket button, generated meta description and FAQ answers for the date and venue, and the FAQ structured data.
 - The cities hub badge ("Tickets Available") and its active-first sort.
 - The tickets page, home show cards, `/events/<slug>` page, event structured data (price currency, time zone), the sitemap priority, `llms.txt` and `llms-full.txt`.
-- When the show date passes, every one of these reverts on the next build.
+- When the show date passes, every one of these reverts on the next build (deploys rebuild the site; show day rolls over at the UTC date).
 
 ## Do not edit per show
 
@@ -24,4 +24,4 @@ One edit in `src/data/events.ts` updates the whole site. Nothing else is hand-ed
 
 ## If the consistency test fails
 
-`src/data/eventConsistency.test.ts` fails with the field to fix: a missing city file, a ticket URL that does not match `ticketSource`, a Canadian venue without CAD, a non-Eastern venue without `timezone`, a duplicate slug or a missing history line. Fix the event entry, never the test. Past, hidden and canceled events are never checked.
+`src/data/eventConsistency.test.ts` fails with the field to fix: a missing city file, a ticket URL that does not match `ticketSource`, a Canadian venue without CAD, a non-Eastern venue without `timezone`, a duplicate slug or a missing history line. Fix the event entry, never the test. Past, hidden and canceled events skip every check except slug uniqueness.

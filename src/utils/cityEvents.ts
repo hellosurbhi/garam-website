@@ -6,6 +6,7 @@
 import { events, isDisplayable } from "../data/events";
 import type { EventEntry } from "../data/events";
 import type { CityData } from "../data/cities/types";
+import { formatOnSaleDate } from "./eventDate";
 
 function currentDay(): string {
   return new Date().toISOString().slice(0, 10);
@@ -100,7 +101,7 @@ export function resolveCityBadge(
   eventList: EventEntry[] = events,
 ): string {
   if (isCityLive(city.slug, today, eventList)) return "Tickets Available";
-  if (!/ticket/i.test(city.badgeLabel)) return city.badgeLabel;
+  if (!/ticket|upcoming/i.test(city.badgeLabel)) return city.badgeLabel;
   const announced = eventList.some(
     (e) => e.citySlug === city.slug && isAnnouncedEvent(e, today),
   );
@@ -122,8 +123,15 @@ const MONTHS = [
   "December",
 ];
 
+// Waitlist-era wording. Any stored answer that says one of these describes a
+// city with no show, so it is wrong the moment a show is live. Deliberately
+// broad: dropping a good waitlist answer on a live page costs nothing, keeping
+// a stale one tells visitors there is no date.
 const STALE_PHRASES =
-  /no date confirmed|venue tbd|join the waitlist|is coming to|waitlist members first|no date is live/i;
+  /waitlist|presale|\btbd\b|no (confirmed )?date|date (is |has )?(not|n't|yet)|not (yet )?(been )?(confirmed|announced)|(first|next) show|first to know|when we (announce|confirm|land)|is coming to|before tickets go public|stay tuned/i;
+
+/** Clock times ("7 PM", "7:30 PM") in stored copy go stale when a show moves. */
+const CLOCK_TIME = /\b\d{1,2}(:\d{2})?\s?(am|pm)\b/i;
 
 /** "April 3, 2027" from an ISO date, with no timezone math. */
 function longDate(isoDate: string): string {
@@ -172,10 +180,16 @@ export function isStaleCityAnswer(
   live: EventEntry,
   eventList: EventEntry[] = events,
 ): boolean {
-  if (STALE_PHRASES.test(answer)) return true;
-  const [, lm, ld] = (live.isoDate ?? "").split("-").map(Number);
+  if (STALE_PHRASES.test(answer) || CLOCK_TIME.test(answer)) return true;
+  const [ly, lm, ld] = (live.isoDate ?? "").split("-").map(Number);
   if (mentionedDates(answer).some((d) => d.month !== lm || d.day !== ld)) {
     return true;
+  }
+  // A year written after a month and day must be the live show's year.
+  for (const m of answer.matchAll(
+    /\b[A-Za-z]{3,9}\.?\s+\d{1,2},?\s+(20\d{2})\b/g,
+  )) {
+    if (Number(m[1]) !== ly) return true;
   }
   const text = normalizeVenue(answer);
   const liveAliases = live.venue ? venueAliases(live.venue.name) : [];
@@ -207,24 +221,46 @@ export function buildLiveCityCopy(
   if (!live?.isoDate) return null;
   const when = longDate(live.isoDate);
   const venue = live.venue?.name;
+  const soon = live.onSaleAt && Date.parse(live.onSaleAt) > Date.now();
+  const saleLine = live.soldOut
+    ? "This show is sold out."
+    : soon
+      ? `Tickets go on sale ${formatOnSaleDate(live.onSaleAt!, live.timezone)}.`
+      : "Tickets are on sale now.";
   const where = venue
     ? [venue, live.venue?.streetAddress].filter(Boolean).join(", ")
     : `${city.displayName}`;
-  const metaDescription = venue
+  const generatedMeta = venue
     ? `Garam Masala Dating is live in ${city.displayName} on ${when} at ${venue}. Get tickets to the live comedy dating show.`
     : `Garam Masala Dating is live in ${city.displayName} on ${when}. Get tickets to the live comedy dating show.`;
+  // Hand-written meta that is still true stays untouched.
+  const metaDescription = isStaleCityAnswer(
+    city.metaDescription,
+    live,
+    eventList,
+  )
+    ? generatedMeta
+    : city.metaDescription;
+  const kept = (city.faqItems ?? []).filter(
+    (item) =>
+      !isStaleCityAnswer(item.a, live, eventList) &&
+      !isStaleCityAnswer(item.q, live, eventList),
+  );
+  // A kept stored when/where question already answers it: do not duplicate.
+  const answers = (re: RegExp) => kept.some((i) => re.test(i.q));
   const faqItems = [
-    {
-      q: `When is Garam Masala Dating in ${city.displayName}?`,
-      a: `${when}. Tickets are on sale now.`,
-    },
-    {
-      q: `Where is the ${city.displayName} show?`,
-      a: `${where}.`,
-    },
-    ...(city.faqItems ?? []).filter(
-      (item) => !isStaleCityAnswer(item.a, live, eventList),
-    ),
+    ...(answers(/^when (is|will)\b/i)
+      ? []
+      : [
+          {
+            q: `When is Garam Masala Dating in ${city.displayName}?`,
+            a: `${when}. ${saleLine}`,
+          },
+        ]),
+    ...(answers(/^where (is|will|are)\b/i)
+      ? []
+      : [{ q: `Where is the ${city.displayName} show?`, a: `${where}.` }]),
+    ...kept,
   ];
   return { metaDescription, faqItems };
 }

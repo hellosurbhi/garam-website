@@ -138,4 +138,20 @@ describe("December California ticket sales", () => {
       ).toHaveLength(0);
     },
   );
+  it("lists Toronto Apr 3 2027 at Comedy Bar in CAD and Toronto time", () => {
+    const event = events.find((e) => e.slug === "toronto-2027-04-03")!;
+    expect(event.ticketSource).toBe("other-platform");
+    expect(event.url).toBe(
+      "https://comedybar.ca/shows/garam-masala-dating-show",
+    );
+    expect(event.timezone).toBe("America/Toronto");
+    const schema = JSON.parse(buildEventSchemas([event])[0]);
+    expect(schema.startDate).toBe("2027-04-03T17:00:00-04:00");
+    expect(schema.offers.priceCurrency).toBe("CAD");
+    expect(schema.location.address.addressCountry).toBe("CA");
+    const merged = computeAllEvents(events, comingSoonEvents, "2026-12-24");
+    expect(
+      merged.filter((e) => e.citySlug === "toronto" && e.date === "TBA"),
+    ).toHaveLength(0);
+  });
 });

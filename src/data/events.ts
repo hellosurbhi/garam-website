@@ -61,7 +61,8 @@ export interface EventEntry {
   startTime?: string; // HH:MM 24h format, ET (default: "20:00")
   endTime?: string; // HH:MM 24h format, ET (default: "22:00")
   venue?: EventVenue;
-  price?: string; // USD amount, e.g. "15": JSON-LD (offers.price) only, never rendered in UI
+  price?: string; // Amount in `priceCurrency`, e.g. "15": JSON-LD (offers.price) only, never rendered in UI
+  priceCurrency?: string; // ISO 4217 code for `price` (default "USD"); set "CAD" for Canadian shows
   soldOut?: boolean; // Machine-readable sold-out flag; do not use tagline for control flow
   tagline?: string; // Short status line shown on the card (e.g. "Selling fast")
   eventbriteId?: string; // Numeric Eventbrite event ID
@@ -149,6 +150,15 @@ const VENUE_NEXT_IN_LINE: EventVenue = {
   addressRegion: "PA",
   postalCode: "19123",
   addressCountry: "US",
+};
+
+const VENUE_COMEDY_BAR_TORONTO: EventVenue = {
+  name: "Comedy Bar Danforth",
+  streetAddress: "2800 Danforth Avenue",
+  addressLocality: "Toronto",
+  addressRegion: "ON",
+  postalCode: "M4C 1M1",
+  addressCountry: "CA",
 };
 
 const VENUE_LINCOLN_LODGE: EventVenue = {
@@ -854,6 +864,27 @@ export const events: EventEntry[] = [
     venue: VENUE_NEXT_IN_LINE,
     price: "15",
     eventbriteId: "2006131708945",
+  },
+  {
+    date: "Apr 3",
+    city: "Toronto",
+    state: "Ontario",
+    stateAbbr: "ON",
+    citySlug: "toronto",
+    slug: buildEventSlug("toronto", "2027-04-03"),
+    description:
+      "Garam Masala Dating comes to Toronto for the first time at Comedy Bar on the Danforth, with two real singles on a blind date in front of a live audience.",
+    lineup: DEFAULT_LINEUP,
+    ticketSource: "other-platform",
+    url: "https://comedybar.ca/shows/garam-masala-dating-show",
+    isoDate: "2027-04-03",
+    startTime: "17:00",
+    endTime: "19:00",
+    timezone: "America/Toronto",
+    venue: VENUE_COMEDY_BAR_TORONTO,
+    price: "35.75",
+    priceCurrency: "CAD",
+    note: "Added Dec 24 2026 at Comedy Bar Danforth; ticket link is the venue's own show page",
   },
 ];
 

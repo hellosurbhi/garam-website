@@ -1,5 +1,9 @@
 # Changelog
 
+## feat(events): Toronto April 3 2027 at Comedy Bar (2026-12-24)
+
+- Toronto now has a real show card and event page with a ticket link to the venue's own page. Event structured data now reads an optional `priceCurrency` per show (default USD) so Toronto lists as CAD instead of wrongly claiming US dollars.
+
 ## feat(tickets): coming-soon show cards stand out, and every UI PR gets screenshots (2026-12-14)
 
 - Monitoring: the alert sender now logs why a channel failed (error name, code and command only, never an address). The monitor's notification drill returned 503 on 15 Dec with no recorded cause. The apply canary setup now documents an outside scheduler (cron-job.org) because GitHub's own cron started it only about twice a day.

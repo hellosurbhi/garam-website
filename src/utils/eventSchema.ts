@@ -100,7 +100,7 @@ export function buildEventSchemas(eventsList: EventEntry[]): string[] {
           // ad-trust content live, see /api/go/[slug].
           url: `${BASE}/events/${e.slug}`,
           price: e.price ?? "15",
-          priceCurrency: "USD",
+          priceCurrency: e.priceCurrency ?? "USD",
           availability,
           ...(e.onSaleAt ? { validFrom: e.onSaleAt } : {}),
         },

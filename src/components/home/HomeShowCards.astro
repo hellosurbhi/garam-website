@@ -26,7 +26,9 @@ const taglineMap = buildTaglineMap(events);
     ? EVENTS.waitlistDatedTagline
     : EVENTS.waitlistUndatedTagline;
   const cityLabel = formatEventLocation(event);
-  const onSaleLabel = event.onSaleAt ? formatOnSaleDate(event.onSaleAt) : "";
+  const onSaleLabel = event.onSaleAt
+    ? formatOnSaleDate(event.onSaleAt, event.timezone)
+    : "";
   // The tracked redirect (fires server + browser InitiateCheckout, then
   // 302s to the real checkout): see src/pages/api/go/[slug].ts and
   // src/lib/ticketCtaTracking.ts. Sold-out clicks skip this and link
@@ -43,6 +45,7 @@ const taglineMap = buildTaglineMap(events);
         data-notify-city={cityLabel}
         data-notify-city-slug={`presale-${event.isoDate}`}
         data-notify-on-sale-at={event.onSaleAt}
+        data-notify-timezone={event.timezone}
         data-presale-notify={event.onSaleAt}
         data-ph-capture="cta_clicked"
         data-ph-cta="notify_me"

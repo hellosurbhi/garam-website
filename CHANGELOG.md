@@ -1,5 +1,12 @@
 # Changelog
 
+## feat(events): one edit in events.ts updates every show surface (2026-12-24)
+
+- A city is now "live" only because `events.ts` holds an upcoming ticketed show for it. The city page meta description and FAQ, the cities hub badge and sort, `llms.txt`, `llms-full.txt` and the sitemap priority all read that one rule, so Toronto (and any city whose file says "coming soon") updates with no per-city edit. Stored waitlist-era FAQ answers about another date or venue are filtered out of the live page, never rewritten. Past shows revert on the next build.
+- `llms.txt` and `llms-full.txt` list every city, not only the ones in `active.ts`, split upcoming and past at the same date (a show dated today is upcoming), and print the show's own time zone instead of "ET".
+- On-sale times use the show's time zone, Eventbrite order sync records the order's own currency, and `eventZone.ts` holds the currency and zone defaults.
+- New `eventConsistency.test.ts` fails the build when an announced show is missing its city file, venue, matching ticket source, currency, time zone, unique slug or history line. New `docs/ADDING-A-SHOW.md` documents the steps. Removed the unused `citiesIndex` export.
+
 ## feat(events): Toronto April 3 2027 at Comedy Bar (2026-12-24)
 
 - Toronto now has a real show card and event page with a ticket link to the venue's own page. Event structured data now reads an optional `priceCurrency` per show (default USD) so Toronto lists as CAD instead of wrongly claiming US dollars.

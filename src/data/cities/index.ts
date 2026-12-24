@@ -4,6 +4,7 @@
  */
 export type { CityData, CityCta, CityRegion, CitySection } from "./types";
 import type { CityData, CityRegion } from "./types";
+import { isCityLive } from "../../utils/cityEvents";
 import { activeCities } from "./active";
 import { usNortheastCities } from "./us-northeast";
 import { usSoutheastCities } from "./us-southeast";
@@ -73,10 +74,14 @@ export function citiesByRegion(): { region: CityRegion; cities: CityData[] }[] {
       grouped.set(city.region, [city]);
     }
   }
+  // A city is "active" for ordering when its stored status says so OR
+  // events.ts holds an upcoming ticketed show for it.
+  const isActive = (c: CityData): boolean =>
+    c.status === "active" || isCityLive(c.slug);
   for (const list of grouped.values()) {
     list.sort((a, b) => {
-      if (a.status === "active" && b.status !== "active") return -1;
-      if (b.status === "active" && a.status !== "active") return 1;
+      if (isActive(a) && !isActive(b)) return -1;
+      if (isActive(b) && !isActive(a)) return 1;
       return a.displayName.localeCompare(b.displayName);
     });
   }
@@ -85,23 +90,6 @@ export function citiesByRegion(): { region: CityRegion; cities: CityData[] }[] {
     return list !== undefined && list.length > 0;
   }).map((region) => ({ region, cities: grouped.get(region)! }));
 }
-
-/**
- * Flat ordered list: active first, then US, then India, then rest.
- */
-export const citiesIndex: CityData[] = Object.values(cities).sort((a, b) => {
-  if (a.status === "active" && b.status !== "active") return -1;
-  if (b.status === "active" && a.status !== "active") return 1;
-  const aUS = a.addressCountry === "US";
-  const bUS = b.addressCountry === "US";
-  if (aUS && !bUS) return -1;
-  if (bUS && !aUS) return 1;
-  const aIN = a.addressCountry === "IN";
-  const bIN = b.addressCountry === "IN";
-  if (aIN && !bIN) return -1;
-  if (bIN && !aIN) return 1;
-  return a.displayName.localeCompare(b.displayName);
-});
 
 export function getCityBySlug(slug: string): CityData | undefined {
   return cities[slug];

@@ -1,5 +1,11 @@
-import { events, isDisplayable } from "@/data/events";
-import type { EventEntry } from "@/data/events";
+// WHY: relative imports, not the "@/" alias, because astro.config.mjs imports
+// this file directly (sitemap priority must use the same "city is live" rule as
+// the pages) and Astro's config loader does not apply the alias defined inside
+// that same config. If this file stops being imported by astro.config.mjs and
+// cities/index.ts, the restriction no longer applies.
+import { events, isDisplayable } from "../data/events";
+import type { EventEntry } from "../data/events";
+import type { CityData } from "../data/cities/types";
 
 function currentDay(): string {
   return new Date().toISOString().slice(0, 10);
@@ -54,4 +60,171 @@ export function citySlugsWithUpcomingEvents(
     }
   }
   return [...slugs];
+}
+
+/** Announced = displayable and dated today or later; ticket URL not required. */
+export function isAnnouncedEvent(
+  e: EventEntry,
+  today: string = currentDay(),
+): boolean {
+  return isDisplayable(e) && !!e.isoDate && e.isoDate >= today;
+}
+
+/** Exact complement of isAnnouncedEvent among dated displayable events. */
+export function isPastEvent(
+  e: EventEntry,
+  today: string = currentDay(),
+): boolean {
+  return isDisplayable(e) && !!e.isoDate && e.isoDate < today;
+}
+
+/** A city is live when events.ts holds an upcoming ticketed show for it. */
+export function isCityLive(
+  citySlug: string,
+  today: string = currentDay(),
+  eventList: EventEntry[] = events,
+): boolean {
+  return eventList.some(
+    (e) => e.citySlug === citySlug && isUpcomingEvent(e, today),
+  );
+}
+
+/**
+ * Hub and summary badge. Live cities read "Tickets Available". Otherwise the
+ * stored label, except one that claims tickets (nothing is on sale), which
+ * becomes "Announced" when a ticket-less show exists and "Coming Soon" if not.
+ */
+export function resolveCityBadge(
+  city: Pick<CityData, "slug" | "badgeLabel">,
+  today: string = currentDay(),
+  eventList: EventEntry[] = events,
+): string {
+  if (isCityLive(city.slug, today, eventList)) return "Tickets Available";
+  if (!/ticket/i.test(city.badgeLabel)) return city.badgeLabel;
+  const announced = eventList.some(
+    (e) => e.citySlug === city.slug && isAnnouncedEvent(e, today),
+  );
+  return announced ? "Announced" : "Coming Soon";
+}
+
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+const STALE_PHRASES =
+  /no date confirmed|venue tbd|join the waitlist|is coming to|waitlist members first|no date is live/i;
+
+/** "April 3, 2027" from an ISO date, with no timezone math. */
+function longDate(isoDate: string): string {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
+}
+
+function normalizeVenue(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^the /, "");
+}
+
+/** Full normalized name plus the part after " at ". Needs 2+ words. */
+function venueAliases(name: string): string[] {
+  const full = normalizeVenue(name);
+  const after = full.includes(" at ") ? full.split(" at ").pop()! : "";
+  return [full, after].filter((a) => a.split(" ").length >= 2);
+}
+
+function mentionedDates(text: string): Array<{ month: number; day: number }> {
+  const out: Array<{ month: number; day: number }> = [];
+  const re =
+    /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})\b/gi;
+  for (const m of text.matchAll(re)) {
+    const month = MONTHS.findIndex((n) =>
+      n.toLowerCase().startsWith(m[1].toLowerCase().slice(0, 3)),
+    );
+    out.push({ month: month + 1, day: Number(m[2]) });
+  }
+  return out;
+}
+
+/**
+ * True when a stored FAQ answer still describes some other show. Ordered,
+ * independent checks: stale phrase, then a date other than the live show's,
+ * then a venue defined in events.ts other than the live venue (an answer that
+ * names the live venue is never dropped for venue reasons).
+ */
+export function isStaleCityAnswer(
+  answer: string,
+  live: EventEntry,
+  eventList: EventEntry[] = events,
+): boolean {
+  if (STALE_PHRASES.test(answer)) return true;
+  const [, lm, ld] = (live.isoDate ?? "").split("-").map(Number);
+  if (mentionedDates(answer).some((d) => d.month !== lm || d.day !== ld)) {
+    return true;
+  }
+  const text = normalizeVenue(answer);
+  const liveAliases = live.venue ? venueAliases(live.venue.name) : [];
+  if (liveAliases.some((a) => text.includes(a))) return false;
+  return eventList.some(
+    (e) =>
+      e.venue &&
+      e.venue.name !== live.venue?.name &&
+      venueAliases(e.venue.name).some((a) => text.includes(a)),
+  );
+}
+
+/**
+ * Meta description and FAQ for a city with a live show, built from the event
+ * so the stored waitlist-era copy never contradicts it. Stored copy is only
+ * filtered at render time, never edited. Returns null when no show is live.
+ */
+export function buildLiveCityCopy(
+  city: CityData,
+  today: string = currentDay(),
+  eventList: EventEntry[] = events,
+): {
+  metaDescription: string;
+  faqItems: Array<{ q: string; a: string }>;
+} | null {
+  const live = eventList
+    .filter((e) => e.citySlug === city.slug && isUpcomingEvent(e, today))
+    .sort((a, b) => (a.isoDate ?? "").localeCompare(b.isoDate ?? ""))[0];
+  if (!live?.isoDate) return null;
+  const when = longDate(live.isoDate);
+  const venue = live.venue?.name;
+  const where = venue
+    ? [venue, live.venue?.streetAddress].filter(Boolean).join(", ")
+    : `${city.displayName}`;
+  const metaDescription = venue
+    ? `Garam Masala Dating is live in ${city.displayName} on ${when} at ${venue}. Get tickets to the live comedy dating show.`
+    : `Garam Masala Dating is live in ${city.displayName} on ${when}. Get tickets to the live comedy dating show.`;
+  const faqItems = [
+    {
+      q: `When is Garam Masala Dating in ${city.displayName}?`,
+      a: `${when}. Tickets are on sale now.`,
+    },
+    {
+      q: `Where is the ${city.displayName} show?`,
+      a: `${where}.`,
+    },
+    ...(city.faqItems ?? []).filter(
+      (item) => !isStaleCityAnswer(item.a, live, eventList),
+    ),
+  ];
+  return { metaDescription, faqItems };
 }

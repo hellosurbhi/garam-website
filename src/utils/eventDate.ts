@@ -74,8 +74,12 @@ export const ON_SALE_DATE_FORMAT: Intl.DateTimeFormatOptions = {
   timeZoneName: "short",
 };
 
-export function formatOnSaleDate(iso: string): string {
-  return new Date(iso).toLocaleString("en-US", ON_SALE_DATE_FORMAT);
+/** On-sale moment in the show's own zone (Eastern unless `timezone` is set). */
+export function formatOnSaleDate(iso: string, timezone?: string): string {
+  return new Date(iso).toLocaleString("en-US", {
+    ...ON_SALE_DATE_FORMAT,
+    ...(timezone ? { timeZone: timezone } : {}),
+  });
 }
 
 /**

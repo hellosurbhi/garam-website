@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { cities, citiesIndex, getCityBySlug, citiesByRegion } from "./cities";
+import { cities, getCityBySlug, citiesByRegion } from "./cities";
 
 const VALID_STATUSES = new Set(["active", "coming-soon", "past"]);
 
@@ -152,23 +152,6 @@ describe("cities", () => {
         city.faqItems?.length ?? 0,
         `${slug} should have at least 6 FAQ items`,
       ).toBeGreaterThanOrEqual(6);
-    }
-  });
-});
-
-describe("citiesIndex", () => {
-  it("is a non-empty array", () => {
-    expect(citiesIndex.length).toBeGreaterThan(0);
-  });
-
-  it("active cities come first", () => {
-    const firstInactive = citiesIndex.findIndex((c) => c.status !== "active");
-    const lastActive = citiesIndex.reduce(
-      (acc, c, i) => (c.status === "active" ? i : acc),
-      -1,
-    );
-    if (lastActive >= 0 && firstInactive >= 0) {
-      expect(lastActive).toBeLessThan(firstInactive);
     }
   });
 });

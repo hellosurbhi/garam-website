@@ -39,7 +39,9 @@ const isSoldOut = event.soldOut ?? false;
 const isLive = Boolean(event.url) && event.url !== "#";
 const isPresale =
   Boolean(event.onSaleAt) && new Date(event.onSaleAt!) > new Date();
-const onSaleLabel = event.onSaleAt ? formatOnSaleDate(event.onSaleAt) : "";
+const onSaleLabel = event.onSaleAt
+  ? formatOnSaleDate(event.onSaleAt, event.timezone)
+  : "";
 
 // WHY the two "Get Tickets" anchors below carry no target="_blank" (every
 // other ticket CTA on the site does: TicketCard, HomeShows, HomeHero,
@@ -65,104 +67,62 @@ const sharedTrackingAttrs = {
 };
 ---
 
-{
-  isCanceled && (
-    <div class="event-cta event-cta--past">
-      <p class="event-cta__note">This show was canceled.</p>
-      <a href="/tickets" class="event-cta__button event-cta__button--outline">
-        See Upcoming Shows
-      </a>
-    </div>
-  )
-}
+{isCanceled && (
+  <div class="event-cta event-cta--past">
+    <p class="event-cta__note">This show was canceled.</p>
+    <a href="/tickets" class="event-cta__button event-cta__button--outline">
+      See Upcoming Shows
+    </a>
+  </div>
+)}
 
-{
-  !isCanceled && isPast && (
-    <div class="event-cta event-cta--past">
-      <p class="event-cta__note">This show has already happened.</p>
-      <a href="/tickets" class="event-cta__button event-cta__button--outline">
-        See Upcoming Shows
-      </a>
-    </div>
-  )
-}
+{!isCanceled && isPast && (
+  <div class="event-cta event-cta--past">
+    <p class="event-cta__note">This show has already happened.</p>
+    <a href="/tickets" class="event-cta__button event-cta__button--outline">
+      See Upcoming Shows
+    </a>
+  </div>
+)}
 
-{
-  !isCanceled && !isPast && isSoldOut && (
+{!isCanceled && !isPast && isSoldOut && (
+  <button
+    type="button"
+    class="event-cta__button event-cta__button--notify"
+    data-notify-city={cityLabel}
+    data-notify-city-slug={event.citySlug}
+    data-ph-capture="cta_clicked"
+    data-ph-cta="notify_me"
+    data-cta-text="Sold Out, Get Notified"
+    {...sharedTrackingAttrs}
+  >
+    Sold Out. Get Notified for the Next Show
+  </button>
+)}
+
+{!isCanceled && !isPast && !isSoldOut && isPresale && (
+  <>
     <button
       type="button"
       class="event-cta__button event-cta__button--notify"
       data-notify-city={cityLabel}
       data-notify-city-slug={event.citySlug}
-      data-ph-capture="cta_clicked"
-      data-ph-cta="notify_me"
-      data-cta-text="Sold Out, Get Notified"
-      {...sharedTrackingAttrs}
-    >
-      Sold Out. Get Notified for the Next Show
-    </button>
-  )
-}
-
-{
-  !isCanceled && !isPast && !isSoldOut && isPresale && (
-    <>
-      <button
-        type="button"
-        class="event-cta__button event-cta__button--notify"
-        data-notify-city={cityLabel}
-        data-notify-city-slug={event.citySlug}
-        data-notify-on-sale-at={event.onSaleAt}
-        data-presale-notify={event.onSaleAt}
-        data-ph-capture="cta_clicked"
-        data-ph-cta="notify_me"
-        data-cta-text="Notify Me"
-        {...sharedTrackingAttrs}
-      >
-        Notify Me. On Sale {onSaleLabel}
-      </button>
-      <a
-        href={goHref}
-        class="event-cta__button event-cta__button--primary"
-        data-go-ticket
-        data-presale-live
-        hidden
-        data-event-slug={event.slug}
-        data-event-vendor={vendorFromUrl(event.url)}
-        data-ph-capture="cta_clicked"
-        data-ph-cta="get_tickets"
-        data-cta-text="Get Tickets"
-        {...sharedTrackingAttrs}
-      >
-        Get Tickets
-      </a>
-    </>
-  )
-}
-
-{
-  !isCanceled && !isPast && !isSoldOut && !isPresale && !isLive && (
-    <button
-      type="button"
-      class="event-cta__button event-cta__button--notify"
-      data-notify-city={cityLabel}
-      data-notify-city-slug={event.citySlug}
+      data-notify-on-sale-at={event.onSaleAt}
+      data-notify-timezone={event.timezone}
+      data-presale-notify={event.onSaleAt}
       data-ph-capture="cta_clicked"
       data-ph-cta="notify_me"
       data-cta-text="Notify Me"
       {...sharedTrackingAttrs}
     >
-      Notify Me When Tickets Drop
+      Notify Me. On Sale {onSaleLabel}
     </button>
-  )
-}
-
-{
-  !isCanceled && !isPast && !isSoldOut && !isPresale && isLive && (
     <a
       href={goHref}
       class="event-cta__button event-cta__button--primary"
       data-go-ticket
+      data-presale-live
+      hidden
       data-event-slug={event.slug}
       data-event-vendor={vendorFromUrl(event.url)}
       data-ph-capture="cta_clicked"
@@ -172,8 +132,39 @@ const sharedTrackingAttrs = {
     >
       Get Tickets
     </a>
-  )
-}
+  </>
+)}
+
+{!isCanceled && !isPast && !isSoldOut && !isPresale && !isLive && (
+  <button
+    type="button"
+    class="event-cta__button event-cta__button--notify"
+    data-notify-city={cityLabel}
+    data-notify-city-slug={event.citySlug}
+    data-ph-capture="cta_clicked"
+    data-ph-cta="notify_me"
+    data-cta-text="Notify Me"
+    {...sharedTrackingAttrs}
+  >
+    Notify Me When Tickets Drop
+  </button>
+)}
+
+{!isCanceled && !isPast && !isSoldOut && !isPresale && isLive && (
+  <a
+    href={goHref}
+    class="event-cta__button event-cta__button--primary"
+    data-go-ticket
+    data-event-slug={event.slug}
+    data-event-vendor={vendorFromUrl(event.url)}
+    data-ph-capture="cta_clicked"
+    data-ph-cta="get_tickets"
+    data-cta-text="Get Tickets"
+    {...sharedTrackingAttrs}
+  >
+    Get Tickets
+  </a>
+)}
 
 <script>
   import { wireTicketCtaTracking } from "@/lib/ticketCtaTracking";

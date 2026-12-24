@@ -7,7 +7,15 @@ import {
   EXPERIENCE_STEPS,
 } from "@/data/copy";
 import { stripHtml } from "@/utils/stripHtml";
-import { events, getEventDisplayStatus, isDisplayable } from "@/data/events";
+import { events, getEventDisplayStatus } from "@/data/events";
+import { cities } from "@/data/cities";
+import {
+  isAnnouncedEvent,
+  isCityLive,
+  isPastEvent,
+  resolveCityBadge,
+} from "@/utils/cityEvents";
+import { zoneLabel } from "@/utils/eventZone";
 import { pressItems } from "@/data/press";
 import { SOCIAL_URLS, CREATOR_URLS } from "@/data/socials";
 import { journalPostsPublished } from "@/data/journal";
@@ -37,26 +45,17 @@ function blocksToText(blocks: PostBlock[]): string {
 }
 
 export const GET: APIRoute = () => {
-  const today = new Date();
+  const today = new Date().toISOString().slice(0, 10);
 
-  const upcomingEvents = events.filter(
-    (e) =>
-      e.isoDate &&
-      new Date(e.isoDate + "T00:00:00") >= today &&
-      isDisplayable(e),
-  );
-  const pastEvents = events.filter(
-    (e) =>
-      e.isoDate &&
-      new Date(e.isoDate + "T00:00:00") < today &&
-      isDisplayable(e),
-  );
+  // One boundary for both lists: a show dated today is upcoming, never past.
+  const upcomingEvents = events.filter((e) => isAnnouncedEvent(e, today));
+  const pastEvents = events.filter((e) => isPastEvent(e, today));
 
-  const activeList = Object.values(activeCities).filter(
-    (c) => c.status === "active",
+  const activeList = Object.values(cities).filter(
+    (c) => c.status === "active" || isCityLive(c.slug, today),
   );
   const comingSoonList = Object.values(activeCities).filter(
-    (c) => c.status === "coming-soon",
+    (c) => c.status === "coming-soon" && !isCityLive(c.slug, today),
   );
 
   // Full body for the 12 most-recent published posts; title + excerpt only for the rest
@@ -90,7 +89,9 @@ export const GET: APIRoute = () => {
                 `Venue: ${e.venue.name}${e.venue.streetAddress ? `, ${e.venue.streetAddress}` : ""}, ${e.venue.addressLocality}, ${e.venue.addressRegion}`,
               );
             if (e.startTime)
-              lines.push(`Time: ${e.startTime} to ${e.endTime ?? "22:00"} ET`);
+              lines.push(
+                `Time: ${e.startTime} to ${e.endTime ?? "22:00"} ${zoneLabel(e)}`,
+              );
             const status = getEventDisplayStatus(e);
             if (status) lines.push(`Status: ${status}`);
             lines.push(`Ticket URL: ${e.url}`);
@@ -109,7 +110,7 @@ export const GET: APIRoute = () => {
   const activeCitySection = activeList
     .map(
       (c) =>
-        `### ${c.displayName} (${c.badgeLabel})\n${c.bodyParagraphs.join("\n\n")}\nCity page: https://garammasaladating.com/cities/${c.slug}`,
+        `### ${c.displayName} (${resolveCityBadge(c, today)})\n${c.bodyParagraphs.join("\n\n")}\nCity page: https://garammasaladating.com/cities/${c.slug}`,
     )
     .join("\n\n");
 

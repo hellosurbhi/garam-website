@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from "fs";
 import { journalPostsPublished } from "./src/data/journal/index.ts";
 import { cities } from "./src/data/cities/index.ts";
 import { events, allEvents } from "./src/data/events.ts";
+import { isUpcomingEvent } from "./src/utils/cityEvents.ts";
 
 import {
   buildEventRedirects,
@@ -160,14 +161,9 @@ const contentLastmod = new Map(
   ]),
 );
 
-/** City slugs that have at least one upcoming confirmed event. */
+/** City slugs with an upcoming ticketed show: the shared "city is live" rule. */
 const citiesWithEvents = new Set(
-  events
-    .filter(
-      (e) =>
-        !e.hidden && e.isoDate && e.isoDate >= TODAY_STR && e.url && e.citySlug,
-    )
-    .map((e) => e.citySlug),
+  events.filter((e) => isUpcomingEvent(e, TODAY_STR)).map((e) => e.citySlug),
 );
 
 /** Assign sitemap priority by page type. */

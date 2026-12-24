@@ -1,5 +1,11 @@
 # Lessons
 
+## Adding a show touched one file and left five surfaces stale
+
+**What went wrong:** The Toronto show was added to `events.ts` and the city page, hub badge, `llms.txt` summaries and stored FAQ still said "Coming Soon" and "No date confirmed".
+**Why:** The wrong assumption was that the city files' hand-typed `status`, `badgeLabel` and FAQ were separate content. They were a second copy of "is this city live", and `llms.txt` read only one city file.
+**Rule:** Anything that depends on whether a show exists derives from `events.ts` through `src/utils/cityEvents.ts` (`isCityLive`, `resolveCityBadge`, `buildLiveCityCopy`). Never read `city.status` or `city.badgeLabel` directly for a live-or-not decision, and never hand-edit them per show. `eventConsistency.test.ts` guards the inputs.
+
 ## A repair test that can fail on its own side effects never ends
 
 **What went wrong:** The monitor's "[Monitor] notification" incident stayed open for four weeks and emailed a test message on every run.

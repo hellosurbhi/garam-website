@@ -1,6 +1,7 @@
 import { isDisplayable } from "@/data/events";
 import type { EventEntry } from "@/data/events";
 import { offsetForZone } from "@/utils/timezone";
+import { getEventCurrency, getEventZone } from "@/utils/eventZone";
 import { addMinutesToTime } from "@/utils/eventDate";
 import { BASE } from "@/utils/breadcrumbs";
 
@@ -42,7 +43,7 @@ export function buildEventSchemas(eventsList: EventEntry[]): string[] {
       if (venue.postalCode) address.postalCode = venue.postalCode;
 
       const door = addMinutesToTime(start, -30);
-      const timeZone = e.timezone ?? "America/New_York";
+      const timeZone = getEventZone(e);
       const isPresale = e.onSaleAt
         ? Date.parse(e.onSaleAt) > Date.now()
         : false;
@@ -100,7 +101,7 @@ export function buildEventSchemas(eventsList: EventEntry[]): string[] {
           // ad-trust content live, see /api/go/[slug].
           url: `${BASE}/events/${e.slug}`,
           price: e.price ?? "15",
-          priceCurrency: e.priceCurrency ?? "USD",
+          priceCurrency: getEventCurrency(e),
           availability,
           ...(e.onSaleAt ? { validFrom: e.onSaleAt } : {}),
         },

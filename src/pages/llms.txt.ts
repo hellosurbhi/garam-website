@@ -8,14 +8,12 @@ import { SOCIAL_URLS } from "@/data/socials";
 import { journalPostsPublished } from "@/data/journal";
 
 export const GET: APIRoute = () => {
-  const today = new Date().toISOString().slice(0, 10);
-
-  const upcomingEvents = events.filter((e) => isAnnouncedEvent(e, today));
+  const upcomingEvents = events.filter((e) => isAnnouncedEvent(e));
 
   // Active = stored active OR a ticketed show is live in events.ts, across
   // every city file (Toronto lives in canada.ts, not active.ts).
   const activeList = Object.values(cities).filter(
-    (c) => c.status === "active" || isCityLive(c.slug, today),
+    (c) => c.status === "active" || isCityLive(c.slug),
   );
 
   const journalLines = journalPostsPublished

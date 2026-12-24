@@ -5,7 +5,7 @@ One edit in `src/data/events.ts` updates the whole site. Beyond the history and 
 ## Steps
 
 1. Add a venue constant at the top of `events.ts` if the venue is new (name, street, city, region, postal code, two-letter country). Never delete a venue constant.
-2. Add one entry to the `events` array. Required for a ticketed show: `date`, `isoDate`, `city`, `state`, `stateAbbr`, `citySlug` (must match a file in `src/data/cities/`), `slug` (unique), `venue`, `ticketSource`, `url`, `startTime`, `endTime`.
+2. Add one entry to the `events` array. Required for a ticketed show: `date`, `isoDate`, `city`, `state`, `stateAbbr`, `citySlug` (must match a file in `src/data/cities/`), `slug` (unique), `venue`, `ticketSource`, `url`, `startTime`, `endTime`, `price`, `description` and `lineup`. For `our-eventbrite` also set `eventbriteId`, or order sync skips the show.
 3. Set `ticketSource`: `our-eventbrite` (our checkout), `their-eventbrite` (a venue's Eventbrite page), `other-platform` (any other site, such as the venue's own page) or `none` (announced, no ticket link yet; `url` stays empty).
 4. Outside the US set `priceCurrency` (Canada is `"CAD"`). Outside Eastern time set `timezone` (an IANA name such as `"America/Toronto"` or `"America/Los_Angeles"`).
 5. Add one line to `EVENTS-HISTORY.md` naming the city and date, and one entry to `CHANGELOG.md`.
@@ -16,7 +16,7 @@ One edit in `src/data/events.ts` updates the whole site. Beyond the history and 
 - The city page: "Upcoming show" box, ticket button, generated meta description and FAQ answers for the date and venue, and the FAQ structured data.
 - The cities hub badge ("Tickets Available") and its active-first sort.
 - The tickets page, home show cards, `/events/<slug>` page, event structured data (price currency, time zone), the sitemap priority, `llms.txt` and `llms-full.txt`.
-- When the show date passes, every one of these reverts on the next build (deploys rebuild the site; show day rolls over at the UTC date).
+- When the show date passes, every one of these reverts on the next build (deploys rebuild the site; a show stays upcoming until midnight in its own time zone).
 
 ## Do not edit per show
 

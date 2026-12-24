@@ -7,9 +7,22 @@ import { events, isDisplayable } from "../data/events";
 import type { EventEntry } from "../data/events";
 import type { CityData } from "../data/cities/types";
 import { formatOnSaleDate } from "./eventDate";
+import { getEventZone } from "./eventZone";
 
-function currentDay(): string {
-  return new Date().toISOString().slice(0, 10);
+/**
+ * "Today" as the show's own calendar day. A San Francisco show on Dec 26 is
+ * still upcoming at 5 PM Pacific even though that is already Dec 27 in UTC,
+ * so the cutoff is read in the show's zone, never the build server's.
+ * `today` (YYYY-MM-DD) overrides it for tests.
+ */
+function dayFor(e: EventEntry, today?: string): string {
+  if (today) return today;
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: getEventZone(e),
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
 }
 
 /**
@@ -20,14 +33,11 @@ function currentDay(): string {
  * drops out here and the page reverts to the no-event state automatically on
  * the next build. `today` is injectable for tests.
  */
-export function isUpcomingEvent(
-  e: EventEntry,
-  today: string = currentDay(),
-): boolean {
+export function isUpcomingEvent(e: EventEntry, today?: string): boolean {
   return (
     isDisplayable(e) &&
     !!e.isoDate &&
-    e.isoDate >= today &&
+    e.isoDate >= dayFor(e, today) &&
     e.url !== "#" &&
     e.url !== "" &&
     !!e.citySlug
@@ -35,10 +45,7 @@ export function isUpcomingEvent(
 }
 
 export function getUpcomingEventsForCity(citySlug: string): EventEntry[] {
-  const today = currentDay();
-  return events.filter(
-    (e) => isUpcomingEvent(e, today) && e.citySlug === citySlug,
-  );
+  return events.filter((e) => isUpcomingEvent(e) && e.citySlug === citySlug);
 }
 
 /**
@@ -48,7 +55,7 @@ export function getUpcomingEventsForCity(citySlug: string): EventEntry[] {
  * arranged. `today` and `eventList` are injectable for tests.
  */
 export function citySlugsWithUpcomingEvents(
-  today: string = currentDay(),
+  today?: string,
   eventList: EventEntry[] = events,
 ): string[] {
   const upcoming = eventList
@@ -64,25 +71,19 @@ export function citySlugsWithUpcomingEvents(
 }
 
 /** Announced = displayable and dated today or later; ticket URL not required. */
-export function isAnnouncedEvent(
-  e: EventEntry,
-  today: string = currentDay(),
-): boolean {
-  return isDisplayable(e) && !!e.isoDate && e.isoDate >= today;
+export function isAnnouncedEvent(e: EventEntry, today?: string): boolean {
+  return isDisplayable(e) && !!e.isoDate && e.isoDate >= dayFor(e, today);
 }
 
 /** Exact complement of isAnnouncedEvent among dated displayable events. */
-export function isPastEvent(
-  e: EventEntry,
-  today: string = currentDay(),
-): boolean {
-  return isDisplayable(e) && !!e.isoDate && e.isoDate < today;
+export function isPastEvent(e: EventEntry, today?: string): boolean {
+  return isDisplayable(e) && !!e.isoDate && e.isoDate < dayFor(e, today);
 }
 
 /** A city is live when events.ts holds an upcoming ticketed show for it. */
 export function isCityLive(
   citySlug: string,
-  today: string = currentDay(),
+  today?: string,
   eventList: EventEntry[] = events,
 ): boolean {
   return eventList.some(
@@ -97,7 +98,7 @@ export function isCityLive(
  */
 export function resolveCityBadge(
   city: Pick<CityData, "slug" | "badgeLabel">,
-  today: string = currentDay(),
+  today?: string,
   eventList: EventEntry[] = events,
 ): string {
   if (isCityLive(city.slug, today, eventList)) return "Tickets Available";
@@ -209,7 +210,7 @@ export function isStaleCityAnswer(
  */
 export function buildLiveCityCopy(
   city: CityData,
-  today: string = currentDay(),
+  today?: string,
   eventList: EventEntry[] = events,
 ): {
   metaDescription: string;

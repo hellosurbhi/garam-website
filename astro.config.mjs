@@ -163,7 +163,7 @@ const contentLastmod = new Map(
 
 /** City slugs with an upcoming ticketed show: the shared "city is live" rule. */
 const citiesWithEvents = new Set(
-  events.filter((e) => isUpcomingEvent(e, TODAY_STR)).map((e) => e.citySlug),
+  events.filter((e) => isUpcomingEvent(e)).map((e) => e.citySlug),
 );
 
 /** Assign sitemap priority by page type. */

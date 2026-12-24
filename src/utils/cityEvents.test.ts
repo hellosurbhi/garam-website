@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   buildLiveCityCopy,
   isAnnouncedEvent,
@@ -308,5 +308,21 @@ describe("real stored Toronto copy once a show is live", () => {
     const text = copy.faqItems.map((f) => `${f.q} ${f.a}`).join("\n");
     expect(text).not.toMatch(/waitlist|presale|first show|go public/i);
     expect(text).toMatch(/April 3, 2027/);
+  });
+});
+
+describe("the upcoming cutoff uses the show's own time zone", () => {
+  it("keeps a Pacific show upcoming for the whole show day", () => {
+    const sf = events.find((e) => e.timezone === "America/Los_Angeles");
+    if (!sf) return;
+    // 2026-12-27 01:00 UTC is still Dec 26 evening in Los Angeles.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(`${sf.isoDate}T23:59:00-08:00`));
+    try {
+      expect(isAnnouncedEvent(sf)).toBe(true);
+      expect(isPastEvent(sf)).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

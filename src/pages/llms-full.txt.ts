@@ -45,17 +45,15 @@ function blocksToText(blocks: PostBlock[]): string {
 }
 
 export const GET: APIRoute = () => {
-  const today = new Date().toISOString().slice(0, 10);
-
   // One boundary for both lists: a show dated today is upcoming, never past.
-  const upcomingEvents = events.filter((e) => isAnnouncedEvent(e, today));
-  const pastEvents = events.filter((e) => isPastEvent(e, today));
+  const upcomingEvents = events.filter((e) => isAnnouncedEvent(e));
+  const pastEvents = events.filter((e) => isPastEvent(e));
 
   const activeList = Object.values(cities).filter(
-    (c) => c.status === "active" || isCityLive(c.slug, today),
+    (c) => c.status === "active" || isCityLive(c.slug),
   );
   const comingSoonList = Object.values(activeCities).filter(
-    (c) => c.status === "coming-soon" && !isCityLive(c.slug, today),
+    (c) => c.status === "coming-soon" && !isCityLive(c.slug),
   );
 
   // Full body for the 12 most-recent published posts; title + excerpt only for the rest
@@ -110,7 +108,7 @@ export const GET: APIRoute = () => {
   const activeCitySection = activeList
     .map(
       (c) =>
-        `### ${c.displayName} (${resolveCityBadge(c, today)})\n${c.bodyParagraphs.join("\n\n")}\nCity page: https://garammasaladating.com/cities/${c.slug}`,
+        `### ${c.displayName} (${resolveCityBadge(c)})\n${c.bodyParagraphs.join("\n\n")}\nCity page: https://garammasaladating.com/cities/${c.slug}`,
     )
     .join("\n\n");
 

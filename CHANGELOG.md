@@ -3,6 +3,7 @@
 ## fix(ci): PR screenshots no longer time out when one data change reaches hundreds of pages (2026-12-24)
 
 - Adding a show adds a city link to about 600 pages, so the screenshot job tried to photograph all of them and hit its 30-minute limit. Template pages that received the identical markup edit are now sampled (3 per group), a page with its own distinct edit is still photographed, and whitespace-only reformatting no longer counts as a change.
+- The PR description now has a size budget. Pages that stand alone (home, one city) are listed first, bulk template pages last, and anything that no longer fits is named by folder with a page count, so the publish step no longer fails on GitHub's 65536 character limit.
 
 ## feat(events): one edit in events.ts updates every show surface (2026-12-24)
 

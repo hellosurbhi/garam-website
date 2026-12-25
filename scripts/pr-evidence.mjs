@@ -119,13 +119,34 @@ export function buildEvidenceBlock({
     "_Photographed from local builds with test data, not the live site. Pages whose built files are identical are skipped. When only a shared style or script changed, a page type with many pages (cities, events) shows up to 3 examples._",
     "",
   );
+  // WHY a size budget, with the leftovers named: GitHub caps a PR description at
+  // 65536 characters and one data change can alter hundreds of pages. Pages
+  // that sit alone (home, one city) come first and the bulk template pages
+  // (journal) last, and any page that no longer fits is listed by name, so
+  // nothing is dropped silently and the publish step no longer fails.
+  const folderOf = (route) => route.slice(0, route.lastIndexOf("/") + 1);
+  const perFolder = new Map();
   for (const route of changedRoutes) {
-    const shots = results.filter((r) => r.route === route);
-    lines.push(`### \`${route}\``, "");
-    for (const { viewport, bands, state } of shots) {
+    perFolder.set(folderOf(route), (perFolder.get(folderOf(route)) ?? 0) + 1);
+  }
+  const ordered = [...changedRoutes].sort(
+    (x, y) =>
+      perFolder.get(folderOf(x)) - perFolder.get(folderOf(y)) ||
+      x.localeCompare(y),
+  );
+  const omitted = [];
+  // Headroom under the 65536 cap for the rest of the description and the
+  // closing "not shown" list.
+  const BUDGET = 55000;
+  let used = lines.join("\n").length;
+  for (const route of ordered) {
+    const section = [`### \`${route}\``, ""];
+    for (const { viewport, bands, state } of results.filter(
+      (r) => r.route === route,
+    )) {
       if (state === "new" || state === "removed") {
         const side = state === "new" ? "after" : "before";
-        lines.push(
+        section.push(
           `**${VIEWPORT_LABEL[viewport]}**: ${state === "new" ? "new page, no earlier version to compare" : "page removed by this PR, earlier version shown"}`,
           "",
           `![${side}](${imageBase}/${shotFileName(route, viewport, state, side)})`,
@@ -134,7 +155,7 @@ export function buildEvidenceBlock({
         continue;
       }
       if (bands.length === 0) continue;
-      lines.push(
+      section.push(
         `**${VIEWPORT_LABEL[viewport]}**`,
         "",
         "| Before | After |",
@@ -143,12 +164,35 @@ export function buildEvidenceBlock({
       bands.forEach((band, i) => {
         const file = (side) =>
           `${imageBase}/${shotFileName(route, viewport, i + 1, side)}`;
-        lines.push(
+        section.push(
           `| ![before](${file("before")}) | ![after](${file("after")}) |`,
         );
       });
-      lines.push("");
+      section.push("");
     }
+    const size = section.join("\n").length + 1;
+    if (used + size > BUDGET) {
+      omitted.push(route);
+      continue;
+    }
+    used += size;
+    lines.push(...section);
+  }
+  if (omitted.length > 0) {
+    // WHY counts per folder, not every route: hundreds of names would
+    // themselves overflow the description.
+    const counts = new Map();
+    for (const route of omitted) {
+      counts.set(folderOf(route), (counts.get(folderOf(route)) ?? 0) + 1);
+    }
+    lines.push(
+      `### Not shown here (${omitted.length} more changed pages)`,
+      "",
+      "The description has room for a limited number of images. These pages also changed with the same kind of edit as the pages above:",
+      "",
+      ...[...counts].map(([folder, n]) => `- \`${folder}\`: ${n} pages`),
+      "",
+    );
   }
   lines.push(BLOCK_END);
   return lines.join("\n");

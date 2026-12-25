@@ -1,5 +1,13 @@
 # Lessons
 
+## A data change that touches a shared template fans out to hundreds of pages and breaks the PR screenshot job
+
+**What went wrong**: Adding Toronto put a new city link into about 600 built pages. The screenshot job photographed all of them, hit its 30-minute limit, and once that was fixed the evidence block was 225k characters against GitHub's 65536 cap.
+
+**Why**: The tool assumed a PR changes a handful of pages, and treated formatter whitespace noise as a real change.
+
+**Rule**: Anything that scales with page count must be bounded. Group template pages by identical markup edit and sample a few, ignore whitespace-only differences when fingerprinting, and give every generated PR description a size budget that names what it left out instead of failing.
+
 ## Adding a show touched one file and left five surfaces stale
 
 **What went wrong:** The Toronto show was added to `events.ts` and the city page, hub badge, `llms.txt` summaries and stored FAQ still said "Coming Soon" and "No date confirmed".

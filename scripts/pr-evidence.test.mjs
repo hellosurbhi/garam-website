@@ -59,6 +59,40 @@ describe("findChangedBands", () => {
   });
 });
 
+describe("evidence block size budget", () => {
+  const many = Array.from({ length: 600 }, (_, i) => ({
+    route: `/journal/post-${i}`,
+    viewport: "desktop",
+    state: "changed",
+    bands: [{ top: 0, bottom: 100 }],
+  }));
+  const results = [
+    {
+      route: "/",
+      viewport: "desktop",
+      state: "changed",
+      bands: [{ top: 0, bottom: 100 }],
+    },
+    ...many,
+  ];
+  const block = buildEvidenceBlock({
+    previewUrl: "",
+    imageBase: "https://raw.example/pr-1/abc1234",
+    results,
+    sha: "abc1234def",
+  });
+
+  it("stays under GitHub's description limit however many pages changed", () => {
+    expect(block.length).toBeLessThan(60000);
+  });
+
+  it("shows lone pages first and names what it left out by folder", () => {
+    expect(block).toContain("### `/`");
+    expect(block).toContain("### Not shown here");
+    expect(block).toMatch(/`\/journal\/`: \d+ pages/);
+  });
+});
+
 describe("evidence block", () => {
   const changedBand = { top: 0, bottom: 100 };
   const block = buildEvidenceBlock({

@@ -2,8 +2,8 @@ import type { APIRoute } from "astro";
 import { SITE, HOME_FAQS, STATS } from "@/data/copy";
 import { stripHtml } from "@/utils/stripHtml";
 import { events, getEventDisplayStatus } from "@/data/events";
-import { cities } from "@/data/cities";
-import { isAnnouncedEvent, isCityLive } from "@/utils/cityEvents";
+import { partitionCitiesForLlms } from "@/data/cities";
+import { isAnnouncedEvent } from "@/utils/cityEvents";
 import { SOCIAL_URLS } from "@/data/socials";
 import { journalPostsPublished } from "@/data/journal";
 
@@ -12,9 +12,7 @@ export const GET: APIRoute = () => {
 
   // Active = stored active OR a ticketed show is live in events.ts, across
   // every city file (Toronto lives in canada.ts, not active.ts).
-  const activeList = Object.values(cities).filter(
-    (c) => c.status === "active" || isCityLive(c.slug),
-  );
+  const { active: activeList } = partitionCitiesForLlms();
 
   const journalLines = journalPostsPublished
     .slice(0, 20)

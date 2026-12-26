@@ -1,5 +1,10 @@
 # Changelog
 
+## fix(llms): both llms files list every city by live status, not by file (2026-12-25)
+
+- `llms-full.txt` built its coming-soon section from `active.ts` only, so about 300 coming-soon cities (Canada, Europe, India, UK and others) were missing. Both llms files now call `partitionCitiesForLlms()` in `src/data/cities/index.ts`: a city is active when its stored status says so or `events.ts` holds an upcoming show, and every other city is coming soon. `llms-full.txt` now lists 307 city pages, none twice. `llms.txt` stays active-only.
+- The PR screenshot tool now treats a removed inline space or a re-indented `<pre>` block as a change, and a duplicated or reordered line counts as an edit, so those pages are no longer sampled out.
+
 ## fix(events): take the Los Angeles Dec 27 show off the site (2026-12-25)
 
 - The Dec 27 Lyric Hyperion Theater show is marked canceled, so it disappears from the tickets page, home cards, city page ticket box, event schema and `llms.txt`. The entry stays in `events.ts` and is logged in `EVENTS-HISTORY.md`. Its permanent `/events/los-angeles-2026-11-13` page now says it was canceled, carries `noindex`, and is left out of the sitemap, as is every other canceled or hidden show. The Los Angeles city page no longer says a show is below; it asks for waitlist signups instead. Los Angeles returns as a Notify Me card whenever its waitlist demand ranks it.

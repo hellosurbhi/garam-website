@@ -91,6 +91,25 @@ export function citiesByRegion(): { region: CityRegion; cities: CityData[] }[] {
   }).map((region) => ({ region, cities: grouped.get(region)! }));
 }
 
+/**
+ * The two city lists the llms files publish. Membership comes from the stored
+ * status plus events.ts, never from which city file a city sits in (Toronto
+ * lives in canada.ts, most coming-soon cities live outside active.ts).
+ * `today` (YYYY-MM-DD) overrides the clock for tests.
+ */
+export function partitionCitiesForLlms(
+  cityMap: Record<string, CityData> = cities,
+  today?: string,
+): { active: CityData[]; comingSoon: CityData[] } {
+  const all = Object.values(cityMap);
+  const isActive = (c: CityData): boolean =>
+    c.status === "active" || isCityLive(c.slug, today);
+  return {
+    active: all.filter(isActive),
+    comingSoon: all.filter((c) => !isActive(c)),
+  };
+}
+
 export function getCityBySlug(slug: string): CityData | undefined {
   return cities[slug];
 }

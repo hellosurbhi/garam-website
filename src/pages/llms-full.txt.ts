@@ -8,10 +8,9 @@ import {
 } from "@/data/copy";
 import { stripHtml } from "@/utils/stripHtml";
 import { events, getEventDisplayStatus } from "@/data/events";
-import { cities } from "@/data/cities";
+import { partitionCitiesForLlms } from "@/data/cities";
 import {
   isAnnouncedEvent,
-  isCityLive,
   isPastEvent,
   resolveCityBadge,
 } from "@/utils/cityEvents";
@@ -20,7 +19,6 @@ import { pressItems } from "@/data/press";
 import { SOCIAL_URLS, CREATOR_URLS } from "@/data/socials";
 import { journalPostsPublished } from "@/data/journal";
 import type { PostBlock } from "@/data/journal";
-import { activeCities } from "@/data/cities/active";
 import {
   CORPORATE_COPY,
   AUDIENCE_TIERS,
@@ -49,12 +47,8 @@ export const GET: APIRoute = () => {
   const upcomingEvents = events.filter((e) => isAnnouncedEvent(e));
   const pastEvents = events.filter((e) => isPastEvent(e));
 
-  const activeList = Object.values(cities).filter(
-    (c) => c.status === "active" || isCityLive(c.slug),
-  );
-  const comingSoonList = Object.values(activeCities).filter(
-    (c) => c.status === "coming-soon" && !isCityLive(c.slug),
-  );
+  const { active: activeList, comingSoon: comingSoonList } =
+    partitionCitiesForLlms();
 
   // Full body for the 12 most-recent published posts; title + excerpt only for the rest
   const FULL_BODY_LIMIT = 12;

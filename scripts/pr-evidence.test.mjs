@@ -14,6 +14,7 @@ import {
   sampleRoutes,
   selectRoutesToShoot,
   markupEditSignature,
+  diffLines,
   buildEvidenceBlock,
   classifyStatus,
   findChangedBands,
@@ -395,6 +396,33 @@ describe("only pages that changed are photographed", () => {
       ),
     );
     expect(new Set(sigs).size).toBe(1);
+  });
+
+  it("sees a repeated-line reorder beside a shared addition", () => {
+    const base = "<i>a</i><b>b</b><i>a</i>";
+    const shared = markupEditSignature(base, base + "<u>new</u>");
+    const both = markupEditSignature(
+      base,
+      "<i>a</i><i>a</i><b>b</b><u>new</u>",
+    );
+    expect(both).not.toBe(shared);
+  });
+
+  it("diffs a large page with a small edit quickly and exactly", () => {
+    const rows = Array.from({ length: 8000 }, (_, i) => `<li>${i}</li>`);
+    const before = rows.join("");
+    const after = [
+      ...rows.slice(0, 4000),
+      "<li>new</li>",
+      ...rows.slice(4000),
+    ].join("");
+    const started = Date.now();
+    const edits = diffLines(
+      before.replace(/></g, ">\n<").split("\n"),
+      after.replace(/></g, ">\n<").split("\n"),
+    );
+    expect(edits).toEqual([{ sign: "+", line: "<li>new</li>" }]);
+    expect(Date.now() - started).toBeLessThan(1000);
   });
 
   it("keeps a space beside an inline control", () => {

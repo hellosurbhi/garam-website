@@ -395,7 +395,7 @@ const TAG_GAP =
 // renders as one space.
 const BLOCK_TAGS = new Set(
   (
-    "html head body title meta link script style noscript template div p ul ol li dl dt dd " +
+    "html head body title meta link div p ul ol li dl dt dd " +
     "section article header footer nav main aside h1 h2 h3 h4 h5 h6 table thead tbody tfoot " +
     "tr td th caption form fieldset legend figure figcaption blockquote pre hr br details " +
     "summary address option optgroup"
@@ -482,63 +482,97 @@ export function markupEditSignature(beforeHtml, afterHtml, route = "") {
   const mask = (line) =>
     slug.length > 2 ? line.replaceAll(slug, "{page}") : line;
   const split = (html) => html.replace(/></g, ">\n<").split("\n");
-  const before = split(beforeHtml);
-  const after = split(afterHtml);
-  // WHY counts and not Sets: a duplicated card or a repeated line leaves the
-  // set of distinct lines unchanged, so a Set diff reported no edit and the page
-  // joined the bulk sample even though it visibly differs.
-  const tally = (lines) =>
-    lines.reduce((m, l) => m.set(l, (m.get(l) ?? 0) + 1), new Map());
-  const beforeCount = tally(before);
-  const afterCount = tally(after);
-  const edits = [];
-  for (const [line, n] of beforeCount) {
-    const delta = n - (afterCount.get(line) ?? 0);
-    if (delta > 0) edits.push(`-${delta}x${mask(line)}`);
-  }
-  for (const [line, n] of afterCount) {
-    const delta = n - (beforeCount.get(line) ?? 0);
-    if (delta > 0) edits.push(`+${delta}x${mask(line)}`);
-  }
-  // WHY only lines that occur once on both sides: a page can gain a shared line
-  // and also reorder its own. Repeated lines such as "</li>" make "which one was
-  // added" ambiguous, so adding one before unique content would read as a
-  // reorder on every page. Unique lines keep their relative order under any
-  // shared insertion, so a change in that order is a real reorder.
-  const keep = (lines, ownCount, otherCount) =>
-    lines.filter((l) => ownCount.get(l) === 1 && otherCount.get(l) === 1);
-  const keptBefore = keep(before, beforeCount, afterCount);
-  const keptAfter = keep(after, afterCount, beforeCount);
-  if (keptBefore.join("\n") !== keptAfter.join("\n")) {
-    // WHY the changed region: a pure reorder keeps every line and its count, so
-    // the only record of the edit is the span between the common prefix and suffix.
-    let start = 0;
-    while (
-      start < keptBefore.length &&
-      keptBefore[start] === keptAfter[start]
-    ) {
-      start += 1;
-    }
-    let end = 0;
-    while (
-      end < keptBefore.length - start &&
-      keptBefore[keptBefore.length - 1 - end] ===
-        keptAfter[keptAfter.length - 1 - end]
-    ) {
-      end += 1;
-    }
-    edits.push(
-      `~${keptBefore
-        .slice(start, keptBefore.length - end)
-        .map(mask)
-        .join("\n")}`,
-      `>${keptAfter
-        .slice(start, keptAfter.length - end)
-        .map(mask)
-        .join("\n")}`,
-    );
-  }
+  const edits = (diffLines(split(beforeHtml), split(afterHtml)) ?? []).map(
+    (op) => `${op.sign}${mask(op.line)}`,
+  );
   return createHash("sha1").update(edits.join("\n")).digest("hex");
+}
+
+// WHY a cap: the diff runs on every page of a template. Past this many changed
+// lines the page differs wildly from its base and is photographed anyway, so
+// the exact script is not worth its memory.
+const MAX_DIFF_LINES = 1500;
+
+/**
+ * Ordered line edits (Myers diff) that turn `before` into `after`, or null past
+ * MAX_DIFF_LINES changes. WHY a real diff and not a set or count comparison:
+ * a duplicated card, a reordered list and a repeated line all leave the set of
+ * distinct lines unchanged, and any heuristic over retained lines misreads
+ * repeated tags such as "</li>" once a shared insertion shifts them. An edit
+ * script has no such ambiguity, and pages given the identical edit still yield
+ * the identical script.
+ */
+export function diffLines(before, after) {
+  let start = 0;
+  while (
+    start < before.length &&
+    start < after.length &&
+    before[start] === after[start]
+  ) {
+    start += 1;
+  }
+  let end = 0;
+  while (
+    end < before.length - start &&
+    end < after.length - start &&
+    before[before.length - 1 - end] === after[after.length - 1 - end]
+  ) {
+    end += 1;
+  }
+  const a = before.slice(start, before.length - end);
+  const b = after.slice(start, after.length - end);
+  if (a.length === 0 && b.length === 0) return [];
+  const n = a.length;
+  const m = b.length;
+  const max = Math.min(n + m, MAX_DIFF_LINES);
+  const offset = max + 1;
+  const v = new Int32Array(2 * max + 3);
+  const trace = [];
+  for (let d = 0; d <= max; d += 1) {
+    for (let k = -d; k <= d; k += 2) {
+      let x =
+        k === -d || (k !== d && v[offset + k - 1] < v[offset + k + 1])
+          ? v[offset + k + 1]
+          : v[offset + k - 1] + 1;
+      let y = x - k;
+      while (x < n && y < m && a[x] === b[y]) {
+        x += 1;
+        y += 1;
+      }
+      v[offset + k] = x;
+      if (x >= n && y >= m) {
+        trace.push(v.slice());
+        return backtrackEdits(a, b, trace, offset);
+      }
+    }
+    trace.push(v.slice());
+  }
+  return null;
+}
+
+function backtrackEdits(a, b, trace, offset) {
+  const ops = [];
+  let x = a.length;
+  let y = b.length;
+  for (let d = trace.length - 1; d > 0; d -= 1) {
+    const prev = trace[d - 1];
+    const k = x - y;
+    const prevK =
+      k === -d || (k !== d && prev[offset + k - 1] < prev[offset + k + 1])
+        ? k + 1
+        : k - 1;
+    const prevX = prev[offset + prevK];
+    const prevY = prevX - prevK;
+    while (x > prevX && y > prevY) {
+      x -= 1;
+      y -= 1;
+    }
+    if (x === prevX) ops.push({ sign: "+", line: b[prevY] });
+    else ops.push({ sign: "-", line: a[prevX] });
+    x = prevX;
+    y = prevY;
+  }
+  return ops.reverse();
 }
 
 /** The asset files whose bytes differ, by unhashed name. Empty unless "assets". */

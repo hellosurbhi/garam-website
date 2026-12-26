@@ -806,7 +806,8 @@ export const events: EventEntry[] = [
     eventbriteId: "2004696892370",
     timezone: "America/Los_Angeles",
     previousDate: "2026-11-13",
-    note: "Moved from Nov 13",
+    status: "canceled",
+    note: "Moved from Nov 13. Dec 27 show taken off the site Dec 25 2026; entry kept",
   },
   {
     date: "Jan 16",

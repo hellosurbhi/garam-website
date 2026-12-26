@@ -1,5 +1,9 @@
 # Changelog
 
+## fix(events): take the Los Angeles Dec 27 show off the site (2026-12-25)
+
+- The Dec 27 Lyric Hyperion Theater show is marked canceled, so it disappears from the tickets page, home cards, city page, event page schema, `llms.txt` and the sitemap. The entry stays in `events.ts` and is logged in `EVENTS-HISTORY.md`. Los Angeles goes back to the standing Notify Me card.
+
 ## fix(ci): PR screenshots no longer time out when one data change reaches hundreds of pages (2026-12-24)
 
 - Adding a show adds a city link to about 600 pages, so the screenshot job tried to photograph all of them and hit its 30-minute limit. Template pages that received the identical markup edit are now sampled (3 per group), a page with its own distinct edit is still photographed, and whitespace-only reformatting no longer counts as a change.

@@ -4,6 +4,8 @@ Permanent record of every show change: cancellations, date moves, time moves, ro
 
 ## Log
 
+- 2026-12-25: Los Angeles Dec 27 (Lyric Hyperion Theater) taken off the site: `status: "canceled"`, entry kept. The Los Angeles notify-me card is unchanged.
+
 - 2026-12-24: Added Toronto Apr 3 2027 at Comedy Bar Danforth (Main Stage, 2800 Danforth Avenue), 5 PM to 7 PM Eastern, tickets on the venue's own page, $35.75 CAD general admission.
 - 2026-12-14: Boston Jan 16 2027 ticket link added (City Winery Boston, start moved from 7 PM to 7:30 PM, 9:30 PM end). Added Philadelphia Jan 31 2027 at Next In Line Comedy, 6:30 PM to 8 PM, Eventbrite.
 

@@ -6,7 +6,8 @@ import { execSync } from "child_process";
 import { readFileSync, readdirSync } from "fs";
 import { journalPostsPublished } from "./src/data/journal/index.ts";
 import { cities } from "./src/data/cities/index.ts";
-import { events, allEvents } from "./src/data/events.ts";
+import { events, allEvents, isDisplayable } from "./src/data/events.ts";
+import { isUpcomingEvent } from "./src/utils/cityEvents.ts";
 
 import {
   buildEventRedirects,
@@ -14,6 +15,15 @@ import {
 } from "./src/utils/eventRedirects.ts";
 
 const eventRedirects = buildEventRedirects(allEvents);
+
+// WHY: a canceled or hidden show keeps its permanent /events page (never-delete
+// rule) so old links still resolve, but it must not be offered to search
+// engines. The page itself also sends noindex; this keeps the sitemap in step.
+const withdrawnEventUrls = new Set(
+  allEvents
+    .filter((e) => !isDisplayable(e))
+    .map((e) => `https://garammasaladating.com/events/${e.slug}`),
+);
 
 const SITE = "https://garammasaladating.com";
 const TODAY_STR = new Date().toISOString().slice(0, 10);
@@ -160,14 +170,9 @@ const contentLastmod = new Map(
   ]),
 );
 
-/** City slugs that have at least one upcoming confirmed event. */
+/** City slugs with an upcoming ticketed show: the shared "city is live" rule. */
 const citiesWithEvents = new Set(
-  events
-    .filter(
-      (e) =>
-        !e.hidden && e.isoDate && e.isoDate >= TODAY_STR && e.url && e.citySlug,
-    )
-    .map((e) => e.citySlug),
+  events.filter((e) => isUpcomingEvent(e)).map((e) => e.citySlug),
 );
 
 /** Assign sitemap priority by page type. */
@@ -229,6 +234,7 @@ export default defineConfig({
       filter: (page) => {
         if (page.includes("?")) return false;
         if (isEventRedirectUrl(page, eventRedirects)) return false;
+        if (withdrawnEventUrls.has(page)) return false;
         if (
           page.includes("/admin") ||
           page.includes("/contestant-prep") ||

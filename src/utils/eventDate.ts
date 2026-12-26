@@ -1,4 +1,6 @@
-import { isDisplayable } from "@/data/events";
+// WHY: relative, not "@/": cityEvents.ts imports this file and astro.config.mjs
+// imports cityEvents.ts, and Astro's config loader cannot resolve the alias.
+import { isDisplayable } from "../data/events";
 
 const MONTHS: Record<string, number> = {
   Jan: 0,
@@ -74,8 +76,12 @@ export const ON_SALE_DATE_FORMAT: Intl.DateTimeFormatOptions = {
   timeZoneName: "short",
 };
 
-export function formatOnSaleDate(iso: string): string {
-  return new Date(iso).toLocaleString("en-US", ON_SALE_DATE_FORMAT);
+/** On-sale moment in the show's own zone (Eastern unless `timezone` is set). */
+export function formatOnSaleDate(iso: string, timezone?: string): string {
+  return new Date(iso).toLocaleString("en-US", {
+    ...ON_SALE_DATE_FORMAT,
+    ...(timezone ? { timeZone: timezone } : {}),
+  });
 }
 
 /**

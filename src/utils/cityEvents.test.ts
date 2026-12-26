@@ -1,6 +1,16 @@
-import { describe, it, expect } from "vitest";
-import { isUpcomingEvent } from "./cityEvents";
+import { describe, it, expect, vi } from "vitest";
+import {
+  buildLiveCityCopy,
+  isAnnouncedEvent,
+  isCityLive,
+  isPastEvent,
+  isStaleCityAnswer,
+  isUpcomingEvent,
+  resolveCityBadge,
+} from "./cityEvents";
+import { cities } from "../data/cities";
 import type { EventEntry } from "@/data/events";
+import { events } from "../data/events";
 
 function makeEvent(overrides: Partial<EventEntry> = {}): EventEntry {
   return {
@@ -69,5 +79,250 @@ describe("isUpcomingEvent date boundary (drives the CTA state machine)", () => {
         TODAY,
       ),
     ).toBe(true);
+  });
+});
+
+// Fixtures: real venues and real stored city copy, so these tests fail if the
+// stored copy ever changes in a way the filter no longer handles.
+const NYC_VENUE = {
+  name: "The Loft at City Winery NYC",
+  addressLocality: "New York",
+  addressRegion: "NY",
+  addressCountry: "US",
+};
+const BOSTON_VENUE = {
+  name: "City Winery Boston",
+  addressLocality: "Boston",
+  addressRegion: "MA",
+  addressCountry: "US",
+};
+const EC_VENUE = {
+  name: "Elephant & Castle",
+  addressLocality: "Boston",
+  addressRegion: "MA",
+  addressCountry: "US",
+};
+const FAIGHT_VENUE = {
+  name: "Faight Collective",
+  addressLocality: "San Francisco",
+  addressRegion: "CA",
+  addressCountry: "US",
+};
+const TORONTO_VENUE = {
+  name: "Comedy Bar Danforth",
+  addressLocality: "Toronto",
+  addressRegion: "ON",
+  addressCountry: "CA",
+};
+
+describe("announced and past share one boundary", () => {
+  it("a show dated today is announced and not past", () => {
+    const e = makeEvent({ isoDate: TODAY });
+    expect(isAnnouncedEvent(e, TODAY)).toBe(true);
+    expect(isPastEvent(e, TODAY)).toBe(false);
+  });
+
+  it("a show dated yesterday is past and not announced", () => {
+    const e = makeEvent({ isoDate: "2026-08-29" });
+    expect(isAnnouncedEvent(e, TODAY)).toBe(false);
+    expect(isPastEvent(e, TODAY)).toBe(true);
+  });
+
+  it("hidden and canceled shows are neither", () => {
+    expect(isAnnouncedEvent(makeEvent({ hidden: true }), TODAY)).toBe(false);
+    expect(isPastEvent(makeEvent({ hidden: true }), TODAY)).toBe(false);
+    expect(isAnnouncedEvent(makeEvent({ status: "canceled" }), TODAY)).toBe(
+      false,
+    );
+  });
+
+  it("a ticket-less announced show counts as announced but not live", () => {
+    const e = makeEvent({ url: "", citySlug: "manhattan" });
+    expect(isAnnouncedEvent(e, TODAY)).toBe(true);
+    expect(isCityLive("manhattan", TODAY, [e])).toBe(false);
+  });
+});
+
+describe("Toronto goes live from events.ts alone, then reverts", () => {
+  const toronto = makeEvent({
+    city: "Toronto",
+    citySlug: "toronto",
+    isoDate: "2027-04-03",
+    url: "https://comedybar.ca/shows/garam-masala-dating-show",
+    venue: TORONTO_VENUE,
+  });
+
+  it("is live and badged while the show is ahead", () => {
+    expect(isCityLive("toronto", "2027-01-01", [toronto])).toBe(true);
+    expect(resolveCityBadge(cities.toronto, "2027-01-01", [toronto])).toBe(
+      "Tickets Available",
+    );
+  });
+
+  it("builds copy from the event: date, venue and no waitlist wording", () => {
+    const copy = buildLiveCityCopy(cities.toronto, "2027-01-01", [toronto]);
+    expect(copy).not.toBeNull();
+    expect(copy!.metaDescription).toContain("April 3, 2027");
+    expect(copy!.metaDescription).toContain("Comedy Bar Danforth");
+    const all = copy!.faqItems.map((f) => `${f.q} ${f.a}`).join(" ");
+    expect(all).toContain("April 3, 2027");
+    expect(all).not.toMatch(/no date confirmed|venue tbd|join the waitlist/i);
+  });
+
+  it("reverts the day after the show", () => {
+    expect(isCityLive("toronto", "2027-04-04", [toronto])).toBe(false);
+    expect(
+      buildLiveCityCopy(cities.toronto, "2027-04-04", [toronto]),
+    ).toBeNull();
+    expect(resolveCityBadge(cities.toronto, "2027-04-04", [toronto])).toBe(
+      cities.toronto.badgeLabel,
+    );
+  });
+});
+
+describe("resolveCityBadge never claims tickets that do not exist", () => {
+  it("Manhattan's stored 'Tickets Live' becomes Announced when only a ticket-less show exists", () => {
+    const e = makeEvent({
+      city: "New York",
+      citySlug: "manhattan",
+      url: "",
+      isoDate: "2027-01-29",
+      venue: NYC_VENUE,
+    });
+    expect(resolveCityBadge(cities.manhattan, "2027-01-01", [e])).toBe(
+      "Announced",
+    );
+  });
+
+  it("falls back to Coming Soon with no show at all", () => {
+    expect(resolveCityBadge(cities.manhattan, "2027-01-01", [])).toBe(
+      "Coming Soon",
+    );
+  });
+});
+
+describe("isStaleCityAnswer (real stored copy against live shows)", () => {
+  const liveBoston = makeEvent({
+    city: "Boston",
+    citySlug: "boston",
+    isoDate: "2027-02-12",
+    venue: BOSTON_VENUE,
+  });
+  const allVenues = [
+    liveBoston,
+    makeEvent({ citySlug: "manhattan", venue: NYC_VENUE }),
+    makeEvent({ citySlug: "boston", venue: EC_VENUE }),
+    makeEvent({ citySlug: "san-francisco", venue: FAIGHT_VENUE }),
+  ];
+
+  it("drops a stale phrase", () => {
+    expect(
+      isStaleCityAnswer("No date confirmed yet.", liveBoston, allVenues),
+    ).toBe(true);
+  });
+
+  it("drops a different date, keeps the live date", () => {
+    expect(
+      isStaleCityAnswer(
+        "Thursday, August 13 at Elephant and Castle.",
+        liveBoston,
+        allVenues,
+      ),
+    ).toBe(true);
+    expect(
+      isStaleCityAnswer(
+        "Join us February 12 for the show.",
+        liveBoston,
+        allVenues,
+      ),
+    ).toBe(false);
+  });
+
+  it("a date answer that names the live venue is still dropped when the date differs", () => {
+    expect(
+      isStaleCityAnswer(
+        "August 13 at City Winery Boston.",
+        liveBoston,
+        allVenues,
+      ),
+    ).toBe(true);
+  });
+
+  it("drops another city's venue, keeps the live venue", () => {
+    expect(
+      isStaleCityAnswer(
+        "Doors open at City Winery NYC.",
+        liveBoston,
+        allVenues,
+      ),
+    ).toBe(true);
+    expect(
+      isStaleCityAnswer(
+        "Doors open at City Winery Boston.",
+        liveBoston,
+        allVenues,
+      ),
+    ).toBe(false);
+  });
+
+  it("matches the venue alias after 'at' (Loft at City Winery NYC)", () => {
+    const liveNyc = makeEvent({
+      citySlug: "manhattan",
+      isoDate: "2027-02-12",
+      venue: NYC_VENUE,
+    });
+    expect(
+      isStaleCityAnswer("Doors open at City Winery NYC.", liveNyc, allVenues),
+    ).toBe(false);
+    expect(
+      isStaleCityAnswer(
+        "Doors open at City Winery Boston.",
+        liveNyc,
+        allVenues,
+      ),
+    ).toBe(true);
+  });
+
+  it("drops San Francisco's old venue when another venue is live", () => {
+    expect(
+      isStaleCityAnswer("It is at Faight Collective.", liveBoston, allVenues),
+    ).toBe(true);
+  });
+
+  it("keeps a generic answer with no date or venue", () => {
+    expect(
+      isStaleCityAnswer(
+        "Where do South Asian singles in Boston actually meet? Right here.",
+        liveBoston,
+        allVenues,
+      ),
+    ).toBe(false);
+  });
+});
+
+describe("real stored Toronto copy once a show is live", () => {
+  it("drops every waitlist-era answer and keeps no stale claim", () => {
+    const toronto = cities.toronto;
+    const live = events.find((e) => e.citySlug === "toronto")!;
+    const copy = buildLiveCityCopy(toronto, "2027-01-01", [live])!;
+    const text = copy.faqItems.map((f) => `${f.q} ${f.a}`).join("\n");
+    expect(text).not.toMatch(/waitlist|presale|first show|go public/i);
+    expect(text).toMatch(/April 3, 2027/);
+  });
+});
+
+describe("the upcoming cutoff uses the show's own time zone", () => {
+  it("keeps a Pacific show upcoming for the whole show day", () => {
+    const sf = events.find((e) => e.timezone === "America/Los_Angeles");
+    if (!sf) return;
+    // 2026-12-27 01:00 UTC is still Dec 26 evening in Los Angeles.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(`${sf.isoDate}T23:59:00-08:00`));
+    try {
+      expect(isAnnouncedEvent(sf)).toBe(true);
+      expect(isPastEvent(sf)).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

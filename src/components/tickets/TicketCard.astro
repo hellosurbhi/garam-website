@@ -43,7 +43,9 @@ const countdownLabel =
         ? `${daysUntil} days away`
         : "";
 const cityLabel = formatEventLocation(event);
-const onSaleLabel = event.onSaleAt ? formatOnSaleDate(event.onSaleAt) : "";
+const onSaleLabel = event.onSaleAt
+  ? formatOnSaleDate(event.onSaleAt, event.timezone)
+  : "";
 const ticketUrl = isLive
   ? buildTicketUrl(event.url!, "tickets", "listing")
   : "#";
@@ -89,6 +91,7 @@ const notifyTrackingAttrs = {
       data-notify-city={cityLabel}
       data-notify-city-slug={`presale-${event.isoDate}`}
       data-notify-on-sale-at={event.onSaleAt}
+      data-notify-timezone={event.timezone}
       data-presale-notify={event.onSaleAt}
       data-ph-capture="cta_clicked"
       data-ph-cta="notify_me"

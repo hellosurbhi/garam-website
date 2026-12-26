@@ -1,5 +1,27 @@
 # Lessons
 
+## A security override that forces a dependency past its declared range needs proof, not just a green build
+
+**What went wrong**: The Security audit step failed on six high advisories in `domutils` 3.x, so `package.json` got `overrides: { "domutils": "^4.1.2" }`. The only production consumer is `astro -> svgo 4.1.0 -> css-select 6.0.0`, and css-select 6 declares `domutils ^3.2.2`. The override runs it on a major it was never published against, and a passing build does not exercise svgo's selector path.
+
+**Why**: svgo 4.1.0 is the newest svgo and still pins `css-select ^6`, so no upgrade clears the advisory, and "CI is green" was treated as compatibility proof.
+
+**Rule**: Before widening a transitive dependency past its range, install from the lockfile and from the base branch, run the real consumer on real inputs plus one input that hits the changed code (here svgo with `inlineStyles` over child, `:nth-child`, attribute and `:not` selectors) and diff the outputs. Verified identical on 2026-12-25. Remove the override once svgo ships `css-select ^7` (which declares `domutils ^4.0.2`), and re-run `npm audit --audit-level=high --omit=dev`.
+
+## A data change that touches a shared template fans out to hundreds of pages and breaks the PR screenshot job
+
+**What went wrong**: Adding Toronto put a new city link into about 600 built pages. The screenshot job photographed all of them, hit its 30-minute limit, and once that was fixed the evidence block was 225k characters against GitHub's 65536 cap.
+
+**Why**: The tool assumed a PR changes a handful of pages, and treated formatter whitespace noise as a real change.
+
+**Rule**: Anything that scales with page count must be bounded. Group template pages by identical markup edit and sample a few, ignore whitespace-only differences when fingerprinting, and give every generated PR description a size budget that names what it left out instead of failing.
+
+## Adding a show touched one file and left five surfaces stale
+
+**What went wrong:** The Toronto show was added to `events.ts` and the city page, hub badge, `llms.txt` summaries and stored FAQ still said "Coming Soon" and "No date confirmed".
+**Why:** The wrong assumption was that the city files' hand-typed `status`, `badgeLabel` and FAQ were separate content. They were a second copy of "is this city live", and `llms.txt` read only one city file.
+**Rule:** Anything that depends on whether a show exists derives from `events.ts` through `src/utils/cityEvents.ts` (`isCityLive`, `resolveCityBadge`, `buildLiveCityCopy`). Never read `city.status` or `city.badgeLabel` directly for a live-or-not decision, and never hand-edit them per show. `eventConsistency.test.ts` guards the inputs.
+
 ## A repair test that can fail on its own side effects never ends
 
 **What went wrong:** The monitor's "[Monitor] notification" incident stayed open for four weeks and emailed a test message on every run.

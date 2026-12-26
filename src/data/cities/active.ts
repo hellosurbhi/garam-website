@@ -285,7 +285,7 @@ export const activeCities: Record<string, CityData> = {
     bodyParagraphs: [
       "New York has been doing this for over a year. LA is next.",
       "The Los Angeles South Asian community runs from Artesia to Koreatown to Woodland Hills. Half a million people, dozens of zip codes, and a dating scene that still bottoms out at Dil Mil and temple events. There is a real gap here.",
-      "Garam Masala Dating is bringing its live format to Lyric Hyperion Theater & Cafe. See the upcoming show below for tickets.",
+      "Garam Masala Dating is bringing its live format to Lyric Hyperion Theater & Cafe. Join the waitlist to hear first when the next date is announced.",
       "If you want to be a contestant at the LA show, apply below.",
     ],
     ctas: [
@@ -316,11 +316,11 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Los Angeles?",
-        a: "See the upcoming show listings on this page for current dates, times and ticket availability.",
+        a: "The Los Angeles show is on hold. Join the waitlist on this page to hear first when the next date is announced.",
       },
       {
         q: "Where will the LA show be held?",
-        a: "The show is at Lyric Hyperion Theater & Cafe, 2106 Hyperion Avenue in Los Angeles.",
+        a: "Our last Los Angeles show was at Lyric Hyperion Theater & Cafe, 2106 Hyperion Avenue. Join the waitlist to hear first when the next date and venue are announced.",
       },
       {
         q: "Can I apply to be on the show?",

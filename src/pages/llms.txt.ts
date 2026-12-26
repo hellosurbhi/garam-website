@@ -1,24 +1,18 @@
 import type { APIRoute } from "astro";
 import { SITE, HOME_FAQS, STATS } from "@/data/copy";
 import { stripHtml } from "@/utils/stripHtml";
-import { events, getEventDisplayStatus, isDisplayable } from "@/data/events";
+import { events, getEventDisplayStatus } from "@/data/events";
+import { partitionCitiesForLlms } from "@/data/cities";
+import { isAnnouncedEvent } from "@/utils/cityEvents";
 import { SOCIAL_URLS } from "@/data/socials";
 import { journalPostsPublished } from "@/data/journal";
-import { activeCities } from "@/data/cities/active";
 
 export const GET: APIRoute = () => {
-  const today = new Date();
+  const upcomingEvents = events.filter((e) => isAnnouncedEvent(e));
 
-  const upcomingEvents = events.filter(
-    (e) =>
-      e.isoDate &&
-      new Date(e.isoDate + "T00:00:00") >= today &&
-      isDisplayable(e),
-  );
-
-  const activeList = Object.values(activeCities).filter(
-    (c) => c.status === "active",
-  );
+  // Active = stored active OR a ticketed show is live in events.ts, across
+  // every city file (Toronto lives in canada.ts, not active.ts).
+  const { active: activeList } = partitionCitiesForLlms();
 
   const journalLines = journalPostsPublished
     .slice(0, 20)

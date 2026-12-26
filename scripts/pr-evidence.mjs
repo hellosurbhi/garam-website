@@ -119,13 +119,34 @@ export function buildEvidenceBlock({
     "_Photographed from local builds with test data, not the live site. Pages whose built files are identical are skipped. When only a shared style or script changed, a page type with many pages (cities, events) shows up to 3 examples._",
     "",
   );
+  // WHY a size budget, with the leftovers named: GitHub caps a PR description at
+  // 65536 characters and one data change can alter hundreds of pages. Pages
+  // that sit alone (home, one city) come first and the bulk template pages
+  // (journal) last, and any page that no longer fits is listed by name, so
+  // nothing is dropped silently and the publish step no longer fails.
+  const folderOf = (route) => route.slice(0, route.lastIndexOf("/") + 1);
+  const perFolder = new Map();
   for (const route of changedRoutes) {
-    const shots = results.filter((r) => r.route === route);
-    lines.push(`### \`${route}\``, "");
-    for (const { viewport, bands, state } of shots) {
+    perFolder.set(folderOf(route), (perFolder.get(folderOf(route)) ?? 0) + 1);
+  }
+  const ordered = [...changedRoutes].sort(
+    (x, y) =>
+      perFolder.get(folderOf(x)) - perFolder.get(folderOf(y)) ||
+      x.localeCompare(y),
+  );
+  const omitted = [];
+  // Headroom under the 65536 cap for the rest of the description and the
+  // closing "not shown" list.
+  const BUDGET = 55000;
+  let used = lines.join("\n").length;
+  for (const route of ordered) {
+    const section = [`### \`${route}\``, ""];
+    for (const { viewport, bands, state } of results.filter(
+      (r) => r.route === route,
+    )) {
       if (state === "new" || state === "removed") {
         const side = state === "new" ? "after" : "before";
-        lines.push(
+        section.push(
           `**${VIEWPORT_LABEL[viewport]}**: ${state === "new" ? "new page, no earlier version to compare" : "page removed by this PR, earlier version shown"}`,
           "",
           `![${side}](${imageBase}/${shotFileName(route, viewport, state, side)})`,
@@ -134,7 +155,7 @@ export function buildEvidenceBlock({
         continue;
       }
       if (bands.length === 0) continue;
-      lines.push(
+      section.push(
         `**${VIEWPORT_LABEL[viewport]}**`,
         "",
         "| Before | After |",
@@ -143,12 +164,35 @@ export function buildEvidenceBlock({
       bands.forEach((band, i) => {
         const file = (side) =>
           `${imageBase}/${shotFileName(route, viewport, i + 1, side)}`;
-        lines.push(
+        section.push(
           `| ![before](${file("before")}) | ![after](${file("after")}) |`,
         );
       });
-      lines.push("");
+      section.push("");
     }
+    const size = section.join("\n").length + 1;
+    if (used + size > BUDGET) {
+      omitted.push(route);
+      continue;
+    }
+    used += size;
+    lines.push(...section);
+  }
+  if (omitted.length > 0) {
+    // WHY counts per folder, not every route: hundreds of names would
+    // themselves overflow the description.
+    const counts = new Map();
+    for (const route of omitted) {
+      counts.set(folderOf(route), (counts.get(folderOf(route)) ?? 0) + 1);
+    }
+    lines.push(
+      `### Not shown here (${omitted.length} more changed pages)`,
+      "",
+      "The description has room for a limited number of images. These pages also changed with the same kind of edit as the pages above:",
+      "",
+      ...[...counts].map(([folder, n]) => `- \`${folder}\`: ${n} pages`),
+      "",
+    );
   }
   lines.push(BLOCK_END);
   return lines.join("\n");
@@ -343,13 +387,66 @@ const ASSET_REFERENCE =
 const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
 const SAMPLE_PER_TEMPLATE = 3;
 
+const VERBATIM_BLOCK =
+  /(<(pre|textarea|script|style)\b[^>]*>)([\s\S]*?)(<\/\2>)/gi;
+const TAG_GAP =
+  /(<\/?([a-z][a-z0-9-]*)\b[^>]*>)\s+(?=<\/?([a-z][a-z0-9-]*)\b)/gi;
+// Whitespace beside one of these renders as nothing; beside inline tags it
+// renders as one space.
+const BLOCK_TAGS = new Set(
+  (
+    "html head body title meta link div p ul ol li dl dt dd " +
+    "section article header footer nav main aside h1 h2 h3 h4 h5 h6 table thead tbody tfoot " +
+    "tr td th caption form fieldset legend figure figcaption blockquote pre hr br details " +
+    "summary address option optgroup"
+  ).split(" "),
+);
+
+/**
+ * WHY the gap rule follows rendering: a formatter pass re-indents the built HTML
+ * on hundreds of pages without changing a pixel, and every one of them would
+ * then be photographed as "changed". Whitespace between two tags only paints
+ * when neither is a block-level tag, and then as exactly one space however many
+ * spaces or newlines it holds. So a gap beside a block tag is dropped, any other
+ * gap becomes one space, and `<a>x</a><a>y</a>` stays different from
+ * `<a>x</a> <a>y</a>`. The text inside <pre>, <textarea>, <script> and <style>
+ * is kept as written (only the tags around it are normalized). What breaks if
+ * this is loosened: a page whose only change is an inline space or a <pre>
+ * re-indent is classed "same" and ships with no screenshot.
+ */
+function normalizeWhitespace(rawHtml) {
+  const verbatim = [];
+  const masked = rawHtml.replace(
+    VERBATIM_BLOCK,
+    (_, open, _name, body, close) => {
+      verbatim.push(body);
+      return `${open}\u0000${verbatim.length - 1}\u0000${close}`;
+    },
+  );
+  // WHY <head> gaps are dropped outright: nothing in the head paints, so
+  // indentation between head scripts and metas never changes a pixel.
+  const bodyOnly = masked.replace(/<head\b[\s\S]*?<\/head>/i, (head) =>
+    head.replace(/>\s+</g, "><"),
+  );
+  return bodyOnly
+    .replace(TAG_GAP, (_, left, leftName, rightName) =>
+      BLOCK_TAGS.has(leftName.toLowerCase()) ||
+      BLOCK_TAGS.has(rightName.toLowerCase())
+        ? left
+        : `${left} `,
+    )
+    .replace(/\s+/g, " ")
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => verbatim[Number(i)]);
+}
+
 /**
  * Two views of one built page. `structure` swaps each hashed asset name for
  * its unhashed name, so it differs only when the page's own markup differs.
  * `withAssets` swaps each reference for the asset's content hash, so it also
  * differs when a stylesheet or script the page loads changed.
  */
-export function pageFingerprint(html, readAsset) {
+export function pageFingerprint(rawHtml, readAsset) {
+  const html = normalizeWhitespace(rawHtml);
   const structure = html.replace(ASSET_REFERENCE, (ref) =>
     ref.replace(HASHED_ASSET, "$1.$2"),
   );
@@ -371,6 +468,123 @@ export function pageFingerprint(html, readAsset) {
     .update([...classes].sort().join(" "))
     .digest("hex");
   return { structure, withAssets, assets, shape };
+}
+
+/**
+ * WHY an edit signature: a data change that reaches a whole template (adding a
+ * show adds one city link to 288 journal pages and 308 city pages) edits every
+ * page in the same way, so photographing all of them proves nothing the first
+ * few do not. Pages that received the identical added and removed lines share a
+ * signature and are sampled; a page with its own distinct edit has its own
+ * signature and is still photographed. Lines are split on tag boundaries so the
+ * minified one-line HTML still diffs.
+ */
+export function markupEditSignature(beforeHtml, afterHtml, route = "") {
+  // WHY the page's own slug is masked: tracking attributes such as
+  // data-article-slug carry it, so the same added link would otherwise look
+  // different on every page and nothing would ever group.
+  const slug = route.slice(route.lastIndexOf("/") + 1);
+  const mask = (line) =>
+    slug.length > 2 ? line.replaceAll(slug, "{page}") : line;
+  const split = (html) => html.replace(/></g, ">\n<").split("\n");
+  const ops = diffLines(split(beforeHtml), split(afterHtml));
+  // WHY a content hash past the cap: an empty edit list would give every wildly
+  // different page the same signature and sample them down to three. Their own
+  // hash keeps each one photographed.
+  const edits = ops
+    ? ops.map((op) => `${op.sign}${mask(op.line)}`)
+    : [
+        `!${createHash("sha1").update(beforeHtml).digest("hex")}`,
+        `!${createHash("sha1").update(afterHtml).digest("hex")}`,
+      ];
+  return createHash("sha1").update(edits.join("\n")).digest("hex");
+}
+
+// WHY a cap: the diff runs on every page of a template. Past this many changed
+// lines the page differs wildly from its base and is photographed anyway, so
+// the exact script is not worth its memory.
+const MAX_DIFF_LINES = 1500;
+
+/**
+ * Ordered line edits (Myers diff) that turn `before` into `after`, or null past
+ * MAX_DIFF_LINES changes. WHY a real diff and not a set or count comparison:
+ * a duplicated card, a reordered list and a repeated line all leave the set of
+ * distinct lines unchanged, and any heuristic over retained lines misreads
+ * repeated tags such as "</li>" once a shared insertion shifts them. An edit
+ * script has no such ambiguity, and pages given the identical edit still yield
+ * the identical script.
+ */
+export function diffLines(before, after) {
+  let start = 0;
+  while (
+    start < before.length &&
+    start < after.length &&
+    before[start] === after[start]
+  ) {
+    start += 1;
+  }
+  let end = 0;
+  while (
+    end < before.length - start &&
+    end < after.length - start &&
+    before[before.length - 1 - end] === after[after.length - 1 - end]
+  ) {
+    end += 1;
+  }
+  const a = before.slice(start, before.length - end);
+  const b = after.slice(start, after.length - end);
+  if (a.length === 0 && b.length === 0) return [];
+  const n = a.length;
+  const m = b.length;
+  const max = Math.min(n + m, MAX_DIFF_LINES);
+  const offset = max + 1;
+  const v = new Int32Array(2 * max + 3);
+  const trace = [];
+  for (let d = 0; d <= max; d += 1) {
+    for (let k = -d; k <= d; k += 2) {
+      let x =
+        k === -d || (k !== d && v[offset + k - 1] < v[offset + k + 1])
+          ? v[offset + k + 1]
+          : v[offset + k - 1] + 1;
+      let y = x - k;
+      while (x < n && y < m && a[x] === b[y]) {
+        x += 1;
+        y += 1;
+      }
+      v[offset + k] = x;
+      if (x >= n && y >= m) {
+        trace.push(v.slice());
+        return backtrackEdits(a, b, trace, offset);
+      }
+    }
+    trace.push(v.slice());
+  }
+  return null;
+}
+
+function backtrackEdits(a, b, trace, offset) {
+  const ops = [];
+  let x = a.length;
+  let y = b.length;
+  for (let d = trace.length - 1; d > 0; d -= 1) {
+    const prev = trace[d - 1];
+    const k = x - y;
+    const prevK =
+      k === -d || (k !== d && prev[offset + k - 1] < prev[offset + k + 1])
+        ? k + 1
+        : k - 1;
+    const prevX = prev[offset + prevK];
+    const prevY = prevX - prevK;
+    while (x > prevX && y > prevY) {
+      x -= 1;
+      y -= 1;
+    }
+    if (x === prevX) ops.push({ sign: "+", line: b[prevY] });
+    else ops.push({ sign: "-", line: a[prevX] });
+    x = prevX;
+    y = prevY;
+  }
+  return ops.reverse();
 }
 
 /** The asset files whose bytes differ, by unhashed name. Empty unless "assets". */
@@ -403,8 +617,10 @@ export function sampleRoutes(routes, count = SAMPLE_PER_TEMPLATE) {
 }
 
 /**
- * Pages to photograph. Markup changes, new and removed pages and the always
- * pages are photographed in full. A page that differs only because a shared
+ * Pages to photograph. New and removed pages and the always pages are
+ * photographed in full, as is a page whose markup edit is unlike its
+ * template's others. Template pages that received the identical markup edit are
+ * sampled, like those that differ only because a shared
  * stylesheet or script changed is photographed for static pages, but for a
  * template with many instances (cities, events) only a sample is, since they
  * share one layout and the same style change shows on all of them alike.
@@ -420,11 +636,11 @@ export function selectRoutesToShoot({
   for (const [route, kind] of changes) {
     if (kind === "same") continue;
     const prefix = templateOf(route);
-    if (kind === "assets" && prefix) {
+    if ((kind === "assets" || kind === "html") && prefix) {
       // WHY grouped by which files changed: pages that differ by the same
       // stylesheet look alike, so a sample covers them. Pages that differ by
       // different files (four event images replaced) each need their own photo.
-      const group = `${prefix}|${signatures.get(route) ?? ""}`;
+      const group = `${prefix}|${kind}|${signatures.get(route) ?? ""}`;
       assetOnlyByTemplate.set(group, [
         ...(assetOnlyByTemplate.get(group) ?? []),
         route,
@@ -550,7 +766,12 @@ async function changedRoutes({ beforeDir, afterDir, routes, templateOf }) {
     const after = await fingerprintRoute(afterDir, route);
     const kind = classifyPageChange(before, after);
     changes.set(route, kind);
-    if (kind === "assets") {
+    if (kind === "html") {
+      signatures.set(
+        route,
+        markupEditSignature(before.structure, after.structure, route),
+      );
+    } else if (kind === "assets") {
       signatures.set(
         route,
         `${changedAssetNames(before, after).join(",")}|${after.shape}`,

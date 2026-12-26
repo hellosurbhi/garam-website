@@ -13,6 +13,8 @@ import {
   pageFingerprint,
   sampleRoutes,
   selectRoutesToShoot,
+  markupEditSignature,
+  diffLines,
   buildEvidenceBlock,
   classifyStatus,
   findChangedBands,
@@ -55,6 +57,40 @@ describe("findChangedBands", () => {
       rows(3000, [100, 400, 700, 1000, 1300, 1600]),
     );
     expect(many.bands).toHaveLength(6);
+  });
+});
+
+describe("evidence block size budget", () => {
+  const many = Array.from({ length: 600 }, (_, i) => ({
+    route: `/journal/post-${i}`,
+    viewport: "desktop",
+    state: "changed",
+    bands: [{ top: 0, bottom: 100 }],
+  }));
+  const results = [
+    {
+      route: "/",
+      viewport: "desktop",
+      state: "changed",
+      bands: [{ top: 0, bottom: 100 }],
+    },
+    ...many,
+  ];
+  const block = buildEvidenceBlock({
+    previewUrl: "",
+    imageBase: "https://raw.example/pr-1/abc1234",
+    results,
+    sha: "abc1234def",
+  });
+
+  it("stays under GitHub's description limit however many pages changed", () => {
+    expect(block.length).toBeLessThan(60000);
+  });
+
+  it("shows lone pages first and names what it left out by folder", () => {
+    expect(block).toContain("### `/`");
+    expect(block).toContain("### Not shown here");
+    expect(block).toMatch(/`\/journal\/`: \d+ pages/);
   });
 });
 
@@ -244,6 +280,182 @@ describe("only pages that changed are photographed", () => {
       "/events/c",
       "/events/d",
     ]);
+  });
+
+  it("samples template pages that got the identical markup edit", () => {
+    const routes = Array.from({ length: 20 }, (_, i) => `/journal/p${i}`);
+    const changes = new Map(routes.map((r) => [r, "html"]));
+    const edit = markupEditSignature(
+      "<ul><li>a</li></ul>",
+      "<ul><li>a</li><li>b</li></ul>",
+    );
+    const signatures = new Map(routes.map((r) => [r, edit]));
+    const chosen = selectRoutesToShoot({
+      changes,
+      templateOf: (route) =>
+        route.startsWith("/journal/") ? "/journal/" : null,
+      always: [],
+      signatures,
+    });
+    expect(chosen).toHaveLength(3);
+  });
+
+  it("still photographs a template page whose edit differs from the rest", () => {
+    const routes = [
+      ...Array.from({ length: 10 }, (_, i) => `/cities/c${i}`),
+      "/cities/toronto",
+    ];
+    const changes = new Map(routes.map((r) => [r, "html"]));
+    const shared = markupEditSignature("<p>a</p>", "<p>a</p><p>link</p>");
+    const own = markupEditSignature(
+      "<p>a</p>",
+      "<p>a</p><p>link</p><h1>live</h1>",
+    );
+    const signatures = new Map(
+      routes.map((r) => [r, r === "/cities/toronto" ? own : shared]),
+    );
+    const chosen = selectRoutesToShoot({
+      changes,
+      templateOf: (route) => (route.startsWith("/cities/") ? "/cities/" : null),
+      always: [],
+      signatures,
+    });
+    expect(chosen).toContain("/cities/toronto");
+    expect(chosen).toHaveLength(4);
+  });
+
+  it("treats a whitespace-only reformat as no change", () => {
+    const before = pageFingerprint("<div><p>a</p></div>", read({}));
+    const after = pageFingerprint("<div>\n    <p>a</p>\n  </div>", read({}));
+    expect(classifyPageChange(before, after)).toBe("same");
+  });
+
+  it("catches a removed inline space and a re-indented pre block", () => {
+    const spaced = pageFingerprint("<p><a>x</a> <a>y</a></p>", read({}));
+    const tight = pageFingerprint("<p><a>x</a><a>y</a></p>", read({}));
+    expect(classifyPageChange(spaced, tight)).toBe("html");
+    const pre = pageFingerprint("<pre>a\n  b</pre>", read({}));
+    const reindented = pageFingerprint("<pre>a\n    b</pre>", read({}));
+    expect(classifyPageChange(pre, reindented)).toBe("html");
+  });
+
+  it("gives a duplicated card and a reordered list their own edit", () => {
+    const base = "<ul><li>a</li><li>b</li></ul>";
+    const plain = markupEditSignature(base, base + "<p>z</p>");
+    const duplicated = markupEditSignature(
+      base,
+      "<ul><li>a</li><li>b</li><li>b</li></ul>",
+    );
+    const reordered = markupEditSignature(
+      base,
+      "<ul><li>b</li><li>a</li></ul>",
+    );
+    expect(duplicated).not.toBe(plain);
+    expect(reordered).not.toBe(plain);
+    expect(reordered).not.toBe(duplicated);
+    expect(markupEditSignature(base, base)).toBe(
+      markupEditSignature(base, base),
+    );
+  });
+
+  it("treats a reindent around pre and script blocks as no change", () => {
+    const before = pageFingerprint(
+      "<div><pre>a\n b</pre><script>x()</script></div>",
+      read({}),
+    );
+    const after = pageFingerprint(
+      "<div>\n  <pre>a\n b</pre>\n  <script>x()</script>\n</div>",
+      read({}),
+    );
+    expect(classifyPageChange(before, after)).toBe("same");
+  });
+
+  it("separates no inline gap from a doubled one only by whether a gap exists", () => {
+    const none = pageFingerprint("<p><a>x</a><a>y</a></p>", read({}));
+    const wide = pageFingerprint("<p><a>x</a>  <a>y</a></p>", read({}));
+    const one = pageFingerprint("<p><a>x</a> <a>y</a></p>", read({}));
+    expect(classifyPageChange(none, wide)).toBe("html");
+    expect(classifyPageChange(one, wide)).toBe("same");
+  });
+
+  it("still sees a reorder on a page that also got the shared addition", () => {
+    const base = "<ul><li>a</li><li>b</li></ul><p>end</p>";
+    const shared = markupEditSignature(base, base + "<i>new</i>");
+    const both = markupEditSignature(
+      base,
+      "<ul><li>b</li><li>a</li></ul><p>end</p><i>new</i>",
+    );
+    expect(both).not.toBe(shared);
+  });
+
+  it("groups pages that share a nested insertion before unique content", () => {
+    const sigs = Array.from({ length: 20 }, (_, i) =>
+      markupEditSignature(
+        `<ul><li><a>x</a></li></ul><p>page ${i}</p>`,
+        `<ul><li><a>x</a></li><li><a>x</a></li></ul><p>page ${i}</p>`,
+      ),
+    );
+    expect(new Set(sigs).size).toBe(1);
+  });
+
+  it("sees a repeated-line reorder beside a shared addition", () => {
+    const base = "<i>a</i><b>b</b><i>a</i>";
+    const shared = markupEditSignature(base, base + "<u>new</u>");
+    const both = markupEditSignature(
+      base,
+      "<i>a</i><i>a</i><b>b</b><u>new</u>",
+    );
+    expect(both).not.toBe(shared);
+  });
+
+  it("diffs a large page with a small edit quickly and exactly", () => {
+    const rows = Array.from({ length: 8000 }, (_, i) => `<li>${i}</li>`);
+    const before = rows.join("");
+    const after = [
+      ...rows.slice(0, 4000),
+      "<li>new</li>",
+      ...rows.slice(4000),
+    ].join("");
+    const started = Date.now();
+    const edits = diffLines(
+      before.replace(/></g, ">\n<").split("\n"),
+      after.replace(/></g, ">\n<").split("\n"),
+    );
+    expect(edits).toEqual([{ sign: "+", line: "<li>new</li>" }]);
+    expect(Date.now() - started).toBeLessThan(1000);
+  });
+
+  it("gives each over-cap page its own signature", () => {
+    const big = (tag) =>
+      Array.from({ length: 2000 }, (_, i) => `<li>${tag}${i}</li>`).join("");
+    const sigs = ["a", "b", "c"].map((t) =>
+      markupEditSignature("<ul></ul>", `<ul>${big(t)}</ul>`),
+    );
+    expect(new Set(sigs).size).toBe(3);
+  });
+
+  it("ignores indentation between scripts in the head", () => {
+    const tight = pageFingerprint(
+      "<html><head><script>a()</script><script>b()</script></head><body></body></html>",
+      read({}),
+    );
+    const spaced = pageFingerprint(
+      "<html><head>\n  <script>a()</script>\n  <script>b()</script>\n</head><body></body></html>",
+      read({}),
+    );
+    expect(classifyPageChange(tight, spaced)).toBe("same");
+  });
+
+  it("keeps a space beside an inline control", () => {
+    const spaced = pageFingerprint(
+      "<p><a>x</a> <textarea>y</textarea></p>",
+      read({}),
+    );
+    const tight = pageFingerprint(
+      "<p><a>x</a><textarea>y</textarea></p>",
+      read({}),
+    );
+    expect(classifyPageChange(spaced, tight)).toBe("html");
   });
 
   it("gives each page shape in a template its own sample", () => {

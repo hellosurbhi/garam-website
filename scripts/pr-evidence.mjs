@@ -387,27 +387,49 @@ const ASSET_REFERENCE =
 const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
 const SAMPLE_PER_TEMPLATE = 3;
 
-const VERBATIM_BLOCK = /<(pre|textarea|script|style)\b[\s\S]*?<\/\1>/gi;
+const VERBATIM_BLOCK =
+  /(<(pre|textarea|script|style)\b[^>]*>)([\s\S]*?)(<\/\2>)/gi;
+const TAG_GAP =
+  /(<\/?([a-z][a-z0-9-]*)\b[^>]*>)\s+(?=<\/?([a-z][a-z0-9-]*)\b)/gi;
+// Whitespace beside one of these renders as nothing; beside inline tags it
+// renders as one space.
+const BLOCK_TAGS = new Set(
+  (
+    "html head body title meta link script style noscript template div p ul ol li dl dt dd " +
+    "section article header footer nav main aside h1 h2 h3 h4 h5 h6 table thead tbody tfoot " +
+    "tr td th caption form fieldset legend figure figcaption blockquote pre hr br details " +
+    "summary address select option optgroup textarea"
+  ).split(" "),
+);
 
 /**
- * WHY only indentation is collapsed: a formatter pass re-indents the built HTML
+ * WHY the gap rule follows rendering: a formatter pass re-indents the built HTML
  * on hundreds of pages without changing a pixel, and every one of them would
- * then be photographed as "changed". But a single plain space between two inline
- * elements renders as a gap, and <pre> and <textarea> render their whitespace
- * as written, so deleting those would hide a real visual change. Gaps between
- * tags that hold a newline or several spaces are indentation and are dropped;
- * a lone space between tags and everything inside the verbatim blocks is kept.
- * What breaks if this is loosened: a page whose only change is an inline space
- * or a <pre> re-indent is classed "same" and ships with no screenshot.
+ * then be photographed as "changed". Whitespace between two tags only paints
+ * when neither is a block-level tag, and then as exactly one space however many
+ * spaces or newlines it holds. So a gap beside a block tag is dropped, any other
+ * gap becomes one space, and `<a>x</a><a>y</a>` stays different from
+ * `<a>x</a> <a>y</a>`. The text inside <pre>, <textarea>, <script> and <style>
+ * is kept as written (only the tags around it are normalized). What breaks if
+ * this is loosened: a page whose only change is an inline space or a <pre>
+ * re-indent is classed "same" and ships with no screenshot.
  */
 function normalizeWhitespace(rawHtml) {
   const verbatim = [];
-  const masked = rawHtml.replace(VERBATIM_BLOCK, (block) => {
-    verbatim.push(block);
-    return `\u0000${verbatim.length - 1}\u0000`;
-  });
+  const masked = rawHtml.replace(
+    VERBATIM_BLOCK,
+    (_, open, _name, body, close) => {
+      verbatim.push(body);
+      return `${open}\u0000${verbatim.length - 1}\u0000${close}`;
+    },
+  );
   return masked
-    .replace(/>\s*(?:\n|\s{2})\s*</g, "><")
+    .replace(TAG_GAP, (_, left, leftName, rightName) =>
+      BLOCK_TAGS.has(leftName.toLowerCase()) ||
+      BLOCK_TAGS.has(rightName.toLowerCase())
+        ? left
+        : `${left} `,
+    )
     .replace(/\s+/g, " ")
     .replace(/\u0000(\d+)\u0000/g, (_, i) => verbatim[Number(i)]);
 }
@@ -478,25 +500,47 @@ export function markupEditSignature(beforeHtml, afterHtml, route = "") {
     const delta = n - (beforeCount.get(line) ?? 0);
     if (delta > 0) edits.push(`+${delta}x${mask(line)}`);
   }
-  if (edits.length === 0 && before.join("\n") !== after.join("\n")) {
+  // WHY the retained lines: a page can gain a shared line and also reorder its
+  // own, so the reorder is judged on the lines both sides keep, not only when
+  // nothing else changed.
+  const keep = (lines, otherCount) => {
+    const room = new Map();
+    for (const [line, n] of tally(lines)) {
+      room.set(line, Math.min(n, otherCount.get(line) ?? 0));
+    }
+    return lines.filter((l) => {
+      const left = room.get(l) ?? 0;
+      room.set(l, left - 1);
+      return left > 0;
+    });
+  };
+  const keptBefore = keep(before, afterCount);
+  const keptAfter = keep(after, beforeCount);
+  if (keptBefore.join("\n") !== keptAfter.join("\n")) {
     // WHY the changed region: a pure reorder keeps every line and its count, so
     // the only record of the edit is the span between the common prefix and suffix.
     let start = 0;
-    while (start < before.length && before[start] === after[start]) start += 1;
+    while (
+      start < keptBefore.length &&
+      keptBefore[start] === keptAfter[start]
+    ) {
+      start += 1;
+    }
     let end = 0;
     while (
-      end < before.length - start &&
-      before[before.length - 1 - end] === after[after.length - 1 - end]
+      end < keptBefore.length - start &&
+      keptBefore[keptBefore.length - 1 - end] ===
+        keptAfter[keptAfter.length - 1 - end]
     ) {
       end += 1;
     }
     edits.push(
-      `~${before
-        .slice(start, before.length - end)
+      `~${keptBefore
+        .slice(start, keptBefore.length - end)
         .map(mask)
         .join("\n")}`,
-      `>${after
-        .slice(start, after.length - end)
+      `>${keptAfter
+        .slice(start, keptAfter.length - end)
         .map(mask)
         .join("\n")}`,
     );

@@ -357,6 +357,36 @@ describe("only pages that changed are photographed", () => {
     );
   });
 
+  it("treats a reindent around pre and script blocks as no change", () => {
+    const before = pageFingerprint(
+      "<div><pre>a\n b</pre><script>x()</script></div>",
+      read({}),
+    );
+    const after = pageFingerprint(
+      "<div>\n  <pre>a\n b</pre>\n  <script>x()</script>\n</div>",
+      read({}),
+    );
+    expect(classifyPageChange(before, after)).toBe("same");
+  });
+
+  it("separates no inline gap from a doubled one only by whether a gap exists", () => {
+    const none = pageFingerprint("<p><a>x</a><a>y</a></p>", read({}));
+    const wide = pageFingerprint("<p><a>x</a>  <a>y</a></p>", read({}));
+    const one = pageFingerprint("<p><a>x</a> <a>y</a></p>", read({}));
+    expect(classifyPageChange(none, wide)).toBe("html");
+    expect(classifyPageChange(one, wide)).toBe("same");
+  });
+
+  it("still sees a reorder on a page that also got the shared addition", () => {
+    const base = "<ul><li>a</li><li>b</li></ul><p>end</p>";
+    const shared = markupEditSignature(base, base + "<i>new</i>");
+    const both = markupEditSignature(
+      base,
+      "<ul><li>b</li><li>a</li></ul><p>end</p><i>new</i>",
+    );
+    expect(both).not.toBe(shared);
+  });
+
   it("gives each page shape in a template its own sample", () => {
     const open = pageFingerprint('<p class="a b">x</p>', read({}));
     const soldOut = pageFingerprint('<p class="a sold">x</p>', read({}));

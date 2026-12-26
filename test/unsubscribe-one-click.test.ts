@@ -6,7 +6,7 @@ vi.mock("@/lib/firestoreAdmin", () => ({
 }));
 vi.mock("@/lib/opsAlert", () => ({ alertOps: vi.fn(async () => undefined) }));
 
-const { POST } = await import("@/pages/api/unsubscribe");
+const { POST, GET } = await import("@/pages/api/unsubscribe");
 const { alertOps } = await import("@/lib/opsAlert");
 
 const SECRET = "test-secret";
@@ -68,5 +68,19 @@ describe("one-click unsubscribe POST", () => {
     const res = await call("a@icloud.com", sign("a@icloud.com"));
     expect(res.status).toBe(500);
     expect(alertOps).toHaveBeenCalled();
+  });
+
+  it("GET (browser click) also records the opt-out", async () => {
+    const f = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response("{}", { status: 200 }));
+    const e = "a@icloud.com";
+    const res = await GET({
+      request: new Request(
+        `https://garammasaladating.com/api/unsubscribe?email=${encodeURIComponent(e)}&sig=${sign(e)}`,
+      ),
+    } as Parameters<typeof GET>[0]);
+    expect(res.status).toBe(200);
+    expect(String(f.mock.calls[0][0])).toContain("/email_unsubscribes/");
   });
 });

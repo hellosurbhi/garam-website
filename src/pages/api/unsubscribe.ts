@@ -6,6 +6,32 @@ import { alertOps } from "@/lib/opsAlert";
 
 export const prerender = false;
 
+/** Upserts the opt-out the email sender reads (sync_suppressions.py). */
+async function recordUnsubscribe(email: string, source: string): Promise<void> {
+  const normalized = email.toLowerCase();
+  const docId = createHash("sha256").update(normalized).digest("hex");
+  const projectId = import.meta.env.PUBLIC_FIREBASE_PROJECT_ID;
+  const token = await getFirestoreAccessToken();
+  const res = await fetch(
+    `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/email_unsubscribes/${docId}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        fields: {
+          email: { stringValue: normalized },
+          source: { stringValue: source },
+          createdAt: { timestampValue: new Date().toISOString() },
+        },
+      }),
+    },
+  );
+  if (!res.ok) throw new Error(`Firestore ${res.status}`);
+}
+
 /**
  * RFC 8058 one-click unsubscribe. Mail clients (Apple Mail, Gmail) POST here
  * with the body `List-Unsubscribe=One-Click` when the person taps Unsubscribe
@@ -21,7 +47,7 @@ export const prerender = false;
  */
 export const POST: APIRoute = async ({ request }) => {
   const url = new URL(request.url);
-  const email = (url.searchParams.get("email") ?? "").trim();
+  const email = url.searchParams.get("email") ?? "";
   const sig = url.searchParams.get("sig") ?? "";
   const secret = import.meta.env.UNSUBSCRIBE_SECRET;
   if (!secret)
@@ -38,35 +64,14 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response("Invalid link", { status: 403 });
   }
 
-  const normalized = email.toLowerCase();
-  const docId = createHash("sha256").update(normalized).digest("hex");
-  const projectId = import.meta.env.PUBLIC_FIREBASE_PROJECT_ID;
   try {
-    const token = await getFirestoreAccessToken();
-    const res = await fetch(
-      `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/email_unsubscribes/${docId}`,
-      {
-        method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          fields: {
-            email: { stringValue: normalized },
-            source: { stringValue: "one-click" },
-            createdAt: { timestampValue: new Date().toISOString() },
-          },
-        }),
-      },
-    );
-    if (!res.ok) throw new Error(`Firestore ${res.status}`);
+    await recordUnsubscribe(email, "one-click");
   } catch (err) {
     await alertOps({
       flow: "ops",
       stage: "unsubscribe_write",
       errorMessage: err instanceof Error ? err.message : String(err),
-      context: { email: normalized },
+      context: { email: email.toLowerCase() },
     }).catch(() => {});
     // 500 makes the mail client retry instead of believing the opt-out landed.
     return new Response("Could not record unsubscribe", { status: 500 });
@@ -141,6 +146,23 @@ export const GET: APIRoute = async ({ request }) => {
     } catch {
       // Contact may not exist in audience; that's fine
     }
+  }
+
+  // WHY: a browser click on the https link must reach the same list the sender
+  // reads, not only the Resend contestant audience (Fable audit 2026-12-25).
+  try {
+    await recordUnsubscribe(email, "link");
+  } catch (err) {
+    await alertOps({
+      flow: "ops",
+      stage: "unsubscribe_write",
+      errorMessage: err instanceof Error ? err.message : String(err),
+      context: { email: email.toLowerCase() },
+    }).catch(() => {});
+    return new Response(
+      page("Error", "We could not record this right now. Please try again."),
+      { status: 500, headers: { "Content-Type": "text/html" } },
+    );
   }
 
   return new Response(

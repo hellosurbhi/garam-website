@@ -329,6 +329,34 @@ describe("only pages that changed are photographed", () => {
     expect(classifyPageChange(before, after)).toBe("same");
   });
 
+  it("catches a removed inline space and a re-indented pre block", () => {
+    const spaced = pageFingerprint("<p><a>x</a> <a>y</a></p>", read({}));
+    const tight = pageFingerprint("<p><a>x</a><a>y</a></p>", read({}));
+    expect(classifyPageChange(spaced, tight)).toBe("html");
+    const pre = pageFingerprint("<pre>a\n  b</pre>", read({}));
+    const reindented = pageFingerprint("<pre>a\n    b</pre>", read({}));
+    expect(classifyPageChange(pre, reindented)).toBe("html");
+  });
+
+  it("gives a duplicated card and a reordered list their own edit", () => {
+    const base = "<ul><li>a</li><li>b</li></ul>";
+    const plain = markupEditSignature(base, base + "<p>z</p>");
+    const duplicated = markupEditSignature(
+      base,
+      "<ul><li>a</li><li>b</li><li>b</li></ul>",
+    );
+    const reordered = markupEditSignature(
+      base,
+      "<ul><li>b</li><li>a</li></ul>",
+    );
+    expect(duplicated).not.toBe(plain);
+    expect(reordered).not.toBe(plain);
+    expect(reordered).not.toBe(duplicated);
+    expect(markupEditSignature(base, base)).toBe(
+      markupEditSignature(base, base),
+    );
+  });
+
   it("gives each page shape in a template its own sample", () => {
     const open = pageFingerprint('<p class="a b">x</p>', read({}));
     const soldOut = pageFingerprint('<p class="a sold">x</p>', read({}));

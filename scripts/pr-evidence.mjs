@@ -387,6 +387,31 @@ const ASSET_REFERENCE =
 const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
 const SAMPLE_PER_TEMPLATE = 3;
 
+const VERBATIM_BLOCK = /<(pre|textarea|script|style)\b[\s\S]*?<\/\1>/gi;
+
+/**
+ * WHY only indentation is collapsed: a formatter pass re-indents the built HTML
+ * on hundreds of pages without changing a pixel, and every one of them would
+ * then be photographed as "changed". But a single plain space between two inline
+ * elements renders as a gap, and <pre> and <textarea> render their whitespace
+ * as written, so deleting those would hide a real visual change. Gaps between
+ * tags that hold a newline or several spaces are indentation and are dropped;
+ * a lone space between tags and everything inside the verbatim blocks is kept.
+ * What breaks if this is loosened: a page whose only change is an inline space
+ * or a <pre> re-indent is classed "same" and ships with no screenshot.
+ */
+function normalizeWhitespace(rawHtml) {
+  const verbatim = [];
+  const masked = rawHtml.replace(VERBATIM_BLOCK, (block) => {
+    verbatim.push(block);
+    return `\u0000${verbatim.length - 1}\u0000`;
+  });
+  return masked
+    .replace(/>\s*(?:\n|\s{2})\s*</g, "><")
+    .replace(/\s+/g, " ")
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => verbatim[Number(i)]);
+}
+
 /**
  * Two views of one built page. `structure` swaps each hashed asset name for
  * its unhashed name, so it differs only when the page's own markup differs.
@@ -394,10 +419,7 @@ const SAMPLE_PER_TEMPLATE = 3;
  * differs when a stylesheet or script the page loads changed.
  */
 export function pageFingerprint(rawHtml, readAsset) {
-  // WHY whitespace between tags is collapsed: a formatter pass over a template
-  // re-indents the built HTML on hundreds of pages without changing a pixel, and
-  // every one of them would then be photographed as "changed".
-  const html = rawHtml.replace(/\s+/g, " ").replace(/> </g, "><");
+  const html = normalizeWhitespace(rawHtml);
   const structure = html.replace(ASSET_REFERENCE, (ref) =>
     ref.replace(HASHED_ASSET, "$1.$2"),
   );
@@ -440,12 +462,45 @@ export function markupEditSignature(beforeHtml, afterHtml, route = "") {
   const split = (html) => html.replace(/></g, ">\n<").split("\n");
   const before = split(beforeHtml);
   const after = split(afterHtml);
-  const beforeSet = new Set(before);
-  const afterSet = new Set(after);
-  const edits = [
-    ...before.filter((l) => !afterSet.has(l)).map((l) => `-${mask(l)}`),
-    ...after.filter((l) => !beforeSet.has(l)).map((l) => `+${mask(l)}`),
-  ];
+  // WHY counts and not Sets: a duplicated card or a repeated line leaves the
+  // set of distinct lines unchanged, so a Set diff reported no edit and the page
+  // joined the bulk sample even though it visibly differs.
+  const tally = (lines) =>
+    lines.reduce((m, l) => m.set(l, (m.get(l) ?? 0) + 1), new Map());
+  const beforeCount = tally(before);
+  const afterCount = tally(after);
+  const edits = [];
+  for (const [line, n] of beforeCount) {
+    const delta = n - (afterCount.get(line) ?? 0);
+    if (delta > 0) edits.push(`-${delta}x${mask(line)}`);
+  }
+  for (const [line, n] of afterCount) {
+    const delta = n - (beforeCount.get(line) ?? 0);
+    if (delta > 0) edits.push(`+${delta}x${mask(line)}`);
+  }
+  if (edits.length === 0 && before.join("\n") !== after.join("\n")) {
+    // WHY the changed region: a pure reorder keeps every line and its count, so
+    // the only record of the edit is the span between the common prefix and suffix.
+    let start = 0;
+    while (start < before.length && before[start] === after[start]) start += 1;
+    let end = 0;
+    while (
+      end < before.length - start &&
+      before[before.length - 1 - end] === after[after.length - 1 - end]
+    ) {
+      end += 1;
+    }
+    edits.push(
+      `~${before
+        .slice(start, before.length - end)
+        .map(mask)
+        .join("\n")}`,
+      `>${after
+        .slice(start, after.length - end)
+        .map(mask)
+        .join("\n")}`,
+    );
+  }
   return createHash("sha1").update(edits.join("\n")).digest("hex");
 }
 

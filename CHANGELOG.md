@@ -3,6 +3,7 @@
 ## fix(llms): both llms files list every city by live status, not by file (2026-12-25)
 
 - `llms-full.txt` built its coming-soon section from `active.ts` only, so about 300 coming-soon cities (Canada, Europe, India, UK and others) were missing. Both llms files now call `partitionCitiesForLlms()` in `src/data/cities/index.ts`: a city is active when its stored status says so or `events.ts` holds an upcoming show, and every other city is coming soon. `llms-full.txt` now lists 307 city pages, none twice. `llms.txt` stays active-only.
+- The `domutils` override in `package.json` (added to clear six high audit advisories) is why this show PR touches `package-lock.json`. svgo output over the repo SVGs and selector test SVGs is byte-identical with and without it, and `npm audit --audit-level=high --omit=dev` reports 0 vulnerabilities. See LESSONS.md for when to remove it.
 - The PR screenshot tool now treats a removed inline space or a re-indented `<pre>` block as a change, and a duplicated or reordered line counts as an edit, so those pages are no longer sampled out.
 
 ## fix(events): take the Los Angeles Dec 27 show off the site (2026-12-25)

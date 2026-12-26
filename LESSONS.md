@@ -1,5 +1,13 @@
 # Lessons
 
+## A security override that forces a dependency past its declared range needs proof, not just a green build
+
+**What went wrong**: The Security audit step failed on six high advisories in `domutils` 3.x, so `package.json` got `overrides: { "domutils": "^4.1.2" }`. The only production consumer is `astro -> svgo 4.1.0 -> css-select 6.0.0`, and css-select 6 declares `domutils ^3.2.2`. The override runs it on a major it was never published against, and a passing build does not exercise svgo's selector path.
+
+**Why**: svgo 4.1.0 is the newest svgo and still pins `css-select ^6`, so no upgrade clears the advisory, and "CI is green" was treated as compatibility proof.
+
+**Rule**: Before widening a transitive dependency past its range, install from the lockfile and from the base branch, run the real consumer on real inputs plus one input that hits the changed code (here svgo with `inlineStyles` over child, `:nth-child`, attribute and `:not` selectors) and diff the outputs. Verified identical on 2026-12-25. Remove the override once svgo ships `css-select ^7` (which declares `domutils ^4.0.2`), and re-run `npm audit --audit-level=high --omit=dev`.
+
 ## A data change that touches a shared template fans out to hundreds of pages and breaks the PR screenshot job
 
 **What went wrong**: Adding Toronto put a new city link into about 600 built pages. The screenshot job photographed all of them, hit its 30-minute limit, and once that was fixed the evidence block was 225k characters against GitHub's 65536 cap.

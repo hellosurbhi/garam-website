@@ -425,6 +425,27 @@ describe("only pages that changed are photographed", () => {
     expect(Date.now() - started).toBeLessThan(1000);
   });
 
+  it("gives each over-cap page its own signature", () => {
+    const big = (tag) =>
+      Array.from({ length: 2000 }, (_, i) => `<li>${tag}${i}</li>`).join("");
+    const sigs = ["a", "b", "c"].map((t) =>
+      markupEditSignature("<ul></ul>", `<ul>${big(t)}</ul>`),
+    );
+    expect(new Set(sigs).size).toBe(3);
+  });
+
+  it("ignores indentation between scripts in the head", () => {
+    const tight = pageFingerprint(
+      "<html><head><script>a()</script><script>b()</script></head><body></body></html>",
+      read({}),
+    );
+    const spaced = pageFingerprint(
+      "<html><head>\n  <script>a()</script>\n  <script>b()</script>\n</head><body></body></html>",
+      read({}),
+    );
+    expect(classifyPageChange(tight, spaced)).toBe("same");
+  });
+
   it("keeps a space beside an inline control", () => {
     const spaced = pageFingerprint(
       "<p><a>x</a> <textarea>y</textarea></p>",

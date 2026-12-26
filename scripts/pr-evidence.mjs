@@ -423,7 +423,12 @@ function normalizeWhitespace(rawHtml) {
       return `${open}\u0000${verbatim.length - 1}\u0000${close}`;
     },
   );
-  return masked
+  // WHY <head> gaps are dropped outright: nothing in the head paints, so
+  // indentation between head scripts and metas never changes a pixel.
+  const bodyOnly = masked.replace(/<head\b[\s\S]*?<\/head>/i, (head) =>
+    head.replace(/>\s+</g, "><"),
+  );
+  return bodyOnly
     .replace(TAG_GAP, (_, left, leftName, rightName) =>
       BLOCK_TAGS.has(leftName.toLowerCase()) ||
       BLOCK_TAGS.has(rightName.toLowerCase())
@@ -482,9 +487,16 @@ export function markupEditSignature(beforeHtml, afterHtml, route = "") {
   const mask = (line) =>
     slug.length > 2 ? line.replaceAll(slug, "{page}") : line;
   const split = (html) => html.replace(/></g, ">\n<").split("\n");
-  const edits = (diffLines(split(beforeHtml), split(afterHtml)) ?? []).map(
-    (op) => `${op.sign}${mask(op.line)}`,
-  );
+  const ops = diffLines(split(beforeHtml), split(afterHtml));
+  // WHY a content hash past the cap: an empty edit list would give every wildly
+  // different page the same signature and sample them down to three. Their own
+  // hash keeps each one photographed.
+  const edits = ops
+    ? ops.map((op) => `${op.sign}${mask(op.line)}`)
+    : [
+        `!${createHash("sha1").update(beforeHtml).digest("hex")}`,
+        `!${createHash("sha1").update(afterHtml).digest("hex")}`,
+      ];
   return createHash("sha1").update(edits.join("\n")).digest("hex");
 }
 

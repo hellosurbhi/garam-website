@@ -398,7 +398,7 @@ const BLOCK_TAGS = new Set(
     "html head body title meta link script style noscript template div p ul ol li dl dt dd " +
     "section article header footer nav main aside h1 h2 h3 h4 h5 h6 table thead tbody tfoot " +
     "tr td th caption form fieldset legend figure figcaption blockquote pre hr br details " +
-    "summary address select option optgroup textarea"
+    "summary address option optgroup"
   ).split(" "),
 );
 
@@ -500,22 +500,15 @@ export function markupEditSignature(beforeHtml, afterHtml, route = "") {
     const delta = n - (beforeCount.get(line) ?? 0);
     if (delta > 0) edits.push(`+${delta}x${mask(line)}`);
   }
-  // WHY the retained lines: a page can gain a shared line and also reorder its
-  // own, so the reorder is judged on the lines both sides keep, not only when
-  // nothing else changed.
-  const keep = (lines, otherCount) => {
-    const room = new Map();
-    for (const [line, n] of tally(lines)) {
-      room.set(line, Math.min(n, otherCount.get(line) ?? 0));
-    }
-    return lines.filter((l) => {
-      const left = room.get(l) ?? 0;
-      room.set(l, left - 1);
-      return left > 0;
-    });
-  };
-  const keptBefore = keep(before, afterCount);
-  const keptAfter = keep(after, beforeCount);
+  // WHY only lines that occur once on both sides: a page can gain a shared line
+  // and also reorder its own. Repeated lines such as "</li>" make "which one was
+  // added" ambiguous, so adding one before unique content would read as a
+  // reorder on every page. Unique lines keep their relative order under any
+  // shared insertion, so a change in that order is a real reorder.
+  const keep = (lines, ownCount, otherCount) =>
+    lines.filter((l) => ownCount.get(l) === 1 && otherCount.get(l) === 1);
+  const keptBefore = keep(before, beforeCount, afterCount);
+  const keptAfter = keep(after, afterCount, beforeCount);
   if (keptBefore.join("\n") !== keptAfter.join("\n")) {
     // WHY the changed region: a pure reorder keeps every line and its count, so
     // the only record of the edit is the span between the common prefix and suffix.

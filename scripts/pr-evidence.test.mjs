@@ -387,6 +387,28 @@ describe("only pages that changed are photographed", () => {
     expect(both).not.toBe(shared);
   });
 
+  it("groups pages that share a nested insertion before unique content", () => {
+    const sigs = Array.from({ length: 20 }, (_, i) =>
+      markupEditSignature(
+        `<ul><li><a>x</a></li></ul><p>page ${i}</p>`,
+        `<ul><li><a>x</a></li><li><a>x</a></li></ul><p>page ${i}</p>`,
+      ),
+    );
+    expect(new Set(sigs).size).toBe(1);
+  });
+
+  it("keeps a space beside an inline control", () => {
+    const spaced = pageFingerprint(
+      "<p><a>x</a> <textarea>y</textarea></p>",
+      read({}),
+    );
+    const tight = pageFingerprint(
+      "<p><a>x</a><textarea>y</textarea></p>",
+      read({}),
+    );
+    expect(classifyPageChange(spaced, tight)).toBe("html");
+  });
+
   it("gives each page shape in a template its own sample", () => {
     const open = pageFingerprint('<p class="a b">x</p>', read({}));
     const soldOut = pageFingerprint('<p class="a sold">x</p>', read({}));

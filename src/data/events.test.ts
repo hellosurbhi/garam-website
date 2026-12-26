@@ -86,7 +86,7 @@ describe("withdrawn Texas placeholders", () => {
 });
 
 describe("withdrawn Los Angeles Dec 27 show", () => {
-  it("stays in history but is hidden everywhere, and Los Angeles falls back to Notify Me", () => {
+  it("stays in history but is hidden everywhere, and Los Angeles reverts to its generic coming-soon entry", () => {
     const event = events.find((e) => e.slug === "los-angeles-2026-11-13")!;
     expect(event.isoDate).toBe("2026-12-27");
     expect(event.status).toBe("canceled");

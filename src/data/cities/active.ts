@@ -285,7 +285,7 @@ export const activeCities: Record<string, CityData> = {
     bodyParagraphs: [
       "New York has been doing this for over a year. LA is next.",
       "The Los Angeles South Asian community runs from Artesia to Koreatown to Woodland Hills. Half a million people, dozens of zip codes, and a dating scene that still bottoms out at Dil Mil and temple events. There is a real gap here.",
-      "Garam Masala Dating is bringing its live format to Lyric Hyperion Theater & Cafe. See the upcoming show below for tickets.",
+      "Garam Masala Dating is bringing its live format to Lyric Hyperion Theater & Cafe. Join the waitlist to hear first when the next date is announced.",
       "If you want to be a contestant at the LA show, apply below.",
     ],
     ctas: [

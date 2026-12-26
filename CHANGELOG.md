@@ -2,7 +2,7 @@
 
 ## fix(events): take the Los Angeles Dec 27 show off the site (2026-12-25)
 
-- The Dec 27 Lyric Hyperion Theater show is marked canceled, so it disappears from the tickets page, home cards, city page, event page schema, `llms.txt` and the sitemap. The entry stays in `events.ts` and is logged in `EVENTS-HISTORY.md`. Los Angeles goes back to the standing Notify Me card.
+- The Dec 27 Lyric Hyperion Theater show is marked canceled, so it disappears from the tickets page, home cards, city page ticket box, event schema and `llms.txt`. The entry stays in `events.ts` and is logged in `EVENTS-HISTORY.md`. Its permanent `/events/los-angeles-2026-11-13` page now says it was canceled, carries `noindex`, and is left out of the sitemap, as is every other canceled or hidden show. The Los Angeles city page no longer says a show is below; it asks for waitlist signups instead. Los Angeles returns as a Notify Me card whenever its waitlist demand ranks it.
 
 ## fix(ci): PR screenshots no longer time out when one data change reaches hundreds of pages (2026-12-24)
 

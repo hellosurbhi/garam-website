@@ -42,6 +42,12 @@ function loadPostHog() {
       return "third_party_error";
     if (msg.indexOf(".findLast is not a function") !== -1)
       return "third_party_error";
+    // WHY: "ResizeObserver loop ..." is a browser notice, not a crash: the
+    // resize callback simply runs on the next frame. In December 2026
+    // automated visitors on the home page fired it about 54 times a session,
+    // which buried real errors. Rerouted here so before_send also keeps it
+    // out of Error Tracking.
+    if (msg.indexOf("ResizeObserver loop") !== -1) return "third_party_error";
     return "client_error";
   }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## fix(analytics): a harmless browser notice no longer counts as a site error (2026-12-28)
+
+- "ResizeObserver loop" notices are now recorded as `third_party_error` and dropped from PostHog Error Tracking. Over the last 30 days they made up 6,228 `client_error` events, all on the home page, and the sessions sending them looked automated (no clicks, identical browser and screen size).
+
 ## fix(llms): both llms files list every city by live status, not by file (2026-12-25)
 
 - `llms-full.txt` built its coming-soon section from `active.ts` only, so about 300 coming-soon cities (Canada, Europe, India, UK and others) were missing. Both llms files now call `partitionCitiesForLlms()` in `src/data/cities/index.ts`: a city is active when its stored status says so or `events.ts` holds an upcoming show, and every other city is coming soon. `llms-full.txt` now lists 307 city pages, none twice. `llms.txt` stays active-only.

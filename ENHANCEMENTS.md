@@ -9,6 +9,13 @@ CHANGELOG.md. Never add completed or superseded entries to this file. -->
 
 ---
 
+## Error tracking coverage (2026-12-28)
+
+- [ ] ENHANCEMENT: report server API failures to PostHog Error Tracking | Why: nothing under src/pages/api/ reports errors there, so a failing route is only visible in Vercel logs | Files: src/pages/api/, src/lib/serverErrorReport.ts, src/lib/serverErrorReport.test.ts | Plan: add one shared server reporter that posts a $exception to the PostHog capture endpoint with the public project key and no personal data, and call it from the catch blocks of every API route; never let a reporting failure change the response | Verify: unit test with a stubbed fetch shows one report per thrown error and the route response is unchanged
+- [ ] ENHANCEMENT: upload source maps so PostHog shows readable error locations | Why: stack traces point at minified bundles | Files: astro.config.mjs, package.json, package-lock.json, .env.example | Plan: follow the current PostHog source map docs for Vite, emit hidden source maps only when the upload key is present and delete them from the build output after upload; the owner adds the PostHog personal API key in Vercel (open the PR with an Operator steps section) | Verify: build without the key is unchanged; after release a new exception in PostHog shows original file names
+
+---
+
 ## Rate limiter diagnosability (2026-11-05)
 
 - [ ] ENHANCEMENT: log which kind of failure enforceRateLimit hit (timeout, HTTP status or network error) | Why: every Upstash problem currently prints the same "[rateLimit] limiter error, failing open" line, so a real outage cannot be told apart from a paused database, a quota block or a bad token without guessing; found while diagnosing the false timeout spam in https://github.com/hellosurbhi/garam-website/pull/332 | Files: src/lib/rateLimit.ts, src/lib/rateLimit.test.ts | Plan: in the catch block of enforceRateLimit, log a structured object with a `kind` field derived from the error (Timeout message from withTimeout, UpstashError for HTTP responses, anything else as network) instead of the raw error alone, keep the fail-open return unchanged | Verify: new unit cases in src/lib/rateLimit.test.ts assert the logged `kind` for a timeout, an UpstashError and a generic Error, and the function still resolves to null in all three

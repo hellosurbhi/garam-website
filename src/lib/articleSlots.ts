@@ -1,26 +1,48 @@
 import type { PostBlock } from "@/data/journal/types";
 
-/** Where in an article the three in-body blocks aim to sit. */
-const TARGETS = [0.25, 0.5, 0.75];
+/**
+ * How far through the article's words the three in-body blocks aim to sit.
+ * WHY: phone readers typically leave before the end, so the asks sit early
+ * without coming before the reader has had some of what the title promised.
+ */
+const TARGETS = [0.2, 0.4, 0.6];
+
+/** A section break wins over a paragraph break only when it is this close. */
+const SECTION_REACH = 0.08;
+
+const countWords = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, "")
+    .split(/\s+/)
+    .filter(Boolean).length;
 
 /**
  * Body indices to insert a block before, in reading order. A block ends a
- * section (before a heading) where there are enough headings, otherwise it
- * sits between two paragraphs. It never splits a heading from its text.
+ * section (before a heading) where one is near its target, otherwise it sits
+ * between two paragraphs. It never splits a heading from its text.
  */
 export function articleSlots(body: PostBlock[]): number[] {
+  const wordsBefore = [0];
+  for (const block of body) {
+    wordsBefore.push(
+      wordsBefore[wordsBefore.length - 1] + countWords(block.text),
+    );
+  }
+  const total = wordsBefore[body.length];
   const safe = body
     .map((_, i) => i)
     .filter((i) => i > 0 && body[i - 1].type === "p");
-  const sectionEnds = safe.filter((i) => body[i].type !== "p");
-  const pool = sectionEnds.length >= TARGETS.length ? sectionEnds : safe;
 
   const slots: number[] = [];
   for (const target of TARGETS) {
-    const distance = (i: number) => Math.abs(i / body.length - target);
-    const [best] = pool
+    const distance = (i: number) => Math.abs(wordsBefore[i] / total - target);
+    const open = safe
       .filter((i) => i > (slots.at(-1) ?? 0))
       .sort((a, b) => distance(a) - distance(b));
+    const sectionEnd = open.find(
+      (i) => body[i].type !== "p" && distance(i) <= SECTION_REACH,
+    );
+    const best = sectionEnd ?? open[0];
     if (best !== undefined) slots.push(best);
   }
   return slots;

@@ -7,12 +7,18 @@ const blocks = (types: string): PostBlock[] =>
   [...types].map((t) => ({ type: t === "h" ? "h2" : "p", text: t }));
 
 describe("articleSlots", () => {
-  it("places blocks at section ends near a quarter, half and three quarters", () => {
-    expect(articleSlots(blocks("hpphpphpphpp"))).toEqual([3, 6, 9]);
+  it("places blocks at section ends near the targets", () => {
+    expect(articleSlots(blocks("hpphpphpphpphpp"))).toEqual([3, 6, 9]);
   });
 
-  it("falls back to paragraph breaks without enough headings", () => {
-    expect(articleSlots(blocks("pppppppp"))).toEqual([2, 4, 6]);
+  it("uses a paragraph break when no section end is close", () => {
+    expect(articleSlots(blocks("pppppppppp"))).toEqual([2, 4, 6]);
+  });
+
+  it("measures position by words, not by block count", () => {
+    const body = blocks("pppppppppp");
+    body[9] = { type: "p", text: "<a href='/x'>word</a> ".repeat(9) };
+    expect(articleSlots(body)).toEqual([4, 7, 9]);
   });
 
   it("returns fewer slots for a very short article", () => {
@@ -27,6 +33,23 @@ describe("articleSlots", () => {
         expect(i).toBeGreaterThan(0);
         expect(post.body[i - 1].type).toBe("p");
       }
+    }
+  });
+
+  it("asks early enough on every published article", () => {
+    const words = (body: PostBlock[]) =>
+      body
+        .map((block) => block.text.replace(/<[^>]+>/g, ""))
+        .join(" ")
+        .split(/\s+/)
+        .filter(Boolean).length;
+    for (const post of journalPostsPublished) {
+      const slots = articleSlots(post.body);
+      expect(slots).toHaveLength(3);
+      [0.3, 0.5, 0.7].forEach((latest, k) => {
+        const share = words(post.body.slice(0, slots[k])) / words(post.body);
+        expect(share, post.slug).toBeLessThanOrEqual(latest);
+      });
     }
   });
 });

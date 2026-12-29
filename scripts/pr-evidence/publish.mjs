@@ -102,7 +102,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function heading(entry, index) {
   const [first, ...rest] = entry.places;
-  const where = quote(first);
+  const where = quote(first) || "page";
   const also = rest.length
     ? ` and ${plural(rest.length, "other place")} (${[...new Set(rest)].slice(0, 3).map(quote).join(", ")})`
     : "";

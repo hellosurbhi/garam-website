@@ -30,6 +30,8 @@ import {
   growCrop,
   findBlock,
   MAX_HEIGHT,
+  findNode,
+  focusable,
   nodeAt,
   rectAt,
 } from "./pr-evidence/capture.mjs";
@@ -288,7 +290,7 @@ async function fingerprintRoute(dir, route) {
  * to an asset file, and file hashes are dropped so a rebuild alone is not one.
  */
 const PAGE_STYLING =
-  /<style\b[\s\S]*?<\/style>|\sstyle=(?:"[^"]*"|'[^']*')|<link\b[^>]*\brel=["']?stylesheet[^>]*>|<meta\b[^>]*\bname=["']?viewport[^>]*>/gi;
+  /<style\b[\s\S]*?<\/style>|\sstyle\s*=\s*(?:"[^"]*"|'[^']*')|<link\b[^>]*\brel\s*=\s*["']?stylesheet[^>]*>|<meta\b[^>]*\bname\s*=\s*["']?viewport[^>]*>/gi;
 
 const pageStyling = (html) =>
   (html.match(PAGE_STYLING) ?? [])
@@ -349,9 +351,6 @@ export function groupStyleSightings(sightings) {
   return groups.map((g) => g.items);
 }
 
-const SELECTOR_INPUT =
-  /^(class|id|open|hidden|dir|lang|data-theme|data-state|data-variant|aria-current|aria-expanded|aria-selected)$/;
-
 /** Read both builds and sort every page into new, removed or changed. */
 export async function compareBuilds(beforeDir, afterDir) {
   const { JSDOM } = await import("jsdom");
@@ -398,12 +397,11 @@ export async function compareBuilds(beforeDir, afterDir) {
         overlays.add(words.slice(0, 80));
       }
     }
-    // WHY: a new class or id can restyle OTHER blocks through sibling or
-    // descendant selectors, which only the rendered page shows.
-    const selectorInput = blocks.some((b) =>
-      b.changes.some((c) => c.type === "attribute" && SELECTOR_INPUT.test(c.name)),
-    );
-    if (selectorInput) causes.push("class or id");
+    // WHY anything but words: an attribute, or an added or moved element, can
+    // restyle OTHER blocks through selectors, which only the rendered page shows.
+    if (blocks.some((b) => b.changes.some((c) => c.type !== "text"))) {
+      causes.push("markup");
+    }
     if (causes.length > 0) {
       styleChanged.set(route, { causes, shape: after.fingerprint.shape });
     }
@@ -465,6 +463,17 @@ export function takeTurns(lists) {
   ).flat();
 }
 
+/**
+ * Where to look for one entry's picture: three of its own pages, then three of
+ * the blocks folded into it for saying the same words.
+ */
+export function candidateSightings({ example, blocks, alternates = [] }) {
+  const own = [...new Set([example, ...blocks.keys()])]
+    .slice(0, 3)
+    .map((route) => ({ route, block: blocks.get(route) }));
+  return [...own, ...alternates.slice(0, 3)];
+}
+
 /** True when a block sits elsewhere sideways, or further from the one above. */
 function displaced(beforeBlocks, old, afterBlocks, now) {
   const gap = (blocks, block) => {
@@ -489,9 +498,16 @@ const sameSize = (a, b) =>
  * background shows through sections, so content that only moved differs in
  * pixels everywhere.
  */
-export function restyledPart(old, now, listed = new Set()) {
+export function restyledPart(old, now, listed = new Set(), worded = new Set()) {
   if (listed.has(now)) return null;
   if (old.style !== now.style && now.rect.height > 0) {
+    return { before: old, after: now };
+  }
+  // WHY words and pictures too: CSS can show a [hidden] element, which the
+  // markup comparison does not read.
+  const reported = worded.has(now);
+  const leaf = old.children.length === 0 && now.children.length === 0;
+  if (!reported && leaf && now.rect.height > 0 && said(old) !== said(now)) {
     return { before: old, after: now };
   }
   for (const match of alignLists(
@@ -505,31 +521,61 @@ export function restyledPart(old, now, listed = new Set()) {
       old.children[match.before],
       now.children[match.after],
       listed,
+      reported ? new Set([...worded, now.children[match.after]]) : worded,
     );
     if (part) return part;
   }
   return null;
 }
 
+const said = (node) => `${node.text}\u0001${node.media ?? ""}`;
+
+/** The elements of a block whose own edit is already listed. */
+function listedNodes(block, known, include) {
+  return new Set(
+    (known?.changes ?? [])
+      .filter(include)
+      .map((c) => findNode(block, c.b))
+      .filter(Boolean),
+  );
+}
+
 /** Which computed properties differ, so two different restyles stay apart. */
 export function styleDigest(part) {
   if (!part) return "";
   const now = part.after.style.split("|");
-  return part.before.style
+  const styles = part.before.style
     .split("|")
-    .flatMap((value, i) => (value === now[i] ? [] : [`${i}:${value}>${now[i]}`]))
+    .flatMap((value, i) =>
+      value === now[i] ? [] : [`${i}:${value}>${now[i]}`],
+    )
     .join();
+  return said(part.before) === said(part.after)
+    ? styles
+    : `${styles}${said(part.after)}`;
 }
+
+/** How many different restyles were located; unlocated ones say nothing. */
+export const styleVariants = (items) =>
+  new Set(items.filter((i) => i.part).map((i) => styleDigest(i.part))).size;
+
+/**
+ * WHY it matters: the page background shows through sections, so a block that
+ * only moved differs in pixels. With no file changed, a restyle must show in
+ * computed styles, words or pictures, and pixels alone are that background.
+ */
+export const markupOnly = (causes) =>
+  causes.every((c) => c === "markup" || c === "hidden content");
 
 /**
  * Block pairs on one rendered page that look different, whatever the markup.
  * `markup` lists the blocks already reported for their words; in those, only
  * pixels away from the edited elements are compared.
  */
-async function restyledBlocks(canvas, before, after, markup) {
+async function restyledBlocks(canvas, before, after, markup, causes) {
   const [olds, news] = [before, after].map((s) => s.blocks.filter(visible));
   const identity = (b) => b.key;
-  const exact = (b) => `${b.key}\u0001${b.text}`;
+  const exact = (b) => `${b.key}\u0001${said(b)}`;
   const pairs = [];
   const single = [];
   for (const match of alignLists(olds, news, exact, identity)) {
@@ -552,15 +598,14 @@ async function restyledBlocks(canvas, before, after, markup) {
       (known.changes.some((c) => c.type !== "text" && c.type !== "attribute") ||
         !sameSize(old.rect, block.rect))
     ) {
-      const listed = new Set(
-        known.changes
-          .filter(
-            (c) =>
-              c.type === "added" || (c.type === "attribute" && isPainted(c)),
-          )
-          .map((c) => nodeAt(block, c.b)),
+      const painted = (c) =>
+        c.type === "added" || (c.type === "attribute" && isPainted(c));
+      const part = restyledPart(
+        old,
+        block,
+        listedNodes(block, known, painted),
+        listedNodes(block, known, (c) => c.type === "text" || painted(c)),
       );
-      const part = restyledPart(old, block, listed);
       if (part) {
         single.push({
           block,
@@ -602,8 +647,11 @@ async function restyledBlocks(canvas, before, after, markup) {
   const differing = pairs
     .map((pair, i) => {
       const moved = !pair.known && displaced(olds, pair.old, news, pair.block);
-      const part = restyledPart(pair.old, pair.block);
-      return { ...pair, part, row: rows[i] ?? (moved ? 0 : null) };
+      const worded = listedNodes(pair.block, pair.known, () => true);
+      const part = restyledPart(pair.old, pair.block, new Set(), worded);
+      const shifted = pair.old.rect.y !== pair.block.rect.y;
+      const pixels = !part && shifted && markupOnly(causes) ? null : rows[i];
+      return { ...pair, part, row: pixels ?? (moved ? 0 : null) };
     })
     .filter((pair) => pair.row !== null);
   return [...differing, ...single];
@@ -641,8 +689,12 @@ async function pictureChange(canvas, entry, before, after) {
       rect: rectAt(found, change[key]),
       outline: change[key].length > 0 && change.type !== absent,
       whole: change.type === "added" || change.type === "removed",
+      type: change.type,
+      // A path as short as the parent's means there is no sibling before it.
+      first: change.a.length !== change.b.length,
     }));
     const shown = located.filter((l) => l.rect.height > 0);
+    const framed = focusable(shown, absent);
     const crop = (rects) =>
       cropRegion(found.rect, rects, Number.MAX_SAFE_INTEGER);
     // WHY the differing row is only a fallback: it may be the block's top (a
@@ -651,12 +703,13 @@ async function pictureChange(canvas, entry, before, after) {
       Math.min(...list.map((l) => l.rect.y)),
       Math.max(...list.map((l) => l.rect.y + l.rect.height)),
     ];
-    const [top, bottom] = shown.length > 0 ? extent(shown) : [Infinity, 0];
+    const [top, bottom] = framed.length > 0 ? extent(framed) : [Infinity, 0];
     // WHY this side's own first: a card moved far down the list appears as
     // added near the top and removed far below, and BEFORE must show the latter.
-    const own = shown.filter((l) => l.whole && l.outline);
-    const whole = own.length > 0 ? own : shown.filter((l) => l.whole);
-    const focus = bottom - top > MAX_HEIGHT && whole.length > 0 ? whole : shown;
+    const own = framed.filter((l) => l.whole && l.outline);
+    const whole = own.length > 0 ? own : framed.filter((l) => l.whole);
+    const focus =
+      bottom - top > MAX_HEIGHT && whole.length > 0 ? whole : framed;
     // WHY the differing row for a tall element: its first 900 pixels may not
     // hold the edited words at all.
     const rects = firstCluster(
@@ -684,13 +737,14 @@ async function pictureChange(canvas, entry, before, after) {
     side(after, now, "b", "AFTER", "removed"),
   ];
   // WHY one height: a short side next to a tall one reads as missing content.
-  const height = Math.max(...sides.map((s) => s.to - s.from));
-  for (const [i, s] of sides.entries()) {
-    if (!s.png) continue;
-    Object.assign(
-      s,
-      snapCrop([old, now][i], growCrop(s, height, s.block)),
-    );
+  // WHY twice: snapping one side off a sliced line can make it the taller one.
+  for (let pass = 0; pass < 2; pass += 1) {
+    const height = Math.max(...sides.map((s) => s.to - s.from));
+    for (const [i, s] of sides.entries()) {
+      if (!s.png) continue;
+      const tree = [old, now][i];
+      Object.assign(s, snapCrop(tree, growCrop(s, height, s.block)));
+    }
   }
   return sides;
 }
@@ -719,10 +773,18 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
     const canvas = await (await browser.newContext()).newPage();
     const urls = { before: beforeUrl, after: afterUrl };
     const shots = new Map();
+    // Where which answer starts open is itself the change, none is forced.
+    const answers = (route) => ({
+      keepAnswers: (found.pages.get(route) ?? []).some((b) =>
+        b.changes.some((c) => c.name === "open"),
+      ),
+    });
+    const take = (side, viewport, route) =>
+      capture(browser, viewport, urls[side], route, answers(route));
     const shot = (side, viewport, route) => {
       const key = `${side} ${viewport.name} ${route}`;
       if (!shots.has(key)) {
-        shots.set(key, capture(browser, viewport, urls[side], route));
+        shots.set(key, take(side, viewport, route));
       }
       return shots.get(key);
     };
@@ -735,14 +797,15 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
       // runner's memory. Only pages with a sighting are kept.
       await pool(stylePages, async (route) => {
         const [before, after] = [
-          await capture(browser, viewport, urls.before, route),
-          await capture(browser, viewport, urls.after, route),
+          await take("before", viewport, route),
+          await take("after", viewport, route),
         ];
         const restyled = await restyledBlocks(
           canvas,
           before,
           after,
           found.pages.get(route) ?? [],
+          found.styleChanged.get(route).causes,
         );
         if (restyled.length > 0) {
           results.set(route, { before, after, restyled });
@@ -779,7 +842,9 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
           if (!found) {
             return { png: null, from: 0, to: 0, outlines: [], label: name };
           }
-          const at = { ...found.rect, y: found.rect.y + row, height: 600 };
+          // Each side is centred on its own element when both were located.
+          const y = part ? part.rect.y : found.rect.y + row;
+          const at = { ...found.rect, y, height: 600 };
           const crop = cropRegion(found.rect, [at], Number.MAX_SAFE_INTEGER);
           return {
             png: data.png,
@@ -802,13 +867,8 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
           example: route,
           variants: Math.max(
             1,
-            ...VIEWPORTS.map(
-              ({ name }) =>
-                new Set(
-                  items
-                    .filter((i) => i.viewport === name)
-                    .map((i) => styleDigest(i.part)),
-                ).size,
+            ...VIEWPORTS.map(({ name }) =>
+              styleVariants(items.filter((i) => i.viewport === name)),
             ),
           ),
           sides,
@@ -834,17 +894,17 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
       // WHY other pages are tried: CSS may hide the block on the example page
       // while the same change is in plain view on the next one.
       const tries =
-        entry.kind === "markup"
-          ? [...new Set([entry.example, ...entry.blocks.keys()])].slice(0, 3)
-          : [entry.example];
-      for (const route of tries) {
+        entry.kind === "markup" ? candidateSightings(entry) : [entry.example];
+      let pictured = null;
+      for (const attempt of tries) {
+        const route = attempt.route ?? attempt;
         for (const viewport of VIEWPORTS) {
           if (entry.kind === "markup") {
             const before = await shot("before", viewport, route);
             const after = await shot("after", viewport, route);
             const result = await pictureChange(
               canvas,
-              { block: entry.blocks.get(route) },
+              { block: attempt.block },
               before,
               after,
             );
@@ -865,10 +925,11 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
           }
         }
         example = route;
+        pictured = attempt.block;
         if (Object.keys(sides).length > 0) break;
       }
-      if (entry.kind === "markup" && example !== entry.example) {
-        Object.assign(entry, describeWords(entry.blocks.get(example).changes));
+      if (entry.kind === "markup" && pictured !== tries[0].block) {
+        Object.assign(entry, describeWords(pictured.changes));
       }
       const cut = Object.values(sides)
         .flat()

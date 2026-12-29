@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import {
   changedAssetNames,
   classifyPageChange,
@@ -17,6 +17,9 @@ import {
   templateFinder,
   restyledPart,
   styleDigest,
+  styleVariants,
+  candidateSightings,
+  markupOnly,
 } from "./pr-evidence.mjs";
 import {
   alignLists,
@@ -34,6 +37,11 @@ import {
   firstCluster,
   growCrop,
   snapCrop,
+  findNode,
+  nodeAt,
+  focusable,
+  openAnswers,
+  stampExtras,
   STYLE_PROPERTIES,
 } from "./pr-evidence/capture.mjs";
 import {
@@ -1010,7 +1018,10 @@ describe("fourth review round", () => {
 
   it("does not cut through a line of text", () => {
     const line = (y) => ({ rect: { y, height: 30 }, children: [] });
-    const tree = { rect: { y: 0, height: 900 }, children: [line(90), line(390)] };
+    const tree = {
+      rect: { y: 0, height: 900 },
+      children: [line(90), line(390)],
+    };
     expect(snapCrop(tree, { from: 100, to: 400 })).toEqual({
       from: 86,
       to: 424,
@@ -1040,5 +1051,165 @@ describe("fourth review round", () => {
         dir,
       ),
     ).rejects.toThrow(/image content/);
+  });
+});
+
+describe("fifth review round", () => {
+  const node = (props = {}) => ({
+    tag: "P",
+    text: "a",
+    media: "",
+    style: "s",
+    rect: { y: 0, height: 20 },
+    children: [],
+    ...props,
+  });
+
+  it("ignores extra elements when following a change path", () => {
+    const wanted = node({ text: "wanted" });
+    const block = node({ children: [node({ extra: true }), wanted] });
+    expect(findNode(block, [0])).toBe(wanted);
+    expect(findNode(block, [3])).toBeNull();
+    expect(nodeAt(block, [3])).toBe(block);
+    expect(nodeAt(block, [0, 7])).toBe(wanted);
+  });
+
+  it("marks skipped and script-added elements, not parsed ones", async () => {
+    document.body.innerHTML = "";
+    const ready = vi.spyOn(document, "readyState", "get");
+    ready.mockReturnValue("loading");
+    stampExtras("[hidden]");
+    document.body.innerHTML = "<p id='a'>a</p><p id='b' hidden>b</p>";
+    document.dispatchEvent(new Event("readystatechange"));
+    document.body.append(
+      Object.assign(document.createElement("p"), { id: "c" }),
+    );
+    await Promise.resolve();
+    const marked = (id) =>
+      document.getElementById(id).hasAttribute("data-pr-extra");
+    expect([marked("a"), marked("b"), marked("c")]).toEqual([
+      false,
+      true,
+      true,
+    ]);
+    ready.mockRestore();
+    document.body.innerHTML = "";
+  });
+
+  it("keeps every answer of a one-at-a-time accordion open", async () => {
+    document.body.innerHTML =
+      "<main><details name='f'></details><details name='f'></details></main>";
+    const all = [...document.querySelectorAll("details")];
+    for (const one of all) {
+      one.addEventListener("toggle", () => {
+        if (one.open)
+          all.forEach((other) => (other.open = other === one && other.open));
+      });
+    }
+    openAnswers();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(all.map((d) => d.open)).toEqual([true, true]);
+    document.body.innerHTML = "";
+  });
+
+  it("frames only what exists on each side", () => {
+    const rect = { y: 100, height: 50 };
+    const added = { type: "added", rect };
+    const text = { type: "text", rect };
+    expect(focusable([added, text], "added")).toEqual([text]);
+    expect(focusable([added], "added")[0].rect).toEqual({ y: 150, height: 1 });
+    expect(focusable([{ ...added, first: true }], "added")[0].rect).toEqual({
+      y: 100,
+      height: 1,
+    });
+  });
+
+  it("trusts pixels of moved blocks only when a file changed", () => {
+    expect(markupOnly(["markup", "hidden content"])).toBe(true);
+    expect(markupOnly(["markup", "index.css"])).toBe(false);
+  });
+
+  it("does not cut through a short row or a line of a long paragraph", () => {
+    const row = node({
+      rect: { y: 390, height: 60 },
+      children: [node({ rect: { y: 400, height: 20 } })],
+    });
+    const long = node({
+      rect: { y: 0, height: 600 },
+      lines: [{ y: 90, height: 24 }],
+    });
+    const tree = node({ rect: { y: 0, height: 900 }, children: [long, row] });
+    expect(snapCrop(tree, { from: 100, to: 430 })).toEqual({
+      from: 86,
+      to: 454,
+    });
+  });
+
+  it("reports unlisted words that the style check finds", () => {
+    const was = node({ children: [node({ text: "old" })] });
+    const now = node({ children: [node({ text: "new" })] });
+    expect(restyledPart(was, now).after).toBe(now.children[0]);
+    expect(
+      restyledPart(was, now, new Set(), new Set([now.children[0]])),
+    ).toBeNull();
+  });
+
+  it("does not count unlocated sightings as versions", () => {
+    const part = { before: node(), after: node({ style: "t" }) };
+    expect(styleVariants([{ part }, { part: null }])).toBe(1);
+    expect(styleVariants([{ part: null }])).toBe(0);
+  });
+
+  it("keeps equal captions with different new pictures apart", () => {
+    const change = (src) => [
+      { type: "text", before: "Old", after: "New" },
+      { type: "attribute", name: "src", before: "/o.webp", after: src },
+    ];
+    expect(describeWords(change("/1.webp")).fold).not.toBe(
+      describeWords(change("/2.webp")).fold,
+    );
+  });
+
+  it("tries a folded block when the first one gives no picture", () => {
+    const entry = (route, label) => ({
+      fold: "same",
+      label,
+      routes: [route],
+      example: route,
+      blocks: new Map([[route, label]]),
+    });
+    const [kept] = foldSameWords([entry("/a", "Footer"), entry("/b", "Nav")]);
+    expect(candidateSightings(kept)).toEqual([
+      { route: "/a", block: "Footer" },
+      { route: "/b", block: "Nav" },
+    ]);
+  });
+
+  it.each([
+    ['<div data-sale="off">x</div>', '<div data-sale="on">x</div>'],
+    ["<p>x</p>", "<p>x</p><p>y</p>"],
+    [
+      '<link rel = "stylesheet" href="/a.css">',
+      '<link rel = "stylesheet" href="/b.css">',
+    ],
+  ])("runs the style check when %s becomes %s", async (was, now) => {
+    const site = async (part) => {
+      const dir = await tempDir();
+      await writeFile(
+        path.join(dir, "index.html"),
+        `<html><body><main><section><h2>T</h2>${part}</section></main></body></html>`,
+      );
+      return dir;
+    };
+    const found = await compareBuilds(await site(was), await site(now));
+    expect([...found.styleChanged.keys()]).toEqual(["/"]);
+  });
+
+  it("never prints an empty place name", () => {
+    const block = describeReport(
+      report({ entries: [entry(0, { places: [""] })] }),
+    );
+    expect(block).not.toContain("****");
+    expect(block).toContain("**1. page**");
   });
 });

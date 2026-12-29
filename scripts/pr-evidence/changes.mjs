@@ -563,7 +563,11 @@ export function describeWords(changes) {
   const plus = after.filter((words) => !before.includes(words));
   const minus = before.filter((words) => !after.includes(words));
   // WHY `fold` keeps the full text: two edits that start alike must not merge.
-  const media = unique(changes.map((c) => c.media));
+  const media = unique(
+    changes.flatMap((c) =>
+      c.name === "src" || c.name === "srcset" ? [c.before, c.after] : [c.media],
+    ),
+  );
   const fold =
     after.length + before.length > 0
       ? JSON.stringify([after, before, media])
@@ -667,6 +671,11 @@ export function foldSameWords(entries) {
     const first = words && byWords.get(words);
     if (first) {
       first.places.push(entry.label);
+      // WHY kept: CSS may hide the first block while this one is on screen.
+      const block = entry.blocks?.get(entry.example);
+      if (block) {
+        (first.alternates ??= []).push({ route: entry.example, block });
+      }
       first.routes = unique([...first.routes, ...entry.routes]).sort();
       continue;
     }

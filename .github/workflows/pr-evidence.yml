@@ -226,6 +226,10 @@ jobs:
             mkdir -p "$dest"
             # A PR with no visible change produces no images.
             if [ ! -s "$RUNNER_TEMP/images.txt" ]; then exit 0; fi
+            # A rerun of this commit replaces its own pictures, so none are left
+            # behind that the description no longer shows.
+            git rm -q --ignore-unmatch "$dest/*.png"
+            mkdir -p "$dest"
             while read -r name; do cp "$OUT_DIR/$name" "$dest/"; done < "$RUNNER_TEMP/images.txt"
             git add "$dest"
             # WHY the diff check: a rerun after a failed description update
@@ -276,11 +280,11 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
-  # WHY a separate job: publish is skipped when capture fails, which would leave
-  # the previous commit's pictures in the description as if they were current.
+  # WHY a separate job: when capture or publish fails, the description would keep
+  # the previous commit's pictures as if they were current.
   report-failure:
     name: PR screenshots (report failure)
-    needs: capture
+    needs: [capture, publish]
     if: failure()
     runs-on: ubuntu-latest
     timeout-minutes: 5

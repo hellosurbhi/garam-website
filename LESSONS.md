@@ -22,6 +22,12 @@
 **Why:** The wrong assumption was that the unit of review is a page. A reviewer reviews changes, and a shared footer or template turns one change into hundreds of pages.
 **Rule:** A report on generated output is keyed by distinct change, with the pages as a count. Detect a restyle of content that moved by comparing computed styles, because a page background that shows through sections makes moved text differ in pixels. Check a reporting tool by replaying a real past PR and reading what it produces, not only with unit tests.
 
+## Opening every accordion from a script left them all closed
+
+**What went wrong:** The screenshot tool set `open` on every FAQ answer before the picture, and the pictures still showed them closed.
+**Why:** The wrong assumption was that setting `open` is silent. It fires a `toggle` event later, and our one-at-a-time accordions answer it by closing the others.
+**Rule:** When a tool changes page state that the page also listens to, stop the page's listener first and check the result in a real browser. A unit test without the page's own scripts cannot show this.
+
 ## A data change that touches a shared template fans out to hundreds of pages and breaks the PR screenshot job
 
 **What went wrong**: Adding Toronto put a new city link into about 600 built pages. The screenshot job photographed all of them, hit its 30-minute limit, and once that was fixed the evidence block was 225k characters against GitHub's 65536 cap.

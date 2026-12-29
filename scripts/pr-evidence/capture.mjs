@@ -40,10 +40,10 @@ export function classifyStatus(status) {
  * WHY retries: one slow network-idle wait would otherwise throw away the whole
  * run. Only timeouts retry; a wrong status is a real failure.
  */
-export async function capture(browser, viewport, url, route) {
+export async function capture(browser, viewport, url, route, options = {}) {
   for (let attempt = 1; ; attempt++) {
     try {
-      return await captureOnce(browser, viewport, url, route);
+      return await captureOnce(browser, viewport, url, route, options);
     } catch (error) {
       if (attempt >= 3 || !/Timeout/i.test(String(error))) throw error;
     }
@@ -56,6 +56,56 @@ export const STYLE_PROPERTIES =
   "color background-color background-image font-family font-size font-weight font-style line-height letter-spacing text-transform text-decoration text-align border-top border-right border-bottom border-left border-radius box-shadow opacity visibility display padding margin-top margin-bottom transform filter object-fit object-position row-gap column-gap flex-direction flex-wrap justify-content align-items position max-width min-height aspect-ratio background-position background-size background-repeat".split(
     " ",
   );
+
+/**
+ * Runs before the page's own scripts and marks what the markup comparison does
+ * not count: elements skipped in the built HTML and elements scripts add later.
+ * WHY: change paths are child positions in that HTML. A script that reveals a
+ * [hidden] element, or CSS that shows one, would otherwise shift every sibling.
+ */
+export function stampExtras(skip) {
+  const seen = new WeakSet();
+  let parsed = false;
+  const stamp = (records) => {
+    for (const { addedNodes } of records) {
+      for (const node of addedNodes) {
+        if (node.nodeType !== 1) continue;
+        for (const el of [node, ...node.querySelectorAll("*")]) {
+          if (seen.has(el)) continue;
+          seen.add(el);
+          if (parsed || el.matches(skip)) el.setAttribute("data-pr-extra", "");
+        }
+      }
+    }
+  };
+  const observer = new MutationObserver(stamp);
+  observer.observe(document, { childList: true, subtree: true });
+  // WHY here: this fires when parsing ends and before any module script runs.
+  document.addEventListener(
+    "readystatechange",
+    () => {
+      stamp(observer.takeRecords());
+      parsed = true;
+    },
+    { once: true },
+  );
+}
+
+/**
+ * Open every FAQ answer. WHY the toggle listener: the site's accordions close
+ * the other answers when one opens, which left every answer shut again.
+ */
+export function openAnswers() {
+  document.addEventListener(
+    "toggle",
+    (event) => event.stopImmediatePropagation(),
+    true,
+  );
+  for (const details of document.querySelectorAll("main details")) {
+    details.removeAttribute("name");
+    details.open = true;
+  }
+}
 
 /** Where every block and its visible elements sit on the rendered page. */
 async function measureBlocks(page) {
@@ -96,7 +146,7 @@ async function measureBlocks(page) {
       };
       // WHY the strict ordinals are kept: the markup comparison never lists
       // [hidden] elements, and its references must still find their blocks.
-      const strict = new Map(describe(document, skip).map((b) => [b.element, b.ordinal]));
+      const strict = new Map(describe(document, "[data-pr-extra]").map((b) => [b.element, b.ordinal]));
       let extra = 1000;
       const found = describe(document, shownSkip).map((b) => ({
         ...b,
@@ -112,6 +162,19 @@ async function measureBlocks(page) {
             .split(location.origin).join("")
             .replace(/\\.[A-Za-z0-9_-]{8}\\.(?=[a-z0-9]+["')])/g, ".");
         };
+        const lines = (el) =>
+          [...el.childNodes]
+            .filter((n) => n.nodeType === 3 && n.textContent.trim())
+            .flatMap((n) => {
+              const range = document.createRange();
+              range.selectNodeContents(n);
+              return [...range.getClientRects()].map((r) => ({
+                x: r.left + window.scrollX,
+                y: r.top + window.scrollY,
+                width: r.width,
+                height: r.height,
+              }));
+            });
         const tree = (el) => ({
           tag: el.tagName,
           text: el.textContent.replace(/\\s+/g, " ").trim(),
@@ -122,15 +185,24 @@ async function measureBlocks(page) {
             .join(" ")
             .replace(/\\.[A-Za-z0-9_-]{8}\\.(?=[a-z0-9]+)/g, "."),
           rect: rect(el),
-          children: [...el.children].filter((c) => !c.matches(shownSkip)).map(tree),
+          extra: el.hasAttribute("data-pr-extra"),
+          fixed: getComputedStyle(el).position === "fixed",
+          lines: lines(el),
+          // An element hidden by a script still holds its place in the paths.
+          children: [...el.children]
+            .filter((c) => !c.matches(shownSkip) || !c.hasAttribute("data-pr-extra"))
+            .map(tree),
         });
         const node = tree(element);
         // WHY: text placed outside its section's box still paints. Only words
         // and pictures count, so a decorative glow never widens a picture.
         const content = [];
         const walk = (n) => {
+          // Floating bars and 1px screen reader text are not part of the box.
+          if (n !== node && n.fixed) return;
           const leaf = n.children.length === 0 && (n.text || n.media);
-          if (leaf && n.rect.height > 0 && n.rect.y >= 0) content.push(n.rect);
+          const seen = n.rect.width >= 2 && n.rect.height >= 2;
+          if (leaf && seen && n.rect.y >= 0) content.push(n.rect);
           n.children.forEach(walk);
         };
         walk(node);
@@ -156,7 +228,7 @@ async function measureBlocks(page) {
   );
 }
 
-async function captureOnce(browser, viewport, url, route) {
+async function captureOnce(browser, viewport, url, route, { keepAnswers }) {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     reducedMotion: "reduce",
@@ -176,6 +248,7 @@ async function captureOnce(browser, viewport, url, route) {
         ? request.continue()
         : request.abort();
     });
+    await context.addInitScript(stampExtras, SKIP_SELECTOR);
     const page = await context.newPage();
     const response = await page.goto(new URL(route, url).href, {
       waitUntil: "networkidle",
@@ -195,13 +268,8 @@ async function captureOnce(browser, viewport, url, route) {
       content: `${HIDDEN_SELECTORS} { display: none !important; } canvas { visibility: hidden !important; }`,
     });
     // WHY answers are opened: a reworded FAQ answer is otherwise never in a
-    // picture. Both sides get the same treatment, so it adds no difference.
-    await page.evaluate(() => {
-      for (const details of document.querySelectorAll("main details")) {
-        details.removeAttribute("name");
-        details.open = true;
-      }
-    });
+    // picture. Not where the change is which answer starts open.
+    if (!keepAnswers) await page.evaluate(openAnswers);
     // WHY scroll the whole page first: a full-page screenshot never scrolls, so
     // sections that reveal on scroll stay blurred or blank and CSS background
     // photos further down never start loading (the sponsorship stats section
@@ -246,14 +314,42 @@ export const findBlock = (blocks, ref) =>
       null)
     : null;
 
-/** The element a child index path points at, or the deepest one on the way. */
-export function nodeAt(block, path) {
+/** The element a child index path points at, or null when it is not there. */
+export function findNode(block, path) {
   let node = block;
   for (const index of path) {
-    if (!node.children[index]) break;
-    node = node.children[index];
+    node = node.children.filter((child) => !child.extra)[index];
+    if (!node) return null;
   }
   return node;
+}
+
+/** The element a child index path points at, or the deepest one on the way. */
+export function nodeAt(block, path) {
+  for (let depth = path.length; depth > 0; depth -= 1) {
+    const node = findNode(block, path.slice(0, depth));
+    if (node) return node;
+  }
+  return block;
+}
+
+/**
+ * The changes to frame on one side. WHY: an added element has no place in the
+ * old page. Its path there points at the sibling it follows, or at the list
+ * itself when it is first, and framing all of that showed unchanged rows. So
+ * only the insertion point is framed, unless the side has a change of its own.
+ */
+export function focusable(located, absent) {
+  const present = located.filter((l) => l.type !== absent);
+  if (present.length > 0) return present;
+  return located.map((l) => ({
+    ...l,
+    rect: {
+      ...l.rect,
+      y: l.rect.y + (l.first ? 0 : l.rect.height),
+      height: 1,
+    },
+  }));
 }
 
 export const rectAt = (block, path) => nodeAt(block, path).rect;
@@ -287,13 +383,12 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
       const [x, y] = [await load(a), await load(b)];
       const firstDifference = (before, after, ignore, exact) => {
         const width = Math.round(before.width);
-        const height = Math.round(before.height);
-        if (
-          width !== Math.round(after.width) ||
-          Math.abs(height - Math.round(after.height)) > 1
-        ) {
-          return 0;
-        }
+        const heights = [before, after].map((r) => Math.round(r.height));
+        if (width !== Math.round(after.width)) return 0;
+        // WHY the shared height is still compared: row 0 showed the top of a
+        // tall block when the words that grew it were far below.
+        const resized = Math.abs(heights[0] - heights[1]) > 1;
+        const height = resized ? Math.min(...heights) : heights[0];
         if (width < 1 || height < 1) return null;
         const at = (ctx, r, dy) =>
           ctx.getImageData(Math.round(r.x), Math.round(r.y) + dy, width, height)
@@ -342,10 +437,11 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
           const noise = exact
             ? differing < 4
             : densest < 28 && differing < 500 && widestRow < width / 2;
-          if (noise) return null;
+          if (noise && !resized) return null;
           if (!best || differing < best.differing) best = { differing, first };
         }
-        return best.first;
+        // Nothing differs in the shared part: the change is the added tail.
+        return best.first ?? (resized ? height - 1 : null);
       };
       return pairs.map(({ before, after, ignore, exact }) =>
         firstDifference(before, after, ignore, exact),
@@ -392,19 +488,31 @@ export function firstCluster(rects) {
 
 const SNAP = 120;
 
-/** Move a crop's edges off the middle of a line of text or a small picture. */
+/** Move a crop's edges off the middle of a line of text or a small element. */
 export function snapCrop(tree, crop) {
-  let { from, to } = crop;
+  const boxes = [];
   const walk = (node) => {
-    const { y, height } = node.rect;
-    if (node.children.length === 0 && height > 0 && height <= SNAP) {
-      if (y < from && y + height > from) from = Math.max(0, Math.round(y - 4));
-      if (y < to && y + height > to) to = Math.round(y + height + 4);
+    for (const { y, height } of [node.rect, ...(node.lines ?? [])]) {
+      if (height > 0 && height <= SNAP) boxes.push([y, y + height]);
     }
     node.children.forEach(walk);
   };
   walk(tree);
-  return { from, to: Math.min(to, from + MAX_HEIGHT) };
+  const cut = (edge) => boxes.find(([top, end]) => top < edge && end > edge);
+  let { from, to } = crop;
+  // WHY repeated: moving an edge can land it inside the next element.
+  for (let pass = 0; pass < 5; pass += 1) {
+    const [above, below] = [cut(from), cut(to)];
+    if (!above && !below) break;
+    if (above) from = Math.max(0, Math.round(above[0] - 4));
+    if (below) to = Math.round(below[1] + 4);
+  }
+  if (to - from > MAX_HEIGHT) {
+    to = from + MAX_HEIGHT;
+    const last = cut(to);
+    if (last && last[0] - 4 > from) to = Math.round(last[0] - 4);
+  }
+  return { from, to };
 }
 
 /**

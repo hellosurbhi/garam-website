@@ -8,9 +8,11 @@ interface Props {
   body: string;
   city?: string;
   citySlug?: string;
+  /** Show an optional city field, filled in from the visitor's location. */
+  askCity?: boolean;
 }
 
-const { source, heading, body, city, citySlug } = Astro.props;
+const { source, heading, body, city, citySlug, askCity } = Astro.props;
 const fieldId = `inline-signup-${source}`;
 ---
 
@@ -35,6 +37,18 @@ const fieldId = `inline-signup-${source}`;
       autocomplete="email"
       required
     />
+    {askCity && (
+      <input
+        type="text"
+        name="city"
+        class="inline-signup__input"
+        data-signup-city
+        placeholder={EMAIL_SIGNUP.cityPlaceholder}
+        aria-label={EMAIL_SIGNUP.cityPlaceholder}
+        autocomplete="address-level2"
+        maxlength="100"
+      />
+    )}
     <button type="submit" class="inline-signup__button">
       {EMAIL_SIGNUP.button}
     </button>
@@ -49,8 +63,10 @@ const fieldId = `inline-signup-${source}`;
 
 <script>
   import { trackError } from "@/lib/analytics";
+  import { trackEnteredCity } from "@/lib/cityInput";
   import { submitEmailSignup } from "@/lib/emailSignup";
   import { reportFailure } from "@/lib/failureAlert";
+  import { getGeoCity, getVisitor } from "@/lib/leadAttribution";
   import { safeLocalStorage } from "@/lib/safeStorage";
 
   document
@@ -70,6 +86,16 @@ const fieldId = `inline-signup-${source}`;
       );
       if (!form || !input || !button || !error || !success) return;
 
+      const cityInput =
+        root.querySelector<HTMLInputElement>("[data-signup-city]");
+      const citySource = trackEnteredCity(cityInput);
+      if (cityInput) {
+        // getVisitor resolves once the location lookup has settled.
+        void getVisitor().then(() => {
+          if (!cityInput.value) cityInput.value = getGeoCity() ?? "";
+        });
+      }
+
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const email = input.value;
@@ -79,7 +105,8 @@ const fieldId = `inline-signup-${source}`;
           await submitEmailSignup({
             email,
             source: root.dataset.inlineSignup ?? "inline",
-            city: root.dataset.city,
+            city: cityInput ? cityInput.value.trim() : root.dataset.city,
+            cityInputSource: citySource(),
             sourceCitySlug: root.dataset.citySlug,
           });
           form.hidden = true;

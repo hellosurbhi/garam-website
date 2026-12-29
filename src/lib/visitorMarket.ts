@@ -14,6 +14,7 @@ export interface NearbyShow {
   slug: string;
   city: string;
   date: string;
+  vendor: string;
 }
 
 export interface Visitor {

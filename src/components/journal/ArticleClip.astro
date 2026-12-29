@@ -1,0 +1,106 @@
+---
+import { ARTICLE_ASKS, JOURNAL_CTA_SOCIAL } from "@/data/copy";
+import { SOCIAL_URLS } from "@/data/socials";
+
+interface Props {
+  videoId: string;
+  articleSlug: string;
+}
+
+const { videoId, articleSlug } = Astro.props;
+---
+
+<aside class="article-clip" data-ph-view="article_clip">
+  <div class="article-clip__frame">
+    <button
+      type="button"
+      class="article-clip__play"
+      aria-label={ARTICLE_ASKS.clipLabel}
+      data-youtube-id={videoId}
+      data-youtube-title={ARTICLE_ASKS.clipTitle}
+    >
+      <img
+        src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+        alt={ARTICLE_ASKS.clipTitle}
+        loading="lazy"
+        width="480"
+        height="360"
+      />
+      <span class="article-clip__icon" aria-hidden="true">
+        &#9654;
+      </span>
+    </button>
+  </div>
+  <a
+    href={SOCIAL_URLS.youtube}
+    class="article-clip__link"
+    target="_blank"
+    rel="noopener noreferrer"
+    data-ph-capture="youtube_click"
+    data-ph-cta="youtube"
+    data-ph-section="journal"
+    data-cta-position="journal_clip"
+    data-cta-text={JOURNAL_CTA_SOCIAL.youtubeLabel}
+    data-article-slug={articleSlug}
+  >
+    {JOURNAL_CTA_SOCIAL.youtubeLabel}
+  </a>
+</aside>
+
+<script>
+  import { wireYouTubeFacades } from "@/lib/youtubeFacade";
+  wireYouTubeFacades();
+</script>
+
+<style>
+  .article-clip {
+    margin: 28px 0;
+    text-align: center;
+  }
+
+  .article-clip__frame {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .article-clip__play {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+  }
+
+  .article-clip__play img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .article-clip__icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: var(--brand-red);
+    color: var(--white);
+    font-size: 22px;
+  }
+
+  .article-clip__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch-target);
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--brand-red);
+  }
+</style>

@@ -24,7 +24,12 @@ describe("classifyVisitor", () => {
       classifyVisitor({ city: "Hoboken", region: "NJ", country: "US" }, events),
     ).toEqual({
       situation: "on_sale_near",
-      show: { slug: "new-york", city: "New York, NY", date: "Jan 29" },
+      show: {
+        slug: "new-york",
+        city: "New York, NY",
+        date: "Jan 29",
+        vendor: expect.any(String),
+      },
     });
   });
 

@@ -3,6 +3,12 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import AuthorBio from "@/components/AuthorBio.astro";
 import JournalCityLinks from "@/components/journal/JournalCityLinks.astro";
 import { masterclassPosts } from "@/data/masterclasses";
+import ArticleAsk from "@/components/journal/ArticleAsk.astro";
+import ArticleClip from "@/components/journal/ArticleClip.astro";
+import StickyCTA from "@/components/StickyCTA.astro";
+import { ARTICLE_ASKS } from "@/data/copy";
+import { SOCIAL_URLS } from "@/data/socials";
+import { YOUTUBE_VIDEO_ID } from "@/lib/constants";
 import { buildBreadcrumbJsonLd } from "@/utils/breadcrumbs";
 
 const post = masterclassPosts.find(
@@ -186,6 +192,9 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
           />
         </div>
       </div>
+      <div class="mc-ask">
+        <ArticleAsk slot="early" articleSlug={post.slug} />
+      </div>
     </section>
 
     <!-- STEPS -->
@@ -284,6 +293,9 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
           </p>
         )}
       </div>
+      <div class="mc-ask">
+        <ArticleClip videoId={YOUTUBE_VIDEO_ID} articleSlug={post.slug} />
+      </div>
     </section>
 
     <!-- PLOT TWIST -->
@@ -328,6 +340,9 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
             {bonusSlide.hotTake}
           </p>
         )}
+      </div>
+      <div class="mc-ask">
+        <ArticleAsk slot="late" articleSlug={post.slug} />
       </div>
     </section>
 
@@ -392,7 +407,19 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
           Get Tickets
         </a>
         <p class="mc-cta-ig reveal" data-delay="420">
-          @garammasaladating
+          <a
+            href={SOCIAL_URLS.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ph-capture="instagram_click"
+            data-ph-cta="instagram"
+            data-ph-section="journal"
+            data-cta-position="journal_bottom"
+            data-cta-text="@garammasaladating"
+            data-article-slug={post.slug}
+          >
+            @garammasaladating
+          </a>
         </p>
       </div>
     </section>
@@ -417,6 +444,13 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
       </a>
     </div>
   </main>
+
+  <div data-visitors="on_sale_near" hidden>
+    <StickyCTA
+      showText={ARTICLE_ASKS.stickyLabel}
+      triggerSelector=".mc-cover"
+    />
+  </div>
 </BaseLayout>
 
 <style>
@@ -433,6 +467,16 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     justify-content: center;
     position: relative;
     padding: 80px 0;
+  }
+
+  .mc-section:has(.mc-ask) {
+    flex-direction: column;
+  }
+
+  .mc-ask {
+    width: 100%;
+    max-width: 640px;
+    padding: 0 24px;
   }
 
   .mc-content {
@@ -1026,6 +1070,13 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     color: rgba(var(--white-rgb), 0.5);
     letter-spacing: 0.08em;
     margin: 0;
+  }
+
+  .mc-cta-ig a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    color: inherit;
   }
 
   /* ── Footer ──────────────────────────────────────────────── */

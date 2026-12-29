@@ -1,6 +1,7 @@
 import type { EventEntry } from "@/data/events";
 import type { Visitor } from "@/lib/visitorMarket";
 import { isDisplayable } from "@/data/events";
+import { vendorFromUrl } from "@/lib/analyticsCapture";
 import { formatEventLocation } from "@/utils/eventCity";
 import { getUpcomingDated, hasPurchasableTickets } from "@/utils/eventFilters";
 
@@ -52,6 +53,7 @@ export function classifyVisitor(
         slug: show.slug,
         city: formatEventLocation(show),
         date: show.date,
+        vendor: vendorFromUrl(show.url),
       },
     };
   }

@@ -118,24 +118,28 @@ const CSS_ESCAPE =
   /\\(?:([0-9a-f]{1,6})(?:\r\n|[ \t\r\n\f])?|\r?\n|([\s\S]))/gi;
 // Where a script may name a file: import "./a.js", export * from "./b.js",
 // import("./c.js") and new URL("./art.svg", import.meta.url).
-const SCRIPT_KEYWORD = /\b(?:import|from|new\s+URL\()/g;
+const SCRIPT_KEYWORD = /\b(?:import|from|new)\b/g;
+const LINE_END = /[\n\r\u2028\u2029]/g;
 const SCRIPT_SPACE = /\s*/y;
 const LITERALS = {
-  '"': /(?:\\[^]|[^\\\n"])+/y,
-  "'": /(?:\\[^]|[^\\\n'])+/y,
-  "`": /(?:\\[^]|[^\\\n`])+/y,
+  '"': /(?:\\(?:\r\n|[^])|[^\\\n\r"])+/y,
+  "'": /(?:\\(?:\r\n|[^])|[^\\\n\r'])+/y,
+  "`": /(?:\\(?:\r\n|[^])|[^\\\n`])+/y,
 };
 const JS_ESCAPE =
-  /\\(?:x([0-9a-f]{2})|u([0-9a-f]{4})|u\{([0-9a-f]{1,6})\}|([^]))/gi;
+  /\\(?:x([0-9a-f]{2})|u([0-9a-f]{4})|u\{([0-9a-f]{1,6})\}|(\r\n|[^]))/gi;
+const JS_CONTROLS = { b: "\b", f: "\f", n: "\n", r: "\r", t: "\t", v: "\v" };
 /** "./a\x62.js" in a script names the file "./ab.js". */
 const jsUnescape = (value) =>
-  value.replace(
-    JS_ESCAPE,
-    (_, two, four, many, character) =>
-      character ??
-      String.fromCodePoint(
-        Math.min(parseInt(two ?? four ?? many, 16), 0x10ffff),
-      ),
+  value.replace(JS_ESCAPE, (_, two, four, many, character) =>
+    character === undefined
+      ? String.fromCodePoint(
+          Math.min(parseInt(two ?? four ?? many, 16), 0x10ffff),
+        )
+      : // A backslash before a line end joins the two lines.
+        /^[\r\n\u2028\u2029]/.test(character)
+        ? ""
+        : (JS_CONTROLS[character] ?? character),
   );
 /**
  * The quoted file names in a script, as written: `start` and `end` enclose the
@@ -150,7 +154,12 @@ function scriptReferences(text) {
     const known = last[needle];
     if (known && from >= known.from && (known.at < 0 || from <= known.at))
       return known.at;
-    const at = text.indexOf(needle, from);
+    let at;
+    if (needle === "\n") {
+      // A line comment ends at any of the four line ends.
+      LINE_END.lastIndex = from;
+      at = LINE_END.exec(text)?.index ?? -1;
+    } else at = text.indexOf(needle, from);
     last[needle] = { from, at };
     return at;
   };
@@ -186,9 +195,14 @@ function scriptReferences(text) {
   };
   const found = [];
   for (const match of text.matchAll(SCRIPT_KEYWORD)) {
-    const url = match[0].startsWith("new");
+    const url = match[0] === "new";
     let i = skip(match.index + match[0].length);
-    if (!url && text[i] === "(") i = skip(i + 1);
+    if (url) {
+      if (!text.startsWith("URL", i)) continue;
+      i = skip(i + 3);
+      if (text[i] !== "(") continue;
+      i = skip(i + 1);
+    } else if (text[i] === "(") i = skip(i + 1);
     const quote = text[i];
     const literal = LITERALS[quote];
     if (!literal) continue;
@@ -201,6 +215,9 @@ function scriptReferences(text) {
       if (text[comma] !== ",") continue;
       if (!text.startsWith("import.meta.url", skip(comma + 1))) continue;
     } else if (!/^\.{1,2}\//.test(jsUnescape(value))) continue;
+    // WHY: a keyword in a comment between the parts reaches the same name, or
+    // one inside that comment. Ranges must stay in order for the rewrite.
+    if (found.length && i + 1 <= found.at(-1).end) continue;
     found.push({ start: i + 1, end, value });
   }
   return found;
@@ -209,7 +226,7 @@ function scriptReferences(text) {
 const splitSrcset = (value) =>
   // WHY split on a comma only after a size: "a.png 1x,b.png" is two files,
   // while a data: address may hold commas of its own.
-  value.split(/(,\s+|(?<=\s[\d.]+[wx]),)/);
+  value.split(/(,\s+|(?<=\s[\d.]+(?:e[+-]?\d+)?[wx]),)/i);
 // Only a template string can hold a substitution; "$" elsewhere is the name.
 const isTemplate = (quote, value) => quote === "`" && value.includes("${");
 // Only under /_astro/ is a middle part a build hash; elsewhere it is the name.
@@ -538,6 +555,7 @@ function fontFamilies(css, from, files) {
  * <foreignObject>.
  */
 const parsedSvg = new Map();
+const XML_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 function svgReferences(text) {
   const key = createHash("sha1").update(text).digest("hex");
   if (!parsedSvg.has(key)) parsedSvg.set(key, parseSvg(text));
@@ -563,12 +581,14 @@ function parseSvg(text) {
     if (href) {
       // The instruction's text is not parsed, so read its references here.
       found.push(
-        href.replace(/&#(x?)([0-9a-f]+);|&amp;/gi, (_, hex, code) =>
-          code
-            ? String.fromCodePoint(
-                Math.min(parseInt(code, hex ? 16 : 10), 0x10ffff),
-              )
-            : "&",
+        href.replace(
+          /&(?:#(x?)([0-9a-f]+)|(amp|lt|gt|quot|apos));/gi,
+          (_, hex, code, name) =>
+            name
+              ? XML_ENTITIES[name.toLowerCase()]
+              : String.fromCodePoint(
+                  Math.min(parseInt(code, hex ? 16 : 10), 0x10ffff),
+                ),
         ),
       );
     }
@@ -577,7 +597,8 @@ function parseSvg(text) {
     if (element.localName === "style") styles(element.textContent);
     for (const { localName, value } of element.attributes) {
       if (localName === "style") styles(`a{${value}}`);
-      else if (URL_ATTRIBUTES.has(localName) || /url\(/i.test(value))
+      // WHY any bracket: "u\72l(" is url( too.
+      else if (URL_ATTRIBUTES.has(localName) || value.includes("("))
         styles(`a{b:${value}}`);
       if (localName === "srcset") {
         found.push(

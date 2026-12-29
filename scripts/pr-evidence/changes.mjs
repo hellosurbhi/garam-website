@@ -346,11 +346,13 @@ function diffElement(before, after, path, a, b, memo, out) {
     [before, after].map((el) =>
       [...el.ownerDocument.querySelectorAll("main details")].indexOf(el),
     );
+  // An svg names the file it draws in href, so that is a picture, not a link.
+  const draws = /^(use|image)$/i.test(after.tagName);
   for (const name of new Set([...x.keys(), ...y.keys()])) {
     if (x.get(name) === y.get(name)) continue;
     out.push({
       type: "attribute",
-      name,
+      name: draws && /^(xlink:)?href$/.test(name) ? "src" : name,
       path,
       before: x.get(name) ?? "",
       after: y.get(name) ?? "",

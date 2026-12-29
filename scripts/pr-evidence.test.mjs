@@ -38,6 +38,7 @@ import {
 } from "./pr-evidence.mjs";
 import {
   alignLists,
+  isPainted,
   describeWords,
   describeBlocks,
   foldSameWords,
@@ -3276,5 +3277,68 @@ describe("twenty first review round", () => {
       JSON.stringify(moved(order)[0].changes.map((c) => c.order ?? null)),
     );
     expect(orders[0]).not.toBe(orders[1]);
+  });
+});
+
+describe("twenty second review round", () => {
+  const inline = (code) =>
+    absoluteReferences(`<script type="module">${code}</script>`, "/a/b");
+
+  it.each([
+    [
+      'import x from /* was import "./old.js" */ "./y.js";',
+      'import x from /* was import "./old.js" */ "/a/y.js";',
+    ],
+    ['import // from\n "./y.js";', 'import // from\n "/a/y.js";'],
+    [
+      'new URL(/* import "./q.js" */ "./art.svg", import.meta.url);',
+      'new URL(/* import "./q.js" */ "/a/art.svg", import.meta.url);',
+    ],
+    [
+      'new /* x */ URL ("./art.svg", import.meta.url);',
+      'new /* x */ URL ("/a/art.svg", import.meta.url);',
+    ],
+    ['import // a\r"./y.js";', '"/a/y.js";'],
+    ['import // a\u2028"./y.js";', '"/a/y.js";'],
+    ['import "./y\\\r\n.js";', 'import "/a/y.js";'],
+    ['import "./c\\td.js";', 'import "/a/cd.js";'],
+  ])("rewrites %j once", (code, expected) => {
+    expect(inline(code)).toContain(expected);
+  });
+
+  it.each([
+    ["sharp", "soft"],
+    ["soft", "sharp"],
+  ])("passes fine rows drawn half a pixel lower, %s first", (a, b) => {
+    const picture = (shade) => {
+      const data = new Uint8ClampedArray(32 * 32 * 4).fill(255);
+      for (let i = 0; i < 32 * 32; i += 1) {
+        data.fill(shade(Math.floor(i / 32)), i * 4, i * 4 + 3);
+      }
+      return data;
+    };
+    const sides = {
+      sharp: picture((y) => (y % 2) * 255),
+      soft: picture(() => 127),
+    };
+    const row = firstStrayRow(
+      sides[a],
+      sides[b],
+      32,
+      32,
+      () => false,
+      { drift: 8 },
+      () => true,
+    );
+    expect(row).toBeNull();
+  });
+
+  it("calls a swapped svg picture an image change", () => {
+    const [found] = pageChanges(
+      doc(page({ main: '<svg><image href="/red.svg"/></svg><p>a</p>' })),
+      doc(page({ main: '<svg><image href="/blue.svg"/></svg><p>a</p>' })),
+    );
+    expect(found.changes.every(isPainted)).toBe(true);
+    expect(describeWords(found.changes).note).toBe("image changed");
   });
 });

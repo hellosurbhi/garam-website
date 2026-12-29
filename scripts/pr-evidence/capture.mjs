@@ -260,7 +260,7 @@ async function measureBlocks(page, whole) {
         const sources = (el) => {
           const src = el.getAttribute("src");
           const set = (el.getAttribute("srcset") ?? "")
-            .split(/,\\s+|(?<=\\s[\\d.]+[wx]),/)
+            .split(/,\\s+|(?<=\\s[\\d.]+(?:e[+-]?\\d+)?[wx]),/i)
             .map((candidate) => {
               const [url, size] = candidate.trim().split(/\\s+/);
               return url ? [address(url), size].filter(Boolean).join(" ") : "";
@@ -737,6 +737,8 @@ const SPREAD_DRIFT = 96;
  * colours (two dark columns in three becoming one) holds no new value near any
  * pixel. WHY pixel for pixel too: stripes turned from upright to level keep
  * both. A square passes if it fits at some offset up to a row either way.
+ * WHY that test reads two rows at a time, on both sides: a picture drawn half a
+ * pixel lower turns fine rows into grey, whichever side it happens on.
  * `redrawn` marks pictures: their pixels skip the first test, so a changed
  * backdrop behind a see through one still shows in the squares. Only their
  * "rim", where coverage of the background changes, skips both.
@@ -766,10 +768,19 @@ export function firstStrayRow(
         const i = (row * width + col) * 4;
         const j = (above * width + col) * 4;
         const l = (below * width + col) * 4;
+        const under = (y) =>
+          y + 1 < height && !covered(y + 1, col) ? width * 4 : 0;
+        const [di, dj, dl] = [under(row), under(above), under(below)];
         for (let k = 0; k < 3; k += 1) {
-          const gap = left[i + k] - (right[j + k] + right[l + k]) / 2;
-          sum[k] += gap;
-          total += Math.abs(gap);
+          sum[k] += left[i + k] - (right[j + k] + right[l + k]) / 2;
+          total += Math.abs(
+            (left[i + k] + left[i + di + k]) / 2 -
+              (right[j + k] +
+                right[j + dj + k] +
+                right[l + k] +
+                right[l + dl + k]) /
+                4,
+          );
         }
         count += 1;
       }

@@ -168,7 +168,7 @@ export const liveShowsPosts: JournalPost[] = [
     excerpt:
       "Every summer the same thing happens. Love Island takes over the group chat, everyone picks a couple to defend like a legal client, and then the season ends and leaves a hole in your week where the drama used to live.",
     keyTakeaway:
-      "You cannot attend Love Island, which films on a closed set, but you can attend a live dating show, which is the in-person version of reality dating TV. Real singles date on stage while you watch, react and vote. In NYC, Garam Masala Dating and UpDating both run this format with tickets from around $15.",
+      "Most reality dating TV films out of public reach, apart from occasional finales and special events, but you can attend a live dating show, which is the in-person version of reality dating TV. Real singles date on stage while you watch, react and vote. In NYC, Garam Masala Dating and UpDating both run this format with tickets from around $15.",
     faqs: [
       {
         q: "Can you attend Love Island in person?",
@@ -207,7 +207,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Love Island, Love Is Blind, Too Hot to Handle, The Bachelor: all of them film on closed sets. No audience, no visitors, no tickets. The drama you watch was shot months ago and shaped by an edit. Even the reunion specials mostly tape without a public audience. The entire genre is designed to be consumed through a screen, which is wild when you realize the thing that makes it addictive, real people risking real rejection, works even better with a crowd in the room.",
+        text: "Love Island, Love Is Blind, Too Hot to Handle, The Bachelor: they mostly film on closed sets. Apart from the odd finale or special event, there are no tickets. The drama you watch was shot months ago and shaped by an edit. Even the reunion specials mostly tape without a public audience. The entire genre is designed to be consumed through a screen, which is wild when you realize the thing that makes it addictive, real people risking real rejection, works even better with a crowd in the room.",
       },
       {
         type: "h2",
@@ -398,7 +398,7 @@ export const liveShowsPosts: JournalPost[] = [
     excerpt:
       "Somewhere between season four of your favorite dating show and your hundredth app download, a thought arrives: I want to see this happen in real life. You can.",
     keyTakeaway:
-      "Reality dating shows film on closed sets you cannot attend, but live dating shows are built for audiences. Going into 2027 the deepest scene is NYC, home to Garam Masala Dating, which has 2027 dates in Boston, Philadelphia, Manhattan and Toronto. Tickets run about $15 to $45, and you can apply to be a dater.",
+      "Reality dating shows mostly film on closed sets, but live dating shows are built for audiences. Going into 2027 the deepest scene is NYC, home to Garam Masala Dating, which has 2027 dates in Boston, Philadelphia, Manhattan and Toronto. Tickets run about $15 to $45, and you can apply to be a dater.",
     faqs: [
       {
         q: "Can you attend a dating show taping?",
@@ -736,7 +736,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "TV dating shows do not sell tickets, they film on closed sets. The dating shows you can buy tickets to are live shows built for audiences: Garam Masala Dating in NYC, UpDating touring nationally, Tinder Live and a rotating set of comedy-club formats. If a show puts real singles on a real stage in front of a real crowd, it sells tickets. A Netflix series does not sell tickets to its regular filming.",
+        text: "TV dating shows mostly film on closed sets, with only the odd finale or special event open to an audience. The dating shows you can buy tickets to are live shows built for audiences: Garam Masala Dating in NYC, UpDating touring nationally, Tinder Live and a rotating set of comedy-club formats. If a show puts real singles on a real stage in front of a real crowd, it sells tickets. A Netflix series does not usually sell tickets to its regular filming.",
       },
       {
         type: "h2",
@@ -907,7 +907,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "Where can I see a desi dating show in NYC?",
-        a: "Garam Masala Dating runs a live desi dating show in Manhattan at City Winery NYC, with a singles mixer after. Tickets start around $15 at garammasaladating.com/tickets. It is the only live, ticketed desi dating show in New York City.",
+        a: "Garam Masala Dating runs a live desi dating show in Manhattan at City Winery NYC, with a singles mixer after. Tickets start around $15 at garammasaladating.com/tickets.",
       },
       {
         q: "Is a desi dating show only for South Asian people?",
@@ -958,7 +958,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want to watch, filmed shows stream anytime. If you want to be in the room, Garam Masala Dating has 2027 dates confirmed so far in <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3, with more announced by demand across <a href='/cities'>300+ cities</a>. It is the only live, ticketed desi dating show in America. <a href='/tickets'>Grab a ticket</a>, or <a href='/apply'>apply to be on stage</a>.",
+        text: "If you want to watch, filmed shows stream anytime. If you want to be in the room, Garam Masala Dating has 2027 dates confirmed so far in <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3, with more announced by demand across <a href='/cities'>300+ cities</a>. <a href='/tickets'>Grab a ticket</a>, or <a href='/apply'>apply to be on stage</a>.",
       },
     ],
     ctaConfig: {

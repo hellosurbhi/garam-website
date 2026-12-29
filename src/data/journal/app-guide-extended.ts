@@ -296,7 +296,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "How is Dil Mil different from Hinge for South Asian singles?",
-        a: "Dil Mil is built specifically for South Asian singles, so the pool shares more cultural context from the start. Hinge has a much larger pool and free ethnicity and religion preferences, but not Dil Mil’s South Asian community filters. Dil Mil tends to skew more marriage-forward. Most serious searchers use both.",
+        a: "Dil Mil is built specifically for South Asian singles, so the pool shares more cultural context from the start. Hinge is a general app with free ethnicity and religion preferences, but not Dil Mil’s South Asian community filters. Dil Mil tends to skew more marriage-forward. Most serious searchers use both.",
       },
       {
         q: "Is Dil Mil premium worth it?",
@@ -342,7 +342,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That structural difference matters a lot for how desi singles experience each app. Hinge prompts give you a hook. Bumble gives you a blank text box and a reply window.",
+        text: "That structural difference matters a lot for how desi singles experience each app. Hinge lets you comment on a specific prompt or photo at no cost. Bumble has profile prompts too, but replying to one directly uses paid Notes.",
       },
       {
         type: "h2",
@@ -370,11 +370,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble’s women message first rule is gone, so advice built around it no longer applies. What has not changed is the blank page. A first message with nothing specific in it is easy to ignore, whoever sends it.",
+        text: "Bumble’s women message first rule is gone, so advice built around it no longer applies. What has not changed is that a first message with nothing specific in it is easy to ignore, whoever sends it.",
       },
       {
         type: "p",
-        text: "Under the old 24 hour rule, I heard from dozens of contestants who matched on Bumble and let the clock run out because they couldn’t figure out what to say to a complete stranger with no prompt to respond to. Hinge gives you a reason to start the conversation. Bumble hands you a blank page.",
+        text: "Under the old 24 hour rule, I heard from dozens of contestants who matched on Bumble and let the clock run out because they couldn’t figure out what to say to a complete stranger with no prompt to respond to. Hinge makes commenting on a prompt the normal way in. On Bumble, a direct prompt reply takes a paid Note.",
       },
       {
         type: "h2",
@@ -406,11 +406,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge’s paid tier gives you a Rose to send to one standout match per week, Standout suggestions and the ability to see who Liked you before you Like them back. The Rose is genuinely useful because it signals strong interest above the normal Like. For South Asian singles who are selective, one intentional Rose per week is a better investment than unlimited Likes to people you’re lukewarm about.",
+        text: "Hinge gives everyone one free Rose a week to send to a standout profile, and its paid tier adds the ability to see everyone who Liked you. The Rose is genuinely useful because it signals strong interest above the normal Like. For South Asian singles who are selective, one intentional Rose a week does more than a pile of Likes to people you’re lukewarm about.",
       },
       {
         type: "p",
-        text: "Bumble’s paid features include a SuperSwipe and the ability to extend the reply window. The SuperSwipe is less powerful than Hinge’s Rose in my experience. The extension feature is useful if you keep letting the clock expire, but solving that problem at the profile and first-message level is more sustainable than paying to buy more time.",
+        text: "Bumble’s paid features include a SuperSwipe and the ability to extend the reply window. The SuperSwipe is less powerful than Hinge’s Rose in my experience. Bumble gives one free Extend a day, and paying for more helps if you keep letting the clock expire, but solving that problem at the profile and first-message level is more sustainable than paying to buy more time.",
       },
       {
         type: "h2",
@@ -432,7 +432,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "Do women still have to message first on Bumble?",
-        a: "No. Since August 2026 either person can send the first message, and the recipient has 72 hours to reply. Hinge still differs because you reply to a specific prompt or photo, which makes starting easier.",
+        a: "No. Since August 2026 either person can send the first message, and the recipient has 72 hours to reply. Hinge still differs because commenting on a specific prompt or photo is free, while Bumble’s direct prompt replies use paid Notes.",
       },
       {
         q: "Which cities have the best Hinge pool for South Asian singles?",
@@ -440,7 +440,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "Should I pay for Hinge or Bumble as a South Asian single?",
-        a: "In dense markets, Hinge’s Rose feature is worth paying for: one intentional strong-interest signal per week is more effective than unlimited generic Likes. Bumble’s paid features are less impactful. If you’re going to pay for one, pay for Hinge in a city with a strong South Asian pool.",
+        a: "Start free: Hinge includes one Rose a week and Bumble includes one Extend a day. If you still want to pay for one, I would pay for Hinge in a city with a strong South Asian pool.",
       },
     ],
     relatedSlugs: [

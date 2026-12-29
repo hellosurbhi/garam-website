@@ -220,7 +220,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "What South Asian dating apps are there besides Dil Mil?",
-        a: "Aisle and Ishq are South Asian-focused alternatives. For Muslim South Asians, Muzz and Salams are the main options. Hinge and Bumble have large South Asian user bases despite not being niche apps. Mirchi is another South Asian option. Yuzu, Match Group’s app for the Asian community, was pulled from the app stores in August 2026.",
+        a: "Aisle and Ishq are South Asian-focused alternatives. For Muslim South Asians, Muzz and Salams are the main options. Hinge and Bumble have large South Asian user bases despite not being niche apps. Mirchi is another South Asian option. Yuzu, Match Group’s app for the Asian community, shut down on August 4, 2026.",
       },
       {
         q: "Is there a free Dil Mil alternative?",
@@ -381,7 +381,7 @@ export const appAlternativesPosts: JournalPost[] = [
   },
   {
     slug: "why-hinge-doesnt-work-for-indians",
-    title: "Why Hinge Doesn\u2019t Work for Most Indians (And What Does)",
+    title: "Why Hinge Can Stall for South Asian Singles in the US",
     metaDescription:
       "Why Hinge can stall for Indian and South Asian singles in the US: three friction points and what to pair it with in 2027.",
     datePublished: "2026-04-20",
@@ -620,7 +620,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "What happened to the Yuzu dating app?",
-        a: "Yuzu, Match Group\u2019s social and dating app for the Asian community, launched in early 2024 and was pulled from the app stores in August 2026. It is no longer on this list.",
+        a: "Yuzu, Match Group\u2019s social and dating app for the Asian community, launched in early 2024 and shut down on August 4, 2026. It is no longer on this list.",
       },
       {
         q: "What is the best dating app for Indians in the US?",
@@ -879,7 +879,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is the most specific version of this. It\u2019s the #1 desi comedy dating show built for South Asian singles, based in NYC. Three blind dates on stage in front of 250 people. A mixer after where the whole room is already warm from what just happened. It\u2019s not an app. It\u2019s not a spreadsheet. It\u2019s 250 brown people in a room having a genuinely good time, and some of them are going home with each other\u2019s numbers. <a href='/apply'>Apply to be a contestant</a> or buy tickets and come watch. Either works.",
+        text: "Garam Masala Dating is the most specific version of this. It\u2019s the #1 desi comedy dating show built for South Asian singles, based in NYC. A blind date on stage in front of 250 people. A mixer after where the whole room is already warm from what just happened. It\u2019s not an app. It\u2019s not a spreadsheet. It\u2019s 250 brown people in a room having a genuinely good time, and some of them are going home with each other\u2019s numbers. <a href='/apply'>Apply to be a contestant</a> or buy tickets and come watch. Either works.",
       },
       {
         type: "p",
@@ -1075,7 +1075,7 @@ export const appAlternativesPosts: JournalPost[] = [
     faqs: [
       {
         q: "What is the best Indian dating app in Canada?",
-        a: "Dil Mil is the South Asian specific app to try first in the GTA and Metro Vancouver, two big desi metros. Hinge has the largest overall reach for major cities. Muzz leads for Muslim South Asians. Running two apps widens your pool, and you can pair them with in-person events.",
+        a: "Dil Mil is the South Asian specific app to try first in the GTA and Metro Vancouver, two big desi metros. Hinge is a sensible general pick in major cities. Muzz leads for Muslim South Asians. Running two apps widens your pool, and you can pair them with in-person events.",
       },
       {
         q: "Does Dil Mil work in Canada?",
@@ -1352,7 +1352,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble offers ID verification and encourages you to share date details with someone you trust. Its rule that women had to message first ended in August 2026, so either person can now start a chat. The India App Store lists Premium at ₹279 or ₹399 for seven days and ₹799 for one month, Premium Plus at ₹599 for seven days, Boost at ₹149 for seven days and a one day vote add on at ₹9. It also lists Premium at ₹449 and ₹899 with no length shown. It suits people who want to see an ID verified badge before chatting. Skip it if you prefer to open with a reply to a prompt.",
+        text: "Bumble offers ID verification and encourages you to share date details with someone you trust. Its rule that women had to message first ended in August 2026, so either person can now start a chat. The India App Store lists Premium at ₹279 or ₹399 for seven days and ₹799 for one month, Premium Plus at ₹599 for seven days, Boost at ₹149 for seven days and a one day vote add on at ₹9. It also lists Premium at ₹449 and ₹899 with no length shown. It suits people who want to see an ID verified badge before chatting. Skip it if you want to reply to a specific prompt without paying, because Bumble’s direct prompt replies use paid Notes.",
       },
       {
         type: "h2",

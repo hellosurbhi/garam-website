@@ -326,13 +326,13 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The smart move is to treat these platforms as a first pass (useful for narrowing the field) and then get off them as fast as possible. Phone call, video call, in-person meeting. The longer you stay in message-exchange mode, the more you\u2019re building a relationship with someone\u2019s profile rather than the actual person. <a href='/journal/how-to-use-indian-matrimony-sites'>Using matrimony sites effectively</a> means treating the online part as the beginning, not the whole process.",
+        text: "The smart move is to treat these platforms as a first pass (useful for narrowing the field) and then move forward at a pace you are comfortable with: chat in the app, have a video call and meet in public when you are ready. The longer you stay in message-exchange mode, the more you\u2019re building a relationship with someone\u2019s profile rather than the actual person. <a href='/journal/how-to-use-indian-matrimony-sites'>Using matrimony sites effectively</a> means treating the online part as the beginning, not the whole process.",
       },
     ],
     faqs: [
       {
         q: "Which is better: BharatMatrimony or Shaadi.com?",
-        a: "For users in India or looking for community-specific matches (Tamil, Punjabi, Kerala and so on), BharatMatrimony\u2019s regional portals give it an edge. For NRIs in the US, UK or Canada, Shaadi.com is usually the first stop. Most serious users try both.",
+        a: "For users in India or looking for community-specific matches (Tamil, Punjabi, Kerala and so on), BharatMatrimony\u2019s regional portals give it an edge. For NRIs in the US, UK or Canada, I would start with Shaadi.com. Trying both is reasonable.",
       },
       {
         q: "Is Jeevansathi free to use?",

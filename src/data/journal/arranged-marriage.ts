@@ -848,14 +848,14 @@ export const arrangedMarriagePosts: JournalPost[] = [
     faqs: [
       {
         q: "What is the divorce rate for arranged marriages?",
-        a: "National figures do not separate arranged from love marriages. The most commonly cited number is that only around 1% of marriages in India end in divorce, which is frequently offered as proof that arranged marriages succeed. However, India also has severe legal, social and financial barriers to divorce, making the comparison to countries with easier divorce processes almost meaningless.",
+        a: "National figures do not separate arranged from love marriages. Low divorce figures for India are frequently offered as proof that arranged marriages succeed. However, they count current marital status and not the chance that a marriage ends, and India has severe legal, social and financial barriers to divorce.",
       },
       {
         q: "Are arranged marriages more stable than love marriages?",
         a: "Stability and success are not the same thing. A marriage that continues for decades under conditions of severe social pressure is stable. Whether the people in it are thriving is a different question that divorce statistics cannot answer.",
       },
       {
-        q: "Why do arranged marriages have lower divorce rates?",
+        q: "Why is divorce so rare in India?",
         a: "Multiple factors: social and family stigma around divorce, particularly for women; legal processes that are slow and expensive; economic dependence; community exclusion for divorced individuals; and cultural framing of divorce as failure rather than as a reasonable response to an incompatible match.",
       },
       {
@@ -870,7 +870,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "The arranged marriage success rate argument usually goes like this: only around 1% of marriages in India end in divorce, while about a third of Americans who have ever married have had a first marriage end that way. Therefore arranged marriages are dramatically more successful. This argument is made by people who have a conclusion they want to reach, and have found a statistic that lets them reach it.",
+        text: "The arranged marriage success rate argument usually goes like this: very few people in India are recorded as divorced, while about a third of Americans who have ever married have had a first marriage end that way. Therefore arranged marriages are dramatically more successful. This argument is made by people who have a conclusion they want to reach, and have found a statistic that lets them reach it.",
       },
       {
         type: "p",

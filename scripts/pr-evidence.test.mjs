@@ -1752,7 +1752,7 @@ describe("tenth review round", () => {
 
   it("widens the compared area only where a style can spill", () => {
     const style = (name, value) =>
-      STYLE_PROPERTIES.map((p) => (p === name ? value : "")).join("|");
+      STYLE_PROPERTIES.map((p) => (p === name ? value : "")).join("\n");
     const part = (name) => ({
       before: node(style(name, "a"), box(100, 100)),
       after: node(style(name, "b"), box(100, 200)),
@@ -1920,7 +1920,7 @@ describe("eleventh review round", () => {
 
   it("reaches as far as a large shadow", () => {
     const style = (value) =>
-      STYLE_PROPERTIES.map((p) => (p === "box-shadow" ? value : "")).join("|");
+      STYLE_PROPERTIES.map((p) => (p === "box-shadow" ? value : "")).join("\n");
     const [area] = paintArea({
       before: node(style("none"), box(200, 200)),
       after: node(style("0px 0px 100px 0px red"), box(200, 200)),
@@ -1939,7 +1939,7 @@ describe("twelfth review round", () => {
   const parse = (html) => new JSDOM(html).window.document;
   const rect = (y, height, x = 0) => ({ x, y, width: 100, height });
   const styles = (position) =>
-    STYLE_PROPERTIES.map((p) => (p === "position" ? position : "")).join("|");
+    STYLE_PROPERTIES.map((p) => (p === "position" ? position : "")).join("\n");
   const node = (props = {}) => ({
     tag: "DIV",
     text: "",
@@ -2027,9 +2027,15 @@ describe("twelfth review round", () => {
   });
 
   it("shows a child out of the flow that moved beside a text edit", () => {
-    const at = (x) =>
+    const at = (left) =>
       node({
-        children: [node({ style: styles("absolute"), rect: rect(10, 20, x) })],
+        children: [
+          node({
+            style: styles("absolute"),
+            insets: `0px auto auto ${left}px`,
+            rect: rect(10, 20, left),
+          }),
+        ],
       });
     const [old, now] = [at(20), at(100)];
     expect(restyledParts(old, now, new Set(), new Set([now]))).toEqual([
@@ -2137,4 +2143,142 @@ describe("twelfth review round", () => {
       expect(out.slice(0, at).endsWith("\n\n")).toBe(true);
     },
   );
+});
+
+describe("thirteenth review round", () => {
+  const styled = (name, value) =>
+    STYLE_PROPERTIES.map((p) => (p === name ? value : "")).join("\n");
+  const box = (y, height, x = 0) => ({ x, y, width: 100, height });
+  const node = (props = {}) => ({
+    tag: "DIV",
+    text: "",
+    media: "",
+    style: styled("position", "static"),
+    rect: box(0, 100),
+    children: [],
+    ...props,
+  });
+  const site = async (files) => {
+    const dir = await mkdtemp(path.join(tmpdir(), "pr-evidence-"));
+    scratch.push(dir);
+    for (const [name, content] of Object.entries(files)) {
+      await writeFile(path.join(dir, name), content);
+    }
+    return dir;
+  };
+  const page = (part) =>
+    `<html><body><main><section><h2>T</h2>${part}</section></main></body></html>`;
+
+  it("names the file inside a stylesheet that was replaced", async () => {
+    const at = (art) =>
+      site({
+        "index.html": page('<link rel="stylesheet" href="/main.css">'),
+        "main.css": "div{background:url(/art.svg)}",
+        "art.svg": art,
+      });
+    const found = await compareBuilds(await at("<a/>"), await at("<b/>"));
+    expect(found.styleChanged.get("/").swapped).toEqual(["/art.svg"]);
+  });
+
+  it("runs the style check for an unquoted style value", async () => {
+    const at = (color) =>
+      site({ "index.html": page(`<p style=color:${color}>a</p><a>x</a>`) });
+    const found = await compareBuilds(await at("red"), await at("tan"));
+    expect([...found.styleChanged.keys()]).toEqual(["/"]);
+  });
+
+  it.each([
+    ['<img src="/a&amp;b.png">', "/a&b.png"],
+    ['<img src="/a&#38;b.png">', "/a&b.png"],
+    ['<img src="/sp ace.png">', "/sp ace.png"],
+    [
+      '<p style="background:url(&#39;/a&amp;b.png&#39;)">t</p>',
+      "/a&b.png",
+    ],
+    [
+      '<p style="background:url(&quot;./p(v2).svg&quot;)">t</p>',
+      "/p(v2).svg",
+    ],
+  ])("reads the address a browser reads: %s", (html, ref) => {
+    const seen = [];
+    pageFingerprint(absoluteReferences(html, "/"), (name) => {
+      seen.push(name);
+      return null;
+    });
+    expect(seen).toContain(ref);
+  });
+
+  it.each([
+    "<div title=\"<base href='/other/'>\">t</div>",
+    "</template><template><base href=/other/></template>",
+  ])("takes no base address from text or a template: %s", (before) => {
+    const html = `${before}<img src="a.png">`;
+    expect(absoluteReferences(html, "/deep/page")).toContain("/deep/a.png");
+  });
+
+  it("shows an edited offset even where the parent also resized", () => {
+    const at = (top, height) =>
+      node({
+        rect: box(0, height),
+        children: [
+          node({ insets: `${top} auto auto auto`, rect: box(0, 10) }),
+        ],
+      });
+    const [old, now] = [at("0px", 100), at("40px", 200)];
+    now.style = old.style;
+    expect(restyledParts(old, now)).toEqual([
+      { before: old, after: now, redrawn: true },
+    ]);
+  });
+
+  it("leaves a box out of the flow that only followed the words", () => {
+    const at = (y) =>
+      node({
+        children: [node({ insets: "auto auto auto auto", rect: box(y, 10) })],
+      });
+    expect(restyledParts(at(0), at(40), new Set(), new Set())).toEqual([
+      expect.not.objectContaining({ redrawn: true }),
+    ]);
+  });
+
+  it("does not explain new padding by an added element", () => {
+    const part = {
+      before: node({ style: styled("padding", "20px") }),
+      after: node({ style: styled("padding", "64px"), rect: box(0, 184) }),
+    };
+    const edits = [{ type: "added", was: box(0, 0), is: box(20, 40) }];
+    expect(explainsResize(part, edits, new Set())).toBe(false);
+  });
+
+  // A dark top row on white, and some dark pixels in the second row.
+  const image = (dark) => {
+    const data = new Uint8ClampedArray(40 * 20 * 4).fill(255);
+    for (let col = 0; col < 40; col += 1) data.set([0, 0, 0], col * 4);
+    for (const col of dark) data.set([0, 0, 0], (40 + col) * 4);
+    return data;
+  };
+  const differing = (before, after, aligned) =>
+    differingPixels(
+      image(before),
+      [image(after), image(after), image(after)],
+      40,
+      20,
+      () => false,
+      { strip: 4, context: 2, aligned },
+    ).differing;
+  const whole = Array.from({ length: 40 }, (_, col) => col);
+
+  it("counts only the pixels of a second border row that differ", () => {
+    expect(differing([], whole, true)).toBe(40);
+    expect(differing([], [3], true)).toBeLessThan(3);
+  });
+
+  it("opens the same wrappers by name, not by count", () => {
+    const doc = (id) =>
+      new JSDOM(
+        `<main><section id="${id}"><section><p>a</p></section><section><p>b</p></section></section></main>`,
+      ).window.document;
+    expect(splitsWhole(doc("a"), doc("a"))).toBe(false);
+    expect(splitsWhole(doc("a"), doc("b"))).toBe(true);
+  });
 });

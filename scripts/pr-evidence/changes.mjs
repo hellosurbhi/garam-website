@@ -51,8 +51,9 @@ export function describeBlocks(doc, skip, whole = false) {
       (c) => !c.matches("[data-pr-added], [data-pr-extra], [hidden]"),
     );
   const sectional = (el) => /^(SECTION|ARTICLE|ASIDE|FORM)$/.test(el.tagName);
-  // How many lone sections were opened, which `whole` forbids.
-  let opened = 0;
+  // Which lone sections were opened, which `whole` forbids. Named by tag and id:
+  // a new class on a wrapper is not a different wrapper.
+  const opened = [];
   const expand = (el) => {
     let box = el;
     let section = false;
@@ -68,7 +69,9 @@ export function describeBlocks(doc, skip, whole = false) {
       section =
         sectional(box) &&
         (whole || !(inside.length > 0 && inside.every(sectional)));
-      if (sectional(box) && !section) opened += 1;
+      if (sectional(box) && !section) {
+        opened.push(box.id ? `${box.tagName}#${box.id}` : box.tagName);
+      }
     }
     // WHY kept whole with loose text: splitting would leave that text in no block.
     const split = !section && written(box).length > 1 && !ownText(box);
@@ -455,8 +458,8 @@ const staggerless = (style) =>
  * sections then read as removed.
  */
 export const splitsWhole = (beforeDoc, afterDoc) =>
-  describeBlocks(beforeDoc, SKIP_SELECTOR).opened !==
-  describeBlocks(afterDoc, SKIP_SELECTOR).opened;
+  String(describeBlocks(beforeDoc, SKIP_SELECTOR).opened) !==
+  String(describeBlocks(afterDoc, SKIP_SELECTOR).opened);
 
 /** The changed blocks of one page. */
 export function pageChanges(beforeDoc, afterDoc) {

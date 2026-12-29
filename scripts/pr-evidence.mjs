@@ -76,31 +76,54 @@ const MAX_STYLE_PAGES = 60;
 // change apart. The lookbehind skips absolute URLs such as https://host/a.png.
 // The first form takes a whole quoted value, so "(" and "," may be in the name.
 const ASSET_REFERENCE =
-  /(?<=["']|&(?:quot|apos|#34|#39|#x27);)\/(?!\/)(?:(?!,\/|&(?:quot|apos|#34|#39|#x27);)[^"'\s?#<>])*\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?=["'?#]|&(?:quot|apos|#34|#39|#x27);)|(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
+  /(?<=["']|&(?:quot|apos|#34|#39|#x27);)\/(?!\/)(?:(?!,[\s/]|&(?:quot|apos|#34|#39|#x27);)[^"'\t\n\r?#<>])*\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?=["'?#]|&(?:quot|apos|#34|#39|#x27);)|(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
 const RELATIVE_FILE =
   /^(?![/#?]|[a-z][a-z0-9+.-]*:)[^?#]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?:[?#]|$)/i;
 const TAG = /<[a-z][^\s/>]*(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
 const REFERENCE_ATTRIBUTE =
   /(\s(?:src|srcset|imagesrcset|href|xlink:href|poster|data)\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
 // WHY quoted values are read to their quote: a name may hold ")".
-const CSS_URL =
-  /(url\(\s*)(?:(")([^"]*)"|(')([^']*)'|(&(?:quot|apos|#34|#39|#x27);)?([^"'\s)&]+))/gi;
+const CSS_URL = /(url\(\s*)(?:(")([^"]*)"|(')([^']*)'|([^"'\s)]+))/gi;
 const STYLE_OR_SCRIPT = /(<(style|script)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)/gi;
 const STYLE_ATTRIBUTE = /\sstyle\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+)/gi;
-// One token at a time: a whole element whose content is only text, a template
-// boundary, or a real <base>.
-const BASE_SCAN =
-  /<!--[\s\S]*?-->|<(script|style|textarea|title|noscript|noembed|noframes|iframe|xmp)\b[\s\S]*?<\/\1\s*>|<(\/?)template\b[^>]*>|<base\b[^>]*?\shref\s*=\s*["']?([^"'\s>]+)/gi;
+// One token at a time: a comment, a whole element whose content is only text, or
+// any other tag. WHY whole tags, quotes included: "<base" inside an attribute
+// value is only text.
+const ATTRIBUTES = String.raw`(?:=\s*"[^"]*"|=\s*'[^']*'|=(?!\s*["'])|[^>=])*`;
+const BASE_SCAN = new RegExp(
+  String.raw`<!--[\s\S]*?-->|<(script|style|textarea|title|noscript|noembed|noframes|iframe|xmp)\b${ATTRIBUTES}>[\s\S]*?<\/\1\s*>|<(\/?)([a-z][^\s/>]*)(${ATTRIBUTES})>`,
+  "gi",
+);
+const ATTRIBUTE =
+  /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
 
 /** The page's own <base> address, never one that is only text or inert. */
 function baseAddress(html) {
   let templates = 0;
-  for (const [, , slash, href] of html.matchAll(BASE_SCAN)) {
-    if (slash !== undefined) templates += slash ? -1 : 1;
-    else if (href && templates <= 0) return href;
+  for (const [, , slash, name, attributes] of html.matchAll(BASE_SCAN)) {
+    const tag = name?.toLowerCase();
+    // WHY never below zero: a stray </template> closes nothing.
+    if (tag === "template") {
+      templates = Math.max(0, templates + (slash ? -1 : 1));
+    } else if (tag === "base" && !slash && templates === 0) {
+      for (const [, key, double, single, bare] of attributes.matchAll(
+        ATTRIBUTE,
+      )) {
+        const href = double ?? single ?? bare;
+        if (key.toLowerCase() === "href" && href) return decodeEntities(href);
+      }
+    }
   }
   return "";
 }
+
+const QUOTE_ENTITIES = { quot: '"', apos: "'", "#34": '"', "#39": "'" };
+/** The characters a browser reads where an address writes them as entities. */
+const decodeEntities = (value) =>
+  value
+    .replace(/&(quot|apos|#34|#39);/gi, (_, n) => QUOTE_ENTITIES[n.toLowerCase()])
+    .replace(/&#x27;/gi, "'")
+    .replace(/&(?:amp|#38|#x26);/gi, "&");
 // Only for resolving addresses, never requested.
 const LOCAL = "http://site.invalid";
 const CSS_IMPORT = /(@import\s+["'])([^"']+)/g;
@@ -134,10 +157,10 @@ export function absoluteReferences(html, route) {
     return url.pathname + url.search + url.hash;
   };
   const styled = (css) =>
-    css.replace(CSS_URL, (_, lead, dq, d, sq, s, entity = "", bare) => {
+    css.replace(CSS_URL, (_, lead, dq, d, sq, s, bare) => {
       if (dq) return `${lead}"${resolve(d)}"`;
       if (sq) return `${lead}'${resolve(s)}'`;
-      return lead + entity + resolve(bare);
+      return lead + resolve(bare);
     });
   // WHY split on a comma only after a size: "a.png 1x,b.png" is two files,
   // while a data: address may hold commas of its own.
@@ -156,6 +179,8 @@ export function absoluteReferences(html, route) {
   return html
     .replace(TAG, (tag) =>
       tag
+        // "&amp;" and "&" are the same address.
+        .replace(/&(?:amp|#38|#x26);/gi, "&")
         .replace(REFERENCE_ATTRIBUTE, (_, lead, double, single, bare) => {
           const value = double ?? single ?? bare;
           const quote =
@@ -163,7 +188,8 @@ export function absoluteReferences(html, route) {
           const next = /srcset/i.test(lead) ? srcset(value) : resolve(value);
           return `${lead}${quote}${next}${quote}`;
         })
-        .replace(STYLE_ATTRIBUTE, (all) => styled(all)),
+        // WHY decoded: url(&quot;a(1).svg&quot;) is a quoted name to a browser.
+        .replace(STYLE_ATTRIBUTE, (all) => styled(decodeEntities(all))),
     )
     .replace(STYLE_OR_SCRIPT, (all, open, name, body, close) => {
       if (name.toLowerCase() === "style") {
@@ -313,7 +339,7 @@ function resolveReference(from, reference) {
 // image replaced in place under public/ changes neither the page markup nor
 // the stylesheet or script that points at it. A file that cannot be read is
 // recorded as missing, so a file present on one side only counts as a change.
-async function readAssetDeep(dir, ref, seen = new Set(), depth = 0) {
+async function readAssetDeep(dir, ref, files, seen = new Set(), depth = 0) {
   if (seen.has(ref)) return Buffer.alloc(0);
   seen.add(ref);
   let content;
@@ -327,8 +353,14 @@ async function readAssetDeep(dir, ref, seen = new Set(), depth = 0) {
     }
     content = await readFile(path.join(dir, path.posix.normalize(file)));
   } catch {
-    return Buffer.from(`missing:${ref}`);
+    content = Buffer.from(`missing:${ref}`);
   }
+  // WHY each file by its own name: a page names /main.css, while the element
+  // that redraws draws the /art.svg inside it.
+  files.set(
+    ref.replace(/^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}(?=\.[a-z0-9]+$)/i, "$1"),
+    createHash("sha1").update(content).digest("hex"),
+  );
   if (depth >= 3 || !/\.(?:css|m?js)$/.test(ref)) return content;
   const text = content.toString("utf8");
   const found = new Set();
@@ -348,7 +380,9 @@ async function readAssetDeep(dir, ref, seen = new Set(), depth = 0) {
   const parts = [content];
   for (const reference of found) {
     const target = resolveReference(ref, reference);
-    if (target) parts.push(await readAssetDeep(dir, target, seen, depth + 1));
+    if (target) {
+      parts.push(await readAssetDeep(dir, target, files, seen, depth + 1));
+    }
   }
   return Buffer.concat(parts);
 }
@@ -413,15 +447,16 @@ async function fingerprintRoute(dir, route) {
       continue;
     }
     const assets = new Map();
+    const files = new Map();
     const resolved = absoluteReferences(html, route);
     for (const ref of resolved.match(ASSET_REFERENCE) ?? []) {
-      assets.set(ref, await readAssetDeep(dir, ref));
+      assets.set(ref, await readAssetDeep(dir, ref, files));
     }
     const fingerprint = pageFingerprint(
       resolved,
       (ref) => assets.get(ref) ?? null,
     );
-    return { html, fingerprint };
+    return { html, fingerprint: { ...fingerprint, files } };
   }
   return null;
 }
@@ -432,7 +467,7 @@ async function fingerprintRoute(dir, route) {
  * to an asset file, and file hashes are dropped so a rebuild alone is not one.
  */
 const PAGE_STYLING =
-  /<style\b[\s\S]*?<\/style>|\sstyle\s*=\s*(?:"[^"]*"|'[^']*')|<link\b[^>]*\brel\s*=\s*["']?stylesheet[^>]*>|<meta\b[^>]*\bname\s*=\s*["']?viewport[^>]*>/gi;
+  /<style\b[\s\S]*?<\/style>|\sstyle\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+)|<link\b[^>]*\brel\s*=\s*["']?stylesheet[^>]*>|<meta\b[^>]*\bname\s*=\s*["']?viewport[^>]*>/gi;
 
 const pageStyling = (html) =>
   (html.match(PAGE_STYLING) ?? []).map((part) =>
@@ -689,7 +724,15 @@ export async function compareBuilds(beforeDir, afterDir) {
       if (respaced.length > 1) local(SPACING_CAUSE, respaced);
     }
     if (causes.length > 0) {
-      styleChanged.set(route, { causes, shape: after.fingerprint.shape });
+      const swapped = changedAssetNames(
+        { assets: before.fingerprint.files },
+        { assets: after.fingerprint.files },
+      );
+      styleChanged.set(route, {
+        causes,
+        swapped,
+        shape: after.fingerprint.shape,
+      });
     }
     if (blocks.length > 0) pages.set(route, blocks);
     else if (kind === "html" && causes.length === 0) hidden += 1;
@@ -861,46 +904,40 @@ export function restyledParts(
       (child, i) => !samePlace(child, old, now.children[i], now),
     );
   if (shuffled && now.rect.height > 0) return [{ before: old, after: now }];
-  // WHY even beside an edit: longer words cannot push a child out of the flow.
-  const moved =
-    sameSize(old.rect, now.rect) &&
-    old.children.length === now.children.length &&
-    old.children.some((child, i) => {
-      const next = now.children[i];
-      return (
-        !worded.has(next) &&
-        /^(absolute|fixed)$/.test(next.style.split("|")[POSITION]) &&
-        said(child) === said(next) &&
-        sameSize(child.rect, next.rect) &&
-        !samePlace(child, old, next, now)
-      );
-    });
-  if (moved && now.rect.height > 0) {
-    return [{ before: old, after: now, redrawn: true }];
-  }
-  return alignLists(
+  const matches = alignLists(
     old.children,
     now.children,
     (node) => `${node.tag}\u0001${node.text}\u0001${node.media ?? ""}`,
     (node) => node.tag,
-  )
-    .filter((match) => match.before !== null && match.after !== null)
-    .flatMap((match) =>
-      restyledParts(
-        old.children[match.before],
-        now.children[match.after],
-        listed,
-        reported ? new Set([...worded, now.children[match.after]]) : worded,
-        swapped,
-      ),
+  ).filter((match) => match.before !== null && match.after !== null);
+  // WHY the written offsets and not the place: a box out of the flow also moves
+  // when the words around it rewrap, and a restyle can move it while its parent
+  // resizes. Only an edited offset or margin tells the two apart.
+  const moved = matches.some((match) => {
+    const next = now.children[match.after];
+    return (
+      !listed.has(next) &&
+      next.insets !== undefined &&
+      old.children[match.before].insets !== next.insets
     );
+  });
+  if (moved && now.rect.height > 0) {
+    return [{ before: old, after: now, redrawn: true }];
+  }
+  return matches.flatMap((match) =>
+    restyledParts(
+      old.children[match.before],
+      now.children[match.after],
+      listed,
+      reported ? new Set([...worded, now.children[match.after]]) : worded,
+      swapped,
+    ),
+  );
 }
 
 /** The topmost of those, or null. */
 export const restyledPart = (old, now, listed, worded, swapped) =>
   restyledParts(old, now, listed, worded, swapped)[0] ?? null;
-
-const POSITION = STYLE_PROPERTIES.indexOf("position");
 
 /** True when an element draws one of these files. */
 const holds = (node, files) =>
@@ -925,7 +962,7 @@ function listedNodes(block, known, include) {
 
 /** Each style value that differs: its position, the old and the new. */
 function changedStyles({ before, after }) {
-  const [was, is] = [before, after].map((side) => side.style.split("|"));
+  const [was, is] = [before, after].map((side) => side.style.split("\n"));
   // WHY the longer list: only one side may have a ::before or ::after.
   return Array.from({ length: Math.max(was.length, is.length) }, (_, i) => [
     i,
@@ -996,12 +1033,13 @@ const SPACE = 64;
 export function explainsResize({ before, after }, edits, edited) {
   const inner = edits.filter((e) => encloses(after.rect, e.is));
   if (inner.length === 0) return false;
-  if (inner.some((e) => e.type === "moved")) return true;
   if (inner.some((e) => e.type !== "text")) {
-    const height = (type, e) =>
-      (type === "removed" ? 0 : e.is.height) -
-      (type === "added" ? 0 : e.was.height);
-    const account = inner.reduce((sum, e) => sum + height(e.type, e), 0);
+    // WHY: the room allowed below would hide the part's own new padding.
+    if (before.style !== after.style) return false;
+    const account = inner.reduce(
+      (sum, e) => sum + e.is.height - (e.type === "added" ? 0 : e.was.height),
+      0,
+    );
     const growth = after.rect.height - before.rect.height;
     // WHY a range: cards added side by side grow a row by one card, not three.
     return (
@@ -1365,6 +1403,8 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
     let loaded = 0;
     let lastError = null;
     const failed = new Set();
+    // WHY apart: a markup picture that failed says nothing about the style check.
+    const styleFailed = new Set();
     const note = (route, viewport, error) => {
       lastError = error;
       failed.add(`${route} (${viewport.name})`);
@@ -1410,7 +1450,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
             found.styleChanged
               .get(route)
               .causes.every((c) => /^(markup|hidden content):/.test(c)),
-            found.styleChanged.get(route).causes.filter((c) => c[0] === "/"),
+            found.styleChanged.get(route).swapped,
           );
           for (const label of seen.faint) faint.add(`${label} on ${route}`);
           const { restyled } = seen;
@@ -1421,6 +1461,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
           }
         } catch (error) {
           note(route, viewport, error);
+          styleFailed.add(`${route} (${viewport.name})`);
         }
       });
       for (const route of stylePages) {
@@ -1451,14 +1492,15 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
     const style = groupStyleSightings(sightings)
       .map((items) => {
         const [{ route, label }] = items;
-        const side = (data, found, row, name, parts, areas) => {
+        const side = (data, found, row, name, parts, areas, seen) => {
           if (!found) {
             return { png: null, from: 0, to: 0, outlines: [], label: name };
           }
           // Each side is centred on its own element when both were located.
           const rects = paintedRects(parts);
-          const seen = parts[0]?.firstRow;
-          let y = areas[0] ? areas[0].y : found.rect.y + row;
+          // WHY the block's own differing row otherwise: a change far down a
+          // tall part was framed on the part's top.
+          let y = Math.max(areas[0]?.y ?? 0, found.rect.y + row);
           // A shadow may reach past the block.
           const top = Math.min(found.rect.y, ...areas.map((r) => r.y));
           const bottom = Math.max(
@@ -1467,9 +1509,8 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
           );
           const box = { ...found.rect, y: top, height: bottom - top };
           // WHY held back from the end: a short block is shown whole.
-          if (seen !== undefined) {
-            y = Math.max(top, Math.min(areas[0].y + seen, bottom - 600));
-          }
+          if (seen !== undefined) y = areas[0].y + seen;
+          if (areas[0]) y = Math.max(top, Math.min(y, bottom - 600));
           const at = { ...found.rect, y, height: 600 };
           const crop = cropRegion(box, [at], Number.MAX_SAFE_INTEGER);
           return {
@@ -1498,6 +1539,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
               "BEFORE",
               parts.map((p) => p.before),
               parts.map((p) => paintArea(p)[0]),
+              parts[0]?.firstRow,
             ),
             side(
               now,
@@ -1506,6 +1548,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
               "AFTER",
               parts.map((p) => p.after),
               parts.map((p) => paintArea(p)[1]),
+              parts[0]?.firstRow,
             ),
           ];
         }
@@ -1652,7 +1695,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
       checked: found.checked,
       hidden: found.hidden + trackingOnly.size,
       styleChecked: stylePages.filter((route) =>
-        VIEWPORTS.every(({ name }) => !failed.has(`${route} (${name})`)),
+        VIEWPORTS.every(({ name }) => !styleFailed.has(`${route} (${name})`)),
       ).length,
       styleTotal: found.styleChanged.size,
       more: candidates.length - examined,

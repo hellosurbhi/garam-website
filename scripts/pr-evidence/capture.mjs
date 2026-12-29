@@ -234,7 +234,7 @@ async function measureBlocks(page, whole) {
               : [which, content, ...values(computed)];
           });
           return [...values(getComputedStyle(el)), ...pseudo]
-            .join("|")
+            .join("\\n")
             .split(location.origin).join("")
             .replace(/\\.[A-Za-z0-9_-]{8}\\.(?=[a-z0-9]+["')])/g, ".");
         };
@@ -263,6 +263,12 @@ async function measureBlocks(page, whole) {
           rect: rect(el),
           extra: el.hasAttribute("data-pr-extra"),
           fixed: getComputedStyle(el).position === "fixed",
+          // The written offsets of a box out of the flow; "auto" stays "auto".
+          insets: /^(absolute|fixed)$/.test(getComputedStyle(el).position)
+            ? ["top", "right", "bottom", "left", "margin-top", "margin-right", "margin-bottom", "margin-left"]
+                .map((name) => el.computedStyleMap().get(name)?.toString())
+                .join(" ")
+            : undefined,
           lines: lines(el),
           // An element hidden by a script still holds its place in the paths.
           children: [...el.children]
@@ -537,10 +543,12 @@ export function differingPixels(left, rights, width, height, covered, size) {
     }
     return length;
   };
-  const thickened = [
+  // WHY only where both blocks start at the same fraction of a pixel: otherwise
+  // the browser rounds plain padding to one row more or less.
+  const thickened = (size.aligned === false ? [] : [
     [0, 1],
     [height - 1, -1],
-  ].flatMap(([from, step]) => {
+  ]).flatMap(([from, step]) => {
     const [a, b] = [run(left, from, step), run(rights[0], from, step)];
     const alike =
       gap(left, from * width * 4, rights[0], from * width * 4) <= 24;
@@ -572,7 +580,12 @@ export function differingPixels(left, rights, width, height, covered, size) {
   }
   for (const row of thickened) {
     const counted = rim.includes(row);
-    count(row, (col) => !covered(row, col) && !(counted && lost(row, col)));
+    // Only pixels that do differ, and not those the rim already counted.
+    count(
+      row,
+      (col) =>
+        differs(rights[0], row, col) && !(counted && lost(row, col)),
+    );
   }
   for (let start = 2; start < height - 2; start += strip) {
     const end = Math.min(start + strip, height - 2);
@@ -640,6 +653,10 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
         const at = (ctx, r, dy) =>
           ctx.getImageData(Math.round(r.x), Math.round(r.y) + dy, width, height)
             .data;
+        const part = (n) => n - Math.floor(n);
+        const aligned = ["y", "height"].every(
+          (key) => Math.abs(part(before[key]) - part(after[key])) < 0.01,
+        );
         const covered = (row, col) => {
           const pageX = Math.round(after.x) + col;
           const pageY = Math.round(after.y) + row;
@@ -658,7 +675,7 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
             width,
             height,
             covered,
-            size,
+            { ...size, aligned },
           );
         // A line across half the block is a divider or border, not noise.
         const noise = exact

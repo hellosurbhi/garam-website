@@ -11,6 +11,7 @@ fixed entries, [x] checkboxes or "Status: Fixed" records to this file. -->
 
 ## Open
 
+- [ ] MEDIUM: Contestant Funnel counts unfinished drafts as applications | Why: `save-application.ts` sets `submittedAt` when a draft is created and `ContestantFunnel.tsx` counts every record in the window as Applied, while `src/pages/api/analytics.ts` already excludes Draft, so the two admin views disagree | Files: src/components/admin/ContestantFunnel.tsx, src/components/admin/ContestantFunnel.test.tsx | Plan: exclude status Draft from the Applied count and from every breakdown derived from it, reusing one shared predicate if analytics.ts can share it | Verify: a test with one Draft and one New record in the window shows Applied 1
 - [ ] LOW: ESLint scans generated smoke build artifacts | Files: eslint.config.js, scripts/build-smoke-fixture.mjs
       Evidence: `eslint.config.js` excludes `dist` and `.astro` but not `.smoke-dist`. Running lint while `scripts/build-smoke-fixture.mjs` rebuilt that directory failed with ENOENT for a generated asset.
       Execution: the automated fixer denies config files. The overnight lane must prepare the exact patch and verification plan, then route implementation to a normal reviewed session worktree. Do not modify the build script as a workaround or mark this fixed after planning alone.

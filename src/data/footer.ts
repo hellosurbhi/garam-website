@@ -22,11 +22,10 @@ function buildFooterShowLinks(): FooterLink[] {
   // show) could outrank cities with real, ticketed upcoming shows. Partitioning
   // confirmed-vs-TBA via the same getUpcomingDated() util the tickets page uses
   // keeps the two pages consistent and guarantees confirmed shows always rank first.
-  const today = new Date().toISOString().slice(0, 10);
   const seen = new Set<string>();
   const slugs: string[] = [];
 
-  for (const e of getUpcomingDated(allEvents, today)) {
+  for (const e of getUpcomingDated(allEvents)) {
     if (!e.citySlug || seen.has(e.citySlug)) continue;
     seen.add(e.citySlug);
     slugs.push(e.citySlug);

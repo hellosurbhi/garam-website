@@ -9,8 +9,8 @@
 // this restriction no longer applies.
 import type { PerformerId } from "./lineup";
 import { DEFAULT_LINEUP } from "./lineup";
-
-const TODAY_ISO = new Date().toISOString().slice(0, 10);
+import { showDay } from "../utils/eventZone";
+import type { DayClock } from "../utils/eventZone";
 
 export interface EventVenue {
   name: string;
@@ -829,6 +829,29 @@ export const events: EventEntry[] = [
     note: "Added Dec 1 2026; ticket link added Dec 14 2026, start moved from 7 PM to 7:30 PM",
   },
   {
+    date: "Jan 17",
+    city: "Philadelphia",
+    state: "Pennsylvania",
+    stateAbbr: "PA",
+    citySlug: "philadelphia",
+    // WHY: slug keeps the original date so links already shared for Jan 31
+    // still resolve after the move.
+    slug: buildEventSlug("philadelphia", "2027-01-31"),
+    description:
+      "Garam Masala Dating returns to Next In Line Comedy in Philadelphia for a BYOB Sunday evening with two real singles meeting for the first time on stage and an audience that decides how it ends.",
+    lineup: DEFAULT_LINEUP,
+    ticketSource: "their-eventbrite",
+    url: "https://www.eventbrite.com/e/garam-masala-1-desi-dating-show-byob-tickets-2006131708945",
+    isoDate: "2027-01-17",
+    startTime: "18:30",
+    endTime: "20:00",
+    venue: VENUE_NEXT_IN_LINE,
+    price: "15",
+    eventbriteId: "2006131708945",
+    previousDate: "2027-01-31",
+    note: "Moved from Jan 31",
+  },
+  {
     date: "Jan 29",
     city: "Manhattan",
     state: "New York",
@@ -846,25 +869,6 @@ export const events: EventEntry[] = [
     venue: VENUE_CITY_WINERY_NYC,
     price: "15",
     note: "Added Dec 1 2026 with venue and time confirmed; ticket link to come",
-  },
-  {
-    date: "Jan 31",
-    city: "Philadelphia",
-    state: "Pennsylvania",
-    stateAbbr: "PA",
-    citySlug: "philadelphia",
-    slug: buildEventSlug("philadelphia", "2027-01-31"),
-    description:
-      "Garam Masala Dating returns to Next In Line Comedy in Philadelphia to close out January. A BYOB Sunday evening, two real singles meeting for the first time on stage and an audience that decides how it ends.",
-    lineup: DEFAULT_LINEUP,
-    ticketSource: "their-eventbrite",
-    url: "https://www.eventbrite.com/e/garam-masala-1-desi-dating-show-byob-tickets-2006131708945",
-    isoDate: "2027-01-31",
-    startTime: "18:30",
-    endTime: "20:00",
-    venue: VENUE_NEXT_IN_LINE,
-    price: "15",
-    eventbriteId: "2006131708945",
   },
   {
     date: "Apr 3",
@@ -951,7 +955,7 @@ export function isDisplayable(
 export function computeAllEvents(
   eventList: EventEntry[],
   tbaList: EventEntry[],
-  todayISO: string,
+  clock?: DayClock,
 ): EventEntry[] {
   return [
     ...eventList,
@@ -962,7 +966,7 @@ export function computeAllEvents(
             e.citySlug === tba.citySlug &&
             e.status !== "canceled" &&
             e.isoDate &&
-            e.isoDate >= todayISO,
+            e.isoDate >= showDay(e, clock),
         ),
     ),
   ];
@@ -972,7 +976,6 @@ export function computeAllEvents(
 export const allEvents: EventEntry[] = computeAllEvents(
   events,
   comingSoonEvents,
-  TODAY_ISO,
 );
 
 /**

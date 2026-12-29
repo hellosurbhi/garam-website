@@ -16,7 +16,7 @@ import { getPostBySlug } from "@/data/journal";
 import { isPublished } from "@/utils/date";
 import { SOCIAL_URLS } from "@/data/socials";
 import CityEventTicketEmbed from "@/components/cities/CityEventTicketEmbed.astro";
-import { buildTicketUrl } from "@/utils/eventUrl";
+import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
 import { EVENTS, CITY_FOLLOW } from "@/data/copy";
 
@@ -271,7 +271,7 @@ function renderCityText(text: string, href: string): string {
         {cityEvents.map((event) => {
           const isSoldOut = event.soldOut ?? false;
           const evLocation = formatEventLocation(event);
-          const evTicketUrl = buildTicketUrl(event.url, "cities", city.slug);
+          const evTicketUrl = buildTicketUrl(event);
           const evTitle = `Garam Masala Dating - ${evLocation} - ${event.date}`;
           const evCtaText = isSoldOut
             ? "Sold Out"
@@ -285,6 +285,7 @@ function renderCityText(text: string, href: string): string {
               rel="noopener noreferrer"
               class={`city-cta city-cta--primary${isSoldOut ? " city-cta--soldout" : ""}`}
               data-go-ticket={isSoldOut ? undefined : true}
+              data-no-utm-forward={utmOptOut(event)}
               data-ph-capture="ticket_click"
               data-ph-cta="city_event_ticket"
               data-ph-section="cities"

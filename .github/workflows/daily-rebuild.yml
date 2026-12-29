@@ -17,7 +17,10 @@ name: Daily Rebuild
 
 on:
   schedule:
-    - cron: "0 6 * * *" # 6:00 AM UTC daily (2:00 AM ET)
+    # WHY 09:00 and not earlier: a show counts as past only once its own local
+    # date has ended, so the rebuild has to run after midnight Pacific too
+    # (1 AM PST / 2 AM PDT) or a West Coast show stays listed an extra day.
+    - cron: "0 9 * * *"
   workflow_dispatch: {} # Allow manual trigger
 
 permissions: {}

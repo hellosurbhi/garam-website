@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { isEventDatePast } from "@/utils/eventDate";
 import { X, Trash2, ArchiveRestore, Send } from "lucide-react";
 import {
   collection,
@@ -91,8 +92,6 @@ const EVENT_LABELS: Record<string, string> = {
   participated: "Marked participated",
 };
 
-const TODAY_ISO = new Date().toISOString().slice(0, 10);
-
 function castEventKey(e: (typeof events)[number]): string {
   return `${e.isoDate ?? ""}__${e.citySlug ?? e.city}`;
 }
@@ -131,7 +130,7 @@ export default function ApplicantModal({
     // Admin deliberately sees hidden shows; only canceled ones are unpickable.
     () =>
       events.filter(
-        (e) => e.status !== "canceled" && e.isoDate && e.isoDate >= TODAY_ISO,
+        (e) => e.status !== "canceled" && e.isoDate && !isEventDatePast(e),
       ),
     [],
   );

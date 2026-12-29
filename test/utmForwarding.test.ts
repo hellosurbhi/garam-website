@@ -33,12 +33,7 @@ describe("UTM forwarding", () => {
       utmCampaign: "bio",
       utmContent: "story",
     };
-    const result = applyUtmsToUrl("https://eventbrite.com/e/1", stored, {
-      utmSource: "garamsite",
-      utmMedium: "web",
-      utmCampaign: "tickets",
-      utmContent: "listing",
-    });
+    const result = applyUtmsToUrl("https://eventbrite.com/e/1", stored);
     const url = new URL(result);
     expect(url.searchParams.get("utm_source")).toBe("ig");
     expect(url.searchParams.get("utm_medium")).toBe("social");
@@ -46,39 +41,21 @@ describe("UTM forwarding", () => {
     expect(url.searchParams.get("utm_content")).toBe("story");
   });
 
-  it("applyUtmsToUrl falls back to defaults when visitor UTMs are missing", () => {
-    const result = applyUtmsToUrl(
+  it("applyUtmsToUrl adds nothing when the visitor arrived without UTMs", () => {
+    expect(applyUtmsToUrl("https://eventbrite.com/e/1", {})).toBe(
       "https://eventbrite.com/e/1",
-      {},
-      {
-        utmSource: "garamsite",
-        utmMedium: "web",
-        utmCampaign: "tickets",
-        utmContent: "listing",
-      },
     );
-    const url = new URL(result);
-    expect(url.searchParams.get("utm_source")).toBe("garamsite");
-    expect(url.searchParams.get("utm_medium")).toBe("web");
-    expect(url.searchParams.get("utm_campaign")).toBe("tickets");
-    expect(url.searchParams.get("utm_content")).toBe("listing");
   });
 
   it("applyUtmsToUrl preserves existing UTMs on the base URL (no clobber)", () => {
     const result = applyUtmsToUrl(
       "https://eventbrite.com/e/1?utm_source=preserved",
-      {},
-      {
-        utmSource: "garamsite",
-        utmMedium: "web",
-        utmCampaign: "tickets",
-        utmContent: "listing",
-      },
+      { utmSource: "ig", utmMedium: "social" },
     );
     const url = new URL(result);
     expect(url.searchParams.get("utm_source")).toBe("preserved");
-    // Other params are filled in from defaults since base only has source
-    expect(url.searchParams.get("utm_medium")).toBe("web");
+    // Params the base url lacks are still filled from the visitor
+    expect(url.searchParams.get("utm_medium")).toBe("social");
   });
 
   it("applyUtmsToUrl also sets utm_term when provided in stored UTMs", () => {
@@ -88,12 +65,7 @@ describe("UTM forwarding", () => {
       utmCampaign: "bio",
       utmTerm: "desi",
     };
-    const result = applyUtmsToUrl("https://eventbrite.com/e/1", stored, {
-      utmSource: "garamsite",
-      utmMedium: "web",
-      utmCampaign: "tickets",
-      utmContent: "listing",
-    });
+    const result = applyUtmsToUrl("https://eventbrite.com/e/1", stored);
     const url = new URL(result);
     expect(url.searchParams.get("utm_term")).toBe("desi");
   });

@@ -3,6 +3,12 @@
 ## fix(analytics): a harmless browser notice no longer counts as a site error (2026-12-28)
 
 - "ResizeObserver loop" notices are now recorded as `third_party_error` and dropped from PostHog Error Tracking. Over the last 30 days they made up 6,228 `client_error` events, all on the home page, and the sessions sending them looked automated (no clicks, identical browser and screen size).
+## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
+
+- A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.
+- The share button on ticket cards sends our `/api/go/<show>` link, not the vendor link.
+- Partner, City Winery and other-platform links go out exactly as stored. Our own Eventbrite shows carry one `aff=garamsite` label plus any UTMs the visitor arrived with.
+- Philadelphia moved from Jan 31 to Sun, Jan 17 2027, 6:30 PM.
 
 ## fix(llms): both llms files list every city by live status, not by file (2026-12-25)
 

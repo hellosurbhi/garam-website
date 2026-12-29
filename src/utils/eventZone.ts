@@ -8,6 +8,30 @@ export function getEventZone(e: Pick<EventEntry, "timezone">): string {
   return e.timezone ?? DEFAULT_EVENT_ZONE;
 }
 
+/** A moment (read in each show's zone) or a fixed YYYY-MM-DD day. */
+export type DayClock = Date | string;
+
+/**
+ * The calendar day (YYYY-MM-DD) to compare a show's isoDate against.
+ *
+ * WHY: never `new Date().toISOString()`. That is the UTC day, which rolls over
+ * at 4 PM Pacific and 7 PM Eastern, so on show day the site called the show
+ * over and /api/go sent ticket buyers back to /tickets (San Francisco,
+ * Dec 26 2026). Every "has this show passed" check must go through here.
+ */
+export function showDay(
+  e: Pick<EventEntry, "timezone">,
+  clock: DayClock = new Date(),
+): string {
+  if (typeof clock === "string") return clock;
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: getEventZone(e),
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(clock);
+}
+
 /** ISO 4217 currency of a show's ticket price: the event's own, else USD. */
 export function getEventCurrency(e: Pick<EventEntry, "priceCurrency">): string {
   return e.priceCurrency ?? "USD";

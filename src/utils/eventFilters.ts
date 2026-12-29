@@ -1,16 +1,18 @@
 import { isDisplayable } from "@/data/events";
 import type { EventEntry } from "@/data/events";
+import { showDay } from "@/utils/eventZone";
+import type { DayClock } from "@/utils/eventZone";
 
-export function isDatedUpcoming(e: EventEntry, todayISO: string): boolean {
-  return isDisplayable(e) && !!e.isoDate && e.isoDate >= todayISO;
+export function isDatedUpcoming(e: EventEntry, clock?: DayClock): boolean {
+  return isDisplayable(e) && !!e.isoDate && e.isoDate >= showDay(e, clock);
 }
 
 export function getUpcomingDated(
   events: EventEntry[],
-  todayISO: string,
+  clock?: DayClock,
 ): EventEntry[] {
   return events
-    .filter((e) => isDatedUpcoming(e, todayISO))
+    .filter((e) => isDatedUpcoming(e, clock))
     .sort((a, b) => a.isoDate!.localeCompare(b.isoDate!));
 }
 
@@ -30,10 +32,9 @@ export function hasPurchasableTickets(
 /** Shows with an open checkout. Used where only a buy action makes sense (hero CTAs). */
 export function getPurchasableUpcoming(
   events: EventEntry[],
-  todayISO: string,
   now = new Date(),
 ): EventEntry[] {
-  return getUpcomingDated(events, todayISO).filter((event) =>
+  return getUpcomingDated(events, now).filter((event) =>
     hasPurchasableTickets(event, now),
   );
 }
@@ -49,10 +50,9 @@ export function getPurchasableUpcoming(
  */
 export function getListedShows(
   events: EventEntry[],
-  todayISO: string,
   now = new Date(),
 ): EventEntry[] {
-  const dated = getUpcomingDated(events, todayISO);
+  const dated = getUpcomingDated(events, now);
   return [
     ...dated.filter((event) => hasPurchasableTickets(event, now)),
     ...dated.filter((event) => !hasPurchasableTickets(event, now)),

@@ -11,6 +11,7 @@ fixed entries, [x] checkboxes or "Status: Fixed" records to this file. -->
 
 ## Open
 
+- [ ] HIGH: Boston city page still advertises a past August 13 show at Elephant and Castle | Why: the page body and FAQs contradict the live Jan 16 City Winery Boston listing above them, and no dates belong in city copy | Files: src/data/cities/us-northeast.ts | Plan: rewrite only the dated and venue sentences so dates and venue come from events.ts or are not stated, keeping every section and its length | Verify: grep the Boston entry for "August 13" and "Elephant" and view /cities/boston
 - [ ] LOW: Home page email popup close button overlaps its heading on phones | Why: the X sits on top of the "?" in "Want Cheaper Tickets?" at iPhone width | Files: src/pages/index.astro | Plan: reserve room for the close button beside .popup-title without changing colors or type | Verify: phone screenshot shows the heading and the X apart
 - [ ] LOW: ESLint scans generated smoke build artifacts | Files: eslint.config.js, scripts/build-smoke-fixture.mjs
       Evidence: `eslint.config.js` excludes `dist` and `.astro` but not `.smoke-dist`. Running lint while `scripts/build-smoke-fixture.mjs` rebuilt that directory failed with ENOENT for a generated asset.

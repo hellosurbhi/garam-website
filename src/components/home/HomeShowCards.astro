@@ -3,7 +3,7 @@ import { EVENTS } from "@/data/copy";
 import HomeShowCardContent from "./HomeShowCardContent.astro";
 import styles from "./HomeShowCards.module.css";
 import type { EventEntry } from "@/data/events";
-import { buildTicketUrl } from "@/utils/eventUrl";
+import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
 import { parseMonth, parseDay, formatOnSaleDate } from "@/utils/eventDate";
 import { buildTaglineMap } from "@/utils/eventTaglines";
 import { formatEventLocation } from "@/utils/eventCity";
@@ -96,11 +96,12 @@ const taglineMap = buildTaglineMap(events);
     </>
   ) : isLive ? (
     <a
-      href={isSoldOut ? buildTicketUrl(event.url, "home", "shows") : goHref}
+      href={isSoldOut ? buildTicketUrl(event) : goHref}
       target="_blank"
       rel="noopener noreferrer"
       class={`${styles["show-card"]} show-card show-card--live`}
       data-go-ticket={isSoldOut ? undefined : true}
+      data-no-utm-forward={utmOptOut(event)}
       data-event-slug={event.slug}
       data-event-vendor={vendorFromUrl(event.url)}
       data-cta-position="shows"

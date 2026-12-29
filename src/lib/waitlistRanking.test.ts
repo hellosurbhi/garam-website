@@ -212,7 +212,7 @@ describe("five-market presentation", () => {
         status: "canceled",
       }),
     ];
-    expect(getPurchasableUpcoming(inventory, today, now)).toEqual([]);
+    expect(getPurchasableUpcoming(inventory, now)).toEqual([]);
     expect(
       getUpcomingDated(inventory, today).map((event) => event.citySlug),
     ).toEqual(["chicago", "austin", "houston"]);

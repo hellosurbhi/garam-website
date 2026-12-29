@@ -1,7 +1,8 @@
 import { expect, type Page, type APIRequestContext } from "@playwright/test";
 import type { EventEntry } from "../../src/data/events";
 import { getPurchasableUpcoming } from "../../src/utils/eventFilters";
-import { applyUtmsToUrl } from "../../src/utils/utmForwarding";
+import { showDay } from "../../src/utils/eventZone";
+import { buildTicketUrl } from "../../src/utils/eventUrl";
 
 interface CheckoutLink {
   path: string;
@@ -37,10 +38,7 @@ export async function checkTicketListings(
   events: EventEntry[],
   now = new Date(),
 ) {
-  const available = getPurchasableUpcoming(
-    events,
-    now.toISOString().slice(0, 10),
-  ).filter(
+  const available = getPurchasableUpcoming(events, now).filter(
     (event) =>
       event.url &&
       event.url !== "#" &&
@@ -48,7 +46,7 @@ export async function checkTicketListings(
       (!event.onSaleAt || Date.parse(event.onSaleAt) <= now.getTime()),
   );
   const past = events.filter(
-    (event) => event.isoDate && event.isoDate < now.toISOString().slice(0, 10),
+    (event) => event.isoDate && event.isoDate < showDay(event, now),
   );
   if (!available.length) {
     // Static cards can outlive their show between deployments. Their runtime
@@ -91,16 +89,7 @@ export async function checkTicketListings(
     });
     expect(response.status(), event.slug).toBe(302);
     expect(response.headers().location, event.slug).toBe(
-      applyUtmsToUrl(
-        event.url!,
-        {},
-        {
-          utmSource: "garamsite",
-          utmMedium: "web",
-          utmCampaign: event.citySlug ?? "event",
-          utmContent: event.slug,
-        },
-      ),
+      buildTicketUrl(event, {}),
     );
   }
 }

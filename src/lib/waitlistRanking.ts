@@ -7,6 +7,7 @@ import {
   WAITLIST_MARKET_LIMIT,
 } from "@/data/waitlistMarkets";
 import { getUpcomingDated } from "@/utils/eventFilters";
+import type { DayClock } from "@/utils/eventZone";
 import { DEFAULT_LINEUP } from "@/data/lineup";
 
 export interface CityWaitlistCount {
@@ -124,10 +125,10 @@ export function rankWaitlistCities(
 export function selectWaitlistCards(
   counts: CityWaitlistCount[],
   events: EventEntry[],
-  todayISO = new Date().toISOString().slice(0, 10),
+  clock?: DayClock,
 ): EventEntry[] {
   const scheduled = new Set(
-    getUpcomingDated(events, todayISO).map((event) =>
+    getUpcomingDated(events, clock).map((event) =>
       resolveWaitlistMarket(event.citySlug ?? "", event.city),
     ),
   );

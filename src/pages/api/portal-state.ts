@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { fsGet } from "@/lib/firestoreRest";
 import { verifyPortalToken } from "@/lib/portalToken";
 import { events } from "@/data/events";
-import { isEventPast } from "@/utils/eventDate";
+import { isEventDatePast } from "@/utils/eventDate";
 import { enforceRateLimit, RATE_LIMITS } from "@/lib/rateLimit";
 
 export const prerender = false;
@@ -68,7 +68,7 @@ export const GET: APIRoute = async ({ request }) => {
     if (!event || !event.isoDate) {
       return json({ state: "error", message: "Invalid show link." }, 404);
     }
-    if (isEventPast(event.date)) {
+    if (isEventDatePast(event)) {
       return json({
         state: "error",
         message: "This show has already passed.",

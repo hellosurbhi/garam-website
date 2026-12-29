@@ -7,23 +7,7 @@ import { events, isDisplayable } from "../data/events";
 import type { EventEntry } from "../data/events";
 import type { CityData } from "../data/cities/types";
 import { formatOnSaleDate } from "./eventDate";
-import { getEventZone } from "./eventZone";
-
-/**
- * "Today" as the show's own calendar day. A San Francisco show on Dec 26 is
- * still upcoming at 5 PM Pacific even though that is already Dec 27 in UTC,
- * so the cutoff is read in the show's zone, never the build server's.
- * `today` (YYYY-MM-DD) overrides it for tests.
- */
-function dayFor(e: EventEntry, today?: string): string {
-  if (today) return today;
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: getEventZone(e),
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-}
+import { showDay } from "./eventZone";
 
 /**
  * An event is "upcoming" for a city when it is displayable (not hidden, not
@@ -37,7 +21,7 @@ export function isUpcomingEvent(e: EventEntry, today?: string): boolean {
   return (
     isDisplayable(e) &&
     !!e.isoDate &&
-    e.isoDate >= dayFor(e, today) &&
+    e.isoDate >= showDay(e, today) &&
     e.url !== "#" &&
     e.url !== "" &&
     !!e.citySlug
@@ -72,12 +56,12 @@ export function citySlugsWithUpcomingEvents(
 
 /** Announced = displayable and dated today or later; ticket URL not required. */
 export function isAnnouncedEvent(e: EventEntry, today?: string): boolean {
-  return isDisplayable(e) && !!e.isoDate && e.isoDate >= dayFor(e, today);
+  return isDisplayable(e) && !!e.isoDate && e.isoDate >= showDay(e, today);
 }
 
 /** Exact complement of isAnnouncedEvent among dated displayable events. */
 export function isPastEvent(e: EventEntry, today?: string): boolean {
-  return isDisplayable(e) && !!e.isoDate && e.isoDate < dayFor(e, today);
+  return isDisplayable(e) && !!e.isoDate && e.isoDate < showDay(e, today);
 }
 
 /** A city is live when events.ts holds an upcoming ticketed show for it. */

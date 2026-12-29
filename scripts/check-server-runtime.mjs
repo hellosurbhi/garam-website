@@ -130,7 +130,14 @@ if (process.argv[2] === "--worker") {
     const destination = new URL(response.headers.get("location"));
     assert.equal(destination.protocol, "https:");
     assert.notEqual(destination.hostname, "garammasaladating.com");
-    assert.equal(destination.searchParams.get("utm_source"), "runtime-smoke");
+    // Only our own Eventbrite shows (marked with aff=garamsite) carry the
+    // visitor's labels; partner links go out exactly as stored.
+    const own = destination.searchParams.get("aff") === "garamsite";
+    assert.equal(
+      destination.searchParams.get("utm_source") === "runtime-smoke",
+      own,
+      `Unexpected labels on ${href}`,
+    );
   }
 
   const lead = await request("/api/capture-lead", {

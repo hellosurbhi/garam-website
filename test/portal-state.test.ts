@@ -3,16 +3,18 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const mocks = vi.hoisted(() => {
   const fsGet = vi.fn();
   const verifyPortalToken = vi.fn();
-  const isEventPast = vi.fn();
+  const isEventDatePast = vi.fn();
 
-  return { fsGet, verifyPortalToken, isEventPast };
+  return { fsGet, verifyPortalToken, isEventDatePast };
 });
 
 vi.mock("@/lib/firestoreRest", () => ({ fsGet: mocks.fsGet }));
 vi.mock("@/lib/portalToken", () => ({
   verifyPortalToken: mocks.verifyPortalToken,
 }));
-vi.mock("@/utils/eventDate", () => ({ isEventPast: mocks.isEventPast }));
+vi.mock("@/utils/eventDate", () => ({
+  isEventDatePast: mocks.isEventDatePast,
+}));
 vi.mock("@/data/events", () => ({
   events: [
     {
@@ -52,7 +54,7 @@ function makeRequestWithCookie(cookie: string): Request {
 describe("portal-state GET /api/portal-state", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.isEventPast.mockReturnValue(false);
+    mocks.isEventDatePast.mockReturnValue(false);
   });
 
   describe("show param", () => {
@@ -83,7 +85,7 @@ describe("portal-state GET /api/portal-state", () => {
     });
 
     it("returns error when show has already passed", async () => {
-      mocks.isEventPast.mockReturnValue(true);
+      mocks.isEventDatePast.mockReturnValue(true);
       const req = makeRequest("/api/portal-state?show=nyc-2099-12-31");
       const res = await GET({ request: req } as Parameters<typeof GET>[0]);
       const body = await res.json();

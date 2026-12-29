@@ -1,23 +1,11 @@
 import { getStoredUtms, type StoredUtms } from "@/lib/leadAttribution";
-
-export interface UtmDefaults {
-  utmSource: string;
-  utmMedium: string;
-  utmCampaign: string;
-  utmContent: string;
-}
+import { isTicketVendorUrl } from "@/lib/analyticsCapture";
 
 /**
- * Apply UTM params to `url`, forwarding `stored` visitor UTMs when present,
- * falling back to `defaults` when the visitor arrived without UTMs.
- *
- * Never overwrites params that are already set on the base URL.
+ * Add the visitor's stored UTMs to `url`. Never overwrites params already set
+ * on the base URL, and adds nothing the visitor did not arrive with.
  */
-export function applyUtmsToUrl(
-  url: string,
-  stored: StoredUtms,
-  defaults: UtmDefaults,
-): string {
+export function applyUtmsToUrl(url: string, stored: StoredUtms): string {
   try {
     const u = new URL(url);
     const setIfEmpty = (key: string, value: string | undefined): void => {
@@ -25,11 +13,11 @@ export function applyUtmsToUrl(
       if (u.searchParams.has(key) && u.searchParams.get(key) !== "") return;
       u.searchParams.set(key, value);
     };
-    setIfEmpty("utm_source", stored.utmSource ?? defaults.utmSource);
-    setIfEmpty("utm_medium", stored.utmMedium ?? defaults.utmMedium);
-    setIfEmpty("utm_campaign", stored.utmCampaign ?? defaults.utmCampaign);
-    setIfEmpty("utm_content", stored.utmContent ?? defaults.utmContent);
-    if (stored.utmTerm) setIfEmpty("utm_term", stored.utmTerm);
+    setIfEmpty("utm_source", stored.utmSource);
+    setIfEmpty("utm_medium", stored.utmMedium);
+    setIfEmpty("utm_campaign", stored.utmCampaign);
+    setIfEmpty("utm_content", stored.utmContent);
+    setIfEmpty("utm_term", stored.utmTerm);
     return u.toString();
   } catch {
     return url;
@@ -84,7 +72,14 @@ export function preserveUtmsOnInternalLinks(): void {
     try {
       const url = new URL(rawHref, window.location.origin);
       if (url.origin !== window.location.origin) return;
-      if (url.pathname.startsWith("/api/")) return;
+      // WHY /api/go is let through: it builds the checkout link from its query,
+      // so without this an ad or bio label is lost on our own shows. It drops
+      // them for partner shows.
+      if (
+        url.pathname.startsWith("/api/") &&
+        !url.pathname.startsWith("/api/go/")
+      )
+        return;
 
       anchor.href = applyStoredUtmsToUrl(url.toString(), stored);
     } catch {
@@ -107,5 +102,16 @@ export function forceStoredUtmsToUrl(url: string, stored: StoredUtms): string {
     return u.toString();
   } catch {
     return url;
+  }
+}
+
+/** Label an outbound ticket-vendor anchor unless it opted out (partner show). */
+export function forwardUtmsToVendorAnchor(
+  anchor: HTMLAnchorElement,
+  stored: StoredUtms,
+): void {
+  if (anchor.dataset.noUtmForward === "true") return;
+  if (isTicketVendorUrl(anchor.href)) {
+    anchor.href = forceStoredUtmsToUrl(anchor.href, stored);
   }
 }

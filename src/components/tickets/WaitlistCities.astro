@@ -7,16 +7,15 @@ import { selectWaitlistCards } from "@/lib/waitlistRanking";
 import TicketCard from "./TicketCard.astro";
 
 interface Props {
-  todayISO: string;
   scheduledCount: number;
   sourcePage?: "tickets" | "home";
 }
-const { todayISO, scheduledCount, sourcePage = "tickets" } = Astro.props;
+const { scheduledCount, sourcePage = "tickets" } = Astro.props;
 let cards: ReturnType<typeof selectWaitlistCards> = [];
 try {
   // WHY: only cities with no scheduled show are ranked here. Dated shows are
   // listed by the page itself, so a show can never depend on signups to appear.
-  cards = selectWaitlistCards(await getWaitlistRanking(), allEvents, todayISO);
+  cards = selectWaitlistCards(await getWaitlistRanking(), allEvents);
   Astro.response.headers.set(
     "Cache-Control",
     "public, max-age=0, s-maxage=3600",

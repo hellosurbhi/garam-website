@@ -1,5 +1,12 @@
 # Changelog
 
+## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
+
+- A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.
+- The share button on ticket cards sends our `/api/go/<show>` link, not the vendor link.
+- Partner, City Winery and other-platform links go out exactly as stored. Our own Eventbrite shows carry one `aff=garamsite` label plus any UTMs the visitor arrived with.
+- Philadelphia moved from Jan 31 to Sun, Jan 17 2027, 6:30 PM.
+
 ## fix(llms): both llms files list every city by live status, not by file (2026-12-25)
 
 - `llms-full.txt` built its coming-soon section from `active.ts` only, so about 300 coming-soon cities (Canada, Europe, India, UK and others) were missing. Both llms files now call `partitionCitiesForLlms()` in `src/data/cities/index.ts`: a city is active when its stored status says so or `events.ts` holds an upcoming show, and every other city is coming soon. `llms-full.txt` now lists 307 city pages, none twice. `llms.txt` stays active-only.

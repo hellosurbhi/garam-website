@@ -1,5 +1,13 @@
 # Lessons
 
+## "Today" in UTC ends a US show while its doors are still opening
+
+**What went wrong**: On Dec 26 2026 the San Francisco ticket link reloaded the tickets page during show day. `/api/go` thought the show was over and redirected to `/tickets`.
+
+**Why**: Past/upcoming checks used `new Date().toISOString().slice(0, 10)`, the UTC day. `cityEvents.ts` had already been fixed with a per-show zone, but the other callers kept their own copy of the rule.
+
+**Rule**: Every "has this show passed" check goes through `showDay()` in `src/utils/eventZone.ts`. Never compare a show's `isoDate` to a UTC or server-local date, and test with a frozen clock on the evening of the show.
+
 ## A security override that forces a dependency past its declared range needs proof, not just a green build
 
 **What went wrong**: The Security audit step failed on six high advisories in `domutils` 3.x, so `package.json` got `overrides: { "domutils": "^4.1.2" }`. The only production consumer is `astro -> svgo 4.1.0 -> css-select 6.0.0`, and css-select 6 declares `domutils ^3.2.2`. The override runs it on a major it was never published against, and a passing build does not exercise svgo's selector path.

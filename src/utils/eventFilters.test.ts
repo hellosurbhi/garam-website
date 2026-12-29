@@ -22,7 +22,7 @@ describe("dated show listing", () => {
       onSaleAt: undefined,
     };
     expect(getUpcomingDated([noLink], today)).toEqual([noLink]);
-    expect(getPurchasableUpcoming([noLink], today, now)).toEqual([]);
+    expect(getPurchasableUpcoming([noLink], now)).toEqual([]);
   });
 
   it("does not hide a show by city name", () => {
@@ -62,7 +62,6 @@ describe("getListedShows ordering", () => {
         show("Manhattan", "2027-01-29", ""),
         show("Boston", "2027-01-16", link),
       ],
-      today,
       now,
     );
     expect(list.map((e) => e.city)).toEqual([
@@ -80,7 +79,6 @@ describe("getListedShows ordering", () => {
         show("D", "2027-03-10", link),
         show("C", "2027-03-01", link),
       ],
-      today,
       now,
     );
     expect(list.map((e) => e.city)).toEqual(["C", "D", "A", "B"]);
@@ -94,7 +92,6 @@ describe("getListedShows ordering", () => {
     };
     const list = getListedShows(
       [soldOut, presale, show("Open", "2027-01-20", link)],
-      today,
       now,
     );
     expect(list.map((e) => e.city)).toEqual(["Open", "Sold", "Presale"]);

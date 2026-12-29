@@ -1,6 +1,8 @@
 // WHY: relative, not "@/": cityEvents.ts imports this file and astro.config.mjs
 // imports cityEvents.ts, and Astro's config loader cannot resolve the alias.
 import { isDisplayable } from "../data/events";
+import { showDay } from "./eventZone";
+import type { DayClock } from "./eventZone";
 
 const MONTHS: Record<string, number> = {
   Jan: 0,
@@ -92,12 +94,17 @@ export function formatOnSaleDate(iso: string, timezone?: string): string {
  * EVENTS-HISTORY.md).
  */
 export function isUpcomingByIso(
-  event: { isoDate?: string; hidden?: boolean; status?: "canceled" },
-  today: string = new Date().toISOString().slice(0, 10),
+  event: {
+    isoDate?: string;
+    hidden?: boolean;
+    status?: "canceled";
+    timezone?: string;
+  },
+  clock?: DayClock,
 ): boolean {
   if (!isDisplayable(event)) return false;
   if (!event.isoDate) return true;
-  return event.isoDate >= today;
+  return event.isoDate >= showDay(event, clock);
 }
 
 /**
@@ -111,10 +118,10 @@ export function isUpcomingByIso(
  * only the fallback for TBA/yearless entries that have no isoDate at all.
  */
 export function isEventDatePast(
-  event: { isoDate?: string; date: string },
-  today: string = new Date().toISOString().slice(0, 10),
+  event: { isoDate?: string; date: string; timezone?: string },
+  clock?: DayClock,
 ): boolean {
-  if (event.isoDate) return event.isoDate < today;
+  if (event.isoDate) return event.isoDate < showDay(event, clock);
   return isEventPast(event.date);
 }
 

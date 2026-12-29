@@ -87,7 +87,7 @@ describe("/api/go/[slug] tracked redirect", () => {
     expect(res.status).toBe(302);
     const location = res.headers.get("Location")!;
     expect(location.startsWith(CHECKOUT_URL)).toBe(true);
-    expect(location).toContain("utm_source=garamsite");
+    expect(location).toBe(`${CHECKOUT_URL}?aff=garamsite`);
     expect(sendCapiEvent).toHaveBeenCalledTimes(1);
   });
 
@@ -109,6 +109,14 @@ describe("/api/go/[slug] tracked redirect", () => {
     expect(res.status).toBe(302);
     expect(res.headers.get("Location")).toBe("/tickets");
     expect(sendCapiEvent).not.toHaveBeenCalled();
+  });
+
+  it("redirects a partner show to its stored url with no labels", async () => {
+    vi.mocked(getEventBySlug).mockReturnValue(
+      makeEvent({ ticketSource: "their-eventbrite" }),
+    );
+    const res = await GET(makeContext("manhattan-2099-12-31?utm_source=ig"));
+    expect(res.headers.get("Location")).toBe(CHECKOUT_URL);
   });
 
   it("still redirects a rate-limited request, only suppressing CAPI", async () => {

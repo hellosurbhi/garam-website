@@ -16,6 +16,7 @@ import {
   takeTurns,
   templateFinder,
   restyledPart,
+  styleDigest,
 } from "./pr-evidence.mjs";
 import {
   alignLists,
@@ -30,7 +31,9 @@ import {
   assertLocalUrl,
   classifyStatus,
   cropRegion,
+  firstCluster,
   growCrop,
+  snapCrop,
   STYLE_PROPERTIES,
 } from "./pr-evidence/capture.mjs";
 import {
@@ -39,6 +42,7 @@ import {
   MAX_ENTRIES,
   REPORT_VERSION,
   buildEvidenceBlock,
+  buildFailureBlock,
   replaceEvidenceBlock,
   validateReport,
 } from "./pr-evidence/publish.mjs";
@@ -157,7 +161,7 @@ describe("one entry per change, not per page", () => {
       ),
     );
     expect(first).toMatchObject({ added: "", removed: "" });
-    expect(first.note).toBe("order changed around Boston");
+    expect(first.note).toBe("order changed");
   });
 
   it("reports an inserted section once without moving the ones after it", () => {
@@ -792,7 +796,7 @@ describe("third review round", () => {
     ]);
     expect(restyledPart(before, moved)).toBeNull();
     moved.children[1].style = "blue";
-    expect(restyledPart(before, moved)).toBe(moved.children[1]);
+    expect(restyledPart(before, moved).after).toBe(moved.children[1]);
   });
 
   it("reports one card inserted into a numbered list as one addition", () => {
@@ -870,7 +874,7 @@ describe("third review round", () => {
     expect(found.hidden).toBe(0);
   });
 
-  it("finds a restyled child under an element with a listed edit", () => {
+  it("reports a restyle once when the edited element already shows it", () => {
     const rect = { height: 10 };
     const child = (style) => ({
       tag: "H3",
@@ -887,7 +891,8 @@ describe("third review round", () => {
       children: [child(style)],
     });
     const [old, now] = [card("red"), card("blue")];
-    expect(restyledPart(old, now, new Set([now]))).toBe(now.children[0]);
+    expect(restyledPart(old, now, new Set([now]))).toBeNull();
+    expect(restyledPart(old, now).after).toBe(now.children[0]);
   });
 
   it("compares spacing between items", () => {
@@ -919,5 +924,121 @@ describe("third review round", () => {
     const first = replaceEvidenceBlock(example, block);
     expect(first).toBe(`${example}\n\n${block}\n`);
     expect(replaceEvidenceBlock(first, block)).toBe(first);
+  });
+});
+
+describe("fourth review round", () => {
+  const section = (body) => `<main><section>${body}</section><p>x</p></main>`;
+  const cards = (route, src) => [
+    route,
+    pageChanges(
+      doc(section("<h2>T</h2>")),
+      doc(section(`<h2>T</h2><img src="${src}" alt="Show photo">`)),
+    ),
+  ];
+
+  it("keeps two added pictures with the same description apart", () => {
+    const pages = new Map([
+      cards("/about", "/a.webp"),
+      cards("/sponsor", "/b.webp"),
+    ]);
+    expect(entriesFor(pages)).toHaveLength(2);
+  });
+
+  it("names no data attribute and keeps quiet about it beside real words", () => {
+    const data = { type: "attribute", name: "data-ph-event", path: "a" };
+    expect(describeWords([data]).note).toBe("behind the scenes change");
+    expect(
+      describeWords([data, { type: "attribute", name: "href" }]).note,
+    ).toBe("link changed");
+  });
+
+  it("shortens a very long class name", () => {
+    const html = (words) =>
+      `<main><div class="${"long".repeat(60)}"><p>${words}</p></div><p>x</p></main>`;
+    const [found] = pageChanges(doc(html("a")), doc(html("b")));
+    expect(found.label.length).toBeLessThan(60);
+  });
+
+  it.each([
+    ['<nav class="">N</nav>', '<nav class="accent">N</nav>', ["/"]],
+    ["<nav>N</nav>", "<nav>M</nav>", []],
+  ])("checks other blocks when %s becomes %s", async (was, now, routes) => {
+    const site = async (nav) => {
+      const dir = await tempDir();
+      await writeFile(
+        path.join(dir, "index.html"),
+        `<html><body>${nav}<main><section><h2>T</h2></section></main></body></html>`,
+      );
+      return dir;
+    };
+    const found = await compareBuilds(await site(was), await site(now));
+    expect([...found.styleChanged.keys()]).toEqual(routes);
+  });
+
+  it("matches repeated captions by their picture on the rendered page", () => {
+    const photo = (media, style = "a") => ({
+      tag: "FIGURE",
+      text: "Show",
+      media,
+      style,
+      rect: { height: 10 },
+      children: [],
+    });
+    const list = (children) => ({ ...photo("", "a"), text: "", children });
+    const before = list([photo("/1"), photo("/2")]);
+    const after = list([photo("/new"), photo("/1"), photo("/2", "sepia")]);
+    expect(restyledPart(before, after).after).toBe(after.children[2]);
+  });
+
+  it("tells two different restyles apart", () => {
+    const part = (to) => ({
+      before: { style: "red|10px" },
+      after: { style: `${to}|10px` },
+    });
+    expect(styleDigest(part("blue"))).not.toBe(styleDigest(part("green")));
+    expect(styleDigest(null)).toBe("");
+  });
+
+  it("pictures the first group of changes, not the page between them", () => {
+    const at = (y) => ({ y, height: 20 });
+    expect(firstCluster([at(3800), at(1010), at(1100)])).toEqual([
+      at(1010),
+      at(1100),
+    ]);
+  });
+
+  it("does not cut through a line of text", () => {
+    const line = (y) => ({ rect: { y, height: 30 }, children: [] });
+    const tree = { rect: { y: 0, height: 900 }, children: [line(90), line(390)] };
+    expect(snapCrop(tree, { from: 100, to: 400 })).toEqual({
+      from: 86,
+      to: 424,
+    });
+  });
+
+  it("says when the pictures could not be taken", () => {
+    const block = buildFailureBlock({
+      runUrl: "https://github.com/o/r/actions/runs/1",
+      sha: "abc1234def",
+    });
+    const next = replaceEvidenceBlock(
+      `Mine\n\n${BLOCK_START}\nold pictures\n${BLOCK_END}\n`,
+      block,
+    );
+    expect(next).toContain("screenshots failed");
+    expect(next).toContain("`abc1234`");
+    expect(next).not.toContain("old pictures");
+  });
+
+  it("publishes nothing that only has the name of a picture", async () => {
+    const dir = await tempDir();
+    await writeFile(path.join(dir, "0-phone.png"), "not a picture");
+    await expect(
+      validateReport(
+        report({ entries: [entry(0, { images: { phone: "0-phone.png" } })] }),
+        dir,
+      ),
+    ).rejects.toThrow(/image content/);
   });
 });

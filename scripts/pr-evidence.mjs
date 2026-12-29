@@ -25,6 +25,8 @@ import {
   compareBlocks,
   compose,
   cropRegion,
+  firstCluster,
+  snapCrop,
   growCrop,
   findBlock,
   MAX_HEIGHT,
@@ -36,6 +38,7 @@ import {
   MAX_IMAGES,
   REPORT_VERSION,
   buildEvidenceBlock,
+  buildFailureBlock,
   updatePrBody,
   validateReport,
 } from "./pr-evidence/publish.mjs";
@@ -346,6 +349,9 @@ export function groupStyleSightings(sightings) {
   return groups.map((g) => g.items);
 }
 
+const SELECTOR_INPUT =
+  /^(class|id|open|hidden|dir|lang|data-theme|data-state|data-variant|aria-current|aria-expanded|aria-selected)$/;
+
 /** Read both builds and sort every page into new, removed or changed. */
 export async function compareBuilds(beforeDir, afterDir) {
   const { JSDOM } = await import("jsdom");
@@ -392,6 +398,12 @@ export async function compareBuilds(beforeDir, afterDir) {
         overlays.add(words.slice(0, 80));
       }
     }
+    // WHY: a new class or id can restyle OTHER blocks through sibling or
+    // descendant selectors, which only the rendered page shows.
+    const selectorInput = blocks.some((b) =>
+      b.changes.some((c) => c.type === "attribute" && SELECTOR_INPUT.test(c.name)),
+    );
+    if (selectorInput) causes.push("class or id");
     if (causes.length > 0) {
       styleChanged.set(route, { causes, shape: after.fingerprint.shape });
     }
@@ -471,19 +483,21 @@ const sameSize = (a, b) =>
   Math.abs(a.width - b.width) <= 1 && Math.abs(a.height - b.height) <= 1;
 
 /**
- * The first element inside a block that is styled differently, or null. Listed
- * attribute edits are skipped. WHY computed styles and not pixels: the page
+ * The first element inside a block that is styled differently, on both sides, or
+ * null. WHY a listed element is skipped with everything inside it: its picture
+ * already shows what its own edit restyled, including inherited colours. WHY computed styles and not pixels: the page
  * background shows through sections, so content that only moved differs in
  * pixels everywhere.
  */
 export function restyledPart(old, now, listed = new Set()) {
-  if (!listed.has(now) && old.style !== now.style && now.rect.height > 0) {
-    return now;
+  if (listed.has(now)) return null;
+  if (old.style !== now.style && now.rect.height > 0) {
+    return { before: old, after: now };
   }
   for (const match of alignLists(
     old.children,
     now.children,
-    (node) => `${node.tag}\u0001${node.text}`,
+    (node) => `${node.tag}\u0001${node.text}\u0001${node.media ?? ""}`,
     (node) => node.tag,
   )) {
     if (match.before === null || match.after === null) continue;
@@ -495,6 +509,16 @@ export function restyledPart(old, now, listed = new Set()) {
     if (part) return part;
   }
   return null;
+}
+
+/** Which computed properties differ, so two different restyles stay apart. */
+export function styleDigest(part) {
+  if (!part) return "";
+  const now = part.after.style.split("|");
+  return part.before.style
+    .split("|")
+    .flatMap((value, i) => (value === now[i] ? [] : [`${i}:${value}>${now[i]}`]))
+    .join();
 }
 
 /**
@@ -538,7 +562,12 @@ async function restyledBlocks(canvas, before, after, markup) {
       );
       const part = restyledPart(old, block, listed);
       if (part) {
-        single.push({ block, old, row: part.rect.y - block.rect.y });
+        single.push({
+          block,
+          old,
+          part,
+          row: part.after.rect.y - block.rect.y,
+        });
       }
       continue;
     }
@@ -573,7 +602,8 @@ async function restyledBlocks(canvas, before, after, markup) {
   const differing = pairs
     .map((pair, i) => {
       const moved = !pair.known && displaced(olds, pair.old, news, pair.block);
-      return { ...pair, row: rows[i] ?? (moved ? 0 : null) };
+      const part = restyledPart(pair.old, pair.block);
+      return { ...pair, part, row: rows[i] ?? (moved ? 0 : null) };
     })
     .filter((pair) => pair.row !== null);
   return [...differing, ...single];
@@ -627,7 +657,15 @@ async function pictureChange(canvas, entry, before, after) {
     const own = shown.filter((l) => l.whole && l.outline);
     const whole = own.length > 0 ? own : shown.filter((l) => l.whole);
     const focus = bottom - top > MAX_HEIGHT && whole.length > 0 ? whole : shown;
-    const rects = focus.map((l) => l.rect);
+    // WHY the differing row for a tall element: its first 900 pixels may not
+    // hold the edited words at all.
+    const rects = firstCluster(
+      focus.map((l) => {
+        const tall = !l.whole && row !== null && l.rect.height > MAX_HEIGHT / 2;
+        const y = tall ? found.rect.y + row : null;
+        return tall && y >= l.rect.y ? { ...l.rect, y, height: 1 } : l.rect;
+      }),
+    );
     if (rects.length === 0 && row !== null) {
       rects.push({ y: found.rect.y + row, height: 1 });
     }
@@ -647,9 +685,12 @@ async function pictureChange(canvas, entry, before, after) {
   ];
   // WHY one height: a short side next to a tall one reads as missing content.
   const height = Math.max(...sides.map((s) => s.to - s.from));
-  for (const s of sides) {
+  for (const [i, s] of sides.entries()) {
     if (!s.png) continue;
-    Object.assign(s, growCrop(s, height, s.block));
+    Object.assign(
+      s,
+      snapCrop([old, now][i], growCrop(s, height, s.block)),
+    );
   }
   return sides;
 }
@@ -713,7 +754,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
         for (const [side, data] of Object.entries({ before, after })) {
           shots.set(`${side} ${viewport.name} ${route}`, Promise.resolve(data));
         }
-        for (const { block, old, row } of restyled) {
+        for (const { block, old, row, part } of restyled) {
           const target = block ?? old;
           sightings.push({
             key: `${target.key}#${target.ordinal}`,
@@ -726,6 +767,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
             old,
             block,
             row,
+            part,
           });
         }
       }
@@ -733,23 +775,24 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
     const style = groupStyleSightings(sightings)
       .map((items) => {
         const [{ route, label }] = items;
-        const side = (data, found, row, name) => {
+        const side = (data, found, row, name, part) => {
           if (!found) {
             return { png: null, from: 0, to: 0, outlines: [], label: name };
           }
           const at = { ...found.rect, y: found.rect.y + row, height: 600 };
+          const crop = cropRegion(found.rect, [at], Number.MAX_SAFE_INTEGER);
           return {
             png: data.png,
             label: name,
-            outlines: [],
-            ...cropRegion(found.rect, [at], Number.MAX_SAFE_INTEGER),
+            outlines: part ? [part.rect] : [],
+            ...snapCrop(found, crop),
           };
         };
         const sides = {};
         for (const item of items.filter((i) => i.route === route)) {
           sides[item.viewport] ??= [
-            side(item.before, item.old, item.row, "BEFORE"),
-            side(item.after, item.block, item.row, "AFTER"),
+            side(item.before, item.old, item.row, "BEFORE", item.part?.before),
+            side(item.after, item.block, item.row, "AFTER", item.part?.after),
           ];
         }
         return {
@@ -757,7 +800,17 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
           places: [label],
           routes: [...new Set(items.map((i) => i.route))].sort(),
           example: route,
-          variants: 1,
+          variants: Math.max(
+            1,
+            ...VIEWPORTS.map(
+              ({ name }) =>
+                new Set(
+                  items
+                    .filter((i) => i.viewport === name)
+                    .map((i) => styleDigest(i.part)),
+                ).size,
+            ),
+          ),
           sides,
           ...describeWords([]),
         };
@@ -958,6 +1011,18 @@ async function main(command) {
         process.stdout.write(`${file}\n`);
       }
     }
+    return;
+  }
+  if (command === "failed") {
+    await updatePrBody({
+      repo: requireEnv("REPO"),
+      pr: requireEnv("PR_NUMBER"),
+      token: requireEnv("GITHUB_TOKEN"),
+      block: buildFailureBlock({
+        runUrl: requireEnv("RUN_URL"),
+        sha: requireEnv("SHA"),
+      }),
+    });
     return;
   }
   if (command === "body") {

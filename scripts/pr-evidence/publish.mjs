@@ -3,7 +3,7 @@
  * WHY Node built-ins only: this runs in the job that holds the write token and
  * installs no packages.
  */
-import { stat } from "node:fs/promises";
+import { lstat, readFile } from "node:fs/promises";
 import path from "node:path";
 
 export const BLOCK_START = "<!-- pr-evidence:start -->";
@@ -17,6 +17,7 @@ const IMAGE_NAME = /^\d{1,2}-(?:phone|desktop)\.png$/;
 const ROUTE = /^\/[A-Za-z0-9._~/%+'()!*,;:@&=$#-]{0,300}$/;
 const PREVIEW = /^https:\/\/[A-Za-z0-9.-]+\.vercel\.app\/?$/;
 const MAX_IMAGE_BYTES = 5_000_000;
+const PNG_SIGNATURE = Buffer.from("89504e470d0a1a0a", "hex");
 
 const fail = (what) => {
   throw new Error(`Invalid capture report: ${what}`);
@@ -75,8 +76,12 @@ export async function validateReport(report, outDir) {
     for (const [viewport, file] of Object.entries(entry.images)) {
       if (!["phone", "desktop"].includes(viewport)) fail("viewport");
       if (!IMAGE_NAME.test(file)) fail("image name");
-      const info = await stat(path.join(outDir, file));
+      const full = path.join(outDir, file);
+      const info = await lstat(full);
       if (!info.isFile() || info.size > MAX_IMAGE_BYTES) fail("image file");
+      // WHY the signature: the file goes to a public branch with a write token.
+      const head = (await readFile(full)).subarray(0, 8);
+      if (!head.equals(PNG_SIGNATURE)) fail("image content");
       images += 1;
     }
   }
@@ -196,7 +201,7 @@ export function buildEvidenceBlock({
   }
   if (report.styleTotal > report.styleChecked) {
     lines.push(
-      `Style or script files changed for ${report.styleTotal} pages; a sample of ${report.styleChecked} was compared.`,
+      `Styling may have changed for ${report.styleTotal} pages; a sample of ${report.styleChecked} was compared.`,
       "",
     );
   } else if (
@@ -204,7 +209,7 @@ export function buildEvidenceBlock({
     !entries.some((e) => e.kind === "style")
   ) {
     lines.push(
-      `Style or script files changed for ${plural(report.styleTotal, "page")}; no other visible difference found.`,
+      `Styling may have changed for ${plural(report.styleTotal, "page")}; no other visible difference found.`,
       "",
     );
   }
@@ -219,6 +224,17 @@ export function buildEvidenceBlock({
     BLOCK_END,
   );
   return lines.join("\n");
+}
+
+/** Replaces older pictures, which would otherwise pass for this commit's. */
+export function buildFailureBlock({ runUrl, sha }) {
+  return [
+    BLOCK_START,
+    "## What changed visually: screenshots failed",
+    "",
+    `No pictures for \`${sha.slice(0, 7)}\`. [See the run](${runUrl}).`,
+    BLOCK_END,
+  ].join("\n");
 }
 
 /**

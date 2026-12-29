@@ -40,7 +40,7 @@ export function describeBlocks(doc, skip) {
     const title = clean(heading?.textContent) || el.getAttribute("aria-label");
     if (title) return `Section "${title.slice(0, 40)}"`;
     const words = clean(name.replace(/[-_]+/g, " "));
-    return words ? `${words} block` : `${tag} block`;
+    return words ? `${words.slice(0, 40)} block` : `${tag} block`;
   };
   const expand = (el) => {
     let box = el;
@@ -342,6 +342,7 @@ function diffElement(before, after, path, a, b, memo, out) {
         shape: skeleton(el),
         before: added ? "" : wordsOf(el),
         after: added ? wordsOf(el) : "",
+        media: mediaOf(el),
         a: aPath,
         b: bPath,
       });
@@ -372,12 +373,16 @@ function diffElement(before, after, path, a, b, memo, out) {
 function matchKey(el) {
   const words = wordsOf(el);
   if (!words) return "";
-  const media = [el, ...el.querySelectorAll("img, source, video")]
+  return `${words}\u0002${mediaOf(el)}`;
+}
+
+/** The picture addresses inside an element, so equal alt texts stay apart. */
+function mediaOf(el) {
+  return [el, ...el.querySelectorAll("img, source, video")]
     .flatMap((m) => [m.getAttribute("src"), m.getAttribute("srcset")])
     .filter(Boolean)
     .join(" ")
     .replace(HASHED_NAME, "$1$2");
-  return `${words}\u0002${media}`;
 }
 
 /** A style attribute without the delays that stagger a list's entrance. */
@@ -438,6 +443,7 @@ export function pageChanges(beforeDoc, afterDoc) {
           shape: skeleton(block.element),
           before: x ? wordsOf(x.element) : "",
           after: y ? wordsOf(y.element) : "",
+          media: mediaOf(block.element),
           a: [],
           b: [],
         },
@@ -483,6 +489,7 @@ function exactKey(route, block) {
         c.path,
         maskSlug(c.before, route),
         maskSlug(c.after, route),
+        maskSlug(c.media ?? "", route),
       ]),
     ]),
   );
@@ -516,6 +523,8 @@ const PAINTED = new Set(
   ),
 );
 
+const UNSEEN_NOTE = "behind the scenes change";
+
 export const isPainted = (change) =>
   change.type !== "attribute" || PAINTED.has(change.name);
 
@@ -539,7 +548,12 @@ export function describeWords(changes) {
       continue;
     }
     if (change.type === "attribute") {
-      notes.push(ATTRIBUTE_NAMES[change.name] ?? `${change.name} changed`);
+      // WHY no raw names for the rest: "data-ph-event changed" means nothing
+      // to the person reading the description.
+      notes.push(
+        ATTRIBUTE_NAMES[change.name] ??
+          (PAINTED.has(change.name) ? `${change.name} changed` : UNSEEN_NOTE),
+      );
       continue;
     }
     added.push(collapse(change.after));
@@ -549,20 +563,24 @@ export function describeWords(changes) {
   const plus = after.filter((words) => !before.includes(words));
   const minus = before.filter((words) => !after.includes(words));
   // WHY `fold` keeps the full text: two edits that start alike must not merge.
+  const media = unique(changes.map((c) => c.media));
   const fold =
-    after.length + before.length > 0 ? JSON.stringify([after, before]) : null;
+    after.length + before.length > 0
+      ? JSON.stringify([after, before, media])
+      : null;
   // The same words taken out and put back elsewhere is a move.
   if (plus.length === 0 && minus.length === 0 && after.length > 0) {
     const reordered = changes.some((c) => c.type !== "text" && c.shape);
-    // "around", because of two swapped items the matcher cannot know which moved.
-    const named = after.length > 0 ? ` around ${after.join(", ")}` : "";
-    notes.unshift(reordered ? `order changed${named}` : "spacing changed");
+    // WHY no name: of two swapped items the matcher cannot know which moved.
+    notes.unshift(reordered ? "order changed" : "spacing changed");
   }
   const [x, y] = [plus.join(", "), minus.join(", ")];
+  const seen = unique(notes).filter((note) => note !== UNSEEN_NOTE);
+  const said = seen.length > 0 || x || y ? seen : unique(notes);
   return {
     added: shorten(fromDifference(x, y)),
     removed: shorten(fromDifference(y, x)),
-    note: shorten(unique(notes).join(", ")),
+    note: shorten(said.join(", ")),
     fold,
   };
 }

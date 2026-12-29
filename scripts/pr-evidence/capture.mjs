@@ -53,7 +53,7 @@ export async function capture(browser, viewport, url, route) {
 // Properties that paint. Computed sizes and side margins follow the content, so
 // only the declared limits are compared.
 export const STYLE_PROPERTIES =
-  "color background-color background-image font-family font-size font-weight font-style line-height letter-spacing text-transform text-decoration text-align border-top border-right border-bottom border-left border-radius box-shadow opacity visibility display padding margin-top margin-bottom transform filter object-fit object-position row-gap column-gap flex-direction flex-wrap justify-content align-items position max-width min-height aspect-ratio".split(
+  "color background-color background-image font-family font-size font-weight font-style line-height letter-spacing text-transform text-decoration text-align border-top border-right border-bottom border-left border-radius box-shadow opacity visibility display padding margin-top margin-bottom transform filter object-fit object-position row-gap column-gap flex-direction flex-wrap justify-content align-items position max-width min-height aspect-ratio background-position background-size background-repeat".split(
     " ",
   );
 
@@ -63,6 +63,12 @@ async function measureBlocks(page) {
     `(() => {
       const skip = ${JSON.stringify(SKIP_SELECTOR)};
       const describe = ${describeBlocks.toString()};
+      // WHY: CSS can show an element that carries [hidden]. Only the ones that
+      // really paint nothing are left out here.
+      for (const el of document.querySelectorAll("[hidden]")) {
+        if (!el.checkVisibility()) el.setAttribute("data-pr-unrendered", "");
+      }
+      const shownSkip = skip.replace("[hidden]", "[data-pr-unrendered]");
       // Clipped to what is on screen: a closed accordion's answer has a size
       // of its own but paints nothing.
       const rect = (el) => {
@@ -88,7 +94,15 @@ async function measureBlocks(page) {
           height: shown ? Math.max(0, bottom - top) : 0,
         };
       };
-      return describe(document, skip).map(({ key, ordinal, label, element }) => {
+      // WHY the strict ordinals are kept: the markup comparison never lists
+      // [hidden] elements, and its references must still find their blocks.
+      const strict = new Map(describe(document, skip).map((b) => [b.element, b.ordinal]));
+      let extra = 1000;
+      const found = describe(document, shownSkip).map((b) => ({
+        ...b,
+        ordinal: strict.get(b.element) ?? extra++,
+      }));
+      return found.map(({ key, ordinal, label, element }) => {
         // Addresses lose the build's port and file hash, which always differ.
         const styleOf = (el) => {
           const computed = getComputedStyle(el);
@@ -102,13 +116,40 @@ async function measureBlocks(page) {
           tag: el.tagName,
           text: el.textContent.replace(/\\s+/g, " ").trim(),
           style: styleOf(el),
+          media: [el, ...el.querySelectorAll("img, source, video")]
+            .flatMap((m) => [m.getAttribute("src"), m.getAttribute("srcset")])
+            .filter(Boolean)
+            .join(" ")
+            .replace(/\\.[A-Za-z0-9_-]{8}\\.(?=[a-z0-9]+)/g, "."),
           rect: rect(el),
-          children: [...el.children].filter((c) => !c.matches(skip)).map(tree),
+          children: [...el.children].filter((c) => !c.matches(shownSkip)).map(tree),
         });
+        const node = tree(element);
+        // WHY: text placed outside its section's box still paints. Only words
+        // and pictures count, so a decorative glow never widens a picture.
+        const content = [];
+        const walk = (n) => {
+          const leaf = n.children.length === 0 && (n.text || n.media);
+          if (leaf && n.rect.height > 0 && n.rect.y >= 0) content.push(n.rect);
+          n.children.forEach(walk);
+        };
+        walk(node);
+        if (node.rect.height > 0 && content.length > 0) {
+          const all = [node.rect, ...content];
+          const width = document.documentElement.scrollWidth;
+          const left = Math.max(0, Math.min(...all.map((r) => r.x)));
+          const top = Math.min(...all.map((r) => r.y));
+          node.rect = {
+            x: left,
+            y: top,
+            width: Math.min(width, Math.max(...all.map((r) => r.x + r.width))) - left,
+            height: Math.max(...all.map((r) => r.y + r.height)) - top,
+          };
+        }
         return {
           key, ordinal, label,
           fixed: ["fixed", "sticky"].includes(getComputedStyle(element).position),
-          ...tree(element),
+          ...node,
         };
       });
     })()`,
@@ -152,6 +193,14 @@ async function captureOnce(browser, viewport, url, route) {
       // new frame on every load, which reads as a change on every run. Removing
       // it from layout would move everything under it.
       content: `${HIDDEN_SELECTORS} { display: none !important; } canvas { visibility: hidden !important; }`,
+    });
+    // WHY answers are opened: a reworded FAQ answer is otherwise never in a
+    // picture. Both sides get the same treatment, so it adds no difference.
+    await page.evaluate(() => {
+      for (const details of document.querySelectorAll("main details")) {
+        details.removeAttribute("name");
+        details.open = true;
+      }
     });
     // WHY scroll the whole page first: a full-page screenshot never scrolls, so
     // sections that reveal on scroll stay blurred or blank and CSS background
@@ -325,6 +374,37 @@ export function growCrop(crop, height, block, pageHeight = Infinity) {
     from: Math.max(0, Math.round(from)),
     to: Math.min(pageHeight, Math.round(to)),
   };
+}
+
+// Changes further apart than this do not belong in one picture.
+const CLUSTER_GAP = 300;
+
+/** The topmost changes that sit close together. */
+export function firstCluster(rects) {
+  const sorted = [...rects].sort((a, b) => a.y - b.y);
+  let end = -Infinity;
+  return sorted.filter((r, i) => {
+    if (i > 0 && r.y > end + CLUSTER_GAP) return false;
+    end = Math.max(end, r.y + r.height);
+    return true;
+  });
+}
+
+const SNAP = 120;
+
+/** Move a crop's edges off the middle of a line of text or a small picture. */
+export function snapCrop(tree, crop) {
+  let { from, to } = crop;
+  const walk = (node) => {
+    const { y, height } = node.rect;
+    if (node.children.length === 0 && height > 0 && height <= SNAP) {
+      if (y < from && y + height > from) from = Math.max(0, Math.round(y - 4));
+      if (y < to && y + height > to) to = Math.round(y + height + 4);
+    }
+    node.children.forEach(walk);
+  };
+  walk(tree);
+  return { from, to: Math.min(to, from + MAX_HEIGHT) };
 }
 
 /**

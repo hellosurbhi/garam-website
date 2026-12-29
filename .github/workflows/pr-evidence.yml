@@ -48,6 +48,8 @@ on:
       - "scripts/pr-evidence.mjs"
       - "scripts/pr-evidence/**"
       - ".github/workflows/pr-evidence.yml"
+      - "scripts/build-smoke-fixture.mjs"
+      - "tests/smoke/static-preview.mjs"
 
 permissions: {}
 
@@ -207,10 +209,13 @@ jobs:
           git remote add origin "https://github.com/$REPO.git"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # WHY sparse and blobless: the branch holds every PR's pictures, and
+          # downloading all of them would slow each run more than the last.
+          git sparse-checkout set "$dest"
           for attempt in 1 2 3; do
             if git -c "http.https://github.com/.extraheader=$auth" ls-remote --exit-code --heads origin pr-screenshots >/dev/null; then
-              git -c "http.https://github.com/.extraheader=$auth" fetch -q --depth 1 origin pr-screenshots
-              git checkout -q -B pr-screenshots FETCH_HEAD
+              git -c "http.https://github.com/.extraheader=$auth" fetch -q --depth 1 --filter=blob:none origin pr-screenshots
+              git -c "http.https://github.com/.extraheader=$auth" checkout -q -B pr-screenshots FETCH_HEAD
             elif git show-ref --verify --quiet refs/heads/pr-screenshots; then
               # WHY: a failed first push leaves the local branch behind, and a
               # second --orphan of the same name exits before the retry push.
@@ -269,4 +274,31 @@ jobs:
         run: node scripts/pr-evidence.mjs body
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+  # WHY a separate job: publish is skipped when capture fails, which would leave
+  # the previous commit's pictures in the description as if they were current.
+  report-failure:
+    name: PR screenshots (report failure)
+    needs: capture
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write # say in the description that the pictures are missing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: node scripts/pr-evidence.mjs failed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

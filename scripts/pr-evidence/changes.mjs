@@ -383,6 +383,7 @@ function diffElement(before, after, path, a, b, memo, out) {
     });
   }
   const [left, right] = [visibleChildren(before), visibleChildren(after)];
+  const start = out.length;
   // WHY matched by words: a card list can carry position numbers in its
   // attributes, and one inserted card must not re-pair every card after it.
   const pairs = alignLists(
@@ -438,6 +439,26 @@ function diffElement(before, after, path, a, b, memo, out) {
         memo,
         out,
       );
+    }
+  }
+  // WHY positions: moving a name to the middle and moving it to the end are two
+  // changes that hold the same removed and added words.
+  const child = (record, type) =>
+    record.type === type && record.path.startsWith(`${path}>`);
+  for (const gone of pairs.filter((p) => p.after === null)) {
+    const came = pairs.find(
+      (p) =>
+        p.before === null &&
+        matchKey(right[p.after]) === matchKey(left[gone.before]),
+    );
+    if (!came || !matchKey(left[gone.before])) continue;
+    const order = [String(gone.before), String(came.after)];
+    for (const record of out.slice(start)) {
+      const words = wordsOf(left[gone.before]);
+      if (child(record, "removed") && record.before === words)
+        record.order = order;
+      if (child(record, "added") && record.after === words)
+        record.order = order;
     }
   }
   return out;
@@ -577,6 +598,7 @@ function exactKey(route, block) {
         maskSlug(c.before, route),
         maskSlug(c.after, route),
         maskSlug(c.media ?? "", route),
+        maskSlug(String(c.order ?? ""), route),
       ]),
     ]),
   );

@@ -3096,7 +3096,7 @@ describe("twentieth review round, Fable", () => {
       node("DIV", 1, [node("IMG", 2), node("svg", 3)]),
       node("CANVAS", 4),
     ]);
-    expect(pictureRects(tree)).toEqual([{ y: 2 }, { y: 3 }]);
+    expect(pictureRects(tree)).toEqual([{ y: 2 }]);
   });
 
   it("tolerates a sharp edge rounded onto the next row", () => {
@@ -3133,7 +3133,11 @@ describe("twentieth review round, Fable", () => {
     expect(describeWords(found.changes).note).toBe(label);
   });
 
-  it("keeps a grown canvas", () => {
+  // WHY: captures hide a canvas, so its two pictures would be blank.
+  it.each([
+    ["CANVAS", true],
+    ["VIDEO", false],
+  ])("drops a grown %s: %s", (tag, dropped) => {
     const node = (tag, height, text) => ({
       tag,
       text,
@@ -3141,14 +3145,136 @@ describe("twentieth review round, Fable", () => {
       rect: { x: 0, y: 0, width: 100, height },
     });
     const backdrop = {
-      old: node("CANVAS", 500, ""),
-      block: node("CANVAS", 573, ""),
+      old: node(tag, 500, ""),
+      block: node(tag, 573, ""),
     };
     const words = {
       old: node("P", 500, "a"),
       block: node("P", 573, "b"),
       known: {},
     };
-    expect(followsItsContent(backdrop, [backdrop, words])).toBe(false);
+    expect(followsItsContent(backdrop, [backdrop, words])).toBe(dropped);
+  });
+});
+
+it("follows an import behind a comment that holds an opener", async () => {
+  const at = async (text) => {
+    const dir = await mkdtemp(path.join(tmpdir(), "pr-evidence-"));
+    await writeFile(
+      path.join(dir, "faq.html"),
+      '<script type="module" src="/main.js"></script>',
+    );
+    await writeFile(
+      path.join(dir, "main.js"),
+      'import /* note /* marker */ "./a.js";',
+    );
+    await writeFile(path.join(dir, "a.js"), text);
+    return dir;
+  };
+  const found = await compareBuilds(await at("one"), await at("two"));
+  expect([...found.styleChanged.keys()]).toEqual(["/faq"]);
+});
+
+describe("twenty first review round", () => {
+  const build = async (files) => {
+    const dir = await mkdtemp(path.join(tmpdir(), "pr-evidence-"));
+    for (const [name, text] of Object.entries(files))
+      await writeFile(path.join(dir, name), text);
+    return dir;
+  };
+  const styled = async (files, name, was, now) => {
+    const found = await compareBuilds(
+      await build({ ...files, [name]: was }),
+      await build({ ...files, [name]: now }),
+    );
+    return [...found.styleChanged.keys()];
+  };
+  const page = {
+    "faq.html": '<script type="module" src="/main.js"></script>',
+  };
+
+  it.each([
+    ["an opener in a block comment", 'import /* text /* text */ "./a.js";'],
+    ["a very long line comment", `import //${"x".repeat(5000)}\n "./a.js";`],
+    ["an escaped name", 'import "./\\x61.js";'],
+    ["an escaped URL name", 'new URL("./\\x61.js", import.meta.url);'],
+  ])("follows an import with %s", async (_, main) => {
+    const files = { ...page, "main.js": main };
+    expect(await styled(files, "a.js", "one", "two")).toEqual(["/faq"]);
+  });
+
+  it("follows an escaped import written into the page", async () => {
+    const files = {
+      "faq.html": '<script type="module">import "./\\x61.js";</script>',
+    };
+    expect(await styled(files, "a.js", "one", "two")).toEqual(["/faq"]);
+  });
+
+  it("walks a long run of line comments once", async () => {
+    const files = { ...page, "main.js": "import './a.js';" };
+    const lines = "// from\n// new URL(\n".repeat(20000);
+    const started = Date.now();
+    await styled(files, "a.js", `${lines}1`, `${lines}2`);
+    expect(Date.now() - started).toBeLessThan(5000);
+  });
+
+  const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+  it.each([
+    ["an escaped url in an attribute", svg('<rect filter="u\\72l(b.svg#f)"/>')],
+    [
+      "a comma in a srcset name",
+      svg(
+        '<foreignObject><img xmlns="http://www.w3.org/1999/xhtml" srcset="b,c.svg 1x"/></foreignObject>',
+      ),
+    ],
+  ])("follows an SVG file with %s", async (_, art) => {
+    const name = art.includes("b,c") ? "b,c.svg" : "b.svg";
+    const files = { "faq.html": '<img src="/art.svg">', "art.svg": art };
+    expect(await styled(files, name, svg(""), svg("<g/>"))).toEqual(["/faq"]);
+  });
+
+  it("follows a stylesheet instruction written with a reference", async () => {
+    const files = {
+      "faq.html": '<img src="/art.svg">',
+      "art.svg": `<?xml-stylesheet href="s&#46;css"?>${svg("")}`,
+    };
+    expect(await styled(files, "s.css", "a{}", "b{}")).toEqual(["/faq"]);
+  });
+
+  it("reads an escape ended by a Windows line end", () => {
+    const css = '@imp\\6f\r\nrt "theme.css";';
+    expect(cssReferences(css).map((r) => r.value)).toEqual(["theme.css"]);
+  });
+
+  it("finds upright stripes turned level", () => {
+    const stripes = (pick) => {
+      const data = new Uint8ClampedArray(16 * 16 * 4).fill(255);
+      for (let y = 0; y < 16; y += 1)
+        for (let x = 0; x < 16; x += 1)
+          if (pick(x, y)) data.set([0, 0, 0], (y * 16 + x) * 4);
+      return data;
+    };
+    const upright = stripes((x) => x % 2);
+    const level = stripes((x, y) => y % 2);
+    expect(
+      firstStrayRow(upright, level, 16, 16, () => false, { drift: 8 }),
+    ).toBe(0);
+  });
+
+  it("keeps apart a name moved to the middle and one moved to the end", () => {
+    const at = (order) =>
+      `<main><section><p>${order.map((n) => `<b>${n}</b>`).join(" ")}</p></section></main>`;
+    const moved = (order) =>
+      pageChanges(
+        new JSDOM(at(["Alice", "Bob", "Carol"])).window.document,
+        new JSDOM(at(order)).window.document,
+      );
+    const orders = [
+      ["Bob", "Alice", "Carol"],
+      ["Bob", "Carol", "Alice"],
+    ].map((order) =>
+      JSON.stringify(moved(order)[0].changes.map((c) => c.order ?? null)),
+    );
+    expect(orders[0]).not.toBe(orders[1]);
   });
 });

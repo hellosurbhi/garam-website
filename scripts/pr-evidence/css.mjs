@@ -1,9 +1,11 @@
+// The space that may end a hex escape; a Windows line end counts as one.
+const END = String.raw`(?:\r\n|\s)?`;
 // One letter of "url", plain or escaped.
 const letter = (char, ...codes) =>
-  String.raw`(?:\\?${char}|\\0{0,4}(?:${codes.join("|")})\s?)`;
+  String.raw`(?:\\?${char}|\\0{0,4}(?:${codes.join("|")})${END})`;
 // A character of a name. WHY the hex form first: the space that ends "\\72 "
 // belongs to the escape, not between two names.
-const CHAR = String.raw`(?:\\[0-9a-f]{1,6}\s?|\\[\s\S]|[-\w\u0080-\uffff])`;
+const CHAR = String.raw`(?:\\[0-9a-f]{1,6}(?:\r\n|\s)?|\\[\s\S]|[-\w\u0080-\uffff])`;
 const URL_NAME =
   letter("u", 75, 55) + letter("r", 72, 52) + letter("l", "6c", "4c");
 
@@ -19,8 +21,8 @@ const URL_NAME =
 const TOKEN = new RegExp(
   [
     String.raw`(?<comment>\/\*[\s\S]*?(?:\*\/|$))`,
-    String.raw`(?<string>"(?:\\[\s\S]|[^"\\\n])*"?|'(?:\\[\s\S]|[^'\\\n])*'?)`,
-    String.raw`(?<lead>${URL_NAME}\(\s*)(?<bare>(?:\\[0-9a-f]{1,6}\s?|\\[\s\S]|[^"'\s)\\])+)`,
+    String.raw`(?<string>"(?:\\\r\n|\\[\s\S]|[^"\\\n])*"?|'(?:\\\r\n|\\[\s\S]|[^'\\\n])*'?)`,
+    String.raw`(?<lead>${URL_NAME}\(\s*)(?<bare>(?:\\[0-9a-f]{1,6}${END}|\\[\s\S]|[^"'\s)\\])+)`,
     String.raw`@(?<at>${CHAR}+)`,
     String.raw`(?<name>${CHAR}+)(?<call>\()?`,
     String.raw`(?<open>\()`,
@@ -36,8 +38,10 @@ const TAKES_NAMES = new Set(
 );
 // "u\\72l" is another way to write "url".
 const unescaped = (name) =>
-  name.replace(/\\(?:([0-9a-f]{1,6})\s?|([\s\S]))/gi, (_, hex, char) =>
-    hex ? String.fromCodePoint(Math.min(parseInt(hex, 16), 0x10ffff)) : char,
+  name.replace(
+    /\\(?:([0-9a-f]{1,6})(?:\r\n|\s)?|([\s\S]))/gi,
+    (_, hex, char) =>
+      hex ? String.fromCodePoint(Math.min(parseInt(hex, 16), 0x10ffff)) : char,
   );
 
 /**

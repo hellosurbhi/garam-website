@@ -266,13 +266,17 @@ async function measureBlocks(page, whole) {
               return url ? [address(url), size].filter(Boolean).join(" ") : "";
             });
           const poster = el.getAttribute("poster");
-          return [src && address(src), poster && address(poster), ...set];
+          // WHY: an svg names the file it draws in href.
+          const href = /^(use|image)$/.test(el.localName)
+            ? (el.getAttribute("href") ?? el.getAttribute("xlink:href"))
+            : null;
+          return [src && address(src), poster && address(poster), href && address(href), ...set];
         };
         const tree = (el) => ({
           tag: el.tagName,
           text: el.textContent.replace(/\\s+/g, " ").trim(),
           style: styleOf(el),
-          media: [el, ...el.querySelectorAll("img, source, video")]
+          media: [el, ...el.querySelectorAll("img, source, video, use, image")]
             .flatMap(sources)
             .filter(Boolean)
             .join(" ")
@@ -284,7 +288,8 @@ async function measureBlocks(page, whole) {
                 (c) =>
                   c.matches("input, textarea, select") &&
                   c.type !== "hidden" &&
-                  c.getBoundingClientRect().width > 0,
+                  // WHY not width: a zero width box can drive a drawn control.
+                  c.getClientRects().length > 0,
               )
               .map((c) => [c.value, c.checked]),
           ),
@@ -718,6 +723,9 @@ const DRIFT = 8;
 // The side of one averaged square, and how far its colour may move in total.
 const CELL = 8;
 const AVERAGE_DRIFT = 64;
+// How far the pixels of one square may sit from the other picture's on average,
+// summed over the three colours.
+const SPREAD_DRIFT = 96;
 
 /**
  * The first row where two equally sized RGBA blocks hold colours the other has
@@ -727,31 +735,55 @@ const AVERAGE_DRIFT = 64;
  * instead let a moved stripe cancel itself out.
  * WHY squares are averaged as well: a pattern that changes only its mix of
  * colours (two dark columns in three becoming one) holds no new value near any
- * pixel. Self-contained: it also runs inside the page.
+ * pixel. WHY pixel for pixel too: stripes turned from upright to level keep
+ * both. A square passes if it fits at some offset up to a row either way.
+ * `redrawn` marks pictures: their pixels skip the first test, so a changed
+ * backdrop behind a see through one still shows in the squares. Only their
+ * "rim", where coverage of the background changes, skips both.
+ * Self-contained: it also runs inside the page.
  */
-export function firstStrayRow(left, right, width, height, covered, size) {
-  const { drift, cell = 8, average = 64 } = size;
+export function firstStrayRow(
+  left,
+  right,
+  width,
+  height,
+  covered,
+  size,
+  redrawn = () => false,
+) {
+  const { drift, cell = 8, average = 64, spread = 96 } = size;
   // How far one square's colour sits from the other picture's, `dy` rows away.
   const apart = (top, start, dy) => {
     const sum = [0, 0, 0];
+    let total = 0;
     let count = 0;
+    const clamp = (row) => Math.min(height - 1, Math.max(0, row));
     for (let row = top; row < Math.min(height, top + cell); row += 1) {
-      const other = Math.min(height - 1, Math.max(0, row + dy));
+      const above = clamp(Math.floor(row + dy));
+      const below = clamp(Math.ceil(row + dy));
       for (let col = start; col < Math.min(width, start + cell); col += 1) {
-        if (covered(row, col)) continue;
+        if (covered(row, col) || redrawn(row, col) === "rim") continue;
         const i = (row * width + col) * 4;
-        const j = (other * width + col) * 4;
-        for (let k = 0; k < 3; k += 1) sum[k] += left[i + k] - right[j + k];
+        const j = (above * width + col) * 4;
+        const l = (below * width + col) * 4;
+        for (let k = 0; k < 3; k += 1) {
+          const gap = left[i + k] - (right[j + k] + right[l + k]) / 2;
+          sum[k] += gap;
+          total += Math.abs(gap);
+        }
         count += 1;
       }
     }
-    return sum.reduce((all, n) => all + Math.abs(n), 0) > average * count;
+    const mix = sum.reduce((all, n) => all + Math.abs(n), 0);
+    return mix > average * count || total > spread * count;
   };
   const shifted = () => {
     for (let top = 0; top < height; top += cell) {
       for (let start = 0; start < width; start += cell) {
-        // WHY one row either way: a sharp edge rounded onto the next row.
-        if ([0, -1, 1].every((dy) => apart(top, start, dy))) return top;
+        // WHY up to one row either way: a sharp edge rounds onto the next row,
+        // and a picture lands between two.
+        const offsets = [0, -0.5, 0.5, -1, 1];
+        if (offsets.every((dy) => apart(top, start, dy))) return top;
       }
     }
     return null;
@@ -779,7 +811,7 @@ export function firstStrayRow(left, right, width, height, covered, size) {
   let first = null;
   for (let row = 0; row < height; row += 1) {
     for (let col = 0; col < width; col += 1) {
-      if (covered(row, col)) continue;
+      if (covered(row, col) || redrawn(row, col)) continue;
       if (!strays(left, right, row, col) && !strays(right, left, row, col)) {
         continue;
       }
@@ -791,11 +823,12 @@ export function firstStrayRow(left, right, width, height, covered, size) {
   return shifted();
 }
 
-/** Where a block draws a picture from a file or markup. */
+/**
+ * Where a block draws a picture from a file. WHY img alone: a script can redraw
+ * an SVG path or seek a video in place, and no source or file shows that.
+ */
 export const pictureRects = (node) =>
-  /^(img|svg|video)$/i.test(node.tag)
-    ? [node.rect]
-    : node.children.flatMap(pictureRects);
+  /^img$/i.test(node.tag) ? [node.rect] : node.children.flatMap(pictureRects);
 
 export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
   await canvasPage.evaluate(
@@ -869,21 +902,22 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
           const redrawn = (row, col) => {
             const pageX = Math.round(after.x) + col;
             const pageY = Math.round(after.y) + row;
-            return still.some(
-              (r) =>
-                pageX >= r.x - 2 &&
-                pageX < r.x + r.width + 2 &&
-                pageY >= r.y - 2 &&
-                pageY < r.y + r.height + 2,
-            );
+            const within = (r, by) =>
+              pageX >= r.x - by &&
+              pageX < r.x + r.width + by &&
+              pageY >= r.y - by &&
+              pageY < r.y + r.height + by;
+            const hit = still.find((r) => within(r, 2));
+            return !!hit && (within(hit, -2) ? "inside" : "rim");
           };
           return globalThis.firstStrayRow(
             at(x, before, 0),
             at(y, after, 0),
             width,
             height,
-            (row, col) => covered(row, col) || redrawn(row, col),
+            covered,
             size,
+            redrawn,
           );
         }
         const { differing, densest, widestRow, first } =
@@ -916,6 +950,7 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
         drift: DRIFT,
         cell: CELL,
         average: AVERAGE_DRIFT,
+        spread: SPREAD_DRIFT,
       },
     },
   );

@@ -93,7 +93,7 @@ const URL_ATTRIBUTES = new Set(
 );
 // WHY quoted values are read to their quote: a name may hold ")".
 const CSS_URL =
-  /(url\(\s*)(?:(")((?:\\[\s\S]|[^"\\])*)"|(')((?:\\[\s\S]|[^'\\])*)'|((?:\\[0-9a-f]{1,6}\s?|\\[\s\S]|[^"'\s)\\])+))/gi;
+  /(url\(\s*)(?:(")((?:\\[\s\S]|[^"\\])*)"|(')((?:\\[\s\S]|[^'\\])*)'|((?:\\[0-9a-f]{1,6}(?:\r\n|\s)?|\\[\s\S]|[^"'\s)\\])+))/gi;
 // WHY noscript is lifted out before parsing: jsdom reads its content as
 // elements, so a <base> inside it moved every address on the page. The other
 // alternatives consume what only looks like that tag.
@@ -114,22 +114,17 @@ const LOCAL = "http://site.invalid";
 // A stylesheet a script writes out.
 const SCRIPT_IMPORT = /(@import\s*["'])((?:\\[\s\S]|[^"'\\])+)/g;
 // "a\20 b.svg" in a stylesheet names the file "a b.svg".
-const CSS_ESCAPE = /\\(?:([0-9a-f]{1,6})[ \t\n\f]?|\r?\n|([\s\S]))/gi;
-// Space and comments, as allowed between the parts of an import.
-// WHY a block comment stops at the next opener: thousands of unclosed ones are
-// then scanned once each, and a closed one may be any length. A line comment is
-// bounded instead: "import //" repeated on one line rescanned the rest of it.
-const GAP = String.raw`(?:\s|\/\*(?:(?!\*\/|\/\*)[^])*\*\/|\/\/[^\n]{0,2000}\n)*`;
-// import "./a.js", export * from "./b.js" and import("./c.js").
-const RELATIVE_IMPORT = new RegExp(
-  String.raw`(\b(?:import|from)${GAP}(?:\(${GAP})?(["'\x60]))(\.{1,2}\/(?:\\[^]|(?!\2)[^\\\n])+)(?=\2)`,
-  "g",
-);
-// new URL("./art.svg", import.meta.url): a file named from the module's folder.
-const MODULE_URL = new RegExp(
-  String.raw`(\bnew\s+URL\(${GAP}(["'\x60]))((?:(?!\2)[^\\\n])+)(?=\2${GAP},${GAP}import\.meta\.url\b)`,
-  "g",
-);
+const CSS_ESCAPE =
+  /\\(?:([0-9a-f]{1,6})(?:\r\n|[ \t\r\n\f])?|\r?\n|([\s\S]))/gi;
+// Where a script may name a file: import "./a.js", export * from "./b.js",
+// import("./c.js") and new URL("./art.svg", import.meta.url).
+const SCRIPT_KEYWORD = /\b(?:import|from|new\s+URL\()/g;
+const SCRIPT_SPACE = /\s*/y;
+const LITERALS = {
+  '"': /(?:\\[^]|[^\\\n"])+/y,
+  "'": /(?:\\[^]|[^\\\n'])+/y,
+  "`": /(?:\\[^]|[^\\\n`])+/y,
+};
 const JS_ESCAPE =
   /\\(?:x([0-9a-f]{2})|u([0-9a-f]{4})|u\{([0-9a-f]{1,6})\}|([^]))/gi;
 /** "./a\x62.js" in a script names the file "./ab.js". */
@@ -142,6 +137,79 @@ const jsUnescape = (value) =>
         Math.min(parseInt(two ?? four ?? many, 16), 0x10ffff),
       ),
   );
+/**
+ * The quoted file names in a script, as written: `start` and `end` enclose the
+ * name without its quotes.
+ * WHY a scanner: a pattern for the comments between the parts either rescanned
+ * thousands of unclosed ones or had to refuse valid ones. Each terminator is
+ * searched for once here, however many openers share it.
+ */
+function scriptReferences(text) {
+  const last = {};
+  const next = (needle, from) => {
+    const known = last[needle];
+    if (known && from >= known.from && (known.at < 0 || from <= known.at))
+      return known.at;
+    const at = text.indexOf(needle, from);
+    last[needle] = { from, at };
+    return at;
+  };
+  const ends = new Map();
+  /**
+   * Past any space and comments. WHY remembered: a keyword inside a run of line
+   * comments walked the whole run again from each line.
+   */
+  const skip = (from) => {
+    let i = from;
+    const passed = [];
+    const done = () => {
+      for (const at of passed) ends.set(at, i);
+      return i;
+    };
+    for (;;) {
+      SCRIPT_SPACE.lastIndex = i;
+      SCRIPT_SPACE.exec(text);
+      i = SCRIPT_SPACE.lastIndex;
+      const known = ends.get(i);
+      if (known !== undefined) {
+        i = known;
+        return done();
+      }
+      const block = text.startsWith("/*", i);
+      if (!block && !text.startsWith("//", i)) return done();
+      const needle = block ? "*/" : "\n";
+      const end = next(needle, i + 2);
+      if (end < 0) return done();
+      passed.push(i);
+      i = end + needle.length;
+    }
+  };
+  const found = [];
+  for (const match of text.matchAll(SCRIPT_KEYWORD)) {
+    const url = match[0].startsWith("new");
+    let i = skip(match.index + match[0].length);
+    if (!url && text[i] === "(") i = skip(i + 1);
+    const quote = text[i];
+    const literal = LITERALS[quote];
+    if (!literal) continue;
+    literal.lastIndex = i + 1;
+    const value = literal.exec(text)?.[0];
+    const end = i + 1 + (value?.length ?? 0);
+    if (!value || text[end] !== quote || isTemplate(quote, value)) continue;
+    if (url) {
+      const comma = skip(end + 1);
+      if (text[comma] !== ",") continue;
+      if (!text.startsWith("import.meta.url", skip(comma + 1))) continue;
+    } else if (!/^\.{1,2}\//.test(jsUnescape(value))) continue;
+    found.push({ start: i + 1, end, value });
+  }
+  return found;
+}
+/** A list of pictures with sizes, split so its separators fall at odd places. */
+const splitSrcset = (value) =>
+  // WHY split on a comma only after a size: "a.png 1x,b.png" is two files,
+  // while a data: address may hold commas of its own.
+  value.split(/(,\s+|(?<=\s[\d.]+[wx]),)/);
 // Only a template string can hold a substitution; "$" elsewhere is the name.
 const isTemplate = (quote, value) => quote === "`" && value.includes("${");
 // Only under /_astro/ is a middle part a build hash; elsewhere it is the name.
@@ -232,11 +300,8 @@ export function absoluteReferences(html, route) {
       // A bracket an escape protected needs quotes once the escape is gone.
       return found !== value && /[()]/.test(found) ? `"${found}"` : found;
     });
-  // WHY split on a comma only after a size: "a.png 1x,b.png" is two files,
-  // while a data: address may hold commas of its own.
   const srcset = (value) =>
-    value
-      .split(/(,\s+|(?<=\s[\d.]+[wx]),)/)
+    splitSrcset(value)
       .map((part, i) =>
         i % 2
           ? part
@@ -254,13 +319,16 @@ export function absoluteReferences(html, route) {
     // JSON and other data only look like code.
     const type = element.getAttribute("type") ?? "";
     if (type && !/^module$|(?:java|ecma|j|live)script/i.test(type)) return;
-    element.textContent = element.textContent
-      .replace(RELATIVE_IMPORT, (all, lead, quote, ref) =>
-        isTemplate(quote, ref) ? all : lead + resolve(ref),
-      )
-      .replace(MODULE_URL, (all, lead, quote, ref) =>
-        isTemplate(quote, ref) ? all : lead + resolve(ref),
-      );
+    const text = element.textContent;
+    let out = "";
+    let done = 0;
+    for (const { start, end, value } of scriptReferences(text)) {
+      const found = local(jsUnescape(value));
+      if (found === null) continue;
+      out += text.slice(done, start) + found;
+      done = end;
+    }
+    element.textContent = out + text.slice(done);
   };
   const visit = (parent) => {
     for (const element of parent.querySelectorAll("*")) {
@@ -469,7 +537,13 @@ function fontFamilies(css, from, files) {
  * WHY a parser: patterns missed entities ("photo&#46;svg") and the HTML inside
  * <foreignObject>.
  */
+const parsedSvg = new Map();
 function svgReferences(text) {
+  const key = createHash("sha1").update(text).digest("hex");
+  if (!parsedSvg.has(key)) parsedSvg.set(key, parseSvg(text));
+  return parsedSvg.get(key);
+}
+function parseSvg(text) {
   const { JSDOM } = createRequire(import.meta.url)("jsdom");
   let document;
   try {
@@ -486,16 +560,30 @@ function svgReferences(text) {
   for (const node of document.childNodes) {
     if (node.nodeName !== "xml-stylesheet") continue;
     const href = node.data.match(/\bhref\s*=\s*(["'])(.*?)\1/)?.[2];
-    if (href) found.push(href);
+    if (href) {
+      // The instruction's text is not parsed, so read its references here.
+      found.push(
+        href.replace(/&#(x?)([0-9a-f]+);|&amp;/gi, (_, hex, code) =>
+          code
+            ? String.fromCodePoint(
+                Math.min(parseInt(code, hex ? 16 : 10), 0x10ffff),
+              )
+            : "&",
+        ),
+      );
+    }
   }
   for (const element of document.querySelectorAll("*")) {
     if (element.localName === "style") styles(element.textContent);
     for (const { localName, value } of element.attributes) {
       if (localName === "style") styles(`a{${value}}`);
-      else if (/url\(/i.test(value)) styles(`a{b:${value}}`);
+      else if (URL_ATTRIBUTES.has(localName) || /url\(/i.test(value))
+        styles(`a{b:${value}}`);
       if (localName === "srcset") {
         found.push(
-          ...value.split(",").map((part) => part.trim().split(/\s/)[0]),
+          ...splitSrcset(value)
+            .filter((_, i) => i % 2 === 0)
+            .map((part) => part.trim().split(/\s/)[0].replace(/,+$/, "")),
         );
       } else if (
         ["src", "data", "poster"].includes(localName) ||
@@ -544,11 +632,7 @@ async function readAssetDeep(dir, ref, files, seen = new Set()) {
     }
   }
   for (const m of text.matchAll(ASSET_REFERENCE)) found.add(m[0]);
-  for (const pattern of [RELATIVE_IMPORT, MODULE_URL]) {
-    for (const [, , quote, ref] of text.matchAll(pattern)) {
-      if (!isTemplate(quote, ref)) found.add(jsUnescape(ref));
-    }
-  }
+  for (const { value } of scriptReferences(text)) found.add(jsUnescape(value));
   const parts = [content];
   for (const reference of found) {
     const target = resolveReference(ref, reference);
@@ -1030,8 +1114,7 @@ export const sameTree = (a, b) =>
   );
 
 // A script or a film paints these; no file or style comparison sees inside.
-const drawn = (node) =>
-  /^(canvas|video)$/i.test(node.tag) || node.children.some(drawn);
+const drawn = (node) => /^video$/i.test(node.tag) || node.children.some(drawn);
 const wordless = (node) => !node.text && node.children.every(wordless);
 const overlaps = (a, b) =>
   a.x < b.x + b.width &&

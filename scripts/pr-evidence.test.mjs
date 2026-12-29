@@ -58,7 +58,7 @@ import {
   stampExtras,
   stampSource,
   differingPixels,
-  redirectsStayLocal,
+  followRedirects,
   STYLE_PROPERTIES,
 } from "./pr-evidence/capture.mjs";
 import {
@@ -2392,6 +2392,16 @@ describe("fourteenth review round", () => {
 });
 
 describe("fifteenth review round", () => {
+  const site = async (files) => {
+    const dir = await mkdtemp(path.join(tmpdir(), "pr-evidence-"));
+    scratch.push(dir);
+    for (const [name, content] of Object.entries(files)) {
+      await mkdir(path.dirname(path.join(dir, name)), { recursive: true });
+      await writeFile(path.join(dir, name), content);
+    }
+    return dir;
+  };
+
   it.each([
     '<noscript><base href="/x/"></noscript>',
     '<head><noscript><base href="/x/"></noscript></head>',
@@ -2474,14 +2484,13 @@ describe("fifteenth review round", () => {
     const [first, ...rest] = hops;
     const route = { fetch: async () => redirect(rest.shift()) };
     const allowed = (url) => url.origin === "http://127.0.0.1";
-    expect(
-      await redirectsStayLocal(
-        route,
-        redirect(first),
-        "http://127.0.0.1/",
-        allowed,
-      ),
-    ).toBe(stays);
+    const last = await followRedirects(
+      route,
+      redirect(first),
+      "http://127.0.0.1/",
+      allowed,
+    );
+    expect(last?.address ?? null).toBe(stays ? "http://127.0.0.1/next" : null);
   });
 
   const part = (before, after) => ({
@@ -2503,5 +2512,66 @@ describe("fifteenth review round", () => {
       is: { x: 10, y: 10, width: 80, height: 40 },
     };
     expect(explainsResize(box, [words], new Set([box.after]))).toBe(true);
+  });
+
+  it.each([
+    ['<script>a="<noframes>"</script>', 'a="<noframes>"'],
+    ['<script>a="<noscript>"</script>', 'a="<noscript>"'],
+    ["<noframes><p>x</p></noframes>", "<noframes><p>x</p></noframes>"],
+  ])(
+    "keeps the page's own words apart from the noscript stand in: %s",
+    (html, kept) => {
+      expect(absoluteReferences(html, "/page")).toContain(kept);
+    },
+  );
+
+  it("resolves an escaped CSS name that decodes to a full address", () => {
+    expect(
+      absoluteReferences('<p style="x:url(\\2f art.svg)">t</p>', "/a/page"),
+    ).toContain("url(/art.svg)");
+  });
+
+  it("reads a file a module names from its own address", async () => {
+    const at = (art) =>
+      site({
+        "index.html":
+          '<script type="module" src="/js/m.js"></script><main><p>a</p></main>',
+        "js/m.js": 'new URL("art.svg", import.meta.url)',
+        "js/art.svg": art,
+      });
+    const found = await compareBuilds(await at("one"), await at("two"));
+    expect([...found.styleChanged.keys()]).toContain("/");
+  });
+
+  it("sees two sources of one font swap places", async () => {
+    const at = (first, second) =>
+      site({
+        "index.html":
+          '<link rel="stylesheet" href="/main.css"><main><p>a</p></main>',
+        "main.css": `@font-face{font-family:N\\75 nito;src:url(${first}),url(${second})}`,
+        "a.woff2": "a",
+        "b.woff2": "b",
+      });
+    const found = await compareBuilds(
+      await at("a.woff2", "b.woff2"),
+      await at("b.woff2", "a.woff2"),
+    );
+    expect(found.styleChanged.get("/").swapped).toContain("font:nunito");
+  });
+
+  it("reads a quoted family after a space, commas and all", () => {
+    const part = {
+      tag: "P",
+      text: "a",
+      media: "",
+      style: STYLE_PROPERTIES.map((p) =>
+        p === "font-family" ? 'Gone, "N, N", serif' : "",
+      ).join("\n"),
+      rect: { x: 0, y: 0, width: 100, height: 20 },
+      children: [],
+    };
+    expect(
+      restyledParts(part, part, new Set(), new Set(), ["font:n, n"]),
+    ).toHaveLength(1);
   });
 });

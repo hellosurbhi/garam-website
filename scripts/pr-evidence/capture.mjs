@@ -329,19 +329,35 @@ async function measureBlocks(page, whole) {
 
 /**
  * WHY walked here: a browser follows a redirect without asking the request
- * guard again, so one could leave this build. Every hop is checked first.
+ * guard again, so one could leave this build. Every hop is checked first, and
+ * the last answer is the one handed over, so no second chain is ever asked for.
+ * Null when a hop leaves the build or the chain does not end.
  */
-export async function redirectsStayLocal(route, response, from, allowed) {
+export async function followRedirects(route, response, from, allowed) {
   let [current, address] = [response, from];
   for (let hop = 0; hop < 10; hop += 1) {
-    if (current.status() < 300 || current.status() >= 400) return true;
-    const next = new URL(current.headers().location ?? "", address);
-    if (!allowed(next)) return false;
+    const { location } = current.headers();
+    if (current.status() < 300 || current.status() >= 400 || !location) {
+      return { response: current, address };
+    }
+    const next = new URL(location, address);
+    if (!allowed(next)) return null;
     address = next.href;
     current = await route.fetch({ url: address, maxRedirects: 0 });
   }
-  return false;
+  return null;
 }
+
+// WHY: the answer of a redirect's last hop is shown at the first address, so
+// relative addresses on it would be read from the wrong folder.
+const atAddress = (html, address) => {
+  const { pathname, search, hash } = new URL(address);
+  const move = `history.replaceState(null,"",${JSON.stringify(pathname + search + hash)})`;
+  // A page with no written head takes it first, after any doctype.
+  const written = /<head(?=[\s/>])[^>]*>/i;
+  const spot = written.test(html) ? written : /^\s*(?:<!doctype[^>]*>)?/i;
+  return html.replace(spot, (found) => `${found}<script>${move}</script>`);
+};
 
 async function captureOnce(
   browser,
@@ -370,23 +386,23 @@ async function captureOnce(
       const target = new URL(request.url());
       if (!allowed(target)) return route.abort();
       try {
-        const source = await route.fetch({ maxRedirects: 0 });
+        let source = await route.fetch({ maxRedirects: 0 });
+        let address = request.url();
         if (source.status() >= 300 && source.status() < 400) {
-          return (await redirectsStayLocal(
-            route,
-            source,
-            request.url(),
-            allowed,
-          ))
-            ? await route.continue()
-            : await route.abort();
+          // A build takes no writes, so only a read is followed.
+          const last = /^(GET|HEAD)$/.test(request.method())
+            ? await followRedirects(route, source, address, allowed)
+            : null;
+          if (!last) return await route.abort();
+          ({ response: source, address } = last);
         }
         if (request.resourceType() !== "document") {
           return await route.fulfill({ response: source });
         }
+        const html = stampSource(await source.text());
         return await route.fulfill({
           response: source,
-          body: stampSource(await source.text()),
+          body: address === request.url() ? html : atAddress(html, address),
         });
       } catch (error) {
         // WHY caught: thrown from a handler it ends the whole run. Aborting
@@ -608,13 +624,15 @@ export function differingPixels(left, rights, width, height, covered, size) {
   let widestRow = 0;
   const squares = new Map();
   // The passes overlap: a pixel counts once, whichever finds it first.
-  const seen = new Set();
+  // WHY a bitmap: a Set throws past 16.8 million, which one repainted section
+  // of 1280 by 13,000 pixels exceeds.
+  const seen = new Uint8Array(width * height);
   const rows = new Map();
   const count = (row, isDifferent) => {
     for (let col = 0; col < width; col += 1) {
       const pixel = row * width + col;
-      if (seen.has(pixel) || !isDifferent(col)) continue;
-      seen.add(pixel);
+      if (seen[pixel] || !isDifferent(col)) continue;
+      seen[pixel] = 1;
       differing += 1;
       rows.set(row, (rows.get(row) ?? 0) + 1);
       widestRow = Math.max(widestRow, rows.get(row));

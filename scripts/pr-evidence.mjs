@@ -93,6 +93,9 @@ const CSS_IMPORT = /(@import\s+["'])((?:\\[\s\S]|[^"'\\])+)/g;
 const CSS_ESCAPE = /\\(?:([0-9a-f]{1,6})[ \t\n\f]?|\r?\n|([\s\S]))/gi;
 // import "./a.js", export * from "./b.js" and import("./c.js").
 const RELATIVE_IMPORT = /(\b(?:import|from)\s*\(?\s*["'])(\.{1,2}\/[^"']+)/g;
+// new URL("./art.svg", import.meta.url): a file named from the module's folder.
+const MODULE_URL =
+  /(\bnew\s+URL\(\s*["'`])([^"'`$]+)(?=["'`]\s*,\s*import\.meta\.url\b)/g;
 // Only under /_astro/ is a middle part a build hash; elsewhere it is the name.
 const HASH_SEGMENT = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}(?=\.[a-z0-9]+$)/i;
 
@@ -134,7 +137,11 @@ export function absoluteReferences(html, route) {
   // WHY renamed: jsdom parses as a browser with scripts off, which reads a
   // <base> inside <noscript>. The capture browser runs scripts and sees only
   // text there, as this parser does for <noframes>, also allowed in <head>.
-  const dom = new JSDOM(html.replace(/(<\/?)noscript\b/gi, "$1noframes"), {
+  // A noframes the page really holds is set aside, so only ours turn back.
+  const readable = html
+    .replace(/(<\/?)noframes\b/gi, "$1noframes-kept")
+    .replace(/(<\/?)noscript\b/gi, "$1noframes");
+  const dom = new JSDOM(readable, {
     // Silent: it logs a line per page for an @import it cannot resolve.
     virtualConsole: new VirtualConsole(),
   });
@@ -144,22 +151,22 @@ export function absoluteReferences(html, route) {
   // first one with an address counts, even an empty one.
   const base = document.querySelector("base[href]")?.getAttribute("href") ?? "";
   const root = URL.canParse(base, page) ? new URL(base, page) : page;
-  const resolve = (ref) => {
+  /** The file of this build an address names, or null. */
+  const local = (ref) => {
     const value = ref.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, "");
     // WHY: "\\[x.png" is no address at all.
-    if (!value || /^[#?]/.test(value) || !URL.canParse(value, root)) return ref;
+    if (!value || /^[#?]/.test(value) || !URL.canParse(value, root))
+      return null;
     const url = new URL(value, root);
     // Another host, such as "\\host\a.png", is not a file of this build.
     if (url.host !== page.host || !SERVED_FILE.test(safeDecode(url.pathname)))
-      return ref;
+      return null;
     return canonicalPath(url.pathname) + url.search + url.hash;
   };
-  // Left as written unless it names a file of this build.
-  const fromCss = (written) => {
-    const value = cssUnescape(written);
-    const found = resolve(value);
-    return found === value ? written : found;
-  };
+  const resolve = (ref) => local(ref) ?? ref;
+  // Left as written unless it names a file of this build. An escaped name
+  // that already decodes to the full address is still rewritten.
+  const fromCss = (written) => local(cssUnescape(written)) ?? written;
   const styled = (css) =>
     css.replace(CSS_URL, (_, lead, dq, d, sq, s, bare) => {
       if (dq) return `${lead}"${fromCss(d)}"`;
@@ -194,10 +201,9 @@ export function absoluteReferences(html, route) {
     // JSON and other data only look like code.
     const type = element.getAttribute("type") ?? "";
     if (type && !/^module$|(?:java|ecma|j|live)script/i.test(type)) return;
-    element.textContent = element.textContent.replace(
-      RELATIVE_IMPORT,
-      (_, lead, ref) => lead + resolve(ref),
-    );
+    element.textContent = element.textContent
+      .replace(RELATIVE_IMPORT, (_, lead, ref) => lead + resolve(ref))
+      .replace(MODULE_URL, (_, lead, ref) => lead + resolve(ref));
   };
   const visit = (parent) => {
     for (const element of parent.querySelectorAll("*")) {
@@ -217,7 +223,10 @@ export function absoluteReferences(html, route) {
     }
   };
   visit(document);
-  return dom.serialize().replace(/(<\/?)noframes\b/g, "$1noscript");
+  return dom
+    .serialize()
+    .replace(/(<\/?)noframes(?![\w-])/g, "$1noscript")
+    .replace(/(<\/?)noframes-kept\b/g, "$1noframes");
 }
 
 const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
@@ -344,12 +353,15 @@ function resolveReference(from, reference) {
   return canonicalPath(new URL(clean, base).pathname);
 }
 
-/** One family name, without quotes or case. */
-const familyName = (list) =>
-  list
-    .trim()
-    .replace(/^["']|["']$/g, "")
-    .toLowerCase();
+/** One family name: decoded, without quotes or case. */
+const familyName = (name) =>
+  cssUnescape(name.trim().replace(/^["']|["']$/g, "")).toLowerCase();
+
+/** The names in a font-family list. A quoted name may hold commas. */
+const familyList = (list) =>
+  (list.match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^,"']+/g) ?? [])
+    .map(familyName)
+    .filter(Boolean);
 
 /**
  * WHY: a measured style names a font by family only, so a replaced font file
@@ -360,15 +372,23 @@ function fontFamilies(css, from, files) {
     const family = face.match(/font-family\s*:\s*([^;]+)/i)?.[1];
     if (!family) continue;
     const key = `font:${familyName(family)}`;
-    for (const match of face.matchAll(CSS_URL)) {
-      const written = match[3] ?? match[5] ?? match[6];
-      const target = resolveReference(from, cssUnescape(written));
+    let local = false;
+    // WHY the whole face: which source comes first, and which weight or range
+    // it serves, decide what is drawn as much as the files' bytes do.
+    const record = face.replace(CSS_URL, (all, lead, dq, d, sq, s, bare) => {
+      const target = resolveReference(from, cssUnescape(d ?? s ?? bare));
       const hash = target && files.get(plainPath(target));
-      if (!hash) continue;
-      // WHY a sorted set: the order stylesheets are read in is not a change.
-      const hashes = new Set([...(files.get(key)?.split(",") ?? []), hash]);
-      files.set(key, [...hashes].sort().join(","));
-    }
+      if (!hash) return all;
+      local = true;
+      return `url(${hash}`;
+    });
+    if (!local) continue;
+    const digest = createHash("sha1")
+      .update(record.replace(/\s+/g, " ").replace(/ ?([;:,]) ?/g, "$1"))
+      .digest("hex");
+    // WHY a sorted set: the order stylesheets are read in is not a change.
+    const faces = new Set([...(files.get(key)?.split(",") ?? []), digest]);
+    files.set(key, [...faces].sort().join(","));
   }
 }
 
@@ -393,11 +413,10 @@ async function readAssetDeep(dir, ref, files, seen = new Set(), depth = 0) {
   if (depth >= 3 || !/\.(?:css|m?js)$/.test(ref)) return content;
   const text = content.toString("utf8");
   const found = new Set();
-  // WHY stylesheets only: in a script, new URL(a, b) reads the same.
-  if (ref.endsWith(".css")) {
-    for (const m of text.matchAll(CSS_URL)) {
-      found.add(cssUnescape(m[3] ?? m[5] ?? m[6]));
-    }
+  // WHY lower case only in a script: new URL(a, b) is not a stylesheet url().
+  const urls = ref.endsWith(".css") ? CSS_URL : new RegExp(CSS_URL.source, "g");
+  for (const m of text.matchAll(urls)) {
+    found.add(cssUnescape(m[3] ?? m[5] ?? m[6]));
   }
   for (const m of text.matchAll(CSS_IMPORT)) found.add(cssUnescape(m[2]));
   for (const m of text.matchAll(ASSET_REFERENCE)) found.add(m[0]);
@@ -407,6 +426,7 @@ async function readAssetDeep(dir, ref, files, seen = new Set(), depth = 0) {
   )) {
     found.add(m[1]);
   }
+  for (const m of text.matchAll(MODULE_URL)) found.add(m[2]);
   const parts = [content];
   for (const reference of found) {
     const target = resolveReference(ref, reference);
@@ -1002,9 +1022,7 @@ const holds = (node, files) => {
   const drawn = drawnBy(node);
   // Any family of the list: a browser falls back past one it cannot load.
   const list = node.style.split("\n")[FONT_FAMILY] ?? "";
-  const fonts = (list.match(/"[^"]*"|'[^']*'|[^,]+/g) ?? []).map(
-    (name) => `font:${familyName(name)}`,
-  );
+  const fonts = familyList(list).map((name) => `font:${name}`);
   return files.some((file) =>
     file.startsWith("font:")
       ? Boolean(node.text) && fonts.includes(file)

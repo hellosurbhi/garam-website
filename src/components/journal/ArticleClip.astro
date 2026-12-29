@@ -4,13 +4,21 @@ import { SOCIAL_URLS } from "@/data/socials";
 
 interface Props {
   videoId: string;
-  articleSlug: string;
+  articleSlug?: string;
+  place?: "article" | "city";
+  /** Off where the page already has its own YouTube button. */
+  withLink?: boolean;
 }
 
-const { videoId, articleSlug } = Astro.props;
+const {
+  videoId,
+  articleSlug,
+  place = "article",
+  withLink = true,
+} = Astro.props;
 ---
 
-<aside class="article-clip" data-ph-view="article_clip">
+<aside class="article-clip" data-ph-view={`${place}_clip`}>
   <div class="article-clip__frame">
     <button
       type="button"
@@ -31,20 +39,22 @@ const { videoId, articleSlug } = Astro.props;
       </span>
     </button>
   </div>
-  <a
-    href={SOCIAL_URLS.youtube}
-    class="article-clip__link"
-    target="_blank"
-    rel="noopener noreferrer"
-    data-ph-capture="youtube_click"
-    data-ph-cta="youtube"
-    data-ph-section="journal"
-    data-cta-position="journal_clip"
-    data-cta-text={JOURNAL_CTA_SOCIAL.youtubeLabel}
-    data-article-slug={articleSlug}
-  >
-    {JOURNAL_CTA_SOCIAL.youtubeLabel}
-  </a>
+  {withLink && (
+    <a
+      href={SOCIAL_URLS.youtube}
+      class="article-clip__link"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-ph-capture="youtube_click"
+      data-ph-cta="youtube"
+      data-ph-section={place === "article" ? "journal" : "city"}
+      data-cta-position={`${place}_clip`}
+      data-cta-text={JOURNAL_CTA_SOCIAL.youtubeLabel}
+      data-article-slug={articleSlug}
+    >
+      {JOURNAL_CTA_SOCIAL.youtubeLabel}
+    </a>
+  )}
 </aside>
 
 <script>

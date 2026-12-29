@@ -20,6 +20,8 @@ import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
 import { EVENTS, CITY_FOLLOW, EMAIL_SIGNUP } from "@/data/copy";
 import InlineEmailSignup from "@/components/email/InlineEmailSignup.astro";
+import ArticleClip from "@/components/journal/ArticleClip.astro";
+import { YOUTUBE_VIDEO_ID } from "@/lib/constants";
 import { isAwaitingOnSale } from "@/utils/eventFilters";
 
 export function getStaticPaths() {
@@ -255,6 +257,11 @@ function renderCityText(text: string, href: string): string {
             body={followWaitlistIntro}
             city={city.displayName}
             citySlug={city.slug}
+          />
+          <ArticleClip
+            videoId={YOUTUBE_VIDEO_ID}
+            place="city"
+            withLink={false}
           />
           <div class="city-follow">
             <p class="city-follow__intro">{followIntro}</p>

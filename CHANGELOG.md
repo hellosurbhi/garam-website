@@ -1,5 +1,15 @@
 # Changelog
 
+## feat(conversion): make each page ask for the right next thing (2026-12-29)
+
+- Checkout, social and "block seen" events are counted once and only when true, and visitors are tagged by whether a show is near them.
+- Shows are never offered for sale before their on-sale time on /links or city pages.
+- An email field sits in the page on /links, /tickets, articles and city pages with no date.
+- Articles place a show or email ask, a clip and a second email ask at section ends, with a named show in the phone bar. The waitlist popup button they replaced is gone.
+- Ticket cards show venue and time. /links leads with tickets and Full Episodes. The home hero buttons say "Buy Tickets" and "Apply to Be on Stage".
+- The home hero shows the minutes of a show's start time (a 7:30 show read as 7 PM).
+- Unused PostHog preconnects removed: analytics goes through /ingest.
+
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
 
 - A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.

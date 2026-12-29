@@ -11,6 +11,7 @@ fixed entries, [x] checkboxes or "Status: Fixed" records to this file. -->
 
 ## Open
 
+- [ ] LOW: Home page email popup close button overlaps its heading on phones | Why: the X sits on top of the "?" in "Want Cheaper Tickets?" at iPhone width | Files: src/pages/index.astro | Plan: reserve room for the close button beside .popup-title without changing colors or type | Verify: phone screenshot shows the heading and the X apart
 - [ ] LOW: ESLint scans generated smoke build artifacts | Files: eslint.config.js, scripts/build-smoke-fixture.mjs
       Evidence: `eslint.config.js` excludes `dist` and `.astro` but not `.smoke-dist`. Running lint while `scripts/build-smoke-fixture.mjs` rebuilt that directory failed with ENOENT for a generated asset.
       Execution: the automated fixer denies config files. The overnight lane must prepare the exact patch and verification plan, then route implementation to a normal reviewed session worktree. Do not modify the build script as a workaround or mark this fixed after planning alone.

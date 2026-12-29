@@ -133,6 +133,12 @@ export const ARTICLE_ASKS = {
   clipTitle: "Garam Masala Dating show highlight",
 } as const;
 
+/** Buying a seat and going on stage are different asks: say which is which. */
+export const HERO_CTAS = {
+  tickets: "Buy Tickets",
+  apply: "Apply to Be on Stage",
+} as const;
+
 export const PAGES = {
   home: {
     description:
@@ -149,6 +155,8 @@ export const PAGES = {
     subtitle: "NYC's hottest desi comedy dating show 🌶️",
     notifyCta: "Notify Me",
     onSale: "On sale",
+    episodesDescription: "Watch the show on YouTube",
+    followHeading: "Follow the show",
   },
   thankYou: {
     eyebrow: "You're in",

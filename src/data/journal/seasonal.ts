@@ -236,7 +236,7 @@ export const seasonalPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Diwali is the most romantic festival on the desi calendar. Lights everywhere, new outfits, everyone in a good mood, mithai at every party, the whole thing built around the idea of new beginnings. And somehow it\u2019s also the festival where single South Asians feel most conspicuously, visibly, loudly single. The contrast is brutal. Diwali 2027 falls on Friday, October 29 (some US calendars list October 28). Here is the full 2027 guide to Diwali singles events and what actually makes them worth attending.",
+        text: "Diwali is the most romantic festival on the desi calendar. Lights everywhere, new outfits, everyone in a good mood, mithai at every party, the whole thing built around the idea of new beginnings. And somehow it\u2019s also the festival where single South Asians feel most conspicuously, visibly, loudly single. The contrast is brutal. Diwali 2027 falls on Friday, October 29 in India, while US East Coast calendars such as New York's place Lakshmi Puja on Thursday, October 28. Here is the full 2027 guide to Diwali singles events and what actually makes them worth attending.",
       },
       {
         type: "h2",
@@ -308,17 +308,17 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "Apply now to be on stage this Diwali season",
+        text: "Apply now to be on stage",
       },
       {
         type: "p",
-        text: "If you want to do something genuinely memorable this Diwali season, apply to be a contestant on Garam Masala Dating. You go on a blind date on stage in front of 250 people. It\u2019s live, it\u2019s unscripted, and it\u2019s the best story you\u2019ll have to tell for the next year. We\u2019ve had three real couples come out of the show. We\u2019ve had contestants who came to watch and met someone in the mixer after. <a href='/journal/south-asian-singles-events-nyc'>Find out more about South Asian singles events in NYC</a> and come spend Diwali with 250 people who are genuinely rooting for you.",
+        text: "If you want to do something genuinely memorable around Diwali, apply to be a contestant on Garam Masala Dating. You go on a blind date on stage in front of 250 people. It\u2019s live, it\u2019s unscripted, and it\u2019s the best story you\u2019ll have to tell for the next year. We\u2019ve had three real couples come out of the show. We\u2019ve had contestants who came to watch and met someone in the mixer after. <a href='/journal/south-asian-singles-events-nyc'>Find out more about South Asian singles events in NYC</a> and come to a show where the whole room is genuinely rooting for you.",
       },
     ],
     faqs: [
       {
         q: "Are there Diwali singles events in 2027?",
-        a: "Expect them. Diwali 2027 falls on Friday, October 29, and cities with large South Asian communities (NYC, NJ, Chicago, Houston, Bay Area) usually have events around the festival, though most 2027 listings are not published yet. Search Eventbrite for \u201CDiwali singles\u201D or \u201CSouth Asian mixer\u201D starting in September. In NYC, check the Garam Masala Dating tickets page for City Winery dates near the festival.",
+        a: "Expect them. Diwali 2027 falls on Friday, October 29 in India, while New York calendars place Lakshmi Puja on Thursday, October 28. Cities with large South Asian communities (NYC, NJ, Chicago, Houston, Bay Area) usually have events around the festival, though most 2027 listings are not published yet. Search Eventbrite for \u201CDiwali singles\u201D or \u201CSouth Asian mixer\u201D starting in September. In NYC, check the Garam Masala Dating tickets page for City Winery dates near the festival.",
       },
       {
         q: "What makes a good Diwali singles event?",

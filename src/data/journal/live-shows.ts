@@ -19,7 +19,7 @@ export const liveShowsPosts: JournalPost[] = [
     excerpt:
       "New York is the live dating show capital of the world. Nowhere else can you watch strangers fall for each other on stage on any given week, and I say that as someone who runs one of these shows and goes to all the others.",
     keyTakeaway:
-      "NYC's main live dating shows are Garam Masala Dating (a desi comedy dating show and singles mixer, open to everyone), UpDating (blindfolded blind dates) and Tinder Live (a comedy show about dating apps). Garam Masala Dating is the only one built so the audience gets to date too.",
+      "NYC's main live dating shows are Garam Masala Dating (a desi comedy dating show and singles mixer, open to everyone), UpDating (blindfolded blind dates) and Tinder Live (a comedy show about dating apps). Garam Masala Dating ends the night with a singles mixer so the audience can date too.",
     faqs: [
       {
         q: "What live dating shows are running in NYC right now?",
@@ -74,7 +74,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Full disclosure, this one is mine, so let me tell you exactly what it is and who it is for. Two real singles meet for the first time on stage and go on a blind date in front of 250 people. My co-host Wyatt and I steer the date with stand-up, games and crowd work. The audience votes on a second date. Then the venue flips into a singles mixer and the whole room gets to do what they just watched. City Winery NYC in Manhattan is home base, and the show tours to <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/edison'>Edison</a>, <a href='/cities/los-angeles'>Los Angeles</a> and <a href='/cities/san-francisco'>San Francisco</a>.",
+        text: "Full disclosure, this one is mine, so let me tell you exactly what it is and who it is for. Two real singles meet for the first time on stage and go on a blind date in front of 250 people. My co-host Wyatt and I steer the date with stand-up, games and crowd work. The audience votes on a second date. Then the venue flips into a singles mixer and the whole room gets to do what they just watched. City Winery NYC in Manhattan is home base. The 2027 dates confirmed so far are <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco.",
       },
       {
         type: "p",
@@ -90,7 +90,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I have respect for what UpDating built. It proved New York would show up for live dating as entertainment. Where it differs from us: the night is designed around watching the daters rather than getting the audience mingling, and the vibe is general NYC rather than culturally specific. If you want pure spectator sport, UpDating delivers. If you want to be a participant in the room's romantic economy, that is our lane.",
+        text: "I have respect for what UpDating built. It proved New York would show up for live dating as entertainment. Where it differs from us: its night centers on the blindfolded date with some audience participation, and the vibe is general NYC rather than culturally specific. If that blindfold premise is what grabs you, UpDating delivers. If you want a singles mixer built around South Asian daters, that is our lane.",
       },
       {
         type: "h2",
@@ -122,7 +122,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want to watch chaos with zero chance of participating, UpDating. If you want comedy about dating rather than actual dating, Tinder Live. If you want a show that ends with you actually meeting people, and especially if you are South Asian or curious about the culture, <a href='/tickets'>come to Garam Masala Dating</a>. Bring friends to any of them. Live dating shows are the rare night out that works as a date, a friend hang or a solo mission.",
+        text: "If you want blindfolded dates with some audience participation, UpDating. If you want comedy about dating rather than actual dating, Tinder Live. If you want a show that ends with you actually meeting people, and especially if you are South Asian or curious about the culture, <a href='/tickets'>come to Garam Masala Dating</a>. Bring friends to any of them. Live dating shows are the rare night out that works as a date, a friend hang or a solo mission.",
       },
       {
         type: "h2",
@@ -172,7 +172,7 @@ export const liveShowsPosts: JournalPost[] = [
     faqs: [
       {
         q: "Can you attend Love Island in person?",
-        a: "No. Love Island films on a closed villa set with no studio audience, so there is no way to attend a taping. The closest in person equivalent is a live dating show, where real singles date on stage in front of an audience that reacts and votes in real time.",
+        a: "Not the regular episodes. Love Island films on a closed villa set. Some dating franchises do hold special audience events, such as the live audience at Netflix's Love Is Blind season 6 reunion. The closest in person equivalent is a live dating show, where real singles date on stage in front of an audience that reacts and votes in real time.",
       },
       {
         q: "What dating shows can you actually attend?",
@@ -360,7 +360,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "NYC is the epicenter. City Winery NYC in Manhattan is home base for Garam Masala Dating, with shows in <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/los-angeles'>Los Angeles</a> and <a href='/cities/san-francisco'>San Francisco</a>, with a desi flavor and an audience that is fully mixed. Other cities are joining the map fast, and if yours is not on it yet you can <a href='/cities'>check your city</a> and join the waitlist. The format is spreading for a simple reason: every city has singles and every city has comedians. All it takes is a stage.",
+        text: "NYC is the epicenter. City Winery NYC in Manhattan is home base for Garam Masala Dating, with 2027 dates confirmed so far in <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. If your city has no date yet, you can <a href='/cities'>check your city</a> and join the waitlist. The format is spreading for a simple reason: every city has singles and every city has comedians. All it takes is a stage.",
       },
     ],
     ctaConfig: {
@@ -398,15 +398,15 @@ export const liveShowsPosts: JournalPost[] = [
     excerpt:
       "Somewhere between season four of your favorite dating show and your hundredth app download, a thought arrives: I want to see this happen in real life. You can.",
     keyTakeaway:
-      "Reality dating shows film on closed sets you cannot attend, but live dating shows are built for audiences. In 2027 the deepest scene is NYC, home to Garam Masala Dating, with shows in Jersey City, Boston, Philadelphia, LA and San Francisco. Tickets run about $15 to $45, and you can apply to be a dater.",
+      "Reality dating shows film on closed sets you cannot attend, but live dating shows are built for audiences. Going into 2027 the deepest scene is NYC, home to Garam Masala Dating, which has 2027 dates in Boston, Philadelphia, Manhattan and Toronto. Tickets run about $15 to $45, and you can apply to be a dater.",
     faqs: [
       {
         q: "Can you attend a dating show taping?",
-        a: "Reality dating shows like Love Island and Love Is Blind film on closed sets with no audience. The way to watch real dating as live entertainment is a live dating show, a format built specifically for audiences where real singles date on stage. NYC has multiple recurring shows and the format is spreading to other cities.",
+        a: "Regular episodes of reality dating shows like Love Island and Love Is Blind film on closed sets, though special events such as a reunion can include an audience. The way to watch real dating as live entertainment is a live dating show, a format built specifically for audiences where real singles date on stage. NYC has multiple recurring shows and the format is spreading to other cities.",
       },
       {
         q: "What cities have live dating shows in 2027?",
-        a: "New York City has the deepest scene. Garam Masala Dating calls Manhattan home and has expanded to Jersey City, Boston, Philadelphia, Edison, Los Angeles and San Francisco, growing city by city based on waitlist demand. Check garammasaladating.com/cities for your city.",
+        a: "New York City has the deepest scene. Garam Masala Dating calls Manhattan home. Its confirmed 2027 dates so far are Boston on January 16, Philadelphia on January 17, Manhattan on January 29 and Toronto on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. Check garammasaladating.com/cities for your city.",
       },
       {
         q: "How do I get tickets to a live dating show?",
@@ -441,7 +441,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "NYC is the only city where live dating has become a genuine institution. <a href='/cities/manhattan'>Garam Masala Dating calls Manhattan home</a>: two real singles on a blind date on stage, comedian hosts, 250 person crowd, audience vote and a singles mixer after where the room gets to shoot its own shots. UpDating runs blindfolded dates for a pure spectator experience. Tinder Live turns app swiping into a comedy show. You could see a different live dating format three weekends in a row without leaving the city.",
+        text: "NYC is the only city where live dating has become a genuine institution. <a href='/cities/manhattan'>Garam Masala Dating calls Manhattan home</a>: two real singles on a blind date on stage, comedian hosts, 250 person crowd, audience vote and a singles mixer after where the room gets to shoot its own shots. UpDating runs blindfolded dates with some audience participation. Tinder Live turns app swiping into a comedy show. You could see a different live dating format three weekends in a row without leaving the city.",
       },
       {
         type: "h2",
@@ -449,7 +449,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live dating shows are following the audiences. Our own tour map currently includes <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/edison'>Edison</a>, <a href='/cities/los-angeles'>Los Angeles</a> and <a href='/cities/san-francisco'>San Francisco</a>, with new cities announced based on where demand is loudest. If your city is not on that list, the <a href='/cities'>city waitlist</a> is literally how we decide where to go next. Waitlist signups are votes.",
+        text: "Live dating shows are following the audiences. Our 2027 dates confirmed so far are <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. New cities are announced based on where demand is loudest. If your city has no date yet, the <a href='/cities'>city waitlist</a> is literally how we decide where to go next. Waitlist signups are votes.",
       },
       {
         type: "h2",
@@ -713,7 +713,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "Are there touring dating shows I can get tickets to?",
-        a: "Yes. Several live dating shows tour multiple cities. Garam Masala Dating runs in NYC and tours Jersey City, Boston, Philadelphia, Edison, Los Angeles and San Francisco, adding cities based on demand. UpDating tours nationally with blindfolded blind dates. Check each show's site for city dates.",
+        a: "Yes. Several live dating shows tour multiple cities. Garam Masala Dating runs in NYC and tours. Its confirmed 2027 dates so far are Boston on January 16, Philadelphia on January 17, Manhattan on January 29 and Toronto on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. UpDating tours nationally with blindfolded blind dates. Check each show's site for city dates.",
       },
       {
         q: "Can you get a refund on dating show tickets?",
@@ -736,7 +736,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "TV dating shows do not sell tickets, they film on closed sets. The dating shows you can buy tickets to are live shows built for audiences: Garam Masala Dating in NYC, UpDating touring nationally, Tinder Live and a rotating set of comedy-club formats. If a show puts real singles on a real stage in front of a real crowd, it sells tickets. If it airs on Netflix, it does not.",
+        text: "TV dating shows do not sell tickets, they film on closed sets. The dating shows you can buy tickets to are live shows built for audiences: Garam Masala Dating in NYC, UpDating touring nationally, Tinder Live and a rotating set of comedy-club formats. If a show puts real singles on a real stage in front of a real crowd, it sells tickets. A Netflix series does not sell tickets to its regular filming.",
       },
       {
         type: "h2",
@@ -958,7 +958,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want to watch, filmed shows stream anytime. If you want to be in the room, Garam Masala Dating runs in <a href='/cities/manhattan'>Manhattan</a> with shows in <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/los-angeles'>Los Angeles</a> and <a href='/cities/san-francisco'>San Francisco</a>, and it is expanding by demand across <a href='/cities'>300+ cities</a>. It is the only live, ticketed desi dating show in America. <a href='/tickets'>Grab a ticket</a>, or <a href='/apply'>apply to be on stage</a>.",
+        text: "If you want to watch, filmed shows stream anytime. If you want to be in the room, Garam Masala Dating has 2027 dates confirmed so far in <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3, with more announced by demand across <a href='/cities'>300+ cities</a>. It is the only live, ticketed desi dating show in America. <a href='/tickets'>Grab a ticket</a>, or <a href='/apply'>apply to be on stage</a>.",
       },
     ],
     ctaConfig: {

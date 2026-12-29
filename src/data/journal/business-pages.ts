@@ -171,13 +171,13 @@ export const businessPagesPosts: JournalPost[] = [
     dateModified: "2026-12-29",
     author: "Surbhi Maheshwari",
     excerpt:
-      "Social media advertising in 2027 is more expensive and easier to ignore than brands would like. Every brand knows this. The ones paying attention are quietly moving budget somewhere else.",
+      "Going into 2027, social media advertising is more expensive and easier to ignore than brands would like. Every brand knows this. The ones paying attention are quietly moving budget somewhere else.",
     keyTakeaway:
       "Sponsoring a live event like Garam Masala Dating gives brands direct access to 250 young professional South Asian New Yorkers per show: a high-intent, culturally specific and underserved demographic that social media ads rarely reach effectively.",
     body: [
       {
         type: "p",
-        text: "Social media advertising in 2027 is more expensive and easier to ignore than brands would like. Every brand knows this. The ones paying attention are quietly moving budget somewhere else.",
+        text: "Going into 2027, social media advertising is more expensive and easier to ignore than brands would like. Every brand knows this. The ones paying attention are quietly moving budget somewhere else.",
       },
       {
         type: "h2",

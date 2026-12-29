@@ -10,11 +10,11 @@ export const entertainmentPosts: JournalPost[] = [
     dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "New York has a real South Asian comedy scene in 2027, and it is nothing like the one your parents accidentally ended up at because they thought it was a Diwali potluck. Here is every Indian comedy show worth knowing about, and one that is unlike anything else in the city.",
+      "Going into 2027, New York has a real South Asian comedy scene, and it is nothing like the one your parents accidentally ended up at because they thought it was a Diwali potluck. Here is every Indian comedy show worth knowing about, and one that is unlike anything else in the city.",
     body: [
       {
         type: "p",
-        text: "New York has a real South Asian comedy scene in 2027, and it is nothing like the one your parents accidentally ended up at because they thought it was a Diwali potluck. There are actual rooms, actual lineups, actual audiences who show up because they want to laugh and not just because someone's cousin organized it on WhatsApp. Here is every Indian comedy show worth knowing about, and one that is unlike anything else in the city.",
+        text: "Going into 2027, New York has a real South Asian comedy scene, and it is nothing like the one your parents accidentally ended up at because they thought it was a Diwali potluck. There are actual rooms, actual lineups, actual audiences who show up because they want to laugh and not just because someone's cousin organized it on WhatsApp. Here is every Indian comedy show worth knowing about, and one that is unlike anything else in the city.",
       },
       {
         type: "h2",
@@ -149,7 +149,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Here is what I think people actually want when they say they want Indian Love Is Blind. They want to see South Asian people dating in a way that reflects how they actually date, navigating the dual pressure of personal chemistry and community expectations. They want to see that tension played out honestly, without it being a punchline or an afterthought. They want to root for people who look like them and share the specific kind of exhaustion that comes with desi dating in 2027.",
+        text: "Here is what I think people actually want when they say they want Indian Love Is Blind. They want to see South Asian people dating in a way that reflects how they actually date, navigating the dual pressure of personal chemistry and community expectations. They want to see that tension played out honestly, without it being a punchline or an afterthought. They want to root for people who look like them and share the specific kind of exhaustion that comes with desi dating going into 2027.",
       },
       {
         type: "p",
@@ -254,11 +254,11 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "What the comedy scene looks like in 2027",
+        text: "The comedy scene going into 2027",
       },
       {
         type: "p",
-        text: "The landscape now has real geographic spread. New York and the Bay Area have the densest scenes, and desi comedy events also turn up in other large metro areas. In NYC, Laughing Lassi has been the flagship stand-up showcase, with monthly Friday shows at Broadway Comedy Club in 2026. In the Bay Area, Desi Comedy Fest, Masala Comedy Club, and HellaDesi in SF have built consistent audiences. Brown Noise Comedy tours nationally and draws in markets where there is not a local scene.",
+        text: "The landscape now has real geographic spread. New York and the Bay Area have the densest scenes, and desi comedy events also turn up in other large metro areas. In NYC, Laughing Lassi has been the flagship stand-up showcase, with monthly Friday shows at Broadway Comedy Club in 2026. In the Bay Area, Desi Comedy Fest, Masala Comedy Club and HellaDesi in SF have built consistent audiences. Brown Noise Comedy tours nationally and draws in markets where there is not a local scene.",
       },
       {
         type: "p",
@@ -341,14 +341,14 @@ export const entertainmentPosts: JournalPost[] = [
     metaDescription:
       "Indian Matchmaking made desi dating a cultural moment. Garam Masala Dating made it live, unscripted, and funnier. Here's what happens when the two worlds collide.",
     datePublished: "2026-05-21",
-    dateModified: "2026-07-04",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Indian Matchmaking ran three seasons on Netflix and generated more group chat activity than any South Asian-adjacent content in the streaming era. It also raised a question nobody on the show was asking: what if the matchmaking was live, the dates were on stage, and 250 strangers got to watch in real time?",
     body: [
       {
         type: "p",
-        text: "Indian Matchmaking ran three seasons on Netflix and generated more group chat activity than any South Asian-adjacent content in the streaming era. It also raised a question nobody on the show was asking: what if the matchmaking was live, the dates were on stage, and 250 strangers got to watch in real time? That is the question Garam Masala Dating answers every month at City Winery NYC in Manhattan.",
+        text: "Indian Matchmaking ran three seasons on Netflix and generated more group chat activity than any South Asian-adjacent content in the streaming era. It also raised a question nobody on the show was asking: what if the matchmaking was live, the dates were on stage, and 250 strangers got to watch in real time? That is the question Garam Masala Dating answers on stage at City Winery NYC in Manhattan.",
       },
       {
         type: "h2",
@@ -461,7 +461,7 @@ export const entertainmentPosts: JournalPost[] = [
     title: "Desi Night Out: Beyond Bollywood Parties and Bar Crawls",
     seoTitle: "Desi Night Out: Beyond Bollywood Parties",
     metaDescription:
-      "Done with the same Bollywood night at the same club? Here's what a real desi night out in NYC looks like in 2027, and one option you won't find anywhere else.",
+      "Done with the same Bollywood night at the same club? Here's what a real desi night out in NYC looks like going into 2027, and one option you won't find anywhere else.",
     datePublished: "2026-05-22",
     dateModified: "2026-12-29",
     author: "Surbhi",
@@ -486,7 +486,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "What a desi night out actually looks like in 2027",
+        text: "What a desi night out actually looks like going into 2027",
       },
       {
         type: "p",
@@ -542,11 +542,11 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Tickets for Garam Masala Dating are at garammasaladating.com. We are at City Winery NYC in Manhattan, one Friday night a month. Come as an audience member first. See what it is. If you want to be on stage, apply as a contestant after you have seen it once, most people who apply have. The format makes more sense when you have felt the room.",
+        text: "Tickets for Garam Masala Dating are at garammasaladating.com. We play City Winery NYC in Manhattan on select nights, so check the current listing. Come as an audience member first. See what it is. If you want to be on stage, apply as a contestant after you have seen it once, most people who apply have. The format makes more sense when you have felt the room.",
       },
       {
         type: "p",
-        text: "And if you are going to a Bollywood night anyway, go. Have fun. But set the expectation correctly. It is a good time. It is not where the real connections happen. For that, you need a room with enough structure to let two people actually find each other. We built that room. We run it every month. Come see what a real desi night out looks like when the goal is something more than surviving until last call.",
+        text: "And if you are going to a Bollywood night anyway, go. Have fun. But set the expectation correctly. It is a good time. It is not where the real connections happen. For that, you need a room with enough structure to let two people actually find each other. We built that room. We run it again and again. Come see what a real desi night out looks like when the goal is something more than surviving until last call.",
       },
     ],
     faqs: [

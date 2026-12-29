@@ -525,12 +525,12 @@ export const datingCulturePosts: JournalPost[] = [
     slug: "modern-arranged-marriage-2026",
     title: "Modern Arranged Marriage: How It Actually Works in 2027",
     metaDescription:
-      "Modern arranged marriage in 2027 looks nothing like the old version, and nothing like Indian Matchmaking either. Here's what it actually looks like now.",
+      "Modern arranged marriage going into 2027 looks nothing like the old version, and nothing like Indian Matchmaking either. Here's what it actually looks like now.",
     datePublished: "2026-04-30",
     dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "Modern arranged marriage has been thoroughly misrepresented, by Netflix, by aunties, and by people who've never actually been through one. Here's the real version.",
+      "Modern arranged marriage has been thoroughly misrepresented, by Netflix, by aunties and by people who've never actually been through one. Here's the real version.",
     relatedSlugs: [
       "rishta-culture-decoded",
       "semi-arranged-marriage-modern-middle-ground",
@@ -561,7 +561,7 @@ export const datingCulturePosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: 'Modern arranged marriage has been thoroughly misrepresented, by Netflix, by aunties, and by people who\'ve never actually been through one. Indian Matchmaking showed you the aesthetic (nice houses, designer outfits, Sima in a saree telling someone to "compromise") but not the actual mechanics. The real version in 2027 is more nuanced, more individual, and in many ways more functional than either the romanticized version or the horror story version people default to.',
+        text: 'Modern arranged marriage has been thoroughly misrepresented, by Netflix, by aunties and by people who\'ve never actually been through one. Indian Matchmaking showed you the aesthetic (nice houses, designer outfits, Sima in a saree telling someone to "compromise") but not the actual mechanics. The real version today is more nuanced, more individual and in many ways more functional than either the romanticized version or the horror story version people default to.',
       },
       {
         type: "h2",

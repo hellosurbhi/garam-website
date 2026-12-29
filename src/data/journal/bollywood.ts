@@ -123,7 +123,7 @@ export const bollywoodPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Most Bollywood dating content is a fantasy from a decade that no longer exists. The hero sees the heroine once and knows. They sing a song on a Swiss hillside. They fight a disapproving family. Love conquers all. Credits roll. None of that maps onto what desi dating actually looks like in 2027, which involves app fatigue, situationships, long-distance complications, and the very real question of whether you even want to be in a relationship right now.",
+        text: "Most Bollywood dating content is a fantasy from a decade that no longer exists. The hero sees the heroine once and knows. They sing a song on a Swiss hillside. They fight a disapproving family. Love conquers all. Credits roll. None of that maps onto what desi dating actually looks like going into 2027, which involves app fatigue, situationships, long-distance complications and the very real question of whether you even want to be in a relationship right now.",
       },
       {
         type: "h2",
@@ -131,7 +131,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Gehraiyaan is messy in the exact ways modern relationships are messy. Alisha is financially stuck, emotionally unfulfilled, and in a relationship that\u2019s comfortable but not growing. When she falls for Zain, the film doesn\u2019t frame it as destiny. It frames it as two people making a bad decision because their actual lives aren\u2019t working. That\u2019s a remarkably accurate portrait of how emotional affairs start in 2027: not because someone is evil, but because they\u2019re lonely in a situation that looks fine from the outside.",
+        text: "Gehraiyaan is messy in the exact ways modern relationships are messy. Alisha is financially stuck, emotionally unfulfilled and in a relationship that\u2019s comfortable but not growing. When she falls for Zain, the film doesn\u2019t frame it as destiny. It frames it as two people making a bad decision because their actual lives aren\u2019t working. That\u2019s a remarkably accurate portrait of how emotional affairs start now: not because someone is evil, but because they\u2019re lonely in a situation that looks fine from the outside.",
       },
       {
         type: "p",
@@ -159,7 +159,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That balance, both people choosing, not one person pursuing while the other yields, is genuinely rare in Bollywood. It\u2019s also exactly what dating in 2027 looks like when it\u2019s working.",
+        text: "That balance, both people choosing, not one person pursuing while the other yields, is genuinely rare in Bollywood. It\u2019s also exactly what dating looks like now when it\u2019s working.",
       },
       {
         type: "h2",
@@ -171,7 +171,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That negotiation is the reality for most South Asian singles in 2027. You\u2019re not just choosing a person. You\u2019re choosing their people. Rocky Aur Rani Kii Prem Kahaani is the most accurate mainstream Bollywood depiction of that process I\u2019ve seen in years.",
+        text: "That negotiation is the reality for most South Asian singles going into 2027. You\u2019re not just choosing a person. You\u2019re choosing their people. Rocky Aur Rani Kii Prem Kahaani is the most accurate mainstream Bollywood depiction of that process I\u2019ve seen in years.",
       },
       {
         type: "h2",
@@ -197,7 +197,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         q: "Do Bollywood movies show online dating or apps?",
-        a: "Some do, though apps are still a small part of mainstream Bollywood as of 2027. Gehraiyaan looks at modern relationship patterns without centering apps. Kho Gaye Hum Kahan (2023) goes further, with a main character who is a serial dater on Tinder.",
+        a: "Some do, though apps are still a small part of mainstream Bollywood as of late 2026. Gehraiyaan looks at modern relationship patterns without centering apps. Kho Gaye Hum Kahan (2023) goes further, with a main character who is a serial dater on Tinder.",
       },
       {
         q: "Why doesn't Bollywood reflect modern South Asian dating?",

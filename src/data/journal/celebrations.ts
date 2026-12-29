@@ -9,7 +9,7 @@ export const celebrationsPosts: JournalPost[] = [
     metaDescription:
       "Tired of the same birthday dinner? These unique birthday party entertainment ideas will make your next milestone unforgettable. Live comedy dating show, zero planning stress.",
     datePublished: "2026-08-01",
-    dateModified: "2026-12-29",
+    dateModified: "2026-08-01",
     author: "Surbhi Maheshwari",
     excerpt:
       "You've been to 14 birthday dinners this year and you remember exactly zero of them. The good news: there is a category of birthday entertainment that adults actually talk about the next morning, and it is not the thing you're picturing.",
@@ -324,7 +324,7 @@ export const celebrationsPosts: JournalPost[] = [
     metaDescription:
       "The best retirement party entertainment isn't a slideshow or a DJ. Here's what actually makes a retirement party unforgettable.",
     datePublished: "2026-08-03",
-    dateModified: "2026-12-29",
+    dateModified: "2026-08-03",
     author: "Surbhi Maheshwari",
     excerpt:
       "Retirement parties have a format problem. Someone makes a speech, someone makes a slideshow, someone gives a gift card and the retiree smiles through all of it with the expression of a person who is genuinely glad it's over. There is a better option and it doesn't involve a single PowerPoint slide.",
@@ -624,7 +624,7 @@ export const celebrationsPosts: JournalPost[] = [
     metaDescription:
       "Looking for a unique roka ceremony activity? A private live comedy dating show sets up the single guests and has the whole family talking. No recording. Flat fee.",
     datePublished: "2026-08-05",
-    dateModified: "2026-12-29",
+    dateModified: "2026-08-05",
     author: "Surbhi Maheshwari",
     excerpt:
       "The roka is a beautiful event. The couple is officially official. The families are together. The food is great. And then, about 45 minutes in, everyone has had the same four conversations and is waiting for something to happen. Here is what that something should be.",
@@ -773,7 +773,7 @@ export const celebrationsPosts: JournalPost[] = [
     metaDescription:
       "Looking for sangeet entertainment ideas that aren't just group choreography? A live comedy dating show is the most fun sangeet activity of 2027. No rehearsal needed.",
     datePublished: "2026-08-06",
-    dateModified: "2026-12-29",
+    dateModified: "2026-08-06",
     author: "Surbhi Maheshwari",
     excerpt:
       "Sangeet choreography is a beautiful tradition and also the entertainment format where the audience has memorized every beat of the formula. The first performance: lovely. The third: great effort. The seventh: someone in the back row is on their phone. There is a way to make your sangeet the one people actually talk about.",
@@ -923,7 +923,7 @@ export const celebrationsPosts: JournalPost[] = [
     metaDescription:
       "The best Indian wedding reception entertainment isn't just a DJ. Here's the one activity that keeps guests off their phones and talking for months.",
     datePublished: "2026-08-07",
-    dateModified: "2026-12-29",
+    dateModified: "2026-08-07",
     author: "Surbhi Maheshwari",
     excerpt:
       "Indian wedding receptions have perfected the art of keeping 300 people occupied without anyone ever being truly surprised. The DJ plays. The food is incredible. The couple looks beautiful. And two hours after dinner, half the guests are calculating how early they can leave without it being obvious. Here is how to be the wedding reception that none of them leave.",
@@ -1073,7 +1073,7 @@ export const celebrationsPosts: JournalPost[] = [
     metaDescription:
       "Tired of the same wedding reception entertainment? Here's the one activity that keeps guests talking, laughing and actually connecting at your wedding.",
     datePublished: "2026-08-08",
-    dateModified: "2026-12-29",
+    dateModified: "2026-08-08",
     author: "Surbhi Maheshwari",
     excerpt:
       "Every wedding reception has a DJ. Most wedding receptions have a photo booth. Some have a band. A few have a lawn game situation that makes sense in theory and collects exactly zero participants by 8pm. Here is the one reception entertainment idea that guests actually talk about at the next wedding.",

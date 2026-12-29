@@ -27,7 +27,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Apps don\u2019t have a filter for that. They have height, religion, and prompts. So you show up to dates and spend the first twenty minutes doing archaeology: excavating whether this person grew up in a house like yours. By the time you have the answer, you\u2019ve already lost the energy to find out if you actually like them.",
+        text: "Apps don\u2019t have a filter for that. They have height, religion and prompts. So you show up to dates and spend the first twenty minutes doing archaeology: excavating whether this person grew up in a house like yours. By the time you have the answer, you\u2019ve already lost the energy to find out if you actually like them.",
       },
       {
         type: "h2",
@@ -89,7 +89,7 @@ export const appAlternativesPosts: JournalPost[] = [
     faqs: [
       {
         q: "Why are so many people tired of dating apps?",
-        a: "Dating app fatigue comes from years of swiping, matching, and going on dates that feel disconnected from real life. The apps optimize for engagement, not for connection. For South Asian singles specifically, apps often lack the cultural context that makes conversations meaningful from the start.",
+        a: "Dating app fatigue comes from years of swiping, matching and going on dates that feel disconnected from real life. The apps optimize for engagement, not for connection. For South Asian singles specifically, apps often lack the cultural context that makes conversations meaningful from the start.",
       },
       {
         q: "What should I do instead of dating apps?",
@@ -97,7 +97,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "Are there good events for desi singles?",
-        a: "Yes. Desi mixers, South Asian cultural events, and live shows like Garam Masala Dating in NYC are growing in popularity. The post-show mixer at Garam Masala Dating is particularly well-regarded because the shared experience of the show breaks the ice for the entire room.",
+        a: "Yes. Desi mixers, South Asian cultural events and live shows like Garam Masala Dating in NYC are growing in popularity. The post-show mixer at Garam Masala Dating is particularly well-regarded because the shared experience of the show breaks the ice for the entire room.",
       },
       {
         q: "How bad is dating app fatigue for South Asian singles specifically?",
@@ -150,7 +150,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge is one of the biggest dating apps in the US and has a large Indian user base, particularly in major metros. The prompts-based format helps with conversation starters and you\u2019re much less likely to hit a dead pool in smaller cities. The downside is the lack of South Asian cultural filters. You\u2019ll encounter people who don\u2019t understand your context, people who are fetishizing you, and the standard Hinge noise. For South Asian users, Hinge works best as a volume play combined with very specific bios that filter for cultural fit upfront.",
+        text: "Hinge is one of the biggest dating apps in the US and has a large Indian user base, particularly in major metros. The prompts-based format helps with conversation starters and you\u2019re much less likely to hit a dead pool in smaller cities. The downside is the lack of South Asian cultural filters. You\u2019ll encounter people who don\u2019t understand your context, people who are fetishizing you and the standard Hinge noise. For South Asian users, Hinge works best as a volume play combined with very specific bios that filter for cultural fit upfront.",
       },
       {
         type: "h3",
@@ -220,7 +220,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "What South Asian dating apps are there besides Dil Mil?",
-        a: "Aisle and Ishq are South Asian-focused alternatives. For Muslim South Asians, Muzz and Salams are the main options. Hinge and Bumble have large South Asian user bases despite not being niche apps. Mirchi is another South Asian option. Yuzu, Match Group’s app for the Asian community, closed in August 2026.",
+        a: "Aisle and Ishq are South Asian-focused alternatives. For Muslim South Asians, Muzz and Salams are the main options. Hinge and Bumble have large South Asian user bases despite not being niche apps. Mirchi is another South Asian option. Yuzu, Match Group’s app for the Asian community, was pulled from the app stores in August 2026.",
       },
       {
         q: "Is there a free Dil Mil alternative?",
@@ -237,7 +237,7 @@ export const appAlternativesPosts: JournalPost[] = [
     slug: "is-dil-mil-worth-it",
     title: "Is Dil Mil Worth It? An Honest Review for Desi Singles",
     metaDescription:
-      "Is Dil Mil worth it in 2027? An honest Dil Mil review covering costs, user base, match quality, and whether it\u2019s the right app for South Asian singles.",
+      "Is Dil Mil worth it in 2027? An honest Dil Mil review covering costs, user base, match quality and whether it\u2019s the right app for South Asian singles.",
     datePublished: "2026-04-19",
     dateModified: "2026-12-29",
     appReview: {
@@ -258,7 +258,7 @@ export const appAlternativesPosts: JournalPost[] = [
     },
     author: "Surbhi",
     excerpt:
-      "Dil Mil is the first app most South Asian singles try. Whether it\u2019s worth your time depends on where you live, what you\u2019re looking for, and how much patience you have.",
+      "Dil Mil is the first app most South Asian singles try. Whether it\u2019s worth your time depends on where you live, what you\u2019re looking for and how much patience you have.",
     keyTakeaway:
       "Dil Mil is worth it if you live in a major metro with a dense South Asian community (NYC, the Bay Area, Toronto, London) and want cultural context built in. Outside those metros the pool thins out fast. The paid tier, VIP Elite, lists at $39.99 for one month. It is a good sorting tool, not a silver bullet.",
     body: [
@@ -296,7 +296,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The user pool is thin outside of major metros. If you\u2019re not in NYC, Chicago, Houston, the Bay Area, or Toronto, the app can feel empty. I\u2019ve heard from people in mid-sized cities who went weeks without seeing a new profile. That\u2019s not a swiping problem. That\u2019s a supply problem.",
+        text: "The user pool is thin outside of major metros. If you\u2019re not in NYC, Chicago, Houston, the Bay Area or Toronto, the app can feel empty. I\u2019ve heard from people in mid-sized cities who went weeks without seeing a new profile. That\u2019s not a swiping problem. That\u2019s a supply problem.",
       },
       {
         type: "p",
@@ -320,7 +320,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you\u2019re outside a major metro or you\u2019ve already tried Dil Mil and found the pool thin, <a href='/journal/best-dil-mil-alternatives'>the alternatives worth considering</a> include Hinge (for volume), Aisle (for marriage minded matching), and Muzz or Salams (for Muslim South Asians). Or, if you\u2019re in NYC, you could skip the apps entirely for a night and see what happens at a live event.",
+        text: "If you\u2019re outside a major metro or you\u2019ve already tried Dil Mil and found the pool thin, <a href='/journal/best-dil-mil-alternatives'>the alternatives worth considering</a> include Hinge (for volume), Aisle (for marriage minded matching) and Muzz or Salams (for Muslim South Asians). Or, if you\u2019re in NYC, you could skip the apps entirely for a night and see what happens at a live event.",
       },
       {
         type: "h2",
@@ -354,7 +354,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "Is Dil Mil worth the money?",
-        a: "It depends on your location. In major South Asian metro areas like NYC, Chicago, or the Bay Area, Dil Mil\u2019s VIP Elite tier (listed at $39.99 for one month) can be worth it if you\u2019re serious about finding someone with South Asian cultural context. In smaller cities, the user pool may be too thin to justify the cost.",
+        a: "It depends on your location. In major South Asian metro areas like NYC, Chicago or the Bay Area, Dil Mil\u2019s VIP Elite tier (listed at $39.99 for one month) can be worth it if you\u2019re serious about finding someone with South Asian cultural context. In smaller cities, the user pool may be too thin to justify the cost.",
       },
       {
         q: "How many users does Dil Mil have?",
@@ -383,18 +383,18 @@ export const appAlternativesPosts: JournalPost[] = [
     slug: "why-hinge-doesnt-work-for-indians",
     title: "Why Hinge Doesn\u2019t Work for Most Indians (And What Does)",
     metaDescription:
-      "Hinge gets Indian singles matches but rarely second dates. The 3 reasons the app fails South Asian users and what actually produces real dates in 2027.",
+      "Why Hinge can stall for Indian and South Asian singles in the US: three friction points and what to pair it with in 2027.",
     datePublished: "2026-04-20",
     dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Hinge is one of the biggest dating apps in America and Indians use it, but plenty of South Asian users find matches far easier to get than relationships. Here\u2019s why.",
     keyTakeaway:
-      "Hinge gets Indian users matches but rarely second dates, because the pool is culturally thin, family and background expectations do not surface in prompts, and desi representation is low outside big metros. It works best paired with a South Asian app like Dil Mil, or with in-person events where chemistry is visible immediately.",
+      "For South Asian singles in the US, Hinge can bring matches without much traction: cultural context takes work to surface, family expectations rarely show in prompts and desi representation can be low outside big metros. It works best paired with a South Asian app like Dil Mil, or with in-person events where chemistry is visible immediately.",
     body: [
       {
         type: "p",
-        text: "Indian singles are on Hinge. A lot of them. But the conversations I have after shows tell a consistent story: Hinge works okay for getting matches, terrible for getting dates, and even worse for getting to a second date with someone who actually fits your life. The gap between \u201cI\u2019m on Hinge\u201d and \u201cHinge is working for me\u201d is enormous for South Asian users specifically.",
+        text: "Indian singles are on Hinge. A lot of them. This is about South Asian singles in the US. The conversations I have after my New York shows tell a consistent story: Hinge works okay for getting matches, terrible for getting dates and even worse for getting to a second date with someone who actually fits your life. The gap between \u201cI\u2019m on Hinge\u201d and \u201cHinge is working for me\u201d is enormous for South Asian users specifically.",
       },
       {
         type: "h2",
@@ -546,7 +546,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I\u2019m not ranking by marketing copy or app store ratings. I\u2019m ranking by one question: how likely is a real South Asian single in the US to find a real relationship here? That means I\u2019m weighing user base size, cultural context, match quality, conversation conversion, and what I hear from actual users at our shows and in our contestant applications.",
+        text: "I\u2019m not ranking by marketing copy or app store ratings. I\u2019m ranking by one question: how likely is a real South Asian single in the US to find a real relationship here? That means I\u2019m weighing user base size, cultural context, match quality, conversation conversion and what I hear from actual users at our shows and in our contestant applications.",
       },
       {
         type: "h2",
@@ -620,11 +620,11 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "What happened to the Yuzu dating app?",
-        a: "Yuzu, Match Group\u2019s social and dating app for the Asian community, launched in early 2024 and closed in August 2026. It is no longer on this list.",
+        a: "Yuzu, Match Group\u2019s social and dating app for the Asian community, launched in early 2024 and was pulled from the app stores in August 2026. It is no longer on this list.",
       },
       {
         q: "What is the best dating app for Indians in the US?",
-        a: "Dil Mil for South Asian cultural context in major metros. Hinge for volume. Aisle for serious intent. Muzz for Muslim South Asians. Most successful users combine two apps rather than relying on one. The best approach depends on your location, background, and what you\u2019re looking for.",
+        a: "Dil Mil for South Asian cultural context in major metros. Hinge for volume. Aisle for serious intent. Muzz for Muslim South Asians. Using two apps widens your pool. The best approach depends on your location, background and what you\u2019re looking for.",
       },
       {
         q: "Is there a dating app specifically for Indians?",
@@ -703,7 +703,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Muzz\u2019s scale is global, which means the South Asian Muslim experience on the app is diluted by users from Arab, Southeast Asian, African, and Western Muslim communities. That\u2019s not necessarily bad, but it means the cultural specificity that South Asian Muslims often want isn\u2019t fully there. A Pakistani woman in NYC looking for a desi Muslim man who understands the cultural texture of her family life is on the same platform as users from completely different contexts. The filtering tools help, but they don\u2019t fully solve for that.",
+        text: "Muzz\u2019s scale is global, which means the South Asian Muslim experience on the app is diluted by users from Arab, Southeast Asian, African and Western Muslim communities. That\u2019s not necessarily bad, but it means the cultural specificity that South Asian Muslims often want isn\u2019t fully there. A Pakistani woman in NYC looking for a desi Muslim man who understands the cultural texture of her family life is on the same platform as users from completely different contexts. The filtering tools help, but they don\u2019t fully solve for that.",
       },
       {
         type: "p",
@@ -767,7 +767,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is not a Muslim-specific show, but our audience and contestants include South Asian Muslims alongside Hindus, Sikhs, and secular desis. The shared South Asian context is what brings people together, and within that there\u2019s real diversity. If you\u2019re Muslim and looking, the show is a good room to be in. Come watch or <a href='/apply'>apply to be on stage</a>. We\u2019ve had Muslim contestants have genuinely memorable dates. The shared brownness goes further than you\u2019d think as a starting point.",
+        text: "Garam Masala Dating is not a Muslim-specific show, but our audience and contestants include South Asian Muslims alongside Hindus, Sikhs and secular desis. The shared South Asian context is what brings people together, and within that there\u2019s real diversity. If you\u2019re Muslim and looking, the show is a good room to be in. Come watch or <a href='/apply'>apply to be on stage</a>. We\u2019ve had Muslim contestants have genuinely memorable dates. The shared brownness goes further than you\u2019d think as a starting point.",
       },
       {
         type: "p",
@@ -781,7 +781,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "Is Muzz only for Muslims?",
-        a: "Yes, Muzz is designed specifically for Muslim singles. It has features like an optional chaperone (wali) that are oriented toward halal dating norms. Non-Muslim South Asian singles should look at Dil Mil, Hinge, or Aisle instead.",
+        a: "Yes, Muzz is designed specifically for Muslim singles. It has features like an optional chaperone (wali) that are oriented toward halal dating norms. Non-Muslim South Asian singles should look at Dil Mil, Hinge or Aisle instead.",
       },
       {
         q: "How many users does Muzz have?",
@@ -811,7 +811,7 @@ export const appAlternativesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "I\u2019m going to use the word brown because it\u2019s the word most of our community actually uses for itself. South Asian is technically accurate. Desi is community-specific. Brown captures something about the shared experience of navigating American dating as someone whose family has opinions, whose culture has expectations, and whose dating app photos are assessed through a particular kind of lens. Dating as a brown person in 2027 is a specific experience, and the apps weren\u2019t built with it in mind.",
+        text: "I\u2019m going to use the word brown because it\u2019s the word most of our community actually uses for itself. South Asian is technically accurate. Desi is community-specific. Brown captures something about the shared experience of navigating American dating as someone whose family has opinions, whose culture has expectations and whose dating app photos are assessed through a particular kind of lens. Dating as a brown person today is a specific experience, and the apps weren\u2019t built with it in mind.",
       },
       {
         type: "h2",
@@ -875,7 +875,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Something is shifting. The brown singles I\u2019m talking to in 2027 are more willing to try IRL events than they were two or three years ago. The app exhaustion is real and people are looking for something that feels more human. Desi mixers, South Asian cultural nights, comedy shows with desi audiences: these are filling up.",
+        text: "Something is shifting. The brown singles I\u2019ve been talking to lately are more willing to try IRL events than they were two or three years ago. The app exhaustion is real and people are looking for something that feels more human. Desi mixers, South Asian cultural nights, comedy shows with desi audiences: these are filling up.",
       },
       {
         type: "p",
@@ -889,7 +889,7 @@ export const appAlternativesPosts: JournalPost[] = [
     faqs: [
       {
         q: "What dating apps work best for brown people?",
-        a: "Dil Mil for South Asian cultural context in major metros. Hinge for volume. Aisle for serious intent. Muzz or Salams for Muslim South Asians. Most successful users combine two apps. IRL events like Garam Masala Dating in NYC are an increasingly popular alternative.",
+        a: "Dil Mil for South Asian cultural context in major metros. Hinge for volume. Aisle for serious intent. Muzz or Salams for Muslim South Asians. Using two apps widens your pool. IRL events like Garam Masala Dating in NYC are an increasingly popular alternative.",
       },
       {
         q: "Do brown men have a harder time on dating apps?",
@@ -897,11 +897,11 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "Is it harder for South Asians to date in America?",
-        a: "South Asian singles in America navigate the intersection of American dating norms and South Asian family expectations, which creates unique challenges that most dating apps don\u2019t accommodate well. The cultural context, family involvement, and community expectations don\u2019t fit standard app frameworks.",
+        a: "South Asian singles in America navigate the intersection of American dating norms and South Asian family expectations, which creates unique challenges that most dating apps don\u2019t accommodate well. The cultural context, family involvement and community expectations don\u2019t fit standard app frameworks.",
       },
       {
         q: "What are the best IRL alternatives to dating apps for South Asians?",
-        a: "Desi mixers, South Asian cultural events, and live shows like Garam Masala Dating in NYC. The shared cultural context at South Asian IRL events removes the cultural archaeology phase that exhausts most desi singles on generic apps.",
+        a: "Desi mixers, South Asian cultural events and live shows like Garam Masala Dating in NYC. The shared cultural context at South Asian IRL events removes the cultural archaeology phase that exhausts most desi singles on generic apps.",
       },
     ],
     relatedSlugs: [
@@ -943,7 +943,7 @@ export const appAlternativesPosts: JournalPost[] = [
     title:
       "Why Dating Apps Don\u2019t Work for South Asians (And What to Do Instead)",
     metaDescription:
-      "Why don\u2019t dating apps work for South Asians? The cultural, algorithmic and structural reasons, and what actually works better for desi singles in 2027.",
+      "Why don\u2019t dating apps work for South Asians? The cultural, algorithmic and structural reasons and what actually works better for desi singles in 2027.",
     datePublished: "2026-04-24",
     dateModified: "2026-12-29",
     author: "Surbhi",
@@ -988,7 +988,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "South Asian-specific apps like Dil Mil, Aisle, and Ishq try to address this by keeping the pool culturally focused. They help. But they don\u2019t solve the problem. As I covered in <a href='/journal/best-indian-dating-apps-ranked'>my ranking of Indian dating apps</a>, every app in this space has a version of the same limitation: it can match you on surface markers but not on the things that actually determine long-term fit.",
+        text: "South Asian-specific apps like Dil Mil, Aisle and Ishq try to address this by keeping the pool culturally focused. They help. But they don\u2019t solve the problem. As I covered in <a href='/journal/best-indian-dating-apps-ranked'>my ranking of Indian dating apps</a>, every app in this space has a version of the same limitation: it can match you on surface markers but not on the things that actually determine long-term fit.",
       },
       {
         type: "h2",
@@ -1020,7 +1020,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you\u2019ve been on the apps for two or more years with nothing to show for it, you don\u2019t need a better profile. You need a different approach. Try the IRL events. Go to the desi mixers. Go to the comedy nights. And if you\u2019re in NYC, read <a href='/journal/tired-of-dating-apps-desi-singles-irl-events'>why South Asian singles are choosing IRL events in 2027</a>: I hear the same thing from single after single.",
+        text: "If you\u2019ve been on the apps for two or more years with nothing to show for it, you don\u2019t need a better profile. You need a different approach. Try the IRL events. Go to the desi mixers. Go to the comedy nights. And if you\u2019re in NYC, read <a href='/journal/tired-of-dating-apps-desi-singles-irl-events'>why South Asian singles are choosing IRL events</a>: I hear the same thing from single after single.",
       },
       {
         type: "h2",
@@ -1028,13 +1028,13 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is the #1 desi comedy dating show in NYC built for South Asian singles. Three blind dates on stage every month in front of 250 people. The chemistry is real and unscripted. The mixer after is warm and loud and full of people who are actually trying to connect rather than curate. You can come as an audience member or <a href='/apply'>apply to be a contestant</a>. Three couples have met here. More are in the pipeline. The algorithm didn\u2019t make that happen. The room did.",
+        text: "Garam Masala Dating is the #1 desi comedy dating show in NYC built for South Asian singles. Three blind dates on stage in front of 250 people. The chemistry is real and unscripted. The mixer after is warm and loud and full of people who are actually trying to connect rather than curate. You can come as an audience member or <a href='/apply'>apply to be a contestant</a>. Three couples have met here. More are in the pipeline. The algorithm didn\u2019t make that happen. The room did.",
       },
     ],
     faqs: [
       {
         q: "Why don\u2019t dating apps work for South Asians?",
-        a: "Dating apps were designed for Western individualistic dating culture and don\u2019t account for the family involvement, cultural context, and community expectations that shape South Asian dating. Racial preferences among users can also put South Asian men at a disadvantage. The result is often a harder experience for South Asian users.",
+        a: "Dating apps were designed for Western individualistic dating culture and don\u2019t account for the family involvement, cultural context and community expectations that shape South Asian dating. Racial preferences among users can also put South Asian men at a disadvantage. The result is often a harder experience for South Asian users.",
       },
       {
         q: "What should South Asian singles do instead of dating apps?",
@@ -1050,7 +1050,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "Is there a live South Asian dating show in NYC?",
-        a: "Yes. Garam Masala Dating is the #1 desi comedy dating show at City Winery NYC in Manhattan featuring South Asian singles on blind dates on stage in front of 250 people. Monthly shows with a mixer after. Tickets and contestant applications at garammasaladating.com.",
+        a: "Yes. Garam Masala Dating is the #1 desi comedy dating show at City Winery NYC in Manhattan featuring South Asian singles on blind dates on stage in front of 250 people. Shows include a mixer after. Check garammasaladating.com for current dates, tickets and contestant applications.",
       },
     ],
     relatedSlugs: [
@@ -1071,11 +1071,11 @@ export const appAlternativesPosts: JournalPost[] = [
     excerpt:
       "Canada has one of the densest South Asian populations outside South Asia, so you'd expect the apps to work here. Density is not the same as a dating scene, and Canadian desis know the difference.",
     keyTakeaway:
-      "In Canada, Dil Mil has the deepest South Asian pools in the GTA and Metro Vancouver, Hinge has the widest reach in major cities, and Muzz leads for Muslim South Asians. Outside Toronto and Vancouver the pools thin fast, so Canadian desis increasingly pair apps with community events.",
+      "In Canada, Dil Mil is the South Asian app to try first in the GTA and Metro Vancouver, Hinge has wide reach in major cities and Muzz leads for Muslim South Asians. Outside Toronto and Vancouver the pools thin fast, so Canadian desis increasingly pair apps with community events.",
     faqs: [
       {
         q: "What is the best Indian dating app in Canada?",
-        a: "Dil Mil has the deepest South Asian pools in the GTA and Metro Vancouver, the two densest desi metros in Canada. Hinge has the largest overall reach for major cities. Muzz leads for Muslim South Asians. Most people who succeed run two apps rather than one, and increasingly pair them with in-person events.",
+        a: "Dil Mil is the South Asian specific app to try first in the GTA and Metro Vancouver, two big desi metros. Hinge has the largest overall reach for major cities. Muzz leads for Muslim South Asians. Running two apps widens your pool, and you can pair them with in-person events.",
       },
       {
         q: "Does Dil Mil work in Canada?",
@@ -1146,7 +1146,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Every Canadian desi single I talk to describes the same wall: the community is huge, the family network is efficient, and yet meeting someone you actually chose, outside a wedding or an app, is nearly impossible. The scene is all festivals and family functions, none of it singles-first. That is the exact gap a live show fills. Toronto gets its first Garam Masala Dating show on April 3, 2027 at Comedy Bar on the Danforth. In Vancouver, Surrey and elsewhere, get on your city's list at garammasaladating.com and help decide where we go next.",
+        text: "Every Canadian desi single I talk to describes the same wall: the community is huge, the family network is efficient, and yet meeting someone you actually chose can still be hard. South Asian singles mixers do run in Toronto. Our format is different: a comedy dating show with blind dates on stage and a mixer after. Toronto gets its first Garam Masala Dating show on April 3, 2027 at Comedy Bar on the Danforth. In Vancouver, Surrey and elsewhere, get on your city's list at garammasaladating.com and help decide where we go next.",
       },
     ],
     rankedItems: [
@@ -1188,7 +1188,7 @@ export const appAlternativesPosts: JournalPost[] = [
     dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "People born in India are now Australia's largest overseas born group, but the dating apps have not caught up. Australian desi singles work with thinner pools than their London or Toronto cousins, and it shows.",
+      "People born in India are now Australia's largest overseas born group, but a big population does not guarantee a busy app where you live.",
     keyTakeaway:
       "In Australia, Hinge has the broadest reach in Sydney and Melbourne, Dil Mil works there with a thinner pool, and Muzz leads for Muslim South Asians. Because Australia's desi community is newer, app density lags the population, which makes in-person events disproportionately valuable for meeting South Asian singles.",
     faqs: [
@@ -1198,15 +1198,15 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "Does Dil Mil work in Australia?",
-        a: "In Sydney and Melbourne, moderately. Australia's South Asian population is large and growing fast, but it is newer than the UK or Canadian diasporas, so the desi-specific apps have shallower pools. Expect to run Dil Mil alongside Hinge rather than as your only app.",
+        a: "In Sydney and Melbourne, moderately. Australia's South Asian population is large and growing fast, but it is newer than the UK or Canadian diasporas, so desi-specific apps may show you fewer people. Running Dil Mil alongside Hinge is a sensible start.",
       },
       {
         q: "Where do South Asian singles in Australia meet in person?",
-        a: "Sydney's Harris Park and Parramatta and Melbourne's Dandenong and western suburbs anchor real community scenes, plus university associations and festival events. What Australia lacks is a singles-first live event, which is why Sydney and Melbourne are our top Australian waitlist cities.",
+        a: "Sydney's Harris Park and Parramatta and Melbourne's Dandenong and western suburbs anchor real community scenes, plus university associations and festival events. South Asian singles mixers also run in Sydney. Our format is different, a comedy dating show with blind dates on stage, and Sydney and Melbourne are our top Australian waitlist cities.",
       },
       {
         q: "Is the app pool really smaller in Australia?",
-        a: "Yes, relative to the US, UK and Canada. Australia's Indian born population has grown faster than any other overseas born group since 2015, but much of it is a recent wave, so app density lags the population. This makes in-person events disproportionately valuable here.",
+        a: "They can feel that way. By ABS figures, India born residents added about 522,000 people between 2015 and 2025, more than any other overseas born group. Population growth does not show how many are on a given app, so check what you see near you before paying.",
       },
     ],
     relatedSlugs: [
@@ -1217,7 +1217,7 @@ export const appAlternativesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "India is now the largest overseas birthplace in Australia, at about 971,000 people in June 2025 by ABS figures, but the dating apps have not caught up. Australian desi singles work with thinner pools than their London or Toronto cousins, and it shows. I run the #1 live desi comedy dating show in NYC and Sydney and Melbourne are near the top of our international waitlist, so here is the honest ranking for meeting South Asian singles in Australia in 2027, counted down to the winner.",
+        text: "India is now the largest overseas birthplace in Australia, at about 971,000 people in June 2025 by ABS figures, but a big population does not guarantee a busy app where you live. I run the #1 live desi comedy dating show in NYC and Sydney and Melbourne are near the top of our international waitlist, so here is the honest ranking for meeting South Asian singles in Australia in 2027, counted down to the winner.",
       },
       {
         type: "h2",
@@ -1225,7 +1225,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Sydney and Melbourne hold most of Australia's South Asian population, concentrated in Harris Park and Parramatta in Sydney and Dandenong, Tarneit and the western suburbs in Melbourne. The community has grown quickly, but much of it is a recent wave, which means the desi-specific apps have shallower pools than the decades-old diasporas of the UK and Canada. The general apps work, the niche apps are catching up, and the in-person scene is almost entirely festivals and family.",
+        text: "Sydney and Melbourne hold most of Australia's South Asian population, concentrated in Harris Park and Parramatta in Sydney and Dandenong, Tarneit and the western suburbs in Melbourne. The community has grown quickly, but much of it is a recent wave, so check how many people the desi-specific apps actually show near you. General apps are worth running alongside them.",
       },
       {
         type: "h2",
@@ -1257,7 +1257,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "When the app pools are thinner, the value of getting everyone in one room goes up, not down. Australia's desi singles are interesting, employed and scattered across enormous cities with no singles-first event to gather them. That is the exact gap a live show fills, and it is why Sydney and Melbourne lead our Australian waitlist. Get on your city's list at garammasaladating.com and help decide where we bring the show first.",
+        text: "When app pools feel thin, the value of getting everyone in one room goes up, not down. Australia's desi singles are interesting, employed and scattered across enormous cities. A comedy dating show is one way to get them in a room, and that is why Sydney and Melbourne lead our Australian waitlist. Get on your city's list at garammasaladating.com and help decide where we bring the show first.",
       },
     ],
     rankedItems: [
@@ -1304,7 +1304,7 @@ export const appAlternativesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "The best dating app in India for most people is Hinge if you want a relationship, Bumble if you want more room to filter before you chat and Aisle if marriage is the goal. Tinder has a cheap way in, TrulyMadly is built around marriage minded matching and happn shows you people whose paths cross yours.",
+        text: "Dating apps in India differ most in how they check who is real, what they let you hide and how serious their users are expected to be. Here are six, counted down, with what each one lists in rupees.",
       },
       {
         type: "h2",
@@ -1312,7 +1312,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This ranking is an editorial call based on what each company publishes, not on a hands on test. The questions are how the app checks that people are real, what safety controls you get, how clearly it is built for dating with intent and what the India App Store charges. Prices were checked in December 2026. The store lists several price points for each app without always saying how long each one lasts, so read the plan screen before you pay. Android prices can differ.",
+        text: "This ranking is an editorial call based on what each company publishes, not on a hands on test. The questions are how the app checks that people are real, what safety controls you get, how clearly it is built for dating with intent and what the India App Store charges. Prices were checked in December 2026. The store lists several price points for each app and often does not say how long each one lasts. Where a length is shown I give it, and where it is not, treat it as unknown and read the plan screen before you pay. Android prices can differ.",
       },
       {
         type: "h2",
@@ -1320,7 +1320,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "happn is built around crossed paths: it shows you people who have been near the places you have been, while your location stays invisible to them. The company describes verification badges, fake account detection and a moderation team that works around the clock. The India App Store lists purchases from ₹99 to ₹899. It makes most sense in a dense city.",
+        text: "happn is built around crossed paths: it shows you people who have been near the places you have been, while your exact and live location stay hidden. They can still see approximate places where you crossed paths, and you can switch that off with Hidden Crossings. The company describes verification badges, fake account detection and a moderation team that works around the clock. The India App Store lists a one week subscription at ₹99, other subscriptions from ₹149 to ₹899 with no length shown and Boost or Hello add ons from ₹99 to ₹199. It suits people in a dense city with a regular routine. Skip it if you do not want strangers knowing roughly where you go.",
       },
       {
         type: "h2",
@@ -1328,15 +1328,15 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "TrulyMadly calls itself an Indian matchmaking app and says it has over 90 lakh active users. You can raise your Trust Score by verifying a phone number, photo ID, Facebook or LinkedIn, and the company says profile photos cannot be downloaded or screenshotted. The India App Store lists membership packs and add ons from ₹799 to ₹2,499. Reviews on the listing include complaints about fake looking profiles and refunds, so try the free version first.",
+        text: "TrulyMadly calls itself an Indian matchmaking app and says it has over 90 lakh active users. You can raise your Trust Score by verifying a phone number, photo ID, Facebook or LinkedIn, and the company says profile photos cannot be downloaded or screenshotted. The India App Store lists one month of Select Plus at ₹1,199, Select packs labelled 20 weeks at ₹899, 56 weeks at ₹999 and 12 weeks at ₹2,499, plus Spark add ons from ₹799 to ₹2,499. Reviews on the listing include complaints about fake looking profiles and refunds, so try the free version first. It suits people who want marriage minded matches and do not mind verifying several details. Skip it if you want something casual.",
       },
       {
         type: "h2",
-        text: "4. Tinder: the cheapest way to start paying",
+        text: "4. Tinder: a low cost way to start paying",
       },
       {
         type: "p",
-        text: "Tinder has required a video selfie check, called Face Check, from new users in India since October 2025. The app also lets you tell a friend when you are meeting someone. The India App Store lists Tinder Plus from ₹99 to ₹369 and Tinder Gold from ₹159 to ₹1,099. Tinder is open to every kind of intent, so say what you want in your profile.",
+        text: "Tinder has required a video selfie check, called Face Check, from new users in India since October 2025. The app also lets you tell a friend when you are meeting someone. The India App Store lists Tinder Plus from ₹99 to ₹369 and Tinder Gold from ₹159 to ₹1,099, with no plan lengths shown. It suits people who want to meet widely and are open about intent. Skip it if you only want matches who are looking to marry.",
       },
       {
         type: "h2",
@@ -1344,7 +1344,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Aisle is an India focused app owned by Info Edge, the company behind Jeevansathi. It says every profile goes through a two step verification and it offers a private browsing option. It is free to download with Plus, Premium and Concierge tiers, and the India App Store lists purchases from ₹249 to ₹1,499.",
+        text: "Aisle is an India focused app owned by Info Edge, the company behind Jeevansathi. It says every profile goes through a two step verification and it offers a private browsing option. It is free to download with Plus, Premium and Concierge tiers, and the India App Store lists purchases from ₹249 to ₹1,499 with no plan lengths shown. It suits people who are dating to marry. Skip it if you are not ready for that conversation, or if you want families involved from the start, in which case compare <a href='/journal/bharatmatrimony-vs-shaadi-vs-jeevansathi'>BharatMatrimony, Shaadi and Jeevansathi</a>.",
       },
       {
         type: "h2",
@@ -1352,7 +1352,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble offers ID verification and encourages you to share date details with someone you trust. Its rule that women had to message first ended in August 2026, so either person can now start a chat. The India App Store lists Boost from ₹149, Premium from ₹279 for seven days up to ₹899 and Premium Plus at ₹599 for seven days.",
+        text: "Bumble offers ID verification and encourages you to share date details with someone you trust. Its rule that women had to message first ended in August 2026, so either person can now start a chat. The India App Store lists Premium at ₹279 or ₹399 for seven days and ₹799 for one month, Premium Plus at ₹599 for seven days, Boost at ₹149 for seven days and a one day vote add on at ₹9. It also lists Premium at ₹449 and ₹899 with no length shown. It suits people who want to see an ID verified badge before chatting. Skip it if you prefer to open with a reply to a prompt.",
       },
       {
         type: "h2",
@@ -1360,7 +1360,15 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge tops the list because its profiles give you something to reply to and its safety controls are the most detailed here. In October 2026 it announced an updated experience for India: Face Check to confirm you are a real person, a block list you can set up while joining so family or colleagues do not see you, screenshot protection on profiles and a comment filter. Some new users are placed on a waitlist before they can match. The India App Store lists Hinge+ from ₹499 to ₹1,699 and HingeX from ₹749 to ₹2,499. More detail on <a href='/journal/why-hinge-doesnt-work-for-indians'>where Hinge falls short for Indians</a> helps if your matches keep stalling.",
+        text: "Hinge tops the list because its profiles give you something to reply to and its safety controls are the most detailed here. In September 2026 it announced an updated experience for India: Face Check to confirm you are a real person, a block list you can set up while joining to keep family or colleagues from seeing you, screenshot protection on profiles and a comment filter. The block list only works on the contact details you give it, so someone who signed up with a different number or email may still see you. Some new users are placed on a waitlist before they can match. The India App Store lists Hinge+ from ₹499 to ₹1,699 and HingeX from ₹749 to ₹2,499, with no plan lengths shown. It suits people who want a relationship and will write real prompt answers. Skip it if you want to match today with no waitlist. If you live in the US, read <a href='/journal/why-hinge-doesnt-work-for-indians'>where Hinge falls short for South Asians there</a>.",
+      },
+      {
+        type: "h2",
+        text: "Why QuackQuack and Woo are not ranked",
+      },
+      {
+        type: "p",
+        text: "QuackQuack is still on the India App Store, but its listing describes mobile number verification and profile moderation rather than a selfie or ID check. Woo is left out because I could not open a store listing for it in December 2026.",
       },
       {
         type: "h2",
@@ -1368,7 +1376,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Keep the chat inside the app until you trust the person, meet in a public place, arrange your own way home and tell a friend where you will be. Never send money or take investment tips from a match. If you are cheated online, call the national cybercrime helpline on 1930 or report it at cybercrime.gov.in.",
+        text: "Keep the chat inside the app until you trust the person, meet in a public place, arrange your own way home and tell a friend where you will be. Never send money or take investment tips from a match. If you lose money, contact your bank immediately and call the national cybercrime helpline on 1930. Then complete your complaint at cybercrime.gov.in within 24 hours using the acknowledgement number you are given.",
       },
       {
         type: "h2",
@@ -1376,13 +1384,13 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is a live comedy dating show based in New York. There are no India dates to announce, but you can <a href='https://www.youtube.com/@GaramMasalaDating'>watch the show on YouTube</a> or join the waitlist below. If you live outside India, start with <a href='/journal/best-indian-dating-apps-ranked'>the best Indian dating apps ranked</a> instead.",
+        text: "Garam Masala Dating is a live comedy dating show based in New York. There are no India dates to announce, but you can <a href='https://www.youtube.com/@GaramMasalaDating'>watch the show on YouTube</a> or use the Join the waitlist button on this page. If you live outside India, start with <a href='/journal/best-indian-dating-apps-ranked'>the best Indian dating apps ranked</a> instead.",
       },
     ],
     faqs: [
       {
         q: "Which is the best dating app in India?",
-        a: "For most people looking for a relationship, Hinge. Choose Bumble if ID verification matters most to you, Aisle if you are dating to marry and Tinder if you want the lowest paid price.",
+        a: "For most people looking for a relationship, Hinge. Choose Bumble if ID verification matters most to you, Aisle if you are dating to marry.",
       },
       {
         q: "Which dating apps in India are free?",
@@ -1394,11 +1402,11 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "Which Indian dating app is best for marriage?",
-        a: "Aisle and TrulyMadly are built around serious intent. If you want families involved from the start, a matrimonial site such as <a href='/journal/bharatmatrimony-vs-shaadi-vs-jeevansathi'>Shaadi or Jeevansathi</a> is a closer fit.",
+        a: "Aisle and TrulyMadly are built around serious intent. If you want families involved from the start, a matrimonial site such as Shaadi or Jeevansathi is a closer fit.",
       },
       {
         q: "How much do dating apps cost in India?",
-        a: "In December 2026 the India App Store listed in app purchases from about ₹99 on Tinder and happn up to ₹2,499 for some HingeX and TrulyMadly options. The price depends on the tier and the length of the plan.",
+        a: "In December 2026 the India App Store listed in app purchases from ₹9 for a one day Bumble add on up to ₹2,499 for some HingeX and TrulyMadly options. Many listed prices do not show a plan length.",
       },
     ],
     relatedSlugs: [

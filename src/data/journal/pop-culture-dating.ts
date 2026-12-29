@@ -162,7 +162,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     slug: "shah-rukh-khan-effect-on-dating-expectations",
     title: "The Shah Rukh Khan Effect on Desi Dating Expectations",
     metaDescription:
-      "An entire generation grew up watching SRK run after trains and chase women across Europe. Here's what that did to desi dating expectations in 2027.",
+      "An entire generation grew up watching SRK run after trains and chase women across Europe. Here's what that did to desi dating expectations going into 2027.",
     datePublished: "2026-08-24",
     dateModified: "2026-12-29",
     author: "Surbhi",
@@ -203,7 +203,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In a 2027 dating context, this plays out in specific ways. It is the guy who keeps texting after a clear end to the conversation. The one who reads disinterest as not yet convinced. The one who thinks that his feelings for her are themselves an argument for why she should feel the same way. He is not a bad person. He learned from the best. He learned from a man who ran through airports and stopped trains and got the girl every time.",
+        text: "In a dating context today, this plays out in specific ways. It is the guy who keeps texting after a clear end to the conversation. The one who reads disinterest as not yet convinced. The one who thinks that his feelings for her are themselves an argument for why she should feel the same way. He is not a bad person. He learned from the best. He learned from a man who ran through airports and stopped trains and got the girl every time.",
       },
       {
         type: "p",
@@ -219,11 +219,11 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This creates a specific problem in 2027 dating. When the man in front of you is a real person with real uncertainty rather than a SRK hero with narrative momentum, the steady warmth of someone who just shows up consistently and communicates clearly can feel like absence. Where is the airport run? Where is the rain scene? The ordinary devoted man is standing right there, and the SRK baseline makes it hard to see him.",
+        text: "This creates a specific problem in dating now. When the man in front of you is a real person with real uncertainty rather than a SRK hero with narrative momentum, the steady warmth of someone who just shows up consistently and communicates clearly can feel like absence. Where is the airport run? Where is the rain scene? The ordinary devoted man is standing right there, and the SRK baseline makes it hard to see him.",
       },
       {
         type: "h2",
-        text: "How these expectations show up in real 2027 dating conversations",
+        text: "How these expectations show up in real dating conversations now",
       },
       {
         type: "p",
@@ -247,7 +247,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Real desi dating in 2027 that actually works looks nothing like a movie. It looks like someone who texts when they say they will. Who asks how you are and actually listens. Who is honest about what they want and what they are afraid of. Who introduces you to their friends without making it a diplomatic summit. Who talks to their family about you, not as a dramatic reveal, but as a normal part of knowing them. That is the love story worth having. It just does not have a good soundtrack yet.",
+        text: "Real desi dating now that actually works looks nothing like a movie. It looks like someone who texts when they say they will. Who asks how you are and actually listens. Who is honest about what they want and what they are afraid of. Who introduces you to their friends without making it a diplomatic summit. Who talks to their family about you, not as a dramatic reveal, but as a normal part of knowing them. That is the love story worth having. It just does not have a good soundtrack yet.",
       },
       {
         type: "p",
@@ -328,7 +328,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The most real change is that South Asian women have economic power they did not have in 1995. Simran in the original has essentially no independent agency. She has to be given permission to pursue the life she wants. The women who come to Garam Masala Dating in 2027 have careers, their own apartments, financial independence and opinions about what they want from a relationship. They are not waiting for permission. They are making choices.",
+        text: "The most real change is that South Asian women have economic power they did not have in 1995. Simran in the original has essentially no independent agency. She has to be given permission to pursue the life she wants. The women who come to Garam Masala Dating have careers, their own apartments, financial independence and opinions about what they want from a relationship. They are not waiting for permission. They are making choices.",
       },
       {
         type: "p",
@@ -370,7 +370,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is DDLJ still relevant to desi dating in 2027?",
-        a: "As a cultural reference point, yes. As a practical model, no. The film accurately captured the tension between individual desire and family expectation, which is still real. But its specific mechanics do not map onto how desi dating actually works in a diaspora context in 2027.",
+        a: "As a cultural reference point, yes. As a practical model, no. The film accurately captured the tension between individual desire and family expectation, which is still real. But its specific mechanics do not map onto how desi dating actually works in a diaspora context today.",
       },
       {
         q: "How has desi dating changed since the 1990s?",
@@ -396,7 +396,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     title: "Indian Matchmaking in 2027: What the Show Actually Gets Right",
     seoTitle: "Indian Matchmaking 2027: What It Gets Right",
     metaDescription:
-      "Three seasons of Indian Matchmaking later, the debate about Sima Aunty is still going. Here's an honest assessment of what the show nails and what it misses about desi dating in 2027.",
+      "Three seasons of Indian Matchmaking later, the debate about Sima Aunty is still going. Here's an honest assessment of what the show nails and what it misses about desi dating going into 2027.",
     datePublished: "2026-09-07",
     dateModified: "2026-12-29",
     author: "Surbhi",
@@ -473,7 +473,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Indian Matchmaking is ultimately a produced show with a narrative shape, editing choices and a cast selected for television. What it cannot be is unscripted. Garam Masala Dating is the version of this that has no edit. Two South Asian singles meet for the first time on stage. There is no producer asking them leading questions. There is a live audience that votes at the end on whether they should get a second date. It is the most honest format for what the show is trying to capture, because nothing is shaped after the fact. <a href='/tickets'>Come see for yourself.</a>",
+        text: "Indian Matchmaking is ultimately a produced show with a narrative shape, editing choices and a cast selected for television. Netflix classifies it as unscripted, but what you watch is still edited television. Garam Masala Dating is an unedited live performance of a first meeting. Two South Asian singles meet for the first time on stage. There is no producer asking them leading questions. There is a live audience that votes at the end on whether they should get a second date. It is the most honest format for what the show is trying to capture, because nothing is shaped after the fact. <a href='/tickets'>Come see for yourself.</a>",
       },
     ],
     faqs: [

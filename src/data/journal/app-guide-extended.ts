@@ -296,7 +296,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "How is Dil Mil different from Hinge for South Asian singles?",
-        a: "Dil Mil is built specifically for South Asian singles, so the pool shares more cultural context from the start. Hinge has a much larger pool but no cultural filter. Dil Mil tends to skew more marriage-forward. Most serious searchers use both.",
+        a: "Dil Mil is built specifically for South Asian singles, so the pool shares more cultural context from the start. Hinge has a much larger pool and free ethnicity and religion preferences, but not Dil Mil’s South Asian community filters. Dil Mil tends to skew more marriage-forward. Most serious searchers use both.",
       },
       {
         q: "Is Dil Mil premium worth it?",
@@ -321,10 +321,10 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Bumble or Hinge? For South Asian singles the experience on each is genuinely different. Here’s the honest comparison of pool size, match quality and which app to prioritize.",
     datePublished: "2026-11-29",
-    dateModified: "2027-02-28",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "Both apps have millions of users. One makes women message first. One shows you prompts. For desi singles, the experience on each is genuinely different.",
+      "Both apps have millions of users. One is built around swiping. One is built around prompts. For desi singles, the experience on each is genuinely different.",
     keyTakeaway:
       "For South Asian singles, Hinge generally outperforms Bumble for serious relationship intent because prompts allow more cultural personality to show through. Bumble is better for higher-volume matching in dense cities. Use Hinge as your primary and Bumble as secondary.",
     body: [
@@ -338,11 +338,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble is a swipe app where women have to send the first message after a match. Men cannot message until the woman initiates. On same-gender matches, either person can go first. The idea was to reduce the unsolicited opener problem. Hinge is a prompt-based app where you Like or comment on specific elements of someone’s profile: a photo, an answer to a prompt, a voice note. The conversation starts around something specific rather than out of thin air.",
+        text: "Bumble is a swipe app that for years required women to send the first message in heterosexual matches. That ended in August 2026: either person can now send one opening message, the chat opens when the other person replies and they have 72 hours to do it. Hinge is a prompt-based app where you Like or comment on specific elements of someone’s profile: a photo, an answer to a prompt, a voice note. The conversation starts around something specific rather than out of thin air.",
       },
       {
         type: "p",
-        text: "That structural difference matters a lot for how desi singles experience each app. Hinge prompts give you a hook. Bumble gives you a blank text box and a 24-hour clock.",
+        text: "That structural difference matters a lot for how desi singles experience each app. Hinge prompts give you a hook. Bumble gives you a blank text box and a reply window.",
       },
       {
         type: "h2",
@@ -366,15 +366,15 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "The women-message-first dynamic in desi dating culture",
+        text: "Who messages first in desi dating culture",
       },
       {
         type: "p",
-        text: "Bumble’s women-message-first rule has mixed results in desi dating specifically. On one hand, it removes a dynamic where men can send volume messages without investment. On the other hand, a lot of South Asian women find the rule uncomfortable, not because they can’t initiate but because the artificial pressure of the 24-hour window creates anxiety that the app was supposed to reduce.",
+        text: "Bumble’s women message first rule is gone, so advice built around it no longer applies. What has not changed is the blank page. A first message with nothing specific in it is easy to ignore, whoever sends it.",
       },
       {
         type: "p",
-        text: "I’ve heard from dozens of contestants who match on Bumble and then let the 24 hours expire because they can’t figure out what to say to a complete stranger with no prompt to respond to. Hinge gives you a reason to start the conversation. Bumble hands you a blank page.",
+        text: "Under the old 24 hour rule, I heard from dozens of contestants who matched on Bumble and let the clock run out because they couldn’t figure out what to say to a complete stranger with no prompt to respond to. Hinge gives you a reason to start the conversation. Bumble hands you a blank page.",
       },
       {
         type: "h2",
@@ -394,7 +394,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble tends to attract people who want agency and a modern dating dynamic. The women-message-first rule self-selects for women who are comfortable being direct, which is a positive. But Bumble also has a reputation, fairly or not, for more casual intent than Hinge. In desi dating specifically where intent is a frequent topic of conversation, that reputation matters.",
+        text: "Bumble tends to attract people who want agency and a modern dating dynamic. But Bumble also has a reputation, fairly or not, for more casual intent than Hinge. In desi dating specifically where intent is a frequent topic of conversation, that reputation matters.",
       },
       {
         type: "p",
@@ -410,7 +410,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble’s paid features include a SuperSwipe and the ability to extend the 24-hour messaging window. The SuperSwipe is less powerful than Hinge’s Rose in my experience. The extension feature is useful if you keep letting the clock expire, but solving that problem at the profile and first-message level is more sustainable than paying to buy more time.",
+        text: "Bumble’s paid features include a SuperSwipe and the ability to extend the reply window. The SuperSwipe is less powerful than Hinge’s Rose in my experience. The extension feature is useful if you keep letting the clock expire, but solving that problem at the profile and first-message level is more sustainable than paying to buy more time.",
       },
       {
         type: "h2",
@@ -428,11 +428,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is Bumble or Hinge better for South Asian singles?",
-        a: "Hinge generally outperforms Bumble for South Asian singles looking for serious relationships. The prompt format lets cultural personality come through in ways a standard bio can’t. Bumble has a larger raw user base but more noise and the women-message-first rule can create friction in desi dating contexts.",
+        a: "Hinge generally outperforms Bumble for South Asian singles looking for serious relationships. The prompt format lets cultural personality come through in ways a standard bio can’t. Bumble has a larger raw user base but more noise.",
       },
       {
-        q: "Why do South Asian women find Bumble harder to use?",
-        a: "The 24-hour window to message after a match creates pressure that often results in the match expiring rather than initiating a conversation. Hinge gives both people a specific prompt or photo to respond to, which makes starting a conversation much easier. The blank-page dynamic on Bumble is harder for everyone but especially pronounced in desi dating.",
+        q: "Do women still have to message first on Bumble?",
+        a: "No. Since August 2026 either person can send the first message, and the recipient has 72 hours to reply. Hinge still differs because you reply to a specific prompt or photo, which makes starting easier.",
       },
       {
         q: "Which cities have the best Hinge pool for South Asian singles?",

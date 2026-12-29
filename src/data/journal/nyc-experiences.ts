@@ -341,7 +341,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     faqs: [
       {
         q: "What are the best weekend activities for single people in NYC?",
-        a: "Activities that combine entertainment with natural social moments. Live shows with mixers, museum days in walkable neighborhoods, Brooklyn Flea on weekends, rooftop venues in season and neighborhood food crawls all outperform bar nights for actually meeting people. Garam Masala Dating at City Winery NYC in Manhattan includes a singles mixer after every show.",
+        a: "Activities that combine entertainment with natural social moments. Live shows with mixers, museum days in walkable neighborhoods, Brooklyn Flea on weekends from March, rooftop venues in season and neighborhood food crawls all outperform bar nights for actually meeting people. Garam Masala Dating at City Winery NYC in Manhattan includes a singles mixer after every show.",
       },
       {
         q: "Is it weird to go to events solo in NYC if you're single?",
@@ -383,7 +383,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Brooklyn Flea market in DUMBO (80 Pearl Street) is one of the best social environments in the city on a weekend. You're moving, you're looking at things and the format creates natural stopping points where conversations start. You're not cold-approaching someone at a table. You're both looking at the same vintage thing and the comment writes itself.",
+        text: "The Brooklyn Flea market in DUMBO (80 Pearl Street) is one of the best social environments in the city on a weekend. It is closed for the winter and reopens in March 2027. You're moving, you're looking at things and the format creates natural stopping points where conversations start. You're not cold-approaching someone at a table. You're both looking at the same vintage thing and the comment writes itself.",
       },
       {
         type: "p",
@@ -410,16 +410,16 @@ export const nycExperiencesPosts: JournalPost[] = [
         text: "Tickets to the show include the mixer. The crowd skews South Asian and in their 20s and 30s. Solo tickets are completely normal and common. <a href='/cities/manhattan'>Get tickets to the Manhattan show here.</a>",
       },
       {
+        type: "p",
+        text: "The Brooklyn Museum's First Saturdays (select months, register ahead) are worth planning your Saturday night around. The museum's programming is excellent and the crowd is diverse in age, interest and background in a way that most singles events aren't.",
+      },
+      {
         type: "h2",
         text: "Sunday options for single people",
       },
       {
         type: "p",
         text: "Sunday afternoons in NYC have a specific energy that Saturday nights don't. They're more relaxed. The city is slower. People are more themselves. A Sunday afternoon at a neighborhood café, a bookstore browse in the West Village or a long walk through a new neighborhood followed by brunch is a genuinely restorative way to spend a day that also occasionally produces interesting conversations.",
-      },
-      {
-        type: "p",
-        text: "The Brooklyn Museum's First Saturdays (select months, register ahead) extend into Sunday in spirit even when they technically happen on Saturdays. The museum's programming is excellent and the crowd is diverse in age, interest and background in a way that most singles events aren't.",
       },
       {
         type: "h2",
@@ -455,7 +455,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Activities that combine entertainment with natural social moments. Live shows with mixers, museum days in walkable neighborhoods, Brooklyn Flea on weekends, rooftop venues in season and neighborhood food crawls all outperform bar nights for actually meeting people.",
+        text: "Activities that combine entertainment with natural social moments. Live shows with mixers, museum days in walkable neighborhoods, Brooklyn Flea on weekends from March, rooftop venues in season and neighborhood food crawls all outperform bar nights for actually meeting people.",
       },
       {
         type: "h3",
@@ -580,7 +580,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "$20 to $40: Garam Masala Dating at City Winery NYC in Chelsea. The live desi comedy dating show runs on Fridays. Real singles on blind dates. 250 people. Whiteboard reveals. The mixer after. This is consistently one of the best Friday night experiences in the city for the price. <a href='/cities/manhattan'>Tickets and show details here.</a>",
+        text: "Under $40 to start: Garam Masala Dating at City Winery NYC in Chelsea. The live desi comedy dating show plays select nights, so check the current listing. Real singles on blind dates. 250 people. Whiteboard reveals. The mixer after. This is consistently one of the best Friday night experiences in the city for the price. <a href='/cities/manhattan'>Tickets and show details here.</a>",
       },
       {
         type: "p",
@@ -839,7 +839,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         q: "What is the best value ticketed experience in NYC for singles?",
-        a: "Garam Masala Dating at City Winery NYC in Manhattan. Tickets include the live desi comedy dating show and the singles mixer after. In the $20 to $35 range, there is nothing in the city that produces more entertainment, more social opportunity and more genuine fun per dollar.",
+        a: "Garam Masala Dating at City Winery NYC in Manhattan. Tickets include the live desi comedy dating show and the singles mixer after. With tickets starting around $15, there is nothing in the city that produces more entertainment, more social opportunity and more genuine fun per dollar.",
       },
       {
         q: "What are good ticketed experiences in NYC beyond concerts and Broadway?",
@@ -877,7 +877,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live dating shows. This is a category that NYC does better than anywhere else in the country. Garam Masala Dating at City Winery NYC is the most developed version: a 90-minute live show where real singles go on blind dates in front of 250 people, followed by a singles mixer where the whole room meets. Tickets are in the $20 to $35 range. There is nothing else in the city that produces this much entertainment and social opportunity per dollar.",
+        text: "Live dating shows. This is a category that NYC does better than anywhere else in the country. Garam Masala Dating at City Winery NYC is the most developed version: a 90-minute live show where real singles go on blind dates in front of 250 people, followed by a singles mixer where the whole room meets. Tickets start around $15. There is nothing else in the city that produces this much entertainment and social opportunity per dollar.",
       },
       {
         type: "p",
@@ -909,7 +909,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Chelsea, $20 to $35: Garam Masala Dating at City Winery NYC. The live desi comedy dating show and mixer, and the best value social evening in NYC. <a href='/cities/manhattan'>Tickets here.</a>",
+        text: "Chelsea, from about $15: Garam Masala Dating at City Winery NYC. The live desi comedy dating show and mixer, and the best value social evening in NYC. <a href='/cities/manhattan'>Tickets here.</a>",
       },
       {
         type: "p",
@@ -917,7 +917,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Jersey City, $20 to $35: Garam Masala Dating shows at venues in <a href='/cities/jersey-city'>Jersey City</a>. Same show format as Manhattan, same energy, equally good mixer.",
+        text: "Jersey City: Garam Masala Dating has played <a href='/cities/jersey-city'>Jersey City</a> before. Join the city list to hear about the next date.",
       },
       {
         type: "h2",
@@ -957,7 +957,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating at City Winery NYC in Manhattan. Tickets include the live desi comedy dating show and the singles mixer after. In the $20 to $35 range, there is nothing in the city that produces more entertainment, more social opportunity and more genuine fun per dollar.",
+        text: "Garam Masala Dating at City Winery NYC in Manhattan. Tickets include the live desi comedy dating show and the singles mixer after. With tickets starting around $15, there is nothing in the city that produces more entertainment, more social opportunity and more genuine fun per dollar.",
       },
       {
         type: "h3",
@@ -973,7 +973,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     slug: "nyc-nightlife-beyond-the-bar",
     title: "NYC Nightlife Beyond the Bar: What's Actually Good in 2027",
     metaDescription:
-      "NYC nightlife has more going on than the same three bars in the same three neighborhoods. Here's what the interesting crowd is actually doing on a Friday night in 2027.",
+      "NYC nightlife has more going on than the same three bars in the same three neighborhoods. Here's what the interesting crowd is actually doing on a Friday night going into 2027.",
     datePublished: "2026-10-26",
     dateModified: "2026-12-29",
     author: "Surbhi",
@@ -987,7 +987,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     faqs: [
       {
         q: "What is NYC nightlife like beyond bars in 2027?",
-        a: "The most interesting NYC nightlife in 2027 involves live shows, ticketed experiences and social events with built-in structure rather than open-ended bar scenes. Live comedy, live dating shows, intimate music venues, themed pop-ups and immersive experiences are all doing better than the standard bar circuit for people in their late 20s and 30s.",
+        a: "Going into 2027, the most interesting NYC nightlife involves live shows, ticketed experiences and social events with built-in structure rather than open-ended bar scenes. Live comedy, live dating shows, intimate music venues, themed pop-ups and immersive experiences are all doing better than the standard bar circuit for people in their late 20s and 30s.",
       },
       {
         q: "What do young professionals in NYC do at night besides bars?",

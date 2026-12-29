@@ -233,7 +233,7 @@ export const eventsPosts: JournalPost[] = [
     dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "App downloads are up. Match rates are down. Connection is the product nobody knows how to sell. And then people started leaving their apartments again.",
+      "Swiping is tiring. Connection is the product nobody knows how to sell. And then people started leaving their apartments again.",
     faqs: [
       {
         q: "Are in-person dating events actually growing?",
@@ -241,7 +241,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         q: "What is app burnout in dating?",
-        a: "Dating app burnout is the exhaustion and cynicism that comes from sustained, high-volume swiping with low conversion to real connection. It is common among people who have used apps for a long stretch. Symptoms include compulsive checking despite low engagement, cynicism about matches, and emotional numbness to rejection.",
+        a: "Dating app burnout is the exhaustion and cynicism that comes from sustained, high-volume swiping with low conversion to real connection. It is common among people who have used apps for a long stretch. Symptoms include compulsive checking despite low engagement, cynicism about matches and emotional numbness to rejection.",
       },
       {
         q: "What are the best in-person dating events?",
@@ -260,7 +260,7 @@ export const eventsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "App downloads are up. Match rates are down. Connection is the product nobody knows how to sell. And then people started leaving their apartments again. Eventbrite reported that attendance at singles and dating events on its platform rose 42% from 2022 to 2023. That's a lot of single people deciding that swiping is not a life.",
+        text: "Swiping is tiring. Connection is the product nobody knows how to sell. And then people started leaving their apartments again. Eventbrite reported that attendance at singles and dating events on its platform rose 42% from 2022 to 2023. That's a lot of single people deciding that swiping is not a life.",
       },
       {
         type: "p",
@@ -268,7 +268,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "The app burnout that should stop you cold",
+        text: "The app burnout behind the shift",
       },
       {
         type: "p",
@@ -328,7 +328,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The IRL wave is not going back. It's a signal, not a spike. There's a large population of burned out app users who are ready for a different approach. The question is whether you're going to wait for the apps to fix themselves, which they won't, the incentives won't change, or whether you're going to walk into a room. We make it easy. Tickets to Garam Masala Dating are at garammasaladating.com.",
+        text: "The IRL wave is not going back. There's a large population of burned out app users who are ready for a different approach. The question is whether you're going to wait for the apps to fix themselves, which they won't, the incentives won't change, or whether you're going to walk into a room. We make it easy. Tickets to Garam Masala Dating are at garammasaladating.com.",
       },
     ],
   },
@@ -455,7 +455,7 @@ export const eventsPosts: JournalPost[] = [
     metaDescription:
       "Looking for unique date ideas in 2027? The #1 desi comedy dating show beats dinner and a movie, here's why 250-person blind dates make the best first date.",
     datePublished: "2026-05-27",
-    dateModified: "2026-12-29",
+    dateModified: "2026-07-16",
     author: "Surbhi",
     excerpt:
       "You've done dinner. You've done drinks. You've done the movie neither of you wanted to see because it gave you something to talk about after. There is a better option.",
@@ -565,7 +565,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That's a good thing to say. Especially in 2027, when most of dating is still happening through the flattest possible medium. Getting someone off their phone and into a room where something genuinely funny and human is happening is an act of care. It's also just more fun than Olive Garden. Both are true simultaneously.",
+        text: "That's a good thing to say. Especially going into 2027, when most of dating is still happening through the flattest possible medium. Getting someone off their phone and into a room where something genuinely funny and human is happening is an act of care. It's also just more fun than Olive Garden. Both are true simultaneously.",
       },
       {
         type: "p",

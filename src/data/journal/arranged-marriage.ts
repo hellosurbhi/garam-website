@@ -5,7 +5,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     slug: "love-marriage-vs-arranged-marriage-data",
     title: "Love Marriage vs Arranged Marriage: A 2027 Data-Driven Comparison",
     metaDescription:
-      "Love marriage vs arranged marriage: what the data actually says about divorce rates, satisfaction, and how modern arranged marriages work in 2027.",
+      "Love marriage vs arranged marriage: what the data actually says about divorce rates, satisfaction and how modern arranged marriages work in 2027.",
     datePublished: "2026-07-20",
     dateModified: "2026-12-29",
     author: "Surbhi",
@@ -19,11 +19,11 @@ export const arrangedMarriagePosts: JournalPost[] = [
     faqs: [
       {
         q: "Do arranged marriages have lower divorce rates than love marriages?",
-        a: "Technically yes in many countries, but the comparison is misleading. Countries where arranged marriages are most common also have the highest social and legal barriers to divorce. Lower divorce rates reflect stigma, financial dependence, and family pressure as much as they reflect marital satisfaction.",
+        a: "National figures cannot tell you. Countries where arranged marriages are common, such as India, often report low divorce rates, but those totals do not separate arranged from love marriages. Low rates also reflect stigma, financial dependence and family pressure, not only how happy people are.",
       },
       {
         q: "Are arranged marriages more successful than love marriages?",
-        a: "It depends entirely on how you define success. Studies measuring reported life satisfaction show mixed results. Some find arranged marriage couples report equal or higher satisfaction after several years. Others find no meaningful difference between the two.",
+        a: "The evidence does not show that. The studies are small and they do not establish that either kind leaves people more satisfied with life. A 2012 study of 58 Indian participants living in the US found no difference between arranged and love marriages in love, satisfaction or commitment.",
       },
       {
         q: "What is a semi-arranged marriage?",
@@ -31,7 +31,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         q: "How long do arranged marriages last on average?",
-        a: "There is no reliable global average. Duration varies enormously by country, caste, class, and generation. I have not found solid diaspora data that separates how long arranged and love marriages last.",
+        a: "There is no reliable global average. Duration varies enormously by country, caste, class and generation. I have not found solid diaspora data that separates how long arranged and love marriages last.",
       },
       {
         q: "Is love marriage better than arranged marriage?",
@@ -89,7 +89,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That second version, sometimes called 'semi-arranged' or 'assisted marriage', is structurally different from a love marriage in only one way: the introduction came through family rather than through an app, a bar, or a friend of a friend. Everything after the introduction, the dating period, the decision, the timeline, is increasingly in the couple's hands. Research that treats all arranged marriages as the same category is almost useless for understanding what modern South Asian diaspora dating actually looks like. If you want to go deeper on how the system has evolved, the piece on <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2027</a> covers the full picture.",
+        text: "That second version, sometimes called 'semi-arranged' or 'assisted marriage', is structurally different from a love marriage in only one way: the introduction came through family rather than through an app, a bar or a friend of a friend. Everything after the introduction, the dating period, the decision, the timeline, is increasingly in the couple's hands. Research that treats all arranged marriages as the same category is almost useless for understanding what modern South Asian diaspora dating actually looks like. If you want to go deeper on how the system has evolved, the piece on <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2027</a> covers the full picture.",
       },
       {
         type: "h2",
@@ -109,7 +109,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you are a South Asian single navigating this in 2027, the honest answer is that neither the arranged system nor the love marriage system comes with a guarantee. What you actually control is how honest you are about what you want, how much pressure you allow into the decision, and whether the person you are considering is genuinely on your team.",
+        text: "If you are a South Asian single navigating this going into 2027, the honest answer is that neither the arranged system nor the love marriage system comes with a guarantee. What you actually control is how honest you are about what you want, how much pressure you allow into the decision and whether the person you are considering is genuinely on your team.",
       },
       {
         type: "p",
@@ -836,7 +836,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     metaDescription:
       "The arranged marriage divorce rate statistic is real, and nearly meaningless. Here is what it actually measures, and what success in marriage really means.",
     datePublished: "2026-07-27",
-    dateModified: "2026-07-27",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "The arranged marriage divorce rate statistic gets shared constantly. It is also one of the most misleading pieces of data in the entire debate. Here is what it actually means.",
@@ -848,7 +848,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     faqs: [
       {
         q: "What is the divorce rate for arranged marriages?",
-        a: "In India, the divorce rate is estimated at 1-3%. This is one of the lowest in the world and is frequently cited as proof that arranged marriages succeed. However, India also has severe legal, social, and financial barriers to divorce, making the comparison to countries with easier divorce processes almost meaningless.",
+        a: "National figures do not separate arranged from love marriages. The most commonly cited number is that only around 1% of marriages in India end in divorce, which is frequently offered as proof that arranged marriages succeed. However, India also has severe legal, social and financial barriers to divorce, making the comparison to countries with easier divorce processes almost meaningless.",
       },
       {
         q: "Are arranged marriages more stable than love marriages?",
@@ -860,17 +860,17 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         q: "Are arranged marriages happier than love marriages?",
-        a: "Survey data is mixed and methodologically messy. Some studies show higher reported satisfaction in arranged marriages over time. Others show no significant difference when controlling for religiosity and community factors. The honest answer is: we do not have clean data on this, and reported happiness in high-stigma environments is always suspect.",
+        a: "The evidence does not show that. The studies are small and messy, and a 2012 study of 58 Indian participants living in the US found no difference between arranged and love marriages in love, satisfaction or commitment. We do not have clean data on this, and reported happiness in high-stigma environments deserves caution.",
       },
       {
         q: "What does success in marriage actually mean?",
-        a: "Duration is one measure, but it is the worst measure. Better measures: whether both partners report feeling respected, valued, and genuinely chosen. Whether the relationship is one both people would enter again if they had the choice. Whether the partnership makes both people's lives larger rather than smaller.",
+        a: "Duration is one measure, but it is the worst measure. Better measures: whether both partners report feeling respected, valued and genuinely chosen. Whether the relationship is one both people would enter again if they had the choice. Whether the partnership makes both people's lives larger rather than smaller.",
       },
     ],
     body: [
       {
         type: "p",
-        text: "The arranged marriage success rate argument usually goes like this: arranged marriages have a 1-3% divorce rate in India. Love marriages in the West have a 40-50% divorce rate. Therefore arranged marriages are dramatically more successful. This argument is made by people who have a conclusion they want to reach, and have found a statistic that lets them reach it.",
+        text: "The arranged marriage success rate argument usually goes like this: only around 1% of marriages in India end in divorce, while about a third of Americans who have ever married have had a first marriage end that way. Therefore arranged marriages are dramatically more successful. This argument is made by people who have a conclusion they want to reach, and have found a statistic that lets them reach it.",
       },
       {
         type: "p",
@@ -898,11 +898,11 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Move the study to the UK or US, where divorce is legally simple and socially far more accepted, and the arranged marriage divorce rate rises. Significantly. It still does not reach the general Western population average, but the gap is a fraction of what the India comparison implies. This is not because diaspora arranged marriages are less committed. It is because when exiting a marriage is actually possible, the divorce rate starts measuring something closer to what people actually want.",
+        text: "In the US or UK, where divorce is legally easier and socially more accepted, the picture is harder to read. I have not found a solid study that compares divorce rates for arranged and love marriages in South Asian diaspora communities while controlling for the things that matter, so be suspicious of anyone who quotes one.",
       },
       {
         type: "p",
-        text: "The diaspora data is also complicated by selection effects. Diaspora families that maintain traditional arranged marriage practices often maintain higher levels of religious observance and family cohesion, both of which are independently correlated with lower divorce rates across all marriage types. When you control for those factors, the arranged/love marriage difference shrinks further.",
+        text: "Any such comparison would also have to deal with selection effects. Families that keep arranged marriage practices may differ in religious observance, family closeness and attitudes to divorce, so a raw gap between the two groups would not show that the introduction method caused it.",
       },
       {
         type: "h2",
@@ -910,7 +910,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Divorce stigma does not just keep people in bad marriages. It shapes what they report when asked about those marriages. Survey researchers have documented what is called social desirability bias, the tendency of respondents to report what they believe they should feel rather than what they actually feel. In communities with strong cultural narratives about arranged marriage success, this bias systematically inflates reported satisfaction.",
+        text: "Divorce stigma does not just keep people in bad marriages. It shapes what they report when asked about those marriages. Survey researchers have documented what is called social desirability bias, the tendency of respondents to report what they believe they should feel rather than what they actually feel. In communities with strong cultural narratives about arranged marriage success, this bias can inflate reported satisfaction.",
       },
       {
         type: "p",
@@ -926,7 +926,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If we wanted to honestly assess whether a marriage structure produces good outcomes, we would measure things like: Do both partners report feeling genuinely chosen rather than circumstantially matched? Does each partner say they would enter the marriage again if they could re-decide? Has the marriage made both people's lives larger, more capability, more connection, more possibility, or smaller?",
+        text: "If we wanted to honestly assess whether a marriage structure produces good outcomes, we would measure things like: Do both partners report feeling genuinely chosen rather than circumstantially matched? Does each partner say they would enter the marriage again if they could re-decide? Has the marriage made both people's lives larger, more capability, connection and possibility, or smaller?",
       },
       {
         type: "p",
@@ -938,11 +938,11 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you are in the arranged marriage process and someone tells you the statistics prove the system works, do not let that argument substitute for your own judgment about the specific person you are considering and the specific life you would be living. The statistics are about aggregates. Your marriage will not be an aggregate. It will be a particular relationship with a particular person, shaped by your specific values, needs, and incompatibilities.",
+        text: "If you are in the arranged marriage process and someone tells you the statistics prove the system works, do not let that argument substitute for your own judgment about the specific person you are considering and the specific life you would be living. The statistics are about aggregates. Your marriage will not be an aggregate. It will be a particular relationship with a particular person, shaped by your specific values, needs and incompatibilities.",
       },
       {
         type: "p",
-        text: "The arranged process can produce genuinely good marriages. So can every other way people find partners. What makes a marriage work is not the introduction mechanism. It is whether both people are genuine partners in the decision, whether they share enough of what matters, and whether they have the tools to navigate what they do not share. For a deeper look at how the research and the lived experience actually compare, the piece on <a href='/journal/love-marriage-vs-arranged-marriage-data'>love marriage vs arranged marriage data</a> covers the full picture.",
+        text: "The arranged process can produce genuinely good marriages. So can every other way people find partners. What makes a marriage work is not the introduction mechanism. It is whether both people are genuine partners in the decision, whether they share enough of what matters and whether they have the tools to navigate what they do not share. For a deeper look at how the research and the lived experience actually compare, the piece on <a href='/journal/love-marriage-vs-arranged-marriage-data'>love marriage vs arranged marriage data</a> covers the full picture.",
       },
       {
         type: "p",

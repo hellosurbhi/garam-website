@@ -5,7 +5,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     slug: "telugu-dating-america",
     title: "Telugu Singles in America: The Dating Landscape Nobody Covers",
     metaDescription:
-      "About 650,000 people speak Telugu at home in the US and almost none of the desi dating content is written for them. Here’s the real picture: community dynamics, caste expectations, Andhra vs. Telangana, and where Telugu singles actually meet.",
+      "About 650,000 people speak Telugu at home in the US and almost none of the desi dating content is written for them. Here’s the real picture: community dynamics, caste expectations, Andhra vs. Telangana and where Telugu singles actually meet.",
     datePublished: "2026-08-08",
     dateModified: "2026-12-29",
     author: "Surbhi",
@@ -129,7 +129,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "What’s happening right now, in 2027, is a hybrid that most Telugu families are navigating without a clear script. The children introduce someone they met on an app. The parents run background checks through the community network. Everyone pretends the process was organic. The match works or it doesn’t. This is not dishonest, it’s pragmatic, but it requires everyone involved to be somewhat comfortable with the ambiguity of which system is actually in charge.",
+        text: "What’s happening right now, going into 2027, is a hybrid that most Telugu families are navigating without a clear script. The children introduce someone they met on an app. The parents run background checks through the community network. Everyone pretends the process was organic. The match works or it doesn’t. This is not dishonest, it’s pragmatic, but it requires everyone involved to be somewhat comfortable with the ambiguity of which system is actually in charge.",
       },
       {
         type: "p",
@@ -174,7 +174,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Pakistani-American dating in 2027 is not a single thing. It’s a spectrum that runs from strictly halal courtship with family involvement from day one all the way to people who date exactly like their non-Pakistani friends do while managing a completely different presentation at home. The gap between those two ends is large and the middle is complicated.",
+        text: "Pakistani-American dating going into 2027 is not a single thing. It’s a spectrum that runs from strictly halal courtship with family involvement from day one all the way to people who date exactly like their non-Pakistani friends do while managing a completely different presentation at home. The gap between those two ends is large and the middle is complicated.",
       },
       {
         type: "p",
@@ -222,7 +222,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Most Pakistani-American singles in 2027 are somewhere in between these poles. They use apps. They meet in public. They avoid discussing the person they’re seeing until things become serious enough to involve family. They are doing something that is not quite traditional Pakistani courtship and not quite American secular dating. It’s a hybrid that doesn’t have a clean name.",
+        text: "Most Pakistani-American singles going into 2027 are somewhere in between these poles. They use apps. They meet in public. They avoid discussing the person they’re seeing until things become serious enough to involve family. They are doing something that is not quite traditional Pakistani courtship and not quite American secular dating. It’s a hybrid that doesn’t have a clean name.",
       },
       {
         type: "p",
@@ -730,7 +730,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Speed dating is having a revival and Punjabi singles are leading the charge. Here’s what to expect, what to wear, how to follow up and why in-person beats apps for Punjabi singles in 2027.",
     datePublished: "2026-09-19",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-19",
     author: "Surbhi",
     excerpt:
       "Speed dating is having a revival. And Punjabi singles are leading the charge. Here’s everything you need to know before you walk in.",

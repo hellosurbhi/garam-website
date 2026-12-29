@@ -132,7 +132,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "TikTok has a thriving desi dating content category. Some of it is genuinely useful. Some of it is performed trauma. Here's how to tell the difference.",
     datePublished: "2026-11-24",
-    dateModified: "2026-12-29",
+    dateModified: "2027-02-24",
     author: "Surbhi",
     excerpt:
       "TikTok has a thriving desi dating content category. Some of it is genuinely useful. Some of it is performing trauma for views. Here's how to tell the difference.",
@@ -227,7 +227,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "What desi TikTok reveals about where South Asian dating is in 2027",
+        text: "What desi TikTok reveals about where South Asian dating is going into 2027",
       },
       {
         type: "p",
@@ -656,7 +656,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     slug: "whatsapp-aunty-matchmaking-2026",
     title: "WhatsApp Aunty Matchmaking in 2027: How the Network Actually Works",
     metaDescription:
-      "The WhatsApp aunty matchmaking network has no algorithm. It has aunties. Here's how South Asian informal matchmaking via group chats actually works in 2027.",
+      "The WhatsApp aunty matchmaking network has no algorithm. It has aunties. Here's how South Asian informal matchmaking via group chats actually works going into 2027.",
     datePublished: "2026-12-18",
     dateModified: "2026-12-29",
     author: "Surbhi",
@@ -745,7 +745,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The most pragmatic South Asian singles in 2027 use both without hierarchy. <a href='/journal/dil-mil-complete-guide-2026'>Dil Mil for scale and privacy.</a> The aunty network for community-vouched introductions that no app can generate.",
+        text: "The most pragmatic South Asian singles use both without hierarchy. <a href='/journal/dil-mil-complete-guide-2026'>Dil Mil for scale and privacy.</a> The aunty network for community-vouched introductions that no app can generate.",
       },
     ],
     faqs: [
@@ -922,7 +922,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "Before they meet you, they've already formed an impression. Here's how South Asian singles' online presence shapes their dating reputation and what to do about it.",
     datePublished: "2026-12-30",
-    dateModified: "2026-12-30",
+    dateModified: "2027-03-30",
     author: "Surbhi",
     excerpt:
       "Before they meet you, they've already formed an impression. Your LinkedIn, your Instagram, your old Facebook photos and your Twitter history are all speaking for you.",

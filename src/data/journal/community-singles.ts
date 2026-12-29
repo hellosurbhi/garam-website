@@ -111,7 +111,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Expect a mix of formats: structured speed dating rotations, open mixer time, or both. Quality varies from one organizer to the next, and some events are rougher around the edges than others. Come with realistic expectations, an openness to conversation, and the understanding that three minutes is just enough time to know whether you want more time.",
+        text: "Expect a mix of formats: structured speed dating rotations, open mixer time or both. Quality varies from one organizer to the next, and some events are rougher around the edges than others. Come with realistic expectations, an openness to conversation and the understanding that three minutes is just enough time to know whether you want more time.",
       },
       {
         type: "p",
@@ -133,7 +133,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         q: "What should I expect at a Sikh singles event?",
-        a: "A mix of structured speed dating rotations, open mixer time, or both. Quality varies from one organizer to the next. Come with realistic expectations and openness to conversation. Three minutes is just enough time to know whether you want more.",
+        a: "A mix of structured speed dating rotations, open mixer time or both. Quality varies from one organizer to the next. Come with realistic expectations and openness to conversation. Three minutes is just enough time to know whether you want more.",
       },
     ],
     relatedSlugs: [

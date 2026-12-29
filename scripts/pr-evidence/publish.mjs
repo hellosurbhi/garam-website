@@ -249,7 +249,7 @@ const BLOCK_TAG_LINE = new RegExp(
 
 // One whole tag alone on its line. A quoted value may hold ">".
 const LONE_TAG =
-  /^ {0,3}<\/?[a-z][a-z0-9-]*(?:\s+[^\s"'=<>`/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?>\s*$/i;
+  /^ {0,3}<(?:[a-z][a-z0-9-]*(?:\s+[^\s"'=<>`/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?|\/[a-z][a-z0-9-]*\s*)>\s*$/i;
 
 // Any of these closes a block that any of them opened.
 const RAW_END = /<\/(?:pre|script|style|textarea)>/;

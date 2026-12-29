@@ -17,7 +17,7 @@ export const SKIP_SELECTOR =
  * inside the live page through page.evaluate, so it must not close over
  * anything in this module.
  */
-export function describeBlocks(doc, skip) {
+export function describeBlocks(doc, skip, whole = false) {
   const kids = (el) => [...el.children].filter((c) => !c.matches(skip));
   const ownText = (el) =>
     [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
@@ -51,6 +51,8 @@ export function describeBlocks(doc, skip) {
       (c) => !c.matches("[data-pr-added], [data-pr-extra], [hidden]"),
     );
   const sectional = (el) => /^(SECTION|ARTICLE|ASIDE|FORM)$/.test(el.tagName);
+  // True once a lone section was opened, which `whole` forbids.
+  let opened = false;
   const expand = (el) => {
     let box = el;
     let section = false;
@@ -64,7 +66,9 @@ export function describeBlocks(doc, skip) {
       // several, and all would read as new.
       const inside = written(box);
       section =
-        sectional(box) && !(inside.length > 0 && inside.every(sectional));
+        sectional(box) &&
+        (whole || !(inside.length > 0 && inside.every(sectional)));
+      if (sectional(box) && !section) opened = true;
     }
     // WHY kept whole with loose text: splitting would leave that text in no block.
     const split = !section && written(box).length > 1 && !ownText(box);
@@ -82,12 +86,14 @@ export function describeBlocks(doc, skip) {
   }
   if (ownText(doc.body)) elements.push(doc.body);
   const seen = new Map();
-  return elements.map((element) => {
+  const blocks = elements.map((element) => {
     const key = identity(element);
     const ordinal = seen.get(key) ?? 0;
     seen.set(key, ordinal + 1);
     return { key, ordinal, label: label(element), element };
   });
+  // Not enumerable: the list still compares as a plain list.
+  return Object.defineProperty(blocks, "opened", { value: opened });
 }
 
 // WHY ignored: Astro writes a build-specific id and hashed script names on each
@@ -212,8 +218,10 @@ export const hiddenParts = (doc) =>
  * <html>, <body> and the wrappers that were opened, and inline scripts. One
  * entry per attribute and script, in page order.
  */
-export function frameParts(doc) {
-  const blocks = describeBlocks(doc, SKIP_SELECTOR).map((b) => b.element);
+export function frameParts(doc, whole) {
+  const blocks = describeBlocks(doc, SKIP_SELECTOR, whole).map(
+    (b) => b.element,
+  );
   const wrappers = new Set([doc.documentElement, doc.body]);
   for (const element of blocks) {
     for (let up = element.parentElement; up; up = up.parentElement) {
@@ -223,8 +231,7 @@ export function frameParts(doc) {
   // WHY every attribute and no sorting: dir, lang or data-theme restyle a page,
   // and two wrappers swapping classes is a change. Each wrapper is listed with
   // its depth, so wrapping blocks in a plain <div> is one too.
-  const depth = (el) =>
-    el.parentElement ? depth(el.parentElement) + 1 : 0;
+  const depth = (el) => (el.parentElement ? depth(el.parentElement) + 1 : 0);
   const attributes = [...doc.querySelectorAll("*")]
     .filter((el) => wrappers.has(el) && !blocks.includes(el))
     .flatMap((el) => [
@@ -442,11 +449,21 @@ function mediaOf(el) {
 const staggerless = (style) =>
   style.replace(/(animation|transition)-delay\s*:[^;]*;?/g, "").trim();
 
+/**
+ * True when neither page may open a lone section wrapper. WHY decided together:
+ * a heading added beside two sections changed how one side split, and unchanged
+ * sections then read as removed.
+ */
+export const splitsWhole = (beforeDoc, afterDoc) =>
+  describeBlocks(beforeDoc, SKIP_SELECTOR).opened !==
+  describeBlocks(afterDoc, SKIP_SELECTOR).opened;
+
 /** The changed blocks of one page. */
 export function pageChanges(beforeDoc, afterDoc) {
   const memo = new WeakMap();
-  const before = describeBlocks(beforeDoc, SKIP_SELECTOR);
-  const after = describeBlocks(afterDoc, SKIP_SELECTOR);
+  const whole = splitsWhole(beforeDoc, afterDoc);
+  const before = describeBlocks(beforeDoc, SKIP_SELECTOR, whole);
+  const after = describeBlocks(afterDoc, SKIP_SELECTOR, whole);
   const pairs = alignLists(
     before,
     after,

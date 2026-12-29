@@ -113,23 +113,25 @@ export function stampExtras(skip) {
 
 // Comments, then raw text elements (only their opening tag counts), then tags.
 const SOURCE_TAG =
-  /<!--(?:>|->|[\s\S]*?(?:-->|--!>))|<(script|style|noscript|textarea|title)(?=[\s/>])((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?<\/\1\s*>)|<([a-zA-Z][^\s/>]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/gi;
+  /<!--(?:>|->|[\s\S]*?(?:-->|--!>))|<(script|style|noscript|textarea|title)(?=[\s/>])((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?<\/\1\s*>)|<([a-zA-Z][^\s/>]*)((?:"[^"]*"|'[^']*'|[^'">])*)>|<\/(main|template)(?=[\s/>])[^>]*>/gi;
 
 /** Mark every element written in the page source, so stampExtras can tell. */
 export function stampSource(html) {
   // Answers inside <main> are numbered as written, from 0: a script may reorder
   // or remove some before openAnswers runs.
   let answers = 0;
-  const main = [html.search(/<main[\s/>]/i), html.lastIndexOf("</main")];
+  // WHY counted tag by tag: "<main" in a script or comment opens nothing, and
+  // details kept in a <template> are not on the page.
+  const open = { main: 0, template: 0 };
   const marked = html.replace(
     SOURCE_TAG,
-    (all, raw, rawRest, body, tag, rest, offset) => {
+    (all, raw, rawRest, body, tag, rest, closed) => {
       if (raw) return `<${raw} data-pr-src=""${rawRest}>${body}`;
+      if (closed) open[closed.toLowerCase()] -= 1;
       if (tag) {
-        const asked =
-          tag.toLowerCase() === "details" &&
-          offset > main[0] &&
-          offset < main[1];
+        const name = tag.toLowerCase();
+        if (name in open) open[name] += 1;
+        const asked = name === "details" && open.main > 0 && !open.template;
         const number = asked ? ` data-pr-answer="${answers++}"` : "";
         return `<${tag} data-pr-src=""${number}${rest}>`;
       }
@@ -167,7 +169,7 @@ export function openAnswers(keep = []) {
 }
 
 /** Where every block and its visible elements sit on the rendered page. */
-async function measureBlocks(page) {
+async function measureBlocks(page, whole) {
   return page.evaluate(
     `(() => {
       const skip = ${JSON.stringify(SKIP_SELECTOR)};
@@ -205,9 +207,9 @@ async function measureBlocks(page) {
       };
       // WHY the strict ordinals are kept: the markup comparison never lists
       // [hidden] elements, and its references must still find their blocks.
-      const strict = new Map(describe(document, "[data-pr-extra]").map((b) => [b.element, b.ordinal]));
+      const strict = new Map(describe(document, "[data-pr-extra]", ${Boolean(whole)}).map((b) => [b.element, b.ordinal]));
       let extra = 1000;
-      const found = describe(document, shownSkip).map((b) => ({
+      const found = describe(document, shownSkip, ${Boolean(whole)}).map((b) => ({
         ...b,
         ordinal: strict.get(b.element) ?? extra++,
       }));
@@ -296,7 +298,13 @@ async function measureBlocks(page) {
   );
 }
 
-async function captureOnce(browser, viewport, url, route, { keepAnswers }) {
+async function captureOnce(
+  browser,
+  viewport,
+  url,
+  route,
+  { keepAnswers, whole },
+) {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     reducedMotion: "reduce",
@@ -387,7 +395,10 @@ async function captureOnce(browser, viewport, url, route, { keepAnswers }) {
       fullPage: true,
       animations: "disabled",
     });
-    return { png: png.toString("base64"), blocks: await measureBlocks(page) };
+    return {
+      png: png.toString("base64"),
+      blocks: await measureBlocks(page, whole),
+    };
   } finally {
     await context.close();
   }
@@ -470,9 +481,12 @@ export function differingPixels(left, rights, width, height, covered, size) {
   // WHY one shift for the rim, chosen on the rows inside it: letting each rim
   // pixel find its own neighbour hid a 1px border that became 2px. Never read
   // outside the block, where a shift slid a thin border out of view.
-  // A partner past the edge is read from the other side of the row instead.
-  const partner = (row, shift) =>
-    row + shift >= 0 && row + shift < height ? row + shift : row - shift;
+  // WHY two candidates past the edge: that row is outside the block, and either
+  // one alone reported an unchanged block as changed.
+  const partners = (row, shift) =>
+    row + shift >= 0 && row + shift < height
+      ? [row + shift]
+      : [row, row - shift];
   const rimShift = (from, to) => {
     let chosen = 0;
     let fewest = Infinity;
@@ -495,9 +509,10 @@ export function differingPixels(left, rights, width, height, covered, size) {
   const lost = (row, col) => {
     const shift = shifts[row < 2 ? 0 : 1];
     const at = (r) => (r * width + col) * 4;
+    const unmatched = (one, other, by) =>
+      partners(row, by).every((r) => gap(one, at(row), other, at(r)) > 24);
     return (
-      gap(left, at(row), rights[0], at(partner(row, shift))) > 24 ||
-      gap(rights[0], at(row), left, at(partner(row, -shift))) > 24
+      unmatched(left, rights[0], shift) || unmatched(rights[0], left, -shift)
     );
   };
   let differing = 0;

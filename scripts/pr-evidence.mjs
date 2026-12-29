@@ -25,6 +25,7 @@ import {
   overlayWords,
   hiddenParts,
   pageChanges,
+  splitsWhole,
   frameParts,
 } from "./pr-evidence/changes.mjs";
 import {
@@ -73,8 +74,9 @@ const MAX_STYLE_PAGES = 60;
 // WHY images and fonts too, not only /_astro/: a replaced file in public/ keeps
 // its name, so the page markup is identical and only the file's bytes tell the
 // change apart. The lookbehind skips absolute URLs such as https://host/a.png.
+// The first form takes a whole quoted value, so "(" and "," may be in the name.
 const ASSET_REFERENCE =
-  /(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
+  /(?<=["'])\/(?!\/)(?:(?!,\/)[^"'\s?#<>])*\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?=["'?#])|(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
 const RELATIVE_FILE =
   /^(?![/#?]|[a-z][a-z0-9+.-]*:)[^?#]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?:[?#]|$)/i;
 const TAG = /<[a-z][^\s/>]*(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
@@ -83,6 +85,11 @@ const REFERENCE_ATTRIBUTE =
 const CSS_URL = /(url\(\s*(?:["']|&quot;)?)([^"'\s)&]+)/gi;
 const BASE_HREF = /<base\b[^>]*?\shref\s*=\s*["']?([^"'\s>]+)/i;
 const STYLE_OR_SCRIPT = /(<(style|script)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)/gi;
+const STYLE_ATTRIBUTE = /\sstyle\s*=\s*(?:"[^"]*"|'[^']*')/gi;
+const NOT_MARKUP =
+  /<!--[\s\S]*?-->|<(script|style|template|textarea)\b[\s\S]*?<\/\1\s*>/gi;
+// Only for resolving addresses, never requested.
+const LOCAL = "http://site.invalid";
 const CSS_IMPORT = /(@import\s+["'])([^"']+)/g;
 // import "./a.js", export * from "./b.js" and import("./c.js").
 const RELATIVE_IMPORT = /(\b(?:import|from)\s*\(?\s*["'])(\.{1,2}\/[^"']+)/g;
@@ -93,16 +100,25 @@ const RELATIVE_IMPORT = /(\b(?:import|from)\s*\(?\s*["'])(\.{1,2}\/[^"']+)/g;
  * url() are read, so a file name in a sentence is left alone.
  */
 export function absoluteReferences(html, route) {
-  // WHY <base>: it moves where every relative address on the page points.
-  const base = html.match(BASE_HREF)?.[1] ?? "";
-  const remote = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(base);
-  const from = base.startsWith("/")
-    ? base
-    : path.posix.join(path.posix.dirname(route), base);
-  // The "_" keeps a trailing slash meaning "inside this folder".
-  const folder = path.posix.dirname(base ? `${from}_` : route);
-  const resolve = (ref) =>
-    !remote && RELATIVE_FILE.test(ref) ? path.posix.join(folder, ref) : ref;
+  // WHY <base>: it moves where every relative address on the page points. One
+  // written in a comment, a script or a template moves nothing.
+  const base = html.replace(NOT_MARKUP, "").match(BASE_HREF)?.[1] ?? "";
+  const page = new URL(route, LOCAL);
+  const root = URL.canParse(base, page) ? new URL(base, page) : page;
+  const resolve = (ref) => {
+    // "%76" and "v" are the same address.
+    const plain = ref.replace(/%([0-9a-f]{2})/gi, (all, hex) => {
+      const char = String.fromCharCode(parseInt(hex, 16));
+      return /[a-z0-9._~-]/i.test(char) ? char : all;
+    });
+    if (root.host !== page.host || !RELATIVE_FILE.test(plain)) {
+      return plain.startsWith("/") ? plain : ref;
+    }
+    const url = new URL(plain, root);
+    return url.pathname + url.search + url.hash;
+  };
+  const styled = (css) =>
+    css.replace(CSS_URL, (_, lead, ref) => lead + resolve(ref));
   // WHY split on a comma only after a size: "a.png 1x,b.png" is two files,
   // while a data: address may hold commas of its own.
   const srcset = (value) =>
@@ -119,19 +135,31 @@ export function absoluteReferences(html, route) {
       .join("");
   return html
     .replace(TAG, (tag) =>
-      tag.replace(REFERENCE_ATTRIBUTE, (_, lead, double, single, bare) => {
-        const value = double ?? single ?? bare;
-        const quote =
-          double !== undefined ? '"' : single !== undefined ? "'" : "";
-        const next = /srcset/i.test(lead) ? srcset(value) : resolve(value);
-        return `${lead}${quote}${next}${quote}`;
-      }),
+      tag
+        .replace(REFERENCE_ATTRIBUTE, (_, lead, double, single, bare) => {
+          const value = double ?? single ?? bare;
+          const quote =
+            double !== undefined ? '"' : single !== undefined ? "'" : "";
+          const next = /srcset/i.test(lead) ? srcset(value) : resolve(value);
+          return `${lead}${quote}${next}${quote}`;
+        })
+        .replace(STYLE_ATTRIBUTE, (all) => styled(all)),
     )
-    .replace(CSS_URL, (_, lead, ref) => lead + resolve(ref))
-    .replace(STYLE_OR_SCRIPT, (_, open, name, body, close) => {
-      const pattern =
-        name.toLowerCase() === "style" ? CSS_IMPORT : RELATIVE_IMPORT;
-      const next = body.replace(pattern, (__, lead, ref) => lead + resolve(ref));
+    .replace(STYLE_OR_SCRIPT, (all, open, name, body, close) => {
+      if (name.toLowerCase() === "style") {
+        const next = styled(body).replace(
+          CSS_IMPORT,
+          (_, lead, ref) => lead + resolve(ref),
+        );
+        return open + next + close;
+      }
+      // JSON and other data only look like code.
+      const type = open.match(/\stype\s*=\s*["']?([^"'\s>]*)/i)?.[1] ?? "";
+      if (type && !/^module$|javascript/i.test(type)) return all;
+      const next = body.replace(
+        RELATIVE_IMPORT,
+        (_, lead, ref) => lead + resolve(ref),
+      );
       return open + next + close;
     });
 }
@@ -419,14 +447,13 @@ const localCause = (name, template, delta) =>
   `${name}:${template ?? createHash("sha1").update(JSON.stringify(delta)).digest("hex")}`;
 
 /**
- * The source outside <head>, gaps between tags evened out. WHY runs inside text
- * are kept: under white-space: pre every space paints.
+ * The source outside <head>, spaces as written. WHY not evened out: under
+ * white-space: pre every one paints.
  */
 export const sourceSpacing = (html) =>
   html
     .replace(/<head\b[\s\S]*?<\/head>/i, "")
-    .replace(ASSET_REFERENCE, (ref) => ref.replace(HASHED_ASSET, "$1.$2"))
-    .replace(/>\s+</g, "> <");
+    .replace(ASSET_REFERENCE, (ref) => ref.replace(HASHED_ASSET, "$1.$2"));
 
 const VOID_TAGS =
   /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
@@ -434,7 +461,7 @@ const SPACED_TAG =
   /<(\/?)([a-z][a-z0-9-]*)\b((?:"[^"]*"|'[^']*'|[^'">])*)>(\s*)(?=<(\/?[a-z][a-z0-9-]*)|([^<]*))/gi;
 
 /**
- * Each pair of touching tags, whether the source has a gap between them and the
+ * Each pair of touching tags, the gap the source has between them and the
  * elements it sits in, plus each run of spaces inside text. WHY the elements:
  * the same pair closed in the footer and in a list is two different edits.
  */
@@ -452,7 +479,8 @@ function tagGaps(html) {
       open.push(first ? `${name}.${first}` : name);
     }
     const where = open.join(">");
-    if (next) gaps.push(`${where}:${closing}${name}${gap ? " " : ""}${next}`);
+    if (next)
+      gaps.push(`${where}:${closing}${name}${JSON.stringify(gap)}${next}`);
     const runs = `${gap}${text ?? ""}`.match(/\s{2,}|[\n\t]/g);
     if (!next && runs) gaps.push(`${where}:${JSON.stringify(runs)}`);
   }
@@ -547,6 +575,7 @@ export async function compareBuilds(beforeDir, afterDir) {
   const templateOf = templateFinder(candidates);
   const pages = new Map();
   const styleChanged = new Map();
+  const wholeRoutes = new Set();
   const added = [];
   const removed = [];
   const overlays = new Set();
@@ -583,11 +612,15 @@ export async function compareBuilds(beforeDir, afterDir) {
         parse(withoutNoscript(normalizeWhitespace(side.html))),
       );
       blocks = pageChanges(x, y);
+      if (splitsWhole(x, y)) wholeRoutes.add(route);
       // WHY only the difference is hashed: every page has its own scripts and
       // hidden text, and one shared edit became one change per page.
       for (const [name, read] of [
         ["hidden content", hiddenParts],
-        ["page wrapper or script", frameParts],
+        [
+          "page wrapper or script",
+          (doc) => frameParts(doc, wholeRoutes.has(route)),
+        ],
       ]) {
         const [was, is] = [read(x), read(y)];
         if (was.join("\u0000") !== is.join("\u0000")) {
@@ -613,6 +646,13 @@ export async function compareBuilds(beforeDir, afterDir) {
         .map((c) => [b.blockKey, c.type, c.name, c.path, c.before, c.after]),
     );
     if (reshaped.length > 0) local("markup", reshaped);
+    // WHY here too: a gap may close in one block while another is reworded, and
+    // with no other cause the page would never be looked at.
+    if (kind === "html" && causes.length === 0) {
+      const respaced = spacingEdit(before.html, after.html);
+      // Longer than the separator alone.
+      if (respaced.length > 1) local(SPACING_CAUSE, respaced);
+    }
     if (causes.length > 0) {
       styleChanged.set(route, { causes, shape: after.fingerprint.shape });
     }
@@ -624,6 +664,7 @@ export async function compareBuilds(beforeDir, afterDir) {
     templateOf,
     pages,
     styleChanged,
+    wholeRoutes,
     added,
     removed,
     hidden,
@@ -762,7 +803,9 @@ export function restyledParts(
   }
   // WHY: a property such as left moves a child and changes no listed style.
   // Where every child kept its size and words, only styling can have moved one.
+  // WHY not beside an edit: longer words push the inline element after them.
   const shuffled =
+    ![now, ...now.children].some((node) => worded.has(node)) &&
     sameSize(old.rect, now.rect) &&
     old.children.length === now.children.length &&
     old.children.every(
@@ -821,34 +864,76 @@ function changedStyles({ before, after }) {
 // These paint beyond an element's own box, as ::before and ::after can.
 const PAINTS_OUTSIDE = /shadow|^outline|^transform$|^filter$/;
 const SPILL = 32;
+// WHY a ceiling: a value such as width: 1000px in a ::before is not a reach.
+const MAX_SPILL = 400;
+
+/** How far a style value can reach: its lengths, and a matrix's translation. */
+function reach(value = "") {
+  const lengths = [...value.matchAll(/(-?[\d.]+)px/g)].map((m) => m[1]);
+  const moved = [...value.matchAll(/matrix\(([^)]*)\)/g)].flatMap((m) =>
+    m[1].split(",").slice(4),
+  );
+  return [...lengths, ...moved].reduce((sum, n) => sum + Math.abs(n), 0);
+}
 
 /** Both rectangles of a part, widened by the same amount where it can spill. */
 export function paintArea(part) {
   const { before, after } = part;
-  const spills = changedStyles(part).some(
+  const spills = changedStyles(part).filter(
     ([i]) =>
-      i >= STYLE_PROPERTIES.length ||
-      PAINTS_OUTSIDE.test(STYLE_PROPERTIES[i]),
+      i >= STYLE_PROPERTIES.length || PAINTS_OUTSIDE.test(STYLE_PROPERTIES[i]),
   );
-  if (!spills) return [before.rect, after.rect];
-  const dx = Math.min(SPILL, before.rect.x, after.rect.x);
-  const dy = Math.min(SPILL, before.rect.y, after.rect.y);
+  if (spills.length === 0) return [before.rect, after.rect];
+  const furthest = Math.max(
+    SPILL,
+    ...spills.flatMap(([, a, b]) => [reach(a), reach(b)]),
+  );
+  const spill = Math.min(MAX_SPILL, Math.ceil(furthest));
+  const dx = Math.min(spill, before.rect.x, after.rect.x);
+  const dy = Math.min(spill, before.rect.y, after.rect.y);
   return [before.rect, after.rect].map((r) => ({
     x: r.x - dx,
     y: r.y - dy,
-    width: r.width + dx + SPILL,
-    height: r.height + dy + SPILL,
+    width: r.width + dx + spill,
+    height: r.height + dy + spill,
   }));
 }
-
-const holds = (node, wanted) =>
-  wanted.has(node) || node.children.some((child) => holds(child, wanted));
 
 const encloses = (outer, inner) =>
   outer.x <= inner.x &&
   outer.y <= inner.y &&
   outer.x + outer.width >= inner.x + inner.width &&
   outer.y + outer.height >= inner.y + inner.height;
+
+/** Room above the highest and below the lowest of some rectangles. */
+const margins = (box, rects) => [
+  Math.min(...rects.map((r) => r.y)) - box.y,
+  box.y + box.height - Math.max(...rects.map((r) => r.y + r.height)),
+];
+
+/**
+ * True when the listed edits account for a part changing size. WHY the room
+ * around them: a new bottom border or a taller minimum grows the part below the
+ * words, which no rewording does. An edited element that is itself restyled is
+ * never explained: its own growth cannot be told from rewrapping.
+ */
+export function explainsResize({ before, after }, edits, edited) {
+  const inner = edits.filter((e) => encloses(after.rect, e.is));
+  if (inner.length === 0) return false;
+  if (inner.some((e) => e.type !== "text")) return true;
+  if (edited.has(after) && before.style !== after.style) return false;
+  const [was, is] = [
+    margins(
+      before.rect,
+      inner.map((e) => e.was),
+    ),
+    margins(
+      after.rect,
+      inner.map((e) => e.is),
+    ),
+  ];
+  return was.every((room, i) => Math.abs(room - is[i]) <= 2);
+}
 
 /** Where the listed edits of a block are, on the new picture. */
 function editedRects(old, block, changes) {
@@ -904,6 +989,8 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
       if (!known) single.push({ block, old, row: 0 });
       continue;
     }
+    const painted = (c) =>
+      c.type === "added" || (c.type === "attribute" && isPainted(c));
     // WHY by styles: an added element shifts its neighbours and a listed edit
     // may resize the block, but a restyle elsewhere in it must still show.
     if (
@@ -911,8 +998,6 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
       (known.changes.some((c) => c.type !== "text" && c.type !== "attribute") ||
         !sameSize(old.rect, block.rect))
     ) {
-      const painted = (c) =>
-        c.type === "added" || (c.type === "attribute" && isPainted(c));
       const edit = (c) => c.type === "text" || painted(c);
       const edited = listedNodes(block, known, edit);
       const parts = restyledParts(
@@ -923,7 +1008,12 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
       );
       if (parts.length > 0) {
         const ignore = editedRects(old, block, known.changes.filter(edit));
-        restyleOnly.push({ block, old, parts, edited, ignore });
+        const edits = known.changes.filter(edit).map((c) => ({
+          type: c.type,
+          was: rectAt(old, c.a),
+          is: rectAt(block, c.b),
+        }));
+        restyleOnly.push({ block, old, parts, edited, edits, ignore });
       }
       continue;
     }
@@ -949,6 +1039,7 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
       block,
       old,
       known,
+      listed: listedNodes(block, known, painted),
       rects: { before: old.rect, after: block.rect, ignore },
     });
   }
@@ -963,7 +1054,8 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
   pairs.forEach((pair, i) => {
     const moved = !pair.known && displaced(olds, pair.old, news, pair.block);
     const worded = listedNodes(pair.block, pair.known, () => true);
-    const parts = restyledParts(pair.old, pair.block, new Set(), worded);
+    // WHY what is already pictured is skipped: it would be reported twice.
+    const parts = restyledParts(pair.old, pair.block, pair.listed, worded);
     const row = rows[i] ?? (moved ? 0 : null);
     if (row !== null) {
       differing.push({ ...pair, parts, row });
@@ -979,6 +1071,7 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
         old,
         parts: styled,
         edited,
+        edits: [],
         ignore: rects.ignore,
       });
     }
@@ -987,7 +1080,7 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
   // part with no size on one side cannot be compared and is kept.
   const sized = ({ before, after }) =>
     before.rect.height >= 1 && after.rect.height >= 1;
-  const checks = restyleOnly.flatMap(({ parts, edited, ignore }) =>
+  const checks = restyleOnly.flatMap(({ parts, edited, edits, ignore }) =>
     parts.filter(sized).map((part) => {
       const [was, is] = paintArea(part);
       return {
@@ -997,8 +1090,7 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
         // WHY not one that covers the part: nothing would be left to compare.
         ignore: ignore.filter((r) => !encloses(r, part.after.rect)),
         exact: true,
-        // A listed edit inside it explains a change of size.
-        explained: holds(part.after, edited),
+        explained: explainsResize(part, edits, edited),
       };
     }),
   );
@@ -1166,13 +1258,10 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
       process.stderr.write(`${route}: ${error.message}\n`);
     };
     const take = async (side, viewport, route) => {
-      const data = await capture(
-        browser,
-        viewport,
-        urls[side],
-        route,
-        answers(side, route),
-      );
+      const data = await capture(browser, viewport, urls[side], route, {
+        ...answers(side, route),
+        whole: found.wholeRoutes.has(route),
+      });
       loaded += 1;
       return data;
     };
@@ -1248,15 +1337,22 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
     const style = groupStyleSightings(sightings)
       .map((items) => {
         const [{ route, label }] = items;
-        const side = (data, found, row, name, parts) => {
+        const side = (data, found, row, name, parts, areas) => {
           if (!found) {
             return { png: null, from: 0, to: 0, outlines: [], label: name };
           }
           // Each side is centred on its own element when both were located.
           const rects = paintedRects(parts);
           const y = rects[0] ? rects[0].y : found.rect.y + row;
+          // A shadow may reach past the block.
+          const top = Math.min(found.rect.y, ...areas.map((r) => r.y));
+          const bottom = Math.max(
+            found.rect.y + found.rect.height,
+            ...areas.map((r) => r.y + r.height),
+          );
+          const box = { ...found.rect, y: top, height: bottom - top };
           const at = { ...found.rect, y, height: 600 };
-          const crop = cropRegion(found.rect, [at], Number.MAX_SAFE_INTEGER);
+          const crop = cropRegion(box, [at], Number.MAX_SAFE_INTEGER);
           return {
             get png() {
               return data.png;
@@ -1279,6 +1375,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
               row,
               "BEFORE",
               parts.map((p) => p.before),
+              parts.map((p) => paintArea(p)[0]),
             ),
             side(
               now,
@@ -1286,6 +1383,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
               row,
               "AFTER",
               parts.map((p) => p.after),
+              parts.map((p) => paintArea(p)[1]),
             ),
           ];
         }

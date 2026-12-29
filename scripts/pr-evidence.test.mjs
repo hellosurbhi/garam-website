@@ -30,6 +30,7 @@ import {
   styleVariants,
   candidateSightings,
   paintArea,
+  explainsResize,
 } from "./pr-evidence.mjs";
 import {
   alignLists,
@@ -40,6 +41,7 @@ import {
   overlayWords,
   pageChanges,
   frameParts,
+  splitsWhole,
 } from "./pr-evidence/changes.mjs";
 import {
   assertLocalUrl,
@@ -1668,8 +1670,7 @@ describe("ninth review round", () => {
 
 describe("tenth review round", () => {
   const doc = (body) => new JSDOM(`<body>${body}</body>`).window.document;
-  const keys = (body) =>
-    describeBlocks(doc(body), "script").map((b) => b.key);
+  const keys = (body) => describeBlocks(doc(body), "script").map((b) => b.key);
 
   it("notices blocks wrapped in a plain <div>", () => {
     const sections = "<section>a</section><section>b</section>";
@@ -1701,14 +1702,7 @@ describe("tenth review round", () => {
       `<link imagesrcset="d.png 1x, e.png 2x" srcset="f.png,">`,
     ].join("");
     const out = absoluteReferences(html, "/deep/page");
-    for (const file of [
-      "a.css",
-      "b.js",
-      "c.js",
-      "d.png",
-      "e.png",
-      "f.png,",
-    ]) {
+    for (const file of ["a.css", "b.js", "c.js", "d.png", "e.png", "f.png,"]) {
       expect(out).toContain(`/deep/${file}`);
     }
   });
@@ -1797,8 +1791,9 @@ describe("tenth review round", () => {
     const html = stampSource(
       "<details></details><main><details></details><details></details></main>",
     );
-    expect([...html.matchAll(/data-pr-answer="(\d+)"/g)].map((m) => m[1]))
-      .toEqual(["0", "1"]);
+    expect(
+      [...html.matchAll(/data-pr-answer="(\d+)"/g)].map((m) => m[1]),
+    ).toEqual(["0", "1"]);
   });
 
   it("knows a tag holding > and a setext heading", () => {
@@ -1810,5 +1805,125 @@ describe("tenth review round", () => {
     );
     const setext = `Title\n===\n<x-box>\n${old}\n`;
     expect(replaceEvidenceBlock(setext, evidence)).toContain("old");
+  });
+});
+
+describe("eleventh review round", () => {
+  const doc = (body) => new JSDOM(`<body>${body}</body>`).window.document;
+  const box = (x, y, width = 10, height = 10) => ({ x, y, width, height });
+  const node = (style, rect, children = []) => ({
+    tag: "DIV",
+    text: "",
+    style,
+    rect,
+    children,
+  });
+  const site = async (body) => {
+    const dir = await tempDir();
+    await writeFile(path.join(dir, "index.html"), `<body>${body}</body>`);
+    return dir;
+  };
+
+  it("explains a resize only by the room the edits leave", () => {
+    const part = (height) => ({
+      before: node("a", box(0, 0, 100, 100)),
+      after: node("a", box(0, 0, 100, height)),
+    });
+    const edit = (was, is) => [
+      { type: "text", was: box(0, 20, 50, was), is: box(0, 20, 50, is) },
+    ];
+    const none = new Set();
+    expect(explainsResize(part(120), edit(20, 40), none)).toBe(true);
+    // A taller minimum or a bottom border: the words did not grow.
+    expect(explainsResize(part(140), edit(20, 20), none)).toBe(false);
+    expect(explainsResize(part(140), [], none)).toBe(false);
+  });
+
+  it("does not number answers kept in a template or named in a script", () => {
+    const html = stampSource(
+      '<script>"<main>"</script><details></details><main><template><details></details></template><details></details></main><details></details>',
+    );
+    expect(html.match(/data-pr-answer/g)).toHaveLength(1);
+  });
+
+  it("reads no move into a child pushed by longer words", () => {
+    const parent = (x) =>
+      node("p", box(0, 0, 100, 100), [node("c", box(x, 0))]);
+    const [was, now] = [parent(0), parent(20)];
+    expect(restyledParts(was, now, new Set(), new Set([now]))).toEqual([]);
+  });
+
+  it("sees a gap close on a page whose words also changed", async () => {
+    const page = (word, gap) =>
+      `<main><section><p>${word}</p></section><section><a>x</a>${gap}<a>y</a></section></main>`;
+    const found = await compareBuilds(
+      await site(page("one", " ")),
+      await site(page("two", "")),
+    );
+    expect([...found.styleChanged.keys()]).toEqual(["/"]);
+  });
+
+  it("splits both pages alike when a heading joins a lone wrapper", () => {
+    const inner = "<section id='a'>a</section><section id='b'>b</section>";
+    const main = (extra) =>
+      doc(`<main><section id="w">${extra}${inner}</section></main>`);
+    const types = pageChanges(main(""), main("<h2>New</h2>")).flatMap((b) =>
+      b.changes.map((c) => c.type),
+    );
+    expect(splitsWhole(main(""), main("<h2>New</h2>"))).toBe(true);
+    expect(types).not.toContain("removed");
+  });
+
+  it("reads asset names holding brackets, commas or escapes", () => {
+    const seen = [];
+    const html = absoluteReferences(
+      '<img src="/img/a(1),b.png"><img src="c%2Ep%6Eg">',
+      "/",
+    );
+    pageFingerprint(html, (ref) => {
+      seen.push(ref);
+      return null;
+    });
+    expect(seen).toContain("/img/a(1),b.png");
+    expect(seen).toContain("/c.png");
+  });
+
+  it.each([
+    ["..", "/x/a.png"],
+    [".", "/x/y/a.png"],
+    ["?v=2", "/x/y/a.png"],
+  ])("follows <base href='%s'>", (base, address) => {
+    const out = absoluteReferences(
+      `<!-- <base href="/no/"> --><base href="${base}"><img src="a.png">`,
+      "/x/y/z",
+    );
+    expect(out).toContain(`src="${address}"`);
+  });
+
+  it("rewrites references only in styles and scripts", () => {
+    const text = [
+      "<p>write url(a.png)</p>",
+      '<script type="application/ld+json">"import \'./a.js\'"</script>',
+    ].join("");
+    expect(absoluteReferences(text, "/deep/page")).toBe(text);
+    expect(
+      absoluteReferences('<p style="x:url(a.png)">t</p>', "/deep/page"),
+    ).toContain("url(/deep/a.png)");
+  });
+
+  it("reaches as far as a large shadow", () => {
+    const style = (value) =>
+      STYLE_PROPERTIES.map((p) => (p === "box-shadow" ? value : "")).join("|");
+    const [area] = paintArea({
+      before: node(style("none"), box(200, 200)),
+      after: node(style("0px 0px 100px 0px red"), box(200, 200)),
+    });
+    expect(area).toEqual(box(100, 100, 210, 210));
+  });
+
+  it("takes no attributes on a closing tag", () => {
+    const evidence = `${BLOCK_START}\nnew\n${BLOCK_END}`;
+    const old = `text\n</x-box a="1">\n${BLOCK_START}\nold\n${BLOCK_END}`;
+    expect(replaceEvidenceBlock(old, evidence)).not.toContain("old");
   });
 });

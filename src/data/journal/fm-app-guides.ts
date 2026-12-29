@@ -684,7 +684,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Block the people you know" },
       {
         type: "p",
-        text: "Hinge has a Block List under account settings: sync contacts and pick names, or type in a number or email. Tinder has Block Contacts in its settings. Muzz offers to block your phone contacts under its privacy settings and matches them by phone number. Add every number you have, plus work emails where the app accepts them, because a block misses anyone who signed up with details you did not enter. On Hinge and Tinder, blocking contacts does not remove matches or messages you already have. Report anyone who worries you, then unmatch.",
+        text: "Hinge has a Block List under account settings: sync contacts and pick names, or type in a number or email. Tinder has Block Contacts in its settings. Muzz offers to block your phone contacts under its privacy settings and matches them by phone number. Add every number you have, plus work emails where the app accepts them, because a block misses anyone who signed up with details you did not enter. On Hinge and Tinder, blocking contacts does not remove matches or messages you already have. If someone worries you, take screenshots first, then report them. On Hinge, reporting removes the match straight away, so save what you need before you tap.",
       },
       {
         type: "p",

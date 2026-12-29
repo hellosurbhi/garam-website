@@ -10,6 +10,7 @@ import {
 } from "@/lib/leadSubmission";
 import { cleanPhone } from "@/lib/phone";
 import { safeLocalStorage } from "@/lib/safeStorage";
+import type { CityBox } from "@/utils/cityBox";
 
 /**
  * WHY: keyed by city, not the site-wide "gmd-popup-subscribed" flag. That flag
@@ -20,21 +21,31 @@ const signedUpKey = (citySlug: string) => `gmd-city-signup-${citySlug}`;
 
 /** Email, then an optional phone number, in the city page signup box. */
 export function wireCityNotify(root: HTMLElement): void {
-  const source = root.dataset.source ?? "city-page";
+  let source = root.dataset.source ?? "city-page";
   const city = root.dataset.city ?? "";
   const sourceCitySlug = root.dataset.citySlug ?? "";
   let email = "";
   let saved: LeadCaptureResult | null = null;
 
-  const { opensAt, openedHeading, openedBody } = root.dataset;
-  const showOpened = () => {
-    root.querySelector(".city-notify__title")!.textContent = openedHeading!;
-    root.querySelector(".city-notify__desc")!.textContent = openedBody!;
+  /** A presale box switches to the on sale words and source together. */
+  const showOpened = (opened: NonNullable<CityBox["opened"]>) => {
+    const write = (selector: string, text: string) => {
+      const element = root.querySelector(selector);
+      if (element) element.textContent = text;
+    };
+    write(".city-notify__title", opened.heading);
+    write(".city-notify__desc", opened.body);
+    write('[data-form="email"] button', opened.button);
+    write(".city-notify__done", opened.done);
+    source = opened.source;
   };
-  if (opensAt) {
-    const wait = Date.parse(opensAt) - Date.now();
-    if (wait <= 0) showOpened();
-    else if (wait < 2 ** 31) setTimeout(showOpened, wait);
+  if (root.dataset.opened) {
+    const opened = JSON.parse(root.dataset.opened) as NonNullable<
+      CityBox["opened"]
+    >;
+    const wait = Date.parse(opened.at) - Date.now();
+    if (wait <= 0) showOpened(opened);
+    else if (wait < 2 ** 31) setTimeout(() => showOpened(opened), wait);
   }
 
   const steps = root.querySelector<HTMLElement>(".city-notify__steps");
@@ -75,9 +86,11 @@ export function wireCityNotify(root: HTMLElement): void {
       error.hidden = false;
     };
 
+    // Typing during a save must not allow a second one.
+    let saving = false;
     const sync = () => {
-      button.disabled = !isValid(input);
-      if (!button.disabled) error.hidden = true;
+      button.disabled = saving || !isValid(input);
+      if (isValid(input)) error.hidden = true;
     };
     input.addEventListener("input", sync);
     input.addEventListener("blur", () => {
@@ -87,7 +100,8 @@ export function wireCityNotify(root: HTMLElement): void {
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!isValid(input)) return;
+      if (saving || !isValid(input)) return;
+      saving = true;
       button.disabled = true;
       error.hidden = true;
       try {
@@ -111,6 +125,7 @@ export function wireCityNotify(root: HTMLElement): void {
           email,
         });
       } finally {
+        saving = false;
         button.disabled = !isValid(input);
       }
     });

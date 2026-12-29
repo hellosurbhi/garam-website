@@ -1,5 +1,6 @@
 ---
 import { CITY_NOTIFY } from "@/data/copy";
+import type { CityBox } from "@/utils/cityBox";
 
 interface Props {
   /** Identifies this placement on the saved lead and in analytics. */
@@ -12,7 +13,7 @@ interface Props {
   citySlug: string;
   /** Time, venue and address of a booked show. */
   details?: string[];
-  opened?: { at: string; heading: string; body: string };
+  opened?: CityBox["opened"];
 }
 
 const {
@@ -33,9 +34,7 @@ const {
   data-source={source}
   data-city={city}
   data-city-slug={citySlug}
-  data-opens-at={opened?.at}
-  data-opened-heading={opened?.heading}
-  data-opened-body={opened?.body}
+  data-opened={opened && JSON.stringify(opened)}
   data-ph-view={`email_${source}`}
 >
   <h2 class="city-notify__title">{heading}</h2>

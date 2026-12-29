@@ -13,7 +13,7 @@ export interface CityBox {
   /** Time, venue and address of a booked show with no ticket link. */
   details?: string[];
   /** What a presale box says once its sales open. */
-  opened?: { at: string; heading: string; body: string };
+  opened?: Omit<CityBox, "details" | "opened"> & { at: string };
 }
 
 /** Ticketed shows a visitor can buy right now. */
@@ -85,10 +85,6 @@ export function resolveCityBox(
       "city_presale",
       formatOnSaleDate(presale.onSaleAt!, presale.timezone),
     ),
-    opened: {
-      at: presale.onSaleAt!,
-      heading: opened.heading,
-      body: opened.body,
-    },
+    opened: { ...opened, at: presale.onSaleAt! },
   };
 }

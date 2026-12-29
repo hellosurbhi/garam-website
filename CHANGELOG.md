@@ -5,6 +5,11 @@
 - Older articles that presented 2026 as the current year were fact-checked against live sources, corrected and moved to 2027 with a new `dateModified`. Publish dates and URLs are unchanged.
 - Notable corrections: Yuzu removed from the Indian dating apps ranking (gone from the app stores since August 2026), closed NYC venues removed, and several unsupported statistics taken out.
 - New article `/journal/best-dating-apps-in-india`. The Indian dating apps ranking and the Dil Mil review now answer the searches people use to find them.
+## content(journal): daily articles for January 2027 (2026-12-29)
+
+- 31 new journal articles, one for every day from Jan 1 to Jan 31 2027. Existing articles ran out after Dec 31 2026. Each stays hidden until its date.
+- Topics follow Search Console demand: dating apps, meeting in person, parents and family, culture and movies.
+- New tests require one article per day in the range, no dash punctuation and no link to an article that is not live yet.
 
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
 

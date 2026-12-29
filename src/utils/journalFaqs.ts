@@ -1,4 +1,5 @@
 import type { JournalFaq, JournalPost } from "@/data/journal/types";
+import { stripHtml } from "@/utils/stripHtml";
 
 type FaqSource = Pick<JournalPost, "body" | "faqs">;
 
@@ -10,8 +11,7 @@ export interface ResolvedFaqs {
 }
 
 function normalize(text: string): string {
-  return text
-    .replace(/<[^>]+>/g, "")
+  return stripHtml(text)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();

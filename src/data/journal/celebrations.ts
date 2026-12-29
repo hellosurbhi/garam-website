@@ -9,12 +9,12 @@ export const celebrationsPosts: JournalPost[] = [
     metaDescription:
       "Tired of the same birthday dinner? These unique birthday party entertainment ideas will make your next milestone unforgettable. Live comedy dating show, zero planning stress.",
     datePublished: "2026-08-01",
-    dateModified: "2026-08-01",
+    dateModified: "2026-12-29",
     author: "Surbhi Maheshwari",
     excerpt:
       "You've been to 14 birthday dinners this year and you remember exactly zero of them. The good news: there is a category of birthday entertainment that adults actually talk about the next morning, and it is not the thing you're picturing.",
     keyTakeaway:
-      "A live comedy dating show is the most unique birthday party entertainment idea for adults in 2026: the birthday person picks which single friends go on stage, the room plays matchmaker and it runs 60 to 90 minutes with no planning required.",
+      "A live comedy dating show is the most unique birthday party entertainment idea for adults in 2027: the birthday person picks which single friends go on stage, the room plays matchmaker and it runs 60 to 90 minutes with no planning required.",
     body: [
       {
         type: "p",
@@ -22,7 +22,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Milestone birthdays, 30s, 40s and 50s, deserve better than a prix fixe menu and a table full of friends who have already exhausted their \"remember when\" stories. The question is what better actually looks like when you're an adult and most novelty experiences feel like glorified team building.",
+        text: 'Milestone birthdays, 30s, 40s and 50s, deserve better than a prix fixe menu and a table full of friends who have already exhausted their "remember when" stories. The question is what better actually looks like when you\'re an adult and most novelty experiences feel like glorified team building.',
       },
       {
         type: "h2",
@@ -42,7 +42,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Axe throwing is the most popular \"but we did something\" birthday activity of the past five years. It is fine. You throw axes, take pictures and have the same conversation you would have had at dinner. Bar crawl: same problem but louder and more expensive. Escape rooms are genuinely fun but max out at eight people and require someone to book multiple rooms for a real-sized birthday crew.",
+        text: 'Axe throwing is the most popular "but we did something" birthday activity of the past five years. It is fine. You throw axes, take pictures and have the same conversation you would have had at dinner. Bar crawl: same problem but louder and more expensive. Escape rooms are genuinely fun but max out at eight people and require someone to book multiple rooms for a real-sized birthday crew.',
       },
       {
         type: "p",
@@ -94,7 +94,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is also the reason people say yes when the birthday person asks them to be a contestant. The ask is \"come on stage in front of our friend group for 20 minutes\" not \"let me put you on the internet.\" That distinction makes all the difference. Your single friends will actually do this. And they will thank the birthday person afterward.",
+        text: 'This is also the reason people say yes when the birthday person asks them to be a contestant. The ask is "come on stage in front of our friend group for 20 minutes" not "let me put you on the internet." That distinction makes all the difference. Your single friends will actually do this. And they will thank the birthday person afterward.',
       },
       {
         type: "h2",
@@ -240,7 +240,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The most delightful part of the format for a birthday: the birthday person gets to choose who goes on stage. This means they spend the weeks before the party thinking about which single cousin has been complaining about apps, which single friend would be perfect with which other single friend and who in the family has been \"available\" for suspiciously long. They walk into their own birthday party with a plan. That is an entirely new birthday experience.",
+        text: 'The most delightful part of the format for a birthday: the birthday person gets to choose who goes on stage. This means they spend the weeks before the party thinking about which single cousin has been complaining about apps, which single friend would be perfect with which other single friend and who in the family has been "available" for suspiciously long. They walk into their own birthday party with a plan. That is an entirely new birthday experience.',
       },
       {
         type: "p",
@@ -324,12 +324,12 @@ export const celebrationsPosts: JournalPost[] = [
     metaDescription:
       "The best retirement party entertainment isn't a slideshow or a DJ. Here's what actually makes a retirement party unforgettable.",
     datePublished: "2026-08-03",
-    dateModified: "2026-08-03",
+    dateModified: "2026-12-29",
     author: "Surbhi Maheshwari",
     excerpt:
       "Retirement parties have a format problem. Someone makes a speech, someone makes a slideshow, someone gives a gift card and the retiree smiles through all of it with the expression of a person who is genuinely glad it's over. There is a better option and it doesn't involve a single PowerPoint slide.",
     keyTakeaway:
-      "The best retirement party entertainment in 2026 is a private live comedy dating show where the retiree nominates their kids, grandkids and single friends to go on stage. The whole room plays matchmaker. No recording. No planning. One flat fee.",
+      "The best retirement party entertainment in 2027 is a private live comedy dating show where the retiree nominates their kids, grandkids and single friends to go on stage. The whole room plays matchmaker. No recording. No planning. One flat fee.",
     body: [
       {
         type: "p",
@@ -531,7 +531,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "And if the date goes well? If the two people on stage actually seem to like each other? The retiree goes into the post-retirement chapter of their life as the person who made that happen. That is a story that gets told at every family gathering for years. \"Nanu set them up at his retirement party.\" That is a legacy that outlasts the party by decades.",
+        text: 'And if the date goes well? If the two people on stage actually seem to like each other? The retiree goes into the post-retirement chapter of their life as the person who made that happen. That is a story that gets told at every family gathering for years. "Nanu set them up at his retirement party." That is a legacy that outlasts the party by decades.',
       },
       {
         type: "h2",
@@ -624,12 +624,12 @@ export const celebrationsPosts: JournalPost[] = [
     metaDescription:
       "Looking for a unique roka ceremony activity? A private live comedy dating show sets up the single guests and has the whole family talking. No recording. Flat fee.",
     datePublished: "2026-08-05",
-    dateModified: "2026-08-05",
+    dateModified: "2026-12-29",
     author: "Surbhi Maheshwari",
     excerpt:
       "The roka is a beautiful event. The couple is officially official. The families are together. The food is great. And then, about 45 minutes in, everyone has had the same four conversations and is waiting for something to happen. Here is what that something should be.",
     keyTakeaway:
-      "The most unique roka ceremony activity in 2026 is a private live dating show where the couple nominates their single friends and cousins as contestants. The whole room celebrates the couple while giving their single friends hope. No recording. Flat fee.",
+      "The most unique roka ceremony activity in 2027 is a private live dating show where the couple nominates their single friends and cousins as contestants. The whole room celebrates the couple while giving their single friends hope. No recording. Flat fee.",
     body: [
       {
         type: "p",
@@ -771,14 +771,14 @@ export const celebrationsPosts: JournalPost[] = [
     title: "Sangeet Entertainment Ideas Beyond the Choreographed Dance",
     seoTitle: "Sangeet Entertainment Ideas That Are Actually Exciting",
     metaDescription:
-      "Looking for sangeet entertainment ideas that aren't just group choreography? A live comedy dating show is the most fun sangeet activity of 2026. No rehearsal needed.",
+      "Looking for sangeet entertainment ideas that aren't just group choreography? A live comedy dating show is the most fun sangeet activity of 2027. No rehearsal needed.",
     datePublished: "2026-08-06",
-    dateModified: "2026-08-06",
+    dateModified: "2026-12-29",
     author: "Surbhi Maheshwari",
     excerpt:
       "Sangeet choreography is a beautiful tradition and also the entertainment format where the audience has memorized every beat of the formula. The first performance: lovely. The third: great effort. The seventh: someone in the back row is on their phone. There is a way to make your sangeet the one people actually talk about.",
     keyTakeaway:
-      "The most unique sangeet entertainment idea for 2026 is a live comedy dating show where single family members and friends go on real blind dates on stage. The whole family watches and cheers. No rehearsal needed. No recording. Flat fee.",
+      "The most unique sangeet entertainment idea for 2027 is a live comedy dating show where single family members and friends go on real blind dates on stage. The whole family watches and cheers. No rehearsal needed. No recording. Flat fee.",
     body: [
       {
         type: "p",
@@ -923,12 +923,12 @@ export const celebrationsPosts: JournalPost[] = [
     metaDescription:
       "The best Indian wedding reception entertainment isn't just a DJ. Here's the one activity that keeps guests off their phones and talking for months.",
     datePublished: "2026-08-07",
-    dateModified: "2026-08-07",
+    dateModified: "2026-12-29",
     author: "Surbhi Maheshwari",
     excerpt:
       "Indian wedding receptions have perfected the art of keeping 300 people occupied without anyone ever being truly surprised. The DJ plays. The food is incredible. The couple looks beautiful. And two hours after dinner, half the guests are calculating how early they can leave without it being obvious. Here is how to be the wedding reception that none of them leave.",
     keyTakeaway:
-      "The best Indian wedding reception entertainment in 2026 is a private live comedy dating show booked as an after-dinner activity. The couple nominates single guests as contestants. The whole reception plays matchmaker. No recording. Flat fee.",
+      "The best Indian wedding reception entertainment in 2027 is a private live comedy dating show booked as an after-dinner activity. The couple nominates single guests as contestants. The whole reception plays matchmaker. No recording. Flat fee.",
     body: [
       {
         type: "p",
@@ -1004,7 +1004,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The couple who books a live dating show at their reception is the couple whose guests talk about the wedding for years. Not just \"it was beautiful\" but \"do you remember when they put those two people on stage and then the whiteboard reveal happened?\" That is what a reception entertainment investment should buy. <a href='/journal/sangeet-entertainment-ideas'>See how the same format works for sangeet entertainment at your pre-wedding events.</a>",
+        text: 'The couple who books a live dating show at their reception is the couple whose guests talk about the wedding for years. Not just "it was beautiful" but "do you remember when they put those two people on stage and then the whiteboard reveal happened?" That is what a reception entertainment investment should buy. <a href=\'/journal/sangeet-entertainment-ideas\'>See how the same format works for sangeet entertainment at your pre-wedding events.</a>',
       },
       {
         type: "h2",
@@ -1073,12 +1073,12 @@ export const celebrationsPosts: JournalPost[] = [
     metaDescription:
       "Tired of the same wedding reception entertainment? Here's the one activity that keeps guests talking, laughing and actually connecting at your wedding.",
     datePublished: "2026-08-08",
-    dateModified: "2026-08-08",
+    dateModified: "2026-12-29",
     author: "Surbhi Maheshwari",
     excerpt:
       "Every wedding reception has a DJ. Most wedding receptions have a photo booth. Some have a band. A few have a lawn game situation that makes sense in theory and collects exactly zero participants by 8pm. Here is the one reception entertainment idea that guests actually talk about at the next wedding.",
     keyTakeaway:
-      "The most unique wedding reception entertainment idea in 2026 is a private live comedy dating show booked as an after-dinner activity. The couple nominates single guests as contestants. The whole room plays matchmaker. No recording. Flat fee.",
+      "The most unique wedding reception entertainment idea in 2027 is a private live comedy dating show booked as an after-dinner activity. The couple nominates single guests as contestants. The whole room plays matchmaker. No recording. Flat fee.",
     body: [
       {
         type: "p",
@@ -1154,7 +1154,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is the guarantee that makes contestants willing to say yes when the couple asks them. The ask becomes \"come on stage at our reception for 20 minutes\" not \"let me put you on the internet forever.\" That distinction is what makes the show possible. And when the contestants relax into it, the show becomes something genuinely great.",
+        text: 'This is the guarantee that makes contestants willing to say yes when the couple asks them. The ask becomes "come on stage at our reception for 20 minutes" not "let me put you on the internet forever." That distinction is what makes the show possible. And when the contestants relax into it, the show becomes something genuinely great.',
       },
       {
         type: "h2",
@@ -1179,7 +1179,7 @@ export const celebrationsPosts: JournalPost[] = [
     ],
     faqs: [
       {
-        q: "What is the best entertainment idea for a wedding reception in 2026?",
+        q: "What is the best entertainment idea for a wedding reception in 2027?",
         a: "A private live comedy dating show booked as an after-dinner activity. The couple nominates single guests as contestants. The whole room plays matchmaker for 60 to 90 minutes. No recording. Flat fee. Works for any size reception. Request a quote at /celebrate.",
       },
       {

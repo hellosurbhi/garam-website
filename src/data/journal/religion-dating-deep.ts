@@ -147,15 +147,15 @@ export const religionDatingDeepPosts: JournalPost[] = [
   {
     slug: "sikh-dating-modern-guide",
     title:
-      "Sikh Dating in 2026: Beyond the Stereotypes, Into the Real Conversations",
+      "Sikh Dating in 2027: Beyond the Stereotypes, Into the Real Conversations",
     seoTitle: "Sikh Dating in America: The Modern Guide",
     metaDescription:
       "A real guide to Sikh dating in America: the community network, Anand Karaj, kesh and turban questions and what Sikh families actually want in a partner.",
     datePublished: "2026-11-21",
-    dateModified: "2027-02-21",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "There are 700,000 Sikhs in the US. The dating conversation about Sikh singles is almost entirely missing. Let's fix that.",
+      "The Sikh Coalition estimates there are more than 500,000 Sikhs in the US. The dating conversation about Sikh singles is almost entirely missing. Let's fix that.",
     faqs: [
       {
         q: "What is Anand Karaj and why does it matter for Sikh dating?",
@@ -182,7 +182,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "There are roughly 700,000 Sikhs in the United States. They are concentrated in California, New York, New Jersey, Texas and Illinois. They are, by many measures, one of the most economically successful immigrant communities in American history. And the dating conversation about Sikh singles is almost entirely missing from the South Asian cultural discourse. Let's actually have it.",
+        text: "The Sikh Coalition estimates there are more than 500,000 Sikhs in the United States. They are concentrated in California, New York, New Jersey, Texas and Illinois. And the dating conversation about Sikh singles is almost entirely missing from the South Asian cultural discourse. Let's actually have it.",
       },
       {
         type: "p",
@@ -230,7 +230,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Akal Takht, the highest temporal seat of Sikh authority, has issued guidance that Anand Karaj should be performed only between two Sikhs. Many gurdwaras follow this guidance; others are more accommodating. For families, the expectation of Anand Karaj is often non-negotiable regardless of gurdwara policy. If you are not Sikh and you are in a serious relationship with a Sikh person, this question is coming. Have the conversation before you're planning a wedding.",
+        text: "The Sikh Rehat Maryada, the Sikh code of conduct, says that people who profess other faiths cannot be married by Anand Karaj. Many gurdwaras follow this rule; others are more accommodating. For families, the expectation of Anand Karaj is often non-negotiable regardless of gurdwara policy. If you are not Sikh and you are in a serious relationship with a Sikh person, this question is coming. Have the conversation before you're planning a wedding.",
       },
       {
         type: "h2",
@@ -262,7 +262,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Sikh speed dating events have grown significantly in the last five years, particularly in cities like San Jose, Fremont, New York and Chicago. These events are organized both through gurdwara networks and through South Asian community organizations. They provide a setting where Sikh singles can meet within a community context, which makes family approval conversations easier.",
+        text: "Sikh speed dating events do exist, though they are occasional rather than a packed calendar. Look for online sessions and listings around large Sikh communities, along with gurdwara networks and South Asian community organizations. They provide a setting where Sikh singles can meet within a community context, which makes family approval conversations easier.",
       },
       {
         type: "p",
@@ -270,7 +270,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you are Sikh and dating in 2026, the challenge is not finding community. It is finding someone who understands your specific combination of modern personal life and genuine religious identity. That combination is not as rare as the dating app landscape makes it feel. The community exists. The events exist. Show up to them.",
+        text: "If you are Sikh and dating in 2027, the challenge is not finding community. It is finding someone who understands your specific combination of modern personal life and genuine religious identity. That combination is not as rare as the dating app landscape makes it feel. The community exists. The events exist. Show up to them.",
       },
     ],
     ctaConfig: {

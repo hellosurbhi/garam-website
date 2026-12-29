@@ -9,12 +9,12 @@ export const businessPagesPosts: JournalPost[] = [
     metaDescription:
       "Tired of the same corporate happy hour? These corporate event entertainment ideas actually build team culture. A live comedy dating show is the one event nobody forgets.",
     datePublished: "2026-08-09",
-    dateModified: "2026-08-09",
+    dateModified: "2026-12-29",
     author: "Surbhi Maheshwari",
     excerpt:
       "Here is the truth about corporate event planning: everyone hates it and nobody admits it. The rooftop bar, the escape room, the cooking class, the paint-and-sip: they all cost a budget and generate a calendar invite that half the team marks 'maybe' and then attends only because they feel like they have to.",
     keyTakeaway:
-      "The best corporate event entertainment in 2026 is a private live comedy dating show where real singles from your team go on blind dates on stage. The whole room watches, reacts and connects. 50 to 250 guests. No recording. Full production included.",
+      "The best corporate event entertainment in 2027 is a private live comedy dating show where real singles from your team go on blind dates on stage. The whole room watches, reacts and connects. 50 to 250 guests. No recording. Full production included.",
     body: [
       {
         type: "p",
@@ -82,7 +82,7 @@ export const businessPagesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The show runs for about an hour. After it ends, your team has a natural post-show conversation topic and enough shared energy to carry the rest of the evening without anyone having to organize another activity. The event does the social lifting. You just have to show up.",
+        text: "The show usually runs 60 to 90 minutes. After it ends, your team has a natural post-show conversation topic and enough shared energy to carry the rest of the evening without anyone having to organize another activity. The event does the social lifting. You just have to show up.",
       },
       {
         type: "h2",
@@ -168,16 +168,16 @@ export const businessPagesPosts: JournalPost[] = [
     metaDescription:
       "Social media ads are getting more expensive and less effective. Here's why sponsoring live events is the better play for brands trying to reach young professional South Asian audiences in NYC.",
     datePublished: "2026-08-10",
-    dateModified: "2026-08-10",
+    dateModified: "2026-12-29",
     author: "Surbhi Maheshwari",
     excerpt:
-      "Social media advertising in 2026 is more expensive, less effective and more annoying than it has ever been. Every brand knows this. The ones paying attention are quietly moving budget somewhere else.",
+      "Social media advertising in 2027 is more expensive and easier to ignore than brands would like. Every brand knows this. The ones paying attention are quietly moving budget somewhere else.",
     keyTakeaway:
       "Sponsoring a live event like Garam Masala Dating gives brands direct access to 250 young professional South Asian New Yorkers per show: a high-intent, culturally specific and underserved demographic that social media ads rarely reach effectively.",
     body: [
       {
         type: "p",
-        text: "Social media advertising in 2026 is more expensive, less effective and more annoying than it has ever been. Every brand knows this. The ones paying attention are quietly moving budget somewhere else.",
+        text: "Social media advertising in 2027 is more expensive and easier to ignore than brands would like. Every brand knows this. The ones paying attention are quietly moving budget somewhere else.",
       },
       {
         type: "h2",
@@ -185,7 +185,7 @@ export const businessPagesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "CPMs across every major platform have climbed for four consecutive years. Organic reach on Instagram has been declining since 2019. TikTok is effective for certain audiences and completely unreliable for others. And across all of it, consumer trust in sponsored content is near a historic low. People know when they are being sold to. They swipe. They skip. They have developed what behavioral researchers call banner blindness. Your ad budget is disappearing into that gap.",
+        text: "Meta reported that its average price per ad rose 14% year over year in the third quarter of 2026. Socialinsider's 2026 benchmarks put Instagram organic reach down about 14% year over year. TikTok is effective for certain audiences and completely unreliable for others. And across all of it, people know when they are being sold to. They swipe. They skip. They have developed banner blindness. Your ad budget is disappearing into that gap.",
       },
       {
         type: "p",
@@ -209,7 +209,7 @@ export const businessPagesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The third advantage is memory. Research on experiential marketing consistently shows that memories formed during high-emotion live events are more durable than memories formed from media consumption. Your brand being part of a night someone genuinely loved is not the same as your brand appearing between two things they actually wanted to see. The event creates a memory and the memory includes you.",
+        text: "The third advantage is memory. Memories formed during an emotional night out tend to stick in a way that a scrolled past ad does not. Your brand being part of a night someone genuinely loved is not the same as your brand appearing between two things they actually wanted to see. The event creates a memory and the memory includes you.",
       },
       {
         type: "h2",
@@ -221,7 +221,7 @@ export const businessPagesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This demographic is systematically underserved by mainstream advertising. South Asian American households have a median income significantly above the national average, but most major advertising infrastructure was not designed with this audience in mind. The brands that have learned to reach them authentically have a genuine competitive edge right now. Garam Masala Dating is one of the few live entertainment properties in the country that has built a sustained, loyal South Asian audience at this scale.",
+        text: "This demographic is systematically underserved by mainstream advertising. Pew Research Center puts the median income of Indian American households at $151,200 in 2023 against $75,500 for US households overall, though incomes differ widely across South Asian communities. Yet most major advertising infrastructure was not designed with this audience in mind. The brands that have learned to reach them authentically have a genuine competitive edge right now. Garam Masala Dating is one of the few live entertainment properties in the country that has built a sustained, loyal South Asian audience at this scale.",
       },
       {
         type: "p",

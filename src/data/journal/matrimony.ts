@@ -3,12 +3,12 @@ import type { JournalPost } from "./types";
 export const matrimonyPosts: JournalPost[] = [
   {
     slug: "shaadi-com-review-2026",
-    title: "Shaadi.com in 2026: Is It Still Worth It for Modern Desis?",
-    seoTitle: "Shaadi.com Review 2026: Is It Worth It",
+    title: "Shaadi.com in 2027: Is It Still Worth It for Modern Desis?",
+    seoTitle: "Shaadi.com Review 2027: Is It Worth It",
     metaDescription:
-      "Honest Shaadi.com review for 2026. Is Shaadi.com legit? We break down what works, what doesn\u2019t, and who actually gets results on the platform.",
+      "Honest Shaadi.com review for 2027. Is Shaadi.com legit? We break down what works, what doesn\u2019t, and who actually gets results on the platform.",
     datePublished: "2026-06-02",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     appReview: {
       appName: "Shaadi.com",
@@ -16,36 +16,36 @@ export const matrimonyPosts: JournalPost[] = [
       applicationCategory: "LifestyleApplication",
       ratingValue: 3,
       pros: [
-        "35 million registered profiles, the largest pool in matrimony",
-        "Operating since 1997 with a long record of real marriages",
+        "35 million+ members by Shaadi.com’s own count",
+        "Operating since 1996 with a long record of real marriages",
         "Strong NRI presence in metros like New York, London, Toronto and Houston",
       ],
       cons: [
         "High volume of inactive profiles drags down response rates",
-        "Messaging requires a paid plan, roughly $30 to over $100 per month",
+        "Chat requires a paid plan, sold in blocks of three months or more",
         "Built for marriage-ready users, frustrating if you want to date first",
       ],
     },
     excerpt:
-      "Shaadi.com has 35 million registered profiles and 15,000 new ones every single day. That sounds great until you\u2019re the one wading through them at midnight wondering if anyone on here is actually serious.",
+      "Shaadi.com says it has more than 35 million members. That sounds great until you\u2019re the one wading through profiles at midnight wondering if anyone on here is actually serious.",
     keyTakeaway:
-      "Shaadi.com is legit and still worth it in 2026 if you are genuinely marriage-ready, treat it like a job search and use a paid plan to message. It functions more like a matrimonial database than a dating app, and its high volume of inactive profiles means patience is required. If you want to date first, it will frustrate you.",
+      "Shaadi.com is legit and still worth it in 2027 if you are genuinely marriage-ready, treat it like a job search and use a paid plan to message. It functions more like a matrimonial database than a dating app, and its high volume of inactive profiles means patience is required. If you want to date first, it will frustrate you.",
     body: [
       {
         type: "p",
-        text: "Shaadi.com has 35 million registered profiles and 15,000 new ones every single day. That sounds great until you\u2019re the one wading through them at midnight wondering if anyone on here is actually serious. I\u2019ve talked to hundreds of South Asian singles at Garam Masala Dating events in NYC, and Shaadi.com comes up constantly: as both a starting point and a cautionary tale.",
+        text: "Shaadi.com says it has more than 35 million members. That sounds great until you\u2019re the one wading through profiles at midnight wondering if anyone on here is actually serious. I\u2019ve talked to hundreds of South Asian singles at Garam Masala Dating events in NYC, and Shaadi.com comes up constantly: as both a starting point and a cautionary tale.",
       },
       {
         type: "h2",
-        text: "What Shaadi.com actually is in 2026",
+        text: "What Shaadi.com actually is in 2027",
       },
       {
         type: "p",
-        text: "Shaadi.com is the oldest and largest South Asian matrimonial platform on the internet, launched in 1997 and still pulling 4.64 million monthly visits. It operates somewhere between a matrimony site and a dating app. The profiles are more detailed than Hinge, the intent is explicitly marriage-focused, and the family involvement is baked into the interface. You can literally add a parent\u2019s email to receive match alerts. That is either a feature or a bug depending on your family situation.",
+        text: "Shaadi.com is one of the oldest and best known South Asian matrimonial platforms, running since 1996. It operates somewhere between a matrimony site and a dating app. The profiles are more detailed than Hinge, the intent is explicitly marriage focused and families are often involved, sometimes running the profile themselves. That is either a feature or a bug depending on your family situation.",
       },
       {
         type: "p",
-        text: "The platform has evolved. The mobile app is decent, there\u2019s a video calling feature, and they\u2019ve added personality-based matching alongside the traditional filters. But the bones are still the same: religion, caste, height, income, education, family type. If you\u2019re used to modern dating apps, it feels like filling out a visa application to find a spouse.",
+        text: "The platform has evolved. The mobile app is decent, and there are voice and video calls that don\u2019t reveal your number. But the bones are still the same: religion, caste, height, income, education, family type. If you\u2019re used to modern dating apps, it feels like filling out a visa application to find a spouse.",
       },
       {
         type: "h2",
@@ -65,7 +65,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Volume is both the feature and the problem. 35 million profiles sounds like abundance. In practice, many of those profiles are inactive, incomplete, or managed by parents who signed up their adult child without telling them. Sending a thoughtful message to someone and hearing nothing back is standard, not because they\u2019re not interested, but because they haven\u2019t logged in since 2023.",
+        text: "Volume is both the feature and the problem. 35 million members sounds like abundance. In practice, many of those profiles are inactive, incomplete, or managed by parents who signed up their adult child without telling them. Sending a thoughtful message to someone and hearing nothing back is standard, not because they\u2019re not interested, but because they haven\u2019t logged in for months.",
       },
       {
         type: "p",
@@ -73,7 +73,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Messaging is paywalled. You can browse for free, but to actually contact someone or read their messages, you need a paid subscription. Costs range roughly from $30 to $100+ per month depending on the plan. That\u2019s not unreasonable if you\u2019re serious, but it means the free browse is essentially a preview of what you could have if you pay.",
+        text: "Chat is paywalled. Registering, browsing and sending an interest are free, but starting chats and emails or getting contact details needs a Premium plan. The plans are Gold (three months), Diamond (six months) and Platinum (twelve months), each with a Plus version. In the US App Store in December 2026, three month Gold plans run about $110 to $126 and six month Diamond plans about $160 to $190. That\u2019s not unreasonable if you\u2019re serious, but the free version is essentially a preview.",
       },
       {
         type: "h2",
@@ -81,7 +81,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Shaadi.com is legitimate. It has been responsible for a massive number of marriages since 1997. The concern is not whether it\u2019s a scam (it isn\u2019t), but whether it\u2019s the right tool for where you are in your dating life. If you\u2019re ready to get married, know what you want, and can be patient with a platform that moves at a different pace than Hinge, it is absolutely worth trying.",
+        text: "Shaadi.com is legitimate. It has been responsible for a massive number of marriages since 1996. The concern is not whether it\u2019s a scam (it isn\u2019t), but whether it\u2019s the right tool for where you are in your dating life. If you\u2019re ready to get married, know what you want, and can be patient with a platform that moves at a different pace than Hinge, it is absolutely worth trying.",
       },
       {
         type: "p",
@@ -102,12 +102,12 @@ export const matrimonyPosts: JournalPost[] = [
     ],
     faqs: [
       {
-        q: "Is Shaadi.com legit in 2026?",
-        a: "Yes. Shaadi.com is a legitimate matrimonial platform that has been operating since 1997. It has 35 million+ registered users and has facilitated a large number of marriages globally. It is not a scam, but you should use a paid plan to message matches and keep expectations realistic about response rates given the high volume of inactive profiles.",
+        q: "Is Shaadi.com legit in 2027?",
+        a: "Yes. Shaadi.com is a legitimate matrimonial platform that has been operating since 1996. It says it has more than 35 million members and over 8 million success stories. It is not a scam, but you should plan on a paid plan to chat with matches and keep expectations realistic about response rates given the high volume of inactive profiles.",
       },
       {
         q: "How much does Shaadi.com cost?",
-        a: "Shaadi.com offers free registration and browsing, but messaging requires a paid subscription. Plans typically range from around $30 to over $100 per month depending on features and duration. Longer subscriptions cost less per month.",
+        a: "Registration, browsing and sending interests are free. Chat requires a Premium plan. In the US App Store in December 2026, three month Gold plans run about $110 to $126 and six month Diamond plans about $160 to $190. Longer plans cost less per month, and prices vary by country and promotion.",
       },
       {
         q: "Can I find a match in the US on Shaadi.com?",
@@ -132,11 +132,11 @@ export const matrimonyPosts: JournalPost[] = [
   {
     slug: "best-shaadi-com-alternatives",
     title: "Best Shaadi.com Alternatives for South Asian Singles",
-    seoTitle: "Best Shaadi.com Alternatives in 2026",
+    seoTitle: "Best Shaadi.com Alternatives in 2027",
     metaDescription:
-      "Looking for a Shaadi.com alternative? Here are the best South Asian matrimony and dating platforms in 2026, from BharatMatrimony to Dil Mil to live events.",
+      "Looking for a Shaadi.com alternative? Here are the best South Asian matrimony and dating platforms in 2027, from BharatMatrimony to Dil Mil to live events.",
     datePublished: "2026-06-03",
-    dateModified: "2026-07-30",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Maybe Shaadi.com feels like too much. Maybe it feels like not enough. Either way, you have options, and some of them are a lot more fun than filling out a biodata form at 11pm.",
@@ -147,27 +147,27 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "BharatMatrimony: the biggest Shaadi.com alternative in India",
+        text: "BharatMatrimony: the community-first Shaadi.com alternative",
       },
       {
         type: "p",
-        text: "BharatMatrimony is the largest matrimonial service in India by claimed user base. Its main differentiator is the community-specific sub-sites: TamilMatrimony, PunjabiMatrimony, KeralaMatrimony, TeluguMatrimony, and dozens more. If your community identity is a core part of who you\u2019re looking for (and for a lot of people, it genuinely is), BharatMatrimony\u2019s community focus is more granular than Shaadi.com\u2019s.",
+        text: "BharatMatrimony, owned by Matrimony.com, is one of the biggest matrimonial services in India. Its main differentiator is the community-specific sub-sites: TamilMatrimony, PunjabiMatrimony, KeralaMatrimony, TeluguMatrimony, and dozens more. If your community identity is a core part of who you\u2019re looking for (and for a lot of people, it genuinely is), BharatMatrimony\u2019s community focus is more granular than Shaadi.com\u2019s.",
       },
       {
         type: "p",
-        text: "The trade-off: some Reddit users report more spam and fake profiles than Shaadi.com, and the US-based NRI presence is somewhat smaller. If you\u2019re based in India or looking for someone in India, BharatMatrimony is a serious contender. If you\u2019re fully US-based and not planning to relocate, your mileage will vary.",
+        text: "The trade-off: it is strongest for people searching within India or a specific community. If you\u2019re based in India or looking for someone in India, BharatMatrimony is a serious contender. If you\u2019re fully US based and not planning to relocate, your mileage will vary.",
       },
       {
         type: "h2",
-        text: "Jeevansathi: the underrated free option",
+        text: "Jeevansathi: worth a free profile",
       },
       {
         type: "p",
-        text: "Jeevansathi doesn\u2019t get as much attention as Shaadi.com or BharatMatrimony, but it has something neither of them fully offers: a genuinely usable free tier. Multiple Reddit users in South Asian dating communities have called it the best free option among the big three matrimony platforms. You can browse, connect, and have real conversations without hitting a paywall immediately.",
+        text: "Jeevansathi doesn\u2019t get as much attention as Shaadi.com or BharatMatrimony. You can register, search with filters, get daily match alerts and send interests for free. Phone numbers, email addresses, personalized messages and chat are listed as Premium features, so treat the free tier as a way to see who\u2019s there before you pay.",
       },
       {
         type: "p",
-        text: "The user base is smaller than Shaadi.com, and the platform is more heavily skewed toward India. But if you\u2019re budget-conscious or just want to test whether matrimony sites work for you before committing to a paid plan, Jeevansathi is worth creating a profile on alongside whatever else you\u2019re using.",
+        text: "The platform is more heavily skewed toward India. But if you\u2019re budget conscious or just want to test whether matrimony sites work for you before committing to a paid plan, Jeevansathi is worth creating a profile on alongside whatever else you\u2019re using.",
       },
       {
         type: "h2",
@@ -175,7 +175,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Dil Mil is the closest thing to a modern dating app built specifically for South Asians. It operates like Hinge or Bumble (swipe-based, photo-forward, conversation-driven), but filters for South Asian identity by default. The user base skews heavily toward diaspora South Asians in the US, UK, and Canada, which makes it significantly more useful for someone based in New York or London than a matrimony site full of India-based profiles.",
+        text: "Dil Mil is the closest thing to a modern dating app built specifically for South Asians. It operates like Hinge or Bumble (swipe-based, photo-forward, conversation-driven), but filters for South Asian identity by default. It has a large diaspora audience in countries like the US, UK and Canada, which makes it significantly more useful for someone based in New York or London than a matrimony site full of India-based profiles.",
       },
       {
         type: "p",
@@ -187,11 +187,11 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Betterhalf is a newer platform that positions itself as AI-powered matchmaking for educated South Asian professionals. Instead of the endless browse-and-filter approach of traditional matrimony sites, Betterhalf sends you a curated daily set of matches. The idea is quality over volume. It targets a more specific user (career-oriented, urban, marriage-minded), and the interface is considerably more modern than any of the big three.",
+        text: "Betterhalf is an Indian matrimony app founded in 2016 that uses personality quizzes and AI assisted matching, aimed at urban professionals who want to choose their own partners. It feels closer to a modern app than the big three matrimony sites.",
       },
       {
         type: "p",
-        text: "It\u2019s newer and smaller, so the match pool is more limited, especially outside major metros. But if you\u2019ve bounced off Shaadi.com\u2019s volume problem and want something more curated, <a href='/journal/betterhalf-app-review'>Betterhalf is worth a look</a> as part of a multi-platform strategy.",
+        text: "It\u2019s much smaller than the big three, so check how many active profiles there are near you before paying, especially if you live outside India. If you\u2019ve bounced off Shaadi.com\u2019s volume problem, <a href='/journal/betterhalf-app-review'>Betterhalf is worth a look</a> as part of a multi-platform strategy.",
       },
       {
         type: "h2",
@@ -211,7 +211,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The secret that nobody says out loud is that most serious desi singles are on three to five platforms simultaneously. Shaadi.com for the serious matrimony track. Dil Mil or Hinge for the modern dating track. Betterhalf for the curated professional track. And whatever their community uses locally. This is not desperate. This is rational. Each platform surfaces different people, and you don\u2019t get penalized for being on all of them.",
+        text: "The secret that nobody says out loud is that most serious desi singles are on three to five platforms simultaneously. Shaadi.com for the serious matrimony track. Dil Mil or Hinge for the modern dating track. Betterhalf for the AI assisted track. And whatever their community uses locally. This is not desperate. This is rational. Each platform surfaces different people, and you don\u2019t get penalized for being on all of them.",
       },
       {
         type: "p",
@@ -221,7 +221,7 @@ export const matrimonyPosts: JournalPost[] = [
     faqs: [
       {
         q: "What is the best alternative to Shaadi.com?",
-        a: "The best alternative depends on what you need. BharatMatrimony is the closest matrimony equivalent with strong community sub-sites. Jeevansathi is a good free option. Dil Mil is better for diaspora South Asians in the US and UK who want a modern app experience. Betterhalf is worth trying if you want curated matches rather than a large browsable database.",
+        a: "The best alternative depends on what you need. BharatMatrimony is the closest matrimony equivalent with strong community sub-sites. Jeevansathi lets you send interests for free. Dil Mil is better for diaspora South Asians in the US and UK who want a modern app experience. Betterhalf is worth trying if you want AI assisted matching rather than a huge browsable database.",
       },
       {
         q: "Is BharatMatrimony better than Shaadi.com?",
@@ -233,7 +233,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         q: "Is there a free South Asian matrimony site?",
-        a: "Jeevansathi has the most functional free tier among the major matrimony platforms, according to multiple South Asian Reddit communities. Shaadi.com and BharatMatrimony allow free browsing but require paid plans to message matches.",
+        a: "Several let you start for free. Shaadi.com and Jeevansathi both allow you to register, browse and send interests without paying, but chat is a paid feature on both. Check what BharatMatrimony\u2019s free membership includes when you sign up.",
       },
     ],
     relatedSlugs: [
@@ -249,9 +249,9 @@ export const matrimonyPosts: JournalPost[] = [
       "BharatMatrimony vs Shaadi.com vs Jeevansathi: Which Actually Works?",
     seoTitle: "BharatMatrimony vs Shaadi vs Jeevansathi",
     metaDescription:
-      "BharatMatrimony vs Shaadi.com vs Jeevansathi: an honest comparison of the three biggest Indian matrimony platforms for 2026. Which one is worth your time?",
+      "BharatMatrimony vs Shaadi.com vs Jeevansathi: an honest comparison of the three biggest Indian matrimony platforms for 2027. Which one is worth your time?",
     datePublished: "2026-06-04",
-    dateModified: "2026-08-01",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Every desi who\u2019s tried online matrimony has a strong opinion about which platform is trash. Here\u2019s what actually separates BharatMatrimony, Shaadi.com, and Jeevansathi, and which one makes sense for where you are right now.",
@@ -266,15 +266,15 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Shaadi.com wins on raw volume with 35 million+ registered users and 4.64 million monthly visits. It has the largest English-language matrimony user base globally and the strongest NRI presence outside India. If sheer number of potential matches matters to you, Shaadi.com is the starting point.",
+        text: "Shaadi.com says it has more than 35 million members, which makes it the obvious place to start if sheer number of potential matches matters to you. It also has a large following among NRIs and pages for matrimony in individual countries.",
       },
       {
         type: "p",
-        text: "BharatMatrimony claims to be the largest in India by active users, with a strong regional community structure. TamilMatrimony, PunjabiMatrimony, KeralaMatrimony, and dozens of other sub-sites aggregate into the BharatMatrimony parent platform but can be used independently if you want community-specific matching. This granularity is a real advantage that Shaadi.com doesn\u2019t replicate as well.",
+        text: "BharatMatrimony, owned by Matrimony.com, is one of the biggest in India and has a strong regional community structure. TamilMatrimony, PunjabiMatrimony, KeralaMatrimony, and dozens of other sub-sites aggregate into the BharatMatrimony parent platform but can be used independently if you want community-specific matching. This granularity is a real advantage that Shaadi.com doesn\u2019t replicate as well.",
       },
       {
         type: "p",
-        text: "Jeevansathi is the smallest of the three by volume. It\u2019s majority owned by Info Edge (which also owns Naukri and 99acres) and has been around since 1996. It\u2019s more popular in North India (particularly among Hindi-speaking communities) than in the South, and its NRI presence is smaller than the other two.",
+        text: "Jeevansathi is generally seen as the smallest of the three. It is owned by Info Edge (the company behind Naukri and 99acres), which launched it in 1998. It has a reputation for being more popular in North India than in the South.",
       },
       {
         type: "h2",
@@ -282,11 +282,11 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "All three platforms follow the same basic model: free registration and browsing, paid plans to message. Jeevansathi has the most permissive free tier of the three, allowing more communication without payment than Shaadi.com or BharatMatrimony. If you\u2019re not ready to pay yet, Jeevansathi is where you start.",
+        text: "All three platforms let you register and browse for free and keep most communication for paid members. On Jeevansathi you can send interests, and its Google Play listing advertises a free first message, but ongoing chat is a paid feature. Its old free chat offer is gone.",
       },
       {
         type: "p",
-        text: "Shaadi.com and BharatMatrimony are both in the $30 to $100+ per month range for paid plans depending on features. BharatMatrimony\u2019s premium plans tend to include profile highlighting, assisted matchmaking options, and background verification services. Shaadi.com has a similar premium tier. Neither is cheap if you\u2019re paying month to month, but both offer longer subscriptions at a lower per-month rate.",
+        text: "Shaadi.com sells plans in blocks of three months or more. In the US App Store in December 2026, three month Gold plans run about $110 to $126 and six month Diamond plans about $160 to $190. BharatMatrimony and Jeevansathi prices depend on the package and where you are, so compare them at checkout. Longer plans usually cost less per month.",
       },
       {
         type: "h2",
@@ -294,7 +294,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is where things get less clean. Shaadi.com\u2019s volume means more inactive, duplicate, and parent-managed profiles than you\u2019d hope. BharatMatrimony has been noted on multiple Reddit threads as having spam profile problems, particularly on free accounts. Jeevansathi has fewer users overall, which paradoxically means the profiles you find there are often more active and real.",
+        text: "This is where things get less clean. Shaadi.com\u2019s volume means more inactive, duplicate and parent managed profiles than you\u2019d hope. No big platform is free of fake or abandoned profiles, so check when someone was last active and verify who they are before you invest much.",
       },
       {
         type: "p",
@@ -310,11 +310,11 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you are NRI-based in the US, UK, Canada, or Australia and your priority is finding someone who is also diaspora-based or open to living abroad: Shaadi.com has the largest NRI user base of the three. Its \u2018NRI Corner\u2019 feature is specifically designed for this.",
+        text: "If you are NRI-based in the US, UK, Canada, or Australia and your priority is finding someone who is also diaspora-based or open to living abroad: Shaadi.com has the largest NRI user base of the three. Set your location filters to the country you care about and say on your profile whether you would move.",
       },
       {
         type: "p",
-        text: "If you want to try a matrimony site without paying first: Jeevansathi is where you start. Create a full profile, see who responds, and figure out whether the platform\u2019s user base matches what you\u2019re looking for before you pull out a credit card.",
+        text: "If you want to look around before paying: Jeevansathi and Shaadi.com both let you create a profile and send interests for free. See who responds and whether the user base matches what you\u2019re looking for before you pull out a credit card.",
       },
       {
         type: "h2",
@@ -332,15 +332,15 @@ export const matrimonyPosts: JournalPost[] = [
     faqs: [
       {
         q: "Which is better: BharatMatrimony or Shaadi.com?",
-        a: "For users in India or looking for community-specific matches (Tamil, Punjabi, Kerala, etc.), BharatMatrimony\u2019s sub-sites give it an edge. For NRIs in the US, UK, or Canada, Shaadi.com has a larger diaspora user base. Most serious users try both.",
+        a: "For users in India or looking for community-specific matches (Tamil, Punjabi, Kerala, etc.), BharatMatrimony\u2019s sub-sites give it an edge. For NRIs in the US, UK, or Canada, Shaadi.com is usually the first stop. Most serious users try both.",
       },
       {
         q: "Is Jeevansathi free to use?",
-        a: "Jeevansathi has the most generous free tier of the three major platforms. You can browse and make some initial contact without paying, unlike Shaadi.com and BharatMatrimony which gate most communication behind a paid plan.",
+        a: "Partly. You can register, search and send interests for free. Chat is a paid feature, apart from a free first message advertised on Google Play. Contact details need a paid plan.",
       },
       {
-        q: "What is the best Indian matrimony site in 2026?",
-        a: "There is no single best site for everyone. Shaadi.com is best for overall volume and NRI presence. BharatMatrimony is best for community-specific matching. Jeevansathi is best if you want to try without paying first. Using more than one simultaneously is common and rational.",
+        q: "What is the best Indian matrimony site in 2027?",
+        a: "There is no single best site for everyone. Shaadi.com is best for overall volume and NRI presence. BharatMatrimony is best for community-specific matching. Jeevansathi is worth a free profile if you have North Indian roots or want another pool to check. Using more than one simultaneously is common and rational.",
       },
       {
         q: "Are Indian matrimony sites worth it?",
@@ -348,7 +348,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         q: "Is BharatMatrimony safe?",
-        a: "BharatMatrimony is a legitimate platform, but as with any matrimony or dating site, exercise caution. Verify identity via video call before meeting in person, never send money to a match, and report suspicious profiles. BharatMatrimony does offer background verification as a paid service.",
+        a: "BharatMatrimony is a legitimate platform, but as with any matrimony or dating site, exercise caution. Verify identity via video call before meeting in person, never send money to a match, and report suspicious profiles.",
       },
     ],
     relatedSlugs: [
@@ -476,9 +476,9 @@ export const matrimonyPosts: JournalPost[] = [
     slug: "betterhalf-app-review",
     title: "Betterhalf App Review: Modern Matchmaking for Desi Professionals",
     metaDescription:
-      "Honest Betterhalf dating app review for 2026. How does this AI matchmaking app compare to Shaadi.com for marriage-minded South Asian professionals?",
+      "Honest Betterhalf dating app review for 2027. How does this AI matchmaking app compare to Shaadi.com for marriage-minded South Asian professionals?",
     datePublished: "2026-06-06",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     appReview: {
       appName: "Betterhalf",
@@ -486,24 +486,24 @@ export const matrimonyPosts: JournalPost[] = [
       applicationCategory: "LifestyleApplication",
       ratingValue: 3.5,
       pros: [
-        "Curated daily matches instead of an endless database to scroll",
-        "Designed for professionals running their own search, no parent-managed profiles",
+        "AI assisted, interest based matching",
+        "Designed for professionals running their own search",
         "Cleaner, more modern interface than legacy matrimony platforms",
       ],
       cons: [
-        "Diaspora match pool is still small compared to Shaadi.com",
+        "Diaspora match pool is small compared to Shaadi.com",
         "Works best paired with a higher volume platform, not solo",
-        "AI matching quality depends heavily on how honestly you answer onboarding",
+        "The iOS app had not been updated since November 2024 when we checked in December 2026",
       ],
     },
     excerpt:
-      "Betterhalf promises curated matches for South Asian professionals instead of an overwhelming database to scroll through. Here\u2019s what that actually looks like in practice.",
+      "Betterhalf pitches AI assisted matchmaking for South Asian professionals who don\u2019t want to dig through an enormous database. Here\u2019s what to know before you try it.",
     keyTakeaway:
-      "Betterhalf is worth trying for urban, marriage-minded South Asian professionals who are tired of legacy matrimony sites: the AI-curated daily matches and cleaner interface are genuine upgrades. The catch is a smaller diaspora pool, so treat it as one part of a multi-platform strategy rather than your only app.",
+      "Betterhalf is worth trying for urban, marriage-minded South Asian professionals who are tired of legacy matrimony sites: the AI assisted matching is a different approach from filtering a giant database. The catch is a smaller diaspora pool and an iOS app last updated in November 2024, so treat it as one part of a multi-platform strategy rather than your only app.",
     body: [
       {
         type: "p",
-        text: "Betterhalf promises curated matches for South Asian professionals instead of an overwhelming database to scroll through. It positions itself as the antidote to Shaadi.com\u2019s volume problem. Here\u2019s what that actually looks like in practice, and whether it\u2019s worth your time alongside or instead of the legacy matrimony platforms.",
+        text: "Betterhalf pitches AI assisted matchmaking for South Asian professionals who don\u2019t want to dig through an enormous database. It positions itself as the antidote to Shaadi.com\u2019s volume problem. Here\u2019s what to know, and whether it\u2019s worth your time alongside or instead of the legacy matrimony platforms.",
       },
       {
         type: "h2",
@@ -511,7 +511,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Betterhalf launched in India and now has a growing diaspora user base. The core idea is AI-powered matchmaking: instead of building a profile and searching a database, you answer a detailed set of questions about your personality, values, lifestyle, and preferences. The platform then sends you a small number of curated daily matches (typically five to ten) rather than giving you a pool of thousands to scroll through.",
+        text: "Betterhalf is an Indian matrimony app. The core idea is matching based on your answers about yourself, your interests and what you want, instead of only searching a database by filters. The app says more than 65% of its users are verified with official government documents. It is free to download, with in-app plans that the US App Store lists from $5.99 for 30 days up to $149.99.",
       },
       {
         type: "p",
@@ -523,11 +523,11 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Betterhalf is explicitly targeting educated urban South Asian professionals who are marriage-minded. The user base skews toward people in their late 20s and early 30s, working in tech, medicine, finance, or similar fields, who are tired of both the biodata culture of traditional matrimony sites and the ambiguity of regular dating apps. If that description fits you, Betterhalf is designed with your frustrations in mind.",
+        text: "Betterhalf targets educated urban professionals who are marriage minded. The company describes its focus as working professionals in India\u2019s biggest cities who are tired of both the biodata culture of traditional matrimony sites and the ambiguity of regular dating apps. If that description fits you, Betterhalf is designed with your frustrations in mind.",
       },
       {
         type: "p",
-        text: "The platform is more comfortable for users who have moved beyond their parents managing their matrimony search and are running the process themselves. The interface assumes you are an adult making your own decisions, which is a subtle but real difference from how some traditional matrimony platforms are designed.",
+        text: "The platform suits people who are running their own search. It assumes you are an adult making your own decisions, which is a subtle but real difference from how some traditional matrimony platforms are designed.",
       },
       {
         type: "h2",
@@ -535,11 +535,11 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Size is the main constraint. Betterhalf is growing but it is nowhere near Shaadi.com\u2019s 35 million users. In major Indian metros like Bengaluru, Mumbai, or Delhi, the match pool is meaningful. In diaspora cities in the US or UK, the pool is significantly smaller. If you live in a mid-sized American city with a smaller South Asian community, you may receive very few matches that are geographically realistic.",
+        text: "Size is the main constraint. Betterhalf is nowhere near Shaadi.com\u2019s 35 million members, and its focus is India. If you live in a mid-sized American city with a smaller South Asian community, you may see very few matches that are geographically realistic.",
       },
       {
         type: "p",
-        text: "The curation model has a flip side too: you cannot browse. You get what the algorithm sends you. If you are someone who wants control over your own search (who prefers to set filters and find matches yourself), Betterhalf will feel limiting. It is the opposite of Shaadi.com\u2019s browse-everything approach.",
+        text: "The other thing to check is upkeep. The US App Store listed the latest iOS version as November 2024 when we looked in December 2026. That doesn\u2019t prove the service has stopped, but look for recent activity before you pay for a long plan.",
       },
       {
         type: "h2",
@@ -547,7 +547,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Shaadi.com gives you volume, control, and the largest possible user pool. Betterhalf gives you curation, a modern interface, and matches that are theoretically more aligned with your personality rather than just your filters. These are genuinely different approaches, and the right one depends on where you are in the process.",
+        text: "Shaadi.com gives you volume, control, and the largest possible user pool. Betterhalf gives you AI assisted matching that tries to look past your filters. These are genuinely different approaches, and the right one depends on where you are in the process.",
       },
       {
         type: "p",
@@ -559,33 +559,33 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For the specific user Betterhalf is designed for (professional, urban, South Asian, marriage-ready, and allergic to the traditional matrimony site experience): yes. The interface is genuinely better, the matching approach is more sophisticated, and the absence of parent-managed profiles is a feature, not a bug.",
+        text: "For the specific user Betterhalf is designed for (professional, urban, marriage ready and tired of traditional matrimony sites), it is worth a free look. Pay only once you have seen enough active people near you.",
       },
       {
         type: "p",
-        text: "The caveat is match pool size, especially in the diaspora. If you\u2019re US or UK based, treat Betterhalf as one part of a multi-platform strategy rather than the whole strategy. Pair it with something with larger diaspora volume (Shaadi.com, Dil Mil, or <a href='/journal/best-shaadi-com-alternatives'>other alternatives</a>) and use Betterhalf for the quality track while you run a higher-volume search in parallel.",
+        text: "The caveat is match pool size, especially in the diaspora. If you\u2019re US or UK based, treat Betterhalf as one part of a multi-platform strategy rather than the whole strategy. Pair it with something with larger diaspora volume (Shaadi.com, Dil Mil, or <a href='/journal/best-shaadi-com-alternatives'>other alternatives</a>) and use Betterhalf as the second track while you run a higher-volume search in parallel.",
       },
       {
         type: "p",
-        text: "And regardless of what app you use: the goal is to get off the app. The match quality you build in your head from messages and curated profiles is not the same as the person you meet in a room. The faster you can translate a match into a real conversation and a real meeting, the faster you get actual information about whether this person is someone you want to be with.",
+        text: "And regardless of what app you use: the goal is to get off the app. The match quality you build in your head from messages and profiles is not the same as the person you meet in a room. The faster you can translate a match into a real conversation and a real meeting, the faster you get actual information about whether this person is someone you want to be with.",
       },
     ],
     faqs: [
       {
         q: "Is the Betterhalf app legit?",
-        a: "Yes. Betterhalf is a legitimate matchmaking platform for South Asians. It has received venture funding and has a growing user base, particularly in Indian metros. It is not a scam. The main limitation is match pool size, especially for diaspora users outside major cities.",
+        a: "Yes. Betterhalf is a legitimate matchmaking platform for South Asians. It has raised venture funding, including an $8.5 million round in 2023, and it offers ID verification. The main limitation is match pool size, especially for diaspora users outside major cities.",
       },
       {
         q: "Is Betterhalf better than Shaadi.com?",
-        a: "They serve different needs. Betterhalf offers curated daily matches and a modern interface designed for professionals. Shaadi.com offers a much larger user pool with full browse-and-filter access. Most users who try Betterhalf have already been on Shaadi.com and are looking for something more focused.",
+        a: "They serve different needs. Betterhalf offers AI assisted matching aimed at professionals. Shaadi.com offers a much larger user pool with full browse and filter access.",
       },
       {
         q: "How does Betterhalf match you?",
-        a: "Betterhalf uses an AI-powered matching algorithm based on a detailed personality and lifestyle questionnaire completed during sign-up. Rather than letting you browse, it sends you a curated set of matches daily based on compatibility scores derived from your answers.",
+        a: "The company describes AI assisted, interest based matching built on what you tell it during sign up. It does not publish how the algorithm weighs your answers.",
       },
       {
         q: "Is Betterhalf available in the US?",
-        a: "Yes, Betterhalf is available in the US and has diaspora users there, but the user base is smaller than in Indian metros. If you are based in a major US city with a large South Asian population like New York, Houston, or the Bay Area, your match pool will be more meaningful than in smaller cities.",
+        a: "The app is listed in the US App Store, but its focus is India, so expect a much smaller pool. If you are based in a major US city with a large South Asian population like New York, Houston, or the Bay Area, your match pool will be more meaningful than in smaller cities.",
       },
     ],
     relatedSlugs: [
@@ -597,12 +597,12 @@ export const matrimonyPosts: JournalPost[] = [
 
   {
     slug: "nri-matrimony-finding-match-across-borders",
-    title: "NRI Matrimony: Finding a Match Across Borders in 2026",
-    seoTitle: "NRI Matrimony: Cross-Border Matches in 2026",
+    title: "NRI Matrimony: Finding a Match Across Borders in 2027",
+    seoTitle: "NRI Matrimony: Cross-Border Matches in 2027",
     metaDescription:
-      "NRI matrimonial guide for 2026: which platforms work, how to handle visa and relocation talks, and how to run a cross-border South Asian marriage search.",
+      "NRI matrimonial guide for 2027: which platforms work, how to handle visa and relocation talks, and how to run a cross-border South Asian marriage search.",
     datePublished: "2026-06-07",
-    dateModified: "2026-08-07",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Finding a South Asian partner when you live abroad and your prospective matches are 8,000 miles away requires a completely different strategy than domestic matrimony. Here is what actually works.",
@@ -613,7 +613,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "The NRI matrimony landscape in 2026",
+        text: "The NRI matrimony landscape in 2027",
       },
       {
         type: "p",
@@ -621,7 +621,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The platforms with the strongest NRI presence are Shaadi.com (which has a specific NRI Corner feature), Dil Mil (which is essentially a diaspora-first app), and to a lesser extent BharatMatrimony and Jeevansathi. If you are looking specifically for another NRI, you will find more of them concentrated on Shaadi.com and Dil Mil than anywhere else.",
+        text: "The platforms with the strongest NRI presence are Shaadi.com (which has NRI matrimony pages for individual countries), Dil Mil (which is essentially a diaspora-first app), and to a lesser extent BharatMatrimony and Jeevansathi. If you are looking specifically for another NRI, you will find more of them concentrated on Shaadi.com and Dil Mil than anywhere else.",
       },
       {
         type: "h2",
@@ -657,7 +657,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Platform strategy: run Shaadi.com with NRI Corner enabled plus Dil Mil as your primary diaspora-first option. If you are open to India-based matches who would relocate, add BharatMatrimony. This gives you the broadest relevant coverage without managing ten platforms.",
+        text: "Platform strategy: run Shaadi.com with your location filters set plus Dil Mil as your primary diaspora-first option. If you are open to India-based matches who would relocate, add BharatMatrimony. This gives you the broadest relevant coverage without managing ten platforms.",
       },
       {
         type: "p",
@@ -683,11 +683,11 @@ export const matrimonyPosts: JournalPost[] = [
     faqs: [
       {
         q: "What is the best NRI matrimony site?",
-        a: "Shaadi.com with NRI Corner enabled has the largest NRI user base globally. Dil Mil is the best option if you specifically want to match with diaspora South Asians in the US, UK, or Canada rather than India-based profiles. Using both simultaneously is the most effective approach.",
+        a: "Shaadi.com is a strong first stop for matrimony, with NRI pages by country and a very large membership. Dil Mil is the better option if you specifically want to match with diaspora South Asians rather than India based profiles. Using both is a sensible approach.",
       },
       {
         q: "How do I find an NRI match from India?",
-        a: "On Shaadi.com and BharatMatrimony, you can filter specifically for NRI profiles. Set your location filter to your target country (US, UK, Canada, etc.) and enable NRI-specific search features. BharatMatrimony\u2019s NRI services section is specifically designed for this use case.",
+        a: "On Shaadi.com and BharatMatrimony, set your location filters to the country you care about (US, UK, Canada and so on) to find people living there. State clearly on your own profile where you live and whether you would move.",
       },
       {
         q: "What are the visa complications in NRI matrimony?",
@@ -713,9 +713,9 @@ export const matrimonyPosts: JournalPost[] = [
     slug: "community-matrimony-sites-guide",
     title: "Community Matrimony Sites: From TamilMatrimony to PunjabiMatrimony",
     metaDescription:
-      "Guide to community-specific matrimony sites: TamilMatrimony, PunjabiMatrimony, KeralaMatrimony, and more. Which community platforms are worth using in 2026?",
+      "Guide to community-specific matrimony sites: TamilMatrimony, PunjabiMatrimony, KeralaMatrimony, and more. Which community platforms are worth using in 2027?",
     datePublished: "2026-06-08",
-    dateModified: "2026-08-09",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "When community matters as much as compatibility, generic matrimony sites often miss the mark. Here is the complete guide to the South Asian community-specific matrimony platforms and who they actually serve.",
@@ -730,11 +730,11 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The vast majority of community-specific South Asian matrimony sites in India are owned and operated by BharatMatrimony. This includes TamilMatrimony, PunjabiMatrimony, KeralaMatrimony, TeluguMatrimony, BengaliMatrimony, MarathiMatrimony, GujaratiMatrimony, KannadaMatrimony, and dozens more. They share the same underlying platform, database, and payment infrastructure (your profile on one is accessible across the network), but each site presents a community-specific front end and filtered user base.",
+        text: "The vast majority of community-specific South Asian matrimony sites in India are run by Matrimony.com, the company behind BharatMatrimony. This includes TamilMatrimony, PunjabiMatrimony, KeralaMatrimony, TeluguMatrimony, BengaliMatrimony, MarathiMatrimony, GujaratiMatrimony, KannadaMatrimony, and dozens more. They share the same underlying platform, database, and payment infrastructure (your profile on one is accessible across the network), but each site presents a community-specific front end and filtered user base.",
       },
       {
         type: "p",
-        text: "This structure has a real practical advantage: you get community concentration without sacrificing platform scale. A profile on TamilMatrimony gives you access to all Tamil-identifying users on the BharatMatrimony network. If you also want to search a broader pool, you can set your preferences to include adjacent or all communities. The filtering is yours to control.",
+        text: "This structure has a real practical advantage: you get community concentration from a large company. Matrimony.com says its CommunityMatrimony service covers around 300 communities. Check during sign up how far your profile and search reach beyond the one site, because that decides whether you need a second profile.",
       },
       {
         type: "h2",
@@ -742,11 +742,11 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "TamilMatrimony is the largest and best-known of the community-specific sites. It has a massive user base among Tamil-speaking South Asians both in India (Tamil Nadu and Sri Lanka) and in the diaspora (US, UK, Canada, Singapore, UAE). For Tamil singles, the question is usually not whether to use TamilMatrimony, but whether to also use BharatMatrimony\u2019s broader platform and Shaadi.com simultaneously.",
+        text: "TamilMatrimony is one of the best known community sites. It draws users among Tamil-speaking South Asians both in India (Tamil Nadu and Sri Lanka) and in the diaspora (US, UK, Canada, Singapore, UAE). For Tamil singles, the question is usually not whether to use TamilMatrimony, but whether to also use BharatMatrimony\u2019s broader platform and Shaadi.com simultaneously.",
       },
       {
         type: "p",
-        text: "The answer for most Tamil singles outside India is: yes, run all three. TamilMatrimony for community concentration. BharatMatrimony for broader Indian reach. Shaadi.com for maximum volume, especially if you are NRI-based. The overlap in profiles means you will see some of the same people across platforms, but you will also find users on each who are not on the others.",
+        text: "The answer for most Tamil singles outside India is: yes, run all three. TamilMatrimony for community concentration. BharatMatrimony for broader Indian reach. Shaadi.com for volume, especially if you are NRI based. The overlap in profiles means you will see some of the same people across platforms, but you will also find users on each who are not on the others.",
       },
       {
         type: "h2",
@@ -782,7 +782,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Outside the BharatMatrimony network, there are independent community platforms for specific groups. The Pakistani diaspora community has Shaadi.com as its primary platform (it originated from the South Asian diaspora broadly). The Sri Lankan Tamil community uses TamilMatrimony significantly, and there are some standalone Sri Lankan matrimony sites as well.",
+        text: "Outside the BharatMatrimony network, there are independent community platforms for specific groups. Many in the Pakistani diaspora use Shaadi.com, which serves South Asians broadly. The Sri Lankan Tamil community uses TamilMatrimony significantly, and there are some standalone Sri Lankan matrimony sites as well.",
       },
       {
         type: "h2",
@@ -800,11 +800,11 @@ export const matrimonyPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is TamilMatrimony part of BharatMatrimony?",
-        a: "Yes. TamilMatrimony, PunjabiMatrimony, KeralaMatrimony, and dozens of other community-specific matrimony sites in India are owned and operated by BharatMatrimony. They share the same underlying platform and database. A profile created on TamilMatrimony is accessible within the BharatMatrimony network.",
+        a: "Yes. TamilMatrimony, PunjabiMatrimony, KeralaMatrimony, and dozens of other community-specific matrimony sites in India are run by Matrimony.com, the company that owns BharatMatrimony.",
       },
       {
         q: "What is the best matrimony site for Tamil singles?",
-        a: "TamilMatrimony is the largest community-specific platform for Tamil South Asians. For diaspora Tamil singles, combining TamilMatrimony with Shaadi.com\u2019s NRI filter gives the broadest coverage. Some Tamil singles also use Dil Mil as a modern app alternative.",
+        a: "TamilMatrimony is one of the best known community platforms for Tamil South Asians. For diaspora Tamil singles, combining TamilMatrimony with Shaadi.com with location filters set gives the broadest coverage. Some Tamil singles also use Dil Mil as a modern app alternative.",
       },
       {
         q: "Is PunjabiMatrimony good for Sikhs?",
@@ -812,11 +812,11 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         q: "Are there community matrimony sites for Pakistani users?",
-        a: "Shaadi.com is the primary platform with significant Pakistani diaspora representation, particularly in the UK and North America. There are also standalone Pakistani matrimony sites and sections on regional platforms, but Shaadi.com has the largest user base for Pakistani singles globally.",
+        a: "Shaadi.com is a common choice among the Pakistani diaspora, particularly in the UK and North America. There are also standalone Pakistani matrimony sites and sections on regional platforms.",
       },
       {
         q: "Can I use multiple community matrimony sites at the same time?",
-        a: "Yes, and most serious users do. If you register on TamilMatrimony, you can set your preferences to see profiles from the broader BharatMatrimony network. Running TamilMatrimony or your community equivalent alongside Shaadi.com is a common and practical multi-platform strategy.",
+        a: "Yes, and most serious users do. Running TamilMatrimony or your community equivalent alongside Shaadi.com is a common and practical multi-platform strategy.",
       },
     ],
     relatedSlugs: [
@@ -831,16 +831,16 @@ export const matrimonyPosts: JournalPost[] = [
     title:
       "Indian Matrimony After Divorce: Second Marriage Platforms That Work",
     metaDescription:
-      "Guide to divorcee matrimony and second marriage options for Indian and South Asian singles. Which platforms, strategies, and mindsets actually work in 2026.",
+      "Guide to divorcee matrimony and second marriage options for Indian and South Asian singles. Which platforms, strategies, and mindsets actually work in 2027.",
     datePublished: "2026-06-09",
-    dateModified: "2026-08-11",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "Divorce rates among South Asians are rising, the stigma is reducing, and the people navigating second marriages are doing so with a clarity that first-timers rarely have. Here is what actually works for Indian divorcee matrimony.",
+      "The stigma around divorce is easing, and the people navigating second marriages are doing so with a clarity that first-timers rarely have. Here is what actually works for Indian divorcee matrimony.",
     body: [
       {
         type: "p",
-        text: "Divorce rates among South Asians are rising, the stigma is slowly reducing, and the people navigating second marriages are doing so with a clarity that first-timers rarely have. I see second-marriage seekers at Garam Masala Dating events frequently, often some of the most self-aware people in the room. Here is what actually works for Indian divorcee matrimony, including which platforms are worth your time and what to watch out for.",
+        text: "The stigma around divorce is slowly easing, and the people navigating second marriages are doing so with a clarity that first-timers rarely have. I see second-marriage seekers at Garam Masala Dating events frequently, often some of the most self-aware people in the room. Here is what actually works for Indian divorcee matrimony, including which platforms are worth your time and what to watch out for.",
       },
       {
         type: "h2",
@@ -852,7 +852,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The shift is real. South Asian divorce rates, particularly among diaspora communities, have been increasing steadily. The cultural conversation around divorce has also changed, especially among urban, educated South Asians. Divorce is increasingly recognized as a legitimate outcome of an incompatible marriage rather than a character defect. The platforms have responded to this reality, and so has the user base.",
+        text: "The shift is real. The cultural conversation around divorce has changed, especially among urban, educated South Asians. Divorce is increasingly recognized as a legitimate outcome of an incompatible marriage rather than a character defect.",
       },
       {
         type: "h2",
@@ -860,15 +860,15 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "On Shaadi.com, use the marital status filter to set both your profile status and your search preferences. You can choose to appear to all users or only to users who have specifically included \u2018divorced\u2019 in their search preferences. The latter narrows your audience but improves match quality. The NRI Corner is particularly useful for diaspora divorcees who want to match within the South Asian diaspora specifically.",
+        text: "On Shaadi.com, set your marital status accurately and use the marital status filter in your search preferences. Shaadi also has a dedicated divorcee matrimony section, which is a quick way to see who is there.",
       },
       {
         type: "p",
-        text: "BharatMatrimony has a dedicated \u2018Remarriage\u2019 section on the platform that aggregates divorcee and widowed profiles. This is worth using as a starting point alongside the main platform. Community sub-sites like TamilMatrimony and PunjabiMatrimony also have remarriage sections with community-specific filtering.",
+        text: "BharatMatrimony and its community sites such as TamilMatrimony have divorced matrimony pages, and the same company runs a separate site called DivorceeMatrimony for people who are divorced, separated or widowed. Those are worth a look alongside the main platform.",
       },
       {
         type: "p",
-        text: "Jeevansathi\u2019s free tier makes it worth creating a divorcee profile on even if you are primarily using the other two. The user base skews North Indian, which may or may not align with your community. But the free access to messaging at least lets you test the platform without additional financial commitment.",
+        text: "Jeevansathi is worth a free divorcee profile even if you mainly use the other two. You can send interests for free, but ongoing chat is a paid feature, so use the free tier to see who is there. It has a reputation for leaning North Indian, which may or may not match your community.",
       },
       {
         type: "h2",
@@ -914,7 +914,7 @@ export const matrimonyPosts: JournalPost[] = [
     faqs: [
       {
         q: "Which matrimony site is best for divorcees in India?",
-        a: "Shaadi.com and BharatMatrimony both have dedicated divorcee and remarriage sections with filtering options. BharatMatrimony\u2019s Remarriage section is specifically designed for this. Jeevansathi also supports divorcee profiles with a free tier that makes it easy to test without payment. Most serious divorcee matrimony users run all three.",
+        a: "Shaadi.com and BharatMatrimony both have dedicated divorcee and remarriage sections with filtering options. The company behind BharatMatrimony also runs DivorceeMatrimony. Jeevansathi supports divorcee profiles and lets you send interests for free, though chat is paid.",
       },
       {
         q: "Is divorce accepted in Indian matrimony searches?",
@@ -930,7 +930,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         q: "Is second marriage common among South Asians in the US?",
-        a: "Yes and increasingly so. South Asian divorce rates in the US have been rising, and second marriages among South Asian Americans are common, particularly in urban diaspora communities. The stigma has reduced significantly over the past decade, and the platforms, communities, and cultural conversations have all shifted to reflect this.",
+        a: "It happens and people talk about it more openly than they used to, particularly in urban diaspora communities. The big matrimony platforms all let you list yourself as divorced.",
       },
     ],
     relatedSlugs: [

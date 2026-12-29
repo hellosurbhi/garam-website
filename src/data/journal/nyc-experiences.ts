@@ -4,11 +4,11 @@ export const nycExperiencesPosts: JournalPost[] = [
   {
     slug: "unique-date-ideas-nyc-not-dinner",
     title: "Unique Date Ideas in NYC That Aren't Just Dinner",
-    seoTitle: "Unique Date Ideas NYC 2026",
+    seoTitle: "Unique Date Ideas NYC 2027",
     metaDescription:
       "You've done the cocktail bar thing. You've done the dinner thing. Here are the unique date ideas in NYC that actually create chemistry instead of just a pleasant evening.",
     datePublished: "2026-08-06",
-    dateModified: "2026-11-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "You've done the cocktail bar thing. You've done the 'let's grab dinner' thing. NYC has approximately 10,000 better options.",
@@ -20,7 +20,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     faqs: [
       {
         q: "What are the best unique date ideas in NYC?",
-        a: "The best unique date ideas in NYC are ones that create a shared experience rather than a structured interview over food. Live comedy shows, museum late nights, rooftop cinemas, immersive experiences like Sleep No More, cooking classes and live dating shows all outperform a standard dinner date for actual chemistry building. Garam Masala Dating at City Winery NYC in Manhattan is one of the best date experiences in the city.",
+        a: "The best unique date ideas in NYC are ones that create a shared experience rather than a structured interview over food. Live comedy shows, museum late nights, rooftop cinemas, immersive experiences, cooking classes and live dating shows all outperform a standard dinner date for actual chemistry building. Garam Masala Dating at City Winery NYC in Manhattan is one of the best date experiences in the city.",
       },
       {
         q: "Why are live comedy shows good for dates in NYC?",
@@ -82,19 +82,19 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Museum late nights are underused as date venues. MoMA's Friday evening sessions run late and the museum feels completely different at night than during a weekend afternoon. The Brooklyn Museum's First Saturdays are free and packed with a mix of people from across the city. The Whitney has evening hours that put you in front of genuinely interesting American art with a roof deck view of the Hudson.",
+        text: "Museum late nights are underused as date venues. MoMA stays open late on Fridays and the museum feels completely different at night than during a weekend afternoon. The Brooklyn Museum's First Saturdays are free (select months, register ahead) and packed with a mix of people from across the city. The Whitney has free Friday evenings from 5 to 10 PM that put you in front of genuinely interesting American art with a roof deck view of the Hudson.",
       },
       {
         type: "p",
-        text: "Cooking classes and cocktail masterclasses are excellent second-date options. You're doing something together, which creates shared decisions and moments. Atelier Sucre in Soho runs excellent pastry and macaron classes. The Cooking Lab, Miette Culinary Studio and Haven's Kitchen all run classes in different formats. The hands-on element means you're actually talking and laughing rather than just narrating your life.",
+        text: "Cooking classes and cocktail masterclasses are excellent second-date options. You're doing something together, which creates shared decisions and moments. Atelier Sucre in the East Village runs pastry and macaron classes. Miette Culinary Studio in Little Italy runs hands-on cooking classes. The hands-on element means you're actually talking and laughing rather than just narrating your life.",
       },
       {
         type: "p",
-        text: "Escape rooms work for people who are both competitive. Komnata Quest and The Escape Game in Midtown both have well-designed rooms. You learn a lot about someone in an escape room: how they handle pressure, whether they're actually collaborative or just claim to be and how they respond to being stuck.",
+        text: "Escape rooms work for people who are both competitive. Komnata Quest in Brooklyn and The Escape Game in Midtown both have well-designed rooms. You learn a lot about someone in an escape room: how they handle pressure, whether they're actually collaborative or just claim to be and how they respond to being stuck.",
       },
       {
         type: "p",
-        text: "Rooftop cinema runs seasonally and when it's running it's one of the better date formats in the city. Rooftop Films runs shows across several boroughs. You're outside, the backdrop is the city skyline and you share something before you've had to say very much. The conversation after the film starts itself.",
+        text: "Rooftop cinema runs in summer and when it's running it's one of the better date formats in the city. Rooftop Films runs shows across several boroughs. You're outside, the backdrop is the city skyline and you share something before you've had to say very much. The conversation after the film starts itself.",
       },
       {
         type: "p",
@@ -168,7 +168,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "The best way to meet someone isn't a bar. It's a room where everyone just shared something together. Here are the live shows in NYC that actually create social connection.",
     datePublished: "2026-08-17",
-    dateModified: "2026-11-17",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "The best way to meet someone isn't a bar. It's a room where everyone just shared something together.",
@@ -250,7 +250,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Stand Up NY on the Upper West Side is consistently good and draws a local neighborhood crowd. If you live on the Upper West or Upper East Side, this is the comedy club that will have the highest percentage of people who live near you. For meeting people with geographic proximity, that matters.",
+        text: "Stand Up NY left the Upper West Side in 2024 and now runs shows on West 46th Street near Times Square. It works well if you want a Midtown show with plenty of places nearby to keep the conversation going afterward.",
       },
       {
         type: "h2",
@@ -325,11 +325,11 @@ export const nycExperiencesPosts: JournalPost[] = [
   {
     slug: "weekend-activities-nyc-single",
     title: "Weekend Activities in NYC for Single People: Beyond the Bar",
-    seoTitle: "Weekend Activities NYC for Singles 2026",
+    seoTitle: "Weekend Activities NYC for Singles 2027",
     metaDescription:
       "Single in NYC on a Saturday? You have so many options. Most people pick the wrong ones. Here are the weekend activities that actually help you meet people and have a good time.",
     datePublished: "2026-10-03",
-    dateModified: "2027-01-03",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Single in NYC on a Saturday? You have so many options. Most people pick the wrong ones.",
@@ -383,7 +383,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Brooklyn Flea at Industry City or DUMBO is one of the best social environments in the city on a weekend. You're moving, you're looking at things and the format creates natural stopping points where conversations start. You're not cold-approaching someone at a table. You're both looking at the same vintage thing and the comment writes itself.",
+        text: "The Brooklyn Flea market in DUMBO (80 Pearl Street) is one of the best social environments in the city on a weekend. You're moving, you're looking at things and the format creates natural stopping points where conversations start. You're not cold-approaching someone at a table. You're both looking at the same vintage thing and the comment writes itself.",
       },
       {
         type: "p",
@@ -391,7 +391,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "An afternoon cooking class is a strong solo activity for single people. You're in a collaborative environment with strangers working toward a shared goal. The conversation is structured by the activity rather than requiring you to manufacture it. Classes at Haven's Kitchen, Miette Culinary Studio and The Cooking Lab all run on weekend afternoons.",
+        text: "An afternoon cooking class is a strong solo activity for single people. You're in a collaborative environment with strangers working toward a shared goal. The conversation is structured by the activity rather than requiring you to manufacture it. Miette Culinary Studio in Little Italy and Atelier Sucre in the East Village both list hands-on classes, so check their calendars for a weekend slot.",
       },
       {
         type: "h2",
@@ -399,7 +399,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "A live comedy show followed by the bar next door is the classic version of this. The show puts the room in a good mood and the bar after is where the social energy from the show goes. The Comedy Cellar's patio area, the spaces adjacent to UCB and the bar at City Winery NYC after a show all have this quality.",
+        text: "A live comedy show followed by the bar next door is the classic version of this. The show puts the room in a good mood and the bar after is where the social energy from the show goes. The bars around the Comedy Cellar, the spaces near UCB and the bar at City Winery NYC after a show all have this quality.",
       },
       {
         type: "p",
@@ -419,7 +419,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Brooklyn Museum's First Saturdays events extend into Sunday in spirit even when they technically happen on Saturdays. The museum's programming is excellent and the crowd is diverse in age, interest and background in a way that most singles events aren't.",
+        text: "The Brooklyn Museum's First Saturdays (select months, register ahead) extend into Sunday in spirit even when they technically happen on Saturdays. The museum's programming is excellent and the crowd is diverse in age, interest and background in a way that most singles events aren't.",
       },
       {
         type: "h2",
@@ -490,7 +490,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "Friday night in NYC and you're bored of the bar circuit. Here are the best things to do on a Friday night in NYC that actually make for a memorable evening.",
     datePublished: "2026-10-10",
-    dateModified: "2027-01-10",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Friday night in NYC. Everyone's trying to make it something. Here's how to actually make it something.",
@@ -576,7 +576,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Under $20: Magnet Theater improv shows in the Flatiron area run most Friday nights. The audience is small, the performances are high energy and the post-show bar is genuinely social. Also: many comedy open mics at The Creek and the Cave in Long Island City are free or low cost with a drink minimum.",
+        text: "Under $20: Magnet Theater improv shows in the Flatiron area run most Friday nights. The audience is small, the performances are high energy and the post-show bar is genuinely social.",
       },
       {
         type: "p",
@@ -584,7 +584,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Over $40: Comedy Cellar in the West Village reliably books big names on Fridays and the energy of a full room with a great comedian at a venue that size is an experience that justifies the price. The outdoor patio area has become one of the more genuinely social spots in the West Village after a show.",
+        text: "Over $40: Comedy Cellar in the West Village reliably books big names on Fridays and the energy of a full room with a great comedian at a venue that size is an experience that justifies the price. The bars around the club are an easy place to carry the night on after a show.",
       },
       {
         type: "h2",
@@ -819,7 +819,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "There's a whole category of NYC experiences between free and concert prices that most people never find. Here are the ticketed events in NYC that are genuinely worth it.",
     datePublished: "2026-10-20",
-    dateModified: "2027-01-20",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "There's a whole category of NYC experiences between 'free' and '$200 concert ticket' that most people never find.",
@@ -843,7 +843,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         q: "What are good ticketed experiences in NYC beyond concerts and Broadway?",
-        a: "Live comedy shows at Comedy Cellar or City Winery NYC, Garam Masala Dating (live dating show and mixer), Sleep No More immersive theater, escape rooms like Komnata Quest, cocktail masterclasses and themed dining experiences. All of these fall in the $20 to $75 range and produce better memories than most $100+ concerts.",
+        a: "Live comedy shows at Comedy Cellar or City Winery NYC, Garam Masala Dating (live dating show and mixer), immersive theater, escape rooms like Komnata Quest, cocktail masterclasses and themed dining experiences. All of these fall in the $20 to $75 range and produce better memories than most $100+ concerts.",
       },
     ],
     body: [
@@ -873,7 +873,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live comedy with a social component. Not just the show but a venue that creates space for the post-show moment. City Winery NYC in Chelsea has this. The Comedy Cellar's outdoor patio area in good weather has this. You're buying a ticket to the show and getting the social environment after as part of the experience.",
+        text: "Live comedy with a social component. Not just the show but a venue that creates space for the post-show moment. City Winery NYC in Chelsea has this. The bars around the Comedy Cellar in the West Village do the same job. You're buying a ticket to the show and getting the social environment after as part of the experience.",
       },
       {
         type: "p",
@@ -881,11 +881,11 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Immersive theater. Sleep No More in the Meatpacking District is the classic example. You wander through a five-story building watching a non-linear version of Macbeth unfold around you. It's disorienting, cinematic and creates strong opinions that people discuss for weeks. The conversation it generates is unlike anything a passive theater experience produces.",
+        text: "Immersive theater. You move through the space instead of sitting in a seat, and you and your date can come out having seen different things. That gives you far more to talk about than a passive theater experience.",
       },
       {
         type: "p",
-        text: "Escape rooms. Komnata Quest in Manhattan runs consistently excellent rooms. The Escape Game in Midtown is good for corporate groups and friend groups alike. For a date or a social outing, escape rooms create collaborative pressure that tells you a lot about who people actually are when stakes exist.",
+        text: "Escape rooms. Komnata Quest in Brooklyn runs consistently excellent rooms. The Escape Game in Midtown is good for corporate groups and friend groups alike. For a date or a social outing, escape rooms create collaborative pressure that tells you a lot about who people actually are when stakes exist.",
       },
       {
         type: "h2",
@@ -914,10 +914,6 @@ export const nycExperiencesPosts: JournalPost[] = [
       {
         type: "p",
         text: "West Village, $25 to $40: Comedy Cellar. Stand-up from name comedians in an intimate room. Friday and Saturday shows book fast. Reserve early.",
-      },
-      {
-        type: "p",
-        text: "Meatpacking District, $120 to $140: Sleep No More. Expensive but genuinely extraordinary and worth doing at least once. Goes on sale periodically.",
       },
       {
         type: "p",
@@ -969,17 +965,17 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live comedy shows at Comedy Cellar or City Winery NYC, Garam Masala Dating, Sleep No More immersive theater, escape rooms like Komnata Quest, cocktail masterclasses and themed dining experiences. All of these fall in the $20 to $75 range and produce better memories than most $100+ concerts.",
+        text: "Live comedy shows at Comedy Cellar or City Winery NYC, Garam Masala Dating, immersive theater, escape rooms like Komnata Quest, cocktail masterclasses and themed dining experiences. All of these fall in the $20 to $75 range and produce better memories than most $100+ concerts.",
       },
     ],
   },
   {
     slug: "nyc-nightlife-beyond-the-bar",
-    title: "NYC Nightlife Beyond the Bar: What's Actually Good in 2026",
+    title: "NYC Nightlife Beyond the Bar: What's Actually Good in 2027",
     metaDescription:
-      "NYC nightlife has more going on than the same three bars in the same three neighborhoods. Here's what the interesting crowd is actually doing on a Friday night in 2026.",
+      "NYC nightlife has more going on than the same three bars in the same three neighborhoods. Here's what the interesting crowd is actually doing on a Friday night in 2027.",
     datePublished: "2026-10-26",
-    dateModified: "2027-01-26",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "NYC nightlife has more going on than the same three bars in the same three neighborhoods. Here's what the interesting crowd is doing.",
@@ -990,8 +986,8 @@ export const nycExperiencesPosts: JournalPost[] = [
     ],
     faqs: [
       {
-        q: "What is NYC nightlife like beyond bars in 2026?",
-        a: "The most interesting NYC nightlife in 2026 involves live shows, ticketed experiences and social events with built-in structure rather than open-ended bar scenes. Live comedy, live dating shows, intimate music venues, themed pop-ups and immersive experiences are all doing better than the standard bar circuit for people in their late 20s and 30s.",
+        q: "What is NYC nightlife like beyond bars in 2027?",
+        a: "The most interesting NYC nightlife in 2027 involves live shows, ticketed experiences and social events with built-in structure rather than open-ended bar scenes. Live comedy, live dating shows, intimate music venues, themed pop-ups and immersive experiences are all doing better than the standard bar circuit for people in their late 20s and 30s.",
       },
       {
         q: "What do young professionals in NYC do at night besides bars?",
@@ -1002,7 +998,7 @@ export const nycExperiencesPosts: JournalPost[] = [
         a: "Garam Masala Dating at City Winery NYC in Manhattan. It's the #1 recurring live desi comedy dating show in the city. Real singles on blind dates on stage, 250-person audience, whiteboard reveals and a singles mixer after every show. The crowd is predominantly South Asian and in their 20s and 30s.",
       },
       {
-        q: "Is the NYC nightlife scene changing in 2026?",
+        q: "Is the NYC nightlife scene changing in 2027?",
         a: "Yes. There's a clear shift toward experiences over venues, especially for people in their late 20s and 30s who have been through the bar and club scene and want something more. Ticketed events, live shows and social experiences with structure are growing. The era of going to a bar and hoping something happens is fading.",
       },
     ],
@@ -1033,7 +1029,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live comedy clubs. Not the tourist-trap version. The actual NYC comedy scene is enormous and most of it is accessible for under $30. Magnet Theater for improv. The Creek and the Cave in Long Island City for a more alternative scene. Comedy Cellar and City Winery NYC for the consistently excellent stand-up experience in a Manhattan comedy club setting.",
+        text: "Live comedy clubs. Not the tourist-trap version. The actual NYC comedy scene is enormous and a lot of it is accessible for under $30. Magnet Theater for improv. Comedy Cellar and City Winery NYC for the consistently excellent stand-up experience in a Manhattan comedy club setting.",
       },
       {
         type: "p",
@@ -1081,7 +1077,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Shows at City Winery NYC in Chelsea. Tickets are in the $20 to $35 range. Honestly just come. You can go back to the same bar next week if it doesn't work out. <a href='/cities/manhattan'>Get tickets here.</a>",
+        text: "Shows at City Winery NYC in Chelsea. Tickets start around $15. Honestly just come. You can go back to the same bar next week if it doesn't work out. <a href='/cities/manhattan'>Get tickets here.</a>",
       },
       {
         type: "h2",
@@ -1089,7 +1085,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "h3",
-        text: "What is NYC nightlife like beyond bars in 2026?",
+        text: "What is NYC nightlife like beyond bars in 2027?",
       },
       {
         type: "p",
@@ -1113,7 +1109,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "h3",
-        text: "Is the NYC nightlife scene changing in 2026?",
+        text: "Is the NYC nightlife scene changing in 2027?",
       },
       {
         type: "p",

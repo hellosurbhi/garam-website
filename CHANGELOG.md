@@ -1,5 +1,11 @@
 # Changelog
 
+## content(journal): 2027 refresh of older articles and a new India guide (2026-12-29)
+
+- Older articles that presented 2026 as the current year were fact-checked against live sources, corrected and moved to 2027 with a new `dateModified`. Publish dates and URLs are unchanged.
+- Notable corrections: Yuzu removed from the Indian dating apps ranking (gone from the app stores since August 2026), closed NYC venues removed, and several unsupported statistics taken out.
+- New article `/journal/best-dating-apps-in-india`. The Indian dating apps ranking and the Dil Mil review now answer the searches people use to find them.
+
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
 
 - A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.

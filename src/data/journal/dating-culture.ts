@@ -523,11 +523,11 @@ export const datingCulturePosts: JournalPost[] = [
   },
   {
     slug: "modern-arranged-marriage-2026",
-    title: "Modern Arranged Marriage: How It Actually Works in 2026",
+    title: "Modern Arranged Marriage: How It Actually Works in 2027",
     metaDescription:
-      "Modern arranged marriage in 2026 looks nothing like the old version, and nothing like Indian Matchmaking either. Here's what it actually looks like now.",
+      "Modern arranged marriage in 2027 looks nothing like the old version, and nothing like Indian Matchmaking either. Here's what it actually looks like now.",
     datePublished: "2026-04-30",
-    dateModified: "2026-05-23",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Modern arranged marriage has been thoroughly misrepresented, by Netflix, by aunties, and by people who've never actually been through one. Here's the real version.",
@@ -546,8 +546,8 @@ export const datingCulturePosts: JournalPost[] = [
         a: "In traditional arrangements, families often made the final decision with minimal input from the individuals involved. In modern arrangements, the individuals have veto power (sometimes full autonomy) and the process involves getting to know each other before any commitment. Physical meetings, personal conversations, and a deliberate courtship period are all standard now.",
       },
       {
-        q: "Is modern arranged marriage common in 2026?",
-        a: "Very much so, particularly in South Asian communities globally. Surveys suggest that a significant percentage of South Asian marriages still involve family introductions of some kind, though the degree of family involvement varies widely between generations, geographies, and families.",
+        q: "Is modern arranged marriage common in 2027?",
+        a: "Yes. Family introductions are still a normal way to meet in many South Asian communities, though how involved families get varies widely between generations, places and households.",
       },
       {
         q: "Can you fall in love in an arranged marriage?",
@@ -561,7 +561,7 @@ export const datingCulturePosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: 'Modern arranged marriage has been thoroughly misrepresented, by Netflix, by aunties, and by people who\'ve never actually been through one. Indian Matchmaking showed you the aesthetic (nice houses, designer outfits, Sima in a saree telling someone to "compromise") but not the actual mechanics. The real version in 2026 is more nuanced, more individual, and in many ways more functional than either the romanticized version or the horror story version people default to.',
+        text: 'Modern arranged marriage has been thoroughly misrepresented, by Netflix, by aunties, and by people who\'ve never actually been through one. Indian Matchmaking showed you the aesthetic (nice houses, designer outfits, Sima in a saree telling someone to "compromise") but not the actual mechanics. The real version in 2027 is more nuanced, more individual, and in many ways more functional than either the romanticized version or the horror story version people default to.',
       },
       {
         type: "h2",
@@ -581,7 +581,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Matrimonial sites like Shaadi.com and BharatMatrimony have transformed the arranged marriage process in the last decade. Families now have access to a much wider pool of candidates than their immediate network provides. The browsing happens family-side (parents often maintain the profile) but increasingly young people manage their own profiles. The line between a matrimonial app and a dating app with family approval is genuinely blurry now.",
+        text: "Matrimonial sites like Shaadi.com and BharatMatrimony have transformed the arranged marriage process. Families now have access to a much wider pool of candidates than their immediate network provides. The browsing happens family-side (parents often maintain the profile) but increasingly young people manage their own profiles. The line between a matrimonial app and a dating app with family approval is genuinely blurry now.",
       },
       {
         type: "h2",

@@ -162,16 +162,16 @@ export const popCultureDatingPosts: JournalPost[] = [
     slug: "shah-rukh-khan-effect-on-dating-expectations",
     title: "The Shah Rukh Khan Effect on Desi Dating Expectations",
     metaDescription:
-      "An entire generation grew up watching SRK run after trains and chase women across Europe. Here's what that did to desi dating expectations in 2026.",
+      "An entire generation grew up watching SRK run after trains and chase women across Europe. Here's what that did to desi dating expectations in 2027.",
     datePublished: "2026-08-24",
-    dateModified: "2026-11-24",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "An entire generation grew up watching a man run after trains, chase women through Europe and refuse to take no for an answer. And we wonder why desi dating expectations are complicated.",
     body: [
       {
         type: "p",
-        text: "Shah Rukh Khan is the most successful actor in the history of Indian cinema. He is also responsible for some of the most complicated relationship expectations that desi singles carry into 2026 with absolutely no idea where they came from. The SRK template for romance is so deeply embedded in the South Asian cultural operating system that most people who absorbed it would not call it an influence. They would call it a feeling. A vague sense of what love is supposed to be like. That feeling came from somewhere. It came from him.",
+        text: "Shah Rukh Khan is the most successful actor in the history of Indian cinema. He is also responsible for some of the most complicated relationship expectations that desi singles carry into 2027 with absolutely no idea where they came from. The SRK template for romance is so deeply embedded in the South Asian cultural operating system that most people who absorbed it would not call it an influence. They would call it a feeling. A vague sense of what love is supposed to be like. That feeling came from somewhere. It came from him.",
       },
       {
         type: "p",
@@ -183,11 +183,11 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Dilwale Dulhania Le Jayenge gave us Raj: a charming, wealthy NRI who pursues Simran across Europe, wins her trust, returns to India to get her father's blessing rather than just running away with her, and is ultimately rewarded with the girl on the train. The film's message about love and family permission was layered. But what the audience remembered was simpler: pursue her. She is worth pursuing. Keep going.",
+        text: "Dilwale Dulhania Le Jayenge gave us Raj: a charming, wealthy NRI who pursues Simran across Europe, wins her trust, follows her to India to get her father's blessing rather than just running away with her, and is ultimately rewarded with the girl on the train. The film's message about love and family permission was layered. But what the audience remembered was simpler: pursue her. She is worth pursuing. Keep going.",
       },
       {
         type: "p",
-        text: "Kuch Kuch Hota Hai gave us Rahul: the popular boy who misses his chance with his best friend, finds her again years later and disrupts her engagement to be with her. The film frames this as the triumph of true love over settled love. The woman who was good enough to marry but not quite right gets quietly left so Rahul can have the woman who always had his heart. The audience cried. The film made 400 crore. The lesson: some loves are so true they supersede prior commitments.",
+        text: "Kuch Kuch Hota Hai gave us Rahul: the popular boy who does not see what he has in his best friend Anjali and marries Tina instead. Years after Tina dies, he finds Anjali again, now engaged to Aman, and Aman steps aside so she can be with Rahul. The film frames this as the triumph of true love over settled love. The good man who was ready to marry her gets left behind so Rahul can have the woman who was always meant to be his. The audience cried. The film was one of the biggest hits of 1998. The lesson: some loves are so true they supersede prior commitments.",
       },
       {
         type: "p",
@@ -203,7 +203,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In a 2026 dating context, this plays out in specific ways. It is the guy who keeps texting after a clear end to the conversation. The one who reads disinterest as not yet convinced. The one who thinks that his feelings for her are themselves an argument for why she should feel the same way. He is not a bad person. He learned from the best. He learned from a man who ran through airports and stopped trains and got the girl every time.",
+        text: "In a 2027 dating context, this plays out in specific ways. It is the guy who keeps texting after a clear end to the conversation. The one who reads disinterest as not yet convinced. The one who thinks that his feelings for her are themselves an argument for why she should feel the same way. He is not a bad person. He learned from the best. He learned from a man who ran through airports and stopped trains and got the girl every time.",
       },
       {
         type: "p",
@@ -219,11 +219,11 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This creates a specific problem in 2026 dating. When the man in front of you is a real person with real uncertainty rather than a SRK hero with narrative momentum, the steady warmth of someone who just shows up consistently and communicates clearly can feel like absence. Where is the airport run? Where is the rain scene? The ordinary devoted man is standing right there, and the SRK baseline makes it hard to see him.",
+        text: "This creates a specific problem in 2027 dating. When the man in front of you is a real person with real uncertainty rather than a SRK hero with narrative momentum, the steady warmth of someone who just shows up consistently and communicates clearly can feel like absence. Where is the airport run? Where is the rain scene? The ordinary devoted man is standing right there, and the SRK baseline makes it hard to see him.",
       },
       {
         type: "h2",
-        text: "How these expectations show up in real 2026 dating conversations",
+        text: "How these expectations show up in real 2027 dating conversations",
       },
       {
         type: "p",
@@ -247,7 +247,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Real desi dating in 2026 that actually works looks nothing like a movie. It looks like someone who texts when they say they will. Who asks how you are and actually listens. Who is honest about what they want and what they are afraid of. Who introduces you to their friends without making it a diplomatic summit. Who talks to their family about you, not as a dramatic reveal, but as a normal part of knowing them. That is the love story worth having. It just does not have a good soundtrack yet.",
+        text: "Real desi dating in 2027 that actually works looks nothing like a movie. It looks like someone who texts when they say they will. Who asks how you are and actually listens. Who is honest about what they want and what they are afraid of. Who introduces you to their friends without making it a diplomatic summit. Who talks to their family about you, not as a dramatic reveal, but as a normal part of knowing them. That is the love story worth having. It just does not have a good soundtrack yet.",
       },
       {
         type: "p",
@@ -269,7 +269,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         q: "Which SRK films have the most unrealistic relationship models?",
-        a: "Darr (where the stalker is framed sympathetically), Raanjhanaa (where the pursued woman's death is treated as her fault for not choosing the hero), and elements of KKHH (where disrupting an engagement is framed as romantic) present the most problematic templates.",
+        a: "Darr (where the stalker is framed sympathetically), Devdas (where self-destruction reads as proof of love) and parts of KKHH (where a fiancé stepping aside for an old flame is framed as romantic) present the most problematic templates.",
       },
     ],
     relatedSlugs: [
@@ -280,19 +280,19 @@ export const popCultureDatingPosts: JournalPost[] = [
   },
   {
     slug: "dilwale-dulhania-2026-how-love-works-now",
-    title: "If DDLJ Were Set in 2026: How Love Actually Works Now",
-    seoTitle: "DDLJ in 2026: How Desi Love Has Changed",
+    title: "If DDLJ Were Set in 2027: How Love Actually Works Now",
+    seoTitle: "DDLJ in 2027: How Desi Love Has Changed",
     metaDescription:
       "Raj wouldn't follow Simran to Europe. He'd swipe right and then ghost after three weeks. Here's an honest look at how desi love has changed since 1995.",
     datePublished: "2026-08-31",
-    dateModified: "2026-11-30",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Raj wouldn't follow Simran to Europe. He'd swipe right and then ghost after three weeks of texting. Let's be honest about how far we've fallen.",
     body: [
       {
         type: "p",
-        text: "Dilwale Dulhania Le Jayenge came out in 1995. It ran at Mumbai's Maratha Mandir cinema for 25 years. At some point it stopped being a love story and became a cultural document, a record of what South Asian romance was supposed to look like before everything got complicated. Before apps. Before ghosting. Before a read receipt became a relationship event.",
+        text: "Dilwale Dulhania Le Jayenge came out in 1995. It has been running at Mumbai's Maratha Mandir cinema since 1995. At some point it stopped being a love story and became a cultural document, a record of what South Asian romance was supposed to look like before everything got complicated. Before apps. Before ghosting. Before a read receipt became a relationship event.",
       },
       {
         type: "p",
@@ -300,7 +300,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "The 2026 DDLJ: a scene-by-scene reimagining",
+        text: "The 2027 DDLJ: a scene-by-scene reimagining",
       },
       {
         type: "p",
@@ -316,19 +316,19 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The family introduction: in the original, Raj returns to Simran's family village in Punjab and earns her father's trust over weeks of demonstrating his character. In 2026, Simran's mother has already Googled him. She has found his LinkedIn, his Instagram and two Quora answers he wrote in 2019. The family intelligence report was compiled before Simran mentioned him. When she does mention him, her mother says \"I know. His uncle is in Amritsar, right? Your cousin's neighbor's family.\"",
+        text: "The family introduction: in the original, Raj follows Simran to her family's village in Punjab and earns her father's trust over weeks of demonstrating his character. In 2027, Simran's mother has already Googled him. She has found his LinkedIn, his Instagram and two Quora answers he wrote in 2019. The family intelligence report was compiled before Simran mentioned him. When she does mention him, her mother says \"I know. His uncle is in Amritsar, right? Your cousin's neighbor's family.\"",
       },
       {
         type: "p",
-        text: "The train ending: in the original, Simran's father finally lets her go, and she runs for the moving train. Raj's arm is outstretched. The strings swell. In 2026: she texts him. He reads it. He leaves her on read for six hours because he is genuinely busy but also because he does not know what the right response is. She tells her best friend. Her best friend says \"you should have used the meme.\"",
+        text: "The train ending: in the original, Simran's father finally lets her go, and she runs for the moving train. Raj's arm is outstretched. The strings swell. In 2027: she texts him. He reads it. He leaves her on read for six hours because he is genuinely busy but also because he does not know what the right response is. She tells her best friend. Her best friend says \"you should have used the meme.\"",
       },
       {
         type: "h2",
-        text: "What actually changed in 30 years",
+        text: "What actually changed in more than 30 years",
       },
       {
         type: "p",
-        text: "The most real change is that South Asian women have economic power they did not have in 1995. Simran in the original has essentially no independent agency. She has to be given permission to pursue the life she wants. The women who come to Garam Masala Dating in 2026 have careers, their own apartments, financial independence and opinions about what they want from a relationship. They are not waiting for permission. They are making choices.",
+        text: "The most real change is that South Asian women have economic power they did not have in 1995. Simran in the original has essentially no independent agency. She has to be given permission to pursue the life she wants. The women who come to Garam Masala Dating in 2027 have careers, their own apartments, financial independence and opinions about what they want from a relationship. They are not waiting for permission. They are making choices.",
       },
       {
         type: "p",
@@ -360,17 +360,17 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The 2026 desi love story that actually works looks less like a film and more like a series of careful, specific, honest decisions. It looks like two people who are clear about what they want early in the process, who do not hedge their intentions for six months while the other person waits. It looks like a conversation about family expectations happening in the first few months, not as a big reveal but as a normal part of getting to know each other.",
+        text: "The 2027 desi love story that actually works looks less like a film and more like a series of careful, specific, honest decisions. It looks like two people who are clear about what they want early in the process, who do not hedge their intentions for six months while the other person waits. It looks like a conversation about family expectations happening in the first few months, not as a big reveal but as a normal part of getting to know each other.",
       },
       {
         type: "p",
-        text: "It looks like meeting their friends before meeting their family. It looks like knowing where the relationship is going without needing it to be formally announced. The DDLJ framework was about earning the right to be together by proving yourself to the family. The 2026 version is about earning the right to be together by being honest with each other. That is actually a better story. It is just harder to make into a film.",
+        text: "It looks like meeting their friends before meeting their family. It looks like knowing where the relationship is going without needing it to be formally announced. The DDLJ framework was about earning the right to be together by proving yourself to the family. The 2027 version is about earning the right to be together by being honest with each other. That is actually a better story. It is just harder to make into a film.",
       },
     ],
     faqs: [
       {
-        q: "Is DDLJ still relevant to desi dating in 2026?",
-        a: "As a cultural reference point, yes. As a practical model, no. The film accurately captured the tension between individual desire and family expectation, which is still real. But its specific mechanics do not map onto how desi dating actually works in a diaspora context in 2026.",
+        q: "Is DDLJ still relevant to desi dating in 2027?",
+        a: "As a cultural reference point, yes. As a practical model, no. The film accurately captured the tension between individual desire and family expectation, which is still real. But its specific mechanics do not map onto how desi dating actually works in a diaspora context in 2027.",
       },
       {
         q: "How has desi dating changed since the 1990s?",
@@ -393,19 +393,19 @@ export const popCultureDatingPosts: JournalPost[] = [
   },
   {
     slug: "indian-matchmaking-what-show-gets-right-2026",
-    title: "Indian Matchmaking in 2026: What the Show Actually Gets Right",
-    seoTitle: "Indian Matchmaking 2026: What It Gets Right",
+    title: "Indian Matchmaking in 2027: What the Show Actually Gets Right",
+    seoTitle: "Indian Matchmaking 2027: What It Gets Right",
     metaDescription:
-      "Indian Matchmaking is back and so is the debate about Sima Aunty. Here's an honest assessment of what the show nails and what it misses about desi dating in 2026.",
+      "Three seasons of Indian Matchmaking later, the debate about Sima Aunty is still going. Here's an honest assessment of what the show nails and what it misses about desi dating in 2027.",
     datePublished: "2026-09-07",
-    dateModified: "2026-12-07",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "Indian Matchmaking is back. So is the conversation about whether Sima Aunty is helping or hurting. Here's an honest assessment.",
+      "Three seasons in, people are still arguing about whether Sima Aunty is helping or hurting. Here's an honest assessment.",
     body: [
       {
         type: "p",
-        text: "Indian Matchmaking premiered in 2020 and the South Asian internet has not been the same since. Every desi household suddenly had opinions about biodata formatting and the appropriate weight range to list. Aunties who had been quietly running their own matchmaking operations for decades were now doing it with the cultural legitimacy of a Netflix documentary. The show cracked something open. What exactly it cracked open, and whether that is a good thing, is worth examining properly.",
+        text: "Indian Matchmaking premiered in 2020 and the South Asian internet has not been the same since. Every desi household suddenly had opinions about biodata formatting and the appropriate weight range to list. Aunties who had been quietly running their own matchmaking operations for decades were now doing it with the cultural legitimacy of a Netflix series. The show cracked something open. What exactly it cracked open, and whether that is a good thing, is worth examining properly.",
       },
       {
         type: "p",
@@ -449,7 +449,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Sima Taparia became a genuine cultural figure. She was memed. She was quoted. She got her own documentary follow-up. And the reaction to her split almost perfectly along generational lines. Older South Asian viewers saw a professional doing necessary work. Younger South Asian viewers oscillated between cringing at her caste and skin tone commentary and finding her weirdly compelling.",
+        text: "Sima Taparia became a genuine cultural figure. She was memed. She was quoted. And the reaction to her split almost perfectly along generational lines. Older South Asian viewers saw a professional doing necessary work. Younger South Asian viewers oscillated between cringing at her caste and skin tone commentary and finding her weirdly compelling.",
       },
       {
         type: "p",
@@ -473,7 +473,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Indian Matchmaking is ultimately a produced show with a narrative shape, editing choices and a cast selected for television. What it cannot be is unscripted. Garam Masala Dating is the version of this that has no edit. Two South Asian singles meet for the first time on stage. There is no producer asking them leading questions. There is a live audience voting in real time on whether they have chemistry. It is the most honest format for what the show is trying to capture, because nothing is shaped after the fact. <a href='/tickets'>Come see for yourself.</a>",
+        text: "Indian Matchmaking is ultimately a produced show with a narrative shape, editing choices and a cast selected for television. What it cannot be is unscripted. Garam Masala Dating is the version of this that has no edit. Two South Asian singles meet for the first time on stage. There is no producer asking them leading questions. There is a live audience that votes at the end on whether they should get a second date. It is the most honest format for what the show is trying to capture, because nothing is shaped after the fact. <a href='/tickets'>Come see for yourself.</a>",
       },
     ],
     faqs: [

@@ -3,11 +3,11 @@ import type { JournalPost } from "./types";
 export const arrangedMarriagePosts: JournalPost[] = [
   {
     slug: "love-marriage-vs-arranged-marriage-data",
-    title: "Love Marriage vs Arranged Marriage: A 2026 Data-Driven Comparison",
+    title: "Love Marriage vs Arranged Marriage: A 2027 Data-Driven Comparison",
     metaDescription:
-      "Love marriage vs arranged marriage: what the data actually says about divorce rates, satisfaction, and how modern arranged marriages work in 2026.",
+      "Love marriage vs arranged marriage: what the data actually says about divorce rates, satisfaction, and how modern arranged marriages work in 2027.",
     datePublished: "2026-07-20",
-    dateModified: "2026-07-20",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "The love marriage vs arranged marriage debate has been running for decades, and both sides have been using bad data. Here is what the research actually says, and what it cannot tell you.",
@@ -23,7 +23,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         q: "Are arranged marriages more successful than love marriages?",
-        a: "It depends entirely on how you define success. Studies measuring reported life satisfaction show mixed results. Some find arranged marriage couples report equal or higher satisfaction after several years. Others find that satisfaction is lower but exit is just not considered an option.",
+        a: "It depends entirely on how you define success. Studies measuring reported life satisfaction show mixed results. Some find arranged marriage couples report equal or higher satisfaction after several years. Others find no meaningful difference between the two.",
       },
       {
         q: "What is a semi-arranged marriage?",
@@ -31,7 +31,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         q: "How long do arranged marriages last on average?",
-        a: "There is no reliable global average. Duration varies enormously by country, caste, class, and generation. In South Asian diaspora communities in the US and UK, the data mirrors general population divorce rates, which is itself a sign of how much the modern version has changed.",
+        a: "There is no reliable global average. Duration varies enormously by country, caste, class, and generation. I have not found solid diaspora data that separates how long arranged and love marriages last.",
       },
       {
         q: "Is love marriage better than arranged marriage?",
@@ -53,7 +53,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The most commonly cited figure is that arranged marriages in India have a divorce rate of around 1-3%, compared to roughly 40-50% in the United States. This number gets shared endlessly as proof that arranged marriage works. It is not proof of anything useful.",
+        text: "The most commonly cited figure is that only around 1% of marriages in India end in divorce. Compare that with the United States, where about a third of people who have ever married have had a first marriage end in divorce, according to Pew Research Center’s reading of 2023 data. This comparison gets shared endlessly as proof that arranged marriage works. It is not proof of anything useful.",
       },
       {
         type: "p",
@@ -61,7 +61,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "When researchers control for these factors and look at South Asian diaspora communities in the US, UK, and Canada, where divorce is legally easy and socially more acceptable, the gap between arranged and love marriage divorce rates narrows dramatically. A 2022 study of British South Asians found no statistically significant difference in divorce rates between the two groups when controlling for religiosity and family involvement in both types of marriages.",
+        text: "Move to the US, UK or Canada, where divorce is legally easy and socially more acceptable, and the picture gets much harder to read. I have not found a solid study that compares divorce rates for arranged and love marriages in South Asian diaspora communities while controlling for the things that matter, so be suspicious of anyone who quotes one.",
       },
       {
         type: "h2",
@@ -69,7 +69,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The second weapon in this debate is satisfaction surveys, and they are just as compromised. Several studies, including a widely cited one from Robert Epstein at Harvard, found that arranged marriage couples reported higher love and satisfaction scores after ten years than love marriage couples. This gets shared constantly as proof that arranged marriages are happier. It is not clean proof of anything.",
+        text: "The second weapon in this debate is satisfaction research, and it needs just as much care. A widely shared 2013 study led by Robert Epstein found that people in arranged marriages reported their love growing over time. It had 52 participants, relied partly on their memory of how they felt when they married and did not compare them with love marriages. An older study of 50 couples in India by Gupta and Singh, from 1982, is behind the popular claim that arranged marriages start cooler and end up warmer than love marriages. A 2012 study of 58 Indian participants living in the US found no difference between arranged and love marriages in love, satisfaction or commitment. These are small studies. None of them settles it.",
       },
       {
         type: "p",
@@ -89,15 +89,15 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That second version, sometimes called 'semi-arranged' or 'assisted marriage', is structurally different from a love marriage in only one way: the introduction came through family rather than through an app, a bar, or a friend of a friend. Everything after the introduction, the dating period, the decision, the timeline, is increasingly in the couple's hands. Research that treats all arranged marriages as the same category is almost useless for understanding what modern South Asian diaspora dating actually looks like. If you want to go deeper on how the system has evolved, the piece on <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2026</a> covers the full picture.",
+        text: "That second version, sometimes called 'semi-arranged' or 'assisted marriage', is structurally different from a love marriage in only one way: the introduction came through family rather than through an app, a bar, or a friend of a friend. Everything after the introduction, the dating period, the decision, the timeline, is increasingly in the couple's hands. Research that treats all arranged marriages as the same category is almost useless for understanding what modern South Asian diaspora dating actually looks like. If you want to go deeper on how the system has evolved, the piece on <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2027</a> covers the full picture.",
       },
       {
         type: "h2",
-        text: "The one thing the data genuinely does show",
+        text: "The finding worth holding onto",
       },
       {
         type: "p",
-        text: "Across multiple studies and cultures, the research consistently finds one thing: marriages where both partners reported feeling like active, willing participants, whether the introduction was arranged or organic, have better outcomes than marriages where one or both felt pressured. The structure matters less than the agency. That is not a surprising finding. But it is the finding that gets buried in the love marriage vs arranged marriage headline wars.",
+        text: "One finding is worth holding onto. A 2013 study by Keera Allendorf and Dirgha Ghimire in Nepal’s Chitwan Valley found that people who took part in choosing their spouse reported higher marital quality. That points to agency mattering, whatever you call the structure. It is one study in one place, but it is the kind of finding that gets buried in the love marriage vs arranged marriage headline wars.",
       },
       {
         type: "p",
@@ -109,11 +109,11 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you are a South Asian single navigating this in 2026, the honest answer is that neither the arranged system nor the love marriage system comes with a guarantee. What you actually control is how honest you are about what you want, how much pressure you allow into the decision, and whether the person you are considering is genuinely on your team.",
+        text: "If you are a South Asian single navigating this in 2027, the honest answer is that neither the arranged system nor the love marriage system comes with a guarantee. What you actually control is how honest you are about what you want, how much pressure you allow into the decision, and whether the person you are considering is genuinely on your team.",
       },
       {
         type: "p",
-        text: "The data cannot tell you who to marry. It can only tell you that the people who feel like they chose freely tend to fare better than the people who did not. That seems like the right data point to care about.",
+        text: "The data cannot tell you who to marry. At most it suggests that having a real say in the choice matters. That seems like the right data point to care about.",
       },
       {
         type: "p",

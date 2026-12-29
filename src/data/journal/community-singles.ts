@@ -3,12 +3,12 @@ import type { JournalPost } from "./types";
 export const communitySinglesPosts: JournalPost[] = [
   {
     slug: "sikh-speed-dating-events",
-    title: "Sikh Speed Dating: Where to Find Sikh Singles Events in 2026",
-    seoTitle: "Sikh Speed Dating Events 2026",
+    title: "Sikh Speed Dating: Where to Find Sikh Singles Events in 2027",
+    seoTitle: "Sikh Speed Dating Events 2027",
     metaDescription:
       "Looking for Sikh speed dating or Sikh singles events? Here\u2019s where to actually find them, what to expect, and why live events beat apps for Sikh dating.",
     datePublished: "2026-06-10",
-    dateModified: "2026-08-13",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Sikh speed dating events are genuinely rare, which is wild given how large and tight-knit the global Sikh diaspora is. Here\u2019s why that gap exists and where to actually find events worth attending.",
@@ -87,7 +87,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Yes, though it\u2019s not common. Sikh-specific speed dating events exist in cities with large Sikh diaspora populations like Toronto, Vancouver, the Bay Area, and the New York metro area. Some are organized by cultural community groups, others by third-party event companies. Search Eventbrite or Instagram with your city plus \u201CSikh singles\u201D to find current listings.",
+        text: "Yes, though it\u2019s not common. You will find occasional Sikh-specific speed dating listings, including online sessions and events around cities with large Sikh communities like Toronto. Some are organized by cultural community groups, others by third-party event companies. Search Eventbrite or Instagram with your city plus \u201CSikh singles\u201D to find current listings.",
       },
       {
         type: "h3",
@@ -111,7 +111,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Expect a mix of formats: structured speed dating rotations, open mixer time, or both. Organizers in established markets like Toronto tend to run more polished events. Newer events in smaller cities might be rougher around the edges. Come with realistic expectations, an openness to conversation, and the understanding that three minutes is just enough time to know whether you want more time.",
+        text: "Expect a mix of formats: structured speed dating rotations, open mixer time, or both. Quality varies from one organizer to the next, and some events are rougher around the edges than others. Come with realistic expectations, an openness to conversation, and the understanding that three minutes is just enough time to know whether you want more time.",
       },
       {
         type: "p",
@@ -121,7 +121,7 @@ export const communitySinglesPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is there such a thing as Sikh speed dating?",
-        a: "Yes, though it\u2019s not common. Sikh-specific speed dating events exist in cities with large Sikh diaspora populations like Toronto, Vancouver, the Bay Area, and the New York metro area. Search Eventbrite or Instagram with your city plus \u2018Sikh singles\u2019 to find current listings.",
+        a: "Yes, though it\u2019s not common. You will find occasional Sikh-specific speed dating listings, including online sessions and events around cities with large Sikh communities like Toronto. Search Eventbrite or Instagram with your city plus \u2018Sikh singles\u2019 to find current listings.",
       },
       {
         q: "Where do Sikh singles meet people if they want to date within the community?",
@@ -133,7 +133,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         q: "What should I expect at a Sikh singles event?",
-        a: "A mix of structured speed dating rotations, open mixer time, or both. Established markets like Toronto run polished events. Come with realistic expectations and openness to conversation. Three minutes is just enough time to know whether you want more.",
+        a: "A mix of structured speed dating rotations, open mixer time, or both. Quality varies from one organizer to the next. Come with realistic expectations and openness to conversation. Three minutes is just enough time to know whether you want more.",
       },
     ],
     relatedSlugs: [

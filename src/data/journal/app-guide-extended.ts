@@ -4,11 +4,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
   {
     slug: "hinge-profile-tips-south-asian",
     title: "Hinge Profile Tips That Actually Work for South Asian Singles",
-    seoTitle: "Hinge Profile Tips for South Asian Singles 2026",
+    seoTitle: "Hinge Profile Tips for South Asian Singles 2027",
     metaDescription:
       "South Asian singles are blending into the Hinge background with generic prompts. Here’s how to actually stand out with profile tips built for desi daters.",
     datePublished: "2026-11-17",
-    dateModified: "2027-02-17",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Your profile says you “love to travel” and “are close with your family.” So does everyone else on the app. Here’s how to actually stand out.",
@@ -53,7 +53,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge has a prompt called “The most spontaneous thing I’ve ever done.” South Asian singles often skip it because spontaneity can feel at odds with the structured, family-forward identity they want to project. But if you do have a real answer, it’s one of the highest-performing prompts on the app for generating messages. The bar for “spontaneous” is lower than you think.",
+        text: "South Asian singles often skip the playful prompts because spontaneity can feel at odds with the structured, family forward identity they want to project. If you have a real story, use it. A specific, slightly unexpected answer gives someone an easy way to start the conversation.",
       },
       {
         type: "h2",
@@ -97,7 +97,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The photos that generate the most matches show the person doing something they actually like. At a comedy show. At a cricket match. In a kitchen that looks like a real kitchen someone cooks in. In a city street that is recognizably somewhere. These photos do two things: they signal personality and they give the other person something to ask about.",
+        text: "The strongest photos show the person doing something they actually like. At a comedy show. At a cricket match. In a kitchen that looks like a real kitchen someone cooks in. In a city street that is recognizably somewhere. These photos do two things: they signal personality and they give the other person something to ask about.",
       },
       {
         type: "h3",
@@ -121,11 +121,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge uses your Like patterns and the Likes you receive to determine whose profile to show yours to. Profiles that get engagement quickly after being updated tend to get broader distribution. This means that when you refresh your profile, the first 24 to 48 hours matter disproportionately. Make your changes count and don’t update in small daily increments.",
+        text: "Hinge says it recommends profiles using information such as your age, location, stated preferences and who you like, skip or match with. Its Most Compatible feature also looks at recent activity and gives you about one new pick a day, which expires after 24 hours. That means careless Likes teach the app the wrong thing. Like the people you would actually meet.",
       },
       {
         type: "p",
-        text: "The more tactical point: Hinge’s algorithm rewards profiles that receive comments rather than just Likes. A comment means someone engaged with your content enough to type something. Write prompts that beg for a follow-up question. That’s not manipulating the algorithm. That’s good writing, and it also makes the conversations that result better.",
+        text: "The more tactical point: Hinge says a Like with a comment is more likely to get a response. So comment on something specific, and write prompts that beg for a follow up question. That’s good writing, and it also makes the conversations that result better.",
       },
       {
         type: "p",
@@ -143,11 +143,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "How many photos should a South Asian single have on Hinge?",
-        a: "The maximum Hinge allows is six photos and you should use all six. Profiles with more photos get more engagement. Your first photo should be a clear, context-rich solo shot. Group photos belong in the fourth position or later. No formal headshots as your opener.",
+        a: "Hinge asks for four to six photos, depending on where you are, plus three prompt answers. Use all six slots if you have six good photos. Your first photo should be a clear, context-rich solo shot. Group photos belong in the fourth position or later. No formal headshots as your opener.",
       },
       {
         q: "Why is my Hinge match rate low even with a complete profile?",
-        a: "A complete profile is not the same as a compelling one. If your prompts are generic and your first photo is a headshot, you’re invisible. Rewrite every prompt to be specific to your actual life. Update your photos with context-driven shots. Give the algorithm 48 hours after updating before drawing conclusions.",
+        a: "A complete profile is not the same as a compelling one. If your prompts are generic and your first photo is a headshot, you’re invisible. Rewrite every prompt to be specific to your actual life. Update your photos with context-driven shots. Then give it a couple of weeks and send Likes with comments before drawing conclusions.",
       },
     ],
     relatedSlugs: [
@@ -158,18 +158,18 @@ export const appGuideExtendedPosts: JournalPost[] = [
   },
   {
     slug: "dil-mil-complete-guide-2026",
-    title: "Dil Mil in 2026: The Complete Guide for South Asian Singles",
+    title: "Dil Mil in 2027: The Complete Guide for South Asian Singles",
     seoTitle:
-      "Dil Mil Complete Guide 2026: Everything South Asian Singles Need to Know",
+      "Dil Mil Complete Guide 2027: Everything South Asian Singles Need to Know",
     metaDescription:
-      "The complete Dil Mil guide for 2026. How the app works, whether premium is worth it and how to use it alongside Hinge for the best results as a desi single.",
+      "The complete Dil Mil guide for 2027. How the app works, whether premium is worth it and how to use it alongside Hinge for the best results as a desi single.",
     datePublished: "2026-11-23",
-    dateModified: "2027-02-23",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "Dil Mil is the biggest app specifically for South Asian singles. Here’s the honest, complete picture: what works, what doesn’t and how to use it well.",
+      "Dil Mil is one of the biggest apps specifically for South Asian singles. Here’s the honest, complete picture: what works, what doesn’t and how to use it well.",
     keyTakeaway:
-      "Dil Mil works best in cities with large South Asian populations: NYC, Bay Area, Chicago and NJ. It surfaces a different pool than Hinge or Bumble because users have opted into South Asian identity as a filter. Premium features are worth it in high-density markets. Treat it as a complement to general apps, not a replacement.",
+      "Dil Mil works best in cities with large South Asian populations: NYC, Bay Area, Chicago and NJ. It surfaces a different pool than Hinge or Bumble because it is built around South Asian singles. Premium features are worth it in high-density markets. Treat it as a complement to general apps, not a replacement.",
     appReview: {
       appName: "Dil Mil",
       operatingSystem: "iOS, Android",
@@ -177,9 +177,8 @@ export const appGuideExtendedPosts: JournalPost[] = [
       ratingValue: 3.5,
       pros: [
         "South Asian-specific user base",
-        "Filter by religion and community",
+        "Community, career and education filters on the paid tier",
         "Higher intent from users who self-select for cultural compatibility",
-        "Growing user base in major US cities",
       ],
       cons: [
         "Smaller pool in mid-size or smaller cities",
@@ -195,11 +194,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "What Dil Mil actually is in 2026",
+        text: "What Dil Mil actually is in 2027",
       },
       {
         type: "p",
-        text: "Dil Mil is the dominant South Asian dating app in the US and UK. It has around a million users and was built specifically for South Asian singles and their diaspora. Unlike Hinge or Bumble, which cast a wide net and happen to have South Asian users, Dil Mil requires you to identify as South Asian or South Asian-interested to get on the platform. That opt-in is the whole point.",
+        text: "Dil Mil is one of the biggest South Asian dating apps. The company says it has 4 million users and has made over 30 million matches, across the US, Canada, the UK, Australia, India and elsewhere. Unlike Hinge or Bumble, which cast a wide net and happen to have South Asian users, Dil Mil is built specifically for South Asian singles. That focus is the whole point.",
       },
       {
         type: "p",
@@ -211,7 +210,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Profile setup on Dil Mil is more detailed than Hinge. You’re asked for your religion, your community, your height and your hometown in India or wherever your family is from. You can choose to fill in all of it or leave some fields blank. My advice: fill in what you’re actually open to being asked about and leave nothing that will give a false impression. The community filter in particular is something other users will use to find you, so be intentional.",
+        text: "Dil Mil profiles carry more cultural detail than a typical general app, including things like religion and community. My advice: fill in what you’re actually open to being asked about and leave nothing that will give a false impression. Other people can use these details to decide whether to reach out, so be intentional.",
       },
       {
         type: "h2",
@@ -219,7 +218,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Dil Mil uses a swipe-based matching system similar to Hinge but with heavier weighting on the community and religion filters. If you’ve set your community to visible, you’ll appear in more filtered searches. The algorithm also factors in mutual Like patterns and how active your profile is. Accounts that log in daily get more distribution than dormant ones, which matters in smaller markets where the pool is thin.",
+        text: "Dil Mil is a swipe based app, and the company says matching takes your profile, interests and preference filters into account, including things like community, religion and education. It does not publish how much weight each one gets, so ignore anyone who claims to know the formula. What you control is a complete, honest profile and filters that match what you actually want.",
       },
       {
         type: "h3",
@@ -227,7 +226,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The community filter is the most controversial feature on Dil Mil. It lets you filter for or against specific South Asian communities: Gujarati, Punjabi, Tamil, Sindhi and so on. A lot of users feel uncomfortable with it for the same reason they’re uncomfortable with caste: it replicates a hierarchy they’ve spent their whole life pushing against. Others use it practically, knowing that shared community usually means shared references and an easier first conversation. You get to decide what it means for you.",
+        text: "The community filter is the most debated feature on Dil Mil. It is part of the paid VIP Elite tier, alongside career and education filters, and it lets you narrow by South Asian community. A lot of users feel uncomfortable with it for the same reason they’re uncomfortable with caste: it replicates a hierarchy they’ve spent their whole life pushing against. Others use it practically, knowing that shared community often means shared references and an easier first conversation. You get to decide what it means for you.",
       },
       {
         type: "h2",
@@ -235,7 +234,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The free version of Dil Mil lets you browse and Like profiles but limits how many Likes you can send per day. Premium removes that limit, lets you see who already Liked you and gives you access to advanced filters. It runs roughly $20 to $35 per month depending on your subscription length.",
+        text: "The free version of Dil Mil lets you browse and Like profiles but caps how many Likes you can send each day. The paid tier, VIP Elite, removes the cap and adds instant matching with people who already liked you, community, career and education filters, rewinds, a location switch and a monthly boost. As of December 2026, Dil Mil’s VIP Elite page lists $39.99 for one month, $79.99 for three months and $119.99 for six, with a 25% discount for buying on the web. App store prices vary, so check the checkout screen.",
       },
       {
         type: "h3",
@@ -292,20 +291,20 @@ export const appGuideExtendedPosts: JournalPost[] = [
     ],
     faqs: [
       {
-        q: "Is Dil Mil worth using in 2026?",
+        q: "Is Dil Mil worth using in 2027?",
         a: "Yes, if you’re in a city with a large South Asian population like NYC, the Bay Area, Chicago, Houston or NJ. The self-selected pool means higher average intent. In smaller markets the user base is thin enough that the premium unlock won’t save you from a small pool.",
       },
       {
         q: "How is Dil Mil different from Hinge for South Asian singles?",
-        a: "Dil Mil requires users to identify as South Asian or South Asian-interested. That opt-in creates a pool with shared cultural context baked in. Hinge has a much larger pool but no cultural filter. Dil Mil tends to skew more marriage-forward. Most serious searchers use both.",
+        a: "Dil Mil is built specifically for South Asian singles, so the pool shares more cultural context from the start. Hinge has a much larger pool but no cultural filter. Dil Mil tends to skew more marriage-forward. Most serious searchers use both.",
       },
       {
         q: "Is Dil Mil premium worth it?",
-        a: "In high-density markets: yes. Premium lets you see who already Liked you and removes the daily Like limit, which meaningfully speeds up the matching process. In smaller cities where the pool is the constraint rather than access, the upgrade is harder to justify.",
+        a: "In high-density markets: yes. VIP Elite lets you match instantly with people who already liked you and removes the daily Like limit, which meaningfully speeds up the matching process. In smaller cities where the pool is the constraint rather than access, the upgrade is harder to justify.",
       },
       {
         q: "Should I use the community filter on Dil Mil?",
-        a: "It depends on what you want. If shared community is genuinely important to you, use it. If you find it uncomfortable for the same reasons caste-based filtering is uncomfortable, turn it off. It’s not required and leaving it open expands your pool significantly.",
+        a: "It depends on what you want, and you need VIP Elite to use it. If shared community is genuinely important to you, use it. If you find it uncomfortable for the same reasons caste-based filtering is uncomfortable, leave it off. It’s not required and leaving it open expands your pool significantly.",
       },
     ],
     relatedSlugs: [
@@ -1015,7 +1014,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "The video pre-date is back as a screening call before you meet in person. Here’s how to set one up, what to ask and how to turn 30 minutes into a real first date.",
     datePublished: "2026-12-29",
-    dateModified: "2027-03-29",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "The video call is back. Not just for pandemic safety but as a screening call before you meet in person. Here’s how to not be terrible at it.",
@@ -1052,7 +1051,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Suggest it after five to seven good app exchanges when you’re both clearly interested but haven’t met yet. FaceTime or Google Meet work better than Zoom for casual conversations because they’re lower-friction: no link, no passcode, no waiting room. Suggest a 30-minute window on a weekday evening. Weekends feel more like a commitment. Evenings are natural conversation time.",
+        text: "Suggest it after five to seven good app exchanges when you’re both clearly interested but haven’t met yet. FaceTime is the low friction choice if you both have iPhones. Google Meet works across phones and usually takes just a link. Suggest a 30-minute window on a weekday evening. Weekends feel more like a commitment. Evenings are natural conversation time.",
       },
       {
         type: "p",
@@ -1138,7 +1137,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "How do I ask for a video date without it feeling weird?",
-        a: "Frame it as a natural next step: “Before we meet up I’d love to do a quick call first: are you free Tuesday evening?” Most people in 2026 find this completely normal and appreciate the intention behind it. Suggest a specific time rather than leaving it open-ended.",
+        a: "Frame it as a natural next step: “Before we meet up I’d love to do a quick call first: are you free Tuesday evening?” Plenty of people see a quick call as normal and appreciate the intention behind it. Suggest a specific time rather than leaving it open-ended.",
       },
     ],
     relatedSlugs: [

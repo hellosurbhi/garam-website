@@ -225,18 +225,18 @@ export const seasonalPosts: JournalPost[] = [
   {
     slug: "diwali-singles-events-guide-2026",
     title:
-      "Diwali Singles Events Guide 2026: Where to Find Love This Festival Season",
+      "Diwali Singles Events Guide 2027: Where to Find Love This Festival Season",
     metaDescription:
-      "Looking for Diwali singles events in 2026? Here\u2019s where South Asian singles are actually meeting people this festival season, from NYC to London to your city.",
+      "Looking for Diwali singles events in 2027? Here\u2019s where South Asian singles can actually meet people this festival season, from NYC and New Jersey to Chicago, Houston and the Bay Area.",
     datePublished: "2026-05-30",
-    dateModified: "2026-07-22",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "Diwali is the most romantic festival on the desi calendar and somehow the one where single people feel most alone. Here\u2019s how to change that in 2026.",
+      "Diwali is the most romantic festival on the desi calendar and somehow the one where single people feel most alone. Here\u2019s how to change that in 2027.",
     body: [
       {
         type: "p",
-        text: "Diwali is the most romantic festival on the desi calendar. Lights everywhere, new outfits, everyone in a good mood, mithai at every party, the whole thing built around the idea of new beginnings. And somehow it\u2019s also the festival where single South Asians feel most conspicuously, visibly, loudly single. The contrast is brutal. Here is the full 2026 guide to Diwali singles events and what actually makes them worth attending.",
+        text: "Diwali is the most romantic festival on the desi calendar. Lights everywhere, new outfits, everyone in a good mood, mithai at every party, the whole thing built around the idea of new beginnings. And somehow it\u2019s also the festival where single South Asians feel most conspicuously, visibly, loudly single. The contrast is brutal. Diwali 2027 falls on Friday, October 29 (some US calendars list October 28). Here is the full 2027 guide to Diwali singles events and what actually makes them worth attending.",
       },
       {
         type: "h2",
@@ -268,7 +268,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "Diwali singles events by city in 2026",
+        text: "Diwali singles events by city in 2027",
       },
       {
         type: "h3",
@@ -276,7 +276,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "NYC has the most robust South Asian singles scene in the US. Look for Diwali events through Desi NYC, Brown Girl Magazine event listings, and South Asian Bar Association socials (they skew professional and tend to be well-organized). And yes: Garam Masala Dating runs through Diwali season at City Winery NYC in Manhattan. Our show is not specifically a Diwali event but the October and November shows consistently sell out because the energy of festival season is already in the room.",
+        text: "NYC has the most robust South Asian singles scene in the US. Start with the events page of the South Asian Bar Association of New York (it skews professional) and watch for the fall announcement of Diwali on Lexington, an annual street festival in Manhattan. And yes: Garam Masala Dating plays City Winery NYC in Manhattan. Our show is not specifically a Diwali event, so check the <a href='/tickets'>tickets page</a> in early fall for dates near the festival.",
       },
       {
         type: "h3",
@@ -292,7 +292,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "All three cities have active Indian American communities and recurring Diwali events. Search Eventbrite for \u201CDiwali singles\u201D or \u201CSouth Asian mixer\u201D starting in September. The Bay Area\u2019s scene leans tech-heavy. Houston\u2019s leans professional and family-connected. Chicago\u2019s tends to have stronger cultural programming. What you want is the one with a cap on attendees and a real reason to be there besides the guest list.",
+        text: "All three cities have active Indian American communities and recurring Diwali events. Search Eventbrite for \u201CDiwali singles\u201D or \u201CSouth Asian mixer\u201D starting in September. What you want is the one with a cap on attendees and a real reason to be there besides the guest list.",
       },
       {
         type: "h2",
@@ -317,8 +317,8 @@ export const seasonalPosts: JournalPost[] = [
     ],
     faqs: [
       {
-        q: "Are there Diwali singles events in 2026?",
-        a: "Yes. Most major US cities with large South Asian communities (NYC, NJ, Chicago, Houston, Bay Area) host Diwali singles events in October and November. Search Eventbrite for \u201CDiwali singles\u201D or \u201CSouth Asian mixer\u201D starting in September. In NYC, Garam Masala Dating runs through Diwali season at City Winery NYC.",
+        q: "Are there Diwali singles events in 2027?",
+        a: "Expect them. Diwali 2027 falls on Friday, October 29, and cities with large South Asian communities (NYC, NJ, Chicago, Houston, Bay Area) usually have events around the festival, though most 2027 listings are not published yet. Search Eventbrite for \u201CDiwali singles\u201D or \u201CSouth Asian mixer\u201D starting in September. In NYC, check the Garam Masala Dating tickets page for City Winery dates near the festival.",
       },
       {
         q: "What makes a good Diwali singles event?",
@@ -330,7 +330,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         q: "What is the best South Asian singles event in NYC during Diwali?",
-        a: "Garam Masala Dating is at City Winery NYC in Manhattan through October and November. It\u2019s the #1 desi comedy dating show followed by a singles mixer. Over 40 shows in, 3 real couples out. Tickets and applications at garammasaladating.com.",
+        a: "Garam Masala Dating plays City Winery NYC in Manhattan, so check the tickets page for dates near Diwali. It\u2019s the #1 desi comedy dating show followed by a singles mixer. Over 40 shows in, 3 real couples out. Tickets and applications at garammasaladating.com.",
       },
       {
         q: "How do I meet South Asian singles at a Diwali party?",

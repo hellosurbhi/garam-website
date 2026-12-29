@@ -224,6 +224,63 @@ describe("journalPosts", () => {
   });
 });
 
+describe("daily calendar from 2027", () => {
+  const START = "2027-01-01";
+  const END = "2027-01-31";
+  const bySlug = new Map(journalPosts.map((p) => [p.slug, p]));
+  const scheduled = journalPosts.filter((p) => p.datePublished >= START);
+  const visibleText = (post: (typeof journalPosts)[number]) =>
+    [
+      post.title,
+      post.seoTitle ?? "",
+      post.metaDescription,
+      post.excerpt,
+      post.keyTakeaway ?? "",
+      ...post.body.map((b) => b.text),
+      ...(post.faqs ?? []).flatMap((f) => [f.q, f.a]),
+    ].join("\n");
+
+  it("publishes exactly one article on every day of the range", () => {
+    const expected: string[] = [];
+    for (
+      let day = new Date(`${START}T00:00:00Z`);
+      day <= new Date(`${END}T00:00:00Z`);
+      day.setUTCDate(day.getUTCDate() + 1)
+    ) {
+      expected.push(day.toISOString().slice(0, 10));
+    }
+    expect(scheduled.map((p) => p.datePublished).sort()).toEqual(expected);
+  });
+
+  // WHY: dashes used as punctuation are banned in all site copy. A hyphen is
+  // allowed only inside a compound word, so spaced hyphens fail too. Tags are
+  // stripped first because link addresses legitimately contain hyphens.
+  it("uses no dashes as punctuation", () => {
+    for (const post of scheduled) {
+      const text = visibleText(post).replace(/<[^>]*>/g, "");
+      expect(text, post.slug).not.toMatch(/[\u2012-\u2015]|--|\s-|-\s/);
+    }
+  });
+
+  // WHY: a future dated post has no page until its day, so a link to it from
+  // an earlier post is a live 404.
+  it("links only to articles that exist and are already live", () => {
+    for (const post of scheduled) {
+      const inBody = [
+        ...visibleText(post).matchAll(/href=['"]\/journal\/([^'"#?/]+)/g),
+      ].map((m) => m[1]);
+      for (const slug of [...inBody, ...post.relatedSlugs]) {
+        const target = bySlug.get(slug);
+        expect(target, `${post.slug} links to missing "${slug}"`).toBeDefined();
+        expect(
+          (target?.datePublished ?? "") <= post.datePublished,
+          `${post.slug} links to "${slug}" before it is live`,
+        ).toBe(true);
+      }
+    }
+  });
+});
+
 describe("journalPostsSorted", () => {
   it("is sorted newest-first by datePublished", () => {
     for (let i = 1; i < journalPostsSorted.length; i++) {

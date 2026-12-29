@@ -1,160 +1,380 @@
-import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
+import {
+  changedAssetNames,
+  classifyPageChange,
+  compareBuilds,
+  groupStyleSightings,
+  listRoutes,
+  normalizeWhitespace,
+  pageEntries,
+  pageFingerprint,
+  sampleRoutes,
+  selectStylePages,
+  takeTurns,
+  templateFinder,
+  restyledPart,
+} from "./pr-evidence.mjs";
+import {
+  alignLists,
+  describeWords,
+  foldSameWords,
+  groupChanges,
+  overlayWords,
+  pageChanges,
+  pageFrame,
+} from "./pr-evidence/changes.mjs";
+import {
+  assertLocalUrl,
+  classifyStatus,
+  cropRegion,
+} from "./pr-evidence/capture.mjs";
 import {
   BLOCK_END,
   BLOCK_START,
-  assertLocalUrl,
-  changedAssetNames,
-  classifyPageChange,
-  listRoutes,
-  templateFinder,
-  pageFingerprint,
-  sampleRoutes,
-  selectRoutesToShoot,
-  markupEditSignature,
-  diffLines,
+  MAX_ENTRIES,
+  REPORT_VERSION,
   buildEvidenceBlock,
-  classifyStatus,
-  findChangedBands,
   replaceEvidenceBlock,
-  shotFileName,
-} from "./pr-evidence.mjs";
+  validateReport,
+} from "./pr-evidence/publish.mjs";
 
-describe("findChangedBands", () => {
-  it("gives routes that flatten to the same slug different file names", () => {
-    expect(shotFileName("/about-us", "mobile", 1, "after")).not.toBe(
-      shotFileName("/about/us", "mobile", 1, "after"),
+const scratch = [];
+const tempDir = async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "pr-evidence-"));
+  scratch.push(dir);
+  return dir;
+};
+afterAll(() =>
+  Promise.all(scratch.map((d) => rm(d, { recursive: true, force: true }))),
+);
+
+const doc = (body) => new DOMParser().parseFromString(body, "text/html");
+const page = ({ main = "<h1>Title</h1><p>Body</p>", footer = "" } = {}) =>
+  `<body><nav class="page-nav"><a href="/">Home</a></nav>
+   <main><section class="intro">${main}</section></main>
+   <footer class="home-footer"><ul><li><a href="/cities/boston">Boston</a></li>${footer}</ul></footer></body>`;
+const toronto = '<li><a href="/cities/toronto">Toronto</a></li>';
+const cityTemplate = (route) =>
+  route.startsWith("/cities/") ? "/cities/" : null;
+const changesFor = (routes, before, after) =>
+  new Map(routes.map((r) => [r, pageChanges(doc(before(r)), doc(after(r)))]));
+const entriesFor = (pages) => foldSameWords(groupChanges(pages, cityTemplate));
+
+describe("one entry per change, not per page", () => {
+  it("reports a footer link added to 240 pages once", () => {
+    const routes = [
+      "/",
+      "/faq",
+      "/tickets",
+      ...Array.from({ length: 237 }, (_, i) => `/cities/c${i}`),
+    ];
+    const entries = entriesFor(
+      changesFor(
+        routes,
+        () => page(),
+        () => page({ footer: toronto }),
+      ),
     );
+    expect(entries).toHaveLength(1);
+    expect(entries[0]).toMatchObject({
+      places: ["Footer"],
+      added: "Toronto",
+      removed: "",
+      variants: 1,
+      example: "/tickets",
+    });
+    expect(entries[0].routes).toHaveLength(240);
   });
 
-  const rows = (length, changed) =>
-    Array.from({ length }, (_, y) => (changed.includes(y) ? 10 : 0));
+  it("merges a template slot that holds different words on every page", () => {
+    const routes = Array.from({ length: 300 }, (_, i) => `/cities/c${i}`);
+    const entries = entriesFor(
+      changesFor(
+        routes,
+        () => page(),
+        (r) =>
+          page({
+            main: `<h1>Title</h1><p>Body</p><a href="${r}/x" data-slug="${r.slice(8)}">See ${r.slice(8)}</a>`,
+          }),
+      ),
+    );
+    expect(entries).toHaveLength(1);
+    expect(entries[0].variants).toBeGreaterThan(1);
+    expect(entries[0].routes).toHaveLength(300);
+  });
 
-  it("returns nothing when no row differs", () => {
-    expect(findChangedBands(rows(500, []))).toEqual({ bands: [] });
+  it("keeps a page whose change has a different shape separate", () => {
+    const routes = Array.from({ length: 10 }, (_, i) => `/cities/c${i}`);
+    const entries = entriesFor(
+      changesFor(
+        routes,
+        () => page(),
+        (r) =>
+          page({
+            main:
+              r === "/cities/c4"
+                ? '<h1>Title</h1><p>Body</p><img src="/a.webp" alt="Poster">'
+                : "<h1>Title</h1><p>Body changed</p>",
+          }),
+      ),
+    );
+    expect(entries.map((e) => e.routes.length)).toEqual([9, 1]);
+    expect(entries[1]).toMatchObject({
+      added: "Poster",
+      example: "/cities/c4",
+    });
   });
-  it("ignores rows below the noise threshold", () => {
-    const noisy = Array.from({ length: 300 }, () => 1);
-    expect(findChangedBands(noisy).bands).toEqual([]);
+
+  it("folds the same words added in two places under one entry", () => {
+    const entries = entriesFor(
+      changesFor(
+        ["/tickets"],
+        () => page(),
+        () =>
+          page({
+            main: "<h1>Title</h1><p>Body</p><p>Toronto</p>",
+            footer: toronto,
+          }),
+      ),
+    );
+    expect(entries).toHaveLength(1);
+    expect(entries[0].places).toHaveLength(2);
   });
-  it("merges nearby rows into one padded band", () => {
-    const { bands } = findChangedBands(rows(1000, [200, 201, 230]));
-    expect(bands).toEqual([{ top: 176, bottom: 255 }]);
+
+  it("calls a reordered link a move", () => {
+    const list = (items) => `<body><footer><ul>${items}</ul></footer></body>`;
+    const [a, b] = ["<li>Boston</li>", "<li>New York</li>"];
+    const [first] = entriesFor(
+      changesFor(
+        ["/faq"],
+        () => list(a + b),
+        () => list(b + a),
+      ),
+    );
+    expect(first).toMatchObject({ added: "", removed: "" });
+    expect(first.note).toBe("order changed");
   });
-  it("keeps distant changes as separate bands and clamps to the page", () => {
-    const { bands } = findChangedBands(rows(1000, [5, 600]));
-    expect(bands).toEqual([
-      { top: 0, bottom: 30 },
-      { top: 576, bottom: 625 },
+
+  it("reports an inserted section once without moving the ones after it", () => {
+    const sections = (extra) =>
+      `<body><main><div><section class="a"><h2>One</h2></section>${extra}<section class="a"><h2>Two</h2></section><section class="a"><h2>Three</h2></section></div></main></body>`;
+    const changes = pageChanges(
+      doc(sections("")),
+      doc(sections('<section class="a"><h2>New</h2></section>')),
+    );
+    expect(changes).toHaveLength(1);
+    expect(changes[0]).toMatchObject({ label: 'Section "New"', before: null });
+    expect(changes[0].changes[0].type).toBe("added");
+  });
+
+  it("ignores rebuilt asset names, build ids and hidden parts", () => {
+    const build = (uid, hash, secret) =>
+      `<body><main><astro-island uid="${uid}" component-url="/_astro/Form.${hash}.js"><p>Form</p></astro-island><img src="/_astro/a.${hash}.webp" alt="a"></main><dialog>${secret}</dialog><script>${secret}</script></body>`;
+    expect(
+      pageChanges(
+        doc(build("one", "AAAAAAAA", "x")),
+        doc(build("two", "BBBBBBBB", "y")),
+      ),
+    ).toEqual([]);
+  });
+
+  it("aligns around an insertion instead of pairing by position", () => {
+    const same = (x) => x;
+    expect(alignLists(["a", "b"], ["new", "a", "b"], same, same)).toEqual([
+      { before: null, after: 0 },
+      { before: 0, after: 1, same: true },
+      { before: 1, after: 2, same: true },
     ]);
   });
-  it("never caps: a tall change and many bands are all returned in full", () => {
-    const tall = findChangedBands(Array.from({ length: 3000 }, () => 10));
-    expect(tall.bands).toEqual([{ top: 0, bottom: 3000 }]);
-    const many = findChangedBands(
-      rows(3000, [100, 400, 700, 1000, 1300, 1600]),
+
+  it("groups new pages by template", () => {
+    expect(
+      pageEntries(
+        ["/cities/a", "/cities/b", "/about-us"],
+        "new",
+        cityTemplate,
+      ).map((e) => e.routes),
+    ).toEqual([["/cities/a", "/cities/b"], ["/about-us"]]);
+  });
+});
+
+describe("style changes are not hidden by text changes", () => {
+  const build = async (text, css) => {
+    const dir = await tempDir();
+    await mkdir(path.join(dir, "_astro"));
+    await writeFile(path.join(dir, "_astro", `i.${css}.css`), css);
+    await writeFile(
+      path.join(dir, "faq.html"),
+      `<link rel="stylesheet" href="/_astro/i.${css}.css"><p>${text}</p>`,
     );
-    expect(many.bands).toHaveLength(6);
+    return dir;
+  };
+
+  it("checks pixels for a stylesheet-only change", async () => {
+    const found = await compareBuilds(
+      await build("a", "AAAAAAAA"),
+      await build("a", "BBBBBBBB"),
+    );
+    expect([...found.styleChanged.keys()]).toEqual(["/faq"]);
+    expect(found.pages.size).toBe(0);
+  });
+
+  it("checks pixels and markup when both changed", async () => {
+    const found = await compareBuilds(
+      await build("a", "AAAAAAAA"),
+      await build("b", "BBBBBBBB"),
+    );
+    expect([...found.styleChanged.keys()]).toEqual(["/faq"]);
+    expect([...found.pages.keys()]).toEqual(["/faq"]);
+  });
+
+  it("samples template pages and puts home and tickets first", () => {
+    const changed = new Map(
+      [
+        "/about-us",
+        ...Array.from({ length: 20 }, (_, i) => `/cities/c${i}`),
+        "/tickets",
+      ].map((r) => [r, { shape: "css" }]),
+    );
+    const chosen = selectStylePages(changed, cityTemplate);
+    expect(chosen[0]).toBe("/tickets");
+    expect(chosen.filter((r) => r.startsWith("/cities/"))).toHaveLength(3);
+  });
+
+  it("gives every kind of change a turn", () => {
+    expect(takeTurns([["m1", "m2", "m3"], ["s1"], []])).toEqual([
+      "m1",
+      "s1",
+      "m2",
+      "m3",
+    ]);
   });
 });
 
-describe("evidence block size budget", () => {
-  const many = Array.from({ length: 600 }, (_, i) => ({
-    route: `/journal/post-${i}`,
-    viewport: "desktop",
-    state: "changed",
-    bands: [{ top: 0, bottom: 100 }],
-  }));
-  const results = [
-    {
-      route: "/",
-      viewport: "desktop",
-      state: "changed",
-      bands: [{ top: 0, bottom: 100 }],
-    },
-    ...many,
-  ];
-  const block = buildEvidenceBlock({
-    previewUrl: "",
-    imageBase: "https://raw.example/pr-1/abc1234",
-    results,
-    sha: "abc1234def",
-  });
-
-  it("stays under GitHub's description limit however many pages changed", () => {
-    expect(block.length).toBeLessThan(60000);
-  });
-
-  it("shows lone pages first and names what it left out by folder", () => {
-    expect(block).toContain("### `/`");
-    expect(block).toContain("### Not shown here");
-    expect(block).toMatch(/`\/journal\/`: \d+ pages/);
+describe("pictures", () => {
+  it("cuts around the change, never taller than 900 pixels", () => {
+    const block = { x: 0, y: 1000, width: 375, height: 5000 };
+    const change = { x: 0, y: 4000, width: 375, height: 100 };
+    expect(cropRegion(block, [change], 10_000)).toEqual({
+      from: 3940,
+      to: 4160,
+    });
+    const tall = cropRegion(block, [], 10_000);
+    expect(tall.to - tall.from).toBe(900);
   });
 });
 
-describe("evidence block", () => {
-  const changedBand = { top: 0, bottom: 100 };
-  const block = buildEvidenceBlock({
-    previewUrl: "https://preview.example.vercel.app",
-    imageBase: "https://raw.example/pr-1/abc1234",
-    results: [
-      {
-        route: "/",
-        viewport: "mobile",
-        state: "changed",
-        bands: [changedBand],
-      },
-      { route: "/", viewport: "desktop", state: "changed", bands: [] },
-      { route: "/faq", viewport: "mobile", state: "changed", bands: [] },
-      { route: "/faq", viewport: "desktop", state: "changed", bands: [] },
-    ],
+const entry = (i, extra = {}) => ({
+  kind: "markup",
+  places: ["Footer"],
+  pages: 238,
+  example: "/tickets",
+  variants: 1,
+  added: `Toronto ${i}`,
+  removed: "",
+  note: "",
+  cut: false,
+  images: i < 4 ? { phone: `${i}-phone.png`, desktop: `${i}-desktop.png` } : {},
+  ...extra,
+});
+const report = (extra = {}) => ({
+  version: REPORT_VERSION,
+  checked: 640,
+  hidden: 0,
+  more: 0,
+  styleChecked: 0,
+  styleTotal: 0,
+  unseen: [],
+  unlocated: [],
+  overlays: [],
+  entries: [],
+  ...extra,
+});
+const describeReport = (value) =>
+  buildEvidenceBlock({
+    report: value,
+    previewUrl: "https://p.example",
+    runUrl: "https://github.com/o/r/actions/runs/1",
+    imageBase:
+      "https://raw.githubusercontent.com/hellosurbhi/garam-website/pr-screenshots/pr-470/abc1234",
     sha: "abc1234def",
   });
 
-  it("puts the preview link first and a before and after pair per changed band", () => {
-    expect(block.startsWith(BLOCK_START)).toBe(true);
-    expect(block.endsWith(BLOCK_END)).toBe(true);
-    expect(block).toContain("(https://preview.example.vercel.app)");
-    expect(block).toContain(`/${shotFileName("/", "mobile", 1, "before")}`);
-    expect(block).toContain(`/${shotFileName("/", "mobile", 1, "after")}`);
+describe("the description stays short and safe", () => {
+  it("counts what it left out and stays small at the limit", () => {
+    const block = describeReport(
+      report({
+        more: 30,
+        entries: Array.from({ length: MAX_ENTRIES }, (_, i) => entry(i)),
+      }),
+    );
+    expect(block).toContain("## What changed visually (12+)");
+    expect(block).toContain("30 more possible changes not checked");
+    expect(block.length).toBeLessThan(5000);
   });
 
-  it("lists only changed pages and counts the rest in one line", () => {
-    expect(block).not.toContain("### `/faq`");
-    expect(block).toContain("pages at commit");
-    expect(block).not.toContain("No visible change.");
-    expect(block).not.toContain("faq-mobile");
-    expect(block).not.toContain("home-desktop");
+  it("renders page text as inert code", () => {
+    const block = describeReport(
+      report({
+        entries: [
+          entry(0, {
+            added: `@someone <img src=x> \`](http://evil) ${BLOCK_END}`,
+          }),
+        ],
+      }),
+    );
+    expect(block).toContain("added `@someone img src=x ](http://evil) !-- pr");
+    expect(block).not.toContain("<img");
+    expect(block.match(/pr-evidence:end -->/g)).toHaveLength(1);
   });
 
-  it("appends when absent and keeps the hand-written body", () => {
-    const body = "## What\nHand written\n\n## Operator steps\n1. Do it";
+  it("says when nothing visible was found", () => {
+    const block = describeReport(report({ hidden: 2, unseen: ["Footer"] }));
+    expect(block).toContain("nothing detected");
+    expect(block).toContain("no difference detected on screen: `Footer`");
+    expect(block).toContain("2 pages changed only in parts");
+  });
+
+  it("rejects a report that could write anything else into the PR", async () => {
+    const dir = await tempDir();
+    await writeFile(path.join(dir, "0-phone.png"), "png");
+    const one = (extra) =>
+      report({ entries: [entry(0, { images: {}, ...extra })] });
+    await expect(validateReport(one({}), dir)).resolves.toBeTruthy();
+    for (const bad of [
+      report({ version: 1 }),
+      report({ entries: Array.from({ length: 13 }, (_, i) => entry(i)) }),
+      one({ example: "/x) ![a](http://evil" }),
+      one({ added: "a".repeat(500) }),
+      one({ pages: "<b>" }),
+      one({ images: { phone: "../../etc/passwd" } }),
+    ]) {
+      await expect(validateReport(bad, dir)).rejects.toThrow(
+        /Invalid capture report/,
+      );
+    }
+  });
+});
+
+describe("the PR description keeps the handwritten text", () => {
+  const block = describeReport(report());
+
+  it("appends when absent", () => {
+    const body = "## What\nHand written";
     const out = replaceEvidenceBlock(body, block);
     expect(out.startsWith(body)).toBe(true);
     expect(out).toContain(block);
-  });
-
-  it("replaces in place on a second run instead of duplicating", () => {
-    const first = replaceEvidenceBlock("Intro\n", block);
-    const next = buildEvidenceBlock({
-      previewUrl: "https://new.example",
-      imageBase: "https://raw.example/pr-1/fff0000",
-      results: [
-        { route: "/", viewport: "mobile", state: "changed", bands: [] },
-      ],
-      sha: "fff0000aaa",
-    });
-    const second = replaceEvidenceBlock(`${first}\nTrailing text`, next);
-    expect(second.match(/pr-evidence:start/g)).toHaveLength(1);
-    expect(second).toContain("https://new.example");
-    expect(second).not.toContain("preview.example.vercel.app");
-    expect(second.endsWith("\nTrailing text")).toBe(true);
-  });
-
-  it("handles an empty or missing body", () => {
     expect(replaceEvidenceBlock(null, block)).toContain(BLOCK_START);
+  });
+
+  it("replaces in place on a second run", () => {
+    const first = `${replaceEvidenceBlock("Intro", block)}\nTrailing text`;
+    const second = replaceEvidenceBlock(first, block);
+    expect(second.match(/pr-evidence:start/g)).toHaveLength(1);
+    expect(second.endsWith("Trailing text")).toBe(true);
   });
 });
 
@@ -165,29 +385,6 @@ describe("classifyStatus", () => {
     for (const status of [0, 401, 403, 500, 502]) {
       expect(classifyStatus(status)).toBe("error");
     }
-  });
-});
-
-describe("new and removed pages", () => {
-  const block = buildEvidenceBlock({
-    previewUrl: "https://p.example",
-    imageBase: "https://raw.example/pr-1/abc1234",
-    results: [
-      { route: "/new", viewport: "mobile", state: "new", bands: [] },
-      { route: "/gone", viewport: "desktop", state: "removed", bands: [] },
-    ],
-    sha: "abc1234def",
-  });
-  it("shows the lone image for each and says why", () => {
-    expect(block).toContain("new page, no earlier version to compare");
-    expect(block).toContain(
-      `/${shotFileName("/new", "mobile", "new", "after")}`,
-    );
-    expect(block).toContain("page removed by this PR");
-    expect(block).toContain(
-      `/${shotFileName("/gone", "desktop", "removed", "before")}`,
-    );
-    expect(block).not.toContain("No visible change");
   });
 });
 
@@ -209,7 +406,7 @@ describe("screenshots never reach the live site or a preview", () => {
   });
 });
 
-describe("only pages that changed are photographed", () => {
+describe("only real differences count as changes", () => {
   const read = (files) => (ref) => files[ref] ?? null;
 
   it("ignores a rebuilt asset filename when nothing inside it changed", () => {
@@ -261,69 +458,6 @@ describe("only pages that changed are photographed", () => {
     expect(reads).toEqual([]);
   });
 
-  it("keeps a separate photo for pages whose different images changed", () => {
-    const changes = new Map(
-      ["a", "b", "c", "d"].map((x) => [`/events/${x}`, "assets"]),
-    );
-    const signatures = new Map(
-      ["a", "b", "c", "d"].map((x) => [`/events/${x}`, `/images/${x}.webp`]),
-    );
-    const chosen = selectRoutesToShoot({
-      changes,
-      templateOf: (route) => (route.startsWith("/events/") ? "/events/" : null),
-      always: [],
-      signatures,
-    });
-    expect(chosen.sort()).toEqual([
-      "/events/a",
-      "/events/b",
-      "/events/c",
-      "/events/d",
-    ]);
-  });
-
-  it("samples template pages that got the identical markup edit", () => {
-    const routes = Array.from({ length: 20 }, (_, i) => `/journal/p${i}`);
-    const changes = new Map(routes.map((r) => [r, "html"]));
-    const edit = markupEditSignature(
-      "<ul><li>a</li></ul>",
-      "<ul><li>a</li><li>b</li></ul>",
-    );
-    const signatures = new Map(routes.map((r) => [r, edit]));
-    const chosen = selectRoutesToShoot({
-      changes,
-      templateOf: (route) =>
-        route.startsWith("/journal/") ? "/journal/" : null,
-      always: [],
-      signatures,
-    });
-    expect(chosen).toHaveLength(3);
-  });
-
-  it("still photographs a template page whose edit differs from the rest", () => {
-    const routes = [
-      ...Array.from({ length: 10 }, (_, i) => `/cities/c${i}`),
-      "/cities/toronto",
-    ];
-    const changes = new Map(routes.map((r) => [r, "html"]));
-    const shared = markupEditSignature("<p>a</p>", "<p>a</p><p>link</p>");
-    const own = markupEditSignature(
-      "<p>a</p>",
-      "<p>a</p><p>link</p><h1>live</h1>",
-    );
-    const signatures = new Map(
-      routes.map((r) => [r, r === "/cities/toronto" ? own : shared]),
-    );
-    const chosen = selectRoutesToShoot({
-      changes,
-      templateOf: (route) => (route.startsWith("/cities/") ? "/cities/" : null),
-      always: [],
-      signatures,
-    });
-    expect(chosen).toContain("/cities/toronto");
-    expect(chosen).toHaveLength(4);
-  });
-
   it("treats a whitespace-only reformat as no change", () => {
     const before = pageFingerprint("<div><p>a</p></div>", read({}));
     const after = pageFingerprint("<div>\n    <p>a</p>\n  </div>", read({}));
@@ -337,25 +471,6 @@ describe("only pages that changed are photographed", () => {
     const pre = pageFingerprint("<pre>a\n  b</pre>", read({}));
     const reindented = pageFingerprint("<pre>a\n    b</pre>", read({}));
     expect(classifyPageChange(pre, reindented)).toBe("html");
-  });
-
-  it("gives a duplicated card and a reordered list their own edit", () => {
-    const base = "<ul><li>a</li><li>b</li></ul>";
-    const plain = markupEditSignature(base, base + "<p>z</p>");
-    const duplicated = markupEditSignature(
-      base,
-      "<ul><li>a</li><li>b</li><li>b</li></ul>",
-    );
-    const reordered = markupEditSignature(
-      base,
-      "<ul><li>b</li><li>a</li></ul>",
-    );
-    expect(duplicated).not.toBe(plain);
-    expect(reordered).not.toBe(plain);
-    expect(reordered).not.toBe(duplicated);
-    expect(markupEditSignature(base, base)).toBe(
-      markupEditSignature(base, base),
-    );
   });
 
   it("treats a reindent around pre and script blocks as no change", () => {
@@ -376,62 +491,6 @@ describe("only pages that changed are photographed", () => {
     const one = pageFingerprint("<p><a>x</a> <a>y</a></p>", read({}));
     expect(classifyPageChange(none, wide)).toBe("html");
     expect(classifyPageChange(one, wide)).toBe("same");
-  });
-
-  it("still sees a reorder on a page that also got the shared addition", () => {
-    const base = "<ul><li>a</li><li>b</li></ul><p>end</p>";
-    const shared = markupEditSignature(base, base + "<i>new</i>");
-    const both = markupEditSignature(
-      base,
-      "<ul><li>b</li><li>a</li></ul><p>end</p><i>new</i>",
-    );
-    expect(both).not.toBe(shared);
-  });
-
-  it("groups pages that share a nested insertion before unique content", () => {
-    const sigs = Array.from({ length: 20 }, (_, i) =>
-      markupEditSignature(
-        `<ul><li><a>x</a></li></ul><p>page ${i}</p>`,
-        `<ul><li><a>x</a></li><li><a>x</a></li></ul><p>page ${i}</p>`,
-      ),
-    );
-    expect(new Set(sigs).size).toBe(1);
-  });
-
-  it("sees a repeated-line reorder beside a shared addition", () => {
-    const base = "<i>a</i><b>b</b><i>a</i>";
-    const shared = markupEditSignature(base, base + "<u>new</u>");
-    const both = markupEditSignature(
-      base,
-      "<i>a</i><i>a</i><b>b</b><u>new</u>",
-    );
-    expect(both).not.toBe(shared);
-  });
-
-  it("diffs a large page with a small edit quickly and exactly", () => {
-    const rows = Array.from({ length: 8000 }, (_, i) => `<li>${i}</li>`);
-    const before = rows.join("");
-    const after = [
-      ...rows.slice(0, 4000),
-      "<li>new</li>",
-      ...rows.slice(4000),
-    ].join("");
-    const started = Date.now();
-    const edits = diffLines(
-      before.replace(/></g, ">\n<").split("\n"),
-      after.replace(/></g, ">\n<").split("\n"),
-    );
-    expect(edits).toEqual([{ sign: "+", line: "<li>new</li>" }]);
-    expect(Date.now() - started).toBeLessThan(1000);
-  });
-
-  it("gives each over-cap page its own signature", () => {
-    const big = (tag) =>
-      Array.from({ length: 2000 }, (_, i) => `<li>${tag}${i}</li>`).join("");
-    const sigs = ["a", "b", "c"].map((t) =>
-      markupEditSignature("<ul></ul>", `<ul>${big(t)}</ul>`),
-    );
-    expect(new Set(sigs).size).toBe(3);
   });
 
   it("ignores indentation between scripts in the head", () => {
@@ -493,28 +552,6 @@ describe("only pages that changed are photographed", () => {
     ]);
     expect(sampleRoutes(["/cities/a", "/cities/b"])).toHaveLength(2);
   });
-
-  it("photographs every markup change but only a sample of style-only template pages", () => {
-    const changes = new Map([
-      ["/about", "assets"],
-      ["/cities/boston", "html"],
-      ["/cities/a", "assets"],
-      ["/cities/b", "assets"],
-      ["/cities/c", "assets"],
-      ["/cities/d", "assets"],
-      ["/cities/e", "same"],
-    ]);
-    const chosen = selectRoutesToShoot({
-      changes,
-      templateOf: (route) => (route.startsWith("/cities/") ? "/cities/" : null),
-      always: ["/", "/tickets"],
-    });
-    expect(chosen).toEqual(
-      expect.arrayContaining(["/", "/tickets", "/about", "/cities/boston"]),
-    );
-    expect(chosen).not.toContain("/cities/e");
-    expect(chosen.filter((r) => r.startsWith("/cities/"))).toHaveLength(1 + 3);
-  });
 });
 
 describe("pages are found from the built output", () => {
@@ -546,26 +583,232 @@ describe("pages are found from the built output", () => {
   });
 });
 
-describe("the description says what the before image is", () => {
-  const block = buildEvidenceBlock({
-    previewUrl: null,
-    baseSha: "1234567890",
-    imageBase: "https://raw.example/pr-1/abc1234",
-    results: [
-      {
-        route: "/",
-        viewport: "mobile",
-        state: "changed",
-        bands: [{ top: 0, bottom: 9 }],
-      },
-    ],
-    sha: "abc1234def",
+describe("differences a reviewer found being lost", () => {
+  const changes = (a, b) =>
+    pageChanges(
+      doc(normalizeWhitespace(a)),
+      doc(normalizeWhitespace(b)),
+    ).flatMap((block) => block.changes);
+
+  it("sees a space added between inline links and pre indentation", () => {
+    const nav = (gap) =>
+      `<main><section><p><a href="/a">a</a>${gap}<a href="/b">b</a></p></section><section>z</section></main>`;
+    expect(changes(nav(""), nav(" "))).not.toHaveLength(0);
+    const pre = (indent) =>
+      `<main><section><pre>x\n${indent}y</pre></section><section>z</section></main>`;
+    expect(changes(pre(""), pre("    "))).not.toHaveLength(0);
+    expect(changes(nav("\n   "), nav(" "))).toHaveLength(0);
   });
-  it("names the start commit, discloses local builds and sampling, and omits a missing preview link", () => {
-    expect(block).toContain("`1234567`");
-    expect(block).not.toContain("live now");
-    expect(block).toContain("local builds");
-    expect(block).toContain("up to 3 examples");
-    expect(block).not.toContain("Open the live preview");
+
+  it("notices a restyled wrapper and a changed inline script, not data", () => {
+    const frame = (mainClass, script, data) =>
+      pageFrame(
+        doc(
+          `<body><main class="${mainClass}"><section>a</section><section>b</section></main><script>${script}</script><script type="application/ld+json">${data}</script></body>`,
+        ),
+      );
+    const base = frame("x", "f()", "{}");
+    expect(frame("y", "f()", "{}")).not.toBe(base);
+    expect(frame("x", "g()", "{}")).not.toBe(base);
+    expect(frame("x", "f()", '{"a":1}')).toBe(base);
+  });
+
+  it("reads the words of a sticky bar that no screenshot shows", () => {
+    expect(
+      overlayWords(doc('<div id="sticky-cta"><a href="/t">Buy now</a></div>')),
+    ).toEqual(["Buy now"]);
+  });
+
+  it("keeps two long edits apart when they only differ near the end", () => {
+    const shared =
+      "Every Friday in New York City we host a live comedy ".repeat(2);
+    const text = (word) =>
+      describeWords([
+        { type: "text", before: `${shared}morning`, after: shared + word },
+      ]);
+    expect(text("night").added).toContain("night");
+    expect(text("night").added).not.toBe(text("party").added);
+    expect(text("night").fold).not.toBe(text("party").fold);
+  });
+
+  it("keeps two different style causes in same named blocks apart", () => {
+    const seen = (route, cause) => ({
+      key: "section.hero",
+      causes: [cause],
+      route,
+    });
+    expect(
+      groupStyleSightings([
+        seen("/a", "/one.png"),
+        seen("/b", "/two.png"),
+        seen("/c", "/one.png"),
+      ]).map((items) => items.map((i) => i.route)),
+    ).toEqual([["/a", "/c"], ["/b"]]);
+  });
+
+  it("does not split one link between a page and the pages it links to", () => {
+    const link = '<a href="/tickets">Buy</a>';
+    const found = groupChanges(
+      changesFor(
+        ["/tickets", "/faq"],
+        () => "<main><section><p>x</p></section></main>",
+        () => `<main><section><p>x</p>${link}</section></main>`,
+      ),
+      cityTemplate,
+    );
+    expect(found).toHaveLength(1);
+  });
+
+  it("drops no one-off page when the style list is capped", () => {
+    const changed = new Map(
+      [...Array.from({ length: 80 }, (_, i) => `/cities/c${i}`), "/waiver"].map(
+        (r) => [r, { shape: r }],
+      ),
+    );
+    expect(selectStylePages(changed, cityTemplate)[0]).toBe("/waiver");
+  });
+
+  it("replaces the block even when a stray end marker comes first", () => {
+    const block = describeReport(report());
+    const body = `${BLOCK_END}\n${block}`;
+    expect(replaceEvidenceBlock(body, block)).toBe(body);
+  });
+
+  it("links only a Vercel preview", () => {
+    expect(describeReport(report())).not.toContain("p.example");
+  });
+});
+
+describe("second review round", () => {
+  const changed = (before, after) => pageChanges(doc(before), doc(after));
+  const two = "<section><p>A</p></section><section><p>B</p></section>";
+
+  it("sees text that moved across a child element and a lost inline space", () => {
+    expect(
+      changed("<p>Hello <b>world</b>!</p>", "<p>Hello !<b>world</b></p>"),
+    ).toHaveLength(1);
+    expect(
+      changed(
+        "<p><a>Hello </a><a>world</a></p>",
+        "<p><a>Hello</a><a>world</a></p>",
+      ),
+    ).toHaveLength(1);
+  });
+
+  it("sees loose text beside sections and directly in the body", () => {
+    expect(
+      changed(`<main>Old${two}</main>`, `<main>New${two}</main>`),
+    ).toHaveLength(1);
+    expect(changed(`Old${two}`, `New${two}`)).toHaveLength(1);
+  });
+
+  it("calls a reorder or a class change one change", () => {
+    const x = '<section class="x"><p>Ex</p></section>';
+    const y = '<section class="y"><p>Why</p></section>';
+    const moved = changed(x + y, y + x);
+    expect(moved).toHaveLength(1);
+    expect(describeWords(moved[0].changes).note).toBe("order changed");
+    const restyled = changed(x, x.replace('class="x"', 'class="x compact"'));
+    expect(restyled).toHaveLength(1);
+    expect(describeWords(restyled[0].changes).note).toBe("style changed");
+  });
+
+  it("keeps two same-shaped edits on one templated page", () => {
+    const html = (a, b) =>
+      `<section class="card"><p>${a}</p></section><section class="card"><p>${b}</p></section>`;
+    const pages = new Map(
+      ["/cities/a", "/cities/b"].map((route) => [
+        route,
+        changed(html("one", "two"), html(`${route} 1`, `${route} 2`)),
+      ]),
+    );
+    expect(groupChanges(pages, () => "/cities/")).toHaveLength(2);
+  });
+
+  it("keeps the words written around a stray or quoted marker", () => {
+    const block = `${BLOCK_START}\nnew\n${BLOCK_END}`;
+    const stray = replaceEvidenceBlock(`${BLOCK_START} kept`, block);
+    const again = replaceEvidenceBlock(stray, block);
+    expect(again).toContain("kept");
+    expect(again).toBe(stray);
+    const quoted = `Uses ${BLOCK_START} and ${BLOCK_END} markers.`;
+    const first = replaceEvidenceBlock(quoted, block);
+    expect(replaceEvidenceBlock(first, block)).toBe(first);
+    expect(first.startsWith(quoted)).toBe(true);
+  });
+
+  it("rejects an entry with no place and says when a picture is cut off", async () => {
+    await expect(
+      validateReport(report({ entries: [entry(9, { places: [] })] }), "."),
+    ).rejects.toThrow("places");
+    expect(
+      describeReport(report({ entries: [entry(9, { cut: true })] })),
+    ).toContain("more changes outside the picture");
+  });
+});
+
+describe("third review round", () => {
+  const diff = (before, after) =>
+    pageChanges(doc(before), doc(after)).flatMap((b) => b.changes);
+  const section = (inner) => `<main><section>${inner}</section></main>`;
+
+  it("reports an appended card as added, not as an edit of its parent", () => {
+    const changes = diff(
+      section("<div>Cards <p>A</p></div>"),
+      section("<div>Cards <p>A</p><p>B</p></div>"),
+    );
+    expect(changes.map((c) => c.type)).toEqual(["added"]);
+  });
+
+  it("notices a heading level change and a space beside a word", () => {
+    expect(
+      diff(
+        "<main><h1>Title</h1><p>Body</p></main>",
+        "<main><h2>Title</h2><p>Body</p></main>",
+      ).map((c) => c.name),
+    ).toEqual(["tag"]);
+    expect(
+      diff(
+        section("<p><a>Hello </a>world</p>"),
+        section("<p><a>Hello</a>world</p>"),
+      ).map((c) => c.type),
+    ).toEqual(["text"]);
+  });
+
+  it("finds a restyle past an added element, and nothing for a mere move", () => {
+    const node = (text, style, y, children = []) => ({
+      tag: "P",
+      text,
+      style,
+      rect: { y, height: 20 },
+      children,
+    });
+    const before = node("kept", "a", 0, [node("kept", "red", 0)]);
+    const moved = node("new kept", "a", 0, [
+      node("new", "a", 0),
+      node("kept", "red", 20),
+    ]);
+    expect(restyledPart(before, moved)).toBeNull();
+    moved.children[1].style = "blue";
+    expect(restyledPart(before, moved)).toBe(moved.children[1]);
+  });
+
+  it("reports one card inserted into a numbered list as one addition", () => {
+    const cards = (...names) =>
+      section(
+        `<h2>Cities</h2><ul>${names.map((n, i) => `<li data-position="${i}">${n}</li>`).join("")}</ul>`,
+      );
+    const painted = diff(cards("A", "B", "C"), cards("New", "A", "B", "C"))
+      .filter((c) => c.name !== "data-position")
+      .map((c) => [c.type, c.after]);
+    expect(painted).toEqual([["added", "New"]]);
+  });
+
+  it("leaves a fenced example of the markers alone", () => {
+    const example = ["```", BLOCK_START, "x", BLOCK_END, "```"].join("\n");
+    const block = `${BLOCK_START}\nnew\n${BLOCK_END}`;
+    const first = replaceEvidenceBlock(example, block);
+    expect(first).toBe(`${example}\n\n${block}\n`);
+    expect(replaceEvidenceBlock(first, block)).toBe(first);
   });
 });

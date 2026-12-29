@@ -1,5 +1,11 @@
 # Changelog
 
+## fix(ci): PR screenshots list each change once (2026-12-29)
+
+- The description used to show every page that looked different, so one new footer link produced hundreds of pictures. It now lists each distinct change once with the number of pages it is on, one phone picture with BEFORE and AFTER side by side and the desktop view folded away. Limits are 12 items and 16 pictures. Replaying the Toronto show PR gives 12 items and 16 pictures instead of 334 images.
+- Each page is compared block by block (navigation, each section, footer), so content added higher up no longer marks everything below it as changed. A stylesheet change is checked even when text changed in the same PR, on a sample of pages, and the description says how many were opened.
+- The shader background and other canvas drawings are left out of the pictures because they draw differently on every load.
+
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
 
 - A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.

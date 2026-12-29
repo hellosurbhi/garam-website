@@ -1,0 +1,627 @@
+/**
+ * What changed between two builds, as a list of distinct changes rather than a
+ * list of pages. Pure logic over DOM documents: no browser, no network.
+ */
+import { createHash } from "node:crypto";
+
+// WHY skipped: none of these paint in a screenshot taken at page load, or they
+// differ between two captures for reasons that are not the PR (consent banner,
+// sticky bar, third-party reel embeds, the cursor and grain decorations).
+export const SKIP_SELECTOR =
+  "script, style, noscript, template, link, meta, dialog:not([open]), [hidden], #cookie-banner, #sticky-cta, .reel-embed, iframe, .grain-overlay, .cursor, .cursor-ring";
+
+/**
+ * Split a page into non-overlapping visible blocks: each body child, with
+ * <main> (and any single wrapper inside it) opened into its sections.
+ * WHY self-contained: the same source runs in Node on a parsed document and
+ * inside the live page through page.evaluate, so it must not close over
+ * anything in this module.
+ */
+export function describeBlocks(doc, skip) {
+  const kids = (el) => [...el.children].filter((c) => !c.matches(skip));
+  const ownText = (el) =>
+    [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+  const identity = (el) => {
+    const classes = [...el.classList]
+      .filter((c) => !c.startsWith("astro-"))
+      .sort();
+    const tag = el.tagName.toLowerCase();
+    return el.id ? `${tag}#${el.id}` : [tag, ...classes].join(".");
+  };
+  const clean = (text) => (text ?? "").replace(/\s+/g, " ").trim();
+  const label = (el) => {
+    const tag = el.tagName.toLowerCase();
+    const name = el.classList[0] ?? "";
+    if (tag === "footer" || /footer/i.test(name)) return "Footer";
+    if (tag === "nav" || /nav\b/i.test(name)) return "Navigation";
+    const heading = el.matches("h1, h2, h3")
+      ? el
+      : el.querySelector("h1, h2, h3");
+    const title = clean(heading?.textContent) || el.getAttribute("aria-label");
+    if (title) return `Section "${title.slice(0, 40)}"`;
+    const words = clean(name.replace(/[-_]+/g, " "));
+    return words ? `${words} block` : `${tag} block`;
+  };
+  const expand = (el) => {
+    let box = el;
+    while (kids(box).length === 1 && !ownText(box)) box = kids(box)[0];
+    // WHY kept whole with loose text: splitting would leave that text in no block.
+    return kids(box).length > 1 && !ownText(box) ? kids(box) : [box];
+  };
+  const elements = [];
+  for (const child of ownText(doc.body) ? [] : kids(doc.body)) {
+    if (child.tagName === "MAIN") elements.push(...expand(child));
+    else if (child.querySelector("main")) {
+      for (const inner of ownText(child) ? [] : kids(child)) {
+        elements.push(...(inner.tagName === "MAIN" ? expand(inner) : [inner]));
+      }
+      if (ownText(child)) elements.push(child);
+    } else elements.push(child);
+  }
+  if (ownText(doc.body)) elements.push(doc.body);
+  const seen = new Map();
+  return elements.map((element) => {
+    const key = identity(element);
+    const ordinal = seen.get(key) ?? 0;
+    seen.set(key, ordinal + 1);
+    return { key, ordinal, label: label(element), element };
+  });
+}
+
+// WHY ignored: Astro writes a build-specific id and hashed script names on each
+// island and hashed names on assets, so they differ without any visible change.
+const VOLATILE_ATTRIBUTES = new Set([
+  "uid",
+  "component-url",
+  "renderer-url",
+  "before-hydration-url",
+]);
+const HASHED_NAME = /(\/_astro\/[^"'\s,]+?)\.[A-Za-z0-9_-]{8}(\.[a-z0-9]+)/g;
+
+const collapse = (text) => (text ?? "").replace(/\s+/g, " ").trim();
+const sha = (value) => createHash("sha1").update(value).digest("hex");
+
+function attributesOf(el) {
+  return new Map(
+    [...el.attributes]
+      .filter((a) => !a.name.startsWith("data-astro-"))
+      .filter(
+        (a) =>
+          !(el.tagName === "ASTRO-ISLAND" && VOLATILE_ATTRIBUTES.has(a.name)),
+      )
+      .map((a) => [a.name, a.value.replace(HASHED_NAME, "$1$2")]),
+  );
+}
+
+const visibleChildren = (el) =>
+  [...el.children].filter((c) => !c.matches(SKIP_SELECTOR));
+
+// Stands for a child element inside an element's own text.
+const SLOT = "\u0000";
+
+/** A neighbour that touches on that side, so an edge space paints. */
+const INLINE = /^(A|ABBR|B|CODE|EM|I|SMALL|SPAN|STRONG)$/;
+const touches = (node, edge) =>
+  (node?.nodeType === 1 && INLINE.test(node.tagName)) ||
+  (node?.nodeType === 3 && edge.test(node.textContent));
+
+// WHY not simply trimmed: the space in <a>Hello </a><a>world</a> paints, while
+// the same space before a line break in the source does not.
+const directText = (el) => {
+  const text = [...el.childNodes]
+    .map((n) => {
+      if (n.nodeType === 3) return n.textContent;
+      return n.nodeType === 1 && !n.matches(SKIP_SELECTOR) ? SLOT : "";
+    })
+    .join("");
+  if (el.closest("pre, textarea")) return text;
+  const collapsed = text.replace(/\s+/g, " ");
+  if (el.children.length > 0) return collapsed;
+  let out = collapsed.trim() || collapsed;
+  if (!INLINE.test(el.tagName)) return out;
+  if (collapsed.endsWith(" ") && touches(el.nextSibling, /^\S/)) {
+    out = `${out} `;
+  }
+  if (collapsed.startsWith(" ") && touches(el.previousSibling, /\S$/)) {
+    out = ` ${out}`;
+  }
+  return out;
+};
+
+function signature(el, memo) {
+  if (!memo.has(el)) {
+    memo.set(
+      el,
+      sha(
+        JSON.stringify([
+          el.tagName,
+          [...attributesOf(el)],
+          directText(el),
+          visibleChildren(el).map((c) => signature(c, memo)),
+        ]),
+      ),
+    );
+  }
+  return memo.get(el);
+}
+
+const nameOf = (el) =>
+  [el.tagName.toLowerCase(), ...[...el.classList].sort()].join(".");
+
+/** Tags and classes of a subtree without any words or links. */
+const skeleton = (el) =>
+  `${nameOf(el)}(${[...new Set(visibleChildren(el).map(skeleton))].join(",")})`;
+
+/** The words a reader would see in an element, or what stands in for them. */
+function wordsOf(el) {
+  const parts = [];
+  const walk = (node) => {
+    for (const child of node.childNodes) {
+      if (child.nodeType === 3) parts.push(child.textContent);
+      else if (child.nodeType === 1 && !child.matches(SKIP_SELECTOR))
+        walk(child);
+    }
+    if (node.tagName === "IMG") {
+      parts.push(node.getAttribute("alt") || "image");
+    }
+  };
+  walk(el);
+  return collapse(parts.join(" "));
+}
+
+// Shown after load or on a tap, so they are never in a picture.
+const OVERLAYS = "#cookie-banner, #sticky-cta, dialog";
+
+/** The words of each pop-up and sticky bar on a page. */
+export const overlayWords = (doc) =>
+  [...doc.querySelectorAll(OVERLAYS)].map(wordsOf).filter(Boolean);
+
+/**
+ * Differences that restyle a page without belonging to any block: attributes of
+ * <html>, <body> and the wrappers that were opened, and inline scripts.
+ */
+export function pageFrame(doc) {
+  const blocks = describeBlocks(doc, SKIP_SELECTOR).map((b) => b.element);
+  const wrappers = new Set([doc.documentElement, doc.body]);
+  for (const element of blocks) {
+    for (let up = element.parentElement; up; up = up.parentElement) {
+      wrappers.add(up);
+    }
+  }
+  // WHY every attribute and no sorting: dir, lang or data-theme restyle a page,
+  // and two wrappers swapping classes is a change.
+  const attributes = [...wrappers]
+    .filter((el) => !blocks.includes(el))
+    .map((el) => [el.tagName, [...attributesOf(el)]]);
+  const scripts = [...doc.querySelectorAll("script:not([src])")]
+    .filter((s) => /^(|module|text\/javascript)$/.test(s.type))
+    .map((s) => s.textContent.replace(HASHED_NAME, "$1$2"));
+  return JSON.stringify([attributes, scripts]);
+}
+
+/** Longest common subsequence as index pairs. Blocks and siblings are few. */
+function commonPairs(a, b) {
+  const rows = a.length + 1;
+  const cols = b.length + 1;
+  const table = new Uint32Array(rows * cols);
+  for (let i = a.length - 1; i >= 0; i -= 1) {
+    for (let j = b.length - 1; j >= 0; j -= 1) {
+      table[i * cols + j] =
+        a[i] === b[j]
+          ? table[(i + 1) * cols + j + 1] + 1
+          : Math.max(table[(i + 1) * cols + j], table[i * cols + j + 1]);
+    }
+  }
+  const pairs = [];
+  let i = 0;
+  let j = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) pairs.push([i++, j++]);
+    else if (table[(i + 1) * cols + j] >= table[i * cols + j + 1]) i += 1;
+    else j += 1;
+  }
+  return pairs;
+}
+
+/**
+ * Match two ordered lists: identical items first, then within each gap the
+ * items with the same identity, so one inserted item never re-pairs the rest.
+ */
+export function alignLists(before, after, exact, identity) {
+  const anchors = [
+    ...commonPairs(before.map(exact), after.map(exact)),
+    [before.length, after.length],
+  ];
+  const result = [];
+  let i = 0;
+  let j = 0;
+  for (const [ai, bj] of anchors) {
+    const gapBefore = before.slice(i, ai);
+    const gapAfter = after.slice(j, bj);
+    const matched = commonPairs(
+      gapBefore.map(identity),
+      gapAfter.map(identity),
+    );
+    const usedBefore = new Set(matched.map(([x]) => x));
+    const usedAfter = new Set(matched.map(([, y]) => y));
+    for (const [x, y] of matched) {
+      result.push({ before: i + x, after: j + y, same: false });
+    }
+    gapBefore.forEach((_, x) => {
+      if (!usedBefore.has(x)) result.push({ before: i + x, after: null });
+    });
+    gapAfter.forEach((_, y) => {
+      if (!usedAfter.has(y)) result.push({ before: null, after: j + y });
+    });
+    if (ai < before.length) result.push({ before: ai, after: bj, same: true });
+    i = ai + 1;
+    j = bj + 1;
+  }
+  return result;
+}
+
+/**
+ * Every difference between two matched elements. `a` and `b` are child index
+ * paths from the block, used to outline the change in the live page.
+ */
+function diffElement(before, after, path, a, b, memo, out) {
+  const [x, y] = [attributesOf(before), attributesOf(after)];
+  if (before.tagName !== after.tagName) {
+    out.push({
+      type: "attribute",
+      name: "tag",
+      path,
+      before: before.tagName,
+      after: after.tagName,
+      a,
+      b,
+    });
+  }
+  for (const name of new Set([...x.keys(), ...y.keys()])) {
+    if (x.get(name) === y.get(name)) continue;
+    out.push({
+      type: "attribute",
+      name,
+      path,
+      before: x.get(name) ?? "",
+      after: y.get(name) ?? "",
+      a,
+      b,
+    });
+  }
+  const [oldText, newText] = [directText(before), directText(after)];
+  // WHY: an added or removed child moves the slots, not the element's own words.
+  const slots = (text) => text.split(SLOT).length;
+  const words = (text) =>
+    text.split(SLOT).map(collapse).filter(Boolean).join("\n");
+  const reworded =
+    slots(oldText) === slots(newText)
+      ? oldText !== newText
+      : words(oldText) !== words(newText);
+  if (reworded) {
+    out.push({
+      type: "text",
+      path,
+      before: oldText.replaceAll(SLOT, " "),
+      after: newText.replaceAll(SLOT, " "),
+      a,
+      b,
+    });
+  }
+  const [left, right] = [visibleChildren(before), visibleChildren(after)];
+  // WHY matched by words: a card list can carry position numbers in its
+  // attributes, and one inserted card must not re-pair every card after it.
+  const pairs = alignLists(
+    left,
+    right,
+    (el) => wordsOf(el) || signature(el, memo),
+    nameOf,
+  );
+  // WHY an anchor for the missing side: an added card has nothing to outline
+  // before, so the picture there centres on the sibling it was added after.
+  let lastA = a;
+  let lastB = b;
+  for (const pair of pairs) {
+    const aPath = pair.before === null ? lastA : [...a, pair.before];
+    const bPath = pair.after === null ? lastB : [...b, pair.after];
+    if (pair.before === null || pair.after === null) {
+      const el = pair.before === null ? right[pair.after] : left[pair.before];
+      const added = pair.before === null;
+      out.push({
+        type: added ? "added" : "removed",
+        path: `${path}>${nameOf(el)}`,
+        shape: skeleton(el),
+        before: added ? "" : wordsOf(el),
+        after: added ? wordsOf(el) : "",
+        a: aPath,
+        b: bPath,
+      });
+    } else if (
+      signature(left[pair.before], memo) !== signature(right[pair.after], memo)
+    ) {
+      const el = right[pair.after];
+      diffElement(
+        left[pair.before],
+        el,
+        `${path}>${nameOf(el)}`,
+        aPath,
+        bPath,
+        memo,
+        out,
+      );
+    }
+    if (pair.before !== null) lastA = aPath;
+    if (pair.after !== null) lastB = bPath;
+  }
+  return out;
+}
+
+/** The changed blocks of one page. */
+export function pageChanges(beforeDoc, afterDoc) {
+  const memo = new WeakMap();
+  const before = describeBlocks(beforeDoc, SKIP_SELECTOR);
+  const after = describeBlocks(afterDoc, SKIP_SELECTOR);
+  const pairs = alignLists(
+    before,
+    after,
+    (block) =>
+      `${block.key}\u0001${wordsOf(block.element) || signature(block.element, memo)}`,
+    (block) => block.key,
+  );
+  const ref = (block) =>
+    block ? { key: block.key, ordinal: block.ordinal } : null;
+  // WHY re-paired by words: a reordered block, or one whose class changed, is
+  // one change to a reader, not a removal plus an addition.
+  const removedAt = new Map();
+  for (const pair of pairs) {
+    if (pair.after !== null) continue;
+    const words = wordsOf(before[pair.before].element);
+    if (words) removedAt.set(words, pair);
+  }
+  const dropped = new Set();
+  for (const pair of pairs) {
+    if (pair.before !== null) continue;
+    const words = wordsOf(after[pair.after].element);
+    const gone = removedAt.get(words);
+    if (!gone) continue;
+    removedAt.delete(words);
+    pair.before = gone.before;
+    pair.moved = true;
+    dropped.add(gone);
+  }
+  const found = [];
+  for (const pair of pairs.filter((p) => !dropped.has(p))) {
+    const x = pair.before === null ? null : before[pair.before];
+    const y = pair.after === null ? null : after[pair.after];
+    let changes;
+    if (x && y) {
+      changes = diffElement(x.element, y.element, y.key, [], [], memo, []);
+      if (pair.moved && x.key === y.key && changes.length === 0) {
+        changes = [
+          { type: "moved", path: y.key, before: "", after: "", a: [], b: [] },
+        ];
+      }
+    } else {
+      const block = x ?? y;
+      changes = [
+        {
+          type: y ? "added" : "removed",
+          path: block.key,
+          shape: skeleton(block.element),
+          before: x ? wordsOf(x.element) : "",
+          after: y ? wordsOf(y.element) : "",
+          a: [],
+          b: [],
+        },
+      ];
+    }
+    // WHY dropped beside an addition or removal: cards carry their position in
+    // inline styles, so one new card would mark every card after it. A real
+    // restyle there is still found by comparing computed styles.
+    if (changes.some((c) => c.type === "added" || c.type === "removed")) {
+      changes = changes.filter((c) => c.name !== "style");
+    }
+    if (changes.length === 0) continue;
+    found.push({
+      label: (y ?? x).label,
+      blockKey: (y ?? x).key,
+      before: ref(x),
+      after: ref(y),
+      changes,
+    });
+  }
+  return found;
+}
+
+/**
+ * WHY the page's own slug is masked: tracking attributes such as
+ * data-article-slug carry it, so the same added link would otherwise look
+ * different on every page and nothing would ever group.
+ */
+function maskSlug(value, route) {
+  const slug = route.slice(route.lastIndexOf("/") + 1);
+  return route && slug.length > 2 ? value.replaceAll(slug, "{page}") : value;
+}
+
+function exactKey(route, block) {
+  return sha(
+    JSON.stringify([
+      block.blockKey,
+      block.changes.map((c) => [
+        c.type,
+        c.name ?? "",
+        c.path,
+        maskSlug(c.before, route),
+        maskSlug(c.after, route),
+      ]),
+    ]),
+  );
+}
+
+/** Which kinds of element changed where, ignoring the words and links. */
+function shapeKey(block) {
+  const shapes = block.changes.map(
+    (c) => `${c.type} ${c.name ?? ""} ${c.path} ${c.shape ?? ""}`,
+  );
+  return sha(JSON.stringify([block.blockKey, [...new Set(shapes)].sort()]));
+}
+
+const unique = (values) => [...new Set(values.filter(Boolean))];
+
+/** Attributes whose change is worth naming in words when no text moved. */
+const ATTRIBUTE_NAMES = {
+  href: "link changed",
+  src: "image changed",
+  srcset: "image changed",
+  class: "style changed",
+  tag: "style changed",
+  style: "style changed",
+};
+
+// WHY a list: a changed data- attribute or link target paints nothing, and
+// outlining those boxed half the page around one changed date.
+const PAINTED = new Set(
+  "tag class style src srcset width height placeholder value type disabled checked open hidden rows cols".split(
+    " ",
+  ),
+);
+
+export const isPainted = (change) =>
+  change.type !== "attribute" || PAINTED.has(change.name);
+
+/** Where two sentences start to differ, so the shortened text shows it. */
+function fromDifference(text, other) {
+  let i = 0;
+  while (i < text.length && text[i] === other[i]) i += 1;
+  const start = i < 50 ? 0 : text.lastIndexOf(" ", i - 20) + 1;
+  return start > 0 ? `... ${text.slice(start)}` : text;
+}
+
+export function describeWords(changes) {
+  const added = [];
+  const removed = [];
+  const notes = [];
+  for (const change of changes) {
+    if (change.type === "moved") {
+      notes.push("order changed");
+      continue;
+    }
+    if (change.type === "attribute") {
+      notes.push(ATTRIBUTE_NAMES[change.name] ?? `${change.name} changed`);
+      continue;
+    }
+    added.push(collapse(change.after));
+    removed.push(collapse(change.before));
+  }
+  const [after, before] = [unique(added), unique(removed)];
+  const plus = after.filter((words) => !before.includes(words));
+  const minus = before.filter((words) => !after.includes(words));
+  // WHY `fold` keeps the full text: two edits that start alike must not merge.
+  const fold =
+    after.length + before.length > 0 ? JSON.stringify([after, before]) : null;
+  // The same words taken out and put back elsewhere is a move.
+  if (plus.length === 0 && minus.length === 0 && after.length > 0) {
+    // WHY no item is named: the matcher cannot know which of two swapped.
+    const reordered = changes.some((c) => c.type !== "text" && c.shape);
+    notes.unshift(reordered ? "order changed" : "spacing changed");
+  }
+  const [x, y] = [plus.join(", "), minus.join(", ")];
+  return {
+    added: fromDifference(x, y).slice(0, 80),
+    removed: fromDifference(y, x).slice(0, 80),
+    note: unique(notes).join(", ").slice(0, 80),
+    fold,
+  };
+}
+
+const PREFERRED_EXAMPLES = ["/tickets", "/"];
+
+export function exampleRoute(routes) {
+  return (
+    PREFERRED_EXAMPLES.find((r) => routes.includes(r)) ?? [...routes].sort()[0]
+  );
+}
+
+/**
+ * One entry per distinct change. `pages` maps a route to its changed blocks.
+ * Identical edits merge first. Then edits confined to one template (events,
+ * cities, journal) with the same shape merge, because each page fills the same
+ * slot with its own words; how many versions that hides is kept in `variants`.
+ */
+export function groupChanges(pages, templateOf) {
+  const exact = new Map();
+  for (const [route, blocks] of pages) {
+    const taken = new Map();
+    for (const found of blocks) {
+      // WHY a slot: two same-shaped sections on one page are two changes.
+      const shape = shapeKey(found);
+      const slot = taken.get(shape) ?? 0;
+      taken.set(shape, slot + 1);
+      const block = { ...found, slot };
+      // WHY only templates are masked: a page called /tickets would otherwise
+      // group its /tickets links apart from the same link on other pages.
+      const key = exactKey(templateOf(route) ? route : "", block);
+      const group = exact.get(key) ?? { blocks: new Map() };
+      group.blocks.set(route, block);
+      exact.set(key, group);
+    }
+  }
+  const merged = new Map();
+  for (const [key, group] of exact) {
+    const routes = [...group.blocks.keys()];
+    const folders = unique(routes.map((r) => templateOf(r) ?? "-"));
+    const block = group.blocks.get(routes[0]);
+    const mergeKey =
+      folders.length === 1 && folders[0] !== "-"
+        ? `${folders[0]}|${shapeKey(block)}|${block.slot}`
+        : key;
+    const entry = merged.get(mergeKey) ?? { blocks: new Map(), variants: 0 };
+    for (const [route, value] of group.blocks) entry.blocks.set(route, value);
+    entry.variants += 1;
+    merged.set(mergeKey, entry);
+  }
+  return [...merged.values()].map(({ blocks, variants }) => {
+    const routes = [...blocks.keys()].sort();
+    const example = exampleRoute(routes);
+    const block = blocks.get(example);
+    const folder = templateOf(example);
+    const labels = unique([...blocks.values()].map((b) => b.label));
+    return {
+      kind: "markup",
+      // One article's headline would mislead for a change on every article.
+      label:
+        labels.length > 1 && folder
+          ? `Section on ${folder.slice(1, -1)} pages`
+          : block.label,
+      routes,
+      example,
+      variants,
+      block,
+      blocks,
+      ...describeWords(block.changes),
+    };
+  });
+}
+
+/**
+ * The same words added or removed in several places (a new city in the footer,
+ * the cards and the list) is one thing to a reader, shown with one picture.
+ */
+export function foldSameWords(entries) {
+  const sorted = [...entries].sort((x, y) => y.routes.length - x.routes.length);
+  const byWords = new Map();
+  const result = [];
+  for (const entry of sorted) {
+    const words = entry.fold;
+    const first = words && byWords.get(words);
+    if (first) {
+      first.places.push(entry.label);
+      first.routes = unique([...first.routes, ...entry.routes]).sort();
+      continue;
+    }
+    const kept = { ...entry, places: [entry.label] };
+    if (words) byWords.set(words, kept);
+    result.push(kept);
+  }
+  return result;
+}

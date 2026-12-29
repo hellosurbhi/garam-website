@@ -1,0 +1,420 @@
+/** Photograph local builds and compose one BEFORE and AFTER picture per change. */
+import { SKIP_SELECTOR, describeBlocks } from "./changes.mjs";
+
+export const VIEWPORTS = [
+  { name: "phone", width: 375, height: 812 },
+  { name: "desktop", width: 1280, height: 800 },
+];
+// WHY: these differ between two captures for reasons that are not the PR.
+// The cookie banner and sticky bar depend on consent and scroll state, the
+// Instagram reel embeds are third-party widgets that finish loading at random
+// (the first smoke test, live site against itself, reported them as changes),
+// and the grain and cursor layers would force a looser pixel threshold.
+const HIDDEN_SELECTORS =
+  "#cookie-banner, #sticky-cta, .reel-embed, iframe, .grain-overlay, .cursor, .cursor-ring";
+
+/**
+ * WHY a hard guard: every request to the live site or a Vercel preview counts
+ * against the monthly CDN request quota. The first version of this job opened
+ * about 640 pages on both of them per push and used 375,000 of the 1,000,000
+ * free requests in one day. Both sides are now builds served on this machine,
+ * and this check makes that impossible to undo by a wrong environment value.
+ */
+export function assertLocalUrl(url) {
+  const { hostname } = new URL(url);
+  if (hostname !== "127.0.0.1" && hostname !== "localhost") {
+    throw new Error(
+      `${url} is not a local address; screenshots must never load the live site or a Vercel preview`,
+    );
+  }
+}
+
+/** A 404 means "this page does not exist on that side"; anything else non-OK is a real failure. */
+export function classifyStatus(status) {
+  if (status >= 200 && status < 300) return "ok";
+  if (status === 404) return "missing";
+  return "error";
+}
+
+/**
+ * WHY retries: one slow network-idle wait would otherwise throw away the whole
+ * run. Only timeouts retry; a wrong status is a real failure.
+ */
+export async function capture(browser, viewport, url, route) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await captureOnce(browser, viewport, url, route);
+    } catch (error) {
+      if (attempt >= 3 || !/Timeout/i.test(String(error))) throw error;
+    }
+  }
+}
+
+// Properties that paint. Sizes and side margins follow the content, so they
+// are left out.
+const STYLE_PROPERTIES =
+  "color background-color background-image font-family font-size font-weight font-style line-height letter-spacing text-transform text-decoration text-align border-top border-right border-bottom border-left border-radius box-shadow opacity visibility display padding margin-top margin-bottom transform filter".split(
+    " ",
+  );
+
+/** Where every block and its visible elements sit on the rendered page. */
+async function measureBlocks(page) {
+  return page.evaluate(
+    `(() => {
+      const skip = ${JSON.stringify(SKIP_SELECTOR)};
+      const describe = ${describeBlocks.toString()};
+      // Clipped to what is on screen: a closed accordion's answer has a size
+      // of its own but paints nothing.
+      const rect = (el) => {
+        const r = el.getBoundingClientRect();
+        let [left, top, right, bottom] = [r.left, r.top, r.right, r.bottom];
+        for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
+          const style = getComputedStyle(up);
+          const box = up.getBoundingClientRect();
+          if (style.overflowX !== "visible") {
+            left = Math.max(left, box.left);
+            right = Math.min(right, box.right);
+          }
+          if (style.overflowY !== "visible") {
+            top = Math.max(top, box.top);
+            bottom = Math.min(bottom, box.bottom);
+          }
+        }
+        const shown = el.checkVisibility({ checkOpacity: false, checkVisibilityCSS: true });
+        return {
+          x: left + window.scrollX,
+          y: top + window.scrollY,
+          width: Math.max(0, right - left),
+          height: shown ? Math.max(0, bottom - top) : 0,
+        };
+      };
+      return describe(document, skip).map(({ key, ordinal, label, element }) => {
+        // Addresses lose the build's port and file hash, which always differ.
+        const styleOf = (el) => {
+          const computed = getComputedStyle(el);
+          return ${JSON.stringify(STYLE_PROPERTIES)}
+            .map((name) => computed.getPropertyValue(name))
+            .join("|")
+            .split(location.origin).join("")
+            .replace(/\\.[A-Za-z0-9_-]{8}\\.(?=[a-z0-9]+["')])/g, ".");
+        };
+        const tree = (el) => ({
+          tag: el.tagName,
+          text: el.textContent.replace(/\\s+/g, " ").trim(),
+          style: styleOf(el),
+          rect: rect(el),
+          children: [...el.children].filter((c) => !c.matches(skip)).map(tree),
+        });
+        return {
+          key, ordinal, label,
+          fixed: ["fixed", "sticky"].includes(getComputedStyle(element).position),
+          ...tree(element),
+        };
+      });
+    })()`,
+  );
+}
+
+async function captureOnce(browser, viewport, url, route) {
+  const context = await browser.newContext({
+    viewport: { width: viewport.width, height: viewport.height },
+    reducedMotion: "reduce",
+  });
+  const origin = new URL(url).origin;
+  try {
+    // WHY /api/geo blocked: the page fills the city field from the visitor's
+    // IP when that call answers, and it answers at a random moment, so one
+    // capture shows "New York City" and the other the placeholder. That is a
+    // false difference (seen on /cities/boston), not a change by the PR.
+    // WHY only this build's own origin is allowed: the pages also call Google
+    // Tag Manager, Meta Pixel and PostHog. Letting them load made captures
+    // differ at random and sent hundreds of needless requests from the runner.
+    await context.route("**/*", (request) => {
+      const target = new URL(request.request().url());
+      return target.origin === origin && target.pathname !== "/api/geo"
+        ? request.continue()
+        : request.abort();
+    });
+    const page = await context.newPage();
+    const response = await page.goto(new URL(route, url).href, {
+      waitUntil: "networkidle",
+    });
+    const status = response?.status() ?? 0;
+    // WHY: the 404 page itself answers 404 by design, so that status is the
+    // expected result for it, not a missing page.
+    const kind =
+      route === "/404" && status === 404 ? "ok" : classifyStatus(status);
+    if (kind !== "ok") {
+      throw new Error(`${origin}${route} answered ${status || "nothing"}`);
+    }
+    await page.addStyleTag({
+      // WHY canvas is only made invisible: the hero and 404 shader draws a
+      // new frame on every load, which reads as a change on every run. Removing
+      // it from layout would move everything under it.
+      content: `${HIDDEN_SELECTORS} { display: none !important; } canvas { visibility: hidden !important; }`,
+    });
+    // WHY scroll the whole page first: a full-page screenshot never scrolls, so
+    // sections that reveal on scroll stay blurred or blank and CSS background
+    // photos further down never start loading (the sponsorship stats section
+    // showed an unloaded background on the PR side).
+    await page.evaluate(async () => {
+      const step = Math.max(200, Math.floor(window.innerHeight / 2));
+      for (let y = 0; y < document.body.scrollHeight; y += step) {
+        window.scrollTo(0, y);
+        await new Promise((resolve) => setTimeout(resolve, 120));
+      }
+      window.scrollTo(0, 0);
+    });
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(500);
+    // WHY eager images: full-page screenshots do not scroll, so lazy images
+    // below the fold stay blank and look like differences or hide real ones.
+    await page.evaluate(async () => {
+      const images = [...document.querySelectorAll("img")];
+      for (const img of images) img.loading = "eager";
+      await Promise.all(
+        images.map((img) =>
+          img.complete ? undefined : img.decode().catch(() => undefined),
+        ),
+      );
+      await document.fonts.ready;
+    });
+    // WHY animations disabled: the ticket cards fade in with staggered delays,
+    // and a capture mid-fade reports a false difference.
+    const png = await page.screenshot({
+      fullPage: true,
+      animations: "disabled",
+    });
+    return { png: png.toString("base64"), blocks: await measureBlocks(page) };
+  } finally {
+    await context.close();
+  }
+}
+
+export const findBlock = (blocks, ref) =>
+  ref
+    ? (blocks.find((b) => b.key === ref.key && b.ordinal === ref.ordinal) ??
+      null)
+    : null;
+
+/** The element a child index path points at, or the deepest one on the way. */
+export function nodeAt(block, path) {
+  let node = block;
+  for (const index of path) {
+    if (!node.children[index]) break;
+    node = node.children[index];
+  }
+  return node;
+}
+
+export const rectAt = (block, path) => nodeAt(block, path).rect;
+
+/**
+ * For each pair of block rectangles, the first row that differs, or null when
+ * they look the same. WHY per block and not per page: each side is cut out at
+ * its own position, so content added higher up moves a block without marking
+ * it changed. WHY a one pixel shift is tried: a fractional height above can
+ * round the same block onto a different pixel row.
+ * WHY differences must be dense or many: the same round photo resampled after
+ * moving down the page differs in scattered edge pixels (97 of them, at most
+ * 20 in any 16 pixel square, on the home page hosts section). Counting any 12
+ * pixels reported that unchanged section as changed. Real text and colour
+ * changes fill a square; thin lines add up to hundreds.
+ */
+export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
+  return canvasPage.evaluate(
+    async ({ a, b, pairs }) => {
+      const load = async (data) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${data}`;
+        await img.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0);
+        return ctx;
+      };
+      const [x, y] = [await load(a), await load(b)];
+      const firstDifference = (before, after, ignore, exact) => {
+        const width = Math.round(before.width);
+        const height = Math.round(before.height);
+        if (
+          width !== Math.round(after.width) ||
+          Math.abs(height - Math.round(after.height)) > 1
+        ) {
+          return 0;
+        }
+        if (width < 1 || height < 1) return null;
+        const at = (ctx, r, dy) =>
+          ctx.getImageData(Math.round(r.x), Math.round(r.y) + dy, width, height)
+            .data;
+        const left = at(x, before, 0);
+        let best = null;
+        for (const dy of [0, -1, 1]) {
+          const right = at(y, after, dy);
+          let differing = 0;
+          let densest = 0;
+          let first = null;
+          let widestRow = 0;
+          // WHY no margin on thin blocks: a 1px rule is all margin.
+          const edge = height > 2 ? 1 : 0;
+          const squares = new Map();
+          for (let row = edge; row < height - edge; row += 1) {
+            let inRow = 0;
+            const pageY = Math.round(after.y) + row;
+            for (let col = 0; col < width; col += 1) {
+              const i = (row * width + col) * 4;
+              const delta =
+                Math.abs(left[i] - right[i]) +
+                Math.abs(left[i + 1] - right[i + 1]) +
+                Math.abs(left[i + 2] - right[i + 2]);
+              if (delta <= 24) continue;
+              const pageX = Math.round(after.x) + col;
+              const covered = ignore.some(
+                (r) =>
+                  pageX >= r.x &&
+                  pageX < r.x + r.width &&
+                  pageY >= r.y &&
+                  pageY < r.y + r.height,
+              );
+              if (covered) continue;
+              differing += 1;
+              inRow += 1;
+              widestRow = Math.max(widestRow, inRow);
+              first ??= row;
+              const square = (row >> 4) * 4096 + (col >> 4);
+              const inSquare = (squares.get(square) ?? 0) + 1;
+              squares.set(square, inSquare);
+              densest = Math.max(densest, inSquare);
+            }
+          }
+          // A line across half the block is a divider or border, not noise.
+          const noise = exact
+            ? differing < 4
+            : densest < 28 && differing < 500 && widestRow < width / 2;
+          if (noise) return null;
+          if (!best || differing < best.differing) best = { differing, first };
+        }
+        return best.first;
+      };
+      return pairs.map(({ before, after, ignore, exact }) =>
+        firstDifference(before, after, ignore, exact),
+      );
+    },
+    { a: beforePng, b: afterPng, pairs },
+  );
+}
+
+export const MAX_HEIGHT = 900;
+const MIN_HEIGHT = 200;
+const PAD = 60;
+// WHY smaller outside the block: more shows an unchanged footer or neighbour.
+const EDGE = 16;
+
+/**
+ * The slice of the page to show for one side: around the changed elements,
+ * never taller than MAX_HEIGHT, never far outside the block.
+ */
+export function cropRegion(blockRect, changeRects, pageHeight) {
+  const top = blockRect.y - EDGE;
+  const bottom = blockRect.y + blockRect.height + EDGE;
+  let from = top;
+  let to = bottom;
+  if (changeRects.length > 0) {
+    from = Math.max(top, Math.min(...changeRects.map((r) => r.y)) - PAD);
+    to = Math.min(
+      bottom,
+      Math.max(...changeRects.map((r) => r.y + r.height)) + PAD,
+    );
+  }
+  to = Math.min(to, from + MAX_HEIGHT);
+  to = Math.max(to, from + MIN_HEIGHT);
+  from = Math.max(0, Math.round(from));
+  return { from, to: Math.min(pageHeight, Math.round(to)) };
+}
+
+/**
+ * Draw BEFORE and AFTER into one labelled picture, with the changed elements
+ * outlined. Phone sides sit next to each other, desktop sides are stacked.
+ */
+export async function compose(canvasPage, { sides, stacked }) {
+  return canvasPage.evaluate(
+    async ({ sides, stacked, maxHeight }) => {
+      const images = [];
+      for (const side of sides) {
+        let img = null;
+        if (side.png) {
+          img = new Image();
+          img.src = `data:image/png;base64,${side.png}`;
+          await img.decode();
+        }
+        images.push(img);
+      }
+      const LABEL = 32;
+      const GAP = 16;
+      const sizes = sides.map((side, i) => ({
+        width: images[i]?.width ?? 0,
+        height: images[i]
+          ? Math.min(maxHeight, Math.min(side.to, images[i].height) - side.from)
+          : 0,
+      }));
+      const shown = sizes.filter((s) => s.width > 0);
+      const widest = Math.max(...shown.map((s) => s.width));
+      const tallest = Math.max(...shown.map((s) => s.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = stacked ? widest : shown.length * (widest + GAP) - GAP;
+      canvas.height = stacked
+        ? shown.reduce(
+            (sum, s) => sum + s.height + LABEL,
+            GAP * (shown.length - 1),
+          )
+        : tallest + LABEL;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#d0d0d0";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      let x = 0;
+      let y = 0;
+      sides.forEach((side, i) => {
+        const img = images[i];
+        if (!img) return;
+        const { height } = sizes[i];
+        ctx.fillStyle = "#111111";
+        ctx.fillRect(x, y, widest, LABEL);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText(side.label, x + 12, y + 22);
+        ctx.drawImage(
+          img,
+          0,
+          side.from,
+          img.width,
+          height,
+          x,
+          y + LABEL,
+          img.width,
+          height,
+        );
+        ctx.strokeStyle = "#ff00aa";
+        ctx.lineWidth = 3;
+        for (const r of side.outlines) {
+          const top = Math.max(r.y, side.from);
+          const bottom = Math.min(r.y + r.height, side.from + height);
+          if (bottom <= top || r.height > height * 0.9) continue;
+          // Drawn outside the element so the line never covers its letters.
+          const left = Math.max(1, r.x - 4);
+          ctx.strokeRect(
+            x + left,
+            y + LABEL + top - side.from - 3,
+            Math.min(img.width - 1, r.x + r.width + 4) - left,
+            bottom - top + 6,
+          );
+        }
+        if (stacked) y += height + LABEL + GAP;
+        else x += widest + GAP;
+      });
+      return canvas.toDataURL("image/png").split(",")[1];
+    },
+    { sides, stacked, maxHeight: MAX_HEIGHT },
+  );
+}

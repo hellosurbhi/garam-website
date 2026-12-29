@@ -1,389 +1,63 @@
+/**
+ * PR screenshots. `shoot` compares two local builds and writes one picture per
+ * distinct change. `body` writes that report into the PR description.
+ */
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import {
+  alignLists,
+  describeWords,
+  exampleRoute,
+  foldSameWords,
+  groupChanges,
+  isPainted,
+  overlayWords,
+  pageChanges,
+  pageFrame,
+} from "./pr-evidence/changes.mjs";
+import {
+  VIEWPORTS,
+  assertLocalUrl,
+  capture,
+  compareBlocks,
+  compose,
+  cropRegion,
+  findBlock,
+  MAX_HEIGHT,
+  nodeAt,
+  rectAt,
+} from "./pr-evidence/capture.mjs";
+import {
+  MAX_ENTRIES,
+  MAX_IMAGES,
+  REPORT_VERSION,
+  buildEvidenceBlock,
+  updatePrBody,
+  validateReport,
+} from "./pr-evidence/publish.mjs";
 
-export const BLOCK_START = "<!-- pr-evidence:start -->";
-export const BLOCK_END = "<!-- pr-evidence:end -->";
 const CONCURRENCY = 6;
-const ALWAYS_ROUTES = ["/", "/tickets"];
-
-/**
- * WHY a hard guard: every request to the live site or a Vercel preview counts
- * against the monthly CDN request quota. The first version of this job opened
- * about 640 pages on both of them per push and used 375,000 of the 1,000,000
- * free requests in one day. Both sides are now builds served on this machine,
- * and this check makes that impossible to undo by a wrong environment value.
- */
-export function assertLocalUrl(url) {
-  const { hostname } = new URL(url);
-  if (hostname !== "127.0.0.1" && hostname !== "localhost") {
-    throw new Error(
-      `${url} is not a local address; screenshots must never load the live site or a Vercel preview`,
-    );
-  }
-}
-// WHY: these differ between two captures for reasons that are not the PR.
-// The cookie banner and sticky bar depend on consent and scroll state, and the
-// Instagram reel embeds are third-party widgets that finish loading at random
-// (the first smoke test, live site against itself, reported them as changes).
-const HIDDEN_SELECTORS = "#cookie-banner, #sticky-cta, .reel-embed, iframe";
-const BAND_DEFAULTS = {
-  minPixels: 3,
-  mergeGap: 40,
-  pad: 24,
-};
-export const VIEWPORTS = [
-  { name: "mobile", width: 375, height: 812 },
-  { name: "desktop", width: 1280, height: 800 },
-];
-
-export function shotFileName(route, viewport, band, side) {
-  const slug = route === "/" ? "home" : route.slice(1).replaceAll("/", "-");
-  // WHY the hash: "/about-us" and "/about/us" flatten to the same slug, so one
-  // image silently overwrote the other. The hash of the full route keeps every
-  // route's files distinct. Both the writer and the markdown use this helper.
-  const id = createHash("sha1").update(route).digest("hex").slice(0, 6);
-  return `${slug}-${id}-${viewport}-${band}-${side}.png`;
-}
-
-/**
- * Turn per-row changed-pixel counts into crop bands: rows with enough changed
- * pixels are merged when close together and padded. Never capped: every changed
- * area is returned, because a hidden change is a missed bug.
- * Pure so it can be tested without a browser.
- */
-export function findChangedBands(rowDiffs, options = {}) {
-  const { minPixels, mergeGap, pad } = {
-    ...BAND_DEFAULTS,
-    ...options,
-  };
-  const runs = [];
-  rowDiffs.forEach((count, y) => {
-    if (count < minPixels) return;
-    const last = runs.at(-1);
-    if (last && y - last.bottom <= mergeGap) last.bottom = y;
-    else runs.push({ top: y, bottom: y });
-  });
-  const bands = runs.map(({ top, bottom }) => ({
-    top: Math.max(0, top - pad),
-    bottom: Math.min(rowDiffs.length, bottom + 1 + pad),
-  }));
-  return { bands };
-}
-
-/** A 404 means "this page does not exist on that side"; anything else non-OK is a real failure. */
-export function classifyStatus(status) {
-  if (status >= 200 && status < 300) return "ok";
-  if (status === 404) return "missing";
-  return "error";
-}
-
-const VIEWPORT_LABEL = { mobile: "Phone", desktop: "Desktop" };
-
-/** Render the markdown that lives between the evidence markers in the PR description. */
-export function buildEvidenceBlock({
-  previewUrl,
-  baseSha = "",
-  imageBase,
-  results,
-  sha,
-}) {
-  const lines = [
-    BLOCK_START,
-    "## Preview and screenshots",
-    "",
-    ...(previewUrl
-      ? [
-          `**[Open the live preview](${previewUrl})** (sign in to Vercel if asked)`,
-          "",
-        ]
-      : []),
-  ];
-  const routes = [...new Set(results.map((r) => r.route))];
-  const changedRoutes = routes.filter((route) =>
-    results.some(
-      (r) => r.route === route && (r.state !== "changed" || r.bands.length > 0),
-    ),
-  );
-  // WHY only changed pages are listed: a shared change is checked on hundreds
-  // of pages, and a heading for every unchanged one buried the real changes.
-  lines.push(
-    changedRoutes.length === 0
-      ? `Checked ${routes.length} pages at commit \`${sha.slice(0, 7)}\`: no visible change on any of them.`
-      : `Checked ${routes.length} pages at commit \`${sha.slice(0, 7)}\`: ${changedRoutes.length} changed. Only the changed areas are shown. Left is the commit this PR started from${baseSha ? ` (\`${baseSha.slice(0, 7)}\`)` : ""}, right is this PR.`,
-    "",
-    // WHY a standing disclosure: the images come from local test builds, and
-    // pages whose built files are identical are skipped, so the reader needs
-    // to know what "checked" covers.
-    "_Photographed from local builds with test data, not the live site. Pages whose built files are identical are skipped. When only a shared style or script changed, a page type with many pages (cities, events) shows up to 3 examples._",
-    "",
-  );
-  // WHY a size budget, with the leftovers named: GitHub caps a PR description at
-  // 65536 characters and one data change can alter hundreds of pages. Pages
-  // that sit alone (home, one city) come first and the bulk template pages
-  // (journal) last, and any page that no longer fits is listed by name, so
-  // nothing is dropped silently and the publish step no longer fails.
-  const folderOf = (route) => route.slice(0, route.lastIndexOf("/") + 1);
-  const perFolder = new Map();
-  for (const route of changedRoutes) {
-    perFolder.set(folderOf(route), (perFolder.get(folderOf(route)) ?? 0) + 1);
-  }
-  const ordered = [...changedRoutes].sort(
-    (x, y) =>
-      perFolder.get(folderOf(x)) - perFolder.get(folderOf(y)) ||
-      x.localeCompare(y),
-  );
-  const omitted = [];
-  // Headroom under the 65536 cap for the rest of the description and the
-  // closing "not shown" list.
-  const BUDGET = 55000;
-  let used = lines.join("\n").length;
-  for (const route of ordered) {
-    const section = [`### \`${route}\``, ""];
-    for (const { viewport, bands, state } of results.filter(
-      (r) => r.route === route,
-    )) {
-      if (state === "new" || state === "removed") {
-        const side = state === "new" ? "after" : "before";
-        section.push(
-          `**${VIEWPORT_LABEL[viewport]}**: ${state === "new" ? "new page, no earlier version to compare" : "page removed by this PR, earlier version shown"}`,
-          "",
-          `![${side}](${imageBase}/${shotFileName(route, viewport, state, side)})`,
-          "",
-        );
-        continue;
-      }
-      if (bands.length === 0) continue;
-      section.push(
-        `**${VIEWPORT_LABEL[viewport]}**`,
-        "",
-        "| Before | After |",
-        "| --- | --- |",
-      );
-      bands.forEach((band, i) => {
-        const file = (side) =>
-          `${imageBase}/${shotFileName(route, viewport, i + 1, side)}`;
-        section.push(
-          `| ![before](${file("before")}) | ![after](${file("after")}) |`,
-        );
-      });
-      section.push("");
-    }
-    const size = section.join("\n").length + 1;
-    if (used + size > BUDGET) {
-      omitted.push(route);
-      continue;
-    }
-    used += size;
-    lines.push(...section);
-  }
-  if (omitted.length > 0) {
-    // WHY counts per folder, not every route: hundreds of names would
-    // themselves overflow the description.
-    const counts = new Map();
-    for (const route of omitted) {
-      counts.set(folderOf(route), (counts.get(folderOf(route)) ?? 0) + 1);
-    }
-    lines.push(
-      `### Not shown here (${omitted.length} more changed pages)`,
-      "",
-      "The description has room for a limited number of images. These pages also changed with the same kind of edit as the pages above:",
-      "",
-      ...[...counts].map(([folder, n]) => `- \`${folder}\`: ${n} pages`),
-      "",
-    );
-  }
-  lines.push(BLOCK_END);
-  return lines.join("\n");
-}
-
-/** Swap the evidence block in place, or append it. Everything outside the markers is left byte for byte. */
-export function replaceEvidenceBlock(body, block) {
-  const text = body ?? "";
-  const start = text.indexOf(BLOCK_START);
-  const end = text.indexOf(BLOCK_END);
-  if (start !== -1 && end > start) {
-    return text.slice(0, start) + block + text.slice(end + BLOCK_END.length);
-  }
-  return `${text.trimEnd()}\n\n${block}\n`;
-}
-
-/** In-browser helpers: decode two PNGs on a canvas, count changed pixels per row, crop. */
-async function compareInBrowser(page, beforeB64, afterB64) {
-  return page.evaluate(
-    async ([a, b]) => {
-      const load = async (b64) => {
-        const img = new Image();
-        img.src = `data:image/png;base64,${b64}`;
-        await img.decode();
-        const canvas = document.createElement("canvas");
-        canvas.width = img.width;
-        canvas.height = img.height;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0);
-        return { width: img.width, height: img.height, ctx };
-      };
-      const [x, y] = [await load(a), await load(b)];
-      const width = Math.min(x.width, y.width);
-      const height = Math.max(x.height, y.height);
-      // Full-page shots include horizontal overflow, so a different width means
-      // added or removed columns that the common-width compare cannot see.
-      if (x.width !== y.width) {
-        return new Array(height).fill(Math.max(x.width, y.width));
-      }
-      const rows = new Array(height).fill(0);
-      const common = Math.min(x.height, y.height);
-      const px = x.ctx.getImageData(0, 0, width, common).data;
-      const py = y.ctx.getImageData(0, 0, width, common).data;
-      for (let row = 0; row < common; row += 1) {
-        for (let col = 0; col < width; col += 1) {
-          const i = (row * width + col) * 4;
-          const delta =
-            Math.abs(px[i] - py[i]) +
-            Math.abs(px[i + 1] - py[i + 1]) +
-            Math.abs(px[i + 2] - py[i + 2]);
-          if (delta > 48) rows[row] += 1;
-        }
-      }
-      // Rows only one page has are new or removed content: all changed.
-      for (let row = common; row < height; row += 1) rows[row] = width;
-      return rows;
-    },
-    [beforeB64, afterB64],
-  );
-}
-
-async function cropInBrowser(page, b64, top, bottom) {
-  return page.evaluate(
-    async ([data, from, to]) => {
-      const img = new Image();
-      img.src = `data:image/png;base64,${data}`;
-      await img.decode();
-      const canvas = document.createElement("canvas");
-      canvas.width = img.width;
-      canvas.height = to - from;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(
-        img,
-        0,
-        from,
-        img.width,
-        to - from,
-        0,
-        0,
-        img.width,
-        to - from,
-      );
-      return canvas.toDataURL("image/png").split(",")[1];
-    },
-    [b64, top, bottom],
-  );
-}
-
-/**
- * WHY retries: with every city page captured, one slow network-idle wait would
- * otherwise throw away the whole run. Only timeouts retry; a wrong status or a
- * rejected secret is a real failure and surfaces immediately.
- */
-async function capture(browser, viewport, url, route) {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return await captureOnce(browser, viewport, url, route);
-    } catch (error) {
-      if (attempt >= 3 || !/Timeout/i.test(String(error))) throw error;
-    }
-  }
-}
-
-async function captureOnce(browser, viewport, url, route) {
-  const context = await browser.newContext({
-    viewport: { width: viewport.width, height: viewport.height },
-    reducedMotion: "reduce",
-  });
-  const origin = new URL(url).origin;
-  try {
-    // WHY /api/geo blocked: the page fills the city field from the visitor's
-    // IP when that call answers, and it answers at a random moment, so one
-    // capture shows "New York City" and the other the placeholder. That is a
-    // false difference (seen on /cities/boston), not a change by the PR.
-    // WHY only this build's own origin is allowed: the pages also call Google
-    // Tag Manager, Meta Pixel and PostHog. Letting them load made captures
-    // differ at random and sent hundreds of needless requests from the runner.
-    await context.route("**/*", (request) => {
-      const target = new URL(request.request().url());
-      return target.origin === origin && target.pathname !== "/api/geo"
-        ? request.continue()
-        : request.abort();
-    });
-    const page = await context.newPage();
-    const response = await page.goto(new URL(route, url).href, {
-      waitUntil: "networkidle",
-    });
-    const status = response?.status() ?? 0;
-    // WHY: the 404 page itself answers 404 by design, so that status is the
-    // expected result for it, not a missing page.
-    const kind =
-      route === "/404" && status === 404 ? "ok" : classifyStatus(status);
-    if (kind === "missing") return { missing: true };
-    if (kind === "error") {
-      throw new Error(`${origin}${route} answered ${status || "nothing"}`);
-    }
-    await page.addStyleTag({
-      content: `${HIDDEN_SELECTORS} { display: none !important; }`,
-    });
-    // WHY scroll the whole page first: a full-page screenshot never scrolls, so
-    // sections that reveal on scroll stay blurred or blank and CSS background
-    // photos further down never start loading (the sponsorship stats section
-    // showed an unloaded background on the PR side). Scrolling top to bottom
-    // triggers both, the same on each side, then we wait for the network.
-    await page.evaluate(async () => {
-      const step = Math.max(200, Math.floor(window.innerHeight / 2));
-      for (let y = 0; y < document.body.scrollHeight; y += step) {
-        window.scrollTo(0, y);
-        await new Promise((resolve) => setTimeout(resolve, 120));
-      }
-      window.scrollTo(0, 0);
-    });
-    await page.waitForLoadState("networkidle");
-    await page.waitForTimeout(500);
-    // WHY eager images: full-page screenshots do not scroll, so lazy images
-    // below the fold stay blank and look like differences or hide real ones.
-    await page.evaluate(async () => {
-      const images = [...document.querySelectorAll("img")];
-      for (const img of images) img.loading = "eager";
-      await Promise.all(
-        images.map((img) =>
-          img.complete ? undefined : img.decode().catch(() => undefined),
-        ),
-      );
-    });
-    // WHY animations disabled: the ticket cards fade in with staggered delays,
-    // and a capture mid-fade reports a false difference.
-    const png = await page.screenshot({
-      fullPage: true,
-      animations: "disabled",
-    });
-    return { png: png.toString("base64") };
-  } finally {
-    await context.close();
-  }
-}
+const ALWAYS_FIRST = ["/", "/tickets"];
+// WHY more candidates than entries: some code changes turn out to look the
+// same on screen, and those must not use up a slot in the report.
+const MAX_CANDIDATES = 24;
+// WHY capped: a change to the global stylesheet touches every page, and each
+// page in the pixel pass costs four captures.
+const MAX_STYLE_PAGES = 60;
 
 /**
  * WHY compare the two builds as files before opening a browser: a shared edit
  * (copy.ts, a layout) reaches about 300 city and event pages, but a given PR
- * usually changes the rendered output of only a few. Chromatic's TurboSnap and
- * Percy likewise photograph only what a change affects. Opening every page
- * took 28 minutes and 1,280 photos for a three-page change.
+ * usually changes the rendered output of only a few. Opening every page took
+ * 28 minutes and 1,280 photos for a three-page change.
  */
 // WHY images and fonts too, not only /_astro/: a replaced file in public/ keeps
 // its name, so the page markup is identical and only the file's bytes tell the
 // change apart. The lookbehind skips absolute URLs such as https://host/a.png.
 const ASSET_REFERENCE =
-  /(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|mp4|webm|css|m?js))/g;
+  /(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
 const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
 const SAMPLE_PER_TEMPLATE = 3;
 
@@ -414,7 +88,7 @@ const BLOCK_TAGS = new Set(
  * this is loosened: a page whose only change is an inline space or a <pre>
  * re-indent is classed "same" and ships with no screenshot.
  */
-function normalizeWhitespace(rawHtml) {
+export function normalizeWhitespace(rawHtml) {
   const verbatim = [];
   const masked = rawHtml.replace(
     VERBATIM_BLOCK,
@@ -470,123 +144,6 @@ export function pageFingerprint(rawHtml, readAsset) {
   return { structure, withAssets, assets, shape };
 }
 
-/**
- * WHY an edit signature: a data change that reaches a whole template (adding a
- * show adds one city link to 288 journal pages and 308 city pages) edits every
- * page in the same way, so photographing all of them proves nothing the first
- * few do not. Pages that received the identical added and removed lines share a
- * signature and are sampled; a page with its own distinct edit has its own
- * signature and is still photographed. Lines are split on tag boundaries so the
- * minified one-line HTML still diffs.
- */
-export function markupEditSignature(beforeHtml, afterHtml, route = "") {
-  // WHY the page's own slug is masked: tracking attributes such as
-  // data-article-slug carry it, so the same added link would otherwise look
-  // different on every page and nothing would ever group.
-  const slug = route.slice(route.lastIndexOf("/") + 1);
-  const mask = (line) =>
-    slug.length > 2 ? line.replaceAll(slug, "{page}") : line;
-  const split = (html) => html.replace(/></g, ">\n<").split("\n");
-  const ops = diffLines(split(beforeHtml), split(afterHtml));
-  // WHY a content hash past the cap: an empty edit list would give every wildly
-  // different page the same signature and sample them down to three. Their own
-  // hash keeps each one photographed.
-  const edits = ops
-    ? ops.map((op) => `${op.sign}${mask(op.line)}`)
-    : [
-        `!${createHash("sha1").update(beforeHtml).digest("hex")}`,
-        `!${createHash("sha1").update(afterHtml).digest("hex")}`,
-      ];
-  return createHash("sha1").update(edits.join("\n")).digest("hex");
-}
-
-// WHY a cap: the diff runs on every page of a template. Past this many changed
-// lines the page differs wildly from its base and is photographed anyway, so
-// the exact script is not worth its memory.
-const MAX_DIFF_LINES = 1500;
-
-/**
- * Ordered line edits (Myers diff) that turn `before` into `after`, or null past
- * MAX_DIFF_LINES changes. WHY a real diff and not a set or count comparison:
- * a duplicated card, a reordered list and a repeated line all leave the set of
- * distinct lines unchanged, and any heuristic over retained lines misreads
- * repeated tags such as "</li>" once a shared insertion shifts them. An edit
- * script has no such ambiguity, and pages given the identical edit still yield
- * the identical script.
- */
-export function diffLines(before, after) {
-  let start = 0;
-  while (
-    start < before.length &&
-    start < after.length &&
-    before[start] === after[start]
-  ) {
-    start += 1;
-  }
-  let end = 0;
-  while (
-    end < before.length - start &&
-    end < after.length - start &&
-    before[before.length - 1 - end] === after[after.length - 1 - end]
-  ) {
-    end += 1;
-  }
-  const a = before.slice(start, before.length - end);
-  const b = after.slice(start, after.length - end);
-  if (a.length === 0 && b.length === 0) return [];
-  const n = a.length;
-  const m = b.length;
-  const max = Math.min(n + m, MAX_DIFF_LINES);
-  const offset = max + 1;
-  const v = new Int32Array(2 * max + 3);
-  const trace = [];
-  for (let d = 0; d <= max; d += 1) {
-    for (let k = -d; k <= d; k += 2) {
-      let x =
-        k === -d || (k !== d && v[offset + k - 1] < v[offset + k + 1])
-          ? v[offset + k + 1]
-          : v[offset + k - 1] + 1;
-      let y = x - k;
-      while (x < n && y < m && a[x] === b[y]) {
-        x += 1;
-        y += 1;
-      }
-      v[offset + k] = x;
-      if (x >= n && y >= m) {
-        trace.push(v.slice());
-        return backtrackEdits(a, b, trace, offset);
-      }
-    }
-    trace.push(v.slice());
-  }
-  return null;
-}
-
-function backtrackEdits(a, b, trace, offset) {
-  const ops = [];
-  let x = a.length;
-  let y = b.length;
-  for (let d = trace.length - 1; d > 0; d -= 1) {
-    const prev = trace[d - 1];
-    const k = x - y;
-    const prevK =
-      k === -d || (k !== d && prev[offset + k - 1] < prev[offset + k + 1])
-        ? k + 1
-        : k - 1;
-    const prevX = prev[offset + prevK];
-    const prevY = prevX - prevK;
-    while (x > prevX && y > prevY) {
-      x -= 1;
-      y -= 1;
-    }
-    if (x === prevX) ops.push({ sign: "+", line: b[prevY] });
-    else ops.push({ sign: "-", line: a[prevX] });
-    x = prevX;
-    y = prevY;
-  }
-  return ops.reverse();
-}
-
 /** The asset files whose bytes differ, by unhashed name. Empty unless "assets". */
 export function changedAssetNames(before, after) {
   const names = new Set([...before.assets.keys(), ...after.assets.keys()]);
@@ -614,45 +171,6 @@ export function sampleRoutes(routes, count = SAMPLE_PER_TEMPLATE) {
     picks.add(sorted[Math.round((i * (sorted.length - 1)) / (count - 1))]);
   }
   return [...picks];
-}
-
-/**
- * Pages to photograph. New and removed pages and the always pages are
- * photographed in full, as is a page whose markup edit is unlike its
- * template's others. Template pages that received the identical markup edit are
- * sampled, like those that differ only because a shared
- * stylesheet or script changed is photographed for static pages, but for a
- * template with many instances (cities, events) only a sample is, since they
- * share one layout and the same style change shows on all of them alike.
- */
-export function selectRoutesToShoot({
-  changes,
-  templateOf,
-  always,
-  signatures = new Map(),
-}) {
-  const chosen = new Set(always);
-  const assetOnlyByTemplate = new Map();
-  for (const [route, kind] of changes) {
-    if (kind === "same") continue;
-    const prefix = templateOf(route);
-    if ((kind === "assets" || kind === "html") && prefix) {
-      // WHY grouped by which files changed: pages that differ by the same
-      // stylesheet look alike, so a sample covers them. Pages that differ by
-      // different files (four event images replaced) each need their own photo.
-      const group = `${prefix}|${kind}|${signatures.get(route) ?? ""}`;
-      assetOnlyByTemplate.set(group, [
-        ...(assetOnlyByTemplate.get(group) ?? []),
-        route,
-      ]);
-    } else {
-      chosen.add(route);
-    }
-  }
-  for (const routes of assetOnlyByTemplate.values()) {
-    for (const route of sampleRoutes(routes)) chosen.add(route);
-  }
-  return [...chosen];
 }
 
 /** Where a reference found inside a stylesheet or script points, as a path under the build folder. */
@@ -753,178 +271,618 @@ async function fingerprintRoute(dir, route) {
     for (const ref of html.match(ASSET_REFERENCE) ?? []) {
       assets.set(ref, await readAssetDeep(dir, ref));
     }
-    return pageFingerprint(html, (ref) => assets.get(ref) ?? null);
+    const fingerprint = pageFingerprint(html, (ref) => assets.get(ref) ?? null);
+    return { html, fingerprint };
   }
   return null;
 }
 
-async function changedRoutes({ beforeDir, afterDir, routes, templateOf }) {
-  const changes = new Map();
-  const signatures = new Map();
-  for (const route of routes) {
-    const before = await fingerprintRoute(beforeDir, route);
-    const after = await fingerprintRoute(afterDir, route);
-    const kind = classifyPageChange(before, after);
-    changes.set(route, kind);
-    if (kind === "html") {
-      signatures.set(
-        route,
-        markupEditSignature(before.structure, after.structure, route),
-      );
-    } else if (kind === "assets") {
-      signatures.set(
-        route,
-        `${changedAssetNames(before, after).join(",")}|${after.shape}`,
-      );
+/** Inline <style> text: a style change there is in the page, not in an asset. */
+const inlineStyles = (html) =>
+  (html.match(/<style\b[\s\S]*?<\/style>/gi) ?? []).join("");
+
+/**
+ * Which pages need the pixel pass because a stylesheet, script, font or image
+ * they use changed: every one-off page, then 3 examples per template and shape.
+ * WHY this order: the list is capped, and each one-off page is the only page of
+ * its kind while a template has many.
+ */
+export function selectStylePages(styleChanged, templateOf) {
+  const single = [];
+  const groups = new Map();
+  for (const [route, { shape }] of styleChanged) {
+    const folder = templateOf(route);
+    if (!folder) {
+      single.push(route);
+      continue;
     }
+    const key = `${folder}|${shape}`;
+    groups.set(key, [...(groups.get(key) ?? []), route]);
   }
-  return selectRoutesToShoot({
-    changes,
-    templateOf,
-    always: ALWAYS_ROUTES,
-    signatures,
-  });
+  const first = (route) => (ALWAYS_FIRST.includes(route) ? 0 : 1);
+  single.sort((a, b) => first(a) - first(b) || a.localeCompare(b));
+  return [
+    ...single,
+    ...takeTurns([...groups.values()].map((r) => sampleRoutes(r))),
+  ];
 }
 
-async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
-  assertLocalUrl(beforeUrl);
-  assertLocalUrl(afterUrl);
-  // WHY every page of both builds, not a guess from which source files
-  // changed: the built output is the truth. A change to a data file, a
-  // dependency or a build config shows up here even when no import points at it.
+/**
+ * One entry per block and cause. Sightings share an entry when they are the same
+ * block and have a changed file in common, so two different replaced images in
+ * blocks of the same name stay two entries.
+ */
+export function groupStyleSightings(sightings) {
+  const groups = [];
+  for (const sighting of sightings) {
+    const matches = groups.filter(
+      (g) =>
+        g.key === sighting.key && sighting.causes.some((c) => g.causes.has(c)),
+    );
+    const [group = { key: sighting.key, causes: new Set(), items: [] }] =
+      matches;
+    if (matches.length === 0) groups.push(group);
+    for (const other of matches.slice(1)) {
+      other.causes.forEach((c) => group.causes.add(c));
+      group.items.push(...other.items);
+      groups.splice(groups.indexOf(other), 1);
+    }
+    sighting.causes.forEach((c) => group.causes.add(c));
+    group.items.push(sighting);
+  }
+  return groups.map((g) => g.items);
+}
+
+/** Read both builds and sort every page into new, removed or changed. */
+export async function compareBuilds(beforeDir, afterDir) {
+  const { JSDOM } = await import("jsdom");
+  const parse = (html) => new JSDOM(html).window.document;
   const candidates = [
     ...new Set([
       ...(await listRoutes(beforeDir)),
       ...(await listRoutes(afterDir)),
     ]),
-  ].filter((route) => !NOT_PHOTOGRAPHED.test(route));
-  const routes = await changedRoutes({
-    beforeDir,
-    afterDir,
-    routes: candidates,
-    templateOf: templateFinder(candidates),
-  });
+  ]
+    .filter((route) => !NOT_PHOTOGRAPHED.test(route))
+    .sort();
+  const templateOf = templateFinder(candidates);
+  const pages = new Map();
+  const styleChanged = new Map();
+  const added = [];
+  const removed = [];
+  const overlays = new Set();
+  let hidden = 0;
+  for (const route of candidates) {
+    const before = await fingerprintRoute(beforeDir, route);
+    const after = await fingerprintRoute(afterDir, route);
+    const kind = classifyPageChange(before?.fingerprint, after?.fingerprint);
+    if (kind === "new") added.push(route);
+    if (kind === "removed") removed.push(route);
+    if (kind !== "html" && kind !== "assets") continue;
+    const causes = changedAssetNames(before.fingerprint, after.fingerprint);
+    if (inlineStyles(before.html) !== inlineStyles(after.html)) {
+      causes.push("inline style");
+    }
+    let blocks = [];
+    if (kind === "html") {
+      const [x, y] = [before, after].map((side) =>
+        parse(normalizeWhitespace(side.html)),
+      );
+      blocks = pageChanges(x, y);
+      if (pageFrame(x) !== pageFrame(y)) causes.push("page wrapper or script");
+      const [old, now] = [overlayWords(x), overlayWords(y)];
+      for (const words of [
+        ...now.filter((w) => !old.includes(w)),
+        ...old.filter((w) => !now.includes(w)),
+      ]) {
+        overlays.add(words.slice(0, 80));
+      }
+    }
+    if (causes.length > 0) {
+      styleChanged.set(route, { causes, shape: after.fingerprint.shape });
+    }
+    if (blocks.length > 0) pages.set(route, blocks);
+    else if (kind === "html" && causes.length === 0) hidden += 1;
+  }
+  return {
+    checked: candidates.length,
+    templateOf,
+    pages,
+    styleChanged,
+    added,
+    removed,
+    hidden,
+    overlays: [...overlays].slice(0, 20),
+  };
+}
+
+/** One entry per template for new and removed pages. */
+export function pageEntries(routes, kind, templateOf) {
+  const groups = new Map();
+  for (const route of routes) {
+    const key = templateOf(route) ?? route;
+    groups.set(key, [...(groups.get(key) ?? []), route]);
+  }
+  return [...groups.values()].map((members) => ({
+    kind,
+    places: [members.length === 1 ? "Page" : "Pages"],
+    routes: [...members].sort(),
+    example: exampleRoute(members),
+    variants: 1,
+    ...describeWords([]),
+  }));
+}
+
+/** Run `work` over `items` a few at a time and stop at the first failure. */
+async function pool(items, work) {
+  let next = 0;
+  let failure = null;
+  const worker = async () => {
+    while (failure === null && next < items.length) {
+      const item = items[next++];
+      try {
+        await work(item);
+      } catch (error) {
+        failure ??= error;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+  if (failure !== null) throw failure;
+}
+
+/** First of each list, then second of each, and so on. */
+export function takeTurns(lists) {
+  const longest = Math.max(0, ...lists.map((list) => list.length));
+  return Array.from({ length: longest }, (_, i) =>
+    lists.flatMap((list) => (i < list.length ? [list[i]] : [])),
+  ).flat();
+}
+
+/** True when a block sits elsewhere sideways, or further from the one above. */
+function displaced(beforeBlocks, old, afterBlocks, now) {
+  const gap = (blocks, block) => {
+    const above = blocks[blocks.indexOf(block) - 1];
+    return block.rect.y - (above ? above.rect.y + above.rect.height : 0);
+  };
+  return (
+    Math.abs(old.rect.x - now.rect.x) > 2 ||
+    Math.abs(gap(beforeBlocks, old) - gap(afterBlocks, now)) > 2
+  );
+}
+
+const visible = (block) => block && block.rect.height > 0;
+
+const sameSize = (a, b) =>
+  Math.abs(a.width - b.width) <= 1 && Math.abs(a.height - b.height) <= 1;
+
+/**
+ * The first element inside a block that is styled differently, or null. Listed
+ * attribute edits are skipped. WHY computed styles and not pixels: the page
+ * background shows through sections, so content that only moved differs in
+ * pixels everywhere.
+ */
+export function restyledPart(old, now, listed = new Set()) {
+  if (listed.has(now)) return null;
+  if (old.style !== now.style && now.rect.height > 0) return now;
+  for (const match of alignLists(
+    old.children,
+    now.children,
+    (node) => `${node.tag}\u0001${node.text}`,
+    (node) => node.tag,
+  )) {
+    if (match.before === null || match.after === null) continue;
+    const part = restyledPart(
+      old.children[match.before],
+      now.children[match.after],
+      listed,
+    );
+    if (part) return part;
+  }
+  return null;
+}
+
+/**
+ * Block pairs on one rendered page that look different, whatever the markup.
+ * `markup` lists the blocks already reported for their words; in those, only
+ * pixels away from the edited elements are compared.
+ */
+async function restyledBlocks(canvas, before, after, markup) {
+  const [olds, news] = [before, after].map((s) => s.blocks.filter(visible));
+  const identity = (b) => b.key;
+  const exact = (b) => `${b.key}\u0001${b.text}`;
+  const pairs = [];
+  const single = [];
+  for (const match of alignLists(olds, news, exact, identity)) {
+    const old = match.before === null ? null : olds[match.before];
+    const block = match.after === null ? null : news[match.after];
+    const target = block ?? old;
+    const known = markup.find((m) => {
+      const ref = block ? m.after : m.before;
+      return ref?.key === target.key && ref.ordinal === target.ordinal;
+    });
+    if (!old || !block) {
+      // A block the markup added or removed is already listed.
+      if (!known) single.push({ block, old, row: 0 });
+      continue;
+    }
+    // WHY by styles: an added element shifts its neighbours and a listed edit
+    // may resize the block, but a restyle elsewhere in it must still show.
+    if (
+      known &&
+      (known.changes.some((c) => c.type !== "text" && c.type !== "attribute") ||
+        !sameSize(old.rect, block.rect))
+    ) {
+      const listed = new Set(
+        known.changes
+          .filter((c) => c.type === "attribute")
+          .map((c) => nodeAt(block, c.b)),
+      );
+      const part = restyledPart(old, block, listed);
+      if (part) {
+        single.push({ block, old, row: part.rect.y - block.rect.y });
+      }
+      continue;
+    }
+    // WHY fixed bars are ignored inside other blocks: the navigation floats
+    // over the first section, so its change would be reported twice.
+    const ignore = [
+      ...news.filter((b) => b.fixed && b !== block).map((b) => b.rect),
+      ...(known?.changes ?? []).map((c) => rectAt(block, c.b)),
+    ];
+    pairs.push({
+      block,
+      old,
+      known,
+      rects: { before: old.rect, after: block.rect, ignore },
+    });
+  }
+  const rows = await compareBlocks(
+    canvas,
+    before.png,
+    after.png,
+    pairs.map((p) => p.rects),
+  );
+  const differing = pairs
+    .map((pair, i) => {
+      const moved = !pair.known && displaced(olds, pair.old, news, pair.block);
+      return { ...pair, row: rows[i] ?? (moved ? 0 : null) };
+    })
+    .filter((pair) => pair.row !== null);
+  return [...differing, ...single];
+}
+
+/**
+ * Both sides of one change in one screen size, null when they look alike, or
+ * "unlocated" when the block is not on the rendered page.
+ */
+async function pictureChange(canvas, entry, before, after) {
+  const { block } = entry;
+  let old = findBlock(before.blocks, block.before);
+  let now = findBlock(after.blocks, block.after);
+  if (!old && !now) return "unlocated";
+  [old, now] = [old, now].map((b) => (visible(b) ? b : null));
+  if (!old && !now) return null;
+  let row = null;
+  const moved = block.changes.some((c) => c.type === "moved");
+  if (old && now && !moved) {
+    // WHY words are compared exactly: the markup already proves they changed,
+    // and one changed digit is too few pixels for the noise threshold.
+    const exact = block.changes.some((c) => c.type !== "attribute");
+    [row] = await compareBlocks(canvas, before.png, after.png, [
+      { before: old.rect, after: now.rect, ignore: [], exact },
+    ]);
+    if (row === null && !displaced(before.blocks, old, after.blocks, now)) {
+      return null;
+    }
+  }
+  const side = (shot, found, key, label, absent) => {
+    if (!found) return { png: null, from: 0, to: 0, outlines: [], label };
+    // WHY `absent`: an element added by this change has no place in the old
+    // page, so its path points at a neighbour that must not be outlined.
+    const located = block.changes.filter(isPainted).map((change) => ({
+      rect: rectAt(found, change[key]),
+      outline: change[key].length > 0 && change.type !== absent,
+      whole: change.type === "added" || change.type === "removed",
+    }));
+    const shown = located.filter((l) => l.rect.height > 0);
+    const crop = (rects) =>
+      cropRegion(found.rect, rects, Number.MAX_SAFE_INTEGER);
+    // WHY the differing row is only a fallback: it may be the block's top (a
+    // height change) while the changed element is far below it.
+    const extent = (list) => [
+      Math.min(...list.map((l) => l.rect.y)),
+      Math.max(...list.map((l) => l.rect.y + l.rect.height)),
+    ];
+    const [top, bottom] = shown.length > 0 ? extent(shown) : [Infinity, 0];
+    const whole = shown.filter((l) => l.whole);
+    const focus = bottom - top > MAX_HEIGHT && whole.length > 0 ? whole : shown;
+    const rects = focus.map((l) => l.rect);
+    if (rects.length === 0 && row !== null) {
+      rects.push({ y: found.rect.y + row, height: 1 });
+    }
+    return {
+      png: shot.png,
+      label,
+      outlines: shown.filter((l) => l.outline).map((l) => l.rect),
+      ...crop(rects),
+      top,
+      bottom,
+    };
+  };
+  const sides = [
+    side(before, old, "a", "BEFORE", "added"),
+    side(after, now, "b", "AFTER", "removed"),
+  ];
+  // WHY one height: a short side next to a tall one reads as missing content.
+  const height = Math.max(...sides.map((s) => s.to - s.from));
+  for (const s of sides) {
+    if (s.png) s.to = s.from + height;
+  }
+  return sides;
+}
+
+async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
+  assertLocalUrl(beforeUrl);
+  assertLocalUrl(afterUrl);
+  const found = await compareBuilds(beforeDir, afterDir);
+  const { templateOf } = found;
+  const markup = foldSameWords(groupChanges(found.pages, templateOf));
+  const whole = [
+    ...pageEntries(found.added, "new", templateOf),
+    ...pageEntries(found.removed, "removed", templateOf),
+  ];
+  const selected = selectStylePages(found.styleChanged, templateOf);
+  const stylePages = selected.slice(0, MAX_STYLE_PAGES);
   process.stdout.write(
-    `${routes.length} of ${candidates.length} pages changed between the two builds\n`,
+    `${found.checked} pages compared: ${markup.length} markup changes, ${whole.length} new or removed, ${stylePages.length} to check for style\n`,
   );
   // WHY dynamic import: unit tests import this file for the pure helpers and
   // must not need a Playwright browser installed.
   const { chromium } = await import("@playwright/test");
   await mkdir(outDir, { recursive: true });
   const browser = await chromium.launch();
-  const results = [];
   try {
-    // A blank page is only used as a canvas to compare and crop PNGs, so no
-    // image library is added to the project.
-    // WHY a worker pool: pages and screen sizes are independent, so only the
-    // waiting overlaps; every selected page is still captured.
-    // Each worker owns a canvas page because compare and crop share page state.
-    const tasks = VIEWPORTS.flatMap((viewport) =>
-      routes.map((route) => ({ viewport, route })),
+    const canvas = await (await browser.newContext()).newPage();
+    const urls = { before: beforeUrl, after: afterUrl };
+    const shots = new Map();
+    const shot = (side, viewport, route) => {
+      const key = `${side} ${viewport.name} ${route}`;
+      if (!shots.has(key)) {
+        shots.set(key, capture(browser, viewport, urls[side], route));
+      }
+      return shots.get(key);
+    };
+
+    // Style pass: a stylesheet can change blocks whose markup did not.
+    const sightings = [];
+    for (const viewport of VIEWPORTS) {
+      await pool(stylePages, async (route) => {
+        await shot("before", viewport, route);
+        await shot("after", viewport, route);
+      });
+      for (const route of stylePages) {
+        const before = await shot("before", viewport, route);
+        const after = await shot("after", viewport, route);
+        for (const { block, old, row } of await restyledBlocks(
+          canvas,
+          before,
+          after,
+          found.pages.get(route) ?? [],
+        )) {
+          const target = block ?? old;
+          sightings.push({
+            key: `${target.key}#${target.ordinal}`,
+            causes: found.styleChanged.get(route).causes,
+            label: target.label,
+            route,
+            viewport: viewport.name,
+            before,
+            after,
+            old,
+            block,
+            row,
+          });
+        }
+      }
+    }
+    const style = groupStyleSightings(sightings)
+      .map((items) => {
+        const [{ route, label }] = items;
+        const side = (data, found, row, name) => {
+          if (!found) {
+            return { png: null, from: 0, to: 0, outlines: [], label: name };
+          }
+          const at = { ...found.rect, y: found.rect.y + row, height: 600 };
+          return {
+            png: data.png,
+            label: name,
+            outlines: [],
+            ...cropRegion(found.rect, [at], Number.MAX_SAFE_INTEGER),
+          };
+        };
+        const sides = {};
+        for (const item of items.filter((i) => i.route === route)) {
+          sides[item.viewport] ??= [
+            side(item.before, item.old, item.row, "BEFORE"),
+            side(item.after, item.block, item.row, "AFTER"),
+          ];
+        }
+        return {
+          kind: "style",
+          places: [label],
+          routes: [...new Set(items.map((i) => i.route))].sort(),
+          example: route,
+          variants: 1,
+          sides,
+          ...describeWords([]),
+        };
+      })
+      .sort((a, b) => b.routes.length - a.routes.length);
+
+    // WHY taken in turns: with many text changes, a style change or a new page
+    // must still get one of the limited places.
+    const candidates = takeTurns([markup, style, whole]);
+    const entries = [];
+    const unseen = [];
+    const unlocated = [];
+    const trackingOnly = new Set();
+    let examined = 0;
+    for (const entry of candidates) {
+      if (entries.length >= MAX_ENTRIES || examined >= MAX_CANDIDATES) break;
+      examined += 1;
+      let sides = entry.sides ?? {};
+      let example = entry.example;
+      let missing = 0;
+      // WHY other pages are tried: CSS may hide the block on the example page
+      // while the same change is in plain view on the next one.
+      const tries =
+        entry.kind === "markup"
+          ? [...new Set([entry.example, ...entry.blocks.keys()])].slice(0, 3)
+          : [entry.example];
+      for (const route of tries) {
+        for (const viewport of VIEWPORTS) {
+          if (entry.kind === "markup") {
+            const before = await shot("before", viewport, route);
+            const after = await shot("after", viewport, route);
+            const result = await pictureChange(
+              canvas,
+              { block: entry.blocks.get(route) },
+              before,
+              after,
+            );
+            if (result === "unlocated") missing += 1;
+            else if (result) sides[viewport.name] = result;
+          } else if (entry.kind !== "style") {
+            const key = entry.kind === "new" ? "after" : "before";
+            const data = await shot(key, viewport, route);
+            sides[viewport.name] = [
+              {
+                png: data.png,
+                label: entry.kind === "new" ? "NEW" : "REMOVED",
+                outlines: [],
+                from: 0,
+                to: 900,
+              },
+            ];
+          }
+        }
+        example = route;
+        if (Object.keys(sides).length > 0) break;
+      }
+      if (entry.kind === "markup" && example !== entry.example) {
+        Object.assign(entry, describeWords(entry.blocks.get(example).changes));
+      }
+      const cut = Object.values(sides)
+        .flat()
+        .some((side) => side.top < side.from || side.bottom > side.to);
+      const dataOnly = entry.block?.changes.every(
+        (c) => c.type === "attribute" && c.name.startsWith("data-"),
+      );
+      if (Object.keys(sides).length > 0) {
+        entries.push({ ...entry, example, sides, cut });
+      }
+      // Tracking attributes paint nothing, so they are not worth a name.
+      else if (dataOnly) entry.routes.forEach((r) => trackingOnly.add(r));
+      // WHY a spacing edit that the exact pixel compare found invisible is
+      // dropped: it is source formatting, not something to go and check.
+      else if (entry.note !== "spacing changed" || missing > 0) {
+        const name = entry.note
+          ? `${entry.places[0]} (${entry.note})`
+          : entry.places[0];
+        (missing > 0 ? unlocated : unseen).push(name);
+      }
+    }
+
+    // A page that also has a pictured change is not "only tracking data".
+    for (const e of entries) e.routes.forEach((r) => trackingOnly.delete(r));
+
+    // Every entry gets its phone picture first; desktop pictures fill the rest.
+    const budget = [
+      ...entries.map((e, i) => [e, i, e.sides.phone ? "phone" : "desktop"]),
+      ...entries.flatMap((e, i) =>
+        e.sides.phone && e.sides.desktop ? [[e, i, "desktop"]] : [],
+      ),
+    ].slice(0, MAX_IMAGES);
+    const images = entries.map(() => ({}));
+    for (const [entry, i, viewport] of budget) {
+      const file = `${i + 1}-${viewport}.png`;
+      const png = await compose(canvas, {
+        sides: entry.sides[viewport],
+        stacked: viewport === "desktop",
+      });
+      await writeFile(path.join(outDir, file), Buffer.from(png, "base64"));
+      images[i][viewport] = file;
+    }
+
+    const report = {
+      version: REPORT_VERSION,
+      checked: found.checked,
+      hidden: found.hidden + trackingOnly.size,
+      styleChecked: stylePages.length,
+      styleTotal: found.styleChanged.size,
+      more: candidates.length - examined,
+      unseen: unseen.slice(0, 200),
+      unlocated: unlocated.slice(0, 200),
+      overlays: found.overlays,
+      entries: entries.map((e, i) => ({
+        kind: e.kind,
+        places: e.places.slice(0, 20),
+        pages: e.routes.length,
+        example: encodeURI(e.example),
+        variants: e.variants,
+        added: e.added,
+        removed: e.removed,
+        note: e.note,
+        cut: Boolean(e.cut),
+        images: images[i],
+      })),
+    };
+    await writeFile(path.join(outDir, "results.json"), JSON.stringify(report));
+    await writeFile(
+      path.join(outDir, "full-report.md"),
+      fullReport(
+        entries,
+        candidates.filter((c) => !entries.some((e) => e.routes === c.routes)),
+        selected.slice(MAX_STYLE_PAGES),
+      ),
     );
-    const slots = new Array(tasks.length);
-    let next = 0;
-    let failure = null;
-    const worker = async () => {
-      const canvasPage = await (await browser.newContext()).newPage();
-      while (failure === null && next < tasks.length) {
-        const index = next++;
-        const { viewport, route } = tasks[index];
-        try {
-          slots[index] = await shootOne(canvasPage, viewport, route);
-        } catch (error) {
-          failure ??= error;
-        }
-      }
-    };
-    const shootOne = async (canvasPage, viewport, route) => {
-      const afterShot = await capture(browser, viewport, afterUrl, route);
-      const beforeShot = await capture(browser, viewport, beforeUrl, route);
-      // A page that exists on only one side is a new or removed page. Record
-      // it and keep going so the other routes still publish.
-      const lone = afterShot.missing
-        ? beforeShot
-        : beforeShot.missing
-          ? afterShot
-          : null;
-      // WHY throw: a page this PR changed that answers 404 on both sides is
-      // a broken page or a wrong route mapping, and skipping it would hide that.
-      if (afterShot.missing && beforeShot.missing) {
-        throw new Error(
-          `${route} answered 404 on the preview and on the live site`,
-        );
-      }
-      if (lone) {
-        const state = beforeShot.missing ? "new" : "removed";
-        const side = state === "new" ? "after" : "before";
-        await writeFile(
-          path.join(outDir, shotFileName(route, viewport.name, state, side)),
-          Buffer.from(lone.png, "base64"),
-        );
-        return { route, viewport: viewport.name, state, bands: [] };
-      }
-      const before = beforeShot.png;
-      const after = afterShot.png;
-      const rows = await compareInBrowser(canvasPage, before, after);
-      const { bands } = findChangedBands(rows);
-      for (const [i, band] of bands.entries()) {
-        for (const [side, data] of [
-          ["before", before],
-          ["after", after],
-        ]) {
-          const png = await cropInBrowser(
-            canvasPage,
-            data,
-            band.top,
-            band.bottom,
-          );
-          await writeFile(
-            path.join(outDir, shotFileName(route, viewport.name, i + 1, side)),
-            Buffer.from(png, "base64"),
-          );
-        }
-      }
-      return {
-        route,
-        viewport: viewport.name,
-        state: "changed",
-        bands,
-      };
-    };
-    await Promise.all(Array.from({ length: CONCURRENCY }, worker));
-    if (failure !== null) throw failure;
-    results.push(...slots);
   } finally {
     await browser.close();
   }
-  await writeFile(path.join(outDir, "results.json"), JSON.stringify(results));
 }
 
-async function updatePrBody({ repo, pr, token, block }) {
-  const url = `https://api.github.com/repos/${repo}/pulls/${pr}`;
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
-  };
-  const current = await fetch(url, { headers });
-  if (!current.ok) throw new Error(`Read PR failed: ${current.status}`);
-  const { body } = await current.json();
-  const next = replaceEvidenceBlock(body, block);
-  // WHY: GitHub rejects PR descriptions over 65536 characters. Failing loudly
-  // beats silently dropping changed areas, which is the bug this tool exists
-  // to prevent.
-  if (next.length > 65536) {
-    throw new Error(
-      `Evidence block makes the PR description ${next.length} characters; GitHub allows 65536. Too many changed areas to list.`,
-    );
-  }
-  const update = await fetch(url, {
-    method: "PATCH",
-    headers,
-    body: JSON.stringify({ body: next }),
-  });
-  if (!update.ok) throw new Error(`Update PR failed: ${update.status}`);
+/** Every change with every page it is on, for the download. */
+export function fullReport(entries, others = [], skipped = []) {
+  const section = (title, e) =>
+    [
+      `## ${title} ${e.places.join(", ")} (${e.routes.length} pages)`,
+      e.added && `Added: ${e.added}`,
+      e.removed && `Removed: ${e.removed}`,
+      e.note && `Note: ${e.note}`,
+      ...e.routes.map((route) => {
+        const own = e.variants > 1 && e.blocks?.get(route);
+        if (!own) return `- ${route}`;
+        const { added, removed, note } = describeWords(own.changes);
+        const words = [
+          added && `added ${added}`,
+          removed && `removed ${removed}`,
+          note,
+        ].filter(Boolean);
+        return `- ${route}: ${words.join("; ")}`;
+      }),
+    ]
+      .filter(Boolean)
+      .join("\n");
+  return [
+    ...entries.map((e, i) => section(`${i + 1}.`, e)),
+    ...others.map((e) => section("Not in the description:", e)),
+    ...(skipped.length > 0
+      ? [
+          `## Pages with style changes cut by the page limit\n${skipped.map((r) => `- ${r}`).join("\n")}`,
+        ]
+      : []),
+  ].join("\n\n");
 }
 
 function requireEnv(name) {
@@ -944,19 +902,33 @@ async function main(command) {
     });
     return;
   }
+  if (command === "validate") {
+    // Prints the only files the publish job may copy.
+    const outDir = requireEnv("OUT_DIR");
+    const report = await validateReport(
+      JSON.parse(await readFile(path.join(outDir, "results.json"), "utf8")),
+      outDir,
+    );
+    for (const entry of report.entries) {
+      for (const file of Object.values(entry.images)) {
+        process.stdout.write(`${file}\n`);
+      }
+    }
+    return;
+  }
   if (command === "body") {
     const repo = requireEnv("REPO");
     const sha = requireEnv("SHA");
+    const outDir = requireEnv("OUT_DIR");
+    const report = await validateReport(
+      JSON.parse(await readFile(path.join(outDir, "results.json"), "utf8")),
+      outDir,
+    );
     const block = buildEvidenceBlock({
+      report,
       previewUrl: process.env.PREVIEW_URL || null,
-      baseSha: requireEnv("BASE_SHA"),
+      runUrl: requireEnv("RUN_URL"),
       imageBase: `https://raw.githubusercontent.com/${repo}/pr-screenshots/pr-${requireEnv("PR_NUMBER")}/${sha.slice(0, 7)}`,
-      results: JSON.parse(
-        await readFile(
-          path.join(requireEnv("OUT_DIR"), "results.json"),
-          "utf8",
-        ),
-      ),
       sha,
     });
     await updatePrBody({

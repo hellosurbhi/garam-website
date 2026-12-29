@@ -53,7 +53,7 @@ export async function capture(browser, viewport, url, route, options = {}) {
 // Properties that paint. Computed sizes and side margins follow the content, so
 // only the declared limits are compared.
 export const STYLE_PROPERTIES =
-  "color background-color background-image font-family font-size font-weight font-style line-height letter-spacing text-transform text-decoration text-align border-top border-right border-bottom border-left border-radius box-shadow opacity visibility display padding margin-top margin-bottom transform filter object-fit object-position row-gap column-gap flex-direction flex-wrap justify-content align-items position max-width min-height aspect-ratio background-position background-size background-repeat".split(
+  "color background-color background-image font-family font-size font-weight font-style line-height letter-spacing text-transform text-decoration text-align border-top border-right border-bottom border-left border-radius box-shadow opacity visibility display padding margin-top margin-bottom order z-index text-shadow outline-style outline-width outline-color clip-path transform filter object-fit object-position row-gap column-gap flex-direction flex-wrap justify-content align-items position max-width min-height aspect-ratio background-position background-size background-repeat".split(
     " ",
   );
 
@@ -65,7 +65,16 @@ export const STYLE_PROPERTIES =
  */
 export function stampExtras(skip) {
   // Wrappers a browser adds by itself, so they are never in the source tags.
-  const implied = /^(HTML|HEAD|BODY|TBODY|COLGROUP|TR|P)$/;
+  const implied = /^(HTML|HEAD|BODY|TBODY|COLGROUP)$/;
+  // WHY a test for these two: a script can write them too. The browser's own
+  // paragraph (from a stray </p>) is empty, and its own row holds source cells.
+  const repaired = (el) => {
+    if (el.tagName === "P") return !el.hasChildNodes();
+    if (el.tagName === "TR") {
+      return Boolean(el.firstElementChild?.hasAttribute("data-pr-src"));
+    }
+    return implied.test(el.tagName);
+  };
   const seen = new WeakSet();
   let parsed = false;
   const stamp = (records) => {
@@ -81,7 +90,7 @@ export function stampExtras(skip) {
           const unsourced =
             document.documentElement.hasAttribute("data-pr-src") &&
             !el.hasAttribute("data-pr-src") &&
-            !implied.test(el.tagName);
+            !repaired(el);
           const added = parsed || unsourced;
           if (added) el.setAttribute("data-pr-added", "");
           if (added || el.matches(skip)) el.setAttribute("data-pr-extra", "");
@@ -108,11 +117,19 @@ const SOURCE_TAG =
 
 /** Mark every element written in the page source, so stampExtras can tell. */
 export function stampSource(html) {
+  // Answers are numbered as written: a script may reorder them before openAnswers.
+  let answers = 0;
   const marked = html.replace(
     SOURCE_TAG,
     (all, raw, rawRest, body, tag, rest) => {
       if (raw) return `<${raw} data-pr-src=""${rawRest}>${body}`;
-      if (tag) return `<${tag} data-pr-src=""${rest}>`;
+      if (tag) {
+        const number =
+          tag.toLowerCase() === "details"
+            ? ` data-pr-answer="${(answers += 1)}"`
+            : "";
+        return `<${tag} data-pr-src=""${number}${rest}>`;
+      }
       return all;
     },
   );
@@ -136,14 +153,17 @@ export function openAnswers(keep = []) {
   );
   // WHY by position among the page's own answers: the question may be reworded
   // by the same change, or missing.
-  const own = [...document.querySelectorAll("main details")].filter(
-    (details) => !details.hasAttribute("data-pr-added"),
-  );
+  const written = (details) => Number(details.getAttribute("data-pr-answer"));
+  const own = [...document.querySelectorAll("main details")]
+    .filter((details) => !details.hasAttribute("data-pr-added"))
+    .sort((a, b) => written(a) - written(b));
   for (const details of document.querySelectorAll("main details")) {
     details.removeAttribute("name");
     // WHY some are left alone: where the change is which answer starts open,
     // that one keeps its own state and every other answer still opens.
-    if (!keep.includes(own.indexOf(details))) details.open = true;
+    const at = own.indexOf(details);
+    // -1 is a script's own answer, or a kept one outside <main>.
+    if (at < 0 || !keep.includes(at)) details.open = true;
   }
 }
 
@@ -195,9 +215,18 @@ async function measureBlocks(page) {
       return found.map(({ key, ordinal, label, element }) => {
         // Addresses lose the build's port and file hash, which always differ.
         const styleOf = (el) => {
-          const computed = getComputedStyle(el);
-          return ${JSON.stringify(STYLE_PROPERTIES)}
-            .map((name) => computed.getPropertyValue(name))
+          const values = (computed) =>
+            ${JSON.stringify(STYLE_PROPERTIES)}
+              .map((name) => computed.getPropertyValue(name));
+          // A ::before or ::after paints too, and only when it has content.
+          const pseudo = ["::before", "::after"].flatMap((which) => {
+            const computed = getComputedStyle(el, which);
+            const content = computed.content;
+            return content === "none" || content === "normal"
+              ? []
+              : [which, content, ...values(computed)];
+          });
+          return [...values(getComputedStyle(el)), ...pseudo]
             .join("|")
             .split(location.origin).join("")
             .replace(/\\.[A-Za-z0-9_-]{8}\\.(?=[a-z0-9]+["')])/g, ".");
@@ -439,15 +468,37 @@ export function differingPixels(left, rights, width, height, covered, size) {
     const i = (row * width + col) * 4;
     return gap(left, i, right, i) > 24 && !covered(row, col);
   };
-  // WHY both ways and never outside the block: a shift slid a 1px border out of
-  // view. A rim pixel matches if the other side has it within one row.
-  const lost = (a, b, row, col) =>
-    [row - 1, row, row + 1]
-      .filter((other) => other >= 0 && other < height)
-      .every(
-        (other) =>
-          gap(a, (row * width + col) * 4, b, (other * width + col) * 4) > 24,
-      );
+  // WHY one shift for the rim, chosen on the rows inside it: letting each rim
+  // pixel find its own neighbour hid a 1px border that became 2px. Never read
+  // outside the block, where a shift slid a thin border out of view.
+  const clamp = (row) => Math.max(0, Math.min(height - 1, row));
+  const rimShift = (from, to) => {
+    let chosen = 0;
+    let fewest = Infinity;
+    // rights[] is read at these shifts, in this order.
+    [0, -1, 1].slice(0, rights.length).forEach((shift, i) => {
+      let count = 0;
+      for (let row = from; row < to; row += 1) {
+        for (let col = 0; col < width; col += 1) {
+          if (differs(rights[i], row, col)) count += 1;
+        }
+      }
+      if (count < fewest) [chosen, fewest] = [shift, count];
+    });
+    return chosen;
+  };
+  const shifts = [
+    rimShift(2, Math.min(height - 2, 2 + strip)),
+    rimShift(Math.max(2, height - 2 - strip), height - 2),
+  ];
+  const lost = (row, col) => {
+    const shift = shifts[row < 2 ? 0 : 1];
+    const at = (r) => (r * width + col) * 4;
+    return (
+      gap(left, at(row), rights[0], at(clamp(row + shift))) > 24 ||
+      gap(rights[0], at(row), left, at(clamp(row - shift))) > 24
+    );
+  };
   let differing = 0;
   let densest = 0;
   let first = null;
@@ -468,12 +519,7 @@ export function differingPixels(left, rights, width, height, covered, size) {
     widestRow = Math.max(widestRow, inRow);
   };
   for (const row of rim) {
-    count(
-      row,
-      (col) =>
-        !covered(row, col) &&
-        (lost(left, rights[0], row, col) || lost(rights[0], left, row, col)),
-    );
+    count(row, (col) => !covered(row, col) && lost(row, col));
   }
   for (let start = 2; start < height - 2; start += strip) {
     const end = Math.min(start + strip, height - 2);

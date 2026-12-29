@@ -1,6 +1,7 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { JSDOM } from "jsdom";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import {
   changedAssetNames,
@@ -18,7 +19,9 @@ import {
   restyledPart,
   restyledParts,
   absoluteReferences,
-  changedSpan,
+  spacingEdit,
+  withoutNoscript,
+  paintedRects,
   editedParts,
   sameTree,
   fullReport,
@@ -34,7 +37,7 @@ import {
   groupChanges,
   overlayWords,
   pageChanges,
-  pageFrame,
+  frameParts,
 } from "./pr-evidence/changes.mjs";
 import {
   assertLocalUrl,
@@ -624,9 +627,11 @@ describe("differences a reviewer found being lost", () => {
 
   it("notices a restyled wrapper and a changed inline script, not data", () => {
     const frame = (mainClass, script, data) =>
-      pageFrame(
-        doc(
-          `<body><main class="${mainClass}"><section>a</section><section>b</section></main><script>${script}</script><script type="application/ld+json">${data}</script></body>`,
+      JSON.stringify(
+        frameParts(
+          doc(
+            `<body><main class="${mainClass}"><section>a</section><section>b</section></main><script>${script}</script><script type="application/ld+json">${data}</script></body>`,
+          ),
         ),
       );
     const base = frame("x", "f()", "{}");
@@ -1427,9 +1432,6 @@ describe("eighth review round", () => {
     expect(editedParts(["a", "b"], ["b", "a"])).not.toEqual(
       editedParts(["c", "d"], ["d", "c"]),
     );
-    expect(changedSpan("<p>one</p><p>x</p>", "<p>one</p> <p>x</p>", 3)).toEqual(
-      ["/p><p>", "/p> <p>"],
-    );
   });
 
   it("tries every repeated section on a page until one can be pictured", () => {
@@ -1508,5 +1510,156 @@ describe("eighth review round", () => {
     );
     expect(body).toContain("old");
     expect(body).toContain("new");
+  });
+});
+
+describe("ninth review round", () => {
+  const doc = (html) => new JSDOM(html).window.document;
+
+  it("resolves unquoted and mixed lists of addresses, not prose", () => {
+    const out = absoluteReferences(
+      '<img src=photo.svg srcset="/small.svg 100w,large.svg 200w"><object data="d.pdf"></object><p>Hi, there.json</p>',
+      "/cities/boston",
+    );
+    expect(out).toContain("src=/cities/photo.svg");
+    expect(out).toContain("/small.svg 100w,/cities/large.svg 200w");
+    expect(out).toContain('data="/cities/d.pdf"');
+    expect(out).toContain("Hi, there.json");
+  });
+
+  it("follows relative imports between scripts", async () => {
+    const page = '<html><body><script src="/a.js"></script></body></html>';
+    const [before, after] = [await tempDir(), await tempDir()];
+    for (const [dir, word] of [
+      [before, "1"],
+      [after, "2"],
+    ]) {
+      await writeFile(path.join(dir, "index.html"), page);
+      await writeFile(path.join(dir, "a.js"), 'import "./b.js";');
+      await writeFile(path.join(dir, "b.js"), word);
+    }
+    const found = await compareBuilds(before, after);
+    expect(found.styleChanged.has("/")).toBe(true);
+  });
+
+  it("tells a move one way from the move back", () => {
+    expect(editedParts(["a", "b", "c"], ["b", "c", "a"])).not.toEqual(
+      editedParts(["b", "c", "a"], ["a", "b", "c"]),
+    );
+    expect(editedParts(["x", "a"], ["x", "b"])).toEqual(
+      editedParts(["y", "a"], ["y", "b"]),
+    );
+  });
+
+  it("gives one spacing edit the same cause whatever the words", () => {
+    const page = (words, gap) => `<div><p>${words}</p>${gap}<p>end</p></div>`;
+    expect(spacingEdit(page("one", ""), page("one", " "))).toEqual(
+      spacingEdit(page("two", ""), page("two", " ")),
+    );
+  });
+
+  it("keeps noscript shaped text inside a text box", () => {
+    const box = "<textarea><noscript>x</noscript></textarea>";
+    expect(withoutNoscript(`${box}<noscript><img></noscript>`)).toBe(box);
+  });
+
+  it("sees a child that moved inside an unchanged block", () => {
+    const at = (x) => ({
+      tag: "DIV",
+      text: "a",
+      style: "s",
+      rect: { x: 0, y: 0, width: 100, height: 50 },
+      children: [
+        {
+          tag: "P",
+          text: "a",
+          style: "s",
+          rect: { x, y: 0, width: 10, height: 10 },
+          children: [],
+        },
+      ],
+    });
+    expect(sameTree(at(0), at(0))).toBe(true);
+    expect(sameTree(at(0), at(20))).toBe(false);
+  });
+
+  it("keeps the same new words in another colour apart", () => {
+    const fold = (color) =>
+      describeWords([
+        { type: "text", before: "a", after: "b" },
+        { type: "attribute", name: "style", before: "", after: color },
+      ]).fold;
+    expect(fold("color:red")).not.toBe(fold("color:blue"));
+  });
+
+  it("keeps a lone section whole when a second one is added", () => {
+    const keys = (body) =>
+      describeBlocks(doc(body), "script").map((b) => b.key);
+    const first = '<section class="a"><h2>t</h2><p>x</p></section>';
+    expect(keys(`<main>${first}</main>`)).toEqual(["section.a"]);
+    expect(keys(`<main>${first}<section class="b">y</section></main>`)).toEqual(
+      ["section.a", "section.b"],
+    );
+  });
+
+  it.each(["<search>", "<iframe>", "<col>", "<pre>\n</style>\n<div>"])(
+    "ignores markers quoted after %s",
+    (open) => {
+      const example = `${open}\n${BLOCK_START}\nold\n${BLOCK_END}`;
+      const block = `${BLOCK_START}\nnew\n${BLOCK_END}`;
+      const once = replaceEvidenceBlock(example, block);
+      expect(replaceEvidenceBlock(once, block)).toBe(once);
+      expect(once).toContain("old");
+    },
+  );
+
+  it("finds its block after a lone tag that continues a paragraph", () => {
+    const block = `${BLOCK_START}\nnew\n${BLOCK_END}`;
+    const once = replaceEvidenceBlock(`text\n<span>\n${block}`, block);
+    expect(once).toBe(`text\n<span>\n${block}`);
+  });
+
+  it("sees a border at the edge grow thicker", () => {
+    const [width, height] = [30, 20];
+    const image = (rows) => {
+      const data = new Uint8Array(width * height * 4).fill(255);
+      for (const row of rows) {
+        data.fill(0, row * width * 4, (row + 1) * width * 4);
+      }
+      return data;
+    };
+    const after = (rows) =>
+      [0, -1, 1].map((dy) => image(rows.map((r) => r - dy)));
+    for (const [was, is] of [
+      [[0], [0, 1]],
+      [[19], [18, 19]],
+    ]) {
+      const { differing } = differingPixels(
+        image(was),
+        after(is),
+        width,
+        height,
+        () => false,
+        { strip: 4, context: 2 },
+      );
+      expect(differing).toBe(width);
+    }
+  });
+
+  it("opens a script's own answer and numbers the written ones", () => {
+    expect(stampSource("<details><details>")).toMatch(
+      /data-pr-answer="1".*data-pr-answer="2"/,
+    );
+    document.body.innerHTML =
+      '<main><details data-pr-answer="2" id="b"></details><details data-pr-answer="1" id="a"></details><details data-pr-added id="s"></details></main>';
+    openAnswers([0, -1]);
+    const open = [...document.querySelectorAll("details")].map((d) => d.open);
+    expect(open).toEqual([true, false, true]);
+  });
+
+  it("frames nothing for an element with no size", () => {
+    const rect = { x: 0, y: 5, width: 9, height: 9 };
+    const none = { x: 0, y: 0, width: 0, height: 0 };
+    expect(paintedRects([{ rect }, { rect: none }])).toEqual([rect]);
   });
 });

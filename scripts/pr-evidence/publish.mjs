@@ -241,24 +241,28 @@ export function buildFailureBlock({ runUrl, sha }) {
 
 const BLANK_LINE = "blank line";
 const HTML_BLOCK_TAGS =
-  "address|article|aside|blockquote|body|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|head|header|hr|html|legend|li|link|main|menu|nav|ol|optgroup|option|p|param|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul";
+  "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul";
 const BLOCK_TAG_LINE = new RegExp(
   `^ {0,3}</?(?:${HTML_BLOCK_TAGS})(?=[\\s/>]|$)`,
   "i",
 );
 
+// Any of these closes a block that any of them opened.
+const RAW_END = /<\/(?:pre|script|style|textarea)>/;
+
 /** What ends the Markdown HTML block a line opens, or null. */
-function htmlBlockEnd(line) {
-  const raw = line.match(
-    /^ {0,3}<(pre|script|style|textarea)(?=[\s>]|$)/i,
-  )?.[1];
-  if (raw) return `</${raw.toLowerCase()}>`;
+function htmlBlockEnd(line, inParagraph) {
+  if (/^ {0,3}<(?:pre|script|style|textarea)(?=[\s>]|$)/i.test(line)) {
+    return RAW_END;
+  }
   if (/^ {0,3}<!--/.test(line)) return "-->";
   if (/^ {0,3}<\?/.test(line)) return "?>";
   if (/^ {0,3}<!\[CDATA\[/.test(line)) return "]]>";
   if (/^ {0,3}<![a-z]/i.test(line)) return ">";
   const alone = /^ {0,3}<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>\s*$/i;
-  return BLOCK_TAG_LINE.test(line) || alone.test(line) ? BLANK_LINE : null;
+  if (BLOCK_TAG_LINE.test(line)) return BLANK_LINE;
+  // WHY not in a paragraph: a lone inline tag there only continues the text.
+  return !inParagraph && alone.test(line) ? BLANK_LINE : null;
 }
 
 /**
@@ -272,14 +276,21 @@ function ownBlock(text) {
   let start = null;
   let found = null;
   let offset = 0;
+  let paragraph = false;
+  const ends = (bare, end) =>
+    end === RAW_END
+      ? end.test(bare.toLowerCase())
+      : bare.toLowerCase().includes(end);
   for (const line of text.split("\n")) {
     const bare = line.trimEnd();
+    const inParagraph = paragraph;
+    paragraph = false;
     // A backtick run followed by another backtick is inline code, not a fence.
     const mark = bare.match(/^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/)?.[1];
     if (html === BLANK_LINE) {
       if (bare === "") html = null;
     } else if (html) {
-      if (bare.toLowerCase().includes(html)) html = null;
+      if (ends(bare, html)) html = null;
     } else if (fence) {
       if (mark?.startsWith(fence) && bare.trim() === mark) fence = null;
     } else if (mark) [fence, opened] = [mark, offset];
@@ -288,11 +299,14 @@ function ownBlock(text) {
       found = { from: start, to: offset + bare.length };
       start = null;
     } else {
-      const end = htmlBlockEnd(bare);
+      const end = htmlBlockEnd(bare, inParagraph);
       if (end === BLANK_LINE) html = end;
-      else if (end && !bare.toLowerCase().includes(end)) {
-        [html, opened] = [end, offset];
-      }
+      else if (end && !ends(bare, end)) [html, opened] = [end, offset];
+      // Headings and rules are one line each; other text carries on.
+      paragraph =
+        !end &&
+        bare !== "" &&
+        !/^ {0,3}(?:#{1,6}(?:\s|$)|([-*_])(?: *\1){2,}$)/.test(bare);
     }
     offset += line.length + 1;
   }

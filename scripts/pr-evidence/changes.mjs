@@ -50,16 +50,21 @@ export function describeBlocks(doc, skip) {
     kids(el).filter(
       (c) => !c.matches("[data-pr-added], [data-pr-extra], [hidden]"),
     );
+  const sectional = (el) => /^(SECTION|ARTICLE|ASIDE|FORM)$/.test(el.tagName);
   const expand = (el) => {
     let box = el;
+    let section = false;
     const beside = [];
-    while (written(box).length === 1 && !ownText(box)) {
+    while (!section && written(box).length === 1 && !ownText(box)) {
       const inner = written(box)[0];
       beside.push(...kids(box).filter((c) => c !== inner));
       box = inner;
+      // WHY a lone section is not opened: adding a second one would turn its
+      // heading and text from two blocks into one, and all would read as new.
+      section = sectional(box) && !written(box).some(sectional);
     }
     // WHY kept whole with loose text: splitting would leave that text in no block.
-    const split = written(box).length > 1 && !ownText(box);
+    const split = !section && written(box).length > 1 && !ownText(box);
     return [...(split ? kids(box) : [box]), ...beside];
   };
   const elements = [];
@@ -194,16 +199,17 @@ export const overlayWords = (doc) =>
  * Markup that starts hidden. WHY compared apart from the blocks: scripts reveal
  * some of it on load, so only the rendered page can say whether it shows.
  */
-export const hiddenMarkup = (doc) =>
-  [...doc.querySelectorAll("[hidden]")]
-    .map((el) => el.outerHTML.replace(HASHED_NAME, "$1$2"))
-    .join("");
+export const hiddenParts = (doc) =>
+  [...doc.querySelectorAll("[hidden]")].map((el) =>
+    el.outerHTML.replace(HASHED_NAME, "$1$2"),
+  );
 
 /**
  * Differences that restyle a page without belonging to any block: attributes of
- * <html>, <body> and the wrappers that were opened, and inline scripts.
+ * <html>, <body> and the wrappers that were opened, and inline scripts. One
+ * entry per attribute and script, in page order.
  */
-export function pageFrame(doc) {
+export function frameParts(doc) {
   const blocks = describeBlocks(doc, SKIP_SELECTOR).map((b) => b.element);
   const wrappers = new Set([doc.documentElement, doc.body]);
   for (const element of blocks) {
@@ -215,15 +221,19 @@ export function pageFrame(doc) {
   // and two wrappers swapping classes is a change.
   const attributes = [...wrappers]
     .filter((el) => !blocks.includes(el))
-    .map((el) => [el.tagName, [...attributesOf(el)]]);
+    .flatMap((el) =>
+      [...attributesOf(el)].map((pair) =>
+        JSON.stringify([el.tagName, ...pair]),
+      ),
+    );
   const scripts = [...doc.querySelectorAll("script:not([src])")]
     .filter((s) => /^(|module|text\/javascript)$/.test(s.type))
     .map((s) => s.textContent.replace(HASHED_NAME, "$1$2"));
   // WHY these too: type="text/plain" on an external script stops it running.
-  const linked = [...doc.querySelectorAll("script[src]")].map((s) => [
-    ...attributesOf(s),
-  ]);
-  return JSON.stringify([attributes, scripts, linked]);
+  const linked = [...doc.querySelectorAll("script[src]")].map((s) =>
+    JSON.stringify([...attributesOf(s)]),
+  );
+  return [...attributes, "scripts", ...scripts, "linked", ...linked];
 }
 
 /** Longest common subsequence as index pairs. Blocks and siblings are few. */
@@ -604,9 +614,21 @@ export function describeWords(changes) {
       c.name === "src" || c.name === "srcset" ? [c.before, c.after] : [c.media],
     ),
   );
+  // WHY: the same new words painted a different way are two changes.
+  const painted = unique(
+    changes
+      .filter(
+        (c) =>
+          c.type === "attribute" &&
+          PAINTED.has(c.name) &&
+          c.name !== "src" &&
+          c.name !== "srcset",
+      )
+      .map((c) => JSON.stringify([c.name, c.before, c.after])),
+  ).sort();
   const fold =
     after.length + before.length > 0
-      ? JSON.stringify([after, before, media])
+      ? JSON.stringify([after, before, media, painted])
       : null;
   // The same words taken out and put back elsewhere is a move.
   if (plus.length === 0 && minus.length === 0 && after.length > 0) {

@@ -2,7 +2,7 @@
  * PR screenshots. `shoot` compares two local builds and writes one picture per
  * distinct change. `body` writes that report into the PR description.
  */
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
   mkdir,
@@ -86,16 +86,40 @@ const REFERENCE_ATTRIBUTES = new Set(
 // WHY quoted values are read to their quote: a name may hold ")".
 const CSS_URL =
   /(url\(\s*)(?:(")((?:\\[\s\S]|[^"\\])*)"|(')((?:\\[\s\S]|[^'\\])*)'|((?:\\[0-9a-f]{1,6}\s?|\\[\s\S]|[^"'\s)\\])+))/gi;
+// WHY noscript is lifted out before parsing: jsdom reads its content as
+// elements, so a <base> inside it moved every address on the page. The other
+// alternatives consume what only looks like that tag.
+// Unquoted text stops at "<", so tags that never close are not rescanned.
+const ATTRIBUTES = `(?:=\\s*"[^"]*"|=\\s*'[^']*'|=(?!\\s*["'])|[^<>=])*`;
+const MARKUP = new RegExp(
+  [
+    `<!--(?:-?>|[\\s\\S]*?(?:--!?>|$))`,
+    `<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>|$)`,
+    `<(script|style|textarea|title|xmp|iframe|noembed|noframes)(?![\\w-])${ATTRIBUTES}>[\\s\\S]*?(?:</\\1\\s*>|$)`,
+    `(<noscript(?![\\w-])${ATTRIBUTES}>[\\s\\S]*?(?:</noscript\\s*>|$))`,
+    `</?[a-z]${ATTRIBUTES}>`,
+  ].join("|"),
+  "gi",
+);
 // Only for resolving addresses, never requested.
 const LOCAL = "http://site.invalid";
-const CSS_IMPORT = /(@import\s+["'])((?:\\[\s\S]|[^"'\\])+)/g;
+const CSS_IMPORT =
+  /(@import(?:\s|\/\*[\s\S]*?\*\/)*["'])((?:\\[\s\S]|[^"'\\])+)/gi;
+// image-set("a.png" 1x) names a file without url().
+const IMAGE_SET =
+  /(image-set\()((?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:"[^"]*"|'[^']*'|[^()"'])*\)|[^()"'])*)/gi;
+// A string there, unless it is the argument of type().
+const IMAGE_NAME =
+  /(type\(\s*)?(?<!url\(\s*)(["'])((?:\\[\s\S]|(?!\2)[^\\])*)\2/g;
 // "a\20 b.svg" in a stylesheet names the file "a b.svg".
 const CSS_ESCAPE = /\\(?:([0-9a-f]{1,6})[ \t\n\f]?|\r?\n|([\s\S]))/gi;
 // import "./a.js", export * from "./b.js" and import("./c.js").
 const RELATIVE_IMPORT = /(\b(?:import|from)\s*\(?\s*["'])(\.{1,2}\/[^"']+)/g;
 // new URL("./art.svg", import.meta.url): a file named from the module's folder.
 const MODULE_URL =
-  /(\bnew\s+URL\(\s*["'`])([^"'`$]+)(?=["'`]\s*,\s*import\.meta\.url\b)/g;
+  /(\bnew\s+URL\(\s*(["'`]))((?:(?!\2)[^\\\n])+)(?=\2\s*,\s*import\.meta\.url\b)/g;
+// Only a template string can hold a substitution; "$" elsewhere is the name.
+const isTemplate = (quote, value) => quote === "`" && value.includes("${");
 // Only under /_astro/ is a middle part a build hash; elsewhere it is the name.
 const HASH_SEGMENT = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}(?=\.[a-z0-9]+$)/i;
 
@@ -134,13 +158,13 @@ const plainPath = (address) =>
  */
 export function absoluteReferences(html, route) {
   const { JSDOM, VirtualConsole } = createRequire(import.meta.url)("jsdom");
-  // WHY renamed: jsdom parses as a browser with scripts off, which reads a
-  // <base> inside <noscript>. The capture browser runs scripts and sees only
-  // text there, as this parser does for <noframes>, also allowed in <head>.
-  // A noframes the page really holds is set aside, so only ours turn back.
-  const readable = html
-    .replace(/(<\/?)noframes\b/gi, "$1noframes-kept")
-    .replace(/(<\/?)noscript\b/gi, "$1noframes");
+  // WHY lifted out: jsdom parses as a browser with scripts off, which reads
+  // a <base> inside <noscript>. The capture browser runs scripts and does not.
+  const set = [];
+  const mark = `pr-noscript-${randomUUID()}`;
+  const readable = html.replace(MARKUP, (token, raw, noscript) =>
+    noscript ? `<!--${mark}-${set.push(token) - 1}-->` : token,
+  );
   const dom = new JSDOM(readable, {
     // Silent: it logs a line per page for an @import it cannot resolve.
     virtualConsole: new VirtualConsole(),
@@ -149,7 +173,10 @@ export function absoluteReferences(html, route) {
   const page = new URL(route, LOCAL);
   // WHY <base>: it moves where every relative address on the page points. The
   // first one with an address counts, even an empty one.
-  const base = document.querySelector("base[href]")?.getAttribute("href") ?? "";
+  const base =
+    [...document.querySelectorAll("base[href]")]
+      .find((element) => element.namespaceURI === document.body.namespaceURI)
+      ?.getAttribute("href") ?? "";
   const root = URL.canParse(base, page) ? new URL(base, page) : page;
   /** The file of this build an address names, or null. */
   const local = (ref) => {
@@ -167,10 +194,26 @@ export function absoluteReferences(html, route) {
   // Left as written unless it names a file of this build. An escaped name
   // that already decodes to the full address is still rewritten.
   const fromCss = (written) => local(cssUnescape(written)) ?? written;
+  // The decoded name may hold the quote it is written back inside.
+  const inside = (quote, written) => {
+    const found = fromCss(written);
+    return found === written
+      ? written
+      : found.replaceAll("\\", "\\\\").replaceAll(quote, `\\${quote}`);
+  };
+  const imageSets = (css) =>
+    css.replace(
+      IMAGE_SET,
+      (_, lead, set) =>
+        lead +
+        set.replace(IMAGE_NAME, (all, type, quote, name) =>
+          type ? all : quote + inside(quote, name) + quote,
+        ),
+    );
   const styled = (css) =>
-    css.replace(CSS_URL, (_, lead, dq, d, sq, s, bare) => {
-      if (dq) return `${lead}"${fromCss(d)}"`;
-      if (sq) return `${lead}'${fromCss(s)}'`;
+    imageSets(css).replace(CSS_URL, (_, lead, dq, d, sq, s, bare) => {
+      if (dq) return `${lead}"${inside('"', d)}"`;
+      if (sq) return `${lead}'${inside("'", s)}'`;
       const found = fromCss(bare);
       // A bracket an escape protected needs quotes once the escape is gone.
       const quoted = found !== bare && /[()]/.test(found);
@@ -203,7 +246,9 @@ export function absoluteReferences(html, route) {
     if (type && !/^module$|(?:java|ecma|j|live)script/i.test(type)) return;
     element.textContent = element.textContent
       .replace(RELATIVE_IMPORT, (_, lead, ref) => lead + resolve(ref))
-      .replace(MODULE_URL, (_, lead, ref) => lead + resolve(ref));
+      .replace(MODULE_URL, (all, lead, quote, ref) =>
+        isTemplate(quote, ref) ? all : lead + resolve(ref),
+      );
   };
   const visit = (parent) => {
     for (const element of parent.querySelectorAll("*")) {
@@ -225,8 +270,10 @@ export function absoluteReferences(html, route) {
   visit(document);
   return dom
     .serialize()
-    .replace(/(<\/?)noframes(?![\w-])/g, "$1noscript")
-    .replace(/(<\/?)noframes-kept\b/g, "$1noframes");
+    .replace(
+      new RegExp(`<!--${mark}-(\\d+)-->`, "g"),
+      (comment, i) => set[i] ?? comment,
+    );
 }
 
 const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
@@ -354,8 +401,19 @@ function resolveReference(from, reference) {
 }
 
 /** One family name: decoded, without quotes or case. */
-const familyName = (name) =>
-  cssUnescape(name.trim().replace(/^["']|["']$/g, "")).toLowerCase();
+const familyName = (written) => {
+  const name = written.trim();
+  const quoted = /^["']/.test(name);
+  return cssUnescape(
+    quoted ? name.slice(1, -1) : name.replace(/\s+/g, " "),
+  ).toLowerCase();
+};
+
+// Quoted text may hold ";" or "}".
+const FONT_FACE =
+  /@font-face\s*\{((?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|[^}"'])*)\}/gi;
+const FACE_FAMILY =
+  /font-family\s*:\s*((?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|[^;"'])+)/i;
 
 /** The names in a font-family list. A quoted name may hold commas. */
 const familyList = (list) =>
@@ -368,8 +426,8 @@ const familyList = (list) =>
  * matched no element. Each family is recorded with the bytes of its files.
  */
 function fontFamilies(css, from, files) {
-  for (const [, face] of css.matchAll(/@font-face\s*\{([^}]*)\}/gi)) {
-    const family = face.match(/font-family\s*:\s*([^;]+)/i)?.[1];
+  for (const [, face] of css.matchAll(FONT_FACE)) {
+    const family = face.match(FACE_FAMILY)?.[1];
     if (!family) continue;
     const key = `font:${familyName(family)}`;
     let local = false;
@@ -386,17 +444,19 @@ function fontFamilies(css, from, files) {
     const digest = createHash("sha1")
       .update(record.replace(/\s+/g, " ").replace(/ ?([;:,]) ?/g, "$1"))
       .digest("hex");
-    // WHY a sorted set: the order stylesheets are read in is not a change.
-    const faces = new Set([...(files.get(key)?.split(",") ?? []), digest]);
-    files.set(key, [...faces].sort().join(","));
+    // WHY in cascade order: of two faces that both fit, the later one wins.
+    const faces = (files.get(key)?.split(",") ?? []).filter(
+      (f) => f !== digest,
+    );
+    files.set(key, [...faces, digest].join(","));
   }
 }
 
-// WHY follow references inside stylesheets and scripts, to a depth: a font or
+// WHY follow references inside stylesheets and scripts: a font or
 // image replaced in place under public/ changes neither the page markup nor
 // the stylesheet or script that points at it. A file that cannot be read is
 // recorded as missing, so a file present on one side only counts as a change.
-async function readAssetDeep(dir, ref, files, seen = new Set(), depth = 0) {
+async function readAssetDeep(dir, ref, files, seen = new Set()) {
   if (seen.has(ref)) return Buffer.alloc(0);
   seen.add(ref);
   let content;
@@ -410,7 +470,7 @@ async function readAssetDeep(dir, ref, files, seen = new Set(), depth = 0) {
   // WHY each file by its own name: a page names /main.css, while the element
   // that redraws draws the /art.svg inside it.
   files.set(plainPath(ref), createHash("sha1").update(content).digest("hex"));
-  if (depth >= 3 || !/\.(?:css|m?js)$/.test(ref)) return content;
+  if (!/\.(?:css|m?js)$/.test(ref)) return content;
   const text = content.toString("utf8");
   const found = new Set();
   // WHY lower case only in a script: new URL(a, b) is not a stylesheet url().
@@ -426,12 +486,19 @@ async function readAssetDeep(dir, ref, files, seen = new Set(), depth = 0) {
   )) {
     found.add(m[1]);
   }
-  for (const m of text.matchAll(MODULE_URL)) found.add(m[2]);
+  for (const [, , quote, ref] of text.matchAll(MODULE_URL)) {
+    if (!isTemplate(quote, ref)) found.add(ref);
+  }
+  for (const [, , set] of text.matchAll(IMAGE_SET)) {
+    for (const [, type, , name] of set.matchAll(IMAGE_NAME)) {
+      if (!type) found.add(cssUnescape(name));
+    }
+  }
   const parts = [content];
   for (const reference of found) {
     const target = resolveReference(ref, reference);
     if (target) {
-      parts.push(await readAssetDeep(dir, target, files, seen, depth + 1));
+      parts.push(await readAssetDeep(dir, target, files, seen));
     }
   }
   if (ref.endsWith(".css")) fontFamilies(text, ref, files);
@@ -999,6 +1066,15 @@ export function sizeNote({ old, block, parts }) {
   const down = Math.round(block.rect.y);
   const where = down > 0 ? `${down}px down the page` : "at the top of the page";
   return `height was ${was}px, now ${is}px, ${where}`;
+}
+
+/** The size note of each screen size, named because they can differ. */
+export function sizeNotes(items) {
+  return items
+    .map((item) => [item.viewport, sizeNote(item)])
+    .filter(([, note]) => note)
+    .map(([viewport, note]) => `on ${viewport} ${note}`)
+    .join("; ");
 }
 
 /** The topmost of those, or null. */
@@ -1682,7 +1758,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
             ),
           ],
           ...describeWords([]),
-          note: sizeNote(items.find((i) => i.route === route)),
+          note: sizeNotes(items.filter((i) => i.route === route)),
         };
       })
       .sort((a, b) => b.routes.length - a.routes.length);

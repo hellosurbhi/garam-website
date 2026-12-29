@@ -32,6 +32,7 @@ import {
   paintArea,
   explainsResize,
   sizeNote,
+  sizeNotes,
 } from "./pr-evidence.mjs";
 import {
   alignLists,
@@ -2573,5 +2574,137 @@ describe("fifteenth review round", () => {
     expect(
       restyledParts(part, part, new Set(), new Set(), ["font:n, n"]),
     ).toHaveLength(1);
+  });
+
+  it("counts a block too tall for a Set", () => {
+    const [width, height] = [1280, 13200];
+    const white = new Uint8ClampedArray(width * height * 4).fill(255);
+    const black = new Uint8ClampedArray(width * height * 4);
+    const { differing } = differingPixels(
+      white,
+      [black, black, black],
+      width,
+      height,
+      () => false,
+      { strip: 64, context: 16 },
+    );
+    expect(differing).toBe(width * height);
+  }, 60_000);
+
+  it("names the screen each spacer size belongs to", () => {
+    const item = (viewport, height) => ({
+      viewport,
+      old: { rect: { y: 0, height: 60 } },
+      block: { rect: { y: 0, height } },
+      parts: [],
+    });
+    expect(sizeNotes([item("phone", 71), item("desktop", 90)])).toBe(
+      "on phone height was 60px, now 71px, at the top of the page; " +
+        "on desktop height was 60px, now 90px, at the top of the page",
+    );
+  });
+
+  it.each([
+    '<textarea><noscript></textarea><img alt="<noscript>">',
+    "<noscript-x>a</noscript-x>",
+    '<noscript><base href="/q/"></noscript><img src="p.png">',
+    "<noframes><base href='/q/'></noframes><img src=\"p.png\">",
+  ])("changes nothing that only looks like a noscript tag: %s", (html) => {
+    // Serializing escapes a tag written inside text or an attribute.
+    const out = absoluteReferences(html, "/a/page")
+      .replaceAll("&lt;", "<")
+      .replaceAll("&gt;", ">");
+    expect(out).not.toContain("noframes-");
+    expect(out).not.toContain("/q/p.png");
+    for (const tag of html.match(/<\/?no\w+[-\w]*>/g) ?? []) {
+      expect(out).toContain(tag);
+    }
+  });
+
+  it("follows an @import written without a space", () => {
+    expect(
+      absoluteReferences('<style>@import"y.css";</style>', "/a/page"),
+    ).toContain('@import"/a/y.css"');
+  });
+
+  it("reads a picture a script names in CSS", async () => {
+    const at = (art) =>
+      site({
+        "index.html": '<script src="/m.js"></script><main><p>a</p></main>',
+        "m.js": "x.style.backgroundImage = 'url(\"./art.svg\")'",
+        "art.svg": art,
+      });
+    const found = await compareBuilds(await at("one"), await at("two"));
+    expect([...found.styleChanged.keys()]).toContain("/");
+  });
+
+  it.each([
+    ['<svg><base href="/q/"/></svg><img src="pic.svg">', '"/a/pic.svg"'],
+    [
+      '<svg><![CDATA[<noscript>]]></svg><p></noscript></p><img src="f.png">',
+      '"/a/f.png"',
+    ],
+    ["<!--pr-noscript-0--><noscript>n</noscript>", "<!--pr-noscript-0-->"],
+    ["<style>@IMPORT/**/'y.css';</style>", "'/a/y.css'"],
+    ['<style>a{x:image-set("f.png" 1x)}</style>', 'image-set("/a/f.png" 1x)'],
+    [
+      '<script type="module">new URL("art$2.svg", import.meta.url)</script>',
+      '"/a/art%242.svg"',
+    ],
+  ])("resolves what a browser would in %s", (html, expected) => {
+    expect(absoluteReferences(html, "/a/page")).toContain(expected);
+  });
+
+  it("is not stalled by tags that never close", () => {
+    const started = Date.now();
+    absoluteReferences("<p x=".repeat(20_000), "/a/page");
+    expect(Date.now() - started).toBeLessThan(1500);
+  });
+
+  it("follows a chain of modules to its end", async () => {
+    const at = (art) =>
+      site({
+        "index.html":
+          '<script type="module" src="/a.js"></script><main><p>a</p></main>',
+        "a.js": 'import "./b.js"',
+        "b.js": 'import "./c.js"',
+        "c.js": 'import "./d.js"',
+        "d.js": 'new URL("art.svg", import.meta.url)',
+        "art.svg": art,
+      });
+    const found = await compareBuilds(await at("one"), await at("two"));
+    expect([...found.styleChanged.keys()]).toContain("/");
+  });
+
+  it.each([
+    ['"A;B"', "font:a;b"],
+    ["My   Font", "font:my font"],
+  ])("files a replaced font under %s", async (family, key) => {
+    const at = (font) =>
+      site({
+        "index.html":
+          '<link rel="stylesheet" href="/main.css"><main><p>a</p></main>',
+        "main.css": `@font-face{font-family:${family};src:url(f.woff2)}`,
+        "f.woff2": font,
+      });
+    const found = await compareBuilds(await at("one"), await at("two"));
+    expect(found.styleChanged.get("/").swapped).toContain(key);
+  });
+
+  it("sees two faces of one family swap places", async () => {
+    const face = (file) => `@font-face{font-family:N;src:url(${file})}`;
+    const at = (css) =>
+      site({
+        "index.html":
+          '<link rel="stylesheet" href="/main.css"><main><p>a</p></main>',
+        "main.css": css,
+        "a.woff2": "a",
+        "b.woff2": "b",
+      });
+    const found = await compareBuilds(
+      await at(face("a.woff2") + face("b.woff2")),
+      await at(face("b.woff2") + face("a.woff2")),
+    );
+    expect(found.styleChanged.get("/").swapped).toContain("font:n");
   });
 });

@@ -353,10 +353,12 @@ export async function followRedirects(route, response, from, allowed) {
 const atAddress = (html, address) => {
   const { pathname, search, hash } = new URL(address);
   const move = `history.replaceState(null,"",${JSON.stringify(pathname + search + hash)})`;
-  // A page with no written head takes it first, after any doctype.
-  const written = /<head(?=[\s/>])[^>]*>/i;
-  const spot = written.test(html) ? written : /^\s*(?:<!doctype[^>]*>)?/i;
-  return html.replace(spot, (found) => `${found}<script>${move}</script>`);
+  // WHY before the first element: a search for the head tag also found one
+  // written in a comment. The parser moves this script into the head.
+  return html.replace(
+    /^(?:\s|<!--[\s\S]*?-->|<!doctype[^>]*>)*/i,
+    (lead) => `${lead}<script>${move}</script>`,
+  );
 };
 
 async function captureOnce(
@@ -390,13 +392,28 @@ async function captureOnce(
         let address = request.url();
         if (source.status() >= 300 && source.status() < 400) {
           // A build takes no writes, so only a read is followed.
-          const last = /^(GET|HEAD)$/.test(request.method())
-            ? await followRedirects(route, source, address, allowed)
-            : null;
-          if (!last) return await route.abort();
+          // WHY only pages: a fulfilled stylesheet or module keeps its first
+          // address, so what it names would be read from the wrong folder, and
+          // handing the redirect to the browser leaves its target unchecked.
+          // A build redirects pages only.
+          const last =
+            request.resourceType() === "document" &&
+            /^(GET|HEAD)$/.test(request.method())
+              ? await followRedirects(route, source, address, allowed)
+              : null;
+          if (!last) {
+            process.stderr.write(`${target.pathname}: redirect refused\n`);
+            return await route.abort();
+          }
           ({ response: source, address } = last);
         }
-        if (request.resourceType() !== "document") {
+        // WHY by content type: an SVG in <object> is a "document" request too,
+        // and marking it up as HTML broke the picture.
+        const type = source.headers()["content-type"] ?? "";
+        if (
+          request.resourceType() !== "document" ||
+          !type.includes("text/html")
+        ) {
           return await route.fulfill({ response: source });
         }
         const html = stampSource(await source.text());

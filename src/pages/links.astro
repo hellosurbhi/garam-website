@@ -2,38 +2,40 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import LeadCaptureModal from "@/components/LeadCaptureModal.astro";
 import { events } from "@/data/events";
-import { ICON_SVGS, SOCIAL_ICON_SVGS, type IconName } from "@/data/icons";
+import { SOCIAL_ICON_SVGS } from "@/data/icons";
+import LinkAction from "@/components/links/LinkAction.astro";
+import type { LinkActionItem } from "@/components/links/linkAction";
 import { pressItems } from "@/data/press";
 import { SOCIAL_URLS } from "@/data/socials";
 import { buildBreadcrumbJsonLd } from "@/utils/breadcrumbs";
 import { formatEventLocation } from "@/utils/eventCity";
-import { isDatedUpcoming } from "@/utils/eventFilters";
-import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
+import {
+  getListedShows,
+  getPurchasableUpcoming,
+  isAwaitingOnSale,
+} from "@/utils/eventFilters";
+import { formatOnSaleDate } from "@/utils/eventDate";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
+import { EMAIL_SIGNUP, PAGES } from "@/data/copy";
+import InlineEmailSignup from "@/components/email/InlineEmailSignup.astro";
 
 const TITLE = "Tickets, Shows & More";
 const DESC =
   "Get tickets to upcoming Garam Masala Dating shows, apply as a contestant, join a city waitlist, or watch full episodes.";
 
-const upcomingEvents = events
-  .filter((event) => isDatedUpcoming(event))
-  .sort((a, b) => a.isoDate!.localeCompare(b.isoDate!));
-
-const liveTicketEvents = upcomingEvents.filter(
-  (event) => event.url && event.url !== "#" && !event.soldOut,
-);
-const featuredEvents = liveTicketEvents.slice(0, 4);
+const purchasableCount = getPurchasableUpcoming(events).length;
+// Shows awaiting their on-sale time stay listed, as a notify button.
+const featuredEvents = getListedShows(events)
+  .filter((event) => event.url && event.url !== "#" && !event.soldOut)
+  .slice(0, 4);
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Home", url: "https://garammasaladating.com/" },
   { name: "Links" },
 ]);
 
-function iconSvg(name: IconName): string {
-  return `<span class="link-icon" aria-hidden="true">${ICON_SVGS[name]}</span>`;
-}
-
-const primaryActions = [
+// Tickets and episodes lead, the email field follows the dates, the rest sit below it.
+const topActions: LinkActionItem[] = [
   {
     label: "Grab My Spot",
     href: "/tickets",
@@ -41,10 +43,20 @@ const primaryActions = [
     eventName: "cta_clicked",
     ctaId: "buy_tickets",
     description:
-      liveTicketEvents.length > 0
-        ? `${liveTicketEvents.length} upcoming shows`
+      purchasableCount > 0
+        ? `${purchasableCount} upcoming shows`
         : "See the next drop",
   },
+  {
+    label: "Full Episodes",
+    href: SOCIAL_URLS.youtube,
+    icon: "youtube",
+    eventName: "outbound_link_clicked",
+    ctaId: "youtube_full_episodes",
+    description: PAGES.links.episodesDescription,
+  },
+];
+const moreActions: LinkActionItem[] = [
   {
     label: "Apply to Be on Stage",
     href: "/apply",
@@ -69,23 +81,9 @@ const primaryActions = [
     ctaId: "singles_mixers",
     description: "Free, no stage required",
   },
-] satisfies Array<{
-  label: string;
-  href?: string;
-  dialog?: string;
-  icon: IconName;
-  eventName: string;
-  ctaId: string;
-  description: string;
-}>;
+];
 
 const episodeLinks = [
-  {
-    label: "Full Episodes",
-    href: SOCIAL_URLS.youtube,
-    icon: "youtube",
-    ctaId: "youtube_full_episodes",
-  },
   {
     label: "Instagram",
     href: SOCIAL_URLS.instagram,
@@ -120,49 +118,13 @@ const pressLinks = pressItems
       </header>
 
       <section class="primary-actions" aria-label="Primary actions">
-        {primaryActions.map((action, index) =>
-          action.href ? (
-            <a
-              href={action.href}
-              class:list={[
-                "action-link",
-                index === 0 ? "action-link--primary" : "",
-              ]}
-              data-ph-capture={action.eventName}
-              data-ph-cta={action.ctaId}
-              data-ph-section="links_primary"
-              data-cta-position={`links_primary_${index + 1}`}
-              data-cta-text={action.label}
-              data-destination-url={action.href}
-            >
-              <Fragment set:html={iconSvg(action.icon)} />
-              <span class="action-copy">
-                <strong>{action.label}</strong>
-                <span>{action.description}</span>
-              </span>
-            </a>
-          ) : (
-            <button
-              type="button"
-              class:list={[
-                "action-link",
-                index === 0 ? "action-link--primary" : "",
-              ]}
-              data-open-modal={action.dialog}
-              data-ph-capture={action.eventName}
-              data-ph-cta={action.ctaId}
-              data-ph-section="links_primary"
-              data-cta-position={`links_primary_${index + 1}`}
-              data-cta-text={action.label}
-            >
-              <Fragment set:html={iconSvg(action.icon)} />
-              <span class="action-copy">
-                <strong>{action.label}</strong>
-                <span>{action.description}</span>
-              </span>
-            </button>
-          ),
-        )}
+        {topActions.map((action, index) => (
+          <LinkAction
+            action={action}
+            position={index + 1}
+            primary={index === 0}
+          />
+        ))}
       </section>
 
       {featuredEvents.length > 0 && (
@@ -184,43 +146,88 @@ const pressLinks = pressItems
           <div class="event-list">
             {featuredEvents.map((event, index) => {
               const city = formatEventLocation(event);
-              const ticketUrl = buildTicketUrl(event);
+              const goHref = `/api/go/${event.slug}`;
               const title = `Garam Masala Dating - ${city} - ${event.date}`;
+              const eventDate = event.isoDate ?? event.date;
+              const presale = isAwaitingOnSale(event);
+              const tracking = {
+                "data-ph-section": "links_events",
+                "data-cta-position": `links_event_${index + 1}`,
+                "data-event-city": city,
+                "data-event-date": eventDate,
+                "data-event-title": title,
+              };
               return (
-                <a
-                  href={ticketUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="event-link"
-                  data-no-utm-forward={utmOptOut(event)}
-                  data-ph-capture="ticket_click"
-                  data-ph-cta="ticket_vendor"
-                  data-ph-section="links_events"
-                  data-cta-position={`links_event_${index + 1}`}
-                  data-cta-text={`Get Tickets: ${city}`}
-                  data-destination-url={ticketUrl}
-                  data-link-url={ticketUrl}
-                  data-link-domain={domainFromUrl(ticketUrl)}
-                  data-event-city={city}
-                  data-event-date={event.isoDate ?? event.date}
-                  data-event-title={title}
-                  data-event-vendor={vendorFromUrl(ticketUrl)}
-                >
-                  <span>
-                    <strong>{city}</strong>
-                    <small>{event.date}</small>
-                  </span>
-                  <span class="event-link__cta">Get Tickets</span>
-                </a>
+                <>
+                  {presale && (
+                    <button
+                      type="button"
+                      class="event-link"
+                      data-open-modal="links-spice-modal"
+                      data-presale-notify={event.onSaleAt}
+                      data-ph-capture="waitlist_click"
+                      data-ph-cta="links_presale_notify"
+                      data-cta-text={PAGES.links.notifyCta}
+                      {...tracking}
+                    >
+                      <span>
+                        <strong>{city}</strong>
+                        <small>
+                          {event.date} · {PAGES.links.onSale}{" "}
+                          {formatOnSaleDate(event.onSaleAt!, event.timezone)}
+                        </small>
+                      </span>
+                      <span class="event-link__cta">
+                        {PAGES.links.notifyCta}
+                      </span>
+                    </button>
+                  )}
+                  <a
+                    href={goHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="event-link"
+                    hidden={presale}
+                    data-presale-live={presale || undefined}
+                    data-go-ticket
+                    data-ph-capture="ticket_click"
+                    data-ph-cta="ticket_vendor"
+                    data-cta-text={`Get Tickets: ${city}`}
+                    data-event-slug={event.slug}
+                    data-event-vendor={vendorFromUrl(event.url)}
+                    {...tracking}
+                  >
+                    <span>
+                      <strong>{city}</strong>
+                      <small>{event.date}</small>
+                    </span>
+                    <span class="event-link__cta">Get Tickets</span>
+                  </a>
+                </>
               );
             })}
           </div>
         </section>
       )}
 
+      <InlineEmailSignup
+        source="links"
+        heading={EMAIL_SIGNUP.linksHeading}
+        body={EMAIL_SIGNUP.linksBody}
+      />
+
+      <section class="primary-actions" aria-label="More actions">
+        {moreActions.map((action, index) => (
+          <LinkAction
+            action={action}
+            position={topActions.length + index + 1}
+          />
+        ))}
+      </section>
+
       <section class="watch-section" aria-labelledby="watch-heading">
         <div class="section-heading">
-          <h2 id="watch-heading">Watch episodes</h2>
+          <h2 id="watch-heading">{PAGES.links.followHeading}</h2>
         </div>
         <div class="watch-links">
           {episodeLinks.map((link, index) => (
@@ -293,6 +300,12 @@ const pressLinks = pressItems
     successMessage="You're on the list. Deals incoming!"
     collectCity={true}
   />
+
+  <script>
+    import "@/lib/presaleReveal";
+    import { wireTicketCtaTracking } from "@/lib/ticketCtaTracking";
+    wireTicketCtaTracking();
+  </script>
 </BaseLayout>
 
 <style>
@@ -348,7 +361,7 @@ const pressLinks = pressItems
     gap: 10px;
   }
 
-  .action-link,
+  :global(.action-link),
   .event-link,
   .watch-link,
   .secondary-link {
@@ -367,20 +380,32 @@ const pressLinks = pressItems
     width: 100%;
   }
 
-  button.action-link {
+  .links-shell :global(button.action-link) {
     appearance: none;
     cursor: pointer;
     text-align: left;
   }
 
-  .action-link--primary {
+  button.event-link {
+    appearance: none;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+  }
+
+  /* display: flex above would otherwise override the hidden attribute. */
+  .event-link[hidden] {
+    display: none;
+  }
+
+  .links-shell :global(.action-link--primary) {
     min-height: 68px;
     background: var(--brand-red);
     border-color: var(--brand-red);
     color: var(--white);
   }
 
-  .link-icon,
+  :global(.link-icon),
   .watch-icon {
     flex: 0 0 auto;
     display: inline-flex;
@@ -390,7 +415,7 @@ const pressLinks = pressItems
     height: 24px;
   }
 
-  .action-copy {
+  :global(.action-copy) {
     flex: 1;
     min-width: 0;
     display: flex;
@@ -398,13 +423,13 @@ const pressLinks = pressItems
     gap: 2px;
   }
 
-  .action-copy strong,
+  :global(.action-copy strong),
   .event-link strong {
     font-size: 16px;
     line-height: 1.1;
   }
 
-  .action-copy span,
+  :global(.action-copy span),
   .event-link small {
     color: currentColor;
     opacity: 0.72;
@@ -479,7 +504,7 @@ const pressLinks = pressItems
     padding: 8px 0;
   }
 
-  .action-link:hover,
+  :global(.action-link:hover),
   .event-link:hover,
   .watch-link:hover,
   .secondary-link:hover,
@@ -488,7 +513,7 @@ const pressLinks = pressItems
     color: var(--brand-red);
   }
 
-  .action-link--primary:hover {
+  .links-shell :global(.action-link--primary:hover) {
     color: var(--white);
     background: var(--brand-red-dark);
   }
@@ -499,7 +524,7 @@ const pressLinks = pressItems
     }
 
     .watch-links {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .watch-link {

@@ -1,4 +1,6 @@
 import type { APIRoute } from "astro";
+import { events } from "@/data/events";
+import { classifyVisitor } from "@/lib/visitorMarket.server";
 
 export const prerender = false;
 
@@ -27,6 +29,10 @@ export const GET: APIRoute = ({ request }) => {
         latitude: "40.7128",
         longitude: "-74.0060",
         timezone: "America/New_York",
+        visitor: classifyVisitor(
+          { city: "New York", region: "NY", country: "US" },
+          events,
+        ),
       }),
       {
         status: 200,
@@ -42,11 +48,14 @@ export const GET: APIRoute = ({ request }) => {
     timezone: headers.get("x-vercel-ip-timezone") ?? undefined,
   };
 
-  return new Response(JSON.stringify(geo), {
-    status: 200,
-    headers: {
-      "Content-Type": "application/json",
-      "Cache-Control": "private, max-age=3600",
+  return new Response(
+    JSON.stringify({ ...geo, visitor: classifyVisitor(geo, events) }),
+    {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "private, max-age=3600",
+      },
     },
-  });
+  );
 };

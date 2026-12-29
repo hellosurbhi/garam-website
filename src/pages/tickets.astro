@@ -7,7 +7,8 @@ import { buildEventSchemas } from "@/utils/eventSchema";
 import LeadCaptureModal from "@/components/LeadCaptureModal.astro";
 import { buildTaglineMap } from "@/utils/eventTaglines";
 import { getListedShows } from "@/utils/eventFilters";
-import { PAGES } from "@/data/copy";
+import { EMAIL_SIGNUP, PAGES } from "@/data/copy";
+import InlineEmailSignup from "@/components/email/InlineEmailSignup.astro";
 import TicketCard from "@/components/tickets/TicketCard.astro";
 import WaitlistCities from "@/components/tickets/WaitlistCities.astro";
 import StickyCTA from "@/components/StickyCTA.astro";
@@ -118,6 +119,15 @@ const eventSeriesJsonLd = JSON.stringify({
           </a>{" "}
           for announcements.
         </p>
+      )}
+
+      {upcomingEvents.length > 0 && (
+        <InlineEmailSignup
+          source="tickets_none_work"
+          heading={EMAIL_SIGNUP.linksHeading}
+          body={EMAIL_SIGNUP.linksBody}
+          askCity
+        />
       )}
 
       <div

@@ -1,4 +1,6 @@
 import { safeSessionStorage } from "./safeStorage";
+import { VISITOR_SHOW_KEY, VISITOR_SITUATION_KEY } from "./visitorMarket";
+import type { NearbyShow, Visitor, VisitorSituation } from "./visitorMarket";
 
 /** Attribution data collected from the visitor's session and stored on each lead submission. */
 export interface LeadAttribution {
@@ -34,7 +36,7 @@ const GEO_REGION_KEY = "gmd-geo-region";
 const GEO_COUNTRY_KEY = "gmd-geo-country";
 const GEO_TIMEZONE_KEY = "gmd-geo-timezone";
 const GEO_FETCHED_KEY = "gmd-geo-fetched";
-const GEO_CACHE_VERSION = "2";
+const GEO_CACHE_VERSION = "3";
 const FBCLID_KEY = "gmd-fbclid";
 const GCLID_KEY = "gmd-gclid";
 
@@ -78,6 +80,7 @@ interface GeoResponse {
   region?: string;
   country?: string;
   timezone?: string;
+  visitor?: Visitor;
 }
 
 async function readGeoResponse(res: Response): Promise<GeoResponse | null> {
@@ -122,19 +125,59 @@ export function getGeoCity(): string | null {
   return getCachedGeo().city || null;
 }
 
+/** The visitor's place relative to the tour; "unknown" when geo never lands. */
+export async function getVisitor(): Promise<Visitor> {
+  bootstrapLeadAttribution();
+  await settleGeo();
+  const situation = safeSessionStorage.getItem(
+    VISITOR_SITUATION_KEY,
+  ) as VisitorSituation | null;
+  if (!situation) return { situation: "unknown" };
+  const show = getCachedShow();
+  // A nearby-show block with no show would render an empty heading.
+  const needsShow =
+    situation === "on_sale_near" || situation === "announced_near";
+  if (needsShow && !show) return { situation: "unknown" };
+  return { situation, show };
+}
+
+function getCachedShow(): NearbyShow | undefined {
+  const show = safeSessionStorage.getItem(VISITOR_SHOW_KEY);
+  return show ? (JSON.parse(show) as NearbyShow) : undefined;
+}
+
+/** True once sales have opened for a show cached as not yet on sale. */
+function hasSaleOpened(): boolean {
+  const onSaleAt = getCachedShow()?.onSaleAt;
+  return !!onSaleAt && Date.now() >= Date.parse(onSaleAt);
+}
+
+/** Wait for the in-flight geo fetch, capped so callers are never stuck. */
+async function settleGeo(): Promise<void> {
+  if (!geoFetchPromise) return;
+  await Promise.race([
+    geoFetchPromise,
+    new Promise<void>((resolve) => setTimeout(resolve, 1500)),
+  ]);
+}
+
 /** Fetch once per session when no completed cache exists, clearing partial fields before storing a coherent response. */
 function bootstrapGeoData(): void {
   getCachedGeo();
   const cacheState = safeSessionStorage.getItem(GEO_FETCHED_KEY);
-  if (cacheState === GEO_CACHE_VERSION || cacheState === "failed") return;
+  if (cacheState === "failed") return;
+  if (cacheState === GEO_CACHE_VERSION && !hasSaleOpened()) return;
   if (geoFetchPromise) return; // already in-flight on this page
 
   // Discard incomplete records so a partial response cannot mix two locations.
   for (const key of [
+    GEO_FETCHED_KEY,
     GEO_CITY_KEY,
     GEO_REGION_KEY,
     GEO_COUNTRY_KEY,
     GEO_TIMEZONE_KEY,
+    VISITOR_SITUATION_KEY,
+    VISITOR_SHOW_KEY,
   ]) {
     safeSessionStorage.removeItem(key);
   }
@@ -148,6 +191,17 @@ function bootstrapGeoData(): void {
           safeSessionStorage.setItem(GEO_COUNTRY_KEY, geo.country);
         if (geo.timezone)
           safeSessionStorage.setItem(GEO_TIMEZONE_KEY, geo.timezone);
+        if (geo.visitor) {
+          safeSessionStorage.setItem(
+            VISITOR_SITUATION_KEY,
+            geo.visitor.situation,
+          );
+          if (geo.visitor.show)
+            safeSessionStorage.setItem(
+              VISITOR_SHOW_KEY,
+              JSON.stringify(geo.visitor.show),
+            );
+        }
         // lat/lon intentionally omitted (clear-text storage of precise location — CodeQL)
       }
       safeSessionStorage.setItem(
@@ -233,14 +287,9 @@ export async function buildLeadAttribution(params: {
 }): Promise<LeadAttribution> {
   bootstrapLeadAttribution();
 
-  // Wait for the in-flight geo fetch, capped at 1500ms. Prevents submitting
-  // attribution before geo data lands when the user acts within ~100ms of page load.
-  if (geoFetchPromise) {
-    await Promise.race([
-      geoFetchPromise,
-      new Promise<void>((resolve) => setTimeout(resolve, 1500)),
-    ]);
-  }
+  // Prevents submitting attribution before geo data lands when the user acts
+  // within ~100ms of page load.
+  await settleGeo();
 
   const posthogDistinctId = window.posthog?.get_distinct_id?.();
   const attribution: LeadAttribution = {

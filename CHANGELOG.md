@@ -1,5 +1,31 @@
 # Changelog
 
+## fix: review findings on signup and ticket blocks (2026-12-29)
+
+- The Notify Me button on a city ticket card now hides once tickets open.
+- Article and tickets page signups no longer count an autofilled city as demand.
+- A signup no longer shows an error when only analytics fails.
+- Article asks update when sales open, never render without a show and skip sold-out shows.
+- A block counts as viewed only when half of it is on screen.
+
+## feat(cities): one ask per city page and better linking (2026-12-29)
+
+- A city with a confirmed date and no ticket link now shows the date and venue with "tickets are not on sale yet". Adding the link switches it to ticket buttons.
+- City pages have one signup box (email then phone). The waitlist popup, status card, second email box and footer signup are gone there, and "join the waitlist" words scroll to the box. Instagram and All Shows are text links.
+- Journal cards on city pages are a short list, and "More cities" adds cities with shows on sale.
+- Every city page and published article is linked from at least 3 others, worked out at build time.
+
+## feat(conversion): make each page ask for the right next thing (2026-12-29)
+
+- Checkout, social and "block seen" events are counted once and only when true, and visitors are tagged by whether a show is near them.
+- Shows are never offered for sale before their on-sale time on /links or city pages.
+- An email field sits in the page on /links, /tickets, articles and city pages with no date.
+- Articles place a show or email ask, a clip and a second email ask about 20%, 40% and 60% of the way through the words, with a named show in the phone bar. The waitlist popup button they replaced is gone.
+- Ticket cards show venue and time. /links leads with tickets and Full Episodes. The home hero buttons say "Buy Tickets" and "Apply to Be on Stage".
+- The home hero shows the minutes of a show's start time (a 7:30 show read as 7 PM).
+- Unused PostHog preconnects removed: analytics goes through /ingest.
+- Pull request screenshots sample a page type when the whole template changes, so the job finishes inside its time limit.
+
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
 
 - A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.

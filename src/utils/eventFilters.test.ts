@@ -3,6 +3,7 @@ import { events } from "@/data/events";
 import {
   getListedShows,
   getPurchasableUpcoming,
+  isAwaitingOnSale,
   getUpcomingDated,
 } from "./eventFilters";
 
@@ -95,5 +96,19 @@ describe("getListedShows ordering", () => {
       now,
     );
     expect(list.map((e) => e.city)).toEqual(["Open", "Sold", "Presale"]);
+  });
+});
+
+describe("isAwaitingOnSale", () => {
+  const now = new Date("2026-08-01T00:00:00Z");
+
+  it("is true only before the on-sale time", () => {
+    expect(isAwaitingOnSale({ onSaleAt: "2026-08-02T00:00:00Z" }, now)).toBe(
+      true,
+    );
+    expect(isAwaitingOnSale({ onSaleAt: "2026-07-31T00:00:00Z" }, now)).toBe(
+      false,
+    );
+    expect(isAwaitingOnSale({}, now)).toBe(false);
   });
 });

@@ -1,0 +1,62 @@
+---
+import { ICON_SVGS } from "@/data/icons";
+import { domainFromUrl } from "@/lib/analyticsCapture";
+import type { LinkActionItem } from "@/components/links/linkAction";
+
+interface Props {
+  action: LinkActionItem;
+  position: number;
+  primary?: boolean;
+}
+
+const { action, position, primary } = Astro.props;
+const external = action.href?.startsWith("http") ?? false;
+const classes = ["action-link", { "action-link--primary": primary }];
+const tracking = {
+  "data-ph-capture": action.eventName,
+  "data-ph-cta": action.ctaId,
+  "data-ph-section": "links_primary",
+  "data-cta-position": `links_primary_${position}`,
+  "data-cta-text": action.label,
+};
+---
+
+{action.href ? (
+  <a
+    href={action.href}
+    class:list={classes}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    data-destination-url={action.href}
+    data-link-url={external ? action.href : undefined}
+    data-link-domain={external ? domainFromUrl(action.href) : undefined}
+    {...tracking}
+  >
+    <span
+      class="link-icon"
+      aria-hidden="true"
+      set:html={ICON_SVGS[action.icon]}
+    />
+    <span class="action-copy">
+      <strong>{action.label}</strong>
+      <span>{action.description}</span>
+    </span>
+  </a>
+) : (
+  <button
+    type="button"
+    class:list={classes}
+    data-open-modal={action.dialog}
+    {...tracking}
+  >
+    <span
+      class="link-icon"
+      aria-hidden="true"
+      set:html={ICON_SVGS[action.icon]}
+    />
+    <span class="action-copy">
+      <strong>{action.label}</strong>
+      <span>{action.description}</span>
+    </span>
+  </button>
+)}

@@ -1,4 +1,6 @@
 ---
+import { HERO_CTAS } from "@/data/copy";
+import { formatDisplayTime } from "@/utils/eventDate";
 import { SITE } from "@/data/copy";
 import type { EventEntry } from "@/data/events";
 import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
@@ -11,12 +13,6 @@ interface Props {
 }
 
 const { ticketsUrl, heroEvents } = Astro.props;
-
-function formatTime(t: string): string {
-  const h = parseInt(t.split(":")[0]);
-  const hour12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
-  return `${hour12} ${h >= 12 ? "PM" : "AM"}`;
-}
 
 function getHeroCity(city: string): string {
   const primary = city.split(",")[0].trim();
@@ -74,7 +70,7 @@ function getHeroCity(city: string): string {
               <span class="next-show-pill-sep" aria-hidden="true">
                 ·
               </span>
-              <span>{formatTime(event.startTime ?? "20:00")}</span>
+              <span>{formatDisplayTime(event.startTime ?? "20:00")}</span>
               <span class="next-show-pill-cta" aria-hidden="true">
                 →
               </span>
@@ -119,7 +115,7 @@ function getHeroCity(city: string): string {
         data-ph-cta="get_tickets"
         data-ph-section="hero"
       >
-        Grab My Spot
+        {HERO_CTAS.tickets}
       </a>
       <a
         href="/apply"
@@ -128,7 +124,7 @@ function getHeroCity(city: string): string {
         data-ph-cta="apply"
         data-ph-section="hero"
       >
-        Fall In Love
+        {HERO_CTAS.apply}
       </a>
     </div>
   </div>

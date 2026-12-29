@@ -10,19 +10,27 @@ const { articleSlug } = Astro.props;
 
 <aside class="jcta-tickets" aria-label="Get tickets or apply to the show">
   <p class="jcta-tickets__intro">
-    {JOURNAL_CTA_TICKETS.introPre}<a
+    {JOURNAL_CTA_TICKETS.introPre}
+    <a
       href="/tickets"
       class="jcta-tickets__inline-link"
-      data-ph-capture="ticket_click"
+      data-ph-capture="tickets_page_click"
       data-ph-section="journal_inline"
-      data-article-slug={articleSlug}>{JOURNAL_CTA_TICKETS.introPerformingText}</a
-    >{JOURNAL_CTA_TICKETS.introMid}<a
+      data-article-slug={articleSlug}
+    >
+      {JOURNAL_CTA_TICKETS.introPerformingText}
+    </a>
+    {JOURNAL_CTA_TICKETS.introMid}
+    <a
       href="/apply"
       class="jcta-tickets__inline-link"
       data-ph-capture="apply_click"
       data-ph-section="journal_inline"
-      data-article-slug={articleSlug}>{JOURNAL_CTA_TICKETS.introApplyText}</a
-    >{JOURNAL_CTA_TICKETS.introPost}
+      data-article-slug={articleSlug}
+    >
+      {JOURNAL_CTA_TICKETS.introApplyText}
+    </a>
+    {JOURNAL_CTA_TICKETS.introPost}
   </p>
   <div class="jcta-tickets__btns">
     <a
@@ -31,7 +39,7 @@ const { articleSlug } = Astro.props;
       data-cta-position="journal_cta3_tickets"
       data-cta-text={JOURNAL_CTA_TICKETS.ticketsLabel}
       data-article-slug={articleSlug}
-      data-ph-capture="ticket_click"
+      data-ph-capture="tickets_page_click"
       data-ph-cta="tickets"
       data-ph-section="journal"
     >

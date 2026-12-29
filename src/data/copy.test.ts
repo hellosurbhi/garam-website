@@ -3,7 +3,6 @@ import {
   SITE,
   CITY_FOLLOW,
   JOURNAL_CTA_SOCIAL,
-  JOURNAL_CTA_WAITLIST,
   JOURNAL_CTA_TICKETS,
   VERDICT_BOX,
   MARQUEE_ITEMS,
@@ -59,13 +58,6 @@ describe("JOURNAL_CTA_SOCIAL copy", () => {
     expect(JOURNAL_CTA_SOCIAL.intro.length).toBeGreaterThan(0);
     expect(JOURNAL_CTA_SOCIAL.youtubeLabel).toContain("YouTube");
     expect(JOURNAL_CTA_SOCIAL.instagramLabel).toContain("Instagram");
-  });
-});
-
-describe("JOURNAL_CTA_WAITLIST copy", () => {
-  it("has an intro and a CTA label", () => {
-    expect(JOURNAL_CTA_WAITLIST.intro.length).toBeGreaterThan(0);
-    expect(JOURNAL_CTA_WAITLIST.ctaLabel.length).toBeGreaterThan(0);
   });
 });
 

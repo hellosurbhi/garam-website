@@ -102,7 +102,9 @@ const leadSource = `spice-list-${pageName}`;
 
 <script>
   import { cleanPhone } from "@/lib/phone";
-  import { identifyLead, trackLeadEvent, trackError } from "@/lib/analytics";
+  import { trackLeadEvent, trackError } from "@/lib/analytics";
+  import { submitEmailSignup } from "@/lib/emailSignup";
+  import { EMAIL_SIGNUP } from "@/data/copy";
   import { trackEnteredCity } from "@/lib/cityInput";
   import { buildLeadAttribution, getGeoCity } from "@/lib/leadAttribution";
   import { reportFailure } from "@/lib/failureAlert";
@@ -173,19 +175,14 @@ const leadSource = `spice-list-${pageName}`;
         submitBtn.textContent = "Sending...";
       }
       try {
-        const attribution = await buildLeadAttribution({ source: leadSource });
-        const captured = await captureLead({
+        const { captured } = await submitEmailSignup({
           email: savedEmail,
-          ...(nlCity
-            ? { city: nlCity, cityInputSource: submittedCitySource }
-            : {}),
-          ...attribution,
+          source: leadSource,
+          city: nlCity,
+          cityInputSource: submittedCitySource,
         });
         nlDocId = captured.id ? captured : null;
         safeLocalStorage.setItem("gmd-popup-subscribed", "true");
-        identifyLead(savedEmail, attribution);
-        trackLeadEvent("lead_email_submitted", attribution);
-        trackLeadEvent("email_signup", attribution);
         if (errorEl) {
           errorEl.textContent = "";
           errorEl.setAttribute("hidden", "");
@@ -233,9 +230,7 @@ const leadSource = `spice-list-${pageName}`;
         document.getElementById("nl-step-2")?.setAttribute("hidden", "");
         const successEl = document.getElementById("nl-success");
         const doneText = successEl?.querySelector(".nl-done-text");
-        if (doneText)
-          doneText.textContent =
-            "You're on the list! Check your email for discount codes.";
+        if (doneText) doneText.textContent = EMAIL_SIGNUP.success;
         successEl?.removeAttribute("hidden");
         return;
       }
@@ -314,9 +309,7 @@ const leadSource = `spice-list-${pageName}`;
     document.getElementById("nl-step-2")?.setAttribute("hidden", "");
     const successEl = document.getElementById("nl-success");
     const doneText = successEl?.querySelector(".nl-done-text");
-    if (doneText)
-      doneText.textContent =
-        "You're on the list! Check your email for discount codes.";
+    if (doneText) doneText.textContent = EMAIL_SIGNUP.success;
     successEl?.removeAttribute("hidden");
   });
 </script>

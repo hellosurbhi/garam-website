@@ -1,4 +1,5 @@
 ---
+import { youtubeThumbnail } from "@/data/socials";
 import { ARTICLE_ASKS, JOURNAL_CTA_SOCIAL } from "@/data/copy";
 import { SOCIAL_URLS } from "@/data/socials";
 
@@ -28,7 +29,7 @@ const {
       data-youtube-title={ARTICLE_ASKS.clipTitle}
     >
       <img
-        src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+        src={youtubeThumbnail(videoId)}
         alt={ARTICLE_ASKS.clipTitle}
         loading="lazy"
         width="480"

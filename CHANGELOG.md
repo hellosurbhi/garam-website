@@ -1,8 +1,16 @@
 # Changelog
 
+## fix(review): sold-early button, article boxes and saved location (2026-12-29)
+
+- The "notify me" button on city pages now hides once ticket sales open.
+- Long articles with headings bunched at the top keep all three blocks.
+- A block counts as seen only when at least half of it was on screen, once.
+- A saved location from the previous format survives a failed refresh.
+- A booking without times no longer risks breaking the site build.
+
 ## fix(screenshots): finish on changes that reach hundreds of pages (2026-12-29)
 
-- The capture job hit its 30 minute limit because city pages that differ only by city name were each photographed. The same layout edit on 8 or more pages of one kind is now sampled: 122 pages for this change instead of 628. Pages with a different picture or a repeated block are still photographed separately.
+- The capture job hit its 30 minute limit because city pages that differ only by city name were each photographed. The same layout edit on 8 or more pages of one kind is now sampled: 165 pages for this change instead of 628. Pages with a different picture, a repeated block or reordered content are still photographed separately.
 
 ## fix(leads): review findings on the new signup boxes (2026-12-29)
 

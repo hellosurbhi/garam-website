@@ -6,10 +6,15 @@ import { capture } from "@/lib/analytics";
  */
 export function wireCtaViewed(root: ParentNode = document): void {
   if (typeof IntersectionObserver === "undefined") return;
+  // One batch can hold several entries for a block already unobserved.
+  const seen = new WeakSet<Element>();
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+        // isIntersecting is also true below the threshold, so check the ratio.
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
+        if (seen.has(entry.target)) continue;
+        seen.add(entry.target);
         const block = entry.target as HTMLElement;
         observer.unobserve(block);
         capture("cta_viewed", { block: block.dataset.phView });

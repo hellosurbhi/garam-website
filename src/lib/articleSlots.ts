@@ -16,10 +16,13 @@ export function articleSlots(body: PostBlock[]): number[] {
   const pool = sectionEnds.length >= TARGETS.length ? sectionEnds : safe;
 
   const slots: number[] = [];
-  for (const target of TARGETS) {
+  for (const [index, target] of TARGETS.entries()) {
     const distance = (i: number) => Math.abs(i / body.length - target);
-    const [best] = pool
-      .filter((i) => i > (slots.at(-1) ?? 0))
+    const later = pool.filter((i) => i > (slots.at(-1) ?? 0));
+    // Leave one candidate for each block still to be placed.
+    const reserved = TARGETS.length - index - 1;
+    const [best] = later
+      .slice(0, Math.max(1, later.length - reserved))
       .sort((a, b) => distance(a) - distance(b));
     if (best !== undefined) slots.push(best);
   }

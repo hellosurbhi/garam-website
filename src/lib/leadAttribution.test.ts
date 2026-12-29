@@ -511,6 +511,19 @@ describe("bootstrapLeadAttribution — geo data", () => {
     vi.restoreAllMocks();
   });
 
+  it("keeps a version 2 location when the refresh fails", async () => {
+    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-city", "Chicago");
+    const fetchMock = vi.fn().mockRejectedValue(new Error("offline"));
+    vi.stubGlobal("fetch", fetchMock);
+
+    bootstrapLeadAttribution();
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+    await Promise.resolve();
+
+    expect(getGeoCity()).toBe("Chicago");
+  });
+
   it("fetches geo data from /api/geo on first bootstrap", () => {
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")

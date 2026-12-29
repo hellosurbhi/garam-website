@@ -103,7 +103,8 @@ async function readGeoResponse(res: Response): Promise<GeoResponse | null> {
 
 /** Migrate completed legacy sessions before exposing a consistent geo snapshot. */
 function getCachedGeo(): GeoResponse {
-  if (safeSessionStorage.getItem(GEO_FETCHED_KEY) === "1") {
+  const version = safeSessionStorage.getItem(GEO_FETCHED_KEY);
+  if (version === "1") {
     const city = safeSessionStorage.getItem(GEO_CITY_KEY);
     if (city) {
       try {
@@ -113,6 +114,11 @@ function getCachedGeo(): GeoResponse {
         safeSessionStorage.removeItem(GEO_CITY_KEY);
       }
     }
+  }
+  // Version 2 has no nearby-show answer. Keep its location, marked old so the
+  // next bootstrap asks for one and a failed request loses nothing.
+  if (version === "2") safeSessionStorage.setItem(GEO_FETCHED_AT_KEY, "0");
+  if (version === "1" || version === "2") {
     safeSessionStorage.setItem(GEO_FETCHED_KEY, GEO_CACHE_VERSION);
   }
   if (safeSessionStorage.getItem(GEO_FETCHED_KEY) !== GEO_CACHE_VERSION)

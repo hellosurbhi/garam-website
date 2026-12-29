@@ -11,6 +11,10 @@ describe("articleSlots", () => {
     expect(articleSlots(blocks("hpphpphpphpp"))).toEqual([3, 6, 9]);
   });
 
+  it("keeps room for later blocks when headings bunch up early", () => {
+    expect(articleSlots(blocks(`hphphph${"p".repeat(33)}`))).toEqual([2, 4, 6]);
+  });
+
   it("falls back to paragraph breaks without enough headings", () => {
     expect(articleSlots(blocks("pppppppp"))).toEqual([2, 4, 6]);
   });

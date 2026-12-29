@@ -1,4 +1,5 @@
 ---
+import { youtubeThumbnail } from "@/data/socials";
 import { YOUTUBE_VIDEO_ID, INSTAGRAM_REEL_URLS } from "@/lib/constants";
 import { ARTICLE_ASKS } from "@/data/copy";
 ---
@@ -20,7 +21,7 @@ import { ARTICLE_ASKS } from "@/data/copy";
         data-youtube-title={ARTICLE_ASKS.clipTitle}
       >
         <img
-          src={`https://i.ytimg.com/vi/${YOUTUBE_VIDEO_ID}/hqdefault.jpg`}
+          src={youtubeThumbnail(YOUTUBE_VIDEO_ID)}
           alt="Garam Masala Dating show video thumbnail"
           loading="lazy"
           width="480"

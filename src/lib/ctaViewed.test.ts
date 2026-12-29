@@ -28,14 +28,17 @@ describe("wireCtaViewed", () => {
     wireCtaViewed();
     const target = document.querySelector("div")!;
 
-    const fire = (isIntersecting: boolean) =>
-      notify(
-        [{ isIntersecting, target } as unknown as IntersectionObserverEntry],
-        {} as IntersectionObserver,
-      );
-    fire(false);
+    const entry = (isIntersecting: boolean, intersectionRatio: number) =>
+      ({
+        isIntersecting,
+        intersectionRatio,
+        target,
+      }) as unknown as IntersectionObserverEntry;
+    const fire = (...entries: IntersectionObserverEntry[]) =>
+      notify(entries, {} as IntersectionObserver);
+    fire(entry(false, 0), entry(true, 0.1));
     expect(capture).not.toHaveBeenCalled();
-    fire(true);
+    fire(entry(true, 0.6), entry(true, 0.4), entry(true, 0.6));
 
     expect(capture).toHaveBeenCalledExactlyOnceWith("cta_viewed", {
       block: "article_email",

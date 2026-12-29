@@ -30,7 +30,9 @@ export function applyVisitor(root: ParentNode, visitor: Visitor): void {
     root
       .querySelectorAll<HTMLAnchorElement>("[data-show-link]")
       .forEach((link) => {
-        link.href = `/api/go/${show.slug}`;
+        // A second apply keeps the click id and campaign tags already added.
+        const query = link.hasAttribute("data-go-ticket") ? link.search : "";
+        link.href = `/api/go/${show.slug}${query}`;
         link.setAttribute("data-go-ticket", "");
         Object.assign(link.dataset, {
           phCapture: "ticket_click",

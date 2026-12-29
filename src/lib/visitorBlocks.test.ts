@@ -49,3 +49,25 @@ describe("applyVisitor", () => {
     expect(get("ticket").hidden).toBe(true);
   });
 });
+
+describe("applyVisitor a second time", () => {
+  it("keeps the tracking already added to the ticket link", () => {
+    document.body.innerHTML = '<a data-show-link href="/tickets">Tickets</a>';
+    const visitor = {
+      situation: "on_sale_near" as const,
+      show: {
+        slug: "boston",
+        city: "Boston",
+        date: "January 16",
+        vendor: "eventbrite",
+      },
+    };
+    applyVisitor(document, visitor);
+    const link = document.querySelector("a")!;
+    link.href += "?eid=abc&utm_source=ig";
+    applyVisitor(document, visitor);
+    expect(link.getAttribute("href")).toBe(
+      "/api/go/boston?eid=abc&utm_source=ig",
+    );
+  });
+});

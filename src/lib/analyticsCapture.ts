@@ -9,6 +9,7 @@
  * enrichment, safe-navigation, and dataLayer forwarding are always applied.
  */
 
+import { VISITOR_SITUATION_KEY } from "./visitorMarket";
 import { safeSessionStorage } from "./safeStorage";
 
 export type CaptureProps = Record<string, unknown>;
@@ -139,7 +140,10 @@ export function enrichEvent(properties: CaptureProps = {}): CaptureProps {
     return stored || null;
   }
 
+  const visitorMarket = safeSessionStorage.getItem(VISITOR_SITUATION_KEY);
+
   return {
+    ...(visitorMarket ? { visitor_market: visitorMarket } : {}),
     current_url: url,
     pathname,
     source_page: pathname,

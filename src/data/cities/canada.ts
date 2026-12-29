@@ -19,7 +19,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Toronto Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Toronto" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Toronto" },
     ],
     areaServed: "Toronto, Ontario",
     addressLocality: "Toronto",
@@ -102,7 +102,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Vancouver Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Vancouver" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Vancouver" },
     ],
     areaServed: "Vancouver, British Columbia",
     addressLocality: "Vancouver",
@@ -179,7 +179,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Calgary Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Calgary" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Calgary" },
     ],
     areaServed: "Calgary, Alberta",
     addressLocality: "Calgary",
@@ -256,7 +256,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Edmonton Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Edmonton" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Edmonton" },
     ],
     areaServed: "Edmonton, Alberta",
     addressLocality: "Edmonton",
@@ -333,7 +333,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Ottawa Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Ottawa" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Ottawa" },
     ],
     areaServed: "Ottawa, Ontario",
     addressLocality: "Ottawa",
@@ -416,7 +416,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Montreal Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Montreal" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Montreal" },
     ],
     areaServed: "Montreal, Quebec",
     addressLocality: "Montreal",
@@ -500,7 +500,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Winnipeg Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Winnipeg" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Winnipeg" },
     ],
     areaServed: "Winnipeg, Manitoba",
     addressLocality: "Winnipeg",
@@ -577,7 +577,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Waterloo Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Waterloo" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Waterloo" },
     ],
     areaServed: "Waterloo and Kitchener, Ontario",
     addressLocality: "Waterloo",
@@ -654,7 +654,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Hamilton Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Hamilton" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Hamilton" },
     ],
     areaServed: "Hamilton, Ontario",
     addressLocality: "Hamilton",
@@ -740,7 +740,7 @@ export const canadaCities: Record<string, CityData> = {
       { label: "Join the London ON Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=London&state=ON",
+        href: "/apply#city=London&state=ON",
       },
     ],
     areaServed: "London, Ontario",
@@ -824,7 +824,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Halifax Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Halifax" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Halifax" },
     ],
     areaServed: "Halifax, Nova Scotia",
     addressLocality: "Halifax",
@@ -901,7 +901,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Saskatoon Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Saskatoon" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Saskatoon" },
     ],
     areaServed: "Saskatoon, Saskatchewan",
     addressLocality: "Saskatoon",
@@ -978,7 +978,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Regina Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Regina" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Regina" },
     ],
     areaServed: "Regina, Saskatchewan",
     addressLocality: "Regina",
@@ -1055,7 +1055,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Victoria Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Victoria" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Victoria" },
     ],
     areaServed: "Victoria, British Columbia",
     addressLocality: "Victoria",
@@ -1132,7 +1132,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Windsor Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Windsor" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Windsor" },
     ],
     areaServed: "Windsor, Ontario",
     addressLocality: "Windsor",
@@ -1215,7 +1215,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Brampton Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Brampton" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Brampton" },
     ],
     areaServed: "Brampton, Ontario",
     addressLocality: "Brampton",
@@ -1298,7 +1298,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Mississauga Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Mississauga" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Mississauga" },
     ],
     areaServed: "Mississauga, Ontario",
     addressLocality: "Mississauga",
@@ -1381,7 +1381,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Surrey Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Surrey" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Surrey" },
     ],
     areaServed: "Surrey, British Columbia",
     addressLocality: "Surrey",
@@ -1458,7 +1458,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Abbotsford Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Abbotsford" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Abbotsford" },
     ],
     areaServed: "Abbotsford, British Columbia",
     addressLocality: "Abbotsford",
@@ -1536,7 +1536,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Kelowna Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Kelowna" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Kelowna" },
     ],
     areaServed: "Kelowna, British Columbia",
     addressLocality: "Kelowna",
@@ -1615,7 +1615,7 @@ export const canadaCities: Record<string, CityData> = {
       { label: "Join the St. John’s Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=St.+John%27s&state=NL",
+        href: "/apply#city=St.+John%27s&state=NL",
       },
     ],
     areaServed: "St. John’s, Newfoundland and Labrador",
@@ -1699,7 +1699,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Moncton Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Moncton" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Moncton" },
     ],
     areaServed: "Moncton, New Brunswick",
     addressLocality: "Moncton",
@@ -1782,7 +1782,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Charlottetown Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Charlottetown" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Charlottetown" },
     ],
     areaServed: "Charlottetown, Prince Edward Island",
     addressLocality: "Charlottetown",
@@ -1859,7 +1859,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Fredericton Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Fredericton" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Fredericton" },
     ],
     areaServed: "Fredericton, New Brunswick",
     addressLocality: "Fredericton",
@@ -1943,7 +1943,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Thunder Bay Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Thunder+Bay" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Thunder+Bay" },
     ],
     areaServed: "Thunder Bay, Ontario",
     addressLocality: "Thunder Bay",
@@ -2020,7 +2020,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Guelph Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Guelph" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Guelph" },
     ],
     areaServed: "Guelph, Ontario",
     addressLocality: "Guelph",
@@ -2103,7 +2103,7 @@ export const canadaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Kingston Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Kingston" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Kingston" },
     ],
     areaServed: "Kingston, Ontario",
     addressLocality: "Kingston",

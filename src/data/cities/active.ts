@@ -21,7 +21,7 @@ export const activeCities: Record<string, CityData> = {
     ctas: [
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=New+York&state=NY",
+        href: "/apply#city=New+York&state=NY",
       },
     ],
     areaServed: "Manhattan, New York",
@@ -115,7 +115,7 @@ export const activeCities: Record<string, CityData> = {
     ctas: [
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Jersey+City&state=NJ",
+        href: "/apply#city=Jersey+City&state=NJ",
       },
     ],
     areaServed: "Jersey City, New Jersey",
@@ -203,7 +203,7 @@ export const activeCities: Record<string, CityData> = {
       { label: "Join the San Diego Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=San+Diego&state=CA",
+        href: "/apply#city=San+Diego&state=CA",
       },
     ],
     areaServed: "San Diego, California",
@@ -292,7 +292,7 @@ export const activeCities: Record<string, CityData> = {
       { label: "Join the LA Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Los+Angeles&state=CA",
+        href: "/apply#city=Los+Angeles&state=CA",
       },
     ],
     areaServed: "Los Angeles, California",
@@ -378,7 +378,7 @@ export const activeCities: Record<string, CityData> = {
     ctas: [
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=San+Francisco&state=CA",
+        href: "/apply#city=San+Francisco&state=CA",
       },
       { label: "Join the SF Waitlist", href: "#waitlist" },
     ],
@@ -466,7 +466,7 @@ export const activeCities: Record<string, CityData> = {
       { label: "Join the SLC Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Salt+Lake+City&state=UT",
+        href: "/apply#city=Salt+Lake+City&state=UT",
       },
     ],
     areaServed: "Salt Lake City, Utah",
@@ -545,7 +545,7 @@ export const activeCities: Record<string, CityData> = {
       { label: "Join the Philly Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Philadelphia&state=PA",
+        href: "/apply#city=Philadelphia&state=PA",
       },
     ],
     areaServed: "Philadelphia, Pennsylvania",
@@ -631,7 +631,7 @@ export const activeCities: Record<string, CityData> = {
       { label: "Join the Denver Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Denver&state=CO",
+        href: "/apply#city=Denver&state=CO",
       },
     ],
     areaServed: "Denver, Colorado",

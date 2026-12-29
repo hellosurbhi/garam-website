@@ -107,13 +107,17 @@ describe("useApplyForm: submit", () => {
     expect(reportFailure).not.toHaveBeenCalled();
   });
 
-  it("a city in the link replaces the saved location, country included", () => {
+  it.each([
+    "/apply#city=Mumbai&state=MH",
+    // Links shared before the city moved behind the #.
+    "/apply?city=Mumbai&state=MH",
+  ])("a city in %s replaces the saved location, country included", (link) => {
     controller.saved = {
       city: "Austin",
       state: "TX",
       country: "United States",
     };
-    window.history.pushState({}, "", "/apply?city=Mumbai&state=MH");
+    window.history.pushState({}, "", link);
     try {
       const { result } = renderHook(() => useApplyForm());
       expect(result.current.form.city).toBe("Mumbai");

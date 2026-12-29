@@ -21,7 +21,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
       { label: "Join the Dallas Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Dallas&state=TX",
+        href: "/apply#city=Dallas&state=TX",
       },
     ],
     areaServed: "Dallas, Texas",
@@ -107,7 +107,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
       { label: "Join the Houston Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Houston&state=TX",
+        href: "/apply#city=Houston&state=TX",
       },
     ],
     areaServed: "Houston, Texas",
@@ -192,7 +192,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
       { label: "Join the Austin Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Austin&state=TX",
+        href: "/apply#city=Austin&state=TX",
       },
     ],
     areaServed: "Austin, Texas",
@@ -278,7 +278,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
       { label: "Join the San Antonio Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=San+Antonio&state=TX",
+        href: "/apply#city=San+Antonio&state=TX",
       },
     ],
     areaServed: "San Antonio, Texas",
@@ -363,7 +363,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
       { label: "Join the College Station Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=College+Station&state=TX",
+        href: "/apply#city=College+Station&state=TX",
       },
     ],
     areaServed: "College Station, Texas",
@@ -443,7 +443,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
       { label: "Join the OKC Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Oklahoma+City&state=OK",
+        href: "/apply#city=Oklahoma+City&state=OK",
       },
     ],
     areaServed: "Oklahoma City, Oklahoma",
@@ -523,7 +523,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
       { label: "Join the New Orleans Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=New+Orleans&state=LA",
+        href: "/apply#city=New+Orleans&state=LA",
       },
     ],
     areaServed: "New Orleans, Louisiana",

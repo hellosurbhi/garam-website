@@ -19,7 +19,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the London Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=London" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=London" },
     ],
     areaServed: "London, United Kingdom",
     addressLocality: "London",
@@ -96,7 +96,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Birmingham Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Birmingham" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Birmingham" },
     ],
     areaServed: "Birmingham, United Kingdom",
     addressLocality: "Birmingham",
@@ -180,7 +180,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Leicester Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Leicester" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Leicester" },
     ],
     areaServed: "Leicester, United Kingdom",
     addressLocality: "Leicester",
@@ -264,7 +264,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Manchester Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Manchester" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Manchester" },
     ],
     areaServed: "Manchester, United Kingdom",
     addressLocality: "Manchester",
@@ -341,7 +341,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Leeds Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Leeds" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Leeds" },
     ],
     areaServed: "Leeds, United Kingdom",
     addressLocality: "Leeds",
@@ -425,7 +425,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Bradford Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Bradford" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Bradford" },
     ],
     areaServed: "Bradford, United Kingdom",
     addressLocality: "Bradford",
@@ -508,7 +508,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Coventry Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Coventry" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Coventry" },
     ],
     areaServed: "Coventry, United Kingdom",
     addressLocality: "Coventry",
@@ -591,7 +591,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Glasgow Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Glasgow" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Glasgow" },
     ],
     areaServed: "Glasgow, United Kingdom",
     addressLocality: "Glasgow",
@@ -669,7 +669,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Edinburgh Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Edinburgh" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Edinburgh" },
     ],
     areaServed: "Edinburgh, United Kingdom",
     addressLocality: "Edinburgh",
@@ -746,7 +746,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Nottingham Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Nottingham" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Nottingham" },
     ],
     areaServed: "Nottingham, United Kingdom",
     addressLocality: "Nottingham",
@@ -823,7 +823,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Liverpool Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Liverpool" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Liverpool" },
     ],
     areaServed: "Liverpool, United Kingdom",
     addressLocality: "Liverpool",
@@ -906,7 +906,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Sheffield Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Sheffield" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Sheffield" },
     ],
     areaServed: "Sheffield, United Kingdom",
     addressLocality: "Sheffield",
@@ -989,7 +989,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Cambridge Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Cambridge" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Cambridge" },
     ],
     areaServed: "Cambridge, United Kingdom",
     addressLocality: "Cambridge",
@@ -1066,7 +1066,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Oxford Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Oxford" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Oxford" },
     ],
     areaServed: "Oxford, United Kingdom",
     addressLocality: "Oxford",
@@ -1143,7 +1143,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Southampton Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Southampton" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Southampton" },
     ],
     areaServed: "Southampton, United Kingdom",
     addressLocality: "Southampton",
@@ -1220,7 +1220,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Bristol Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Bristol" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Bristol" },
     ],
     areaServed: "Bristol, United Kingdom",
     addressLocality: "Bristol",
@@ -1297,7 +1297,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Wolverhampton Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Wolverhampton" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Wolverhampton" },
     ],
     areaServed: "Wolverhampton, United Kingdom",
     addressLocality: "Wolverhampton",
@@ -1380,7 +1380,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Luton Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Luton" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Luton" },
     ],
     areaServed: "Luton, United Kingdom",
     addressLocality: "Luton",
@@ -1457,7 +1457,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Slough Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Slough" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Slough" },
     ],
     areaServed: "Slough, United Kingdom",
     addressLocality: "Slough",
@@ -1535,7 +1535,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Reading Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Reading" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Reading" },
     ],
     areaServed: "Reading, United Kingdom",
     addressLocality: "Reading",
@@ -1613,7 +1613,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Newcastle Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Newcastle" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Newcastle" },
     ],
     areaServed: "Newcastle upon Tyne, United Kingdom",
     addressLocality: "Newcastle upon Tyne",
@@ -1697,7 +1697,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Derby Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Derby" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Derby" },
     ],
     areaServed: "Derby, United Kingdom",
     addressLocality: "Derby",
@@ -1781,7 +1781,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Middlesbrough Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Middlesbrough" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Middlesbrough" },
     ],
     areaServed: "Middlesbrough, United Kingdom",
     addressLocality: "Middlesbrough",
@@ -1858,7 +1858,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Sunderland Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Sunderland" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Sunderland" },
     ],
     areaServed: "Sunderland, United Kingdom",
     addressLocality: "Sunderland",
@@ -1935,7 +1935,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Swansea Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Swansea" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Swansea" },
     ],
     areaServed: "Swansea, United Kingdom",
     addressLocality: "Swansea",
@@ -2012,7 +2012,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Bath Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Bath" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Bath" },
     ],
     areaServed: "Bath, United Kingdom",
     addressLocality: "Bath",
@@ -2089,7 +2089,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Exeter Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Exeter" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Exeter" },
     ],
     areaServed: "Exeter, United Kingdom",
     addressLocality: "Exeter",
@@ -2166,7 +2166,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the York Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=York" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=York" },
     ],
     areaServed: "York, United Kingdom",
     addressLocality: "York",
@@ -2249,7 +2249,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Durham Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Durham" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Durham" },
     ],
     areaServed: "Durham, United Kingdom",
     addressLocality: "Durham",
@@ -2327,7 +2327,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Norwich Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Norwich" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Norwich" },
     ],
     areaServed: "Norwich, United Kingdom",
     addressLocality: "Norwich",
@@ -2411,7 +2411,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Lancaster Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Lancaster" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Lancaster" },
     ],
     areaServed: "Lancaster, United Kingdom",
     addressLocality: "Lancaster",
@@ -2488,7 +2488,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Warwick Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Warwick" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Warwick" },
     ],
     areaServed: "Warwick and Leamington Spa, United Kingdom",
     addressLocality: "Leamington Spa",
@@ -2572,7 +2572,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Loughborough Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Loughborough" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Loughborough" },
     ],
     areaServed: "Loughborough, United Kingdom",
     addressLocality: "Loughborough",
@@ -2655,7 +2655,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Stoke Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Stoke-on-Trent" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Stoke-on-Trent" },
     ],
     areaServed: "Stoke-on-Trent, United Kingdom",
     addressLocality: "Stoke-on-Trent",
@@ -2738,7 +2738,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Peterborough Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Peterborough" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Peterborough" },
     ],
     areaServed: "Peterborough, United Kingdom",
     addressLocality: "Peterborough",
@@ -2816,7 +2816,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Walsall Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Walsall" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Walsall" },
     ],
     areaServed: "Walsall, United Kingdom",
     addressLocality: "Walsall",
@@ -2899,7 +2899,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Oldham Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Oldham" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Oldham" },
     ],
     areaServed: "Oldham, United Kingdom",
     addressLocality: "Oldham",
@@ -2982,7 +2982,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Blackburn Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Blackburn" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Blackburn" },
     ],
     areaServed: "Blackburn, United Kingdom",
     addressLocality: "Blackburn",
@@ -3059,7 +3059,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Bolton Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Bolton" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Bolton" },
     ],
     areaServed: "Bolton, United Kingdom",
     addressLocality: "Bolton",
@@ -3142,7 +3142,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Huddersfield Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Huddersfield" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Huddersfield" },
     ],
     areaServed: "Huddersfield, United Kingdom",
     addressLocality: "Huddersfield",
@@ -3220,7 +3220,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Cardiff Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Cardiff" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Cardiff" },
     ],
     areaServed: "Cardiff, United Kingdom",
     addressLocality: "Cardiff",
@@ -3297,7 +3297,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Belfast Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Belfast" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Belfast" },
     ],
     areaServed: "Belfast, United Kingdom",
     addressLocality: "Belfast",
@@ -3380,7 +3380,7 @@ export const ukCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Aberdeen Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Aberdeen" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Aberdeen" },
     ],
     areaServed: "Aberdeen, United Kingdom",
     addressLocality: "Aberdeen",

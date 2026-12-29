@@ -21,7 +21,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the DC Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Washington+DC&state=DC",
+        href: "/apply#city=Washington+DC&state=DC",
       },
     ],
     areaServed: "Washington DC, Virginia, Maryland",
@@ -106,7 +106,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Atlanta Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Atlanta&state=GA",
+        href: "/apply#city=Atlanta&state=GA",
       },
     ],
     areaServed: "Atlanta, Georgia",
@@ -191,7 +191,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Charlotte Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Charlotte&state=NC",
+        href: "/apply#city=Charlotte&state=NC",
       },
     ],
     areaServed: "Charlotte, North Carolina",
@@ -276,7 +276,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Triangle Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Raleigh&state=NC",
+        href: "/apply#city=Raleigh&state=NC",
       },
     ],
     areaServed: "Raleigh-Durham, North Carolina",
@@ -359,7 +359,7 @@ export const usSoutheastCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Tampa Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Tampa&state=FL" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Tampa&state=FL" },
     ],
     areaServed: "Tampa, Florida",
     addressLocality: "Tampa",
@@ -437,7 +437,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Orlando Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Orlando&state=FL",
+        href: "/apply#city=Orlando&state=FL",
       },
     ],
     areaServed: "Orlando, Florida",
@@ -514,7 +514,7 @@ export const usSoutheastCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Miami Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Miami&state=FL" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Miami&state=FL" },
     ],
     areaServed: "Miami, Florida",
     addressLocality: "Miami",
@@ -592,7 +592,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Jacksonville Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Jacksonville&state=FL",
+        href: "/apply#city=Jacksonville&state=FL",
       },
     ],
     areaServed: "Jacksonville, Florida",
@@ -672,7 +672,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Nashville Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Nashville&state=TN",
+        href: "/apply#city=Nashville&state=TN",
       },
     ],
     areaServed: "Nashville, Tennessee",
@@ -758,7 +758,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Baltimore Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Baltimore&state=MD",
+        href: "/apply#city=Baltimore&state=MD",
       },
     ],
     areaServed: "Baltimore, Maryland",
@@ -843,7 +843,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Richmond Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Richmond&state=VA",
+        href: "/apply#city=Richmond&state=VA",
       },
     ],
     areaServed: "Richmond, Virginia",
@@ -928,7 +928,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Charlottesville Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Charlottesville&state=VA",
+        href: "/apply#city=Charlottesville&state=VA",
       },
     ],
     areaServed: "Charlottesville, Virginia",
@@ -1013,7 +1013,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Blacksburg Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Blacksburg&state=VA",
+        href: "/apply#city=Blacksburg&state=VA",
       },
     ],
     areaServed: "Blacksburg, Virginia",
@@ -1098,7 +1098,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Knoxville Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Knoxville&state=TN",
+        href: "/apply#city=Knoxville&state=TN",
       },
     ],
     areaServed: "Knoxville, Tennessee",
@@ -1183,7 +1183,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Greenville Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Greenville&state=SC",
+        href: "/apply#city=Greenville&state=SC",
       },
     ],
     areaServed: "Greenville, South Carolina",
@@ -1269,7 +1269,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       { label: "Join the Savannah Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Savannah&state=GA",
+        href: "/apply#city=Savannah&state=GA",
       },
     ],
     areaServed: "Savannah, Georgia",

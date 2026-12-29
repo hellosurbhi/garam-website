@@ -21,7 +21,7 @@ export const usWestCities: Record<string, CityData> = {
       { label: "Join the San Jose Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=San+Jose&state=CA",
+        href: "/apply#city=San+Jose&state=CA",
       },
     ],
     areaServed: "San Jose, California",
@@ -108,7 +108,7 @@ export const usWestCities: Record<string, CityData> = {
       { label: "Join the Sacramento Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Sacramento&state=CA",
+        href: "/apply#city=Sacramento&state=CA",
       },
     ],
     areaServed: "Sacramento, California",
@@ -192,7 +192,7 @@ export const usWestCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Davis Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Davis&state=CA" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Davis&state=CA" },
     ],
     areaServed: "Davis, California",
     addressLocality: "Davis",
@@ -277,7 +277,7 @@ export const usWestCities: Record<string, CityData> = {
       { label: "Join the Irvine Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Irvine&state=CA",
+        href: "/apply#city=Irvine&state=CA",
       },
     ],
     areaServed: "Irvine, California",
@@ -363,7 +363,7 @@ export const usWestCities: Record<string, CityData> = {
       { label: "Join the Seattle Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Seattle&state=WA",
+        href: "/apply#city=Seattle&state=WA",
       },
     ],
     areaServed: "Seattle, Washington",
@@ -449,7 +449,7 @@ export const usWestCities: Record<string, CityData> = {
       { label: "Join the Portland Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Portland&state=OR",
+        href: "/apply#city=Portland&state=OR",
       },
     ],
     areaServed: "Portland, Oregon",
@@ -535,7 +535,7 @@ export const usWestCities: Record<string, CityData> = {
       { label: "Join the Phoenix Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Phoenix&state=AZ",
+        href: "/apply#city=Phoenix&state=AZ",
       },
     ],
     areaServed: "Phoenix, Arizona",
@@ -621,7 +621,7 @@ export const usWestCities: Record<string, CityData> = {
       { label: "Join the Tucson Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Tucson&state=AZ",
+        href: "/apply#city=Tucson&state=AZ",
       },
     ],
     areaServed: "Tucson, Arizona",
@@ -707,7 +707,7 @@ export const usWestCities: Record<string, CityData> = {
       { label: "Join the Las Vegas Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Las+Vegas&state=NV",
+        href: "/apply#city=Las+Vegas&state=NV",
       },
     ],
     areaServed: "Las Vegas, Nevada",
@@ -792,7 +792,7 @@ export const usWestCities: Record<string, CityData> = {
       { label: "Join the Albuquerque Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Albuquerque&state=NM",
+        href: "/apply#city=Albuquerque&state=NM",
       },
     ],
     areaServed: "Albuquerque, New Mexico",
@@ -869,7 +869,7 @@ export const usWestCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Boise Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Boise&state=ID" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Boise&state=ID" },
     ],
     areaServed: "Boise, Idaho",
     addressLocality: "Boise",
@@ -954,7 +954,7 @@ export const usWestCities: Record<string, CityData> = {
       { label: "Join the Honolulu Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Honolulu&state=HI",
+        href: "/apply#city=Honolulu&state=HI",
       },
     ],
     areaServed: "Honolulu, Hawaii",

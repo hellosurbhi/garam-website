@@ -19,7 +19,7 @@ export const australiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Sydney Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Sydney" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Sydney" },
     ],
     areaServed: "Sydney, New South Wales",
     addressLocality: "Sydney",
@@ -102,7 +102,7 @@ export const australiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Melbourne Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Melbourne" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Melbourne" },
     ],
     areaServed: "Melbourne, Victoria",
     addressLocality: "Melbourne",
@@ -180,7 +180,7 @@ export const australiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Brisbane Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Brisbane" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Brisbane" },
     ],
     areaServed: "Brisbane, Queensland",
     addressLocality: "Brisbane",
@@ -257,7 +257,7 @@ export const australiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Perth Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Perth" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Perth" },
     ],
     areaServed: "Perth, Western Australia",
     addressLocality: "Perth",
@@ -334,7 +334,7 @@ export const australiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Adelaide Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Adelaide" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Adelaide" },
     ],
     areaServed: "Adelaide, South Australia",
     addressLocality: "Adelaide",
@@ -412,7 +412,7 @@ export const australiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Canberra Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Canberra" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Canberra" },
     ],
     areaServed: "Canberra, Australian Capital Territory",
     addressLocality: "Canberra",
@@ -495,7 +495,7 @@ export const australiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Gold Coast Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Gold+Coast" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Gold+Coast" },
     ],
     areaServed: "Gold Coast, Queensland",
     addressLocality: "Gold Coast",
@@ -578,7 +578,7 @@ export const australiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Newcastle Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Newcastle+AU" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Newcastle+AU" },
     ],
     areaServed: "Newcastle, New South Wales",
     addressLocality: "Newcastle",
@@ -655,7 +655,7 @@ export const australiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Hobart Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Hobart" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Hobart" },
     ],
     areaServed: "Hobart, Tasmania",
     addressLocality: "Hobart",

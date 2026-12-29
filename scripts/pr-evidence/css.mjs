@@ -1,4 +1,13 @@
 // The space that may end a hex escape; a Windows line end counts as one.
+/**
+ * One candidate of a srcset: its address, then its sizes. WHY as a browser
+ * splits it: the address runs to the next space and drops trailing commas, and
+ * the sizes run to the next comma outside brackets. So "a.png 1x,b.png" is two
+ * files and a data: address keeps its own commas.
+ */
+export const SRCSET_CANDIDATE =
+  /[^\s,](?:\S*[^\s,])?(?:\s+(?:\([^)]*\)?|[^,(\s])+)*/g;
+
 const END = String.raw`(?:\r\n|\s)?`;
 // One letter of "url", plain or escaped.
 const letter = (char, ...codes) =>

@@ -29,7 +29,11 @@ import {
   splitsWhole,
   frameParts,
 } from "./pr-evidence/changes.mjs";
-import { cssReferences, rewriteCss } from "./pr-evidence/css.mjs";
+import {
+  SRCSET_CANDIDATE,
+  cssReferences,
+  rewriteCss,
+} from "./pr-evidence/css.mjs";
 import {
   VIEWPORTS,
   assertLocalUrl,
@@ -124,10 +128,11 @@ const SCRIPT_SPACE = /\s*/y;
 const LITERALS = {
   '"': /(?:\\(?:\r\n|[^])|[^\\\n\r"])+/y,
   "'": /(?:\\(?:\r\n|[^])|[^\\\n\r'])+/y,
-  "`": /(?:\\(?:\r\n|[^])|[^\\\n`])+/y,
+  // May run over lines; a real "${" ends it, so no closing quote follows.
+  "`": /(?:\\(?:\r\n|[^])|\$(?!\{)|[^\\`$])+/y,
 };
 const JS_ESCAPE =
-  /\\(?:x([0-9a-f]{2})|u([0-9a-f]{4})|u\{([0-9a-f]{1,6})\}|(\r\n|[^]))/gi;
+  /\\(?:x([0-9a-fA-F]{2})|u([0-9a-fA-F]{4})|u\{0*([0-9a-fA-F]{1,6})\}|(\r\n|[^]))/g;
 const JS_CONTROLS = {
   b: "\b",
   f: "\f",
@@ -201,6 +206,15 @@ function scriptReferences(text) {
       i = end + needle.length;
     }
   };
+  const spells = (from, parts) => {
+    let i = from;
+    for (const part of parts) {
+      i = skip(i);
+      if (!text.startsWith(part, i)) return false;
+      i += part.length;
+    }
+    return true;
+  };
   const found = [];
   for (const match of text.matchAll(SCRIPT_KEYWORD)) {
     const url = match[0] === "new";
@@ -217,26 +231,34 @@ function scriptReferences(text) {
     literal.lastIndex = i + 1;
     const value = literal.exec(text)?.[0];
     const end = i + 1 + (value?.length ?? 0);
-    if (!value || text[end] !== quote || isTemplate(quote, value)) continue;
+    if (!value || text[end] !== quote) continue;
     if (url) {
       const comma = skip(end + 1);
       if (text[comma] !== ",") continue;
-      if (!text.startsWith("import.meta.url", skip(comma + 1))) continue;
-    } else if (!/^\.{1,2}\//.test(jsUnescape(value))) continue;
-    // WHY: a keyword in a comment between the parts reaches the same name, or
-    // one inside that comment. Ranges must stay in order for the rewrite.
-    if (found.length && i + 1 <= found.at(-1).end) continue;
+      if (!spells(comma + 1, ["import", ".", "meta", ".", "url"])) continue;
+    } else if (!/^\.{0,2}\//.test(jsUnescape(value))) continue;
     found.push({ start: i + 1, end, value });
   }
-  return found;
+  return found.sort((a, b) => a.start - b.start);
 }
-/** A list of pictures with sizes, split so its separators fall at odd places. */
+/**
+ * The names to rewrite, in order and apart. WHY the shorter of two that
+ * overlap: a stray quote in a comment opens a long false name that runs into
+ * the real one. Every candidate is still hashed.
+ */
+function apartReferences(text) {
+  const kept = [];
+  for (const next of scriptReferences(text)) {
+    const last = kept.at(-1);
+    if (!last || next.start > last.end) kept.push(next);
+    else if (next.end - next.start < last.end - last.start)
+      kept[kept.length - 1] = next;
+  }
+  return kept;
+}
+/** A list of pictures with sizes, split so its candidates fall at odd places. */
 const splitSrcset = (value) =>
-  // WHY split on a comma only after a size: "a.png 1x,b.png" is two files,
-  // while a data: address may hold commas of its own.
-  value.split(/(,\s+|(?<=\s[\d.]+(?:e[+-]?\d+)?[wx]),)/i);
-// Only a template string can hold a substitution; "$" elsewhere is the name.
-const isTemplate = (quote, value) => quote === "`" && value.includes("${");
+  value.split(new RegExp(`(${SRCSET_CANDIDATE.source})`));
 // Only under /_astro/ is a middle part a build hash; elsewhere it is the name.
 const HASH_SEGMENT = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}(?=\.[a-z0-9]+$)/i;
 
@@ -328,12 +350,7 @@ export function absoluteReferences(html, route) {
   const srcset = (value) =>
     splitSrcset(value)
       .map((part, i) =>
-        i % 2
-          ? part
-          : part.replace(
-              /^(\s*)(\S*?)(,*)(?=\s|$)/,
-              (_, gap, ref, comma) => gap + resolve(ref) + comma,
-            ),
+        i % 2 ? part.replace(/^\S+/, (ref) => resolve(ref)) : part,
       )
       .join("");
   const code = (element) => {
@@ -347,7 +364,7 @@ export function absoluteReferences(html, route) {
     const text = element.textContent;
     let out = "";
     let done = 0;
-    for (const { start, end, value } of scriptReferences(text)) {
+    for (const { start, end, value } of apartReferences(text)) {
       const found = local(jsUnescape(value));
       if (found === null) continue;
       out += text.slice(done, start) + found;
@@ -360,7 +377,13 @@ export function absoluteReferences(html, route) {
       if (element.localName === "base") continue;
       for (const attribute of element.attributes) {
         const { name, value } = attribute;
-        if (URL_ATTRIBUTES.has(name)) attribute.value = styled(value);
+        // WHY any bracket in an svg: "u\72l(" is url( too.
+        const styles =
+          URL_ATTRIBUTES.has(name) ||
+          (element.namespaceURI.endsWith("/svg") &&
+            !REFERENCE_ATTRIBUTES.has(name) &&
+            value.includes("("));
+        if (styles) attribute.value = styled(value);
         else if (REFERENCE_ATTRIBUTES.has(name)) {
           attribute.value = /srcset$/.test(name)
             ? srcset(value)
@@ -590,12 +613,12 @@ function parseSvg(text) {
       // The instruction's text is not parsed, so read its references here.
       found.push(
         href.replace(
-          /&(?:#(x?)([0-9a-f]+)|(amp|lt|gt|quot|apos));/gi,
-          (_, hex, code, name) =>
+          /&(?:#x([0-9a-fA-F]+)|#([0-9]+)|(amp|lt|gt|quot|apos));/g,
+          (_, hex, decimal, name) =>
             name
-              ? XML_ENTITIES[name.toLowerCase()]
+              ? XML_ENTITIES[name]
               : String.fromCodePoint(
-                  Math.min(parseInt(code, hex ? 16 : 10), 0x10ffff),
+                  Math.min(parseInt(hex ?? decimal, hex ? 16 : 10), 0x10ffff),
                 ),
         ),
       );
@@ -611,8 +634,8 @@ function parseSvg(text) {
       if (localName === "srcset") {
         found.push(
           ...splitSrcset(value)
-            .filter((_, i) => i % 2 === 0)
-            .map((part) => part.trim().split(/\s/)[0].replace(/,+$/, "")),
+            .filter((_, i) => i % 2)
+            .map((part) => part.split(/\s/)[0]),
         );
       } else if (
         ["src", "data", "poster"].includes(localName) ||

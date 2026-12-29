@@ -1,5 +1,6 @@
 /** Photograph local builds and compose one BEFORE and AFTER picture per change. */
 import { SKIP_SELECTOR, describeBlocks } from "./changes.mjs";
+import { SRCSET_CANDIDATE } from "./css.mjs";
 
 export const VIEWPORTS = [
   { name: "phone", width: 375, height: 812 },
@@ -260,11 +261,11 @@ async function measureBlocks(page, whole) {
         const sources = (el) => {
           const src = el.getAttribute("src");
           const set = (el.getAttribute("srcset") ?? "")
-            .split(/,\\s+|(?<=\\s[\\d.]+(?:e[+-]?\\d+)?[wx]),/i)
-            .map((candidate) => {
-              const [url, size] = candidate.trim().split(/\\s+/);
-              return url ? [address(url), size].filter(Boolean).join(" ") : "";
-            });
+            .match(${SRCSET_CANDIDATE})
+            ?.map((candidate) => {
+              const [url, size] = candidate.split(/\\s+/);
+              return [address(url), size].filter(Boolean).join(" ");
+            }) ?? [""];
           const poster = el.getAttribute("poster");
           // WHY: an svg names the file it draws in href.
           const href = /^(use|image)$/.test(el.localName)
@@ -726,6 +727,8 @@ const AVERAGE_DRIFT = 64;
 // How far the pixels of one square may sit from the other picture's on average,
 // summed over the three colours.
 const SPREAD_DRIFT = 96;
+// How much the step from a pixel to its right neighbour may change on average.
+const TEXTURE_DRIFT = 384;
 
 /**
  * The first row where two equally sized RGBA blocks hold colours the other has
@@ -739,6 +742,8 @@ const SPREAD_DRIFT = 96;
  * both. A square passes if it fits at some offset up to a row either way.
  * WHY that test reads two rows at a time, on both sides: a picture drawn half a
  * pixel lower turns fine rows into grey, whichever side it happens on.
+ * WHY steps along a row as well: that averaging turns a fine checkerboard and
+ * level stripes into the same grey, and only one of them changes sideways.
  * `redrawn` marks pictures: their pixels skip the first test, so a changed
  * backdrop behind a see through one still shows in the squares. Only their
  * "rim", where coverage of the background changes, skips both.
@@ -753,11 +758,12 @@ export function firstStrayRow(
   size,
   redrawn = () => false,
 ) {
-  const { drift, cell = 8, average = 64, spread = 96 } = size;
+  const { drift, cell = 8, average = 64, spread = 96, texture = 384 } = size;
   // How far one square's colour sits from the other picture's, `dy` rows away.
   const apart = (top, start, dy) => {
     const sum = [0, 0, 0];
     let total = 0;
+    let steps = 0;
     let count = 0;
     const clamp = (row) => Math.min(height - 1, Math.max(0, row));
     for (let row = top; row < Math.min(height, top + cell); row += 1) {
@@ -771,8 +777,16 @@ export function firstStrayRow(
         const under = (y) =>
           y + 1 < height && !covered(y + 1, col) ? width * 4 : 0;
         const [di, dj, dl] = [under(row), under(above), under(below)];
+        const next = col + 1 < width && !covered(row, col + 1) ? 4 : 0;
         for (let k = 0; k < 3; k += 1) {
           sum[k] += left[i + k] - (right[j + k] + right[l + k]) / 2;
+          // WHY each row's steps apart: blending two checkerboard rows first
+          // would leave none.
+          steps +=
+            Math.abs(left[i + next + k] - left[i + k]) -
+            (Math.abs(right[j + next + k] - right[j + k]) +
+              Math.abs(right[l + next + k] - right[l + k])) /
+              2;
           total += Math.abs(
             (left[i + k] + left[i + di + k]) / 2 -
               (right[j + k] +
@@ -786,7 +800,11 @@ export function firstStrayRow(
       }
     }
     const mix = sum.reduce((all, n) => all + Math.abs(n), 0);
-    return mix > average * count || total > spread * count;
+    return (
+      mix > average * count ||
+      total > spread * count ||
+      Math.abs(steps) > texture * count
+    );
   };
   const shifted = () => {
     for (let top = 0; top < height; top += cell) {
@@ -978,6 +996,7 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
         cell: CELL,
         average: AVERAGE_DRIFT,
         spread: SPREAD_DRIFT,
+        texture: TEXTURE_DRIFT,
       },
     },
   );

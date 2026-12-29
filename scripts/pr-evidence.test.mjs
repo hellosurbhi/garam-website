@@ -3286,14 +3286,11 @@ describe("twenty second review round", () => {
     absoluteReferences(`<script type="module">${code}</script>`, "/a/b");
 
   it.each([
-    [
-      'import x from /* was import "./old.js" */ "./y.js";',
-      'import x from /* was import "./old.js" */ "/a/y.js";',
-    ],
+    ['import x from /* was import "./old.js" */ "./y.js";', '*/ "/a/y.js";'],
     ['import // from\n "./y.js";', 'import // from\n "/a/y.js";'],
     [
       'new URL(/* import "./q.js" */ "./art.svg", import.meta.url);',
-      'new URL(/* import "./q.js" */ "/a/art.svg", import.meta.url);',
+      '*/ "/a/art.svg", import.meta.url);',
     ],
     [
       'new /* x */ URL ("./art.svg", import.meta.url);',
@@ -3351,4 +3348,69 @@ it.each([
   [{ x: 0, y: 0, width: 100, height: 100 }, 103, 50, false],
 ])("places a pixel in %j at %i,%i: %s", (rect, x, y, zone) => {
   expect(pictureZone([rect], x, y)).toBe(zone);
+});
+
+describe("twenty third review round", () => {
+  const rewrite = (script) =>
+    absoluteReferences(`<script type="module">${script}</script>`, "/a/");
+
+  it.each([
+    ['/* from `./x */ import "./real.js"; const t = `hi`;', '"/a/real.js"'],
+    ["/* import './a */ import \"./it's.js\"", "/a/it%27s.js"],
+    ['new URL("./a.svg", import . meta /* c */ . url)', '"/a/a.svg"'],
+    ['import "./\\X61.js"', "/a/X61.js"],
+    ['import "./\\u{0000041}.js"', '"/a/A.js"'],
+    ["new URL(`./a\n.svg`, import.meta.url)", "`/a/a.svg`"],
+    ["new URL(`./\\${a}.svg`, import.meta.url)", "/a/%24%7Ba%7D.svg"],
+    ['import "/\\x61.js"', '"/a.js"'],
+  ])("reads %s", (script, expected) => {
+    expect(rewrite(script)).toContain(expected);
+  });
+
+  it("leaves a template with a substitution alone", () => {
+    const script = "new URL(`./${a}.svg`, import.meta.url)";
+    expect(rewrite(script)).toContain(script);
+  });
+
+  it.each([
+    "a.png 100w 50h,b.png 200w 100h",
+    "a.png -1x,b.png 2x",
+    "a.png,, b.png 2x",
+  ])("finds both pictures of %s", (set) => {
+    const out = absoluteReferences(`<img srcset="${set}">`, "/a/");
+    expect(out).toContain("/a/a.png");
+    expect(out).toContain("/a/b.png");
+  });
+
+  it("resolves a url in any attribute of an inline svg", () => {
+    const out = absoluteReferences(
+      '<svg><rect cursor="url(c.png)"/></svg><img alt="url(d.png)">',
+      "/a/",
+    );
+    expect(out).toContain("/a/c.png");
+    expect(out).toContain('alt="url(d.png)"');
+  });
+
+  const size = 32;
+  const block = (value) => {
+    const data = new Uint8ClampedArray(size * size * 4).fill(255);
+    for (let y = 0; y < size; y += 1)
+      for (let x = 0; x < size; x += 1)
+        data.fill(value(x, y), (y * size + x) * 4, (y * size + x) * 4 + 3);
+    return data;
+  };
+  const checker = block((x, y) => ((x + y) % 2) * 255);
+  const level = block((_, y) => (y % 2) * 255);
+  const grey = block(() => 128);
+  const stray = (a, b, redrawn) =>
+    firstStrayRow(a, b, size, size, () => false, { drift: 8 }, redrawn);
+
+  it.each([
+    ["stripes", checker, level],
+    ["checkerboard", level, checker],
+    ["grey", checker, grey],
+  ])("sees a checkerboard or stripes turned into %s", (_, a, b) => {
+    expect(stray(a, b)).toBe(0);
+    expect(stray(a, b, () => "inside")).toBe(0);
+  });
 });

@@ -310,15 +310,23 @@ export function buildLiveCityCopy(
   )
     ? generatedMeta
     : city.metaDescription;
-  const kept = (city.faqItems ?? []).filter(
-    (item) =>
-      !isStaleCityAnswer(item.a, live, eventList) &&
-      !isStaleCityAnswer(item.q, live, eventList),
-  );
+  const whenQuestion = /^when (is|will)\b/i;
+  const kept = (city.faqItems ?? [])
+    .filter(
+      (item) =>
+        !isStaleCityAnswer(item.a, live, eventList) &&
+        !isStaleCityAnswer(item.q, live, eventList),
+    )
+    // A stored "when" answer that names no date gets the booked one first.
+    .map((item) =>
+      whenQuestion.test(item.q) && !item.a.includes(monthDay(live.isoDate!))
+        ? { q: item.q, a: `${when}. ${saleLine} ${item.a}` }
+        : item,
+    );
   // A kept stored when/where question already answers it: do not duplicate.
   const answers = (re: RegExp) => kept.some((i) => re.test(i.q));
   const faqItems = [
-    ...(answers(/^when (is|will)\b/i)
+    ...(answers(whenQuestion)
       ? []
       : [
           {

@@ -6,6 +6,9 @@
 - No button or link scrolls the reader somewhere else on the page.
 - A show with a date and no ticket link shows its time and venue in the box.
 - Every city still gets three links from other city pages.
+- Signup buttons stay off until the email or number is valid.
+- Presale, sold out and can't make it signups are now counted apart.
+- A sold out show with a later booked date names that date.
 
 ## fix(review): sold-early button, article boxes and saved location (2026-12-29)
 

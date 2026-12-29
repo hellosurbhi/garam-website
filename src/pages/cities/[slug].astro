@@ -177,7 +177,9 @@ const boxProps = {
         <section class="city-ticket-hero" aria-label={CITY_PAGE.ticketsLabel}>
           <h2 class="city-ticket-hero__title">
             {fill(
-              ticketed.length > 1 ? CITY_PAGE.nextShows : CITY_PAGE.nextShow,
+              ticketed.length + unlinked.length > 1
+                ? CITY_PAGE.nextShows
+                : CITY_PAGE.nextShow,
             )}
           </h2>
           <div class="city-ticket-hero__embeds">
@@ -612,6 +614,11 @@ const boxProps = {
     border-color: rgba(var(--brand-red-rgb), 0.5);
     background: rgba(var(--brand-red-rgb), 0.1);
     color: var(--brand-red);
+  }
+
+  .city-cta--primary:hover {
+    border-color: rgba(var(--brand-red-rgb), 0.7);
+    background: rgba(var(--brand-red-rgb), 0.15);
   }
 
   .city-cta--tertiary {

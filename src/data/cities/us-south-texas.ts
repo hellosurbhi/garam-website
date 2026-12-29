@@ -210,9 +210,9 @@ export const usSouthTexasCities: Record<string, CityData> = {
     communityStats:
       "Austin's South Asian community has grown rapidly with tech migration, concentrated in Round Rock, Cedar Park, and the Domain area",
     relatedArticleSlugs: [
-      "indian-tech-bro-guide-dating-silicon-valley",
       "dating-on-h1b-visa",
       "desi-night-out-beyond-bollywood",
+      "indian-tech-bro-guide-dating-silicon-valley",
     ],
     faqItems: [
       {

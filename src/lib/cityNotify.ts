@@ -26,19 +26,33 @@ export function wireCityNotify(root: HTMLElement): void {
   let email = "";
   let saved: LeadCaptureResult | null = null;
 
+  const steps = root.querySelector<HTMLElement>(".city-notify__steps");
   const showStep = (name: "email" | "phone" | "done") => {
     root.querySelectorAll<HTMLElement>("[data-step]").forEach((step) => {
       step.hidden = step.dataset.step !== name;
     });
   };
+  /** A step change the visitor asked for. */
+  const advance = (name: "phone" | "done") => {
+    // Holds the box at its height so nothing under it moves.
+    if (steps) steps.style.minHeight = `${steps.offsetHeight}px`;
+    showStep(name);
+    // WHY: the focused button just disappeared. preventScroll keeps the
+    // reader where they are.
+    root
+      .querySelector<HTMLElement>(`[data-step="${name}"]`)
+      ?.focus({ preventScroll: true });
+  };
 
   if (safeLocalStorage.getItem(signedUpKey(sourceCitySlug))) showStep("done");
 
-  /** Bind one form; `save` returns false when the input needs fixing. */
+  /** Bind one form; its button works only once the input is valid. */
   const bind = (
     stage: "email" | "phone",
     failure: string,
-    save: (value: string, fail: (m: string) => void) => Promise<boolean>,
+    invalid: string,
+    isValid: (input: HTMLInputElement) => boolean,
+    save: (value: string) => Promise<void>,
   ) => {
     const form = root.querySelector(`[data-form="${stage}"]`);
     const input = form?.querySelector("input");
@@ -50,14 +64,24 @@ export function wireCityNotify(root: HTMLElement): void {
       error.hidden = false;
     };
 
+    const sync = () => {
+      button.disabled = !isValid(input);
+      if (!button.disabled) error.hidden = true;
+    };
+    input.addEventListener("input", sync);
+    input.addEventListener("blur", () => {
+      if (input.value.trim() && !isValid(input)) fail(invalid);
+    });
+    sync();
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (!isValid(input)) return;
       button.disabled = true;
       error.hidden = true;
       try {
-        if (await save(input.value, fail)) {
-          showStep(stage === "email" ? "phone" : "done");
-        }
+        await save(input.value);
+        advance(stage === "email" ? "phone" : "done");
       } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
         fail(failure);
@@ -76,41 +100,53 @@ export function wireCityNotify(root: HTMLElement): void {
           email,
         });
       } finally {
-        button.disabled = false;
+        button.disabled = !isValid(input);
       }
     });
   };
 
-  bind("email", CITY_NOTIFY.emailError, async (value) => {
-    email = value;
-    const { captured } = await submitEmailSignup({
-      email,
-      source,
-      city,
-      sourceCitySlug,
-    });
-    saved = captured.id ? captured : null;
-    safeLocalStorage.setItem(signedUpKey(sourceCitySlug), "1");
-    // Stops the site-wide popup asking someone who just signed up.
-    safeLocalStorage.setItem("gmd-popup-subscribed", "1");
-    return true;
-  });
+  const emailValid = (input: HTMLInputElement) =>
+    input.value !== "" && input.validity.valid;
+  bind(
+    "email",
+    CITY_NOTIFY.emailError,
+    CITY_NOTIFY.emailInvalid,
+    emailValid,
+    async (value) => {
+      email = value;
+      const { captured } = await submitEmailSignup({
+        email,
+        source,
+        city,
+        sourceCitySlug,
+      });
+      saved = captured.id ? captured : null;
+      safeLocalStorage.setItem(signedUpKey(sourceCitySlug), "1");
+      // Stops the site-wide popup asking someone who just signed up.
+      safeLocalStorage.setItem("gmd-popup-subscribed", "1");
+    },
+  );
 
-  bind("phone", CITY_NOTIFY.phoneError, async (value, fail) => {
-    if (!value.trim()) return true;
-    const phone = cleanPhone(value);
-    if (!phone) {
-      fail(CITY_NOTIFY.phoneInvalid);
-      return false;
-    }
-    const attribution = await buildLeadAttribution({ source, sourceCitySlug });
-    if (saved) await updateLeadPhone(saved, phone);
-    else await captureLead({ email, phone, city, ...attribution });
-    trackLeadEvent("lead_phone_submitted", attribution);
-    return true;
-  });
+  const phoneValid = (input: HTMLInputElement) =>
+    Boolean(cleanPhone(input.value));
+  bind(
+    "phone",
+    CITY_NOTIFY.phoneError,
+    CITY_NOTIFY.phoneInvalid,
+    phoneValid,
+    async (value) => {
+      const phone = cleanPhone(value)!;
+      const attribution = await buildLeadAttribution({
+        source,
+        sourceCitySlug,
+      });
+      if (saved) await updateLeadPhone(saved, phone);
+      else await captureLead({ email, phone, city, ...attribution });
+      trackLeadEvent("lead_phone_submitted", attribution);
+    },
+  );
 
   root.querySelector(".city-notify__skip")?.addEventListener("click", () => {
-    showStep("done");
+    advance("done");
   });
 }

@@ -209,9 +209,9 @@ export const usNortheastCities: Record<string, CityData> = {
     communityStats:
       "120,000 South Asians in Greater Boston, concentrated around MIT, Harvard, and the Route 128 corridor",
     relatedArticleSlugs: [
+      "what-we-learned-from-100-desi-blind-dates",
       "indian-tech-bro-guide-dating-silicon-valley",
       "dating-on-h1b-visa",
-      "what-we-learned-from-100-desi-blind-dates",
     ],
     faqItems: [
       {

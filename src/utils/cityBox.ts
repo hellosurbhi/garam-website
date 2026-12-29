@@ -46,15 +46,20 @@ export function resolveCityBox(
     };
   };
 
-  if (!ticketed.length) {
-    const [next, ...later] = unlinked;
-    if (!next?.isoDate) return box(CITY_BOX.noDate, "city_no_date");
-    return box(
+  const [next, ...later] = unlinked;
+  const announced = (details?: string[]) =>
+    box(
       CITY_BOX.announced,
       "city_announced",
-      `${weekdayName(next.isoDate)}, ${monthDay(next.isoDate)}`,
-      [...announcedDetails(next).slice(1), ...later.flatMap(announcedDetails)],
+      `${weekdayName(next.isoDate!)}, ${monthDay(next.isoDate!)}`,
+      details,
     );
+  if (!ticketed.length) {
+    if (!next?.isoDate) return box(CITY_BOX.noDate, "city_no_date");
+    return announced([
+      ...announcedDetails(next).slice(1),
+      ...later.flatMap(announcedDetails),
+    ]);
   }
 
   const source = "city-page";
@@ -67,10 +72,13 @@ export function resolveCityBox(
     return box({ ...CITY_BOX.onSale, heading: headingSeveral }, source);
   }
   const presale = ticketed.find((e) => !e.soldOut && isAwaitingOnSale(e));
-  if (!presale) return box(CITY_BOX.soldOut, source);
+  // A later booked date beats "the next one"; its card already has the details.
+  if (!presale) {
+    return next?.isoDate ? announced() : box(CITY_BOX.soldOut, "city_sold_out");
+  }
   return box(
     CITY_BOX.presale,
-    source,
+    "city_presale",
     formatOnSaleDate(presale.onSaleAt!, presale.timezone),
   );
 }

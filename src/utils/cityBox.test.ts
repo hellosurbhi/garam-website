@@ -69,4 +69,15 @@ describe("resolveCityBox", () => {
       "Sold out. Want the next one?",
     );
   });
+
+  it("names a later booked date when the ticketed show is sold out", () => {
+    const booked = show({ isoDate: "2099-03-06", url: undefined });
+    const box = resolveCityBox("Boston", {
+      ...state([show({ soldOut: true })]),
+      unlinked: [booked],
+    });
+    expect(box.source).toBe("city_announced");
+    expect(box.heading).toBe("Next Boston show: Friday, March 6");
+    expect(box.details).toBeUndefined();
+  });
 });

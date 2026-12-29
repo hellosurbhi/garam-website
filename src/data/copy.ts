@@ -483,6 +483,7 @@ export const CITY_NOTIFY = {
   phoneButton: "Text Me",
   skip: "No thanks",
   emailError: "Something went wrong. Please try again.",
+  emailInvalid: "Please enter a valid email address.",
   phoneInvalid: "Please enter a valid phone number.",
   phoneError: "Something went wrong. Please try again or skip.",
 } as const;

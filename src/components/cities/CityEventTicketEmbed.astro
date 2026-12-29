@@ -43,7 +43,7 @@ const venueTown = (event.venue?.addressLocality ?? "").replace(
   "",
 );
 const venueDisplay = event.venue?.name
-  ? venueTown
+  ? venueTown && !event.venue.name.includes(venueTown)
     ? `${event.venue.name}, ${venueTown}`
     : event.venue.name
   : eventLocation;

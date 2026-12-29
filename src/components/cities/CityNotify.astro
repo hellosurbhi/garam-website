@@ -55,7 +55,7 @@ const {
           autocomplete="email"
           aria-label={CITY_NOTIFY.emailPlaceholder}
           aria-describedby="city-notify-email-error"
-          toolparamdescription="Email address for show announcements, discount codes, and ticket drops in this city"
+          toolparamdescription="Email address for show announcements, discount codes and ticket drops in this city"
         />
         <p
           id="city-notify-email-error"
@@ -63,10 +63,12 @@ const {
           role="alert"
           hidden
         ></p>
-        <button type="submit">{button}</button>
+        <button type="submit" disabled>
+          {button}
+        </button>
       </form>
     </div>
-    <div data-step="phone" hidden>
+    <div data-step="phone" tabindex="-1" hidden>
       <p class="city-notify__desc">{CITY_NOTIFY.phoneBody}</p>
       <form
         class="city-notify__form"
@@ -90,13 +92,21 @@ const {
           role="alert"
           hidden
         ></p>
-        <button type="submit">{CITY_NOTIFY.phoneButton}</button>
+        <button type="submit" disabled>
+          {CITY_NOTIFY.phoneButton}
+        </button>
       </form>
       <button type="button" class="city-notify__skip">
         {CITY_NOTIFY.skip}
       </button>
     </div>
-    <p data-step="done" class="city-notify__done" role="status" hidden>
+    <p
+      data-step="done"
+      class="city-notify__done"
+      role="status"
+      tabindex="-1"
+      hidden
+    >
       {done}
     </p>
   </div>
@@ -117,11 +127,6 @@ const {
     border-radius: 16px;
     background: rgba(var(--brand-red-rgb), 0.02);
     text-align: center;
-  }
-
-  /* Prevent CLS when switching between steps */
-  .city-notify__steps {
-    min-height: 200px;
   }
 
   .city-notify__error {
@@ -192,11 +197,16 @@ const {
       transform 0.15s ease-out;
   }
 
-  .city-notify__form button:hover {
+  .city-notify__form button:hover:enabled {
     background: var(--brand-red-dark);
   }
 
-  .city-notify__form button:active {
+  .city-notify__form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .city-notify__form button:active:enabled {
     transform: scale(0.97);
   }
 

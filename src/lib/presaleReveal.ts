@@ -10,7 +10,11 @@ export function revealPresales(root: ParentNode): void {
     // setTimeout can hold are left to the next load.
     if (wait > 0 && wait < 2 ** 31 && !scheduled.has(btn)) {
       scheduled.add(btn);
-      setTimeout(() => revealPresales(root), wait);
+      setTimeout(() => {
+        // A clock set back leaves time to wait, so let the rescan schedule it.
+        scheduled.delete(btn);
+        revealPresales(root);
+      }, wait);
     }
     if (
       wait <= 0 &&

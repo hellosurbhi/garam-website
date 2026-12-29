@@ -216,7 +216,7 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Boston?",
-        a: "Every announced Boston show is listed on this page with its date, door time and venue. When tickets are open, the link is right there with it.",
+        a: "Every announced Boston show is listed on this page with its date, show time and venue. When tickets are open, the link is right there with it.",
       },
       {
         q: "Will the show be in Cambridge or downtown Boston?",

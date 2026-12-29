@@ -64,12 +64,12 @@ const { slot, articleSlug } = Astro.props;
 )}
 
 <script>
-  import { getVisitor } from "@/lib/leadAttribution";
+  import { watchVisitor } from "@/lib/leadAttribution";
   import { wireTicketCtaTracking } from "@/lib/ticketCtaTracking";
   import { applyVisitor } from "@/lib/visitorBlocks";
 
   // Document-wide: also fills the page's end block and phone bar.
-  void getVisitor().then((visitor) => {
+  void watchVisitor((visitor) => {
     applyVisitor(document, visitor);
     // The show link only exists once the visitor is known.
     wireTicketCtaTracking();

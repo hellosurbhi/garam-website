@@ -73,7 +73,10 @@ export function resolveCityBox(
     const { headingSeveral } = CITY_BOX.onSale;
     return box({ ...CITY_BOX.onSale, heading: headingSeveral }, source);
   }
-  const presale = ticketed.find((e) => !e.soldOut && isAwaitingOnSale(e));
+  // Sales can open out of show order, so take the earliest opening.
+  const [presale] = ticketed
+    .filter((e) => !e.soldOut && isAwaitingOnSale(e))
+    .sort((a, b) => Date.parse(a.onSaleAt!) - Date.parse(b.onSaleAt!));
   // A later booked date beats "the next one"; its card already has the details.
   if (!presale) {
     return next?.isoDate ? announced() : box(CITY_BOX.soldOut, "city_sold_out");

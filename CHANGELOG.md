@@ -30,7 +30,7 @@
 
 - A city filled in from location on the tickets and article signup boxes no longer counts as demand for that city unless the visitor types it.
 - One email signup now reports one Meta Lead instead of two or three.
-- The nearby show lookup refreshes after 30 minutes so it does not go stale in an open tab.
+- A nearby show lookup older than 30 minutes is asked for again the next time a page needs it.
 
 ## fix(cities): remove past show details from the Boston page (2026-12-29)
 
@@ -38,7 +38,7 @@
 
 ## fix(cities): one signup box on city pages without tickets (2026-12-29)
 
-- A city page with no tickets on sale says its status once, in one box with one email field: booked cities show the date, time, venue and address, others say "Tell me when {city} has a date". The red waitlist box, the lower button, the repeated signup box and the "no dates are live" paragraph are gone. That box asks for email only.
+- A city page with no tickets on sale says its status once, in one box with one email field: booked cities show the date, time, venue and address, others say "Tell me when {city} has a date". The red waitlist box, the lower button, the repeated signup box and the "no dates are live" paragraph are gone. That box asks for email, then offers an optional phone number.
 - People already on the list still see a booked show's details. Cities with tickets on sale do not change.
 
 ## fix(popup,sponsorship,footer): show details for booked shows, no sponsor prices (2026-12-29)

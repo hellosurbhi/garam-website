@@ -54,6 +54,18 @@ describe("resolveCityBox", () => {
     expect(box.heading).toBe("Can't make these dates?");
   });
 
+  it("waits for the earliest opening, not the first show's", () => {
+    const box = resolveCityBox(
+      "Boston",
+      state([
+        show({ onSaleAt: "2099-01-10T12:00:00Z" }),
+        show({ isoDate: "2027-05-09", onSaleAt: "2099-01-02T12:00:00Z" }),
+      ]),
+    );
+    expect(box.opened?.at).toBe("2099-01-02T12:00:00Z");
+    expect(box.opened?.heading).toBe("Can't make May 9?");
+  });
+
   it("says when tickets go on sale before they do", () => {
     const early = show({ onSaleAt: later });
     expect(getOnSaleEvents([early])).toEqual([]);

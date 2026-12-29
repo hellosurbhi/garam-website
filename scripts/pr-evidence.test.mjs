@@ -611,6 +611,16 @@ describe("template-wide layout edits", () => {
     );
   });
 
+  it("separates the same additions in another order or size", () => {
+    const shape = (after) => markupEditShape("<div></div>", after, "/a");
+    expect(shape("<div></div><h2>a</h2><p>b</p>")).not.toBe(
+      shape("<div></div><p>b</p><h2>a</h2>"),
+    );
+    expect(shape('<div></div><img src="/a.jpg" width="100">')).not.toBe(
+      shape('<div></div><img src="/a.jpg" width="1000">'),
+    );
+  });
+
   it("photographs each of a handful of differently worded pages", () => {
     expect(select(routes.slice(0, 5))).toHaveLength(5);
   });

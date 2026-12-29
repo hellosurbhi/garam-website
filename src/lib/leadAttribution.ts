@@ -38,6 +38,7 @@ const GEO_TIMEZONE_KEY = "gmd-geo-timezone";
 const GEO_FETCHED_KEY = "gmd-geo-fetched";
 const GEO_CACHE_VERSION = "3";
 const GEO_FETCHED_AT_KEY = "gmd-geo-fetched-at";
+const GEO_RETRY_AT_KEY = "gmd-geo-retry-at";
 // The cache includes whether tickets are on sale nearby, which changes while a
 // tab stays open.
 const GEO_MAX_AGE_MS = 30 * 60 * 1000;
@@ -115,10 +116,10 @@ function getCachedGeo(): GeoResponse {
       }
     }
   }
-  // Version 2 has no nearby-show answer. Keep its location, marked old so the
-  // next bootstrap asks for one and a failed request loses nothing.
-  if (version === "2") safeSessionStorage.setItem(GEO_FETCHED_AT_KEY, "0");
+  // Older versions have no nearby-show answer. Keep their location, marked old
+  // so the next bootstrap asks for one and a failed request loses nothing.
   if (version === "1" || version === "2") {
+    safeSessionStorage.setItem(GEO_FETCHED_AT_KEY, "0");
     safeSessionStorage.setItem(GEO_FETCHED_KEY, GEO_CACHE_VERSION);
   }
   if (safeSessionStorage.getItem(GEO_FETCHED_KEY) !== GEO_CACHE_VERSION)
@@ -152,6 +153,16 @@ export async function getVisitor(): Promise<Visitor> {
   return { situation, show };
 }
 
+/** Apply the visitor now, and again if a slow lookup lands after that. */
+export async function watchVisitor(
+  apply: (visitor: Visitor) => void,
+): Promise<void> {
+  apply(await getVisitor());
+  if (!geoFetchPromise) return;
+  await geoFetchPromise;
+  apply(await getVisitor());
+}
+
 function getCachedShow(): NearbyShow | undefined {
   const show = safeSessionStorage.getItem(VISITOR_SHOW_KEY);
   return show ? (JSON.parse(show) as NearbyShow) : undefined;
@@ -183,6 +194,8 @@ function bootstrapGeoData(): void {
   const age =
     Date.now() - Number(safeSessionStorage.getItem(GEO_FETCHED_AT_KEY));
   if (hasSnapshot && age <= GEO_MAX_AGE_MS && !hasSaleOpened()) return;
+  // Holds even once sales open, or every caller would retry a failing lookup.
+  if (Date.now() < Number(safeSessionStorage.getItem(GEO_RETRY_AT_KEY))) return;
   if (geoFetchPromise) return; // already in-flight on this page
 
   // Discard incomplete records so a partial response cannot mix two locations.
@@ -193,8 +206,8 @@ function bootstrapGeoData(): void {
       return;
     }
     safeSessionStorage.setItem(
-      GEO_FETCHED_AT_KEY,
-      String(Date.now() - GEO_MAX_AGE_MS + GEO_RETRY_MS),
+      GEO_RETRY_AT_KEY,
+      String(Date.now() + GEO_RETRY_MS),
     );
   };
   geoFetchPromise = fetch("/api/geo", { cache: "no-store" })
@@ -222,6 +235,7 @@ function clearGeoSnapshot(): void {
     GEO_TIMEZONE_KEY,
     VISITOR_SITUATION_KEY,
     VISITOR_SHOW_KEY,
+    GEO_RETRY_AT_KEY,
   ]) {
     safeSessionStorage.removeItem(key);
   }

@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
   getVisitor,
+  watchVisitor,
   bootstrapLeadAttribution,
   buildLeadAttribution,
   getGeoCity,
@@ -567,7 +568,7 @@ describe("bootstrapLeadAttribution — geo data", () => {
       expect(result.geoCountry).toBe("US");
       expect(result.geoTimezone).toBe("America/New_York");
       expect(sessionStorage.getItem("gmd-geo-fetched")).toBe("3");
-      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(fetchSpy).toHaveBeenCalledOnce();
     },
   );
 
@@ -579,7 +580,7 @@ describe("bootstrapLeadAttribution — geo data", () => {
       .mockRejectedValue(new Error("offline"));
     const result = await buildLeadAttribution({ source: "test" });
     expect(result.geoCity).toBe("New York City");
-    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(fetchSpy).toHaveBeenCalledOnce();
   });
 
   it("keeps a failed lookup distinct from a completed cache without retrying", async () => {
@@ -907,5 +908,50 @@ describe("geo cache age", () => {
     const second = await buildLeadAttribution({ source: "test" });
     expect(second.geoCity).toBe("Austin");
     expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("waits to retry a failed refresh even after sales open", async () => {
+    sessionStorage.setItem("gmd-geo-fetched-at", String(Date.now()));
+    sessionStorage.setItem(
+      "gmd-visitor-show",
+      JSON.stringify({ slug: "new-york", onSaleAt: "2000-01-01T00:00:00Z" }),
+    );
+    const fetchMock = stubFetch();
+    await buildLeadAttribution({ source: "test" });
+    await buildLeadAttribution({ source: "test" });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+});
+
+describe("watchVisitor", () => {
+  afterEach(() => {
+    sessionStorage.clear();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("applies a lookup that lands after the first answer gave up", async () => {
+    sessionStorage.clear();
+    vi.useFakeTimers();
+    let land!: (response: Response) => void;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise<Response>((resolve) => (land = resolve))),
+    );
+    const apply = vi.fn();
+    const done = watchVisitor(apply);
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(apply).toHaveBeenLastCalledWith({ situation: "unknown" });
+
+    land(
+      new Response(JSON.stringify({ visitor: { situation: "far" } }), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    await done;
+    expect(apply).toHaveBeenLastCalledWith({
+      situation: "far",
+      show: undefined,
+    });
   });
 });

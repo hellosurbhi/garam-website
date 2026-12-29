@@ -518,32 +518,39 @@ export function markupEditShape(beforeHtml, afterHtml, route) {
     net.set(line, (net.get(line) ?? 0) + (sign === "+" ? 1 : -1));
   }
   const slug = route.split("/").filter(Boolean).pop();
-  const shape = [];
-  const moved = new Set();
-  for (const [line, count] of net) {
-    // WHY closing tags are ignored: "</div>" moves with any edit around it.
-    if (count === 0 && line.startsWith("</")) continue;
+  const describe = (line) => {
     const tag = line.match(/^<\/?[a-z][a-z0-9-]*/i)?.[0] ?? "";
     const classes = line.match(/^<[^>]*?\sclass="([^"]*)"/)?.[1] ?? "";
     // WHY these values are kept: they change what is drawn, so a swapped
     // picture on one page must not hide behind another page's swap.
-    let drawn = [...line.matchAll(/\s(?:src|srcset|poster|style)="[^"]*"/g)]
+    let drawn = [
+      ...line.matchAll(
+        /\s(?:src|srcset|sizes|width|height|poster|style)="[^"]*"/g,
+      ),
+    ]
       .map((match) => match[0])
       .join("");
     if (slug) drawn = drawn.replaceAll(slug, "{slug}");
-    // WHY the count stays: a block that appears twice is its own layout.
-    const entry = `${tag}.${classes}${drawn}`;
-    // WHY moves are listed once per kind: a page that reorders something the
-    // others leave alone must not share their shape, however many lines moved.
-    if (count === 0) {
-      moved.add(`~${entry}`);
-      continue;
-    }
-    for (let i = 0; i < Math.abs(count); i++) {
-      shape.push(`${count > 0 ? "+" : "-"}${entry}`);
-    }
+    return `${tag}.${classes}${drawn}`;
+  };
+  // WHY the ops are walked in order: the same blocks added in another order are
+  // another layout. The count stays: a block that appears twice is its own.
+  const left = new Map(net);
+  const shape = [];
+  for (const { sign, line } of ops) {
+    const count = left.get(line);
+    if (!count || count > 0 !== (sign === "+")) continue;
+    left.set(line, count - Math.sign(count));
+    shape.push(`${sign}${describe(line)}`);
   }
-  const all = [...shape, ...moved].sort();
+  // WHY moves are listed once per kind: a page that reorders something the
+  // others leave alone must not share their shape, however many lines moved.
+  // WHY closing tags are ignored: "</div>" moves with any edit around it.
+  const moved = new Set();
+  for (const [line, count] of net) {
+    if (count === 0 && !line.startsWith("</")) moved.add(`~${describe(line)}`);
+  }
+  const all = [...shape, ...[...moved].sort()];
   if (all.length === 0) return null;
   return createHash("sha1").update(all.join("\n")).digest("hex");
 }

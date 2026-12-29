@@ -23,6 +23,22 @@ describe("presale checkout reveal", () => {
     vi.useRealTimers();
   });
 
+  it("waits again when the clock was set back", () => {
+    vi.useFakeTimers();
+    const start = Date.now();
+    document.body.innerHTML = expired.replace(
+      "2000-01-01T00:00:00Z",
+      new Date(start + 1000).toISOString(),
+    );
+    revealPresales(document);
+    vi.setSystemTime(start - 500);
+    vi.advanceTimersByTime(1000);
+    expect(document.querySelector<HTMLElement>("a")?.hidden).toBe(true);
+    vi.advanceTimersByTime(500);
+    expectTicketsVisible();
+    vi.useRealTimers();
+  });
+
   it("reveals expired cards in the initial document", () => {
     document.body.innerHTML = expired;
     revealPresales(document);

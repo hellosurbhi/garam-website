@@ -190,7 +190,8 @@ const eventSeriesJsonLd = JSON.stringify({
             {pastEvents.map((event) => (
               <li>
                 <a href={`/events/${event.slug}`} class="tickets-past__link">
-                  {formatEventLocation(event)}, {event.date}
+                  {formatEventLocation(event)}, {event.date},{" "}
+                  {event.isoDate?.slice(0, 4)}
                 </a>
               </li>
             ))}

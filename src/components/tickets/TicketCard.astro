@@ -542,13 +542,14 @@ const notifyTrackingAttrs = {
     inset: 0;
   }
 
-  /* Padding widens the tap area without moving the text. */
+  /* WHY: the margin only gives back the 4px row gap. Pulling back more would
+     lay the tap area over the date, where a tap is meant to buy. */
   .ticket-card__show {
     position: relative;
     z-index: 1;
     align-self: flex-start;
     padding-block: 12px;
-    margin-block: -12px;
+    margin-block: -4px;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-decoration-color: rgba(var(--brand-red-rgb), 0.4);

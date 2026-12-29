@@ -85,23 +85,21 @@ const REFERENCE_ATTRIBUTE =
 // WHY quoted values are read to their quote: a name may hold ")".
 const CSS_URL =
   /(url\(\s*)(?:(")([^"]*)"|(')([^']*)'|(&(?:quot|apos|#34|#39|#x27);)?([^"'\s)&]+))/gi;
-const BASE_HREF = /<base\b[^>]*?\shref\s*=\s*["']?([^"'\s>]+)/i;
 const STYLE_OR_SCRIPT = /(<(style|script)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)/gi;
-const STYLE_ATTRIBUTE = /\sstyle\s*=\s*(?:"[^"]*"|'[^']*')/gi;
-const NOT_MARKUP =
-  /<!--[\s\S]*?-->|<(script|style|textarea|title|noscript|noembed|noframes|iframe|xmp)\b[\s\S]*?<\/\1\s*>/gi;
-// Innermost first, since templates nest.
-const INNER_TEMPLATE =
-  /<template\b(?:(?!<template\b)[\s\S])*?<\/template\s*>/gi;
+const STYLE_ATTRIBUTE = /\sstyle\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+)/gi;
+// One token at a time: a whole element whose content is only text, a template
+// boundary, or a real <base>.
+const BASE_SCAN =
+  /<!--[\s\S]*?-->|<(script|style|textarea|title|noscript|noembed|noframes|iframe|xmp)\b[\s\S]*?<\/\1\s*>|<(\/?)template\b[^>]*>|<base\b[^>]*?\shref\s*=\s*["']?([^"'\s>]+)/gi;
 
-function liveMarkup(html) {
-  let text = html.replace(NOT_MARKUP, "");
-  let before;
-  do {
-    before = text;
-    text = text.replace(INNER_TEMPLATE, "");
-  } while (text !== before);
-  return text;
+/** The page's own <base> address, never one that is only text or inert. */
+function baseAddress(html) {
+  let templates = 0;
+  for (const [, , slash, href] of html.matchAll(BASE_SCAN)) {
+    if (slash !== undefined) templates += slash ? -1 : 1;
+    else if (href && templates <= 0) return href;
+  }
+  return "";
 }
 // Only for resolving addresses, never requested.
 const LOCAL = "http://site.invalid";
@@ -117,7 +115,7 @@ const RELATIVE_IMPORT = /(\b(?:import|from)\s*\(?\s*["'])(\.{1,2}\/[^"']+)/g;
 export function absoluteReferences(html, route) {
   // WHY <base>: it moves where every relative address on the page points. One
   // written in a comment, a script or a template moves nothing.
-  const base = liveMarkup(html).match(BASE_HREF)?.[1] ?? "";
+  const base = baseAddress(html);
   const page = new URL(route, LOCAL);
   const root = URL.canParse(base, page) ? new URL(base, page) : page;
   const resolve = (ref) => {
@@ -1460,7 +1458,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
           // Each side is centred on its own element when both were located.
           const rects = paintedRects(parts);
           const seen = parts[0]?.firstRow;
-          let y = rects[0] ? rects[0].y : found.rect.y + row;
+          let y = areas[0] ? areas[0].y : found.rect.y + row;
           // A shadow may reach past the block.
           const top = Math.min(found.rect.y, ...areas.map((r) => r.y));
           const bottom = Math.max(
@@ -1481,9 +1479,12 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
             label: name,
             outlines: rects,
             ...snapCrop(found, crop),
-            // For the "more changes outside the picture" note.
-            top: Math.min(...rects.map((r) => r.y)),
-            bottom: Math.max(0, ...rects.map((r) => r.y + r.height)),
+            // For the "more changes outside the picture" note, shadows too.
+            top: Math.min(...[...rects, ...areas].map((r) => r.y)),
+            bottom: Math.max(
+              0,
+              ...[...rects, ...areas].map((r) => r.y + r.height),
+            ),
           };
         };
         const sides = {};

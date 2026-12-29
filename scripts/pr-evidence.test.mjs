@@ -1990,6 +1990,19 @@ describe("twelfth review round", () => {
     expect(absoluteReferences(html, "/")).toContain('src="/a.svg"');
   });
 
+  it("resolves an address in an unquoted style", () => {
+    const html = "<p style=background-image:url(photo.svg)>t</p>";
+    expect(references(html)).toContain("/deep/photo.svg");
+  });
+
+  it("follows a base after an inert one", () => {
+    const html = [
+      "<!-- <base href='/a/'> --><template><base href='/b/'></template>",
+      '<base href="/c/"><img src="a.svg">',
+    ].join("");
+    expect(absoluteReferences(html, "/")).toContain('src="/c/a.svg"');
+  });
+
   it("resolves imports in an ecmascript script", () => {
     const html = '<script type="text/ecmascript">import("./a.js")</script>';
     expect(absoluteReferences(html, "/d/p")).toContain('"/d/a.js"');

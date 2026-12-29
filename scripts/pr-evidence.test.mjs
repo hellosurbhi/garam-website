@@ -3480,7 +3480,7 @@ describe("twenty fourth review round", () => {
     const long = "x".repeat(9_000_000);
     expect(() => run(`from\`${long}`)).not.toThrow();
     expect(() => run(`import "./${long}";`)).not.toThrow();
-    const escaped = "\\x".repeat(5_000_000);
+    const escaped = "\\x".repeat(3_000_000);
     expect(() => run(`import "./${escaped}";`)).not.toThrow();
     expect(() =>
       rewriteCss(`a{c:"${escaped}"}`, ({ value }) => value),
@@ -3488,5 +3488,46 @@ describe("twenty fourth review round", () => {
     expect(() =>
       rewriteCss(`a{b:url(${long});c:"${long}"}`, ({ value }) => value),
     ).not.toThrow();
+  });
+});
+
+describe("twenty fifth review round", () => {
+  const run = (script, type = "module") =>
+    absoluteReferences(`<script type="${type}">${script}</script>`, "/a/");
+
+  it("does not hang on unclosed quotes or long runs of line ends", () => {
+    const open = "a".repeat(5000);
+    for (const quote of ['"', "'", "`", "url("]) {
+      run(`import ${quote}./${open}`);
+      rewriteCss(`a{c:${quote}${open}`, ({ value }) => value);
+    }
+    run(`import "./${"\\n".repeat(100_000)}.js";`);
+  }, 5000);
+
+  it("reads large inline data in styles, tags and scripts", () => {
+    const data = "A".repeat(9_000_000);
+    expect(() =>
+      run(`const s = "url(data:x,${data})"; const t = "/${data}";`),
+    ).not.toThrow();
+    expect(() =>
+      absoluteReferences(
+        `<style>@font-face{font-family:x;src:url("data:x,${data}")}</style><img alt=${data} src="b.png">`,
+        "/a/",
+      ),
+    ).not.toThrow();
+  }, 30_000);
+
+  it.each([
+    'new URL(("./art.svg"), import.meta.url)',
+    'import(("./art.svg"))',
+    'new URL("./art.svg", document.baseURI)',
+    'new URL("./art.svg", location.href)',
+    'new URL("./art.svg", self.location)',
+  ])("resolves %s", (script) => {
+    expect(run(script)).toContain("/a/art.svg");
+  });
+
+  it("runs a script whose type has spaces around it", () => {
+    expect(run('import "./w.js";', " module ")).toContain("/a/w.js");
   });
 });

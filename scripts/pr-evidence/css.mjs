@@ -6,7 +6,7 @@
  * browser splits on: a no break space is part of a name.
  */
 export const SRCSET_CANDIDATE =
-  /[^\t\n\f\r ,](?:[^\t\n\f\r ]*[^\t\n\f\r ,])?(?:[\t\n\f\r ]+(?:\([^)]*\)?|[^,(\t\n\f\r ])+)*/g;
+  /[^\t\n\f\r ,](?:[^\t\n\f\r ]*[^\t\n\f\r ,])?(?:[\t\n\f\r ]+(?=[^,\t\n\f\r ])[^,(]*(?:\([^)]*\)?[^,(]*)*)?/g;
 
 // The space that may end a hex escape; a Windows line end counts as one.
 const END = String.raw`(?:\r\n|\s)?`;
@@ -15,7 +15,9 @@ const letter = (char, ...codes) =>
   String.raw`(?:\\?${char}|\\0{0,4}(?:${codes.join("|")})${END})`;
 // A character of a name. WHY the hex form first: the space that ends "\\72 "
 // belongs to the escape, not between two names.
-const CHAR = String.raw`(?:\\[0-9a-f]{1,6}(?:\r\n|\s)?|\\[\s\S]|[-\w\u0080-\uffff])`;
+const PLAIN = String.raw`[-\w\u0080-\uffff]`;
+const ESCAPE = String.raw`(?:\\[0-9a-f]{1,6}(?:\r\n|\s)?|\\[\s\S])`;
+const NAME = String.raw`(?=${PLAIN}|\\[\s\S])${PLAIN}*(?:${ESCAPE}${PLAIN}*)*`;
 const URL_NAME =
   letter("u", 75, 55) + letter("r", 72, 52) + letter("l", "6c", "4c");
 
@@ -31,11 +33,11 @@ const URL_NAME =
 const TOKEN = new RegExp(
   [
     String.raw`(?<comment>\/\*[\s\S]*?(?:\*\/|$))`,
-    // WHY plain runs are taken whole: a step per character overflowed the stack.
-    String.raw`(?<string>"(?:[^"\\\n]+|\\\r\n|\\[\s\S])*"?|'(?:[^'\\\n]+|\\\r\n|\\[\s\S])*'?)`,
-    String.raw`(?<lead>${URL_NAME}\(\s*)(?<bare>(?:\\[0-9a-f]{1,6}${END}|\\[\s\S]|[^"'\s)\\]+)+)`,
-    String.raw`@(?<at>${CHAR}+)`,
-    String.raw`(?<name>${CHAR}+)(?<call>\()?`,
+    // WHY "plain*(?:escape plain*)*": see LITERALS in ../pr-evidence.mjs.
+    String.raw`(?<string>"[^"\\\n]*(?:\\(?:\r\n|[\s\S])[^"\\\n]*)*"?|'[^'\\\n]*(?:\\(?:\r\n|[\s\S])[^'\\\n]*)*'?)`,
+    String.raw`(?<lead>${URL_NAME}\(\s*)(?<bare>(?=[^"'\s)])[^"'\s)\\]*(?:(?:\\[0-9a-f]{1,6}${END}|\\[\s\S])[^"'\s)\\]*)*)`,
+    String.raw`@(?<at>${NAME})`,
+    String.raw`(?<name>${NAME})(?<call>\()?`,
     String.raw`(?<open>\()`,
     String.raw`(?<close>\))`,
     String.raw`(?<space>\s+)`,

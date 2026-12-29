@@ -114,7 +114,7 @@ export function stampExtras(skip) {
 
 // Comments, then raw text elements (only their opening tag counts), then tags.
 const SOURCE_TAG =
-  /<!--(?:>|->|[\s\S]*?(?:-->|--!>))|<(script|style|noscript|textarea|title|iframe|noembed|noframes|xmp)(?=[\s/>])((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?<\/\1\s*>)|<([a-zA-Z][^\s/>]*)((?:"[^"]*"|'[^']*'|[^'">])*)>|<\/(main|template|select)(?=[\s/>])[^>]*>/gi;
+  /<!--(?:>|->|[\s\S]*?(?:-->|--!>))|<(script|style|noscript|textarea|title|iframe|noembed|noframes|xmp)(?=[\s/>])([^'">]*(?:(?:"[^"]*"|'[^']*')[^'">]*)*)>([\s\S]*?<\/\1\s*>)|<([a-zA-Z][^\s/>]*)([^'">]*(?:(?:"[^"]*"|'[^']*')[^'">]*)*)>|<\/(main|template|select)(?=[\s/>])[^>]*>/gi;
 
 /** Mark every element written in the page source, so stampExtras can tell. */
 export function stampSource(html) {
@@ -373,7 +373,7 @@ const atAddress = (html, address) => {
   // WHY before the first element: a search for the head tag also found one
   // written in a comment. The parser moves this script into the head.
   return html.replace(
-    /^(?:\s|<!--[\s\S]*?-->|<!doctype[^>]*>)*/i,
+    /^\s*(?:(?:<!--[\s\S]*?-->|<!doctype[^>]*>)\s*)*/i,
     (lead) => `${lead}<script>${move}</script>`,
   );
 };

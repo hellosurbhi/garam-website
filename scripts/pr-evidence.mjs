@@ -83,7 +83,7 @@ const MAX_STYLE_PAGES = 60;
 // change apart. The lookbehind skips absolute URLs such as https://host/a.png.
 // The first form takes a whole quoted value, so "(" and "," may be in the name.
 const ASSET_REFERENCE =
-  /(?<=["'`]|&(?:quot|apos|#34|#39|#x27);)\/(?!\/)(?:(?!,[\s/]|&(?:quot|apos|#34|#39|#x27);)[^"'`\t\n\r?#<>])*\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?=["'`?#]|&(?:quot|apos|#34|#39|#x27);)|(?<=["'`(\s,=])\/(?:_astro\/[^"'`\s)?#,]+|[^"'`\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
+  /(?<=["'`]|&(?:quot|apos|#34|#39|#x27);)\/(?!\/)[^"'`\t\n\r?#<>,&]*(?:(?!,[\s/]|&(?:quot|apos|#34|#39|#x27);)[,&][^"'`\t\n\r?#<>,&]*)*\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?=["'`?#]|&(?:quot|apos|#34|#39|#x27);)|(?<=["'`(\s,=])\/(?:_astro\/[^"'`\s)?#,]+|[^"'`\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
 const SERVED_FILE =
   /\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)$/i;
 const REFERENCE_ATTRIBUTES = new Set(
@@ -97,12 +97,12 @@ const URL_ATTRIBUTES = new Set(
 );
 // WHY quoted values are read to their quote: a name may hold ")".
 const CSS_URL =
-  /(url\(\s*)(?:(")((?:\\[\s\S]|[^"\\])*)"|(')((?:\\[\s\S]|[^'\\])*)'|((?:\\[0-9a-f]{1,6}(?:\r\n|\s)?|\\[\s\S]|[^"'\s)\\])+))/gi;
+  /(url\(\s*)(?:(")([^"\\]*(?:\\[\s\S][^"\\]*)*)"|(')([^'\\]*(?:\\[\s\S][^'\\]*)*)'|((?=[^"'\s)])[^"'\s)\\]*(?:(?:\\[0-9a-f]{1,6}(?:\r\n|\s)?|\\[\s\S])[^"'\s)\\]*)*))/gi;
 // WHY noscript is lifted out before parsing: jsdom reads its content as
 // elements, so a <base> inside it moved every address on the page. The other
 // alternatives consume what only looks like that tag.
 // Unquoted text stops at "<", so tags that never close are not rescanned.
-const ATTRIBUTES = `(?:=\\s*"[^"]*"|=\\s*'[^']*'|=(?!\\s*["'])|[^<>=])*`;
+const ATTRIBUTES = `[^<>=]*(?:(?:=\\s*"[^"]*"|=\\s*'[^']*'|=(?!\\s*["']))[^<>=]*)*`;
 const MARKUP = new RegExp(
   [
     `<!--(?:-?>|[\\s\\S]*?(?:--!?>|$))`,
@@ -116,7 +116,7 @@ const MARKUP = new RegExp(
 // Only for resolving addresses, never requested.
 const LOCAL = "http://site.invalid";
 // A stylesheet a script writes out.
-const SCRIPT_IMPORT = /(@import\s*["'])((?:\\[\s\S]|[^"'\\])+)/g;
+const SCRIPT_IMPORT = /(@import\s*["'])((?=[^"'])[^"'\\]*(?:\\[\s\S][^"'\\]*)*)/g;
 // "a\20 b.svg" in a stylesheet names the file "a b.svg".
 const CSS_ESCAPE =
   /\\(?:([0-9a-f]{1,6})(?:\r\n|[ \t\r\n\f])?|\r?\n|([\s\S]))/gi;
@@ -125,12 +125,23 @@ const CSS_ESCAPE =
 const SCRIPT_KEYWORD = /\b(?:import|from|new)\b/g;
 const LINE_END = /[\n\r\u2028\u2029]/g;
 const SCRIPT_SPACE = /\s*/y;
+// What a script resolves a file name against. "location" covers location.href.
+const URL_BASES = [
+  "import . meta . url",
+  "document . baseURI",
+  "location",
+  "self . location",
+  "window . location",
+].map((base) => base.split(" "));
 const LITERALS = {
-  // WHY plain runs are taken whole: a step per character overflowed the stack.
-  '"': /(?:[^\\\n\r"]+|\\(?:\r\n|[^]))*/y,
-  "'": /(?:[^\\\n\r']+|\\(?:\r\n|[^]))*/y,
+  // WHY "plain*(?:escape plain*)*": a step per character overflowed the stack,
+  // and "(?:plain+|escape)*" tried every split of an unclosed string, which
+  // hung on 30 characters. Every pattern here that repeats a choice has this
+  // shape.
+  '"': /[^\\\n\r"]*(?:\\(?:\r\n|[^])[^\\\n\r"]*)*/y,
+  "'": /[^\\\n\r']*(?:\\(?:\r\n|[^])[^\\\n\r']*)*/y,
   // May run over lines; a real "${" ends it, so no closing quote follows.
-  "`": /(?:[^\\`$]+|\\(?:\r\n|[^])|\$(?!\{))*/y,
+  "`": /[^\\`$]*(?:(?:\\(?:\r\n|[^])|\$(?!\{))[^\\`$]*)*/y,
 };
 const JS_ESCAPE =
   /\\(?:x([0-9a-fA-F]{2})|u([0-9a-fA-F]{4})|u\{0*([0-9a-fA-F]{1,6})\}|(\r\n|[^]))/g;
@@ -225,7 +236,8 @@ function scriptReferences(text) {
       i = skip(i + 3);
       if (text[i] !== "(") continue;
       i = skip(i + 1);
-    } else if (text[i] === "(") i = skip(i + 1);
+    }
+    while (text[i] === "(") i = skip(i + 1);
     const quote = text[i];
     const literal = LITERALS[quote];
     if (!literal) continue;
@@ -234,12 +246,13 @@ function scriptReferences(text) {
     const end = i + 1 + (value?.length ?? 0);
     if (!value || text[end] !== quote) continue;
     if (url) {
-      const comma = skip(end + 1);
+      let comma = skip(end + 1);
+      while (text[comma] === ")") comma = skip(comma + 1);
       if (text[comma] !== ",") continue;
       // The base may sit in brackets.
       let base = skip(comma + 1);
       while (text[base] === "(") base = skip(base + 1);
-      if (!spells(base, ["import", ".", "meta", ".", "url"])) continue;
+      if (!URL_BASES.some((parts) => spells(base, parts))) continue;
     } else if (!/^\.{0,2}\//.test(jsUnescape(value))) continue;
     found.push({ start: i + 1, end, value });
   }
@@ -266,6 +279,16 @@ const splitSrcset = (value) =>
 // Only under /_astro/ is a middle part a build hash; elsewhere it is the name.
 const HASH_SEGMENT = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}(?=\.[a-z0-9]+$)/i;
 
+const SPACES = "\t\n\f\r ";
+/** Without the spaces a browser ignores around an address or a type.
+ * WHY not a pattern: "[ ]+$" starts again at every space of a long inner run. */
+const trimSpace = (value) => {
+  let start = 0;
+  let end = value.length;
+  while (start < end && SPACES.includes(value[start])) start++;
+  while (end > start && SPACES.includes(value[end - 1])) end--;
+  return value.slice(start, end);
+};
 const cssUnescape = (value) =>
   value.replace(CSS_ESCAPE, (_, hex, character) => {
     if (!hex) return character ?? "";
@@ -323,7 +346,7 @@ export function absoluteReferences(html, route) {
   const root = URL.canParse(base, page) ? new URL(base, page) : page;
   /** The file of this build an address names, or null. */
   const local = (ref) => {
-    const value = ref.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, "");
+    const value = trimSpace(ref);
     // WHY: "\\[x.png" is no address at all.
     if (!value || /^[#?]/.test(value) || !URL.canParse(value, root))
       return null;
@@ -363,7 +386,7 @@ export function absoluteReferences(html, route) {
     }
     if (element.localName !== "script") return;
     // JSON and other data only look like code.
-    const type = element.getAttribute("type") ?? "";
+    const type = trimSpace(element.getAttribute("type") ?? "");
     if (type && !/^module$|(?:java|ecma|j|live)script/i.test(type)) return;
     const text = element.textContent;
     let out = "";
@@ -552,13 +575,13 @@ const familyName = (written) => {
 
 // Quoted text may hold ";" or "}".
 const FONT_FACE =
-  /@font-face\s*\{((?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|[^}"'])*)\}/gi;
+  /@font-face\s*\{([^}"']*(?:(?:"[^"\\]*(?:\\[\s\S][^"\\]*)*"|'[^'\\]*(?:\\[\s\S][^'\\]*)*')[^}"']*)*)\}/gi;
 const FACE_FAMILY =
-  /font-family\s*:\s*((?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|[^;"'])+)/i;
+  /font-family\s*:\s*((?=[^;])[^;"']*(?:(?:"[^"\\]*(?:\\[\s\S][^"\\]*)*"|'[^'\\]*(?:\\[\s\S][^'\\]*)*')[^;"']*)*)/i;
 
 /** The names in a font-family list. A quoted name may hold commas. */
 const familyList = (list) =>
-  (list.match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^,"']+/g) ?? [])
+  (list.match(/"[^"\\]*(?:\\.[^"\\]*)*"|'[^'\\]*(?:\\.[^'\\]*)*'|[^,"']+/g) ?? [])
     .map(familyName)
     .filter(Boolean);
 
@@ -842,7 +865,7 @@ export const sourceSpacing = (html) =>
 const VOID_TAGS =
   /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
 const SPACED_TAG =
-  /<(\/?)([a-z][a-z0-9-]*)\b((?:"[^"]*"|'[^']*'|[^'">])*)>(\s*)(?=<(\/?[a-z][a-z0-9-]*)|([^<]*))/gi;
+  /<(\/?)([a-z][a-z0-9-]*)\b([^'">]*(?:(?:"[^"]*"|'[^']*')[^'">]*)*)>(\s*)(?=<(\/?[a-z][a-z0-9-]*)|([^<]*))/gi;
 
 /**
  * Each pair of touching tags, the gap the source has between them and the

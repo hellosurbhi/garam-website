@@ -260,9 +260,13 @@ describe("daily calendar from 2027", () => {
   // Stripping whole tags instead trips CodeQL's sanitization rule.
   it("uses no dashes as punctuation", () => {
     for (const post of scheduled) {
-      const text = visibleText(post).replace(/href=(['"]).*?\1/g, "href");
+      // A hyphen written as an entity is judged like a typed one, so that
+      // compounds pass and spaced separators still fail.
+      const text = visibleText(post)
+        .replace(/href=(['"]).*?\1/g, "href")
+        .replace(/&#(?:0*45|x0*2d);/gi, "-");
       expect(text, post.slug).not.toMatch(
-        /[\u2010-\u2015\u2212]|&(?:[mn]dash|minus|hyphen|#0*(?:45|820[89]|821[0-3]|8722)|#x0*(?:2d|201[0-5]|2212));|--|^-|\s-|-\s/im,
+        /[\u2010-\u2015\u2212]|&(?:[mn]?dash|horbar|minus|hyphen|#0*(?:820[89]|821[0-3]|8722)|#x0*(?:201[0-5]|2212));|--|^-|\s-|-\s/im,
       );
     }
   });
@@ -273,10 +277,16 @@ describe("daily calendar from 2027", () => {
   // legitimate article about, say, a scam that took money.
   it("quotes no ticket prices", () => {
     for (const post of scheduled) {
-      const ticketSentences = visibleText(post)
-        .split(/(?<=[.!?])\s+|\n/)
-        .filter((line) => /ticket|admission|cover charge/i.test(line));
-      for (const line of ticketSentences) {
+      const aboutTickets = /ticket|admission|cover charge/i;
+      // An answer often prices the thing only its question names, so each
+      // FAQ is judged as one passage.
+      const faqs = (post.faqs ?? []).map((f) => `${f.q} ${f.a}`);
+      const sentences = visibleText({ ...post, faqs: [] }).split(
+        /(?<=[.!?])\s+|\n/,
+      );
+      for (const line of [...sentences, ...faqs].filter((l) =>
+        aboutTickets.test(l),
+      )) {
         expect(line, post.slug).not.toMatch(
           /[$₹£€]\s?\d|\d\s?(?:dollars|USD|rupees)\b/i,
         );

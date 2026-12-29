@@ -150,7 +150,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I would show it. Someone who is hoping to meet a South Asian partner can only tell from what you put in front of them. Hiding it is a perfectly fair choice if you would rather not be sorted that way.",
+        text: "I would show it. Someone who is hoping to meet a South Asian partner can only tell from what you put in front of them. Hiding it keeps it off your profile, though that may not change who Hinge shows you to.",
       },
       { type: "h2", text: "Your profile and your preference are two settings" },
       {
@@ -250,7 +250,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Be clear about what this review is. It rests on the company’s own app store listings, checked in December 2026. I have not run a trial of match quality, so read it as my judgment of how well the stated design serves desi singles.",
+        text: "Be clear about what this review is. It rests on the company’s own app store listings, checked in December 2026. It does not report a trial of match quality, so read it as a judgment of how well the stated design serves desi singles.",
       },
       { type: "h2", text: "What Aisle says it is" },
       {
@@ -352,7 +352,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I am reviewing what the company publishes in its app listings as of December 2026, not reporting on a personal trial. The developer named in the App Store is Match Group Americas, LLC, and the listing says the community is more than 6 million Muslims worldwide. Match Group also owns Tinder and Hinge, and news of its purchase of Salams in 2025 led some Muslim users to call for a boycott. Decide how you feel about the ownership before you pay.",
+        text: "This review covers what the company publishes in its app listings as of December 2026, not a personal trial. The developer named in the App Store is Match Group Americas, LLC, and the listing says the community is more than 6 million Muslims worldwide. Match Group, which also owns Tinder and Hinge, bought Salams in 2023. News of the deal came out in 2025 and led some Muslim users to call for a boycott. Decide how you feel about the ownership before you pay.",
       },
       { type: "h2", text: "How it works" },
       {
@@ -375,7 +375,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Privacy and safety" },
       {
         type: "p",
-        text: "The listing describes selfie verification and a screenshot stopper. Both are useful if you would rather your auntie’s neighbor did not pass your profile around. Neither is a guarantee. A second phone can still photograph a screen, so post only pictures and details you could live with being seen.",
+        text: "The listing describes selfie verification and a screenshot stopper. Selfie verification is about whether people are who they say they are. The screenshot stopper is the one that helps if you would rather your auntie’s neighbor did not pass your profile around, and it is no guarantee. A second phone can still photograph a screen, so post only pictures and details you could live with being seen.",
       },
       { type: "h2", text: "For South Asian Muslims" },
       {

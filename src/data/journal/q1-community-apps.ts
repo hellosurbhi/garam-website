@@ -219,7 +219,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Stop replying and do not pay anything to “recover” what you lost, because that offer is often a second scam. Contact your bank, card company, wire service or gift card company right away and say it was fraud. Save chats, numbers, receipts and profile screenshots before the account disappears, then report it inside the app.",
+        text: "Stop replying and do not pay anything to “recover” what you lost, because that offer is often a second scam. Contact your bank, card company, wire service or gift card company right away and say it was fraud. Save chats, numbers, receipts and profile screenshots before the account disappears (if the app blocks screenshots, write the profile details down), then report it inside the app.",
       },
       {
         type: "p",

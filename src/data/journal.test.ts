@@ -262,18 +262,25 @@ describe("daily calendar from 2027", () => {
     for (const post of scheduled) {
       const text = visibleText(post).replace(/href=(['"]).*?\1/g, "href");
       expect(text, post.slug).not.toMatch(
-        /[\u2010-\u2015\u2212]|&(?:[mn]dash|minus|hyphen|#82(?:0[89]|1[0-3])|#8722|#x201[0-5]|#x2212);|--|^-|\s-|-\s/m,
+        /[\u2010-\u2015\u2212]|&(?:[mn]dash|minus|hyphen|#0*(?:45|820[89]|821[0-3]|8722)|#x0*(?:2d|201[0-5]|2212));|--|^-|\s-|-\s/im,
       );
     }
   });
 
   // WHY: a future dated post has no page until its day, so a link to it from
   // an earlier post is a live 404.
+  // WHY: only sentences about tickets. Banning every amount would fail a
+  // legitimate article about, say, a scam that took money.
   it("quotes no ticket prices", () => {
     for (const post of scheduled) {
-      expect(visibleText(post), post.slug).not.toMatch(
-        /[$₹£€]\s?\d|\d\s?(?:dollars|USD|rupees)\b/i,
-      );
+      const ticketSentences = visibleText(post)
+        .split(/(?<=[.!?])\s+|\n/)
+        .filter((line) => /ticket|admission|cover charge/i.test(line));
+      for (const line of ticketSentences) {
+        expect(line, post.slug).not.toMatch(
+          /[$₹£€]\s?\d|\d\s?(?:dollars|USD|rupees)\b/i,
+        );
+      }
     }
   });
 
@@ -304,7 +311,7 @@ describe("daily calendar from 2027", () => {
     ["2027-01-31", 31],
   ])("on %s shows %i of the new articles", async (today, live) => {
     vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date(`${today}T12:00:00Z`));
+    vi.setSystemTime(new Date(`${today}T12:00:00`));
     vi.resetModules();
     try {
       const fresh = await import("./journal/index");

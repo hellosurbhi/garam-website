@@ -95,6 +95,22 @@ describe("automatic event redirects", () => {
   });
 });
 
+describe("to be announced pages with a booked city", () => {
+  it("sends the missing page to the city page for now", () => {
+    expect(
+      buildEventRedirects(
+        [],
+        [{ ...show, slug: "philadelphia-tba", isoDate: undefined }],
+      ),
+    ).toEqual({
+      "/events/philadelphia-tba": {
+        destination: "/cities/philadelphia",
+        status: 307,
+      },
+    });
+  });
+});
+
 describe("sitemap alias exclusion", () => {
   const redirects = buildEventRedirects([show]);
   it.each([

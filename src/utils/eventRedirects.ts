@@ -1,10 +1,15 @@
 import type { EventEntry } from "../data/events";
 
-type EventRedirect = { destination: string; status: 308 };
+type EventRedirect = { destination: string; status: 307 | 308 };
 
-/** Generate direct redirects without renaming a show's permanent slug. */
+/**
+ * Generate direct redirects without renaming a show's permanent slug.
+ * `suppressed` are "date to be announced" entries with no page right now
+ * because their city has a show booked.
+ */
 export function buildEventRedirects(
   events: readonly EventEntry[],
+  suppressed: readonly EventEntry[] = [],
 ): Record<string, EventRedirect> {
   const owners = new Map<string, EventEntry>();
   for (const event of events) {
@@ -38,6 +43,14 @@ export function buildEventRedirects(
         };
       }
     }
+  }
+  // WHY temporary: the page comes back once that city has no booked show.
+  for (const { slug, citySlug } of suppressed) {
+    if (!citySlug) continue;
+    redirects[`/events/${slug}`] = {
+      destination: `/cities/${citySlug}`,
+      status: 307,
+    };
   }
   return redirects;
 }

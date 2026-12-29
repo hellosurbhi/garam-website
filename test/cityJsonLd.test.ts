@@ -49,12 +49,13 @@ describe("buildCityJsonLd", () => {
       expect(() => JSON.parse(buildCityJsonLd(BASE_CITY))).not.toThrow();
     });
 
-    it("@graph contains LocalBusiness", () => {
+    it("@graph names the organization without claiming local premises", () => {
       const { "@graph": graph } = JSON.parse(buildCityJsonLd(BASE_CITY));
       const lb = (graph as Record<string, unknown>[]).find(
-        (n) => n["@type"] === "LocalBusiness",
+        (n) => n["@type"] === "Organization",
       );
       expect(lb).toBeDefined();
+      expect(buildCityJsonLd(BASE_CITY)).not.toContain("LocalBusiness");
     });
 
     it("@graph contains WebPage with correct url and name", () => {

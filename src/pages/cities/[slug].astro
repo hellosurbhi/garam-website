@@ -26,6 +26,7 @@ import { YOUTUBE_VIDEO_ID } from "@/lib/constants";
 import { getOnSaleEvents, resolveCityBox } from "@/utils/cityBox";
 import { monthDay } from "@/utils/eventDate";
 import { cityLinkGraph } from "@/utils/cityLinks";
+import { buildCityJsonLd } from "@/utils/cityJsonLd";
 
 export function getStaticPaths() {
   const links = cityLinkGraph();
@@ -59,43 +60,11 @@ const onSale = getOnSaleEvents(ticketed);
 
 const cityPageUrl = `https://garammasaladating.com/cities/${city.slug}`;
 
-function buildCityJsonLd(c: CityData): string {
-  const graph: Record<string, unknown>[] = [
-    {
-      "@type": "LocalBusiness",
-      name: "Garam Masala Dating",
-      url: "https://garammasaladating.com",
-      areaServed: c.areaServed,
-    },
-    {
-      "@type": "WebPage",
-      "@id": cityPageUrl,
-      url: cityPageUrl,
-      name: c.titleTag,
-      description,
-      inLanguage: "en-US",
-      isPartOf: {
-        "@type": "WebSite",
-        "@id": "https://garammasaladating.com",
-      },
-    },
-  ];
-
-  if (faqItems && faqItems.length > 0) {
-    graph.push({
-      "@type": "FAQPage",
-      mainEntity: faqItems.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    });
-  }
-
-  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
-}
-
-const cityJsonLd = buildCityJsonLd(city);
+const cityJsonLd = buildCityJsonLd({
+  ...city,
+  metaDescription: description,
+  faqItems,
+});
 const cityEventSchemas = buildEventSchemas(confirmed);
 
 const speakableJsonLd = JSON.stringify({

@@ -4,6 +4,7 @@ Allow: /api/geo
 Disallow: /admin
 Disallow: /contestant-prep
 Disallow: /api/
+Disallow: /ingest
 
 # AI Search & Training Crawlers — Allow all for maximum AI visibility
 User-agent: GPTBot

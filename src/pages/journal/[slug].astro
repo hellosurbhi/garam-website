@@ -22,7 +22,6 @@ import { deriveSeoTitle } from "@/utils/meta";
 import { Picture } from "astro:assets";
 import { HF_IMAGES_ASSETS } from "@/assets/backgrounds";
 import { slugToImageIndex } from "@/data/images";
-import { gitDates } from "virtual:git-dates";
 import { ARTICLE_ASKS, VERDICT_BOX } from "@/data/copy";
 
 export function getStaticPaths() {
@@ -58,9 +57,7 @@ function formatDate(iso: string): string {
 }
 
 const postUrl = `https://garammasaladating.com/journal/${post.slug}`;
-const gitDate = gitDates[post.slug];
-const dateModified =
-  gitDate && gitDate > post.dateModified ? gitDate : post.dateModified;
+const { dateModified } = post;
 const articleJsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",

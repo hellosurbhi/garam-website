@@ -3,18 +3,25 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 import { execSync } from "child_process";
-import { readFileSync, readdirSync } from "fs";
 import { journalPostsPublished } from "./src/data/journal/index.ts";
 import { cities } from "./src/data/cities/index.ts";
-import { events, allEvents, isDisplayable } from "./src/data/events.ts";
+import {
+  events,
+  allEvents,
+  comingSoonEvents,
+  isDisplayable,
+} from "./src/data/events.ts";
 import { isUpcomingEvent } from "./src/utils/cityEvents.ts";
 
 import {
   buildEventRedirects,
-  isEventRedirectUrl,
 } from "./src/utils/eventRedirects.ts";
+import { isSitemapPage } from "./src/utils/sitemap.ts";
 
-const eventRedirects = buildEventRedirects(allEvents);
+const eventRedirects = buildEventRedirects(
+  allEvents,
+  comingSoonEvents.filter((tba) => !allEvents.includes(tba)),
+);
 
 // WHY: a canceled or hidden show keeps its permanent /events page (never-delete
 // rule) so old links still resolve, but it must not be offered to search
@@ -26,147 +33,14 @@ const withdrawnEventUrls = new Set(
 );
 
 const SITE = "https://garammasaladating.com";
-const TODAY_STR = new Date().toISOString().slice(0, 10);
-const DEFAULT_LASTMOD = new Date(TODAY_STR);
 
-/** Return the date of the last git commit that touched a file, or null. */
-function getGitDate(filePath) {
-  try {
-    const out = execSync(`git log --format=%aI -1 -- "${filePath}"`, {
-      encoding: "utf8",
-    }).trim();
-    return out ? out.slice(0, 10) : null; // YYYY-MM-DD
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Scan every journal data file, extract slug strings via regex,
- * and map each slug to the git modification date of its source file.
- * Falls back gracefully when git history is unavailable.
- */
-function buildGitDatesMap() {
-  const map = {};
-  const journalFiles = readdirSync("src/data/journal")
-    .filter((f) => f.endsWith(".ts") && f !== "index.ts" && f !== "types.ts")
-    .map((f) => `src/data/journal/${f}`);
-
-  for (const file of journalFiles) {
-    const gitDate = getGitDate(file);
-    if (!gitDate) continue;
-    const content = readFileSync(file, "utf8");
-    for (const [, slug] of content.matchAll(/\bslug:\s*["']([^"']+)["']/g)) {
-      map[slug] = gitDate;
-    }
-  }
-  return map;
-}
-
-const gitDates = buildGitDatesMap();
-
-/** Map each city slug to the git modification date of its source file. */
-function buildCityLastmodMap() {
-  const map = {};
-  const cityFiles = readdirSync("src/data/cities")
-    .filter((f) => f.endsWith(".ts") && f !== "index.ts" && f !== "types.ts")
-    .map((f) => `src/data/cities/${f}`);
-  for (const file of cityFiles) {
-    const gitDate = getGitDate(file) || TODAY_STR;
-    const content = readFileSync(file, "utf8");
-    for (const [, slug] of content.matchAll(/\bslug:\s*["']([^"']+)["']/g)) {
-      map[slug] = gitDate;
-    }
-  }
-  return map;
-}
-
-const cityLastmodMap = buildCityLastmodMap();
-
-/**
- * Map each event slug to a lastmod date for /events/[slug] sitemap entries.
- * Unlike cities/journal (one file per item), all events live in a single
- * src/data/events.ts, so there is no per-event git history to read: every
- * slug shares that file's git-lastmod date. Still strictly better than the
- * DEFAULT_LASTMOD fallback, which recomputes to "today" on every build/deploy
- * and would make an unchanged event page's lastmod churn on every deploy.
- *
- * WHY: must iterate allEvents, not events. /events/[slug].astro generates a
- * static page for every entry in allEvents (confirmed shows + TBA/coming-soon
- * cities like chicago-tba), but this map used to iterate only `events`
- * (confirmed shows). That left every TBA slug unmapped, so the sitemap
- * serializer fell into its "no lastmod for event slug" warning branch on
- * every build. Caught by Codex pre-push review (2026-08-03) after the build
- * log was checked and the warnings were confirmed real.
- */
-function buildEventLastmodMap() {
-  const gitDate = getGitDate("src/data/events.ts") || TODAY_STR;
-  const map = {};
-  for (const e of allEvents) map[e.slug] = gitDate;
-  return map;
-}
-
-const eventLastmodMap = buildEventLastmodMap();
-
-/**
- * Scan src/pages/ and build a URL → git-lastmod map for all non-dynamic static pages.
- * Skips dynamic routes ([slug].astro), 404, and admin-only pages.
- * New pages are picked up automatically — no manual registration needed.
- */
-function buildStaticLastmod() {
-  const SKIP = new Set(["404.astro", "admin.astro", "contestant-prep.astro"]);
-  const files = readdirSync("src/pages", { recursive: true })
-    .map((f) => f.toString())
-    .filter(
-      (f) =>
-        f.endsWith(".astro") &&
-        !f.includes("[") &&
-        !SKIP.has(f.split("/").pop()),
-    );
-
-  const map = {};
-  for (const f of files) {
-    const urlPath = f
-      .replace(/\.astro$/, "")
-      .replace(/\/index$/, "")
-      .replace(/^index$/, "");
-    const url = urlPath ? `${SITE}/${urlPath}` : `${SITE}/`;
-    map[url] = getGitDate(`src/pages/${f}`) || TODAY_STR;
-  }
-  return map;
-}
-
-const staticLastmod = buildStaticLastmod();
-
-/** Vite plugin that exposes the git-dates map as a virtual ES module. */
-function gitDatesPlugin() {
-  const virtualId = "virtual:git-dates";
-  const resolvedId = "\0" + virtualId;
-  return {
-    name: "vite-plugin-git-dates",
-    resolveId(id) {
-      if (id === virtualId) return resolvedId;
-    },
-    load(id) {
-      if (id === resolvedId) {
-        return `export const gitDates = ${JSON.stringify(gitDates)};`;
-      }
-    },
-  };
-}
-
-/** Pick the later of the hardcoded dateModified and the git modification date, capped at today. */
-function effectiveDate(hardcoded, slug) {
-  const git = gitDates[slug];
-  const best = git && git > hardcoded ? git : hardcoded;
-  return best > TODAY_STR ? TODAY_STR : best;
-}
-
-// Build URL → lastmod map using git-aware effective dateModified values
-const contentLastmod = new Map(
+// WHY only articles send a lastmod: they carry an authored date. Cities and
+// shows have none, and git dates read as the deploy day on a shallow clone,
+// which teaches search engines to ignore every date we send.
+const articleLastmod = new Map(
   journalPostsPublished.map((p) => [
     `${SITE}/journal/${p.slug}`,
-    new Date(effectiveDate(p.dateModified, p.slug)),
+    new Date(p.dateModified),
   ]),
 );
 
@@ -231,53 +105,17 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => {
-        if (page.includes("?")) return false;
-        if (isEventRedirectUrl(page, eventRedirects)) return false;
-        if (withdrawnEventUrls.has(page)) return false;
-        if (
-          page.includes("/admin") ||
-          page.includes("/contestant-prep") ||
-          page.includes("/waiver") ||
-          page.includes("/consent") ||
-          page.includes("/thank-you") ||
-          page.includes("/contestant-portal") ||
-          // Share link only: instantly redirects and is never meant to rank.
-          page.includes("/cuffing-season")
-        )
-          return false;
-        if (page.includes("/journal/")) {
-          if (page.includes("situationship-masterclass")) return true;
-          return contentLastmod.has(page);
-        }
-        return true;
-      },
+      filter: (page) =>
+        isSitemapPage(page, {
+          redirects: eventRedirects,
+          withdrawnUrls: withdrawnEventUrls,
+          articleUrls: new Set(articleLastmod.keys()),
+        }),
       serialize(item) {
-        let lastmod = contentLastmod.get(item.url);
-        if (!lastmod) {
-          if (item.url.includes("/cities/")) {
-            const slug = item.url.split("/cities/")[1];
-            const cityDate = cityLastmodMap[slug];
-            if (!cityDate)
-              console.warn(`[sitemap] no lastmod for city slug: ${slug}`);
-            lastmod = cityDate ? new Date(cityDate) : DEFAULT_LASTMOD;
-          } else if (item.url.includes("/events/")) {
-            const slug = item.url.split("/events/")[1];
-            const eventDate = eventLastmodMap[slug];
-            if (!eventDate)
-              console.warn(`[sitemap] no lastmod for event slug: ${slug}`);
-            lastmod = eventDate ? new Date(eventDate) : DEFAULT_LASTMOD;
-          } else {
-            const staticDate = staticLastmod[item.url];
-            if (!staticDate)
-              console.warn(`[sitemap] unmapped page: ${item.url}`);
-            lastmod = staticDate ? new Date(staticDate) : DEFAULT_LASTMOD;
-          }
-        }
         return {
           ...item,
           priority: getPriority(item.url),
-          lastmod,
+          lastmod: articleLastmod.get(item.url),
           changefreq: getChangefreq(item.url),
         };
       },
@@ -290,7 +128,6 @@ export default defineConfig({
           execSync("git rev-parse HEAD", { encoding: "utf8" }).trim(),
       ),
     },
-    plugins: [gitDatesPlugin()],
     resolve: {
       alias: {
         "@": "/src",

@@ -41,6 +41,7 @@ const GEO_FETCHED_AT_KEY = "gmd-geo-fetched-at";
 // The cache includes whether tickets are on sale nearby, which changes while a
 // tab stays open.
 const GEO_MAX_AGE_MS = 30 * 60 * 1000;
+const GEO_RETRY_MS = 5 * 60 * 1000;
 const FBCLID_KEY = "gmd-fbclid";
 const GCLID_KEY = "gmd-gclid";
 
@@ -153,17 +154,48 @@ async function settleGeo(): Promise<void> {
   ]);
 }
 
-/** Fetch once per session when no completed cache exists, clearing partial fields before storing a coherent response. */
+/** Fetch when there is no completed cache or it has aged out. A failed refresh keeps the last good snapshot. */
 function bootstrapGeoData(): void {
   getCachedGeo();
   const cacheState = safeSessionStorage.getItem(GEO_FETCHED_KEY);
   if (cacheState === "failed") return;
-  const fetchedAt = Number(safeSessionStorage.getItem(GEO_FETCHED_AT_KEY));
-  const isStale = fetchedAt > 0 && Date.now() - fetchedAt > GEO_MAX_AGE_MS;
-  if (cacheState === GEO_CACHE_VERSION && !isStale) return;
+  const hasSnapshot = cacheState === GEO_CACHE_VERSION;
+  // Start the clock for snapshots saved without one, so they still age out.
+  if (hasSnapshot) setIfMissing(GEO_FETCHED_AT_KEY, String(Date.now()));
+  const age =
+    Date.now() - Number(safeSessionStorage.getItem(GEO_FETCHED_AT_KEY));
+  if (hasSnapshot && age <= GEO_MAX_AGE_MS) return;
   if (geoFetchPromise) return; // already in-flight on this page
 
   // Discard incomplete records so a partial response cannot mix two locations.
+  if (!hasSnapshot) clearGeoSnapshot();
+  const onFailure = () => {
+    if (!hasSnapshot) {
+      safeSessionStorage.setItem(GEO_FETCHED_KEY, "failed"); // prevent retry storm
+      return;
+    }
+    safeSessionStorage.setItem(
+      GEO_FETCHED_AT_KEY,
+      String(Date.now() - GEO_MAX_AGE_MS + GEO_RETRY_MS),
+    );
+  };
+  geoFetchPromise = fetch("/api/geo", { cache: "no-store" })
+    .then(readGeoResponse)
+    .then((geo) => {
+      if (!geo) {
+        onFailure();
+        return;
+      }
+      clearGeoSnapshot();
+      storeGeoSnapshot(geo);
+    })
+    .catch(onFailure)
+    .finally(() => {
+      geoFetchPromise = null; // release so test isolation and retry work correctly
+    });
+}
+
+function clearGeoSnapshot(): void {
   for (const key of [
     GEO_CITY_KEY,
     GEO_REGION_KEY,
@@ -174,42 +206,24 @@ function bootstrapGeoData(): void {
   ]) {
     safeSessionStorage.removeItem(key);
   }
-  safeSessionStorage.removeItem(GEO_FETCHED_KEY);
-  geoFetchPromise = fetch("/api/geo", { cache: "no-store" })
-    .then(readGeoResponse)
-    .then((geo) => {
-      if (geo) {
-        if (geo.city) safeSessionStorage.setItem(GEO_CITY_KEY, geo.city);
-        if (geo.region) safeSessionStorage.setItem(GEO_REGION_KEY, geo.region);
-        if (geo.country)
-          safeSessionStorage.setItem(GEO_COUNTRY_KEY, geo.country);
-        if (geo.timezone)
-          safeSessionStorage.setItem(GEO_TIMEZONE_KEY, geo.timezone);
-        if (geo.visitor) {
-          safeSessionStorage.setItem(
-            VISITOR_SITUATION_KEY,
-            geo.visitor.situation,
-          );
-          if (geo.visitor.show)
-            safeSessionStorage.setItem(
-              VISITOR_SHOW_KEY,
-              JSON.stringify(geo.visitor.show),
-            );
-        }
-        // lat/lon intentionally omitted (clear-text storage of precise location — CodeQL)
-        safeSessionStorage.setItem(GEO_FETCHED_AT_KEY, String(Date.now()));
-      }
+}
+
+// lat/lon intentionally omitted (clear-text storage of precise location — CodeQL)
+function storeGeoSnapshot(geo: GeoResponse): void {
+  if (geo.city) safeSessionStorage.setItem(GEO_CITY_KEY, geo.city);
+  if (geo.region) safeSessionStorage.setItem(GEO_REGION_KEY, geo.region);
+  if (geo.country) safeSessionStorage.setItem(GEO_COUNTRY_KEY, geo.country);
+  if (geo.timezone) safeSessionStorage.setItem(GEO_TIMEZONE_KEY, geo.timezone);
+  if (geo.visitor) {
+    safeSessionStorage.setItem(VISITOR_SITUATION_KEY, geo.visitor.situation);
+    if (geo.visitor.show)
       safeSessionStorage.setItem(
-        GEO_FETCHED_KEY,
-        geo ? GEO_CACHE_VERSION : "failed",
+        VISITOR_SHOW_KEY,
+        JSON.stringify(geo.visitor.show),
       );
-    })
-    .catch(() => {
-      safeSessionStorage.setItem(GEO_FETCHED_KEY, "failed"); // prevent retry storm
-    })
-    .finally(() => {
-      geoFetchPromise = null; // release so test isolation and retry work correctly
-    });
+  }
+  safeSessionStorage.setItem(GEO_FETCHED_AT_KEY, String(Date.now()));
+  safeSessionStorage.setItem(GEO_FETCHED_KEY, GEO_CACHE_VERSION);
 }
 
 /**

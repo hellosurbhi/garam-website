@@ -817,6 +817,7 @@ describe("geo cache age", () => {
 
   afterEach(() => {
     sessionStorage.clear();
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
@@ -840,6 +841,28 @@ describe("geo cache age", () => {
     );
     const fetchMock = stubFetch();
     await buildLeadAttribution({ source: "test" });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("ages out a snapshot saved without a timestamp", async () => {
+    const fetchMock = stubFetch();
+    await buildLeadAttribution({ source: "test" });
+    expect(fetchMock).not.toHaveBeenCalled();
+    vi.setSystemTime(Date.now() + 31 * 60 * 1000);
+    await buildLeadAttribution({ source: "test" });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the last good snapshot when a refresh fails, then waits to retry", async () => {
+    sessionStorage.setItem("gmd-geo-city", "Austin");
+    sessionStorage.setItem(
+      "gmd-geo-fetched-at",
+      String(Date.now() - 31 * 60 * 1000),
+    );
+    const fetchMock = stubFetch();
+    await buildLeadAttribution({ source: "test" });
+    const second = await buildLeadAttribution({ source: "test" });
+    expect(second.geoCity).toBe("Austin");
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 });

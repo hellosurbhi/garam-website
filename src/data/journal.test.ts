@@ -43,6 +43,16 @@ describe("journalPosts", () => {
     }
   });
 
+  it("never reports an update before publication or one that has not happened", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const { slug, datePublished, dateModified } of journalPosts) {
+      // A scheduled post has not been updated yet, so both dates must match.
+      const latest = datePublished > today ? datePublished : today;
+      expect(dateModified >= datePublished, slug).toBe(true);
+      expect(dateModified <= latest, slug).toBe(true);
+    }
+  });
+
   it("every post has a non-empty author", () => {
     for (const post of journalPosts) {
       expect(post.author.trim()).not.toBe("");
@@ -227,7 +237,7 @@ describe("journalPosts", () => {
 
 describe("daily calendar from 2027", () => {
   const START = "2027-01-01";
-  const END = "2027-01-31";
+  const END = "2027-03-31";
   const bySlug = new Map(journalPosts.map((p) => [p.slug, p]));
   const scheduled = journalPosts.filter((p) => p.datePublished >= START);
   const visibleText = (post: (typeof journalPosts)[number]) =>
@@ -277,15 +287,6 @@ describe("daily calendar from 2027", () => {
     }
   });
 
-  it("is never marked as updated before it was published", () => {
-    for (const post of scheduled) {
-      expect(
-        (post.dateModified ?? post.datePublished) >= post.datePublished,
-        post.slug,
-      ).toBe(true);
-    }
-  });
-
   it("links only to city pages that exist", () => {
     for (const post of scheduled) {
       const inBody = [
@@ -302,6 +303,8 @@ describe("daily calendar from 2027", () => {
     ["2027-01-01", 1],
     ["2027-01-16", 16],
     ["2027-01-31", 31],
+    ["2027-02-14", 45],
+    ["2027-03-31", 90],
   ])("on %s shows %i of the new articles", async (today, live) => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(`${today}T12:00:00Z`));

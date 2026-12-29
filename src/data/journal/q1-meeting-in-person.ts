@@ -50,7 +50,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Also check what a performer or venue calendar offers. A live show with a social hour afterward may not call itself a singles event at all. Our own <a href='/cities/manhattan'>Manhattan show page</a> lists our comedy dating nights, which wrap up with mingling, and there is a <a href='/cities/jersey-city'>Jersey City page</a> for people on that side of the river.",
+        text: "Also check what a performer or venue calendar offers. A live show with a social hour afterward may not call itself a singles event at all. Our own <a href='/cities/manhattan'>Manhattan show page</a> lists our comedy dating nights, which wrap up with mingling, and if you live across the river, our <a href='/cities/jersey-city'>Jersey City page</a> covers the night we brought there.",
       },
       {
         type: "h2",
@@ -78,7 +78,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Be careful when payment goes to a personal account through a method with no buyer protection. The same goes for listings that promise you will leave with a partner, forms that ask for financial details or identity documents for a casual mixer, and hosts who keep moving the date. A night built around meeting strangers should be in a public venue with staff around.",
+        text: "Be careful when payment goes to a personal account through a method with no buyer protection. The same goes for listings that promise you will leave with a partner, forms that ask for financial details or identity documents for a casual mixer and hosts who keep moving the date. A night built around meeting strangers should be in a public venue with staff around.",
       },
       {
         type: "p",
@@ -87,7 +87,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
       { type: "h2", text: "Questions worth sending the organizer" },
       {
         type: "p",
-        text: "A short message before you pay can save an evening. Ask what age range has signed up so far, how numbers are balanced, whether most guests come alone and whether the event is geared to marriage, dating or general socialising. That last one matters in Indian circles, where a “singles meet” can mean anything from a relaxed drink to a room of parents exchanging profiles. Neither is wrong, but you want to know which one you are dressing for. If the event is limited to one religion, region or language, a good organizer will say so kindly and clearly.",
+        text: "A short message before you pay can save an evening. Ask what age range has signed up so far, how numbers are balanced, whether most guests come alone and whether the event is geared to marriage, dating or general socializing. That last one matters in Indian circles, where a “singles meet” can mean anything from a relaxed drink to a room of parents exchanging profiles. Neither is wrong, but you want to know which one you are dressing for. If the event is limited to one religion, region or language, a good organizer will say so kindly and clearly.",
       },
       {
         type: "h2",
@@ -142,7 +142,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "A mixer is the loosest format in the singles world. There is a room, a start time and a crowd that has all opted in to meeting someone. Nobody seats you across from a stranger and no bell tells you to move. That freedom is the appeal and also the reason first timers feel lost.",
+        text: "A mixer is the loosest format in the singles world. There is a room, a start time and a crowd that came for a singles night. Nobody seats you across from a stranger and no bell tells you to move. That freedom is the appeal and also the reason first timers feel lost.",
       },
       {
         type: "h2",
@@ -237,7 +237,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
     faqs: [
       {
         q: "Can I bring a written list of questions to speed dating?",
-        a: "A short note on your phone is fine as a warm up before the rounds. Reading from it at the table is not, because it turns a chat into a survey. Memorise two openers and let the rest come from what the other person says.",
+        a: "A short note on your phone is fine as a warm up before the rounds. Reading from it at the table is not, because it turns a chat into a survey. Memorize two openers and let the rest come from what the other person says.",
       },
       {
         q: "What if they give one word answers?",
@@ -332,7 +332,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
     excerpt:
       "Unless the invite says ethnic wear, dress for the venue: what you would wear to a good dinner with friends, with one thing that shows your taste.",
     keyTakeaway:
-      "For most desi singles events, wear smart casual that suits the venue: a dress, a well cut top with trousers or dark jeans, or a fitted shirt or knit with clean shoes. Wear Indian clothes when the invite asks or the night is festive. Choose something you can stand, sit and eat in comfortably.",
+      "For most desi singles events, wear smart casual that suits the venue: a dress or a well cut top with trousers or dark jeans. A fitted shirt or knit with clean shoes works too. Wear Indian clothes when the invite asks or the night is festive. Choose something you can stand, sit and eat in comfortably.",
     relatedSlugs: [
       "south-asian-singles-mixer-what-happens",
       "what-to-expect-desi-speed-dating",
@@ -364,7 +364,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For women: a dress you can move in, or a top with some shape and good trousers or jeans, plus shoes you can stand in for two hours. For men: a fitted shirt, a fine knit or a clean overshirt, trousers or dark jeans that sit properly and shoes that are not the ones you run in. Anyone outside those two descriptions can follow the same rule: fitted, clean and recognisably you.",
+        text: "For women: a dress you can move in, or a top with some shape and good trousers or jeans, plus shoes you can stand in for two hours. For men: a fitted shirt, a fine knit or a clean overshirt, trousers or dark jeans that sit properly and shoes that are not the ones you run in. Anyone outside those two descriptions can follow the same rule: fitted, clean and recognizably you.",
       },
       {
         type: "p",
@@ -422,7 +422,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Then stop deciding and go. Here is <a href='/journal/south-asian-singles-mixer-what-happens'>what to expect once you are through the door</a> and a set of <a href='/journal/speed-dating-questions-desi'>questions to carry into speed dating</a>. If you need a date in the diary to dress for, <a href='/tickets'>get show tickets</a> or check the <a href='/cities/manhattan'>Manhattan page</a> and the <a href='/cities/jersey-city'>Jersey City page</a>.",
+        text: "Then stop deciding and go. Here is <a href='/journal/south-asian-singles-mixer-what-happens'>what to expect once you are through the door</a> and a set of <a href='/journal/speed-dating-questions-desi'>questions to carry into speed dating</a>. If you need a date in the diary to dress for, <a href='/tickets'>get show tickets</a> or check the <a href='/cities/manhattan'>Manhattan page</a>.",
       },
     ],
   },
@@ -469,7 +469,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "A person standing alone or in a pair is easier to approach than someone in a tight circle of five. You will not spend the night talking to the friend you could have seen on Tuesday. Nobody is watching you flirt and reporting back. And if the room is wrong for you, you can leave without negotiating.",
+        text: "A person standing alone or in a pair is easier to approach than someone in a tight circle of five. You will not spend the night talking to the friend you could have seen on Tuesday. You have no friend of your own keeping score. And if the room is wrong for you, you can leave without negotiating.",
       },
       {
         type: "h2",
@@ -531,7 +531,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "A seat in our audience is a gentle way to try this. You watch a blind date on stage, react with the people around you and join the mixer after. Participation is voluntary, so you can stay in your seat. <a href='/tickets'>Grab a ticket for one</a>, see the <a href='/cities/manhattan'>Manhattan show page</a> or first read <a href='/journal/south-asian-singles-mixer-what-happens'>how the mixer part usually goes</a>.",
+        text: "A seat in our audience is a gentle way to try this. You watch a blind date on stage, react with the people around you and join the mixer after. Participation is voluntary, so you can stay in your seat. Shows are recorded, so read our <a href='/consent'>recording consent page</a> before you book. <a href='/tickets'>Grab a ticket for one</a>, see the <a href='/cities/manhattan'>Manhattan show page</a> or first read <a href='/journal/south-asian-singles-mixer-what-happens'>how the mixer part usually goes</a>.",
       },
     ],
   },
@@ -598,7 +598,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Most conversations die in the second minute, when both people run through job and neighborhood and then stare at their drinks. Listen for a thread and pull it. “I just moved here” leads to what they miss. “My sister made me come” leads to the sister. Give a detail of your own with each question so it does not feel like a form. If you want more prompts, borrow from these <a href='/journal/speed-dating-questions-desi'>desi speed dating questions</a>.",
+        text: "A conversation can easily die in the second minute, when both people run through job and neighborhood and then stare at their drinks. Listen for a thread and pull it. “I just moved here” leads to what they miss. “My sister made me come” leads to the sister. Give a detail of your own with each question so it does not feel like a form. If you want more prompts, borrow from these <a href='/journal/speed-dating-questions-desi'>desi speed dating questions</a>.",
       },
       { type: "h2", text: "Joining a group that is already talking" },
       {
@@ -641,7 +641,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Going solo? Read <a href='/journal/going-to-a-singles-event-alone'>how to handle a singles event on your own</a>. To try your opener in a room that has something to talk about, <a href='/tickets'>get tickets</a> or look at the <a href='/cities/manhattan'>Manhattan</a> and <a href='/cities/jersey-city'>Jersey City</a> pages.",
+        text: "Going solo? Read <a href='/journal/going-to-a-singles-event-alone'>how to handle a singles event on your own</a>. To try your opener in a room that has something to talk about, <a href='/tickets'>get tickets</a> or look at the <a href='/cities/manhattan'>Manhattan</a> page.",
       },
     ],
   },
@@ -731,7 +731,7 @@ export const q1MeetingInPersonPosts: JournalPost[] = [
       { type: "h2", text: "After the first date" },
       {
         type: "p",
-        text: "Decide how you feel before you start analysing how they feel. Did you enjoy their company, were they considerate and would you like another hour with them? If so, say it the same day or the next and name an idea for round two. If not, send a kind note. Either answer is a good result, because you found out quickly and in person, which is what speed dating is for.",
+        text: "Decide how you feel before you start analyzing how they feel. Did you enjoy their company, were they considerate and would you like another hour with them? If so, say it the same day or the next and name an idea for round two. If not, send a kind note. Either answer is a good result, because you found out quickly and in person, which is what speed dating is for.",
       },
       {
         type: "h2",

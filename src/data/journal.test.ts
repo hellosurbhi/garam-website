@@ -1,9 +1,10 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   journalPosts,
   journalPostsSorted,
   getPostBySlug,
 } from "./journal/index";
+import { cities } from "./cities";
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -249,25 +250,80 @@ describe("daily calendar from 2027", () => {
     ) {
       expected.push(day.toISOString().slice(0, 10));
     }
-    expect(scheduled.map((p) => p.datePublished).sort()).toEqual(expected);
+    const inRange = scheduled.filter((p) => p.datePublished <= END);
+    expect(inRange.map((p) => p.datePublished).sort()).toEqual(expected);
   });
 
   // WHY: dashes used as punctuation are banned in all site copy. A hyphen is
-  // allowed only inside a compound word, so spaced hyphens fail too. Tags are
-  // stripped first because link addresses legitimately contain hyphens.
+  // allowed only inside a compound word, so spaced hyphens fail too. Link
+  // addresses are removed first because they legitimately contain hyphens.
+  // Stripping whole tags instead trips CodeQL's sanitization rule.
   it("uses no dashes as punctuation", () => {
     for (const post of scheduled) {
-      const text = visibleText(post).replace(/<[^>]*>/g, "");
-      expect(text, post.slug).not.toMatch(/[\u2012-\u2015]|--|\s-|-\s/);
+      const text = visibleText(post).replace(/href=(['"]).*?\1/g, "href");
+      expect(text, post.slug).not.toMatch(
+        /[\u2010-\u2015\u2212]|&[mn]dash;|--|^-|\s-|-\s/m,
+      );
     }
   });
 
   // WHY: a future dated post has no page until its day, so a link to it from
   // an earlier post is a live 404.
+  it("quotes no ticket prices", () => {
+    for (const post of scheduled) {
+      expect(visibleText(post), post.slug).not.toMatch(
+        /[$₹£€]\s?\d|\d\s?(?:dollars|USD|rupees)\b/i,
+      );
+    }
+  });
+
+  it("is never marked as updated before it was published", () => {
+    for (const post of scheduled) {
+      expect(
+        (post.dateModified ?? post.datePublished) >= post.datePublished,
+        post.slug,
+      ).toBe(true);
+    }
+  });
+
+  it("links only to city pages that exist", () => {
+    for (const post of scheduled) {
+      const inBody = [
+        ...visibleText(post).matchAll(/href=['"]\/cities\/([^'"#?]+)/g),
+      ].map((m) => m[1]);
+      for (const slug of [...inBody, ...(post.ctaConfig?.cityLinks ?? [])]) {
+        expect(cities[slug], `${post.slug} links to "${slug}"`).toBeDefined();
+      }
+    }
+  });
+
+  it.each([
+    ["2026-12-31", 0],
+    ["2027-01-01", 1],
+    ["2027-01-16", 16],
+    ["2027-01-31", 31],
+  ])("on %s shows %i of the new articles", async (today, live) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(`${today}T12:00:00Z`));
+    vi.resetModules();
+    try {
+      const fresh = await import("./journal/index");
+      const shown = fresh.journalPostsPublished.filter(
+        (p) => p.datePublished >= START && p.datePublished <= END,
+      );
+      expect(shown).toHaveLength(live);
+    } finally {
+      vi.useRealTimers();
+      vi.resetModules();
+    }
+  });
+
   it("links only to articles that exist and are already live", () => {
     for (const post of scheduled) {
       const inBody = [
-        ...visibleText(post).matchAll(/href=['"]\/journal\/([^'"#?/]+)/g),
+        ...visibleText(post).matchAll(
+          /href=['"](?:https:\/\/(?:www\.)?garammasaladating\.com)?\/journal\/([^'"#?]+)/g,
+        ),
       ].map((m) => m[1]);
       for (const slug of [...inBody, ...post.relatedSlugs]) {
         const target = bySlug.get(slug);

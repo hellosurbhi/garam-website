@@ -12,7 +12,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
     excerpt:
       "There is no single app that South Indians all use. The useful question is which app lets you say, and search for, the part of South India that matters to you.",
     keyTakeaway:
-      "No one app wins for all South Indians. Malayalis can try Arike, Tamil singles Anbe and Telugu singles Neetho, all from the company behind Aisle. Dil Mil is the broader South Asian option with community filters. Hinge offers a wider crowd but much less regional detail. Pick one regional app and one broad app.",
+      "No one app wins for all South Indians. Malayalis can try Arike, Tamil singles Anbe, Telugu singles Neetho and Kannada singles Neene, all from the company behind Aisle. Dil Mil is the broader South Asian option with community filters. Hinge offers a wider crowd but much less regional detail. Pick one regional app and one broad app.",
     relatedSlugs: [
       "south-indian-dating-culture",
       "community-matrimony-sites-guide",
@@ -22,7 +22,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is there a dating app just for Kannada singles?",
-        a: "The December 2026 app listings reviewed for this guide showed no Kannada sibling to Arike, Anbe and Neetho. Kannada singles can use Aisle, which lists mother tongue among the things it matches on, or a broad South Asian app such as Dil Mil.",
+        a: "Yes. Neene is a dating app for Kannadigas in India and abroad, from the company behind Aisle. Kannada singles who want a wider pool can also use Aisle or a broad South Asian app such as Dil Mil.",
       },
       {
         q: "Can I use Arike, Anbe or Neetho outside India?",
@@ -45,11 +45,11 @@ export const q1AppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "The language specific apps" },
       {
         type: "p",
-        text: "Aisle Network, the company that makes the Aisle app, also lists three regional apps. Arike is for Malayalis, Anbe is for Tamils and Neetho is for Telugu singles. The names mean close by, dear and with you. All three describe themselves as built for people in India and abroad who want long term relationships.",
+        text: "Aisle Network, the company that makes the Aisle app, also lists four regional apps. Arike is for Malayalis, Anbe is for Tamils, Neetho is for Telugu singles and Neene is for Kannadigas. All four describe themselves as built for people in India and abroad who want long term relationships.",
       },
       {
         type: "p",
-        text: "According to their App Store listings, each offers cultural preference settings, profile prompts drawn from that community's films and food, and Notes, which let you write to someone directly. Each also sells paid Premium and Select plans. Premium adds more requests and notes, shows who sent you a request and unlocks more preferences.",
+        text: "According to their App Store listings, each offers cultural preference settings, profile prompts drawn from that community’s films and food. Each also has Notes, which let you write to someone directly, and sells paid Premium and Select plans. Premium adds more requests and notes, shows who sent you a request and unlocks more preferences.",
       },
       {
         type: "p",
@@ -67,7 +67,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Where Hinge fits" },
       {
         type: "p",
-        text: "Hinge gives you a wider crowd. Everyone on it can filter by ethnicity and religion without paying, and your profile can list languages spoken and hometown. Those last two are not in Hinge's published list of filters, so you can show that you speak Malayalam but you cannot search for it.",
+        text: "Hinge gives you a wider crowd. Everyone on it can filter by ethnicity and religion without paying, and your profile can list languages spoken and hometown. Those last two are not in Hinge’s published list of filters, so you can show that you speak Malayalam but you cannot search for it.",
       },
       {
         type: "p",
@@ -94,11 +94,11 @@ export const q1AppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "A simple way to choose" },
       {
         type: "p",
-        text: "First, decide whether a shared mother tongue is a requirement or a nice bonus. If it is a requirement, start with the regional app for your language. If it is a bonus, start with Dil Mil or Hinge. Run no more than two at once, because three half used apps produce fewer conversations than two you answer.",
+        text: "First, decide whether a shared mother tongue is a requirement or a nice bonus. If it is a requirement, start with the regional app for your language. If it is a bonus, start with Dil Mil or Hinge. Run no more than two at once, because a third app is easy to neglect and two you answer will serve you better.",
       },
       {
         type: "p",
-        text: "Filters only get you so far. New York readers can <a href='/tickets'>get tickets to Garam Masala Dating</a> and meet people in a room, or <a href='/apply'>apply to be a contestant</a>. You can also browse what we run in <a href='/cities/jersey-city'>Jersey City</a>.",
+        text: "Filters only get you so far. New York readers can <a href='/tickets'>get tickets to Garam Masala Dating</a> and meet people in a room, or <a href='/apply'>apply to be a contestant</a>. We have also played <a href='/cities/jersey-city'>Jersey City</a>.",
       },
     ],
   },
@@ -123,7 +123,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
     faqs: [
       {
         q: "Can I filter Hinge for only Indian people?",
-        a: "Not as far as ethnicity goes. The category is South Asian, which includes several nationalities. You can read hometown and languages on each profile, but Hinge's published list of filters does not include either one.",
+        a: "Not as far as ethnicity goes. The category is South Asian, which includes several nationalities. You can read hometown and languages on profiles that show them, but Hinge’s published list of filters does not include either one.",
       },
       {
         q: "Will my matches know I set an ethnicity preference?",
@@ -146,7 +146,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Where to set your own ethnicity" },
       {
         type: "p",
-        text: "Open your profile, tap the pencil to edit and find the section Hinge calls My Vitals. Ethnicity sits there next to things like height and location. Each detail has a Visible on Profile box, so you can decide whether other people see it.",
+        text: "Open your profile, tap the pencil to edit and find the section Hinge calls My Vitals. Ethnicity sits there next to things like height and location. Ethnicity has a Visible on Profile box, so you can decide whether other people see it.",
       },
       {
         type: "p",
@@ -213,7 +213,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
   },
   {
     slug: "aisle-app-review",
-    title: "Aisle App Review: Is It a Good Fit for Indians?",
+    title: "Aisle App for Indians: What It Offers and Who It Suits",
     metaDescription:
       "An Aisle app review for Indians: who it suits, what the company says about verification and matching, what the paid plans add and the drawbacks.",
     datePublished: "2027-01-08",
@@ -250,7 +250,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Be clear about what this review is. It rests on the company's own app store listings, checked in December 2026. I have not run a trial of match quality, so read it as my judgment of how well the stated design serves desi singles.",
+        text: "Be clear about what this review is. It rests on the company’s own app store listings, checked in December 2026. I have not run a trial of match quality, so read it as my judgment of how well the stated design serves desi singles.",
       },
       { type: "h2", text: "What Aisle says it is" },
       {
@@ -300,7 +300,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Skip it if you want casual dates or a very large general crowd. If your priority is a single language community, the same company lists Arike, Anbe and Neetho, covered in our guide to <a href='/journal/south-indian-dating-apps'>South Indian dating apps</a>. If family introductions are your route, compare it with our <a href='/journal/betterhalf-app-review'>Betterhalf review</a>.",
+        text: "Skip it if you want casual dates or a very large general crowd. If your priority is a single language community, the same company lists Arike, Anbe, Neetho and Neene, covered in our guide to <a href='/journal/south-indian-dating-apps'>South Indian dating apps</a>. If family introductions are your route, compare it with our <a href='/journal/betterhalf-app-review'>Betterhalf review</a>.",
       },
       { type: "h2", text: "How to test it fairly" },
       {
@@ -315,14 +315,14 @@ export const q1AppGuidesPosts: JournalPost[] = [
   },
   {
     slug: "salams-app-review",
-    title: "Salams App Review: Muslim Dating, What Is Free and Who It Suits",
+    title: "Salams App for Muslim Dating: What Is Free and Who It Suits",
     metaDescription:
       "A fair Salams app review: what is free, what Gold and Diamond are, profile details, safety tools and who this Muslim dating app suits.",
     datePublished: "2027-01-11",
     dateModified: "2027-01-11",
     author: "Surbhi",
     excerpt:
-      "Salams is a Muslim dating and friendship app whose main features are free to use. Its profiles let you say a lot about how you practise, which is the reason to try it.",
+      "Salams is a Muslim dating and friendship app whose main features are free to use. Its profiles let you say a lot about how you practice, which is the reason to try it.",
     keyTakeaway:
       "Salams, formerly called Minder, is a Muslim app for marriage and friendship. Its main features are free, including unlimited messages and matches. Profiles cover sect and prayer level among other details, and you match only when both people swipe right. Paid Gold and Diamond memberships add extras.",
     relatedSlugs: [
@@ -352,12 +352,12 @@ export const q1AppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I am reviewing what the company publishes in its app listings as of December 2026, not reporting on a personal trial. The developer named in the App Store is Match Group Americas, LLC, and the listing says the community is more than 6 million Muslims worldwide.",
+        text: "I am reviewing what the company publishes in its app listings as of December 2026, not reporting on a personal trial. The developer named in the App Store is Match Group Americas, LLC, and the listing says the community is more than 6 million Muslims worldwide. Match Group also owns Tinder and Hinge, and news of its purchase of Salams in 2025 led some Muslim users to call for a boycott. Decide how you feel about the ownership before you pay.",
       },
       { type: "h2", text: "How it works" },
       {
         type: "p",
-        text: "You build a profile, set preferences and swipe. Swipes are anonymous and a match happens only when both people swipe right. Profiles can include sect, education, career, height and prayer level.",
+        text: "You build a profile, set preferences and swipe. A match happens only when both people swipe right, though some paid plans can show you who has already liked you. Profiles can include sect, education, career, height and prayer level.",
       },
       {
         type: "p",
@@ -375,12 +375,12 @@ export const q1AppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Privacy and safety" },
       {
         type: "p",
-        text: "The listing describes selfie verification and a screenshot stopper. Both are useful if you would rather your auntie's neighbour did not pass your profile around. Neither is a guarantee. A second phone can still photograph a screen, so post only pictures and details you could live with being seen.",
+        text: "The listing describes selfie verification and a screenshot stopper. Both are useful if you would rather your auntie’s neighbor did not pass your profile around. Neither is a guarantee. A second phone can still photograph a screen, so post only pictures and details you could live with being seen.",
       },
       { type: "h2", text: "For South Asian Muslims" },
       {
         type: "p",
-        text: "Salams welcomes Muslims of many ethnicities, desi Muslims included. It is organised around faith, so shared language or regional background is something you will need to read for in profiles and ask about. Our article on <a href='/journal/muslim-dating-south-asian'>Muslim dating in South Asian families</a> goes into the family side.",
+        text: "Salams welcomes Muslims of many ethnicities, desi Muslims included. It is organized around faith, so shared language or regional background is something you will need to read for in profiles and ask about. Our article on <a href='/journal/muslim-dating-south-asian'>Muslim dating in South Asian families</a> goes into the family side.",
       },
       {
         type: "p",
@@ -411,7 +411,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Apps are one door. Community dinners, masjid volunteering and trusted introductions are others. If a comedy night is comfortable for you, Garam Masala Dating welcomes people of any background. You can <a href='/tickets'>check tickets</a> or <a href='/apply'>apply to take part</a>. We also have a page for <a href='/cities/jersey-city'>Jersey City</a>.",
+        text: "Apps are one door. Community dinners, masjid volunteering and trusted introductions are others. If a comedy night is comfortable for you, Garam Masala Dating welcomes people of any background. You can <a href='/tickets'>check tickets</a> or <a href='/apply'>apply to take part</a>. We have also played <a href='/cities/jersey-city'>Jersey City</a>.",
       },
     ],
   },
@@ -450,7 +450,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "You can start on any of the apps below without paying. All of them also sell something. The small print changes often, so this is what each company's own listing or help page said in late December 2026.",
+        text: "You can start on any of the apps below without paying. All of them also sell something. The small print changes often, so this is what each company’s own listing or help page said in late December 2026.",
       },
       { type: "h2", text: "Apps built around South Asian singles" },
       {
@@ -463,7 +463,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The three regional apps from Aisle's maker are Arike for Malayalis, Anbe for Tamils and Neetho for Telugu singles. Upgrading to Premium on these gets you extra requests and notes plus a look at who has asked to connect. Mirchi says it is free to download and use, with a monthly membership for those who want more.",
+        text: "Aisle’s maker also has regional apps, including Arike for Malayalis, Anbe for Tamils and Neetho for Telugu singles. Upgrading to Premium on those three gets you extra requests and notes plus a look at who has asked to connect. Mirchi says it is free to download and use, with a monthly membership for those who want more.",
       },
       { type: "h2", text: "Apps for Muslim singles" },
       {
@@ -513,7 +513,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Offline counts too, and some of it costs nothing: a friend's dinner, a temple or gurdwara volunteer shift or a community sports team. For a ticketed night, our guide to <a href='/journal/indian-singles-events-near-me'>finding Indian singles events near you</a> helps you judge what is worth it. We run one with comedy and a live blind date, so <a href='/tickets'>see upcoming tickets</a> or check the <a href='/cities/manhattan'>Manhattan page</a>.",
+        text: "Offline counts too, and some of it costs nothing: a friend’s dinner, a temple or gurdwara volunteer shift or a community sports team. For a ticketed night, our guide to <a href='/journal/indian-singles-events-near-me'>finding Indian singles events near you</a> helps you judge what is worth it. We run one with comedy and a live blind date, so <a href='/tickets'>see upcoming tickets</a> or check the <a href='/cities/manhattan'>Manhattan page</a>.",
       },
     ],
   },

@@ -68,7 +68,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Tinder can verify your photos by comparing a video selfie with your pictures and it offers a separate option that adds an ID check. A badge does not tell you someone is kind or honest, but it lowers the odds you are chatting with a stolen photo. Ask your matches to do the same before you invest much time.",
+        text: "Tinder can verify your photos by comparing a video selfie with your pictures and in some places offers a separate option that adds an ID check. A badge does not tell you someone is kind or honest, but it lowers the odds you are chatting with a stolen photo. Ask your matches to verify their photos too before you invest much time.",
       },
       {
         type: "h2",
@@ -88,7 +88,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Plenty of desi daters are on Tinder quietly. Assume a cousin, a coworker or a family friend could come across your profile, because in a tight community someone eventually does. Leave your surname, employer and neighbourhood off. Use photos that are not already on your public social accounts if you would rather not be searchable.",
+        text: "Plenty of desi daters are on Tinder quietly. Assume a cousin, a coworker or a family friend could come across your profile, because in a tight community someone eventually does. Leave your surname, employer and neighborhood off. Use photos that are not already on your public social accounts if you would rather not be searchable.",
       },
       {
         type: "p",
@@ -141,7 +141,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         q: "Is it rude to ask a match to prove who they are?",
-        a: "No. A live video call, a work email or a meeting with family present are ordinary requests when marriage is on the table. An honest person may be a little surprised and will still do it.",
+        a: "No. A live video call or a meeting with family present are ordinary requests when marriage is on the table. Agree on a way to confirm identity that respects both people’s privacy.",
       },
     ],
     body: [
@@ -163,7 +163,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Things go well for weeks. No money is requested. Then your match mentions how well they are doing with crypto or a trading app and offers to show you. The first small deposit appears to grow. When you try to withdraw, there is a fee, then a tax, then silence. The US Federal Trade Commission lists offers to help you start investing in cryptocurrency as a romance scam warning sign, and Indian news outlets have reported cases that began on matrimony sites.",
+        text: "Things go well for weeks. No money is requested. Then your match mentions how well they are doing with crypto or a trading app and offers to show you. The first small deposit appears to grow. When you try to withdraw, there is a fee, then a tax, then silence. The US Federal Trade Commission lists offers to help you start investing in cryptocurrency as a romance scam warning sign.",
       },
       {
         type: "h3",
@@ -199,7 +199,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "A good reply is boring and firm: “I do not send money or invest with people I have not met.” A genuine match can live with that sentence. A scammer usually argues, acts wounded or raises the urgency, and that reaction tells you what you needed to know.",
+        text: "Before anything has gone wrong, one firm line is enough: “I do not send money or invest with people I have not met.” A genuine match can live with that sentence. A scammer usually argues, acts wounded or raises the urgency. Once you suspect fraud, stop replying, save the messages and report the profile.",
       },
       {
         type: "h2",
@@ -207,7 +207,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Run a reverse image search on their photos and see whether they appear under another name. Ask for a live video call and have them do something unplanned, like turn their head or show the room. Look for the employer through its own website, not a link they send. For marriage prospects, have your family speak to theirs on numbers you can confirm and meet in person before any engagement expense. Keep your ID documents, bank details and intimate photos to yourself.",
+        text: "Run a reverse image search on their photos and see whether they appear under another name. Ask for a live video call. Look for the employer through its own website, not a link they send. For marriage prospects, have your family speak to theirs on numbers you can confirm and meet in person before any engagement expense. Keep your ID documents, bank details and intimate photos to yourself.",
       },
       {
         type: "p",
@@ -223,11 +223,11 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In the United States, report at ReportFraud.ftc.gov and the FBI’s ic3.gov. In India, call the 1930 cyber fraud helpline or file at cybercrime.gov.in. Elsewhere, go to your local police or national fraud line.",
+        text: "In the United States, report at ReportFraud.ftc.gov and the FBI’s ic3.gov. In India, call the 1930 cyber fraud helpline or file at cybercrime.gov.in. If you call, keep the acknowledgement number and finish the complaint on that site within 24 hours. Elsewhere, go to your local police or national fraud line.",
       },
       {
         type: "p",
-        text: "Then tell one person. These schemes are practised and they work on careful, educated people. Shame keeps victims quiet and quiet helps the next attempt.",
+        text: "Then tell one person. These schemes are practiced and they work on careful, educated people. Shame keeps victims quiet and quiet helps the next attempt.",
       },
       {
         type: "h2",
@@ -235,7 +235,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Apps are useful and most people on them are exactly who they say they are. If you want a break from guessing, meet in person. At our live show you can size people up face to face and chat at the mixer. See <a href='/tickets'>upcoming shows and tickets</a> or what is happening in <a href='/cities/jersey-city'>Jersey City</a>. Use normal judgment there too: a great first conversation is still a first conversation.",
+        text: "Apps are useful. If you want a break from guessing, meet in person. At our live show you can size people up face to face and chat at the mixer. See <a href='/tickets'>upcoming shows and tickets</a> or what is happening in <a href='/cities/manhattan'>Manhattan</a>. Use normal judgment there too: a great first conversation is still a first conversation.",
       },
     ],
   },
@@ -263,7 +263,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
         a: "They can help, but the person getting married should read every message sent in their name. Agree on who replies, what gets shared and who has the final say before the profile goes live.",
       },
       {
-        q: "Do I need to mention that I am vegetarian, Jain or eat meat?",
+        q: "Do I need to mention my faith or my diet, such as being Jain or vegetarian?",
         a: "I would. Food is daily life in many Gujarati homes and it is easier to say on a profile than to discover after several dates. Say what you eat at home and what you expect from a partner, since those can differ.",
       },
       {
@@ -302,7 +302,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge, Bumble and Tinder give you more people and no Gujarati specific structure. If you are open to any partner who respects your home life, that may be all you need. Put the culture in your profile: your favourite farsan, whether you actually enjoy garba or only attend under pressure, the language you speak with your grandparents. Someone who gets it will reply to that.",
+        text: "Hinge, Bumble and Tinder give you more people and no Gujarati specific structure. If you are open to any partner who respects your home life, that may be all you need. Put the culture in your profile: your favorite farsan, whether you actually enjoy garba or only attend under pressure, the language you speak with your grandparents. Someone who gets it will reply to that.",
       },
       {
         type: "h2",
@@ -346,7 +346,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Keep some of your effort off the phone. The community network is still powerful and there is more to it than Navratri, as covered in <a href='/journal/gujarati-singles-events-beyond-garba'>Gujarati singles events beyond the garba</a>. Gujarati or not, you are welcome at our live show, so <a href='/tickets'>buy a ticket</a> or check the <a href='/cities/jersey-city'>Jersey City page</a>.",
+        text: "Keep some of your effort off the phone. The community network is still powerful and there is more to it than Navratri, as covered in <a href='/journal/gujarati-singles-events-beyond-garba'>Gujarati singles events beyond the garba</a>. Gujarati or not, you are welcome at our live show, so <a href='/tickets'>buy a ticket</a> or check the <a href='/cities/manhattan'>Manhattan page</a>.",
       },
     ],
   },
@@ -520,7 +520,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The centre of the app is Suggested, a batch of matches that refreshes daily at noon, picked using your preferences and theirs. There is also a Discover tab for browsing and a Likes You tab. The pace encourages you to actually read a profile before deciding, which I think is its best quality.",
+        text: "The center of the app is Suggested, a batch of matches that refreshes daily at noon, picked using your preferences and theirs. There is also a Discover tab for browsing and a Likes You tab. The pace encourages you to actually read a profile before deciding, which I think is its best quality.",
       },
       {
         type: "h2",
@@ -560,7 +560,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "You can receive suggestions, like, pass and chat without subscribing. Premium and Platinum add perks that can include seeing everyone who liked you, extra preferences such as height, education, family plans and smoking, and no daily cap on suggestions while there are people nearby. Try free first. A paid plan cannot create users where you live.",
+        text: "You can receive suggestions, like, pass and chat without subscribing. Premium and Platinum add perks that can include seeing everyone who liked you, extra preferences such as height, education, family plans and smoking. They can also lift the daily cap on suggestions while there are people nearby. Try free first. A paid plan cannot create users where you live.",
       },
       {
         type: "h2",
@@ -715,7 +715,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Some chemistry only shows up live. You do not need to be Telugu to enjoy our show, so <a href='/tickets'>grab a ticket</a> and see who makes you laugh in person, or look at the <a href='/cities/jersey-city'>Jersey City show page</a>.",
+        text: "Some chemistry only shows up live. You do not need to be Telugu to enjoy our show, so <a href='/tickets'>grab a ticket</a> and see who makes you laugh in person, or look at the <a href='/cities/manhattan'>Manhattan show page</a>.",
       },
     ],
   },

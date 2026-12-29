@@ -69,9 +69,9 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       { type: "h2", text: "Put it on the calendar now" },
       {
         type: "p",
-        text: "A resolution without a date slides. Block one evening this month and book the thing. If you are near New York, check the upcoming nights on our <a href='/tickets'>tickets page</a> or see what is happening in <a href='/cities/manhattan'>Manhattan</a> and <a href='/cities/jersey-city'>Jersey City</a>. Garam Masala Dating mixes stand-up with a live blind date, so you can sit in the audience, laugh and talk to the people around you without announcing that you are looking.",
+        text: "A resolution without a date slides. Block one evening this month and book the thing. If you are near New York, check the upcoming nights on our <a href='/tickets'>tickets page</a> or see what is happening in <a href='/cities/manhattan'>Manhattan</a>. Garam Masala Dating mixes stand-up with a live blind date, so you can sit in the audience, laugh and talk to the people around you without announcing that you are looking.",
       },
-      { type: "h2", text: "Review in April, not December" },
+      { type: "h2", text: "Review in March, not December" },
       {
         type: "p",
         text: "Twelve months is too long to discover that a plan is not working. At the end of March, ask three questions. Did I do what I said? Did any of it feel good? What would I change for the next three months? Drop whatever you dreaded every time and repeat whatever gave you a real conversation.",
@@ -293,7 +293,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       { type: "h2", text: "If you want to meet someone openly" },
       {
         type: "p",
-        text: "Group settings can feel more comfortable than a one to one date for people raised with caution. Festivals, volunteering, cultural events and a night in the audience at a comedy show all let you meet people with friends beside you. See what is coming up in <a href='/cities/jersey-city'>Jersey City</a> or <a href='/cities/manhattan'>Manhattan</a>.",
+        text: "Group settings can feel more comfortable than a one to one date for people raised with caution. Festivals, volunteering, cultural events and a night in the audience at a comedy show all let you meet people with friends beside you. See what is coming up in <a href='/cities/manhattan'>Manhattan</a>.",
       },
     ],
     faqs: [
@@ -401,7 +401,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       { type: "h2", text: "If all your friends are taken" },
       {
         type: "p",
-        text: "Sometimes the problem is that the friend group is out of options. Widen the circle: bring the group to a live event where new people are part of the fun. Garam Masala Dating plays in <a href='/cities/manhattan'>Manhattan</a> and <a href='/cities/jersey-city'>Jersey City</a>, and you can find dates on the <a href='/tickets'>tickets page</a>.",
+        text: "Sometimes the problem is that the friend group is out of options. Widen the circle: bring the group to a live event where new people are part of the fun. Garam Masala Dating plays in <a href='/cities/manhattan'>Manhattan</a>, has also played <a href='/cities/jersey-city'>Jersey City</a> and you can find dates on the <a href='/tickets'>tickets page</a>.",
       },
     ],
     faqs: [
@@ -449,7 +449,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       { type: "h2", text: "Check that everyone is safe" },
       {
         type: "p",
-        text: "One thing comes before strategy. Disappointment, tears and silence are painful but common. Threats, violence, being locked in, having your passport or phone taken or being pushed toward a sudden trip or wedding are different. If any of that is happening or feels likely, contact a local domestic abuse or forced marriage helpline or emergency services, keep your documents somewhere you control and tell someone you trust. Do not try to negotiate your way through danger.",
+        text: "One thing comes before strategy. Disappointment, tears and silence are painful but common. Threats, violence, being locked in, having your passport or phone taken or being pushed toward a sudden trip or wedding are different. If any of that is happening or feels likely, contact a local domestic abuse or forced marriage helpline or emergency services, keep your documents somewhere you control and tell someone you trust. Do not try to negotiate your way through danger. In the US, the National Domestic Violence Hotline is 1 800 799 7233. In the UK, the Forced Marriage Unit is 020 7008 0151.",
       },
       { type: "h2", text: "Find the real objection" },
       {
@@ -493,7 +493,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       { type: "h2", text: "What not to do" },
       {
         type: "p",
-        text: "Do not fake a breakup to buy peace, since it usually has to be undone at a higher cost. Avoid ultimatums you would not carry out. Do not let your partner become the villain of the story by blaming every decision on them. And skip the invented pregnancy or secret engagement as leverage.",
+        text: "Do not fake a breakup to buy peace, since it usually has to be undone at a higher cost. Avoid ultimatums you would not carry out. Do not let your partner become the villain of the story by blaming every decision on them. And skip the invented pregnancy or secret engagement to force their hand.",
       },
       { type: "h2", text: "A simple plan for the first month" },
       {
@@ -546,7 +546,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
     excerpt:
       "Meeting someone with marriage in mind and sex outside marriage are separate questions for many Sikhs. Here is how they differ.",
     keyTakeaway:
-      "The Sikh Rehat Maryada does not set out rules for dating as such. It does ask for fidelity, names cohabiting with anyone other than a spouse among four major transgressions for initiated Sikhs and describes marriage through Anand Karaj. Many Sikhs get to know a partner before marriage, and families differ widely on what is acceptable.",
+      "The Sikh Rehat Maryada does not set out rules for dating as such. It does ask for fidelity, names sexual relations with anyone other than a spouse among four major transgressions for initiated Sikhs and describes marriage through Anand Karaj. Many Sikhs get to know a partner before marriage, and families differ widely on what is acceptable.",
     body: [
       {
         type: "p",
@@ -567,7 +567,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "On conduct, it lists four major transgressions, and one of them is cohabiting with a person other than one’s spouse. This sits within the discipline expected of initiated, or Amritdhari, Sikhs. Many Sikhs who have not taken Amrit still regard fidelity and restraint as ideals, and others make their own choices.",
+        text: "On conduct, it lists four major transgressions, and one of them is sexual relations with a person other than one’s spouse. The SGPC English text words this as cohabiting. This sits within the discipline expected of initiated, or Amritdhari, Sikhs. Many Sikhs who have not taken Amrit still regard fidelity and restraint as ideals, and others make their own choices.",
       },
       { type: "h2", text: "Why families may still say no" },
       {
@@ -590,7 +590,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       { type: "h2", text: "If your partner is not Sikh" },
       {
         type: "p",
-        text: "Plenty of couples face this. Because the code limits Anand Karaj to Sikhs, ask early what each family expects from a wedding and whether your partner has any interest in learning about or following the faith. Nobody should convert casually to get a ceremony. Speak with your local gurdwara about its own practice, and give both families time to absorb the plan.",
+        text: "Plenty of couples face this. Because the code limits Anand Karaj to Sikhs and says a Sikh’s daughter must marry a Sikh, ask early what each family expects from a wedding and whether your partner has any interest in learning about or following the faith. Nobody should convert casually to get a ceremony. Speak with your local gurdwara about its own practice, and give both families time to absorb the plan.",
       },
       { type: "h2", text: "A few questions to ask yourself" },
       {
@@ -612,13 +612,13 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For the wider picture on identity, the turban and family expectations, see our <a href='/journal/sikh-dating-modern-guide'>modern guide to Sikh dating</a>. If you would like to meet people in an open, friendly room, we run live comedy dating nights in <a href='/cities/manhattan'>Manhattan</a> and <a href='/cities/jersey-city'>Jersey City</a>.",
+        text: "For the wider picture on identity, the turban and family expectations, see our <a href='/journal/sikh-dating-modern-guide'>modern guide to Sikh dating</a>. If you would like to meet people in an open, friendly room, we run live comedy dating nights in <a href='/cities/manhattan'>Manhattan</a> and have also played <a href='/cities/jersey-city'>Jersey City</a>.",
       },
     ],
     faqs: [
       {
         q: "Can Sikhs have a love marriage?",
-        a: "Yes, many do. The Anand Karaj requires that both people are Sikhs, and families differ on how much say they expect in the choice.",
+        a: "Yes, many do. Under the SGPC code, the Anand Karaj requires that both people are Sikhs, and families differ on how much say they expect in the choice.",
       },
       {
         q: "Does Sikhism allow marriage between different castes?",
@@ -647,7 +647,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
     excerpt:
       "How to say you are not getting married, in words your parents cannot mistake for turning down one match.",
     keyTakeaway:
-      "First decide whether you mean not now, not this way or not ever, and say exactly that. Choose a calm private moment, state your decision in one or two sentences, address your parents’ fears about loneliness and security with a real plan and repeat the same answer without reopening the argument. Stop any active match search in writing.",
+      "First decide whether you mean not now, not this way or not ever, and say exactly that. Choose a calm private moment, state your decision in one or two sentences, address your parents’ fears about loneliness and security with a real plan and repeat it without reopening the argument. Ask them to stop any match search. If saying this could put you at risk, get specialist help first.",
     body: [
       {
         type: "p",
@@ -674,7 +674,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       { type: "h2", text: "Choose the moment and the words" },
       {
         type: "p",
-        text: "Pick a private, ordinary time. Not a wedding, a festival or the night a proposal arrives. If one parent listens better, you can start there, but do not ask them to carry a secret from the other for long.",
+        text: "If you fear threats, confinement or a forced ceremony, speak to a helpline before you speak to your parents. In the US, the National Domestic Violence Hotline is 1 800 799 7233. In the UK, the Forced Marriage Unit is 020 7008 0151. Otherwise, pick a private, ordinary time. Not a wedding, a festival or the night a proposal arrives. If one parent listens better, you can start there, but do not ask them to carry a secret from the other for long.",
       },
       {
         type: "p",
@@ -709,7 +709,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       { type: "h2", text: "Look after yourself" },
       {
         type: "p",
-        text: "If you depend on your parents for housing, fees or visa matters, think about timing before you speak, and build some independence if you can. If anyone threatens you, restricts your movement, takes your documents or tries to force a ceremony, that is beyond a family disagreement. Contact emergency services or a forced marriage helpline where you live.",
+        text: "If you depend on your parents for housing, fees or visa matters, think about timing before you speak, and build some independence if you can. If anyone threatens you, restricts your movement, takes your documents or tries to force a ceremony, that is beyond a family disagreement. Contact emergency services or a forced marriage helpline where you live. In the US, the National Domestic Violence Hotline is 1 800 799 7233. In the UK, the Forced Marriage Unit is 020 7008 0151.",
       },
       {
         type: "p",
@@ -914,7 +914,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In the meantime, share a little of your life. Parents who see that you have friends, go out and feel well tend to worry less. If you want to meet people on your own terms, an evening in our audience in <a href='/cities/manhattan'>Manhattan</a> or <a href='/cities/jersey-city'>Jersey City</a> asks nothing of you but showing up.",
+        text: "In the meantime, share a little of your life. Parents who see that you have friends, go out and feel well tend to worry less. If you want to meet people on your own terms, an evening in our audience in <a href='/cities/manhattan'>Manhattan</a> asks nothing of you but showing up.",
       },
       { type: "h2", text: "When only one parent agrees" },
       {
@@ -1017,7 +1017,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       { type: "h2", text: "If only one of you believes" },
       {
         type: "p",
-        text: "Couples sometimes discover that the chart matters to one partner and feels silly to the other. Treat it as you would any difference in belief. The believer can explain what it means to them and what they would do with a poor result. The sceptic can listen without jokes and say clearly what they will and will not take part in.",
+        text: "Couples sometimes discover that the chart matters to one partner and feels silly to the other. Treat it as you would any difference in belief. The believer can explain what it means to them and what they would do with a poor result. The skeptic can listen without jokes and say clearly what they will and will not take part in.",
       },
       {
         type: "p",
@@ -1040,7 +1040,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       },
       {
         q: "Can we get married if our kundlis do not match?",
-        a: "Legally, a horoscope score is not a condition of marriage in the US. Whether to proceed is a personal and family decision.",
+        a: "Yes. A horoscope score is not a legal requirement for marriage in the US, so whether to proceed is a personal and family decision.",
       },
       {
         q: "When should I mention that my family matches horoscopes?",
@@ -1063,13 +1063,13 @@ export const q1FamilyCulturePosts: JournalPost[] = [
     dateModified: "2027-01-29",
     author: "Surbhi",
     excerpt:
-      "Six films about exes and worn-out couples trying again, with what to borrow from each and what to leave on screen.",
+      "Six films about second chances, with what to borrow from each and what to leave on screen.",
     keyTakeaway:
       "Strong Bollywood second chance romance movies include Saathiya (2002), Chalte Chalte (2003), Hum Tum (2004), Love Aaj Kal (2009), Dil Dhadakne Do (2015) and Tanu Weds Manu Returns (2015). Choose Love Aaj Kal for exes who realize they are not over it, and Saathiya or Chalte Chalte for couples who have to choose each other again after marrying.",
     body: [
       {
         type: "p",
-        text: "Second chance films come in two kinds: exes who drift back together and couples who are still together on paper but have to start again. Bollywood has good examples of both. Here are six, with spoilers, plus what I would borrow from each and what I would leave on screen.",
+        text: "Second chance films come in several kinds: exes who drift back together, couples who have to start again and people who keep missing each other. Bollywood has good examples of each. Here are six, with spoilers, plus what I would borrow from each and what I would leave on screen.",
       },
       { type: "h2", text: "Love Aaj Kal (2009)" },
       {
@@ -1092,7 +1092,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       { type: "h2", text: "Chalte Chalte (2003)" },
       {
         type: "p",
-        text: "Shah Rukh Khan’s Raj runs a small trucking firm and Rani Mukerji’s Priya is a fashion designer from a wealthier family. They marry, then money and pride turn small arguments into a separation. The second chance arrives at an airport, naturally.",
+        text: "Shah Rukh Khan’s Raj runs a small trucking firm and Rani Mukerji’s Priya is a fashion designer from a wealthier family. They marry, then money and pride turn small arguments into a separation. There is a dash to the airport, naturally, but they only make it up once Raj gets home and finds Priya there.",
       },
       {
         type: "p",
@@ -1114,7 +1114,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "It is honest about how parents’ choices echo for years, and about how hard it is for a daughter to be heard when she says a marriage is not working.",
+        text: "What I would borrow is the way Sunny takes an interest in what Ayesha wants now. A second chance needs curiosity about who the person has become.",
       },
       { type: "h2", text: "Tanu Weds Manu Returns (2015)" },
       {
@@ -1145,7 +1145,7 @@ export const q1FamilyCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "And if the second chance you want is at dating in general, start somewhere light. You can laugh through one of our show nights in <a href='/cities/manhattan'>Manhattan</a> or <a href='/cities/jersey-city'>Jersey City</a>, with dates on the <a href='/tickets'>tickets page</a>.",
+        text: "And if the second chance you want is at dating in general, start somewhere light. You can laugh through one of our show nights in <a href='/cities/manhattan'>Manhattan</a>, with dates on the <a href='/tickets'>tickets page</a>.",
       },
     ],
     faqs: [

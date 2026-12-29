@@ -48,6 +48,6 @@ describe("sitemapLastmod", () => {
 
   it("keeps the authored date and never reports a future one", () => {
     expect(sitemapLastmod("2026-10-07", now)).toEqual(new Date("2026-10-07"));
-    expect(sitemapLastmod("2027-01-07", now)).toEqual(now);
+    expect(sitemapLastmod("2027-01-07", now)).toBeUndefined();
   });
 });

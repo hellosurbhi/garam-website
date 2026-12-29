@@ -41,10 +41,14 @@ export function isSitemapPage(page: string, rules: SitemapRules): boolean {
 }
 
 /**
- * WHY capped at the build time: some published articles carry a later
- * dateModified, and a sitemap must not report a change that has not happened.
+ * WHY nothing for a future date: some published articles carry a later
+ * dateModified. Sending it reports a change that has not happened, and sending
+ * the build time instead reports a new change on every deploy.
  */
-export function sitemapLastmod(dateModified: string, now: Date): Date {
+export function sitemapLastmod(
+  dateModified: string,
+  now: Date,
+): Date | undefined {
   const authored = new Date(dateModified);
-  return authored > now ? now : authored;
+  return authored > now ? undefined : authored;
 }

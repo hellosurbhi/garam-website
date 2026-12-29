@@ -645,7 +645,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
     slug: "hide-dating-profile-from-family",
     title: "How to Stop Family and Coworkers Seeing Your Dating Profile",
     metaDescription:
-      "Block contacts, hide or pause your profile and see who can blur photos on Hinge, Tinder, Bumble, Muzz, Dil Mil and matrimony sites, with the limits of each.",
+      "Block contacts, hide or pause your profile on Hinge, Tinder, Bumble, Muzz, Dil Mil and matrimony sites, plus photo blurring on Muzz and the limits of each.",
     datePublished: "2027-03-13",
     dateModified: "2027-03-13",
     author: "Surbhi",
@@ -684,7 +684,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Block the people you know" },
       {
         type: "p",
-        text: "Hinge has a Block List under account settings: sync contacts and pick names, or type in a number or email. Tinder has Block Contacts in its settings. Muzz offers to block your phone contacts under its privacy settings and matches them by phone number. Add every number you have, plus work emails where the app accepts them, because a block misses anyone who signed up with details you did not enter.",
+        text: "Hinge has a Block List under account settings: sync contacts and pick names, or type in a number or email. Tinder has Block Contacts in its settings. Muzz offers to block your phone contacts under its privacy settings and matches them by phone number. Add every number you have, plus work emails where the app accepts them, because a block misses anyone who signed up with details you did not enter. On Hinge and Tinder, blocking contacts does not remove matches or messages you already have. Report anyone who worries you, then unmatch.",
       },
       {
         type: "p",
@@ -693,7 +693,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Hide, pause or go incognito" },
       {
         type: "p",
-        text: "Hinge lets you pause from settings. It stops you being shown to new people and you can still chat with matches, but anyone you liked before pausing still gets that like and can match with you. Tinder lets you turn off discovery, though people you already liked may still see you. Bumble has Snooze, Dil Mil has a Profile Discovery switch in settings and Muzz lets you take a temporary break. Check what each one hides before you rely on it, and remember that a paused profile will not bring you new people to meet.",
+        text: "Hinge lets you pause from settings. It stops you being shown to new people and you can still chat with matches, but anyone you liked before pausing still gets that like and can match with you. Tinder lets you turn off discovery, though people you already liked may still see you. Bumble has Snooze, Dil Mil has a Profile Discovery switch in settings and Muzz lets you take a temporary break. Muzz also lets women blur their photos until they choose to show them. Check what each one hides before you rely on it, and remember that a paused profile will not bring you new people to meet.",
       },
       {
         type: "p",

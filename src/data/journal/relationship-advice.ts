@@ -364,7 +364,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         q: "How does immigration status complicate desi long distance?",
-        a: "Significantly. Marriage on its own does not change anyone’s US immigration status. If one partner is on an H-1B or student visa, marrying may make someone eligible to apply for a different status, which needs its own application and approval and can affect work, location and timing. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
+        a: "Significantly. Marrying does not by itself give anyone a new US visa or green card, and it can end some statuses, such as a dependent child’s H-4. If one partner is on an H-1B or student visa, marrying may make someone eligible to apply for a different status, which needs its own application and approval and can affect work, location and timing. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
       },
       {
         q: "How do you handle family pressure during a long distance desi relationship?",
@@ -402,7 +402,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If either partner is on an H-1B visa, a student visa or is navigating any immigration status, the relationship decision is also an immigration decision. Marriage on its own does not change anyone’s immigration status. It can open new visa options, create sponsorship obligations and start timelines that the government, not the couple, controls. This is not the romantic part of the conversation but skipping it is how people end up making life-defining choices under deadline pressure instead of genuine readiness.",
+        text: "If either partner is on an H-1B visa, a student visa or is navigating any immigration status, the relationship decision is also an immigration decision. Marrying does not by itself give anyone a new visa, and it can end some statuses. It can also open new visa options, create sponsorship obligations and start timelines that the government, not the couple, controls. This is not the romantic part of the conversation but skipping it is how people end up making life-defining choices under deadline pressure instead of genuine readiness.",
       },
       {
         type: "p",
@@ -470,7 +470,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Significantly. Marriage on its own does not change anyone’s US immigration status. If one partner is on an H-1B or student visa, marrying may make someone eligible to apply for a different status, which needs its own application and approval and can affect work, location and timing. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
+        text: "Significantly. Marrying does not by itself give anyone a new US visa or green card, and it can end some statuses, such as a dependent child’s H-4. If one partner is on an H-1B or student visa, marrying may make someone eligible to apply for a different status, which needs its own application and approval and can affect work, location and timing. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
       },
       {
         type: "h3",
@@ -496,7 +496,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "Do you lead with your complicated family situation or wait? Here’s how to time the disclosure conversation in desi dating without making it a warning label or a hidden secret.",
     datePublished: "2026-09-06",
-    dateModified: "2026-12-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Do you lead with it? Wait until date three? Bury it in conversation? There is no perfect timing. But there is a better one.",
@@ -511,7 +511,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
         a: "Not on the first date but not after you’re emotionally committed either. The right time is when the relationship is becoming serious enough that the information would change how someone thinks about their future with you. That’s usually somewhere between date three and date six, depending on how quickly things are moving.",
       },
       {
-        q: "What counts as ‘family situation’ information you need to disclose?",
+        q: "What counts as family information you need to disclose?",
         a: "Things that will materially affect the relationship: estrangement from family, financial obligations that will continue after marriage, a family member with significant needs you’ll be caring for, parents who expect to live with you eventually or a community match expectation that is genuinely non-negotiable. Not every family complication needs a disclosure conversation. The ones that will affect your partner’s life do.",
       },
       {

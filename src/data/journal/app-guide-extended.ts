@@ -325,9 +325,9 @@ export const appGuideExtendedPosts: JournalPost[] = [
     dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "Both apps have millions of users. One lets either match send an opener. One shows you prompts. For desi singles, the experience on each is different.",
+      "Both apps have millions of users. One lets either match send an opener. One builds the conversation around prompts. For desi singles, the experience on each is different.",
     keyTakeaway:
-      "For South Asian singles, Hinge generally outperforms Bumble for serious relationship intent because prompts allow more cultural personality to show through. Bumble is better for higher-volume matching in dense cities. Use Hinge as your primary and Bumble as secondary.",
+      "For South Asian singles, Hinge generally outperforms Bumble for serious relationship intent because conversations start from a specific prompt or photo, which lets more cultural personality show. Bumble is better for higher-volume matching in dense cities. Use Hinge as your primary and Bumble as secondary.",
     body: [
       {
         type: "p",
@@ -343,7 +343,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That structural difference matters a lot for how desi singles experience each app. Hinge prompts give you a hook. A Bumble opener has to find its own hook, and the reply window is 72 hours.",
+        text: "That structural difference matters a lot for how desi singles experience each app. Hinge puts the hook in front of you. Bumble has prompts too, but an opener often has to find its own hook, and the reply window is 72 hours.",
       },
       {
         type: "h2",
@@ -383,11 +383,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is the real reason Hinge outperforms Bumble for South Asian singles who want something serious. A well-written Hinge prompt can communicate cultural context, family values, humor and intent all in one sentence. “The one thing my family will never agree on” is a Hinge prompt that a desi single can answer in a way that immediately signals their whole world. You cannot do that in a Bumble bio.",
+        text: "This is the real reason Hinge outperforms Bumble for South Asian singles who want something serious. A well-written Hinge prompt can communicate cultural context, family values, humor and intent all in one sentence. “The one thing my family will never agree on” is a Hinge prompt that a desi single can answer in a way that immediately signals their whole world. Bumble has prompts as well, though Hinge puts them at the center of the profile.",
       },
       {
         type: "p",
-        text: "Bumble gives you a bio field and six photos. The bio skews short because nobody reads long bios on swipe apps. You get maybe three sentences to make an impression before someone swipes. Hinge’s conversation-starting format means the profile has more texture and conversations start with more specificity.",
+        text: "Bumble gives you photos, a bio and profile prompts, and you can send a note about a photo or prompt. Fill the prompts in, because a bare bio says little before someone swipes. Hinge’s conversation-starting format means the profile has more texture and conversations start with more specificity.",
       },
       {
         type: "h2",
@@ -429,7 +429,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is Bumble or Hinge better for South Asian singles?",
-        a: "Hinge generally outperforms Bumble for South Asian singles looking for serious relationships. The prompt format lets cultural personality come through in ways a standard bio can’t. Bumble has a larger raw user base but more noise. Either person can now send the first message there.",
+        a: "Hinge generally outperforms Bumble for South Asian singles looking for serious relationships. The prompt format lets cultural personality come through more than a short bio can. Bumble has a larger raw user base but more noise. Either person can now send the first message there.",
       },
       {
         q: "Do women still have to message first on Bumble?",

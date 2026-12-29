@@ -753,8 +753,8 @@ export const appAlternativesPosts: JournalPost[] = [
         a: "Yes, Muzz is designed specifically for Muslim singles. It has features like chaperon mode that are oriented toward halal dating norms. Non-Muslim South Asian singles should look at Dil Mil, Hinge, or Aisle instead.",
       },
       {
-        q: "How many users does Muzz have?",
-        a: "Muzz describes itself as the largest Muslim dating app in the world. The South Asian user base is significant but the app serves Muslim communities globally, so cultural specificity within South Asian culture requires filtering.",
+        q: "Is Muzz a large app?",
+        a: "Yes. Muzz describes itself as the largest Muslim dating app in the world. The South Asian user base is significant but the app serves Muslim communities globally, so cultural specificity within South Asian culture requires filtering.",
       },
       {
         q: "Is there a South Asian Muslim dating app?",
@@ -1031,7 +1031,7 @@ export const appAlternativesPosts: JournalPost[] = [
     metaDescription:
       "The best South Asian dating apps for Canada in 2026: Dil Mil, Hinge, Muzz, Shaadi and the IRL scene in the GTA and Vancouver. Which actually works here.",
     datePublished: "2026-07-06",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Canada has one of the densest South Asian populations outside South Asia, so you'd expect the apps to work here. Density is not the same as a dating scene, and Canadian desis know the difference.",
@@ -1087,7 +1087,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Muslim South Asians in Canada, Muzz is the primary app before anything else. Fifteen million users globally, real halal dating features and a community that understands the specific expectations. The Canadian pools in the GTA and Vancouver are strong.",
+        text: "For Muslim South Asians in Canada, Muzz is the primary app before anything else. A large global user base, real halal dating features and a community that understands the specific expectations. The Canadian pools in the GTA and Vancouver are strong.",
       },
       {
         type: "h2",

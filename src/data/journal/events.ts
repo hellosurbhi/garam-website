@@ -272,7 +272,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Seventy-nine percent. That's the share of active dating app users who reported significant burnout with the format in 2025 research. Not mild frustration. Burnout, the kind that comes from sustained high-volume activity with consistently low return. Nearly four in five people still using dating apps are burned out while using them. They haven't quit yet because quitting feels like giving up. But they're exhausted.",
+        text: "Seventy-eight percent. That is the share of dating app users who told a 2024 Forbes Health survey of US adults that they felt burned out sometimes, often or always. Not mild frustration. Burnout, the kind that comes from sustained high-volume activity with consistently low return. Nearly four in five had felt it. Many keep swiping anyway because quitting feels like giving up. But they are exhausted.",
       },
       {
         type: "p",

@@ -992,7 +992,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Canada has approximately 1.9 million people of South Asian origin, making it the country with the highest per-capita South Asian diaspora population outside South Asia. This is not a small community tucked into specific urban pockets. In some Canadian cities, South Asians are the demographic reality, not the exception. And the dating dynamics that result are genuinely different from what you see in American cities.",
+        text: "Canada counted nearly 2.6 million South Asians at its 2021 census, making them the country’s largest visible minority group. This is not a small community tucked into specific urban pockets. In some Canadian cities, South Asians are the demographic reality, not the exception. And the dating dynamics that result are genuinely different from what you see in American cities.",
       },
       {
         type: "p",
@@ -1004,7 +1004,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Brampton, Ontario, known in some circles as Browntown, had a South Asian population of about 52 percent at the 2021 census. It is the most concentrated South Asian community in the Western hemisphere. The Punjabi Sikh community is the largest single group. The community density creates social dynamics that American South Asian cities simply do not have.",
+        text: "Brampton, Ontario, known in some circles as Browntown, had a South Asian population of about 52 percent at the 2021 census. It is one of the most concentrated South Asian communities in North America. The Punjabi Sikh community is the largest single group. The community density creates social dynamics that American South Asian cities simply do not have.",
       },
       {
         type: "p",

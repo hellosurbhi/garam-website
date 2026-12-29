@@ -703,7 +703,7 @@ export const corePosts: JournalPost[] = [
     metaDescription:
       "Garam Masala Dating is the #1 live desi dating show in NYC. Here\u2019s what actually happens at the show, who can come, and how it compares to Indian Matchmaking.",
     datePublished: "2026-04-11",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-29",
     relatedSlugs: [
       "what-actually-happens-at-a-live-comedy-dating-show",
       "south-asian-singles-events-nyc",
@@ -716,7 +716,7 @@ export const corePosts: JournalPost[] = [
       "Garam Masala Dating is America's #1 live desi comedy dating show, hosted by comedians Surbhi and Wyatt Feegrado in New York City. Real South Asian singles go on blind dates on stage in front of a 250-person audience in Manhattan, with a singles mixer after every show. Everyone is welcome, not only desi attendees.",
     faqs: [
       {
-        q: "Where is the live desi dating show in NYC?",
+        q: "Where is the #1 live desi dating show in NYC?",
         a: "Garam Masala Dating takes place at City Winery NYC in Manhattan and has toured to Jersey City, New Jersey. Visit garammasaladating.com for the full schedule and tickets.",
       },
       {
@@ -724,7 +724,7 @@ export const corePosts: JournalPost[] = [
         a: "Ticket prices vary by show. General admission includes the #1 live desi dating show and the singles mixer before and after. Buy tickets on Eventbrite or at garammasaladating.com/tickets.",
       },
       {
-        q: "Can I apply to be on the live dating show?",
+        q: "Can I apply to be on the #1 live desi dating show?",
         a: "Yes. Apply at garammasaladating.com/apply. We cast based on personality and chemistry potential. Being funny, honest, or a little chaotic significantly helps your chances.",
       },
     ],

@@ -1,5 +1,9 @@
 # Changelog
 
+## feat(admin): Shows tab lists upcoming and past shows (2026-12-21)
+
+- The admin panel has a new Shows tab with Upcoming (soonest first), Past (newest first) and No date sections, read from the show list. Canceled and hidden shows stay listed with a label, and a show whose sale has not opened yet reads "Sale not open".
+- Dependencies: ran `npm audit fix` for the cross-spawn, glob and minimatch advisories that failed the CI security audit. Lockfile only.
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
 
 - A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.

@@ -102,6 +102,17 @@ export const MARQUEE_ITEMS = [
 ];
 
 /** Page-level content strings that aren't tied to a data model. */
+/** Words for the inline email field. Signups are emailed from a separate tool. */
+export const EMAIL_SIGNUP = {
+  placeholder: "Your email",
+  button: "Keep Me Posted",
+  success: "You're on the list! We'll email you show news and discount codes.",
+  error: "Something went wrong. Please try again.",
+  linksHeading: "None of these dates work?",
+  linksBody: "Leave your email and we'll tell you about new shows.",
+  cityHeading: "Tell me when {city} has a date",
+} as const;
+
 export const PAGES = {
   home: {
     description:

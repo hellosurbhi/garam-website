@@ -1,0 +1,208 @@
+---
+import { EMAIL_SIGNUP } from "@/data/copy";
+
+interface Props {
+  /** Identifies this placement on the saved lead and in analytics. */
+  source: string;
+  heading: string;
+  body: string;
+  city?: string;
+  citySlug?: string;
+}
+
+const { source, heading, body, city, citySlug } = Astro.props;
+const fieldId = `inline-signup-${source}`;
+---
+
+<section
+  class="inline-signup"
+  data-inline-signup={source}
+  data-ph-view={`email_${source}`}
+  data-city={city}
+  data-city-slug={citySlug}
+>
+  <h2 class="inline-signup__heading">{heading}</h2>
+  <p class="inline-signup__body">{body}</p>
+  <form class="inline-signup__form">
+    <input
+      id={fieldId}
+      type="email"
+      name="email"
+      class="inline-signup__input ph-mask"
+      placeholder={EMAIL_SIGNUP.placeholder}
+      aria-label={EMAIL_SIGNUP.placeholder}
+      aria-describedby={`${fieldId}-error`}
+      autocomplete="email"
+      required
+    />
+    <button type="submit" class="inline-signup__button">
+      {EMAIL_SIGNUP.button}
+    </button>
+  </form>
+  <p id={`${fieldId}-error`} class="inline-signup__error" role="alert" hidden>
+    {EMAIL_SIGNUP.error}
+  </p>
+  <p class="inline-signup__success" role="status" hidden>
+    {EMAIL_SIGNUP.success}
+  </p>
+</section>
+
+<script>
+  import { trackError } from "@/lib/analytics";
+  import { submitEmailSignup } from "@/lib/emailSignup";
+  import { reportFailure } from "@/lib/failureAlert";
+  import { safeLocalStorage } from "@/lib/safeStorage";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-inline-signup]")
+    .forEach((root) => {
+      // People already on the list are not asked again.
+      if (safeLocalStorage.getItem("gmd-popup-subscribed")) {
+        root.hidden = true;
+        return;
+      }
+      const form = root.querySelector("form");
+      const input = root.querySelector("input");
+      const button = root.querySelector("button");
+      const error = root.querySelector<HTMLElement>(".inline-signup__error");
+      const success = root.querySelector<HTMLElement>(
+        ".inline-signup__success",
+      );
+      if (!form || !input || !button || !error || !success) return;
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const email = input.value;
+        button.disabled = true;
+        error.hidden = true;
+        try {
+          await submitEmailSignup({
+            email,
+            source: root.dataset.inlineSignup ?? "inline",
+            city: root.dataset.city,
+            sourceCitySlug: root.dataset.citySlug,
+          });
+          form.hidden = true;
+          success.hidden = false;
+        } catch (err) {
+          const message = err instanceof Error ? err.message : String(err);
+          error.hidden = false;
+          // A failed capture is a silently lost lead; page with the email so
+          // the person is recoverable.
+          reportFailure({
+            flow: "lead",
+            stage: "email",
+            errorMessage: message,
+            contact: { email },
+          });
+          trackError({
+            error_message: message,
+            error_type: "api_error",
+            component: "InlineEmailSignup",
+            email,
+          });
+        } finally {
+          button.disabled = false;
+        }
+      });
+    });
+</script>
+
+<style>
+  .inline-signup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 24px 0;
+    padding: 24px 20px;
+    background: var(--white);
+    border: 1px solid rgba(var(--brand-red-rgb), 0.18);
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .inline-signup[hidden],
+  .inline-signup__form[hidden] {
+    display: none;
+  }
+
+  .inline-signup__heading {
+    margin: 0;
+    font-family: var(--font-playfair), serif;
+    font-size: 22px;
+    color: var(--charcoal);
+    text-wrap: balance;
+  }
+
+  .inline-signup__body {
+    margin: 0;
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .inline-signup__form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .inline-signup__input,
+  .inline-signup__button {
+    width: 100%;
+    min-height: var(--touch-target);
+    border-radius: 50px;
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+  }
+
+  .inline-signup__input {
+    padding: 12px 20px;
+    border: 1.5px solid rgba(var(--brand-red-rgb), 0.35);
+    background: var(--white);
+    color: var(--charcoal);
+  }
+
+  .inline-signup__input::placeholder {
+    color: var(--muted);
+  }
+
+  .inline-signup__button {
+    border: none;
+    background: var(--brand-red);
+    color: var(--white);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease-out;
+  }
+
+  .inline-signup__button:hover {
+    background: var(--brand-red-dark);
+  }
+
+  .inline-signup__button:active {
+    transform: scale(0.97);
+  }
+
+  .inline-signup__input:focus-visible,
+  .inline-signup__button:focus-visible {
+    outline: 2px solid var(--brand-red);
+    outline-offset: 2px;
+  }
+
+  .inline-signup__error,
+  .inline-signup__success {
+    margin: 0;
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+  }
+
+  .inline-signup__error {
+    color: var(--brand-red);
+  }
+
+  .inline-signup__success {
+    color: var(--charcoal);
+    font-weight: 700;
+  }
+</style>

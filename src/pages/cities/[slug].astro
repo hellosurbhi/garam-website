@@ -18,7 +18,8 @@ import { SOCIAL_URLS } from "@/data/socials";
 import CityEventTicketEmbed from "@/components/cities/CityEventTicketEmbed.astro";
 import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
-import { EVENTS, CITY_FOLLOW } from "@/data/copy";
+import { EVENTS, CITY_FOLLOW, EMAIL_SIGNUP } from "@/data/copy";
+import InlineEmailSignup from "@/components/email/InlineEmailSignup.astro";
 import { isAwaitingOnSale } from "@/utils/eventFilters";
 
 export function getStaticPaths() {
@@ -241,6 +242,100 @@ function renderCityText(text: string, href: string): string {
         </a>
       )}
 
+      {/* State C: no live event. Email sits on top (we can reach them when a
+          date goes on sale), with the two follow buttons beneath. */}
+      {cityEvents.length === 0 && (
+        <>
+          <InlineEmailSignup
+            source="city_no_date"
+            heading={EMAIL_SIGNUP.cityHeading.replace(
+              "{city}",
+              city.displayName,
+            )}
+            body={followWaitlistIntro}
+            city={city.displayName}
+            citySlug={city.slug}
+          />
+          <div class="city-follow">
+            <p class="city-follow__intro">{followIntro}</p>
+            <a
+              href={SOCIAL_URLS.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="city-cta city-follow__btn city-follow__btn--youtube"
+              data-ph-capture="cta_clicked"
+              data-ph-cta="city_follow_youtube"
+              data-ph-section="city_follow"
+              data-cta-position="city_follow_primary"
+              data-cta-text={CITY_FOLLOW.youtubeLabel}
+              data-destination-url={SOCIAL_URLS.youtube}
+              data-event-city={city.displayName}
+              data-city-slug={city.slug}
+            >
+              <span>{CITY_FOLLOW.youtubeLabel}</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="city-follow__icon"
+                aria-hidden="true"
+              >
+                <path d="M23 12s0-3.5-.44-5.17a2.78 2.78 0 0 0-1.96-1.96C18.93 4.43 12 4.43 12 4.43s-6.93 0-8.6.44a2.78 2.78 0 0 0-1.96 1.96C1 8.5 1 12 1 12s0 3.5.44 5.17a2.78 2.78 0 0 0 1.96 1.96c1.67.44 8.6.44 8.6.44s6.93 0 8.6-.44a2.78 2.78 0 0 0 1.96-1.96C23 15.5 23 12 23 12ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z" />
+              </svg>
+            </a>
+            <a
+              href={SOCIAL_URLS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="city-cta city-follow__btn city-follow__btn--instagram"
+              data-ph-capture="cta_clicked"
+              data-ph-cta="city_follow_instagram"
+              data-ph-section="city_follow"
+              data-cta-position="city_follow_primary"
+              data-cta-text={CITY_FOLLOW.instagramLabel}
+              data-destination-url={SOCIAL_URLS.instagram}
+              data-event-city={city.displayName}
+              data-city-slug={city.slug}
+            >
+              <span>{CITY_FOLLOW.instagramLabel}</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="city-follow__icon"
+                aria-hidden="true"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a
+              href="/tickets"
+              class="city-cta city-follow__btn city-follow__btn--nearby"
+              data-ph-capture="tickets_page_click"
+              data-ph-cta="city_follow_nearby"
+              data-ph-section="city_follow"
+              data-cta-position="city_follow_nearby"
+              data-cta-text={CITY_FOLLOW.nearbyCtaLabel}
+              data-destination-url="/tickets"
+              data-event-city={city.displayName}
+              data-city-slug={city.slug}
+            >
+              <span>{CITY_FOLLOW.nearbyCtaLabel}</span>
+            </a>
+          </div>
+        </>
+      )}
+
       {/* Body */}
       <div class="city-body">
         {city.bodyParagraphs.map((para) => (
@@ -356,88 +451,6 @@ function renderCityText(text: string, href: string): string {
               Add your name to the waitlist for future shows.
             </button>
           </p>
-        )}
-        {/* State C: no live event. Follow buttons are the primary CTA (the
-            show only exists on YouTube/Instagram), waitlist is the capture. */}
-        {cityEvents.length === 0 && (
-          <div class="city-follow">
-            <p class="city-follow__intro">{followIntro}</p>
-            <a
-              href={SOCIAL_URLS.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="city-cta city-follow__btn city-follow__btn--youtube"
-              data-ph-capture="cta_clicked"
-              data-ph-cta="city_follow_youtube"
-              data-ph-section="city_follow"
-              data-cta-position="city_follow_primary"
-              data-cta-text={CITY_FOLLOW.youtubeLabel}
-              data-destination-url={SOCIAL_URLS.youtube}
-              data-event-city={city.displayName}
-              data-city-slug={city.slug}
-            >
-              <span>{CITY_FOLLOW.youtubeLabel}</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="city-follow__icon"
-                aria-hidden="true"
-              >
-                <path d="M23 12s0-3.5-.44-5.17a2.78 2.78 0 0 0-1.96-1.96C18.93 4.43 12 4.43 12 4.43s-6.93 0-8.6.44a2.78 2.78 0 0 0-1.96 1.96C1 8.5 1 12 1 12s0 3.5.44 5.17a2.78 2.78 0 0 0 1.96 1.96c1.67.44 8.6.44 8.6.44s6.93 0 8.6-.44a2.78 2.78 0 0 0 1.96-1.96C23 15.5 23 12 23 12ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z" />
-              </svg>
-            </a>
-            <a
-              href={SOCIAL_URLS.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="city-cta city-follow__btn city-follow__btn--instagram"
-              data-ph-capture="cta_clicked"
-              data-ph-cta="city_follow_instagram"
-              data-ph-section="city_follow"
-              data-cta-position="city_follow_primary"
-              data-cta-text={CITY_FOLLOW.instagramLabel}
-              data-destination-url={SOCIAL_URLS.instagram}
-              data-event-city={city.displayName}
-              data-city-slug={city.slug}
-            >
-              <span>{CITY_FOLLOW.instagramLabel}</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="city-follow__icon"
-                aria-hidden="true"
-              >
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-            </a>
-            <p class="city-follow__support">{followWaitlistIntro}</p>
-            <a
-              href="/tickets"
-              class="city-cta city-follow__btn city-follow__btn--nearby"
-              data-ph-capture="tickets_page_click"
-              data-ph-cta="city_follow_nearby"
-              data-ph-section="city_follow"
-              data-cta-position="city_follow_nearby"
-              data-cta-text={CITY_FOLLOW.nearbyCtaLabel}
-              data-destination-url="/tickets"
-              data-event-city={city.displayName}
-              data-city-slug={city.slug}
-            >
-              <span>{CITY_FOLLOW.nearbyCtaLabel}</span>
-            </a>
-          </div>
         )}
         {/* Primary static CTA */}
         {staticPrimaryCta &&
@@ -1244,14 +1257,6 @@ function renderCityText(text: string, href: string): string {
 
   .city-follow__icon {
     flex-shrink: 0;
-  }
-
-  .city-follow__support {
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--muted);
-    margin: 6px 0 2px;
   }
 
   .city-follow__btn--nearby {

@@ -14,7 +14,8 @@ import {
 } from "@/utils/eventFilters";
 import { formatOnSaleDate } from "@/utils/eventDate";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
-import { PAGES } from "@/data/copy";
+import { EMAIL_SIGNUP, PAGES } from "@/data/copy";
+import InlineEmailSignup from "@/components/email/InlineEmailSignup.astro";
 
 const TITLE = "Tickets, Shows & More";
 const DESC =
@@ -249,6 +250,12 @@ const pressLinks = pressItems
           </div>
         </section>
       )}
+
+      <InlineEmailSignup
+        source="links"
+        heading={EMAIL_SIGNUP.linksHeading}
+        body={EMAIL_SIGNUP.linksBody}
+      />
 
       <section class="watch-section" aria-labelledby="watch-heading">
         <div class="section-heading">

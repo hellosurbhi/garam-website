@@ -23,6 +23,7 @@ const { events } = Astro.props;
     <WaitlistCities
       server:defer
       scheduledCount={events.length}
+      builtAt={new Date().toISOString()}
       sourcePage="home"
     >
       <p slot="fallback">{PAGES.tickets.waitlistLoading}</p>

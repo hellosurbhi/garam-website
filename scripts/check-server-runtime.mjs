@@ -17,7 +17,7 @@ const script = fileURLToPath(import.meta.url);
 
 if (process.argv[2] === "--worker") {
   const artifact = process.argv[3];
-  const { routes, ticketLinks, requireRedisHealth } = JSON.parse(
+  const { routes, ticketLinks, partnerLinks, requireRedisHealth } = JSON.parse(
     readFileSync(0, "utf8"),
   );
   const config = JSON.parse(
@@ -130,13 +130,18 @@ if (process.argv[2] === "--worker") {
     const destination = new URL(response.headers.get("location"));
     assert.equal(destination.protocol, "https:");
     assert.notEqual(destination.hostname, "garammasaladating.com");
-    // Only our own Eventbrite shows (marked with aff=garamsite) carry the
-    // visitor's labels; partner links go out exactly as stored.
-    const own = destination.searchParams.get("aff") === "garamsite";
+    // Our own shows carry aff=garamsite plus the visitor's labels. Partner
+    // links carry neither.
+    const own = !partnerLinks.includes(href);
+    assert.equal(
+      destination.searchParams.get("aff") === "garamsite",
+      own,
+      `Wrong aff label on ${href}`,
+    );
     assert.equal(
       destination.searchParams.get("utm_source") === "runtime-smoke",
       own,
-      `Unexpected labels on ${href}`,
+      `Wrong visitor labels on ${href}`,
     );
   }
 
@@ -210,13 +215,16 @@ if (process.argv[2] === "--worker") {
   const purchasableCards = [
     ...tickets.matchAll(/class="ticket-card ticket-card--live"/g),
   ].length;
-  const ticketLinks = [
-    ...new Set(
-      [...tickets.matchAll(/<a\b[^>]*\bdata-go-ticket\b[^>]*>/g)].map(
-        (anchor) => anchor[0].match(/\bhref="([^"]+)"/)?.[1] ?? "",
-      ),
-    ),
-  ];
+  const anchors = [
+    ...tickets.matchAll(/<a\b[^>]*\bdata-go-ticket\b[^>]*>/g),
+  ].map(([anchor]) => ({
+    href: anchor.match(/\bhref="([^"]+)"/)?.[1] ?? "",
+    // The page marks partner shows from the event data, so ownership is known
+    // without trusting the redirect being checked.
+    partner: /\bdata-no-utm-forward="true"/.test(anchor),
+  }));
+  const ticketLinks = [...new Set(anchors.map((anchor) => anchor.href))];
+  const partnerLinks = anchors.filter((a) => a.partner).map((a) => a.href);
   assert.equal(
     ticketLinks.length,
     purchasableCards,
@@ -239,6 +247,7 @@ if (process.argv[2] === "--worker") {
       input: JSON.stringify({
         routes,
         ticketLinks,
+        partnerLinks,
         requireRedisHealth: process.env.VERCEL_ENV === "production",
       }),
       encoding: "utf8",

@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { checkTicketListings } from "../synthetic/ticket-checks";
 import type { EventEntry } from "../../src/data/events";
-import { applyUtmsToUrl } from "../../src/utils/utmForwarding";
+import { buildTicketUrl } from "../../src/utils/eventUrl";
 
 const event: EventEntry = {
   slug: "fixture-show",
@@ -59,16 +59,7 @@ test("ticket monitor finds a checkout link that carries the ?eid= the site adds"
   await page.setContent(
     '<a href="/api/go/fixture-show?eid=1b57f1fa">Buy Tickets</a><a href="/api/go/fixture-show-late">Other</a>',
   );
-  const destination = applyUtmsToUrl(
-    event.url!,
-    {},
-    {
-      utmSource: "garamsite",
-      utmMedium: "web",
-      utmCampaign: "chicago",
-      utmContent: event.slug,
-    },
-  );
+  const destination = buildTicketUrl(event, {});
   const { createServer } = await import("node:http");
   const { request: api } = await import("@playwright/test");
   const server = createServer((_req, res) => {
@@ -141,16 +132,7 @@ test("ticket monitor checks the exact checkout destination", async ({
   page,
 }) => {
   await page.setContent('<a href="/api/go/fixture-show">Buy Tickets</a>');
-  const destination = applyUtmsToUrl(
-    event.url!,
-    {},
-    {
-      utmSource: "garamsite",
-      utmMedium: "web",
-      utmCampaign: "chicago",
-      utmContent: event.slug,
-    },
-  );
+  const destination = buildTicketUrl(event, {});
   // A local server supplies HTTP responses to the real API request client.
   const { createServer } = await import("node:http");
   const { request: api } = await import("@playwright/test");

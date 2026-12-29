@@ -44,10 +44,12 @@ describe("a show is past only once its own local day ends", () => {
   // Without a timezone a western show would be judged by the Eastern default.
   it("gives every upcoming show outside Eastern states a timezone", () => {
     const western = ["CA", "WA", "OR", "NV", "IL", "TX", "CO", "AZ", "BC"];
+    // Fixed clock: with the real one the check empties as these shows pass.
+    const audited = new Date("2026-12-26T12:00:00Z");
     const missing = events.filter(
       (e) =>
         e.isoDate &&
-        e.isoDate >= showDay(e) &&
+        e.isoDate >= showDay(e, audited) &&
         western.includes(e.stateAbbr) &&
         (e.timezone ?? DEFAULT_EVENT_ZONE) === DEFAULT_EVENT_ZONE,
     );

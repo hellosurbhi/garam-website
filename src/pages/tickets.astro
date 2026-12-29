@@ -126,7 +126,11 @@ const eventSeriesJsonLd = JSON.stringify({
         role="region"
         aria-label="Cities waiting for a show"
       >
-        <WaitlistCities server:defer scheduledCount={upcomingEvents.length}>
+        <WaitlistCities
+          server:defer
+          scheduledCount={upcomingEvents.length}
+          builtAt={new Date().toISOString()}
+        >
           <p slot="fallback">{PAGES.tickets.waitlistLoading}</p>
         </WaitlistCities>
       </div>

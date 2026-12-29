@@ -8,14 +8,23 @@ import TicketCard from "./TicketCard.astro";
 
 interface Props {
   scheduledCount: number;
+  /** When the surrounding page was built (ISO). */
+  builtAt: string;
   sourcePage?: "tickets" | "home";
 }
-const { scheduledCount, sourcePage = "tickets" } = Astro.props;
+const { scheduledCount, builtAt, sourcePage = "tickets" } = Astro.props;
 let cards: ReturnType<typeof selectWaitlistCards> = [];
 try {
   // WHY: only cities with no scheduled show are ranked here. Dated shows are
   // listed by the page itself, so a show can never depend on signups to appear.
-  cards = selectWaitlistCards(await getWaitlistRanking(), allEvents);
+  // WHY builtAt, not request time: the dated cards around this island are
+  // static. Judging "scheduled" by the request clock would add a waitlist card
+  // for a city whose show card is still on the page until the next rebuild.
+  cards = selectWaitlistCards(
+    await getWaitlistRanking(),
+    allEvents,
+    new Date(builtAt),
+  );
   Astro.response.headers.set(
     "Cache-Control",
     "public, max-age=0, s-maxage=3600",

@@ -262,7 +262,7 @@ describe("daily calendar from 2027", () => {
     for (const post of scheduled) {
       const text = visibleText(post).replace(/href=(['"]).*?\1/g, "href");
       expect(text, post.slug).not.toMatch(
-        /[\u2010-\u2015\u2212]|&[mn]dash;|--|^-|\s-|-\s/m,
+        /[\u2010-\u2015\u2212]|&(?:[mn]dash|minus|hyphen|#82(?:0[89]|1[0-3])|#8722|#x201[0-5]|#x2212);|--|^-|\s-|-\s/m,
       );
     }
   });
@@ -311,7 +311,11 @@ describe("daily calendar from 2027", () => {
       const shown = fresh.journalPostsPublished.filter(
         (p) => p.datePublished >= START && p.datePublished <= END,
       );
-      expect(shown).toHaveLength(live);
+      const due = scheduled.filter((p) => p.datePublished <= today);
+      expect(due).toHaveLength(live);
+      expect(shown.map((p) => p.slug).sort()).toEqual(
+        due.map((p) => p.slug).sort(),
+      );
     } finally {
       vi.useRealTimers();
       vi.resetModules();

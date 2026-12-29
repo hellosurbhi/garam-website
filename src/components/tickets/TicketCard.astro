@@ -26,6 +26,7 @@ const noLinkLabel = noLinkAttrs["data-notify-date"]
   ? NO_LINK_CTA.card
   : NOTIFY_MODAL.default.button;
 const isSoldOut = event.soldOut ?? false;
+const buyText = isSoldOut ? PAGES.tickets.soldOutLabel : PAGES.tickets.buyLabel;
 // A dated show whose tickets are not out yet gets its own look so it does not
 // read as an undated waitlist city.
 const isSoon = Boolean(event.isoDate);
@@ -71,7 +72,7 @@ const shareUrl = new URL(goHref, Astro.site).href;
 const eventTitle = `Garam Masala Dating - ${cityLabel} - ${event.date}`;
 const trackingAttrs = {
   "data-cta-position": `tickets_event_${index + 1}`,
-  "data-cta-text": isSoldOut ? "Sold Out" : "Grab My Spot",
+  "data-cta-text": buyText,
   "data-event-city": cityLabel,
   "data-event-date": event.isoDate ?? event.date,
   "data-event-title": eventTitle,
@@ -217,7 +218,7 @@ const notifyTrackingAttrs = {
         target="_blank"
         rel="nofollow noopener noreferrer"
         class={`ticket-card__cta ticket-card__buy${isSoldOut ? " ticket-card__cta--soldout" : ""}`}
-        aria-label={`${isSoldOut ? "Sold Out" : "Grab My Spot"}: ${cityLabel}, ${event.date}`}
+        aria-label={`${buyText}: ${cityLabel}, ${event.date}`}
         data-go-ticket={isSoldOut ? undefined : true}
         data-no-utm-forward={utmOptOut(event)}
         data-ph-capture="cta_clicked"
@@ -230,7 +231,7 @@ const notifyTrackingAttrs = {
         {...trackingAttrs}
         {...(isSoldOut ? soldOutTrackingAttrs : {})}
       >
-        {isSoldOut ? "Sold Out" : "Grab My Spot"}
+        {buyText}
         {!isSoldOut && (
           <svg
             xmlns="http://www.w3.org/2000/svg"

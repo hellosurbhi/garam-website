@@ -42,6 +42,7 @@ import {
   findNode,
   focusable,
   rectAt,
+  STYLE_PROPERTIES,
 } from "./pr-evidence/capture.mjs";
 import {
   MAX_ENTRIES,
@@ -78,8 +79,13 @@ const RELATIVE_FILE =
   /^(?![/#?]|[a-z][a-z0-9+.-]*:)[^?#]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?:[?#]|$)/i;
 const TAG = /<[a-z][^\s/>]*(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
 const REFERENCE_ATTRIBUTE =
-  /(\s(?:src|srcset|href|xlink:href|poster|data)\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
+  /(\s(?:src|srcset|imagesrcset|href|xlink:href|poster|data)\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
 const CSS_URL = /(url\(\s*(?:["']|&quot;)?)([^"'\s)&]+)/gi;
+const BASE_HREF = /<base\b[^>]*?\shref\s*=\s*["']?([^"'\s>]+)/i;
+const STYLE_OR_SCRIPT = /(<(style|script)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)/gi;
+const CSS_IMPORT = /(@import\s+["'])([^"']+)/g;
+// import "./a.js", export * from "./b.js" and import("./c.js").
+const RELATIVE_IMPORT = /(\b(?:import|from)\s*\(?\s*["'])(\.{1,2}\/[^"']+)/g;
 
 /**
  * WHY: a page may name a file as ./photo.svg. Unresolved, its bytes were never
@@ -87,10 +93,16 @@ const CSS_URL = /(url\(\s*(?:["']|&quot;)?)([^"'\s)&]+)/gi;
  * url() are read, so a file name in a sentence is left alone.
  */
 export function absoluteReferences(html, route) {
+  // WHY <base>: it moves where every relative address on the page points.
+  const base = html.match(BASE_HREF)?.[1] ?? "";
+  const remote = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(base);
+  const from = base.startsWith("/")
+    ? base
+    : path.posix.join(path.posix.dirname(route), base);
+  // The "_" keeps a trailing slash meaning "inside this folder".
+  const folder = path.posix.dirname(base ? `${from}_` : route);
   const resolve = (ref) =>
-    RELATIVE_FILE.test(ref)
-      ? path.posix.join(path.posix.dirname(route), ref)
-      : ref;
+    !remote && RELATIVE_FILE.test(ref) ? path.posix.join(folder, ref) : ref;
   // WHY split on a comma only after a size: "a.png 1x,b.png" is two files,
   // while a data: address may hold commas of its own.
   const srcset = (value) =>
@@ -99,7 +111,10 @@ export function absoluteReferences(html, route) {
       .map((part, i) =>
         i % 2
           ? part
-          : part.replace(/^(\s*)(\S+)/, (_, gap, ref) => gap + resolve(ref)),
+          : part.replace(
+              /^(\s*)(\S*?)(,*)(?=\s|$)/,
+              (_, gap, ref, comma) => gap + resolve(ref) + comma,
+            ),
       )
       .join("");
   return html
@@ -112,7 +127,13 @@ export function absoluteReferences(html, route) {
         return `${lead}${quote}${next}${quote}`;
       }),
     )
-    .replace(CSS_URL, (_, lead, ref) => lead + resolve(ref));
+    .replace(CSS_URL, (_, lead, ref) => lead + resolve(ref))
+    .replace(STYLE_OR_SCRIPT, (_, open, name, body, close) => {
+      const pattern =
+        name.toLowerCase() === "style" ? CSS_IMPORT : RELATIVE_IMPORT;
+      const next = body.replace(pattern, (__, lead, ref) => lead + resolve(ref));
+      return open + next + close;
+    });
 }
 
 const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
@@ -248,7 +269,14 @@ async function readAssetDeep(dir, ref, seen = new Set(), depth = 0) {
   seen.add(ref);
   let content;
   try {
-    content = await readFile(path.join(dir, ref));
+    // The address is percent-encoded, the file name on disk is not.
+    let file = ref;
+    try {
+      file = decodeURIComponent(ref);
+    } catch {
+      // A stray % is part of the name.
+    }
+    content = await readFile(path.join(dir, path.posix.normalize(file)));
   } catch {
     return Buffer.from(`missing:${ref}`);
   }
@@ -390,24 +418,50 @@ export function editedParts(a, b) {
 const localCause = (name, template, delta) =>
   `${name}:${template ?? createHash("sha1").update(JSON.stringify(delta)).digest("hex")}`;
 
-/** Which gaps the source has, whatever their length, outside <head>. */
+/**
+ * The source outside <head>, gaps between tags evened out. WHY runs inside text
+ * are kept: under white-space: pre every space paints.
+ */
 export const sourceSpacing = (html) =>
   html
     .replace(/<head\b[\s\S]*?<\/head>/i, "")
     .replace(ASSET_REFERENCE, (ref) => ref.replace(HASHED_ASSET, "$1.$2"))
-    .replace(/\s+/g, " ");
+    .replace(/>\s+</g, "> <");
 
-/** Each pair of touching tags, and whether the source has a gap between them. */
-const tagGaps = (html) =>
-  [
-    ...sourceSpacing(html).matchAll(
-      /<(\/?[a-z][a-z0-9-]*)\b[^>]*>( ?)(?=<(\/?[a-z][a-z0-9-]*))/gi,
-    ),
-  ].map((m) => `${m[1]}${m[2]}${m[3]}`);
+const VOID_TAGS =
+  /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+const SPACED_TAG =
+  /<(\/?)([a-z][a-z0-9-]*)\b((?:"[^"]*"|'[^']*'|[^'">])*)>(\s*)(?=<(\/?[a-z][a-z0-9-]*)|([^<]*))/gi;
 
 /**
- * The gaps that were added or closed. WHY tag names only: the words and links
- * around one shared edit differ on every page.
+ * Each pair of touching tags, whether the source has a gap between them and the
+ * elements it sits in, plus each run of spaces inside text. WHY the elements:
+ * the same pair closed in the footer and in a list is two different edits.
+ */
+function tagGaps(html) {
+  const open = [];
+  const gaps = [];
+  for (const m of sourceSpacing(html).matchAll(SPACED_TAG)) {
+    const [, closing, name, attributes, gap, next, text] = m;
+    if (closing) {
+      const at = open.findLastIndex((entry) => entry.split(".")[0] === name);
+      if (at >= 0) open.length = at;
+    } else if (!VOID_TAGS.test(name) && !attributes.endsWith("/")) {
+      const classes = attributes.match(/\sclass="([^"]*)"/)?.[1] ?? "";
+      const first = classes.split(/\s+/).find((c) => !c.startsWith("astro-"));
+      open.push(first ? `${name}.${first}` : name);
+    }
+    const where = open.join(">");
+    if (next) gaps.push(`${where}:${closing}${name}${gap ? " " : ""}${next}`);
+    const runs = `${gap}${text ?? ""}`.match(/\s{2,}|[\n\t]/g);
+    if (!next && runs) gaps.push(`${where}:${JSON.stringify(runs)}`);
+  }
+  return gaps;
+}
+
+/**
+ * The gaps that were added or closed. WHY no words or links: those around one
+ * shared edit differ on every page.
  */
 export const spacingEdit = (a, b) => editedParts(tagGaps(a), tagGaps(b));
 
@@ -706,6 +760,20 @@ export function restyledParts(
   if (!reported && leaf && now.rect.height > 0 && said(old) !== said(now)) {
     return [{ before: old, after: now }];
   }
+  // WHY: a property such as left moves a child and changes no listed style.
+  // Where every child kept its size and words, only styling can have moved one.
+  const shuffled =
+    sameSize(old.rect, now.rect) &&
+    old.children.length === now.children.length &&
+    old.children.every(
+      (child, i) =>
+        said(child) === said(now.children[i]) &&
+        sameSize(child.rect, now.children[i].rect),
+    ) &&
+    old.children.some(
+      (child, i) => !samePlace(child, old, now.children[i], now),
+    );
+  if (shuffled && now.rect.height > 0) return [{ before: old, after: now }];
   return alignLists(
     old.children,
     now.children,
@@ -739,15 +807,68 @@ function listedNodes(block, known, include) {
   );
 }
 
+/** Each style value that differs: its position, the old and the new. */
+function changedStyles({ before, after }) {
+  const [was, is] = [before, after].map((side) => side.style.split("|"));
+  // WHY the longer list: only one side may have a ::before or ::after.
+  return Array.from({ length: Math.max(was.length, is.length) }, (_, i) => [
+    i,
+    was[i],
+    is[i],
+  ]).filter(([, a, b]) => a !== b);
+}
+
+// These paint beyond an element's own box, as ::before and ::after can.
+const PAINTS_OUTSIDE = /shadow|^outline|^transform$|^filter$/;
+const SPILL = 32;
+
+/** Both rectangles of a part, widened by the same amount where it can spill. */
+export function paintArea(part) {
+  const { before, after } = part;
+  const spills = changedStyles(part).some(
+    ([i]) =>
+      i >= STYLE_PROPERTIES.length ||
+      PAINTS_OUTSIDE.test(STYLE_PROPERTIES[i]),
+  );
+  if (!spills) return [before.rect, after.rect];
+  const dx = Math.min(SPILL, before.rect.x, after.rect.x);
+  const dy = Math.min(SPILL, before.rect.y, after.rect.y);
+  return [before.rect, after.rect].map((r) => ({
+    x: r.x - dx,
+    y: r.y - dy,
+    width: r.width + dx + SPILL,
+    height: r.height + dy + SPILL,
+  }));
+}
+
+const holds = (node, wanted) =>
+  wanted.has(node) || node.children.some((child) => holds(child, wanted));
+
+const encloses = (outer, inner) =>
+  outer.x <= inner.x &&
+  outer.y <= inner.y &&
+  outer.x + outer.width >= inner.x + inner.width &&
+  outer.y + outer.height >= inner.y + inner.height;
+
+/** Where the listed edits of a block are, on the new picture. */
+function editedRects(old, block, changes) {
+  return changes.flatMap((c) => {
+    const was = rectAt(old, c.a);
+    // Shorter new words leave the old ones outside the new rectangle.
+    const moved = {
+      ...was,
+      x: was.x - old.rect.x + block.rect.x,
+      y: was.y - old.rect.y + block.rect.y,
+    };
+    return [rectAt(block, c.b), moved];
+  });
+}
+
 /** Which computed properties differ, so two different restyles stay apart. */
 export function styleDigest(part) {
   if (!part) return "";
-  const now = part.after.style.split("|");
-  const styles = part.before.style
-    .split("|")
-    .flatMap((value, i) =>
-      value === now[i] ? [] : [`${i}:${value}>${now[i]}`],
-    )
+  const styles = changedStyles(part)
+    .map(([i, was, is]) => `${i}:${was}>${is}`)
     .join();
   return said(part.before) === said(part.after)
     ? styles
@@ -792,19 +913,17 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
     ) {
       const painted = (c) =>
         c.type === "added" || (c.type === "attribute" && isPainted(c));
+      const edit = (c) => c.type === "text" || painted(c);
+      const edited = listedNodes(block, known, edit);
       const parts = restyledParts(
         old,
         block,
         listedNodes(block, known, painted),
-        listedNodes(block, known, (c) => c.type === "text" || painted(c)),
+        edited,
       );
       if (parts.length > 0) {
-        restyleOnly.push({
-          block,
-          old,
-          parts,
-          ignore: [...listedNodes(block, known, painted)].map((n) => n.rect),
-        });
+        const ignore = editedRects(old, block, known.changes.filter(edit));
+        restyleOnly.push({ block, old, parts, edited, ignore });
       }
       continue;
     }
@@ -824,16 +943,7 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
     // over the first section, so its change would be reported twice.
     const ignore = [
       ...news.filter((b) => b.fixed && b !== block).map((b) => b.rect),
-      ...(known?.changes ?? []).flatMap((c) => {
-        const was = rectAt(old, c.a);
-        // Shorter new words leave the old ones outside the new rectangle.
-        const moved = {
-          ...was,
-          x: was.x - old.rect.x + block.rect.x,
-          y: was.y - old.rect.y + block.rect.y,
-        };
-        return [rectAt(block, c.b), moved];
-      }),
+      ...editedRects(old, block, known?.changes ?? []),
     ];
     pairs.push({
       block,
@@ -849,23 +959,54 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
     pairs.map((p) => p.rects),
   );
   const faint = [];
+  const differing = [];
+  pairs.forEach((pair, i) => {
+    const moved = !pair.known && displaced(olds, pair.old, news, pair.block);
+    const worded = listedNodes(pair.block, pair.known, () => true);
+    const parts = restyledParts(pair.old, pair.block, new Set(), worded);
+    const row = rows[i] ?? (moved ? 0 : null);
+    if (row !== null) {
+      differing.push({ ...pair, parts, row });
+      return;
+    }
+    // A shadow or outline paints outside the block just compared.
+    const styled = parts.filter((p) => p.before.style !== p.after.style);
+    if (styled.length > 0) {
+      const { block, old, rects } = pair;
+      const edited = new Set();
+      restyleOnly.push({
+        block,
+        old,
+        parts: styled,
+        edited,
+        ignore: rects.ignore,
+      });
+    }
+  });
   // WHY looked at on screen: a computed value can differ and paint the same. A
   // part with no size on one side cannot be compared and is kept.
   const sized = ({ before, after }) =>
     before.rect.height >= 1 && after.rect.height >= 1;
-  const checks = restyleOnly.flatMap(({ parts, ignore }) =>
-    parts.filter(sized).map((part) => ({
-      part,
-      before: part.before.rect,
-      after: part.after.rect,
-      ignore,
-      exact: true,
-    })),
+  const checks = restyleOnly.flatMap(({ parts, edited, ignore }) =>
+    parts.filter(sized).map((part) => {
+      const [was, is] = paintArea(part);
+      return {
+        part,
+        before: was,
+        after: is,
+        // WHY not one that covers the part: nothing would be left to compare.
+        ignore: ignore.filter((r) => !encloses(r, part.after.rect)),
+        exact: true,
+        // A listed edit inside it explains a change of size.
+        explained: holds(part.after, edited),
+      };
+    }),
   );
   const seen = await compareBlocks(canvas, before.png, after.png, checks);
   const unseen = new Set(
     checks.filter((_, i) => seen[i] === null).map((c) => c.part),
   );
+  // Too faint or too small to see, so it is only named in the download.
   for (const { block, old, parts } of restyleOnly) {
     const shown = parts.filter((part) => !unseen.has(part));
     if (shown.length === 0) faint.push(block.label);
@@ -874,18 +1015,6 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
       single.push({ block, old, parts: shown, row });
     }
   }
-  const differing = pairs
-    .map((pair, i) => {
-      const moved = !pair.known && displaced(olds, pair.old, news, pair.block);
-      const worded = listedNodes(pair.block, pair.known, () => true);
-      const parts = restyledParts(pair.old, pair.block, new Set(), worded);
-      const row = rows[i] ?? (moved ? 0 : null);
-      // Too faint or too small to see, so it is only named in the download.
-      const styled = parts.some((p) => p.before.style !== p.after.style);
-      if (row === null && styled) faint.push(pair.block.label);
-      return { ...pair, parts, row };
-    })
-    .filter((pair) => pair.row !== null);
   return { restyled: [...differing, ...single], faint };
 }
 

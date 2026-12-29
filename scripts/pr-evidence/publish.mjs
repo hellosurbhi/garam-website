@@ -247,6 +247,10 @@ const BLOCK_TAG_LINE = new RegExp(
   "i",
 );
 
+// One whole tag alone on its line. A quoted value may hold ">".
+const LONE_TAG =
+  /^ {0,3}<\/?[a-z][a-z0-9-]*(?:\s+[^\s"'=<>`/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?>\s*$/i;
+
 // Any of these closes a block that any of them opened.
 const RAW_END = /<\/(?:pre|script|style|textarea)>/;
 
@@ -259,10 +263,9 @@ function htmlBlockEnd(line, inParagraph) {
   if (/^ {0,3}<\?/.test(line)) return "?>";
   if (/^ {0,3}<!\[CDATA\[/.test(line)) return "]]>";
   if (/^ {0,3}<![a-z]/i.test(line)) return ">";
-  const alone = /^ {0,3}<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>\s*$/i;
   if (BLOCK_TAG_LINE.test(line)) return BLANK_LINE;
   // WHY not in a paragraph: a lone inline tag there only continues the text.
-  return !inParagraph && alone.test(line) ? BLANK_LINE : null;
+  return !inParagraph && LONE_TAG.test(line) ? BLANK_LINE : null;
 }
 
 /**
@@ -306,7 +309,9 @@ function ownBlock(text) {
       paragraph =
         !end &&
         bare !== "" &&
-        !/^ {0,3}(?:#{1,6}(?:\s|$)|([-*_])(?: *\1){2,}$)/.test(bare);
+        !/^ {0,3}(?:#{1,6}(?:\s|$)|([-*_])(?: *\1){2,}$)/.test(bare) &&
+        // A line of = or - under text makes it a heading.
+        !(inParagraph && /^ {0,3}(?:=+|-+)$/.test(bare));
     }
     offset += line.length + 1;
   }

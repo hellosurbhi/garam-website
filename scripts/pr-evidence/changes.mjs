@@ -59,9 +59,12 @@ export function describeBlocks(doc, skip) {
       const inner = written(box)[0];
       beside.push(...kids(box).filter((c) => c !== inner));
       box = inner;
-      // WHY a lone section is not opened: adding a second one would turn its
-      // heading and text from two blocks into one, and all would read as new.
-      section = sectional(box) && !written(box).some(sectional);
+      // WHY a lone section is opened only when it holds nothing but sections:
+      // otherwise a form or section added inside it would turn one block into
+      // several, and all would read as new.
+      const inside = written(box);
+      section =
+        sectional(box) && !(inside.length > 0 && inside.every(sectional));
     }
     // WHY kept whole with loose text: splitting would leave that text in no block.
     const split = !section && written(box).length > 1 && !ownText(box);
@@ -218,14 +221,18 @@ export function frameParts(doc) {
     }
   }
   // WHY every attribute and no sorting: dir, lang or data-theme restyle a page,
-  // and two wrappers swapping classes is a change.
-  const attributes = [...wrappers]
-    .filter((el) => !blocks.includes(el))
-    .flatMap((el) =>
-      [...attributesOf(el)].map((pair) =>
+  // and two wrappers swapping classes is a change. Each wrapper is listed with
+  // its depth, so wrapping blocks in a plain <div> is one too.
+  const depth = (el) =>
+    el.parentElement ? depth(el.parentElement) + 1 : 0;
+  const attributes = [...doc.querySelectorAll("*")]
+    .filter((el) => wrappers.has(el) && !blocks.includes(el))
+    .flatMap((el) => [
+      JSON.stringify([el.tagName, depth(el)]),
+      ...[...attributesOf(el)].map((pair) =>
         JSON.stringify([el.tagName, ...pair]),
       ),
-    );
+    ]);
   const scripts = [...doc.querySelectorAll("script:not([src])")]
     .filter((s) => /^(|module|text\/javascript)$/.test(s.type))
     .map((s) => s.textContent.replace(HASHED_NAME, "$1$2"));

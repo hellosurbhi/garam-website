@@ -20,6 +20,7 @@ import {
   restyledParts,
   absoluteReferences,
   spacingEdit,
+  sourceSpacing,
   withoutNoscript,
   paintedRects,
   editedParts,
@@ -28,6 +29,7 @@ import {
   styleDigest,
   styleVariants,
   candidateSightings,
+  paintArea,
 } from "./pr-evidence.mjs";
 import {
   alignLists,
@@ -1287,7 +1289,7 @@ describe("fifth review round", () => {
 
   it("keeps only the asked answer in its starting state", () => {
     document.body.innerHTML =
-      "<main><details><summary>One  two</summary>a</details><details><summary>Three</summary>b</details></main>";
+      '<main><details data-pr-answer="0"><summary>One  two</summary>a</details><details data-pr-answer="1"><summary>Three</summary>b</details></main>';
     openAnswers([0]);
     expect(
       [...document.querySelectorAll("details")].map((d) => d.open),
@@ -1647,11 +1649,11 @@ describe("ninth review round", () => {
   });
 
   it("opens a script's own answer and numbers the written ones", () => {
-    expect(stampSource("<details><details>")).toMatch(
-      /data-pr-answer="1".*data-pr-answer="2"/,
+    expect(stampSource("<main><details><details></main>")).toMatch(
+      /data-pr-answer="0".*data-pr-answer="1"/,
     );
     document.body.innerHTML =
-      '<main><details data-pr-answer="2" id="b"></details><details data-pr-answer="1" id="a"></details><details data-pr-added id="s"></details></main>';
+      '<main><details data-pr-answer="1" id="b"></details><details data-pr-answer="0" id="a"></details><details data-pr-added id="s"></details></main>';
     openAnswers([0, -1]);
     const open = [...document.querySelectorAll("details")].map((d) => d.open);
     expect(open).toEqual([true, false, true]);
@@ -1661,5 +1663,152 @@ describe("ninth review round", () => {
     const rect = { x: 0, y: 5, width: 9, height: 9 };
     const none = { x: 0, y: 0, width: 0, height: 0 };
     expect(paintedRects([{ rect }, { rect: none }])).toEqual([rect]);
+  });
+});
+
+describe("tenth review round", () => {
+  const doc = (body) => new JSDOM(`<body>${body}</body>`).window.document;
+  const keys = (body) =>
+    describeBlocks(doc(body), "script").map((b) => b.key);
+
+  it("notices blocks wrapped in a plain <div>", () => {
+    const sections = "<section>a</section><section>b</section>";
+    expect(frameParts(doc(`<main>${sections}</main>`))).not.toEqual(
+      frameParts(doc(`<main><div>${sections}</div></main>`)),
+    );
+  });
+
+  it("keeps one block when a lone section gains a nested form", () => {
+    const main = (extra) =>
+      `<main><section id="s"><h1>T</h1><p>x</p>${extra}</section></main>`;
+    expect(keys(main(""))).toEqual(["section#s"]);
+    expect(keys(main("<form></form>"))).toEqual(["section#s"]);
+    expect(keys(main("<section>n</section>"))).toEqual(["section#s"]);
+  });
+
+  it("opens a lone section that holds only sections", () => {
+    const inner = "<section id='a'>a</section><section id='b'>b</section>";
+    expect(keys(`<main><section>${inner}</section></main>`)).toEqual([
+      "section#a",
+      "section#b",
+    ]);
+  });
+
+  it("resolves inline imports, imagesrcset and a trailing comma", () => {
+    const html = [
+      `<style>@import "./a.css";</style>`,
+      `<script type="module">import x from "./b.js"; import("./c.js")</script>`,
+      `<link imagesrcset="d.png 1x, e.png 2x" srcset="f.png,">`,
+    ].join("");
+    const out = absoluteReferences(html, "/deep/page");
+    for (const file of [
+      "a.css",
+      "b.js",
+      "c.js",
+      "d.png",
+      "e.png",
+      "f.png,",
+    ]) {
+      expect(out).toContain(`/deep/${file}`);
+    }
+  });
+
+  it("follows <base href>", () => {
+    const page = (base) => `<base href="${base}"><img src="a.png">`;
+    expect(absoluteReferences(page("/sub/"), "/x/y")).toContain('"/sub/a.png"');
+    expect(absoluteReferences(page("https://cdn.test/"), "/x/y")).toContain(
+      'src="a.png"',
+    );
+  });
+
+  it("sees a longer run of spaces and says where a gap closed", () => {
+    expect(sourceSpacing("<p>a  b</p>")).not.toBe(sourceSpacing("<p>a b</p>"));
+    const list = (gap) => `<ul><li><a>x</a>${gap}<a>y</a></li></ul>`;
+    const foot = (gap) => `<footer><a>x</a>${gap}<a>y</a></footer>`;
+    expect(spacingEdit(list(""), list(" "))).not.toEqual(
+      spacingEdit(foot(""), foot(" ")),
+    );
+  });
+
+  const node = (style, rect, children = []) => ({
+    tag: "DIV",
+    text: "",
+    style,
+    rect,
+    children,
+  });
+  const box = (x, y, width = 10, height = 10) => ({ x, y, width, height });
+
+  it("tells apart restyles of a pseudo element only one side has", () => {
+    const part = (after) => ({
+      before: node("a", box(0, 0)),
+      after: node(after, box(0, 0)),
+    });
+    expect(styleDigest(part("a|::before|x"))).not.toBe(
+      styleDigest(part("a|::before|y")),
+    );
+  });
+
+  it("widens the compared area only where a style can spill", () => {
+    const style = (name, value) =>
+      STYLE_PROPERTIES.map((p) => (p === name ? value : "")).join("|");
+    const part = (name) => ({
+      before: node(style(name, "a"), box(100, 100)),
+      after: node(style(name, "b"), box(100, 200)),
+    });
+    expect(paintArea(part("color"))[0]).toEqual(box(100, 100));
+    expect(paintArea(part("box-shadow"))).toEqual([
+      box(68, 68, 74, 74),
+      box(68, 168, 74, 74),
+    ]);
+  });
+
+  it("reports a child that only moved inside its parent", () => {
+    const parent = (x) =>
+      node("p", box(0, 0, 100, 100), [node("c", box(x, 0))]);
+    const [was, now] = [parent(0), parent(20)];
+    expect(restyledParts(was, now)).toEqual([{ before: was, after: now }]);
+    expect(restyledParts(was, parent(0))).toEqual([]);
+  });
+
+  it("finds a thin line one row further down at the edge the same", () => {
+    const [width, height] = [4, 12];
+    const image = (lines) => {
+      const data = new Uint8ClampedArray(width * height * 4);
+      for (const line of lines) {
+        data.fill(255, line * width * 4, (line + 1) * width * 4);
+      }
+      return data;
+    };
+    const run = (left, right) =>
+      differingPixels(
+        image(left),
+        [0, -1, 1].map((dy) => image(right.map((row) => row - dy))),
+        width,
+        height,
+        () => false,
+        { strip: 4, context: 2 },
+      ).differing;
+    expect(run([0, 4], [1, 5])).toBe(0);
+    expect(run([], [0])).toBeGreaterThan(0);
+  });
+
+  it("numbers only the answers inside <main>", () => {
+    const html = stampSource(
+      "<details></details><main><details></details><details></details></main>",
+    );
+    expect([...html.matchAll(/data-pr-answer="(\d+)"/g)].map((m) => m[1]))
+      .toEqual(["0", "1"]);
+  });
+
+  it("knows a tag holding > and a setext heading", () => {
+    const evidence = `${BLOCK_START}\nnew\n${BLOCK_END}`;
+    const old = `${BLOCK_START}\nold\n${BLOCK_END}`;
+    const quoted = `<x-box title=">">\n${old}\n`;
+    expect(replaceEvidenceBlock(quoted, evidence)).toBe(
+      `${quoted.trimEnd()}\n\n${evidence}\n`,
+    );
+    const setext = `Title\n===\n<x-box>\n${old}\n`;
+    expect(replaceEvidenceBlock(setext, evidence)).toContain("old");
   });
 });

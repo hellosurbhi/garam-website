@@ -117,17 +117,20 @@ const SOURCE_TAG =
 
 /** Mark every element written in the page source, so stampExtras can tell. */
 export function stampSource(html) {
-  // Answers are numbered as written: a script may reorder them before openAnswers.
+  // Answers inside <main> are numbered as written, from 0: a script may reorder
+  // or remove some before openAnswers runs.
   let answers = 0;
+  const main = [html.search(/<main[\s/>]/i), html.lastIndexOf("</main")];
   const marked = html.replace(
     SOURCE_TAG,
-    (all, raw, rawRest, body, tag, rest) => {
+    (all, raw, rawRest, body, tag, rest, offset) => {
       if (raw) return `<${raw} data-pr-src=""${rawRest}>${body}`;
       if (tag) {
-        const number =
-          tag.toLowerCase() === "details"
-            ? ` data-pr-answer="${(answers += 1)}"`
-            : "";
+        const asked =
+          tag.toLowerCase() === "details" &&
+          offset > main[0] &&
+          offset < main[1];
+        const number = asked ? ` data-pr-answer="${answers++}"` : "";
         return `<${tag} data-pr-src=""${number}${rest}>`;
       }
       return all;
@@ -151,19 +154,15 @@ export function openAnswers(keep = []) {
     (event) => event.stopImmediatePropagation(),
     true,
   );
-  // WHY by position among the page's own answers: the question may be reworded
-  // by the same change, or missing.
-  const written = (details) => Number(details.getAttribute("data-pr-answer"));
-  const own = [...document.querySelectorAll("main details")]
-    .filter((details) => !details.hasAttribute("data-pr-added"))
-    .sort((a, b) => written(a) - written(b));
+  // WHY by the number written in the source: the question may be reworded by the
+  // same change, or missing.
   for (const details of document.querySelectorAll("main details")) {
     details.removeAttribute("name");
     // WHY some are left alone: where the change is which answer starts open,
-    // that one keeps its own state and every other answer still opens.
-    const at = own.indexOf(details);
-    // -1 is a script's own answer, or a kept one outside <main>.
-    if (at < 0 || !keep.includes(at)) details.open = true;
+    // that one keeps its own state and every other answer still opens. A
+    // script's own answer has no number.
+    const at = details.getAttribute("data-pr-answer");
+    if (at === null || !keep.includes(Number(at))) details.open = true;
   }
 }
 
@@ -471,7 +470,9 @@ export function differingPixels(left, rights, width, height, covered, size) {
   // WHY one shift for the rim, chosen on the rows inside it: letting each rim
   // pixel find its own neighbour hid a 1px border that became 2px. Never read
   // outside the block, where a shift slid a thin border out of view.
-  const clamp = (row) => Math.max(0, Math.min(height - 1, row));
+  // A partner past the edge is read from the other side of the row instead.
+  const partner = (row, shift) =>
+    row + shift >= 0 && row + shift < height ? row + shift : row - shift;
   const rimShift = (from, to) => {
     let chosen = 0;
     let fewest = Infinity;
@@ -495,8 +496,8 @@ export function differingPixels(left, rights, width, height, covered, size) {
     const shift = shifts[row < 2 ? 0 : 1];
     const at = (r) => (r * width + col) * 4;
     return (
-      gap(left, at(row), rights[0], at(clamp(row + shift))) > 24 ||
-      gap(rights[0], at(row), left, at(clamp(row - shift))) > 24
+      gap(left, at(row), rights[0], at(partner(row, shift))) > 24 ||
+      gap(rights[0], at(row), left, at(partner(row, -shift))) > 24
     );
   };
   let differing = 0;
@@ -574,14 +575,15 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
         return ctx;
       };
       const [x, y] = [await load(a), await load(b)];
-      const firstDifference = (before, after, ignore, exact) => {
+      const firstDifference = (before, after, ignore, exact, explained) => {
         const width = Math.round(before.width);
         const heights = [before, after].map((r) => Math.round(r.height));
         if (width !== Math.round(after.width)) return 0;
         // WHY the shared height is still compared: row 0 showed the top of a
         // tall block when the words that grew it were far below.
-        const resized = Math.abs(heights[0] - heights[1]) > 1;
-        const height = resized ? Math.min(...heights) : heights[0];
+        const grown = Math.abs(heights[0] - heights[1]) > 1;
+        const resized = grown && !explained;
+        const height = grown ? Math.min(...heights) : heights[0];
         if (width < 1 || height < 1) return null;
         const at = (ctx, r, dy) =>
           ctx.getImageData(Math.round(r.x), Math.round(r.y) + dy, width, height)
@@ -615,8 +617,8 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
         // Nothing differs in the shared part: the change is the added tail.
         return first ?? (resized ? height - 1 : null);
       };
-      return pairs.map(({ before, after, ignore, exact }) =>
-        firstDifference(before, after, ignore, exact),
+      return pairs.map(({ before, after, ignore, exact, explained }) =>
+        firstDifference(before, after, ignore, exact, explained),
       );
     },
     {

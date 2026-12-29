@@ -35,4 +35,18 @@ describe("linkCityMentions", () => {
     const out = texts(["Chicago", "Boston", "Toronto", "Houston"].map(p));
     expect(out.filter((t) => t.includes("<a "))).toHaveLength(3);
   });
+
+  it("knows the plain name of a city with a two part label", () => {
+    expect(texts([p("Bangalore dates late.")])).toEqual([
+      '<a href="/cities/bangalore">Bangalore</a> dates late.',
+    ]);
+  });
+
+  it("sees a city link written with single quotes", () => {
+    const blocks = [
+      p("See <a href='/cities/chicago'>here</a>."),
+      p("Chicago is cold."),
+    ];
+    expect(linkCityMentions(blocks)).toEqual(blocks);
+  });
 });

@@ -9,6 +9,23 @@ const ALIASES: Record<string, string> = {
   "New York City": "manhattan",
   "New York": "manhattan",
   NYC: "manhattan",
+  "New Delhi": "delhi",
+  Delhi: "delhi",
+  Gurgaon: "gurgaon",
+  Gurugram: "gurgaon",
+  Bangalore: "bangalore",
+  Bengaluru: "bangalore",
+  Kochi: "kochi",
+  Trivandrum: "thiruvananthapuram",
+  Thiruvananthapuram: "thiruvananthapuram",
+  Vadodara: "vadodara",
+  Visakhapatnam: "visakhapatnam",
+  Mysore: "mysore",
+  Mysuru: "mysore",
+  Trichy: "trichy",
+  Allahabad: "allahabad",
+  Prayagraj: "allahabad",
+  "Washington DC": "washington-dc",
 };
 
 const slugByName = new Map<string, string>([
@@ -39,7 +56,7 @@ const MENTION = new RegExp(
 export function linkCityMentions(body: PostBlock[]): PostBlock[] {
   const linked = new Set(
     body.flatMap((b) =>
-      [...b.text.matchAll(/href="\/cities\/([\w-]+)"/g)].map((m) => m[1]),
+      [...b.text.matchAll(/href=["']\/cities\/([\w-]+)["']/g)].map((m) => m[1]),
     ),
   );
   let added = 0;

@@ -7,7 +7,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     metaDescription:
       "Love marriage vs arranged marriage: what the data actually says about divorce rates, satisfaction, and how modern arranged marriages work in 2026.",
     datePublished: "2026-07-20",
-    dateModified: "2026-12-29",
+    dateModified: "2026-07-20",
     author: "Surbhi",
     excerpt:
       "The love marriage vs arranged marriage debate has been running for decades, and both sides have been using bad data. Here is what the research actually says, and what it cannot tell you.",
@@ -836,7 +836,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     metaDescription:
       "The arranged marriage divorce rate statistic is real, and nearly meaningless. Here is what it actually measures, and what success in marriage really means.",
     datePublished: "2026-07-27",
-    dateModified: "2026-12-29",
+    dateModified: "2026-07-27",
     author: "Surbhi",
     excerpt:
       "The arranged marriage divorce rate statistic gets shared constantly. It is also one of the most misleading pieces of data in the entire debate. Here is what it actually means.",

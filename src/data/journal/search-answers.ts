@@ -789,7 +789,7 @@ export const searchAnswersPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "The formal dowry system, meaning a negotiated transfer of wealth from the bride's family to the groom's family as a precondition of marriage, is illegal in India under the Dowry Prohibition Act of 1961. Most diaspora families would tell you they do not practice dowry. Both of these statements can be true at the same time as a set of informal financial expectations existing around marriage that are not called dowry but function in similar ways.",
+        text: "Dowry, meaning property or valuables given or agreed to be given by either side of a marriage in connection with it, is illegal in India under the Dowry Prohibition Act of 1961. Most diaspora families would tell you they do not practice dowry. Both of these statements can be true at the same time as a set of informal financial expectations existing around marriage that are not called dowry but function in similar ways.",
       },
       {
         type: "p",

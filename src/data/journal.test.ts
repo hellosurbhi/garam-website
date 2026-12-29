@@ -277,8 +277,6 @@ describe("daily calendar from 2027", () => {
     }
   });
 
-  // WHY: a future dated post has no page until its day, so a link to it from
-  // an earlier post is a live 404.
   it("quotes no ticket prices", () => {
     for (const post of scheduled) {
       expect(visibleText(post), post.slug).not.toMatch(
@@ -325,6 +323,8 @@ describe("daily calendar from 2027", () => {
     }
   });
 
+  // WHY: a future dated post has no page until its day, so a link to it from
+  // an earlier post is a live 404.
   it("links only to articles that exist and are already live", () => {
     for (const post of scheduled) {
       const inBody = [

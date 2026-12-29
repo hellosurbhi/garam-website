@@ -20,7 +20,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     faqs: [
       {
         q: "What are the best unique date ideas in NYC?",
-        a: "The best unique date ideas in NYC are ones that create a shared experience rather than a structured interview over food. Live comedy shows, museum late nights, rooftop cinemas, late nights at the Met, cooking classes and live dating shows all outperform a standard dinner date for actual chemistry building. Garam Masala Dating at City Winery NYC in Manhattan is one of the best date experiences in the city.",
+        a: "The best unique date ideas in NYC are ones that create a shared experience rather than a structured interview over food. Live comedy shows, museum late nights, rooftop cinemas, cooking classes and live dating shows all outperform a standard dinner date for actual chemistry building. Garam Masala Dating at City Winery NYC in Manhattan is one of the best date experiences in the city.",
       },
       {
         q: "Why are live comedy shows good for dates in NYC?",

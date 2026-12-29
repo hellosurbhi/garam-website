@@ -402,7 +402,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If either partner is on an H-1B visa, a student visa or is navigating any immigration status, the relationship decision is also an immigration decision. Marriage changes visa options, creates sponsorship obligations and sets timelines that the government, not the couple, controls. This is not the romantic part of the conversation but skipping it is how people end up making life-defining choices under deadline pressure instead of genuine readiness.",
+        text: "If either partner is on an H-1B visa, a student visa or is navigating any immigration status, the relationship decision is also an immigration decision. Marriage on its own does not change anyone’s immigration status. It can open new visa options, create sponsorship obligations and start timelines that the government, not the couple, controls. This is not the romantic part of the conversation but skipping it is how people end up making life-defining choices under deadline pressure instead of genuine readiness.",
       },
       {
         type: "p",

@@ -552,7 +552,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Muzz has the largest Muslim dating user base globally, over 10 million users at last count, spanning a huge range of South Asian, Arab, Southeast Asian, and Western Muslim communities. For Pakistani and Bangladeshi singles in America, it's the primary app-native option that doesn't require explaining your values context to every match. The shared reference point, Islamic marriage intention, is built into the product.",
+        text: "Muzz is one of the largest Muslim dating apps, with members spanning a huge range of South Asian, Arab, Southeast Asian, and Western Muslim communities. For Pakistani and Bangladeshi singles in America, it's the primary app-native option that doesn't require explaining your values context to every match. The shared reference point, Islamic marriage intention, is built into the product.",
       },
       {
         type: "p",

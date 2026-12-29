@@ -411,7 +411,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble’s paid features include SuperSwipes and advanced filters. The SuperSwipe is less powerful than Hinge’s Rose in my experience. Fix your profile and your first message before you pay for anything.",
+        text: "Bumble’s paid features include SuperSwipes and advanced filters. Fix your profile and your first message before you pay for anything.",
       },
       {
         type: "h2",

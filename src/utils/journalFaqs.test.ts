@@ -5,12 +5,12 @@ import { resolveFaqs } from "./journalFaqs";
 describe("resolveFaqs", () => {
   const body = [
     { type: "h2" as const, text: "Is it free?" },
-    { type: "p" as const, text: "Yes." },
-    { type: "p" as const, text: "Always." },
+    { type: "p" as const, text: "Yes, <a href='/x'>it&apos;s free</a>." },
+    { type: "p" as const, text: "Get tickets now." },
     { type: "h2" as const, text: "Next" },
   ];
 
-  it("answers from the body and drops the repeat", () => {
+  it("answers with the first paragraph as plain text and drops the repeat", () => {
     const { extra, all } = resolveFaqs({
       body,
       faqs: [
@@ -19,7 +19,7 @@ describe("resolveFaqs", () => {
       ],
     });
     expect(extra).toEqual([{ q: "Is it safe?", a: "Mostly." }]);
-    expect(all[0]).toEqual({ q: "Is it free?", a: "Yes. Always." });
+    expect(all[0]).toEqual({ q: "Is it free?", a: "Yes, it's free." });
   });
 
   it("keeps a question whose heading has no paragraph under it", () => {

@@ -996,7 +996,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Americans who understand South Asian dating in NYC, the Bay Area or NJ sometimes assume they understand the Canadian version. They usually don’t. The scale difference alone changes everything. When South Asians are 5% of a city, the community dynamics look one way. When they’re 60% of a city, they look completely different.",
+        text: "Americans who understand South Asian dating in NYC, the Bay Area or NJ sometimes assume they understand the Canadian version. They usually don’t. The scale difference alone changes everything. When South Asians are 5% of a city, the community dynamics look one way. When they’re about 52 percent of a city, they look completely different.",
       },
       {
         type: "h2",

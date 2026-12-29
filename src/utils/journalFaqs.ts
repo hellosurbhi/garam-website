@@ -10,6 +10,15 @@ export interface ResolvedFaqs {
   all: JournalFaq[];
 }
 
+// WHY: body copy carries links and entities for HTML. The answer goes into
+// JSON-LD as plain text, so both have to go.
+function plainText(html: string): string {
+  return stripHtml(html)
+    .replace(/&apos;|&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&");
+}
+
 function normalize(text: string): string {
   return stripHtml(text)
     .toLowerCase()
@@ -26,12 +35,10 @@ function answerUnderHeading(
     (block) => block.type !== "p" && normalize(block.text) === wanted,
   );
   if (start === -1) return null;
-  const rest = body.slice(start + 1);
-  const end = rest.findIndex((block) => block.type !== "p");
-  const paragraphs = end === -1 ? rest : rest.slice(0, end);
-  return paragraphs.length
-    ? paragraphs.map((block) => block.text).join(" ")
-    : null;
+  // WHY: only the first paragraph. Joining the whole section pulled closing
+  // sales copy into the answer when the heading was the article's last one.
+  const first = body[start + 1];
+  return first?.type === "p" ? plainText(first.text) : null;
 }
 
 /**

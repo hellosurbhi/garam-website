@@ -46,6 +46,10 @@ import { appGuideExtendedPosts } from "./app-guide-extended";
 import { socialMediaDesiDatingPosts } from "./social-media-desi-dating";
 import { businessPagesPosts } from "./business-pages";
 import { celebrationsPosts } from "./celebrations";
+import { q1AppGuidesPosts } from "./q1-app-guides";
+import { q1CommunityAppsPosts } from "./q1-community-apps";
+import { q1MeetingInPersonPosts } from "./q1-meeting-in-person";
+import { q1FamilyCulturePosts } from "./q1-family-culture";
 
 /** One list per category file. */
 const categories: JournalPost[][] = [
@@ -84,6 +88,10 @@ const categories: JournalPost[][] = [
   socialMediaDesiDatingPosts,
   businessPagesPosts,
   celebrationsPosts,
+  q1AppGuidesPosts,
+  q1CommunityAppsPosts,
+  q1MeetingInPersonPosts,
+  q1FamilyCulturePosts,
 ];
 
 /** All journal posts combined */

@@ -100,6 +100,12 @@
 - Unused PostHog preconnects removed: analytics goes through /ingest.
 - Pull request screenshots sample a page type when the whole template changes, so the job finishes inside its time limit.
 
+## content(journal): daily articles for January 2027 (2026-12-29)
+
+- 31 new journal articles, one for every day from Jan 1 to Jan 31 2027. Existing articles ran out after Dec 31 2026. Each stays hidden until its date.
+- Topics follow Search Console demand: dating apps, meeting in person, parents and family, culture and movies.
+- New tests require one article per day in the range, no dash punctuation and no link to an article that is not live yet.
+
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
 
 - A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.

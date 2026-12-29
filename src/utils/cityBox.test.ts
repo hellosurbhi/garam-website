@@ -66,6 +66,21 @@ describe("resolveCityBox", () => {
     expect(box.opened?.heading).toBe("Can't make May 9?");
   });
 
+  it("speaks of several dates when sales open together or join a live show", () => {
+    const at = "2099-01-02T12:00:00Z";
+    const pair = [
+      show({ onSaleAt: at }),
+      show({ isoDate: "2027-05-09", onSaleAt: at }),
+    ];
+    const several = resolveCityBox("Boston", state([show({}), show({})]));
+    expect(resolveCityBox("Boston", state(pair)).opened?.heading).toBe(
+      several.heading,
+    );
+    const mixed = resolveCityBox("Boston", state([show({}), pair[1]]));
+    expect(mixed.heading).toBe("Can't make April 11?");
+    expect(mixed.opened?.heading).toBe(several.heading);
+  });
+
   it("says when tickets go on sale before they do", () => {
     const early = show({ onSaleAt: later });
     expect(getOnSaleEvents([early])).toEqual([]);

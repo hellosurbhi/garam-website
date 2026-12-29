@@ -14,6 +14,7 @@ import {
   sampleRoutes,
   selectRoutesToShoot,
   markupEditSignature,
+  markupEditShape,
   diffLines,
   buildEvidenceBlock,
   classifyStatus,
@@ -567,5 +568,30 @@ describe("the description says what the before image is", () => {
     expect(block).toContain("local builds");
     expect(block).toContain("up to 3 examples");
     expect(block).not.toContain("Open the live preview");
+  });
+});
+
+describe("template-wide layout edits", () => {
+  const page = (city) =>
+    `<div class="a"><h2 class="t">Tell me when ${city} has a date</h2></div>`;
+  const before = '<div class="a"><p class="old">Soon</p></div>';
+  const routes = Array.from({ length: 12 }, (_, i) => `/cities/c${i}`);
+  const select = (edited) =>
+    selectRoutesToShoot({
+      changes: new Map(edited.map((route) => [route, "html"])),
+      templateOf: () => "/cities/",
+      always: [],
+      signatures: new Map(
+        edited.map((r) => [r, markupEditSignature(before, page(r), r)]),
+      ),
+      shapes: new Map(edited.map((r) => [r, markupEditShape(before, page(r))])),
+    });
+
+  it("samples many pages that differ only in their words", () => {
+    expect(select(routes)).toHaveLength(3);
+  });
+
+  it("photographs each of a handful of differently worded pages", () => {
+    expect(select(routes.slice(0, 5))).toHaveLength(5);
   });
 });

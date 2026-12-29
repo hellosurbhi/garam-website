@@ -1,5 +1,9 @@
 # Changelog
 
+## fix(screenshots): finish on changes that reach hundreds of pages (2026-12-29)
+
+- The capture job hit its 30 minute limit because city pages that differ only by city name were each photographed. The same layout edit on 8 or more pages of one kind is now sampled: 79 pages for this change instead of 628.
+
 ## fix(leads): review findings on the new signup boxes (2026-12-29)
 
 - A city filled in from location on the tickets and article signup boxes no longer counts as demand for that city unless the visitor types it.

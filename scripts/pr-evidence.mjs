@@ -500,6 +500,28 @@ export function markupEditSignature(beforeHtml, afterHtml, route = "") {
   return createHash("sha1").update(edits.join("\n")).digest("hex");
 }
 
+/**
+ * The layout of a markup edit: which elements were added and removed, without
+ * their words or attribute values. WHY: a redesigned city page block names its
+ * city ("Tell me when Austin has a date", "?state=TX"), so hundreds of pages
+ * got hundreds of exact signatures, all were photographed and the capture job
+ * passed its 30 minute limit. Returns null past MAX_DIFF_LINES.
+ */
+export function markupEditShape(beforeHtml, afterHtml) {
+  const split = (html) => html.replace(/></g, ">\n<").split("\n");
+  const ops = diffLines(split(beforeHtml), split(afterHtml));
+  if (!ops) return null;
+  const shape = ops.map(({ sign, line }) => {
+    const tag = line.match(/^<\/?[a-z][a-z0-9-]*/i)?.[0] ?? "";
+    const classes = line.match(/^<[^>]*?\sclass="([^"]*)"/)?.[1] ?? "";
+    return `${sign}${tag}.${classes}`;
+  });
+  // WHY a set: a box inserted mid-article moves a different number of
+  // paragraphs on every article, which is still the same layout change.
+  const kinds = [...new Set(shape)].sort();
+  return createHash("sha1").update(kinds.join("\n")).digest("hex");
+}
+
 // WHY a cap: the diff runs on every page of a template. Past this many changed
 // lines the page differs wildly from its base and is photographed anyway, so
 // the exact script is not worth its memory.
@@ -630,8 +652,17 @@ export function selectRoutesToShoot({
   templateOf,
   always,
   signatures = new Map(),
+  shapes = new Map(),
 }) {
   const chosen = new Set(always);
+  const shapeKey = (route) => `${templateOf(route)}|${shapes.get(route)}`;
+  const shapeCounts = new Map();
+  for (const route of shapes.keys()) {
+    shapeCounts.set(
+      shapeKey(route),
+      (shapeCounts.get(shapeKey(route)) ?? 0) + 1,
+    );
+  }
   const assetOnlyByTemplate = new Map();
   for (const [route, kind] of changes) {
     if (kind === "same") continue;
@@ -640,7 +671,15 @@ export function selectRoutesToShoot({
       // WHY grouped by which files changed: pages that differ by the same
       // stylesheet look alike, so a sample covers them. Pages that differ by
       // different files (four event images replaced) each need their own photo.
-      const group = `${prefix}|${kind}|${signatures.get(route) ?? ""}`;
+      // WHY the threshold: the same layout edit on a template's worth of pages
+      // is one template change. Fewer than that are compared word for word, so
+      // a handful of separate content edits is still photographed in full.
+      const edit =
+        shapes.has(route) &&
+        shapeCounts.get(shapeKey(route)) >= TEMPLATE_MIN_PAGES
+          ? `shape:${shapes.get(route)}`
+          : (signatures.get(route) ?? "");
+      const group = `${prefix}|${kind}|${edit}`;
       assetOnlyByTemplate.set(group, [
         ...(assetOnlyByTemplate.get(group) ?? []),
         route,
@@ -761,6 +800,7 @@ async function fingerprintRoute(dir, route) {
 async function changedRoutes({ beforeDir, afterDir, routes, templateOf }) {
   const changes = new Map();
   const signatures = new Map();
+  const shapes = new Map();
   for (const route of routes) {
     const before = await fingerprintRoute(beforeDir, route);
     const after = await fingerprintRoute(afterDir, route);
@@ -771,6 +811,8 @@ async function changedRoutes({ beforeDir, afterDir, routes, templateOf }) {
         route,
         markupEditSignature(before.structure, after.structure, route),
       );
+      const shape = markupEditShape(before.structure, after.structure);
+      if (shape) shapes.set(route, shape);
     } else if (kind === "assets") {
       signatures.set(
         route,
@@ -783,6 +825,7 @@ async function changedRoutes({ beforeDir, afterDir, routes, templateOf }) {
     templateOf,
     always: ALWAYS_ROUTES,
     signatures,
+    shapes,
   });
 }
 

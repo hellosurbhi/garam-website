@@ -32,9 +32,10 @@ export const SOCIAL_DOMAINS = [
 ] as const;
 
 const META_EVENT_MAP: Record<string, string> = {
+  // WHY: every email signup also fires email_signup and sometimes
+  // waitlist_submit. Mapping those too would report one person as several Meta
+  // conversions, since the pixel calls carry no id to deduplicate on.
   lead_email_submitted: "Lead",
-  email_signup: "Lead",
-  waitlist_submit: "Lead",
   apply_submitted: "CompleteRegistration",
   checkout_opened: "InitiateCheckout",
   // Purchase is not in this map on purpose: it fires exclusively server-side

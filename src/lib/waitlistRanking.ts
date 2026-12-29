@@ -19,6 +19,8 @@ export interface CityWaitlistCount {
 export function isPrefilledCitySource(source: string): boolean {
   return (
     source === "popup" ||
+    source === "article_city" ||
+    source === "tickets_none_work" ||
     source === "spice-list" ||
     source.startsWith("spice-list-")
   );
@@ -102,7 +104,7 @@ export function rankWaitlistCities(
       typeof lead.sourceCitySlug === "string"
         ? lead.sourceCitySlug.trim().toLowerCase()
         : "";
-    // These legacy capture flows stored IP prefills as city without provenance.
+    // These capture flows can store an untouched IP prefill as the city.
     // Only their explicit market slug is reliable enough to rank.
     const rawCity =
       !isPrefilledCitySource(source) && typeof lead.city === "string"

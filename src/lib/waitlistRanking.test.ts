@@ -5,6 +5,7 @@ import {
   rankWaitlistCities,
   resolveWaitlistMarket,
   selectWaitlistCards,
+  isPrefilledCitySource,
 } from "./waitlistRanking";
 
 const today = "2026-11-11";
@@ -296,4 +297,13 @@ describe("resolveWaitlistMarket for shows abroad", () => {
     expect(resolveWaitlistMarket("", "Toronto, Canada")).toBe("toronto");
     expect(resolveWaitlistMarket("", "Vancouver, Canada")).toBe("vancouver");
   });
+});
+
+describe("location prefilled signup forms", () => {
+  it.each(["article_city", "tickets_none_work"])(
+    "does not count an untouched city from %s",
+    (source) => {
+      expect(isPrefilledCitySource(source)).toBe(true);
+    },
+  );
 });

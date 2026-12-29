@@ -86,18 +86,11 @@ describe("analyticsCapture", () => {
     );
   });
 
-  it("capture forwards waitlist_submit and email_signup to Meta as Lead", () => {
-    capture("waitlist_submit", { city: "NYC" });
-    expect(window.fbq).toHaveBeenCalledWith(
-      "track",
-      "Lead",
-      expect.any(Object),
-      undefined,
-    );
-
-    vi.mocked(window.fbq!).mockClear();
+  it("reports one Meta Lead for one email signup", () => {
+    capture("lead_email_submitted", { source: "spice-list" });
     capture("email_signup", { source: "spice-list" });
-    expect(window.fbq).toHaveBeenCalledWith(
+    capture("waitlist_submit", { city: "NYC" });
+    expect(window.fbq).toHaveBeenCalledExactlyOnceWith(
       "track",
       "Lead",
       expect.any(Object),

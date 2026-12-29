@@ -37,6 +37,10 @@ const GEO_COUNTRY_KEY = "gmd-geo-country";
 const GEO_TIMEZONE_KEY = "gmd-geo-timezone";
 const GEO_FETCHED_KEY = "gmd-geo-fetched";
 const GEO_CACHE_VERSION = "3";
+const GEO_FETCHED_AT_KEY = "gmd-geo-fetched-at";
+// The cache includes whether tickets are on sale nearby, which changes while a
+// tab stays open.
+const GEO_MAX_AGE_MS = 30 * 60 * 1000;
 const FBCLID_KEY = "gmd-fbclid";
 const GCLID_KEY = "gmd-gclid";
 
@@ -153,7 +157,10 @@ async function settleGeo(): Promise<void> {
 function bootstrapGeoData(): void {
   getCachedGeo();
   const cacheState = safeSessionStorage.getItem(GEO_FETCHED_KEY);
-  if (cacheState === GEO_CACHE_VERSION || cacheState === "failed") return;
+  if (cacheState === "failed") return;
+  const fetchedAt = Number(safeSessionStorage.getItem(GEO_FETCHED_AT_KEY));
+  const isStale = fetchedAt > 0 && Date.now() - fetchedAt > GEO_MAX_AGE_MS;
+  if (cacheState === GEO_CACHE_VERSION && !isStale) return;
   if (geoFetchPromise) return; // already in-flight on this page
 
   // Discard incomplete records so a partial response cannot mix two locations.
@@ -167,6 +174,7 @@ function bootstrapGeoData(): void {
   ]) {
     safeSessionStorage.removeItem(key);
   }
+  safeSessionStorage.removeItem(GEO_FETCHED_KEY);
   geoFetchPromise = fetch("/api/geo", { cache: "no-store" })
     .then(readGeoResponse)
     .then((geo) => {
@@ -189,6 +197,7 @@ function bootstrapGeoData(): void {
             );
         }
         // lat/lon intentionally omitted (clear-text storage of precise location — CodeQL)
+        safeSessionStorage.setItem(GEO_FETCHED_AT_KEY, String(Date.now()));
       }
       safeSessionStorage.setItem(
         GEO_FETCHED_KEY,

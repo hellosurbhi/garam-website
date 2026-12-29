@@ -808,3 +808,38 @@ describe("getVisitor", () => {
     });
   });
 });
+
+describe("geo cache age", () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    sessionStorage.setItem("gmd-geo-fetched", "3");
+  });
+
+  afterEach(() => {
+    sessionStorage.clear();
+    vi.unstubAllGlobals();
+  });
+
+  const stubFetch = () => {
+    const fetchMock = vi.fn().mockRejectedValue(new Error("offline"));
+    vi.stubGlobal("fetch", fetchMock);
+    return fetchMock;
+  };
+
+  it("keeps a recent visitor classification", async () => {
+    sessionStorage.setItem("gmd-geo-fetched-at", String(Date.now()));
+    const fetchMock = stubFetch();
+    await buildLeadAttribution({ source: "test" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("asks again once the classification is over 30 minutes old", async () => {
+    sessionStorage.setItem(
+      "gmd-geo-fetched-at",
+      String(Date.now() - 31 * 60 * 1000),
+    );
+    const fetchMock = stubFetch();
+    await buildLeadAttribution({ source: "test" });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+});

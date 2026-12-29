@@ -1,5 +1,11 @@
 # Changelog
 
+## fix(leads): review findings on the new signup boxes (2026-12-29)
+
+- A city filled in from location on the tickets and article signup boxes no longer counts as demand for that city unless the visitor types it.
+- One email signup now reports one Meta Lead instead of two or three.
+- The nearby show lookup refreshes after 30 minutes so it does not go stale in an open tab.
+
 ## fix(cities): remove past show details from the Boston page (2026-12-29)
 
 - The body text and FAQs no longer name the August 13 show or Elephant and Castle. Dates and venues come from the show listing on the page.

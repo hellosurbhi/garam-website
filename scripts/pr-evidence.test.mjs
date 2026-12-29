@@ -30,6 +30,8 @@ import {
   assertLocalUrl,
   classifyStatus,
   cropRegion,
+  growCrop,
+  STYLE_PROPERTIES,
 } from "./pr-evidence/capture.mjs";
 import {
   BLOCK_END,
@@ -155,7 +157,7 @@ describe("one entry per change, not per page", () => {
       ),
     );
     expect(first).toMatchObject({ added: "", removed: "" });
-    expect(first.note).toBe("order changed");
+    expect(first.note).toBe("order changed around Boston");
   });
 
   it("reports an inserted section once without moving the ones after it", () => {
@@ -237,7 +239,7 @@ describe("style changes are not hidden by text changes", () => {
         "/about-us",
         ...Array.from({ length: 20 }, (_, i) => `/cities/c${i}`),
         "/tickets",
-      ].map((r) => [r, { shape: "css" }]),
+      ].map((r) => [r, { shape: "css", causes: [] }]),
     );
     const chosen = selectStylePages(changed, cityTemplate);
     expect(chosen[0]).toBe("/tickets");
@@ -662,7 +664,7 @@ describe("differences a reviewer found being lost", () => {
   it("drops no one-off page when the style list is capped", () => {
     const changed = new Map(
       [...Array.from({ length: 80 }, (_, i) => `/cities/c${i}`), "/waiver"].map(
-        (r) => [r, { shape: r }],
+        (r) => [r, { shape: r, causes: [] }],
       ),
     );
     expect(selectStylePages(changed, cityTemplate)[0]).toBe("/waiver");
@@ -802,6 +804,113 @@ describe("third review round", () => {
       .filter((c) => c.name !== "data-position")
       .map((c) => [c.type, c.after]);
     expect(painted).toEqual([["added", "New"]]);
+  });
+
+  it("samples pages that swapped different files separately", () => {
+    const changed = new Map(
+      ["a", "b", "c", "d"].map((city) => [
+        `/cities/${city}`,
+        { shape: "same", causes: [`/images/${city}.webp`] },
+      ]),
+    );
+    expect(selectStylePages(changed, () => "/cities")).toHaveLength(4);
+  });
+
+  it.each([
+    ['<p style="color:red">Hi</p>', '<p style="color:blue">Hi</p>'],
+    [
+      '<link rel="stylesheet" href="/x.css" media="print">',
+      '<link rel="stylesheet" href="/x.css">',
+    ],
+  ])("runs the style check when %s changes", async (was, now) => {
+    const site = async (part) => {
+      const dir = await mkdtemp(path.join(tmpdir(), "pr-evidence-"));
+      scratch.push(dir);
+      await writeFile(
+        path.join(dir, "index.html"),
+        `<html><body><main><section><h2>T</h2>${part}</section></main></body></html>`,
+      );
+      return dir;
+    };
+    const found = await compareBuilds(await site(was), await site(now));
+    expect([...found.styleChanged.keys()]).toEqual(["/"]);
+  });
+
+  it("keeps an inline colour edit made beside an added link", () => {
+    const page = (color, extra = "") =>
+      section(`<h2 style="color:${color}">T</h2><p>a</p>${extra}`);
+    const changes = diff(page("red"), page("blue", "<a>New</a>"));
+    expect(changes.map((c) => c.name)).toContain("style");
+  });
+
+  it("pairs photos that share a description by their picture", () => {
+    const photos = (...names) =>
+      section(
+        `<h2>P</h2><div>${names.map((n) => `<figure><img src="/${n}.webp" alt="Show photo"></figure>`).join("")}</div>`,
+      );
+    const changes = diff(photos("a", "b", "c"), photos("new", "a", "b", "c"));
+    expect(changes.map((c) => c.type)).toEqual(["added"]);
+  });
+
+  it("checks the rendered page when hidden markup changes", async () => {
+    const site = async (date) => {
+      const dir = await mkdtemp(path.join(tmpdir(), "pr-evidence-"));
+      scratch.push(dir);
+      await writeFile(
+        path.join(dir, "index.html"),
+        `<html><body><main><section><h2>T</h2><a hidden>${date}</a></section></main></body></html>`,
+      );
+      return dir;
+    };
+    const found = await compareBuilds(
+      await site("Jan 16"),
+      await site("Feb 9"),
+    );
+    expect([...found.styleChanged.keys()]).toEqual(["/"]);
+    expect(found.hidden).toBe(0);
+  });
+
+  it("finds a restyled child under an element with a listed edit", () => {
+    const rect = { height: 10 };
+    const child = (style) => ({
+      tag: "H3",
+      text: "t",
+      style,
+      rect,
+      children: [],
+    });
+    const card = (style) => ({
+      tag: "LI",
+      text: "t",
+      style: "same",
+      rect,
+      children: [child(style)],
+    });
+    const [old, now] = [card("red"), card("blue")];
+    expect(restyledPart(old, now, new Set([now]))).toBe(now.children[0]);
+  });
+
+  it("compares spacing between items", () => {
+    expect(STYLE_PROPERTIES).toEqual(
+      expect.arrayContaining(["row-gap", "column-gap", "object-position"]),
+    );
+  });
+
+  it.each(["My notes\n```\nunfinished", "```npm run x``` is the command"])(
+    "keeps one readable block after %j",
+    (body) => {
+      const block = "<!-- pr-evidence:start -->\nx\n<!-- pr-evidence:end -->";
+      const once = replaceEvidenceBlock(body, block);
+      expect(replaceEvidenceBlock(once, block)).toBe(once);
+      expect(once.split(block)).toHaveLength(2);
+    },
+  );
+
+  it("never grows a picture past its own section", () => {
+    const block = { x: 0, y: 1000, width: 375, height: 40 };
+    const crop = cropRegion(block, [], 10_000);
+    expect(crop).toEqual({ from: 984, to: 1056 });
+    expect(growCrop(crop, 200, block)).toEqual(crop);
   });
 
   it("leaves a fenced example of the markers alone", () => {

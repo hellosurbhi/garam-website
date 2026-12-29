@@ -67,12 +67,10 @@ async function findFile(urlPath) {
   const basePath = safePath(urlPath);
   const candidates = [];
 
-  if (path.extname(basePath)) {
-    candidates.push(basePath);
-  } else {
-    candidates.push(path.join(basePath, "index.html"));
-    candidates.push(`${basePath}.html`);
-  }
+  // A page slug may contain a dot, so a missing file still tries the page forms.
+  if (path.extname(basePath)) candidates.push(basePath);
+  candidates.push(path.join(basePath, "index.html"));
+  candidates.push(`${basePath}.html`);
 
   for (const candidate of candidates) {
     try {

@@ -188,7 +188,6 @@ jobs:
           # wrote is only trusted when it matches what GitHub says.
           expected=$(gh api "repos/$REPO/compare/$BASE_BRANCH_SHA...$SHA" --jq .merge_base_commit.sha)
           [ "$base" = "$expected" ] || { echo "Base commit in capture output does not match GitHub" >&2; exit 1; }
-          echo "BASE_SHA=$base" >> "$GITHUB_ENV"
           # WHY before anything is pushed: only the pictures named by a report
           # that passes the count and size limits are ever copied.
           node scripts/pr-evidence.mjs validate > "$RUNNER_TEMP/images.txt"

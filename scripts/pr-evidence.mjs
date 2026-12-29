@@ -14,6 +14,7 @@ import {
   groupChanges,
   isPainted,
   overlayWords,
+  hiddenMarkup,
   pageChanges,
   pageFrame,
 } from "./pr-evidence/changes.mjs";
@@ -24,6 +25,7 @@ import {
   compareBlocks,
   compose,
   cropRegion,
+  growCrop,
   findBlock,
   MAX_HEIGHT,
   nodeAt,
@@ -277,9 +279,18 @@ async function fingerprintRoute(dir, route) {
   return null;
 }
 
-/** Inline <style> text: a style change there is in the page, not in an asset. */
-const inlineStyles = (html) =>
-  (html.match(/<style\b[\s\S]*?<\/style>/gi) ?? []).join("");
+/**
+ * What in a page's own HTML can restyle it: <style> blocks, style attributes,
+ * stylesheet links (media, disabled) and the viewport. None of these is a change
+ * to an asset file, and file hashes are dropped so a rebuild alone is not one.
+ */
+const PAGE_STYLING =
+  /<style\b[\s\S]*?<\/style>|\sstyle=(?:"[^"]*"|'[^']*')|<link\b[^>]*\brel=["']?stylesheet[^>]*>|<meta\b[^>]*\bname=["']?viewport[^>]*>/gi;
+
+const pageStyling = (html) =>
+  (html.match(PAGE_STYLING) ?? [])
+    .join("")
+    .replace(ASSET_REFERENCE, (ref) => ref.replace(HASHED_ASSET, "$1.$2"));
 
 /**
  * Which pages need the pixel pass because a stylesheet, script, font or image
@@ -290,13 +301,15 @@ const inlineStyles = (html) =>
 export function selectStylePages(styleChanged, templateOf) {
   const single = [];
   const groups = new Map();
-  for (const [route, { shape }] of styleChanged) {
+  for (const [route, { shape, causes }] of styleChanged) {
     const folder = templateOf(route);
     if (!folder) {
       single.push(route);
       continue;
     }
-    const key = `${folder}|${shape}`;
+    // WHY the causes too: four pages that each swapped their own image are four
+    // different changes, not samples of one.
+    const key = `${folder}|${shape}|${[...causes].sort().join()}`;
     groups.set(key, [...(groups.get(key) ?? []), route]);
   }
   const first = (route) => (ALWAYS_FIRST.includes(route) ? 0 : 1);
@@ -360,8 +373,8 @@ export async function compareBuilds(beforeDir, afterDir) {
     if (kind === "removed") removed.push(route);
     if (kind !== "html" && kind !== "assets") continue;
     const causes = changedAssetNames(before.fingerprint, after.fingerprint);
-    if (inlineStyles(before.html) !== inlineStyles(after.html)) {
-      causes.push("inline style");
+    if (pageStyling(before.html) !== pageStyling(after.html)) {
+      causes.push("page styling");
     }
     let blocks = [];
     if (kind === "html") {
@@ -369,6 +382,7 @@ export async function compareBuilds(beforeDir, afterDir) {
         parse(normalizeWhitespace(side.html)),
       );
       blocks = pageChanges(x, y);
+      if (hiddenMarkup(x) !== hiddenMarkup(y)) causes.push("hidden content");
       if (pageFrame(x) !== pageFrame(y)) causes.push("page wrapper or script");
       const [old, now] = [overlayWords(x), overlayWords(y)];
       for (const words of [
@@ -463,8 +477,9 @@ const sameSize = (a, b) =>
  * pixels everywhere.
  */
 export function restyledPart(old, now, listed = new Set()) {
-  if (listed.has(now)) return null;
-  if (old.style !== now.style && now.rect.height > 0) return now;
+  if (!listed.has(now) && old.style !== now.style && now.rect.height > 0) {
+    return now;
+  }
   for (const match of alignLists(
     old.children,
     now.children,
@@ -515,7 +530,10 @@ async function restyledBlocks(canvas, before, after, markup) {
     ) {
       const listed = new Set(
         known.changes
-          .filter((c) => c.type === "attribute")
+          .filter(
+            (c) =>
+              c.type === "added" || (c.type === "attribute" && isPainted(c)),
+          )
           .map((c) => nodeAt(block, c.b)),
       );
       const part = restyledPart(old, block, listed);
@@ -528,7 +546,16 @@ async function restyledBlocks(canvas, before, after, markup) {
     // over the first section, so its change would be reported twice.
     const ignore = [
       ...news.filter((b) => b.fixed && b !== block).map((b) => b.rect),
-      ...(known?.changes ?? []).map((c) => rectAt(block, c.b)),
+      ...(known?.changes ?? []).flatMap((c) => {
+        const was = rectAt(old, c.a);
+        // Shorter new words leave the old ones outside the new rectangle.
+        const moved = {
+          ...was,
+          x: was.x - old.rect.x + block.rect.x,
+          y: was.y - old.rect.y + block.rect.y,
+        };
+        return [rectAt(block, c.b), moved];
+      }),
     ];
     pairs.push({
       block,
@@ -595,7 +622,10 @@ async function pictureChange(canvas, entry, before, after) {
       Math.max(...list.map((l) => l.rect.y + l.rect.height)),
     ];
     const [top, bottom] = shown.length > 0 ? extent(shown) : [Infinity, 0];
-    const whole = shown.filter((l) => l.whole);
+    // WHY this side's own first: a card moved far down the list appears as
+    // added near the top and removed far below, and BEFORE must show the latter.
+    const own = shown.filter((l) => l.whole && l.outline);
+    const whole = own.length > 0 ? own : shown.filter((l) => l.whole);
     const focus = bottom - top > MAX_HEIGHT && whole.length > 0 ? whole : shown;
     const rects = focus.map((l) => l.rect);
     if (rects.length === 0 && row !== null) {
@@ -606,6 +636,7 @@ async function pictureChange(canvas, entry, before, after) {
       label,
       outlines: shown.filter((l) => l.outline).map((l) => l.rect),
       ...crop(rects),
+      block: found.rect,
       top,
       bottom,
     };
@@ -617,7 +648,8 @@ async function pictureChange(canvas, entry, before, after) {
   // WHY one height: a short side next to a tall one reads as missing content.
   const height = Math.max(...sides.map((s) => s.to - s.from));
   for (const s of sides) {
-    if (s.png) s.to = s.from + height;
+    if (!s.png) continue;
+    Object.assign(s, growCrop(s, height, s.block));
   }
   return sides;
 }
@@ -657,19 +689,31 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
     // Style pass: a stylesheet can change blocks whose markup did not.
     const sightings = [];
     for (const viewport of VIEWPORTS) {
+      const results = new Map();
+      // WHY not cached: full-page pictures of every checked page would fill the
+      // runner's memory. Only pages with a sighting are kept.
       await pool(stylePages, async (route) => {
-        await shot("before", viewport, route);
-        await shot("after", viewport, route);
-      });
-      for (const route of stylePages) {
-        const before = await shot("before", viewport, route);
-        const after = await shot("after", viewport, route);
-        for (const { block, old, row } of await restyledBlocks(
+        const [before, after] = [
+          await capture(browser, viewport, urls.before, route),
+          await capture(browser, viewport, urls.after, route),
+        ];
+        const restyled = await restyledBlocks(
           canvas,
           before,
           after,
           found.pages.get(route) ?? [],
-        )) {
+        );
+        if (restyled.length > 0) {
+          results.set(route, { before, after, restyled });
+        }
+      });
+      for (const route of stylePages) {
+        if (!results.has(route)) continue;
+        const { before, after, restyled } = results.get(route);
+        for (const [side, data] of Object.entries({ before, after })) {
+          shots.set(`${side} ${viewport.name} ${route}`, Promise.resolve(data));
+        }
+        for (const { block, old, row } of restyled) {
           const target = block ?? old;
           sightings.push({
             key: `${target.key}#${target.ordinal}`,

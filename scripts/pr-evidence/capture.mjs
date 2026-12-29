@@ -50,10 +50,10 @@ export async function capture(browser, viewport, url, route) {
   }
 }
 
-// Properties that paint. Sizes and side margins follow the content, so they
-// are left out.
-const STYLE_PROPERTIES =
-  "color background-color background-image font-family font-size font-weight font-style line-height letter-spacing text-transform text-decoration text-align border-top border-right border-bottom border-left border-radius box-shadow opacity visibility display padding margin-top margin-bottom transform filter".split(
+// Properties that paint. Computed sizes and side margins follow the content, so
+// only the declared limits are compared.
+export const STYLE_PROPERTIES =
+  "color background-color background-image font-family font-size font-weight font-style line-height letter-spacing text-transform text-decoration text-align border-top border-right border-bottom border-left border-radius box-shadow opacity visibility display padding margin-top margin-bottom transform filter object-fit object-position row-gap column-gap flex-direction flex-wrap justify-content align-items position max-width min-height aspect-ratio".split(
     " ",
   );
 
@@ -313,6 +313,21 @@ const PAD = 60;
 const EDGE = 16;
 
 /**
+ * Make a crop `height` tall without leaving its block: downward first, then
+ * upward. WHY bounded: growing past the block showed an unchanged footer.
+ */
+export function growCrop(crop, height, block, pageHeight = Infinity) {
+  const top = block.y - EDGE;
+  const bottom = block.y + block.height + EDGE;
+  const to = Math.min(bottom, Math.max(crop.to, crop.from + height));
+  const from = Math.max(top, Math.min(crop.from, to - height));
+  return {
+    from: Math.max(0, Math.round(from)),
+    to: Math.min(pageHeight, Math.round(to)),
+  };
+}
+
+/**
  * The slice of the page to show for one side: around the changed elements,
  * never taller than MAX_HEIGHT, never far outside the block.
  */
@@ -329,9 +344,7 @@ export function cropRegion(blockRect, changeRects, pageHeight) {
     );
   }
   to = Math.min(to, from + MAX_HEIGHT);
-  to = Math.max(to, from + MIN_HEIGHT);
-  from = Math.max(0, Math.round(from));
-  return { from, to: Math.min(pageHeight, Math.round(to)) };
+  return growCrop({ from, to }, MIN_HEIGHT, blockRect, pageHeight);
 }
 
 /**

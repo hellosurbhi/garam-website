@@ -227,15 +227,17 @@ export function buildEvidenceBlock({
  */
 function ownBlock(text) {
   let fence = null;
+  let opened = null;
   let start = null;
   let found = null;
   let offset = 0;
   for (const line of text.split("\n")) {
     const bare = line.trimEnd();
-    const mark = bare.match(/^ {0,3}(`{3,}|~{3,})/)?.[1];
+    // A backtick run followed by another backtick is inline code, not a fence.
+    const mark = bare.match(/^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/)?.[1];
     if (fence) {
       if (mark?.startsWith(fence) && bare.trim() === mark) fence = null;
-    } else if (mark) fence = mark;
+    } else if (mark) [fence, opened] = [mark, offset];
     else if (bare === BLOCK_START) start = offset;
     else if (bare === BLOCK_END && start !== null) {
       found = { from: start, to: offset + bare.length };
@@ -243,15 +245,20 @@ function ownBlock(text) {
     }
     offset += line.length + 1;
   }
-  return found;
+  return { found, unclosed: fence ? opened : null };
 }
 
 /** Swap the evidence block in place, or append it. Everything outside the markers is left byte for byte. */
 export function replaceEvidenceBlock(body, block) {
   const text = body ?? "";
-  const found = ownBlock(text);
+  const { found, unclosed } = ownBlock(text);
   if (found) {
     return text.slice(0, found.from) + block + text.slice(found.to);
+  }
+  // WHY before an unclosed fence: after it the block would render as code and
+  // never be found again, so every run would add another.
+  if (unclosed !== null) {
+    return `${text.slice(0, unclosed)}${block}\n\n${text.slice(unclosed)}`;
   }
   return `${text.trimEnd()}\n\n${block}\n`;
 }

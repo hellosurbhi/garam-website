@@ -177,6 +177,15 @@ export const overlayWords = (doc) =>
   [...doc.querySelectorAll(OVERLAYS)].map(wordsOf).filter(Boolean);
 
 /**
+ * Markup that starts hidden. WHY compared apart from the blocks: scripts reveal
+ * some of it on load, so only the rendered page can say whether it shows.
+ */
+export const hiddenMarkup = (doc) =>
+  [...doc.querySelectorAll("[hidden]")]
+    .map((el) => el.outerHTML.replace(HASHED_NAME, "$1$2"))
+    .join("");
+
+/**
  * Differences that restyle a page without belonging to any block: attributes of
  * <html>, <body> and the wrappers that were opened, and inline scripts.
  */
@@ -314,7 +323,7 @@ function diffElement(before, after, path, a, b, memo, out) {
   const pairs = alignLists(
     left,
     right,
-    (el) => wordsOf(el) || signature(el, memo),
+    (el) => matchKey(el) || signature(el, memo),
     nameOf,
   );
   // WHY an anchor for the missing side: an added card has nothing to outline
@@ -356,6 +365,25 @@ function diffElement(before, after, path, a, b, memo, out) {
   return out;
 }
 
+/**
+ * What an element is matched on: its words and pictures. WHY the pictures too:
+ * photos often share one alt text, and words alone would pair them at random.
+ */
+function matchKey(el) {
+  const words = wordsOf(el);
+  if (!words) return "";
+  const media = [el, ...el.querySelectorAll("img, source, video")]
+    .flatMap((m) => [m.getAttribute("src"), m.getAttribute("srcset")])
+    .filter(Boolean)
+    .join(" ")
+    .replace(HASHED_NAME, "$1$2");
+  return `${words}\u0002${media}`;
+}
+
+/** A style attribute without the delays that stagger a list's entrance. */
+const staggerless = (style) =>
+  style.replace(/(animation|transition)-delay\s*:[^;]*;?/g, "").trim();
+
 /** The changed blocks of one page. */
 export function pageChanges(beforeDoc, afterDoc) {
   const memo = new WeakMap();
@@ -365,7 +393,7 @@ export function pageChanges(beforeDoc, afterDoc) {
     before,
     after,
     (block) =>
-      `${block.key}\u0001${wordsOf(block.element) || signature(block.element, memo)}`,
+      `${block.key}\u0001${matchKey(block.element) || signature(block.element, memo)}`,
     (block) => block.key,
   );
   const ref = (block) =>
@@ -375,13 +403,13 @@ export function pageChanges(beforeDoc, afterDoc) {
   const removedAt = new Map();
   for (const pair of pairs) {
     if (pair.after !== null) continue;
-    const words = wordsOf(before[pair.before].element);
+    const words = matchKey(before[pair.before].element);
     if (words) removedAt.set(words, pair);
   }
   const dropped = new Set();
   for (const pair of pairs) {
     if (pair.before !== null) continue;
-    const words = wordsOf(after[pair.after].element);
+    const words = matchKey(after[pair.after].element);
     const gone = removedAt.get(words);
     if (!gone) continue;
     removedAt.delete(words);
@@ -415,11 +443,13 @@ export function pageChanges(beforeDoc, afterDoc) {
         },
       ];
     }
-    // WHY dropped beside an addition or removal: cards carry their position in
-    // inline styles, so one new card would mark every card after it. A real
-    // restyle there is still found by comparing computed styles.
+    // WHY only delays, and only beside an addition or removal: a new card shifts
+    // every later card's entrance delay. Any other style edit is reported.
     if (changes.some((c) => c.type === "added" || c.type === "removed")) {
-      changes = changes.filter((c) => c.name !== "style");
+      changes = changes.filter(
+        (c) =>
+          c.name !== "style" || staggerless(c.before) !== staggerless(c.after),
+      );
     }
     if (changes.length === 0) continue;
     found.push({
@@ -497,6 +527,8 @@ function fromDifference(text, other) {
   return start > 0 ? `... ${text.slice(start)}` : text;
 }
 
+const shorten = (text) => (text.length > 80 ? `${text.slice(0, 77)}...` : text);
+
 export function describeWords(changes) {
   const added = [];
   const removed = [];
@@ -521,15 +553,16 @@ export function describeWords(changes) {
     after.length + before.length > 0 ? JSON.stringify([after, before]) : null;
   // The same words taken out and put back elsewhere is a move.
   if (plus.length === 0 && minus.length === 0 && after.length > 0) {
-    // WHY no item is named: the matcher cannot know which of two swapped.
     const reordered = changes.some((c) => c.type !== "text" && c.shape);
-    notes.unshift(reordered ? "order changed" : "spacing changed");
+    // "around", because of two swapped items the matcher cannot know which moved.
+    const named = after.length > 0 ? ` around ${after.join(", ")}` : "";
+    notes.unshift(reordered ? `order changed${named}` : "spacing changed");
   }
   const [x, y] = [plus.join(", "), minus.join(", ")];
   return {
-    added: fromDifference(x, y).slice(0, 80),
-    removed: fromDifference(y, x).slice(0, 80),
-    note: unique(notes).join(", ").slice(0, 80),
+    added: shorten(fromDifference(x, y)),
+    removed: shorten(fromDifference(y, x)),
+    note: shorten(unique(notes).join(", ")),
     fold,
   };
 }

@@ -15,6 +15,8 @@ export interface NearbyShow {
   city: string;
   date: string;
   vendor: string;
+  /** Set while sales are not open, so a cached answer can expire at that time. */
+  onSaleAt?: string;
 }
 
 export interface Visitor {

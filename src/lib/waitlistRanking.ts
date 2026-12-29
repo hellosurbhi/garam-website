@@ -18,6 +18,8 @@ export interface CityWaitlistCount {
 export function isPrefilledCitySource(source: string): boolean {
   return (
     source === "popup" ||
+    source === "article_city" ||
+    source === "tickets_none_work" ||
     source === "spice-list" ||
     source.startsWith("spice-list-")
   );

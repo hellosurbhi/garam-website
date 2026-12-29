@@ -3,7 +3,11 @@ import type { Visitor } from "@/lib/visitorMarket";
 import { isDisplayable } from "@/data/events";
 import { vendorFromUrl } from "@/lib/analyticsCapture";
 import { formatEventLocation } from "@/utils/eventCity";
-import { getUpcomingDated, hasPurchasableTickets } from "@/utils/eventFilters";
+import {
+  getUpcomingDated,
+  hasPurchasableTickets,
+  isAwaitingOnSale,
+} from "@/utils/eventFilters";
 
 /** States whose residents realistically travel to each other's shows. */
 const METRO_AREAS = [
@@ -40,7 +44,9 @@ export function classifyVisitor(
       isSameArea(region, event.stateAbbr),
   );
   const onSale = nearby.filter((event) => hasPurchasableTickets(event, now));
-  const candidates = onSale.length ? onSale : nearby;
+  const candidates = onSale.length
+    ? onSale
+    : nearby.filter((event) => !event.soldOut);
   const show =
     candidates.find(
       (event) => event.city.toLowerCase() === city?.toLowerCase(),
@@ -54,6 +60,7 @@ export function classifyVisitor(
         city: formatEventLocation(show),
         date: show.date,
         vendor: vendorFromUrl(show.url),
+        ...(isAwaitingOnSale(show, now) ? { onSaleAt: show.onSaleAt } : {}),
       },
     };
   }

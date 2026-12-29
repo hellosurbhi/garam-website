@@ -133,11 +133,23 @@ export async function getVisitor(): Promise<Visitor> {
     VISITOR_SITUATION_KEY,
   ) as VisitorSituation | null;
   if (!situation) return { situation: "unknown" };
+  const show = getCachedShow();
+  // A nearby-show block with no show would render an empty heading.
+  const needsShow =
+    situation === "on_sale_near" || situation === "announced_near";
+  if (needsShow && !show) return { situation: "unknown" };
+  return { situation, show };
+}
+
+function getCachedShow(): NearbyShow | undefined {
   const show = safeSessionStorage.getItem(VISITOR_SHOW_KEY);
-  return {
-    situation,
-    show: show ? (JSON.parse(show) as NearbyShow) : undefined,
-  };
+  return show ? (JSON.parse(show) as NearbyShow) : undefined;
+}
+
+/** True once sales have opened for a show cached as not yet on sale. */
+function hasSaleOpened(): boolean {
+  const onSaleAt = getCachedShow()?.onSaleAt;
+  return !!onSaleAt && Date.now() >= Date.parse(onSaleAt);
 }
 
 /** Wait for the in-flight geo fetch, capped so callers are never stuck. */
@@ -153,11 +165,13 @@ async function settleGeo(): Promise<void> {
 function bootstrapGeoData(): void {
   getCachedGeo();
   const cacheState = safeSessionStorage.getItem(GEO_FETCHED_KEY);
-  if (cacheState === GEO_CACHE_VERSION || cacheState === "failed") return;
+  if (cacheState === "failed") return;
+  if (cacheState === GEO_CACHE_VERSION && !hasSaleOpened()) return;
   if (geoFetchPromise) return; // already in-flight on this page
 
   // Discard incomplete records so a partial response cannot mix two locations.
   for (const key of [
+    GEO_FETCHED_KEY,
     GEO_CITY_KEY,
     GEO_REGION_KEY,
     GEO_COUNTRY_KEY,

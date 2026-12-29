@@ -38,6 +38,17 @@ describe("classifyVisitor", () => {
     expect(
       classifyVisitor({ region: "NY", country: "US" }, later).situation,
     ).toBe("announced_near");
+    expect(
+      classifyVisitor({ region: "NY", country: "US" }, later).show?.onSaleAt,
+    ).toBe("2098-01-01T00:00:00Z");
+  });
+
+  it("does not promise a sale for a sold-out show", () => {
+    expect(
+      classifyVisitor({ region: "NY", country: "US" }, [
+        show({ soldOut: true }),
+      ]).situation,
+    ).toBe("touring_country");
   });
 
   it("separates toured countries from the rest", () => {

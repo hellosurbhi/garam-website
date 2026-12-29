@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { events, type EventEntry } from "@/data/events";
 import { getPurchasableUpcoming, getUpcomingDated } from "@/utils/eventFilters";
-import { rankWaitlistCities, selectWaitlistCards } from "./waitlistRanking";
+import {
+  isPrefilledCitySource,
+  rankWaitlistCities,
+  selectWaitlistCards,
+} from "./waitlistRanking";
 
 const today = "2026-11-11";
 const now = new Date(`${today}T12:00:00Z`);
@@ -283,5 +287,14 @@ describe("prefilled city provenance", () => {
         lead("Chicago", "seven@real.test"),
       ]),
     ).toEqual([{ citySlug: "chicago", count: 2 }]);
+  });
+});
+
+describe("isPrefilledCitySource", () => {
+  it("covers every form that fills the city in from the visitor's location", () => {
+    for (const source of ["popup", "article_city", "tickets_none_work"]) {
+      expect(isPrefilledCitySource(source)).toBe(true);
+    }
+    expect(isPrefilledCitySource("city_no_date")).toBe(false);
   });
 });

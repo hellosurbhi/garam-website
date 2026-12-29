@@ -797,6 +797,8 @@ describe("bootstrapLeadAttribution — geo data", () => {
 });
 
 describe("getVisitor", () => {
+  beforeEach(() => sessionStorage.clear());
+
   it("returns the stored situation and show", async () => {
     sessionStorage.setItem("gmd-geo-fetched", "3");
     sessionStorage.setItem("gmd-visitor-situation", "on_sale_near");
@@ -806,5 +808,33 @@ describe("getVisitor", () => {
       situation: "on_sale_near",
       show,
     });
+  });
+
+  it("is unknown when a nearby show was not stored", async () => {
+    sessionStorage.setItem("gmd-geo-fetched", "3");
+    sessionStorage.setItem("gmd-visitor-situation", "announced_near");
+    await expect(getVisitor()).resolves.toEqual({ situation: "unknown" });
+  });
+
+  it("asks again once sales have opened", async () => {
+    sessionStorage.setItem("gmd-geo-fetched", "3");
+    sessionStorage.setItem("gmd-visitor-situation", "announced_near");
+    sessionStorage.setItem(
+      "gmd-visitor-show",
+      JSON.stringify({ slug: "new-york", onSaleAt: "2000-01-01T00:00:00Z" }),
+    );
+    const visitor = {
+      situation: "on_sale_near",
+      show: { slug: "new-york" },
+    };
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ visitor }), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(getVisitor()).resolves.toEqual(visitor);
+    expect(fetchMock).toHaveBeenCalledOnce();
+    vi.unstubAllGlobals();
   });
 });

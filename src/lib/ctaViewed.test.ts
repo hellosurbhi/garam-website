@@ -28,12 +28,20 @@ describe("wireCtaViewed", () => {
     wireCtaViewed();
     const target = document.querySelector("div")!;
 
-    const fire = (isIntersecting: boolean) =>
+    const fire = (isIntersecting: boolean, intersectionRatio = 0.5) =>
       notify(
-        [{ isIntersecting, target } as unknown as IntersectionObserverEntry],
+        [
+          {
+            isIntersecting,
+            intersectionRatio,
+            target,
+          } as unknown as IntersectionObserverEntry,
+        ],
         {} as IntersectionObserver,
       );
     fire(false);
+    fire(true, 0);
+    fire(true, 0.1);
     expect(capture).not.toHaveBeenCalled();
     fire(true);
 

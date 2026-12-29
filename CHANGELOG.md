@@ -1,5 +1,13 @@
 # Changelog
 
+## fix: review findings on signup and ticket blocks (2026-12-29)
+
+- The Notify Me button on a city ticket card now hides once tickets open.
+- Article and tickets page signups no longer count an autofilled city as demand.
+- A signup no longer shows an error when only analytics fails.
+- Article asks update when sales open, never render without a show and skip sold-out shows.
+- A block counts as viewed only when half of it is on screen.
+
 ## feat(cities): one ask per city page and better linking (2026-12-29)
 
 - A city with a confirmed date and no ticket link now shows the date and venue with "tickets are not on sale yet". Adding the link switches it to ticket buttons.

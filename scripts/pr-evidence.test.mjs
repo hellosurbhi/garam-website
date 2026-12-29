@@ -31,6 +31,7 @@ import {
   candidateSightings,
   paintArea,
   explainsResize,
+  followsItsContent,
   sizeNote,
   sizeNotes,
 } from "./pr-evidence.mjs";
@@ -46,6 +47,7 @@ import {
   splitsWhole,
 } from "./pr-evidence/changes.mjs";
 import {
+  firstDriftedRow,
   assertLocalUrl,
   classifyStatus,
   cropRegion,
@@ -2706,5 +2708,132 @@ describe("fifteenth review round", () => {
       await at(face("b.woff2") + face("a.woff2")),
     );
     expect(found.styleChanged.get("/").swapped).toContain("font:n");
+  });
+
+  it.each([
+    [
+      '<style>a{x:image-set(url("o.svg") 2x, "p.svg" 1x)}</style>',
+      '"/a/p.svg"',
+    ],
+    [
+      "<style>a{x:image-set(linear-gradient(rgb(0,0,0),rgb(1,1,1)) 2x, 'p.svg' 1x)}</style>",
+      "'/a/p.svg'",
+    ],
+    [`<style>@import "font's.css";</style>`, `"/a/font%27s.css"`],
+    ['<style>a::after{content:"url(";x:url(p.svg)}</style>', "url(/a/p.svg)"],
+  ])("finds the file named in %s", (html, expected) => {
+    expect(absoluteReferences(html, "/a/page")).toContain(expected);
+  });
+
+  it("leaves a type() and a plain string alone", () => {
+    const html =
+      '<style>a{content:"x.png";x:image-set(url(p.svg) type("a.png"))}</style>';
+    const out = absoluteReferences(html, "/a/page");
+    expect(out).toContain('content:"x.png"');
+    expect(out).toContain('type("a.png")');
+  });
+
+  it.each([
+    'import /* note */ "./child.js";',
+    'import x from // note\n "./child.js";',
+    'new URL(/* @vite-ignore */ "./child.js", import.meta.url)',
+  ])("follows a module named past a comment: %s", async (entry) => {
+    const at = (child) =>
+      site({
+        "index.html":
+          '<script type="module" src="/a.js"></script><main><p>a</p></main>',
+        "a.js": entry,
+        "child.js": child,
+      });
+    const found = await compareBuilds(await at("one"), await at("two"));
+    expect([...found.styleChanged.keys()]).toContain("/");
+  });
+
+  it("sees two imports of one family swap places", async () => {
+    const face = (file) => `@font-face{font-family:N;src:url(${file})}`;
+    const at = (main) =>
+      site({
+        "index.html":
+          '<link rel="stylesheet" href="/main.css"><main><p>a</p></main>',
+        "main.css": main,
+        "a.css": face("a.woff2"),
+        "b.css": face("b.woff2"),
+        "a.woff2": "a",
+        "b.woff2": "b",
+      });
+    const found = await compareBuilds(
+      await at('@import "a.css"; @import url("b.css");'),
+      await at('@import url("b.css"); @import "a.css";'),
+    );
+    expect(found.styleChanged.get("/").swapped).toContain("font:n");
+  });
+
+  it.each([
+    ['<svg><rect mask="url(m.svg#a)"/></svg>', "url(/a/m.svg#a)"],
+    ['<table background="bg.png"></table>', '"/a/bg.png"'],
+    ["<script>import(`./b.js`)</script>", "/a/b.js"],
+    ['<noscript><base href="/q/"></noscript x><img src="a.png">', '"/a/a.png"'],
+  ])("finds the address in %s", (html, expected) => {
+    expect(absoluteReferences(html, "/a/page")).toContain(expected);
+  });
+
+  it("gives a malformed page the same fingerprint on every run", () => {
+    const html = '<p>1 <b <noscript><base href="/x/"></noscript>';
+    expect(absoluteReferences(html, "/p")).toBe(absoluteReferences(html, "/p"));
+  });
+
+  it.each(["const s=`/images/pic.webp`;img.src=s", "import(`./images/b.js`)"])(
+    "follows a backtick name in a script: %s",
+    async (code) => {
+      const at = (bytes) =>
+        site({
+          "index.html":
+            '<script type="module" src="/a.js"></script><main><p>a</p></main>',
+          "a.js": code,
+          "images/pic.webp": bytes,
+          "images/b.js": bytes,
+        });
+      const found = await compareBuilds(await at("one"), await at("two"));
+      expect([...found.styleChanged.keys()]).toContain("/");
+    },
+  );
+
+  it("knows a backdrop grown by the words over it", () => {
+    const node = (height, text, x = 0) => ({
+      text,
+      children: [],
+      rect: { x, y: 0, width: 100, height },
+    });
+    const backdrop = { old: node(500, ""), block: node(573, "") };
+    const words = { old: node(500, "a"), block: node(573, "b") };
+    expect(followsItsContent(backdrop, [backdrop, words])).toBe(true);
+    const aside = { old: node(500, "a", 200), block: node(573, "b", 200) };
+    expect(followsItsContent(backdrop, [backdrop, aside])).toBe(false);
+    const still = { old: node(500, "a"), block: node(500, "a") };
+    expect(followsItsContent(backdrop, [backdrop, still])).toBe(false);
+  });
+});
+
+describe("an unchanged block that moved by a fraction of a pixel", () => {
+  const grey = (values) =>
+    Uint8ClampedArray.from(values.flatMap((v) => [v, v, v, 255]));
+  const size = { cell: 8, drift: 64 };
+  const image = (column) =>
+    grey(Array.from({ length: 256 }, (_, i) => (column(i % 16) ? 255 : 0)));
+  const row = (a, b) => firstDriftedRow(a, b, 16, 16, () => false, size);
+
+  it("ignores an edge resampled by half a pixel", () => {
+    const sharp = image((x) => x >= 4);
+    const soft = sharp.map((v, i) => (Math.floor(i / 4) % 16 === 4 ? 128 : v));
+    expect(row(sharp, soft)).toBe(null);
+  });
+
+  it("still finds a line or a picture that changed", () => {
+    expect(
+      row(
+        image(() => false),
+        image((x) => x === 3 || x === 4),
+      ),
+    ).toBe(0);
   });
 });

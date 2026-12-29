@@ -412,7 +412,7 @@ async function captureOnce(
         const type = source.headers()["content-type"] ?? "";
         if (
           request.resourceType() !== "document" ||
-          !type.includes("text/html")
+          !/text\/html|application\/xhtml/i.test(type)
         ) {
           return await route.fulfill({ response: source });
         }
@@ -702,9 +702,45 @@ export function differingPixels(left, rights, width, height, covered, size) {
  * pixels reported that unchanged section as changed. Real text and colour
  * changes fill a square; thin lines add up to hundreds.
  */
+// The side of one averaged square, and how far its colour may drift.
+const CELL = 8;
+const DRIFT = 64;
+
+/**
+ * The first row where two equally sized RGBA blocks differ in the average
+ * colour of a small square, or null. WHY averaged: a picture drawn a fraction
+ * of a pixel lower is resampled, so thousands of its edge pixels differ while
+ * each square keeps its colour. An unchanged footer was listed for its logo.
+ * Self-contained: it also runs inside the page.
+ */
+export function firstDriftedRow(left, right, width, height, covered, size) {
+  const { cell, drift } = size;
+  for (let top = 0; top < height; top += cell) {
+    for (let start = 0; start < width; start += cell) {
+      const sum = [0, 0, 0];
+      let count = 0;
+      for (let row = top; row < Math.min(height, top + cell); row += 1) {
+        for (let col = start; col < Math.min(width, start + cell); col += 1) {
+          if (covered(row, col)) continue;
+          const i = (row * width + col) * 4;
+          for (let k = 0; k < 3; k += 1) sum[k] += left[i + k] - right[i + k];
+          count += 1;
+        }
+      }
+      if (sum.reduce((all, n) => all + Math.abs(n), 0) > drift * count) {
+        return top;
+      }
+    }
+  }
+  return null;
+}
+
 export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
   await canvasPage.evaluate(
     `globalThis.differingPixels = ${differingPixels.toString()}`,
+  );
+  await canvasPage.evaluate(
+    `globalThis.firstDriftedRow = ${firstDriftedRow.toString()}`,
   );
   return canvasPage.evaluate(
     async ({ a, b, pairs, size }) => {
@@ -727,6 +763,7 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
         exact,
         explained,
         bordered,
+        identical,
       }) => {
         const width = Math.round(before.width);
         const heights = [before, after].map((r) => Math.round(r.height));
@@ -762,6 +799,16 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
               pageY < r.y + r.height,
           );
         };
+        if (identical && !aligned) {
+          return globalThis.firstDriftedRow(
+            at(x, before, 0),
+            at(y, after, 0),
+            width,
+            height,
+            covered,
+            size,
+          );
+        }
         const { differing, densest, widestRow, first } =
           globalThis.differingPixels(
             at(x, before, 0),
@@ -786,7 +833,7 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
       a: beforePng,
       b: afterPng,
       pairs,
-      size: { strip: STRIP, context: CONTEXT },
+      size: { strip: STRIP, context: CONTEXT, cell: CELL, drift: DRIFT },
     },
   );
 }

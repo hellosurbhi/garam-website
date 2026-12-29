@@ -159,6 +159,18 @@ const directText = (el) => {
   return out;
 };
 
+/** An element's own text with each inline child's words back in its place. */
+const quoted = (el, text) => {
+  const children = visibleChildren(el);
+  let next = 0;
+  return text.replaceAll(SLOT, () => {
+    const child = children[next++];
+    return INLINE.test(child?.tagName)
+      ? child.textContent.replace(/\s+/g, " ")
+      : " ";
+  });
+};
+
 function signature(el, memo) {
   if (!memo.has(el)) {
     memo.set(
@@ -362,8 +374,8 @@ function diffElement(before, after, path, a, b, memo, out) {
     out.push({
       type: "text",
       path,
-      before: oldText.replaceAll(SLOT, " "),
-      after: newText.replaceAll(SLOT, " "),
+      before: quoted(before, oldText),
+      after: quoted(after, newText),
       a,
       b,
     });

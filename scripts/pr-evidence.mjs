@@ -2,7 +2,7 @@
  * PR screenshots. `shoot` compares two local builds and writes one picture per
  * distinct change. `body` writes that report into the PR description.
  */
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
   mkdir,
@@ -29,6 +29,7 @@ import {
   splitsWhole,
   frameParts,
 } from "./pr-evidence/changes.mjs";
+import { cssReferences, rewriteCss } from "./pr-evidence/css.mjs";
 import {
   VIEWPORTS,
   assertLocalUrl,
@@ -77,11 +78,17 @@ const MAX_STYLE_PAGES = 60;
 // change apart. The lookbehind skips absolute URLs such as https://host/a.png.
 // The first form takes a whole quoted value, so "(" and "," may be in the name.
 const ASSET_REFERENCE =
-  /(?<=["']|&(?:quot|apos|#34|#39|#x27);)\/(?!\/)(?:(?!,[\s/]|&(?:quot|apos|#34|#39|#x27);)[^"'\t\n\r?#<>])*\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?=["'?#]|&(?:quot|apos|#34|#39|#x27);)|(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
+  /(?<=["'`]|&(?:quot|apos|#34|#39|#x27);)\/(?!\/)(?:(?!,[\s/]|&(?:quot|apos|#34|#39|#x27);)[^"'`\t\n\r?#<>])*\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?=["'`?#]|&(?:quot|apos|#34|#39|#x27);)|(?<=["'`(\s,=])\/(?:_astro\/[^"'`\s)?#,]+|[^"'`\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
 const SERVED_FILE =
   /\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)$/i;
 const REFERENCE_ATTRIBUTES = new Set(
-  "src srcset imagesrcset href xlink:href poster data".split(" "),
+  "src srcset imagesrcset href xlink:href poster data background".split(" "),
+);
+// SVG presentation attributes hold url() as a style does.
+const URL_ATTRIBUTES = new Set(
+  "style fill stroke filter mask clip-path marker-start marker-mid marker-end".split(
+    " ",
+  ),
 );
 // WHY quoted values are read to their quote: a name may hold ")".
 const CSS_URL =
@@ -95,29 +102,30 @@ const MARKUP = new RegExp(
   [
     `<!--(?:-?>|[\\s\\S]*?(?:--!?>|$))`,
     `<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>|$)`,
-    `<(script|style|textarea|title|xmp|iframe|noembed|noframes)(?![\\w-])${ATTRIBUTES}>[\\s\\S]*?(?:</\\1\\s*>|$)`,
-    `(<noscript(?![\\w-])${ATTRIBUTES}>[\\s\\S]*?(?:</noscript\\s*>|$))`,
+    `<(script|style|textarea|title|xmp|iframe|noembed|noframes)(?![\\w-])${ATTRIBUTES}>[\\s\\S]*?(?:</\\1(?![\\w-])[^<>]*>|$)`,
+    `(<noscript(?![\\w-])${ATTRIBUTES}>[\\s\\S]*?(?:</noscript(?![\\w-])[^<>]*>|$))`,
     `</?[a-z]${ATTRIBUTES}>`,
   ].join("|"),
   "gi",
 );
 // Only for resolving addresses, never requested.
 const LOCAL = "http://site.invalid";
-const CSS_IMPORT =
-  /(@import(?:\s|\/\*[\s\S]*?\*\/)*["'])((?:\\[\s\S]|[^"'\\])+)/gi;
-// image-set("a.png" 1x) names a file without url().
-const IMAGE_SET =
-  /(image-set\()((?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:"[^"]*"|'[^']*'|[^()"'])*\)|[^()"'])*)/gi;
-// A string there, unless it is the argument of type().
-const IMAGE_NAME =
-  /(type\(\s*)?(?<!url\(\s*)(["'])((?:\\[\s\S]|(?!\2)[^\\])*)\2/g;
+// A stylesheet a script writes out.
+const SCRIPT_IMPORT = /(@import\s*["'])((?:\\[\s\S]|[^"'\\])+)/g;
 // "a\20 b.svg" in a stylesheet names the file "a b.svg".
 const CSS_ESCAPE = /\\(?:([0-9a-f]{1,6})[ \t\n\f]?|\r?\n|([\s\S]))/gi;
+// Space and comments, as allowed between the parts of an import.
+const GAP = String.raw`(?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*`;
 // import "./a.js", export * from "./b.js" and import("./c.js").
-const RELATIVE_IMPORT = /(\b(?:import|from)\s*\(?\s*["'])(\.{1,2}\/[^"']+)/g;
+const RELATIVE_IMPORT = new RegExp(
+  String.raw`(\b(?:import|from)${GAP}(?:\(${GAP})?["'\x60])(\.{1,2}\/[^"'\x60]+)`,
+  "g",
+);
 // new URL("./art.svg", import.meta.url): a file named from the module's folder.
-const MODULE_URL =
-  /(\bnew\s+URL\(\s*(["'`]))((?:(?!\2)[^\\\n])+)(?=\2\s*,\s*import\.meta\.url\b)/g;
+const MODULE_URL = new RegExp(
+  String.raw`(\bnew\s+URL\(${GAP}(["'\x60]))((?:(?!\2)[^\\\n])+)(?=\2${GAP},${GAP}import\.meta\.url\b)`,
+  "g",
+);
 // Only a template string can hold a substitution; "$" elsewhere is the name.
 const isTemplate = (quote, value) => quote === "`" && value.includes("${");
 // Only under /_astro/ is a middle part a build hash; elsewhere it is the name.
@@ -161,7 +169,7 @@ export function absoluteReferences(html, route) {
   // WHY lifted out: jsdom parses as a browser with scripts off, which reads
   // a <base> inside <noscript>. The capture browser runs scripts and does not.
   const set = [];
-  const mark = `pr-noscript-${randomUUID()}`;
+  const mark = `pr-noscript-${createHash("sha1").update(html).digest("hex")}`;
   const readable = html.replace(MARKUP, (token, raw, noscript) =>
     noscript ? `<!--${mark}-${set.push(token) - 1}-->` : token,
   );
@@ -201,23 +209,12 @@ export function absoluteReferences(html, route) {
       ? written
       : found.replaceAll("\\", "\\\\").replaceAll(quote, `\\${quote}`);
   };
-  const imageSets = (css) =>
-    css.replace(
-      IMAGE_SET,
-      (_, lead, set) =>
-        lead +
-        set.replace(IMAGE_NAME, (all, type, quote, name) =>
-          type ? all : quote + inside(quote, name) + quote,
-        ),
-    );
   const styled = (css) =>
-    imageSets(css).replace(CSS_URL, (_, lead, dq, d, sq, s, bare) => {
-      if (dq) return `${lead}"${inside('"', d)}"`;
-      if (sq) return `${lead}'${inside("'", s)}'`;
-      const found = fromCss(bare);
+    rewriteCss(css, ({ value, quote }) => {
+      if (quote) return inside(quote, value);
+      const found = fromCss(value);
       // A bracket an escape protected needs quotes once the escape is gone.
-      const quoted = found !== bare && /[()]/.test(found);
-      return lead + (quoted ? `"${found}"` : found);
+      return found !== value && /[()]/.test(found) ? `"${found}"` : found;
     });
   // WHY split on a comma only after a size: "a.png 1x,b.png" is two files,
   // while a data: address may hold commas of its own.
@@ -235,17 +232,16 @@ export function absoluteReferences(html, route) {
       .join("");
   const code = (element) => {
     if (element.localName === "style") {
-      element.textContent = styled(element.textContent).replace(
-        CSS_IMPORT,
-        (_, lead, ref) => lead + fromCss(ref),
-      );
+      element.textContent = styled(element.textContent);
     }
     if (element.localName !== "script") return;
     // JSON and other data only look like code.
     const type = element.getAttribute("type") ?? "";
     if (type && !/^module$|(?:java|ecma|j|live)script/i.test(type)) return;
     element.textContent = element.textContent
-      .replace(RELATIVE_IMPORT, (_, lead, ref) => lead + resolve(ref))
+      .replace(RELATIVE_IMPORT, (all, lead, ref) =>
+        ref.includes("${") ? all : lead + resolve(ref),
+      )
       .replace(MODULE_URL, (all, lead, quote, ref) =>
         isTemplate(quote, ref) ? all : lead + resolve(ref),
       );
@@ -255,7 +251,7 @@ export function absoluteReferences(html, route) {
       if (element.localName === "base") continue;
       for (const attribute of element.attributes) {
         const { name, value } = attribute;
-        if (name === "style") attribute.value = styled(value);
+        if (URL_ATTRIBUTES.has(name)) attribute.value = styled(value);
         else if (REFERENCE_ATTRIBUTES.has(name)) {
           attribute.value = /srcset$/.test(name)
             ? srcset(value)
@@ -433,12 +429,12 @@ function fontFamilies(css, from, files) {
     let local = false;
     // WHY the whole face: which source comes first, and which weight or range
     // it serves, decide what is drawn as much as the files' bytes do.
-    const record = face.replace(CSS_URL, (all, lead, dq, d, sq, s, bare) => {
-      const target = resolveReference(from, cssUnescape(d ?? s ?? bare));
+    const record = rewriteCss(face, ({ value }) => {
+      const target = resolveReference(from, cssUnescape(value));
       const hash = target && files.get(plainPath(target));
-      if (!hash) return all;
+      if (!hash) return value;
       local = true;
-      return `url(${hash}`;
+      return hash;
     });
     if (!local) continue;
     const digest = createHash("sha1")
@@ -473,26 +469,24 @@ async function readAssetDeep(dir, ref, files, seen = new Set()) {
   if (!/\.(?:css|m?js)$/.test(ref)) return content;
   const text = content.toString("utf8");
   const found = new Set();
-  // WHY lower case only in a script: new URL(a, b) is not a stylesheet url().
-  const urls = ref.endsWith(".css") ? CSS_URL : new RegExp(CSS_URL.source, "g");
-  for (const m of text.matchAll(urls)) {
-    found.add(cssUnescape(m[3] ?? m[5] ?? m[6]));
+  if (ref.endsWith(".css")) {
+    // WHY in source order: of two imported font faces the later one wins.
+    for (const { value } of cssReferences(text)) found.add(cssUnescape(value));
+  } else {
+    // WHY lower case only: new URL(a, b) in a script is not a url().
+    for (const m of text.matchAll(new RegExp(CSS_URL.source, "g"))) {
+      found.add(cssUnescape(m[3] ?? m[5] ?? m[6]));
+    }
+    for (const m of text.matchAll(SCRIPT_IMPORT)) {
+      found.add(cssUnescape(m[2]));
+    }
   }
-  for (const m of text.matchAll(CSS_IMPORT)) found.add(cssUnescape(m[2]));
   for (const m of text.matchAll(ASSET_REFERENCE)) found.add(m[0]);
-  // import "./a.js", export * from "./b.js" and import("./c.js").
-  for (const m of text.matchAll(
-    /\b(?:import|from)\s*\(?\s*["'](\.{1,2}\/[^"']+)["']/g,
-  )) {
-    found.add(m[1]);
+  for (const [, , specifier] of text.matchAll(RELATIVE_IMPORT)) {
+    if (!specifier.includes("${")) found.add(specifier);
   }
   for (const [, , quote, ref] of text.matchAll(MODULE_URL)) {
     if (!isTemplate(quote, ref)) found.add(ref);
-  }
-  for (const [, , set] of text.matchAll(IMAGE_SET)) {
-    for (const [, type, , name] of set.matchAll(IMAGE_NAME)) {
-      if (!type) found.add(cssUnescape(name));
-    }
   }
   const parts = [content];
   for (const reference of found) {
@@ -974,6 +968,33 @@ export const sameTree = (a, b) =>
       samePlace(child, a, b.children[i], b) && sameTree(child, b.children[i]),
   );
 
+const wordless = (node) => !node.text && node.children.every(wordless);
+const overlaps = (a, b) =>
+  a.x < b.x + b.width &&
+  b.x < a.x + a.width &&
+  a.y < b.y + b.height &&
+  b.y < a.y + a.height;
+
+/**
+ * True for a block without words that grew exactly as much as a block with
+ * words lying over it. WHY: a background picture stretched behind a section
+ * grew when the words rewrapped, and one wording edit was reported twice.
+ */
+export function followsItsContent(pair, matched) {
+  const growth = ({ old, block }) => block.rect.height - old.rect.height;
+  const own = growth(pair);
+  return (
+    Math.abs(own) >= 1 &&
+    wordless(pair.block) &&
+    matched.some(
+      (other) =>
+        !wordless(other.block) &&
+        overlaps(other.block.rect, pair.block.rect) &&
+        Math.abs(growth(other) - own) <= 2,
+    )
+  );
+}
+
 /**
  * The first element inside a block that is styled differently, on both sides, or
  * null. WHY a listed element is skipped with everything inside it: its picture
@@ -1297,6 +1318,7 @@ async function restyledBlocks(
   const pairs = [];
   const single = [];
   const restyleOnly = [];
+  const matched = [];
   for (const match of alignLists(olds, news, exact, identity)) {
     const old = match.before === null ? null : olds[match.before];
     const block = match.after === null ? null : news[match.after];
@@ -1310,6 +1332,7 @@ async function restyledBlocks(
       if (!known) single.push({ block, old, row: 0 });
       continue;
     }
+    matched.push({ old, block });
     const painted = (c) =>
       c.type === "added" || (c.type === "attribute" && isPainted(c));
     // WHY by styles: an added element shifts its neighbours and a listed edit
@@ -1362,7 +1385,12 @@ async function restyledBlocks(
       old,
       known,
       listed: listedNodes(block, known, painted),
-      rects: { before: old.rect, after: block.rect, ignore },
+      rects: {
+        before: old.rect,
+        after: block.rect,
+        ignore,
+        identical: !known && sameTree(old, block),
+      },
     });
   }
   const rows = await compareBlocks(
@@ -1384,6 +1412,9 @@ async function restyledBlocks(
       worded,
       swapped,
     );
+    if (!pair.known && parts.length === 0 && followsItsContent(pair, matched)) {
+      return;
+    }
     const row = rows[i] ?? (moved ? 0 : null);
     if (row !== null) {
       differing.push({ ...pair, parts, row });

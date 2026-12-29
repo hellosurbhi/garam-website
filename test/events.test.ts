@@ -17,8 +17,9 @@ describe("events data", () => {
       expect(typeof event.city).toBe("string");
       expect(event.city.trim()).not.toBe("");
       expect(typeof event.url).toBe("string");
-      // TBA events have no URL yet — url is intentionally empty until dates are confirmed
-      if (event.date !== "TBA") {
+      // Events with no tickets on sale (TBA cards and dated email-capture
+      // placeholders) carry ticketSource "none" and an intentionally empty url
+      if (event.ticketSource !== "none" && event.date !== "TBA") {
         expect(event.url.trim()).not.toBe("");
       }
     }
@@ -114,5 +115,58 @@ describe("events data", () => {
         expect(event.url.startsWith("https://")).toBe(true);
       }
     }
+  });
+
+  it("keeps the announced October Philadelphia and Chicago shows accurate", () => {
+    const philadelphia = events.find(
+      (event) => event.eventbriteId === "1999515971095",
+    );
+    const chicago = events.find(
+      (event) => event.eventbriteId === "2002169289241",
+    );
+
+    expect(philadelphia).toMatchObject({
+      date: "Oct 4",
+      isoDate: "2026-10-04",
+      previousDate: "2026-09-27",
+      startTime: "19:30",
+      endTime: "21:00",
+      slug: "philadelphia-2026-10-04",
+      ticketSource: "their-eventbrite",
+    });
+    expect(chicago).toMatchObject({
+      date: "Oct 24",
+      isoDate: "2026-10-24",
+      startTime: "18:00",
+      endTime: "19:30",
+      slug: "chicago-2026-10-24",
+      ticketSource: "our-eventbrite",
+      timezone: "America/Chicago",
+      venue: {
+        name: "The Lincoln Lodge",
+        streetAddress: "2040 North Milwaukee Avenue",
+        postalCode: "60647",
+      },
+    });
+  });
+
+  it("keeps the announced December Philadelphia show accurate", () => {
+    const philadelphia = events.find(
+      (event) => event.eventbriteId === "2002925676616",
+    );
+
+    expect(philadelphia).toMatchObject({
+      date: "Dec 6",
+      isoDate: "2026-12-06",
+      startTime: "18:30",
+      endTime: "20:00",
+      slug: "philadelphia-2026-12-06",
+      ticketSource: "their-eventbrite",
+      venue: {
+        name: "Next In Line Comedy",
+        streetAddress: "1025 Hamilton Street",
+        postalCode: "19123",
+      },
+    });
   });
 });

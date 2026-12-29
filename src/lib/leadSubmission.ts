@@ -1,8 +1,13 @@
+import { safeLocalStorage } from "./safeStorage";
+
 export interface LeadSubmissionPayload {
   [key: string]: string | number | undefined;
   email: string;
   phone?: string;
+  name?: string;
+  instagram?: string;
   city?: string;
+  cityInputSource?: "entered";
   source?: string;
   sourcePage?: string;
   landingPage?: string;
@@ -61,11 +66,7 @@ export async function captureLead(
     throw new Error(result?.error ?? "Failed to save lead");
   }
 
-  try {
-    localStorage.setItem("gmd-popup-subscribed", "true");
-  } catch {
-    // Private browsing or storage quota — non-fatal
-  }
+  safeLocalStorage.setItem("gmd-popup-subscribed", "true");
 
   return {
     id: result?.id ?? "",
@@ -73,9 +74,17 @@ export async function captureLead(
   };
 }
 
-export async function updateLeadPhone(
+/** Contact fields the step-2 lead update path accepts (bounded by firestore.rules validLeadContactUpdate). */
+export interface LeadUpdateFields {
+  phone?: string;
+  instagram?: string;
+  name?: string;
+  source?: string;
+}
+
+export async function updateLeadFields(
   lead: LeadCaptureResult,
-  phone: string,
+  fields: LeadUpdateFields,
 ): Promise<void> {
   if (!lead.id) throw new Error("Lead id required");
 
@@ -85,7 +94,7 @@ export async function updateLeadPhone(
     body: JSON.stringify({
       id: lead.id,
       ...(lead.updateToken ? { token: lead.updateToken } : {}),
-      phone,
+      ...fields,
     }),
   });
   const result = await readJson<CaptureLeadResponse>(res);
@@ -93,4 +102,11 @@ export async function updateLeadPhone(
   if (!res.ok) {
     throw new Error(result?.error ?? "Failed to update lead");
   }
+}
+
+export async function updateLeadPhone(
+  lead: LeadCaptureResult,
+  phone: string,
+): Promise<void> {
+  return updateLeadFields(lead, { phone });
 }

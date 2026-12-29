@@ -1,9 +1,11 @@
+import { isSyntheticSubmission } from "@/lib/syntheticMonitor";
 export const prerender = false;
 
 import type { APIRoute } from "astro";
 import { getFirestoreAccessToken } from "@/lib/firestoreAdmin";
 import { addKitSubscriber, type KitSubscriberFields } from "@/lib/kit";
 import { enforceRateLimit, RATE_LIMITS } from "@/lib/rateLimit";
+import { alertOps } from "@/lib/opsAlert";
 
 interface FirestoreStringValue {
   stringValue: string;
@@ -76,6 +78,11 @@ export const POST: APIRoute = async ({ request }) => {
   } catch (err) {
     const detail = err instanceof Error ? err.message : String(err);
     console.error("[sync-leads-to-kit] Firestore auth failed:", detail);
+    await alertOps({
+      flow: "ops",
+      stage: "kit_sync_auth",
+      errorMessage: detail,
+    });
     return new Response(JSON.stringify({ error: "Firestore auth failed" }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
@@ -95,6 +102,11 @@ export const POST: APIRoute = async ({ request }) => {
     if (!res.ok) {
       const body = await res.text();
       console.error("[sync-leads-to-kit] Failed to list leads:", body);
+      await alertOps({
+        flow: "ops",
+        stage: "kit_sync_list",
+        errorMessage: body.slice(0, 2000),
+      });
       return new Response(JSON.stringify({ error: "Failed to list leads" }), {
         status: 500,
         headers: { "Content-Type": "application/json" },
@@ -108,7 +120,7 @@ export const POST: APIRoute = async ({ request }) => {
       docs.map(async (doc) => {
         const f = doc.fields;
         const email = str(f, "email");
-        if (!email) return;
+        if (!email || isSyntheticSubmission(email)) return;
 
         const city = str(f, "city");
         const sourcePage = str(f, "sourcePage");
@@ -140,6 +152,16 @@ export const POST: APIRoute = async ({ request }) => {
 
     pageToken = data.nextPageToken;
   } while (pageToken);
+
+  if (errors > 0) {
+    // Kit sync lag is recoverable, but a whole run of errors means leads are
+    // not reaching the CRM; one summary page per run.
+    await alertOps({
+      flow: "ops",
+      stage: "kit_sync",
+      errorMessage: `${errors} of ${errors + synced} lead syncs to Kit failed this run.`,
+    });
+  }
 
   return new Response(JSON.stringify({ ok: true, synced, errors }), {
     status: 200,

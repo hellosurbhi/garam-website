@@ -1,0 +1,52 @@
+---
+import { PAGES } from "@/data/copy";
+import { allEvents } from "@/data/events";
+import HomeShowCards from "@/components/home/HomeShowCards.astro";
+import { getWaitlistRanking } from "@/lib/waitlistRanking.server";
+import { selectWaitlistCards } from "@/lib/waitlistRanking";
+import TicketCard from "./TicketCard.astro";
+
+interface Props {
+  scheduledCount: number;
+  /** When the surrounding page was built (ISO). */
+  builtAt: string;
+  sourcePage?: "tickets" | "home";
+}
+const { scheduledCount, builtAt, sourcePage = "tickets" } = Astro.props;
+let cards: ReturnType<typeof selectWaitlistCards> = [];
+try {
+  // WHY: only cities with no scheduled show are ranked here. Dated shows are
+  // listed by the page itself, so a show can never depend on signups to appear.
+  // WHY builtAt, not request time: the dated cards around this island are
+  // static. Judging "scheduled" by the request clock would add a waitlist card
+  // for a city whose show card is still on the page until the next rebuild.
+  cards = selectWaitlistCards(
+    await getWaitlistRanking(),
+    allEvents,
+    new Date(builtAt),
+  );
+  Astro.response.headers.set(
+    "Cache-Control",
+    "public, max-age=0, s-maxage=3600",
+  );
+} catch (error) {
+  console.error(
+    "[waitlist-ranking] Unable to load city list",
+    error instanceof Error ? error.message : "Unknown error",
+  );
+  Astro.response.headers.set("Cache-Control", "no-store");
+}
+---
+
+{sourcePage === "home" ? (
+  <HomeShowCards events={cards} />
+) : (
+  cards.map((event, index) => (
+    <TicketCard
+      event={event}
+      index={index + scheduledCount}
+      sourcePage="tickets"
+    />
+  ))
+)}
+{cards.length === 0 && <p>{PAGES.tickets.waitlistEmpty}</p>}

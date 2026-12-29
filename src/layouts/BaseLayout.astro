@@ -93,29 +93,30 @@ const {
     <meta name="twitter:title" content={ogTitle(title)} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    {
-      noindex ? (
-        <meta name="robots" content="noindex, nofollow" />
-      ) : (
-        <meta
-          name="robots"
-          content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-        />
-      )
-    }
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta
+        name="robots"
+        content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+      />
+    )}
     <slot name="head" />
     <PostHog />
     <MetaPixel />
   </head>
   <body data-no-cursor={noCursor ? "true" : undefined}>
-    <a href="#main-content" class="sr-skip-link">Skip to content</a>
-    <noscript
-      ><iframe
+    <a href="#main-content" class="sr-skip-link">
+      Skip to content
+    </a>
+    <noscript>
+      <iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-KQCBBL2W"
         height="0"
         width="0"
-        style="display:none;visibility:hidden"></iframe></noscript
-    >
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
     <div class="grain-overlay"></div>
     <div class="cursor" id="cursor"></div>
     <div class="cursor-ring" id="cursorRing"></div>
@@ -138,7 +139,7 @@ const {
         vendorFromUrl,
       } from "@/lib/analytics";
       import {
-        forceStoredUtmsToUrl,
+        forwardUtmsToVendorAnchor,
         preserveUtmsOnInternalLinks,
       } from "@/utils/utmForwarding";
       const isLocalPreview = ["localhost", "127.0.0.1"].includes(
@@ -156,9 +157,7 @@ const {
       bootstrapLeadAttribution();
       preserveUtmsOnInternalLinks();
       function preserveTicketVendorUtms(anchor: HTMLAnchorElement): void {
-        if (isTicketVendorUrl(anchor.href)) {
-          anchor.href = forceStoredUtmsToUrl(anchor.href, getStoredUtms());
-        }
+        forwardUtmsToVendorAnchor(anchor, getStoredUtms());
       }
       document.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => {
         preserveTicketVendorUtms(a);
@@ -366,6 +365,7 @@ const {
           document.addEventListener("mousemove", (e) => {
             mx = e.clientX;
             my = e.clientY;
+            if (!Number.isFinite(mx) || !Number.isFinite(my)) return;
             const el = document.elementFromPoint(mx, my);
             const onDark = el?.closest(darkSel);
             cursor.classList.toggle("light", !!onDark);

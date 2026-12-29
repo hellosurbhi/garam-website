@@ -240,6 +240,11 @@
   gap: 20px;
 }
 
+/* Zero-height trigger the infinite scroll observes; see useInfiniteList.ts. */
+.scrollSentinel {
+  height: 1px;
+}
+
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);

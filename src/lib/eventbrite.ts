@@ -3,6 +3,7 @@ import type { Order } from "@/types/analytics";
 // Raw Eventbrite API types (not exported)
 interface EBOrderCost {
   major_value: string;
+  currency?: string;
 }
 
 interface EBAttendee {
@@ -54,7 +55,7 @@ function mapEBOrderToOrder(
     quantity: order.attendees.length || 1,
     grossRevenue: parseFloat(order.costs.gross.major_value) || 0,
     netRevenue: parseFloat(order.costs.net.major_value) || 0,
-    currency: "USD",
+    currency: order.costs.gross.currency ?? "USD",
     status,
     createdAt: order.created,
     syncedAt,
@@ -63,6 +64,19 @@ function mapEBOrderToOrder(
       name: a.profile.name,
       email: a.profile.email,
     })),
+    // Freshly fetched from Eventbrite: sync-orders.ts hasn't attempted
+    // Purchase CAPI delivery for it yet. If this order already exists in
+    // Firestore with purchaseCapiSent: true, sync-orders.ts's own read
+    // (not this mapper) is what preserves that, since this object only
+    // represents what Eventbrite just returned, not our stored state.
+    purchaseCapiSent: false,
+    // Same reasoning as purchaseCapiSent above: a freshly re-fetched order
+    // is never unrecoverable on arrival, only sync-orders.ts's retry pass
+    // can determine that (when the order's source event no longer exists).
+    purchaseCapiUnrecoverable: false,
+    // No delivery attempts made yet; sync-orders.ts increments this on each
+    // failed try. See purchaseCapiAttempts's doc comment in analytics.ts.
+    purchaseCapiAttempts: 0,
   };
 }
 

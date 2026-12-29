@@ -11,7 +11,7 @@ export const SITE = {
   description:
     "Garam Masala Dating is America's #1 live desi comedy dating show where South Asian singles go on a blind date in front of a packed house. Our hosts Surbhi and Wyatt guide the chaos with stand-up, crowd work and genuine matchmaking instincts. Every show ends with a singles mixer where the audience gets to continue the experiment.",
   shortDescription:
-    "America's #1 live desi comedy dating show. Real singles. Real dates. 250-person audience. Weekly in Manhattan.",
+    "America's #1 live desi comedy dating show. Real singles. Real dates. 250-person audience. Live at City Winery NYC in Manhattan.",
   footerTagline: "America's #1 live desi comedy dating show.",
   footerHosts: "Hosted by Surbhi & Wyatt.",
   hosts: "Surbhi & Wyatt",
@@ -108,6 +108,9 @@ export const PAGES = {
       "Garam Masala Dating is America's #1 live desi comedy dating show. Watch real South Asian singles go on blind dates live on stage in front of 250 people in NYC. Hosted by comedians Surbhi & Wyatt. Tickets available now.",
   },
   tickets: {
+    waitlistLoading: "Loading waitlist cities…",
+    waitlistEmpty: "Want a show near you? Request your city below.",
+    soonBadge: "Tickets soon",
     intro:
       "Two real singles. One blind date on stage. 250 people watching. Pick your show below.",
   },
@@ -172,8 +175,35 @@ export const APPLY_PAGE = {
     `I am submitting this on behalf of ${friendName ?? "someone I know"}, with their permission. They will not be shocked to hear from us.`,
   nominationContactNote: (friendName?: string): string =>
     `All contact info below is ${friendName ? `${friendName}'s` : "your friend's"}, not yours. Double-check every detail. If we cannot reach them, they will never hear from us.`,
+  fieldErrors: {
+    required: "Required",
+    underage: "Must be 18 or older",
+    photoRequired: "A photo is required",
+    marketingUnanswered: "Please select Yes or No.",
+    marketingDeclined: (isNomination: boolean, friendName?: string): string =>
+      isNomination
+        ? `${friendName ?? "Your friend"} must select Yes to apply.`
+        : "You must select Yes to apply.",
+    nominationConsent: (friendName?: string): string =>
+      friendName
+        ? `Please confirm you have permission to nominate ${friendName}`
+        : "Please confirm you have permission to nominate this person",
+    termsAgreed: "You must agree to the Terms & Conditions",
+  },
   headingSelf: "Applying for yourself",
   headingNomination: "Nominating a friend",
+  photosFailedTitle: "One thing: your photos did not come through",
+  photosFailedNote:
+    "Your application is safely with us, but the photo upload failed on your connection. DM your photos to @garammasaladating on Instagram and we will attach them for you.",
+  submitFailed: (detail: string): string =>
+    `We could not finish sending your application (${detail}). Your answers are still on this page and we have kept what you typed. Tap Submit again, or DM us @garammasaladating on Instagram and we will sort it out.`,
+  photoStatusSaving: (count: number): string =>
+    `Saving ${count} ${count === 1 ? "photo" : "photos"}...`,
+  photoStatusSaved: "All photos saved",
+  photoRemovalFailed:
+    "A photo you removed could not be taken off your application. Check your connection and try again.",
+  photoStatusRetrying: (count: number): string =>
+    `${count} ${count === 1 ? "photo is" : "photos are"} still retrying. You can keep going, we will try again when you submit.`,
   photoGuidanceHeading: "Photos: up to 10",
   photoGuidanceIntro: "We need to be able to tell what you look like. Include:",
   photoGuidanceItems: [
@@ -201,9 +231,13 @@ export const COOKIE_CONSENT = {
 export const EVENTS = {
   showName: "Garam Masala Comedy Dating Show",
   ticketCta: "Grab My Spot",
+  soldOutCta: "Sold Out",
+  soldOutTagline: "Sold out",
+  onSaleTagline: "On sale now",
+  waitlistDatedTagline: "Tickets coming soon",
+  waitlistUndatedTagline: "Dates to be announced",
   stickyCta: "Get Tickets",
   doorsLabel: "Doors",
-  priceFromLabel: "Tickets from",
   getTicketsCta: "Get tickets",
 } as const;
 
@@ -243,6 +277,50 @@ export const EXPERIENCE_STEPS = [
     text: "After the show, the venue transforms into a singles mixer. Same room, live DJ, and the energy from the show carries everyone forward. Included with your ticket.",
   },
 ];
+
+export interface AgendaSlot {
+  label: string;
+  /** Which event field this offset is measured against. */
+  anchor: "start" | "end";
+  /** Minutes from the anchor time; negative is earlier. */
+  offsetMinutes: number;
+}
+
+/**
+ * Run-of-show agenda for the per-event landing page. Offsets are computed
+ * against each event's actual startTime/endTime so the displayed clock times
+ * are always correct, even though the copy here is shared across every show.
+ */
+export const SHOW_AGENDA: AgendaSlot[] = [
+  { label: "Doors open", anchor: "start", offsetMinutes: -30 },
+  { label: "Show begins", anchor: "start", offsetMinutes: 0 },
+  { label: "Audience votes", anchor: "end", offsetMinutes: -15 },
+  { label: "Singles mixer begins", anchor: "end", offsetMinutes: 0 },
+  { label: "Mixer wraps", anchor: "end", offsetMinutes: 60 },
+];
+
+/**
+ * Section copy for the per-event landing page (src/pages/events/[slug].astro).
+ * No faqHeading here: the page mounts <HomeFAQ /> as-is (same accordion
+ * component the homepage uses) rather than rebuilding the FAQ interaction,
+ * so its own "Everything You Need to Know" heading applies instead.
+ */
+export const EVENT_PAGE = {
+  eyebrow: "Live Comedy Dating Show",
+  overviewHeading: "About This Show",
+  whatToExpectHeading: "What to Expect",
+  lineupHeading: "On Stage",
+  locationHeading: "Location",
+  getDirectionsCta: "Get Directions",
+  agendaHeading: "Run of Show",
+  socialProofHeading: "What People Are Saying",
+  bottomCtaHeading: "Ready to Grab Your Spot?",
+  /** Unique per-event meta description, built from the event's own description copy. */
+  metaDescription: (eventDescription: string): string =>
+    eventDescription.length <= 155
+      ? eventDescription
+      : `${eventDescription.slice(0, 152).trimEnd()}...`,
+} as const;
 
 export const JOURNAL_CTA_SOCIAL = {
   intro:

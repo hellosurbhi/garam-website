@@ -1,12 +1,9 @@
 rules_version = "2";
 service firebase.storage {
   match /b/{bucket}/o {
-    // Same admin gate as firestore.rules: the apply flow signs visitors in
-    // anonymously to upload photos, so plain `request.auth != null` is not
-    // an admin check. Reads (applicant photos are PII) require a
-    // non-anonymous allowlisted account or an admin custom claim. The
-    // admin dashboard displays photos via tokened download URLs, which are
-    // unaffected by this rule.
+    // Same admin gate as firestore.rules. Applicant photos are PII: only a
+    // non-anonymous allowlisted account or an admin custom claim reads them
+    // (the dashboard resolves stored paths with getBlob).
     // WHY: email_verified required for the same reason as firestore.rules
     // isAdmin(): an unverified password account can claim an allowlisted
     // address, a verified one cannot. Drift-tested from verifyToken.test.ts.
@@ -18,15 +15,17 @@ service firebase.storage {
             || ('admin' in request.auth.token && request.auth.token.admin == true));
     }
 
-    match /photos/{photoId} {
+    // WHY there is no client create rule: applicant photos are uploaded with a
+    // short-lived signed URL minted by /api/upload-application-photo (or relayed
+    // through that endpoint). Signed URLs and the service account bypass these
+    // rules, so photos are never rejected by a rule (size, type and anonymous
+    // login rules rejected real applicants before). Re-adding a public create
+    // rule re-creates that outage class. `{path=**}` matches both the current
+    // photos/<draftId>/<n> shape and legacy single-segment photos/<id> objects.
+    match /photos/{path=**} {
       allow read: if isAdmin();
-      // Applicants upload from an anonymous session; size and type stay enforced.
-      allow write: if request.auth != null
-        && request.resource.size < 15 * 1024 * 1024
-        && (request.resource.contentType == "image/jpeg"
-            || request.resource.contentType == "image/png"
-            || request.resource.contentType == "image/webp"
-            || request.resource.contentType == "image/heic");
+      allow delete: if isAdmin();
+      allow create, update: if false;
     }
   }
 }

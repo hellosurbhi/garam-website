@@ -4,13 +4,15 @@ import type { APIRoute } from "astro";
 import { cleanPhone } from "@/lib/phone";
 import { WAIVER_VERSION, WAIVER_TEXT } from "@/data/waiver";
 import { sendMail } from "@/lib/zohoMailer";
-import { waiverReceipt } from "@/data/emails";
+import { waiverReceipt, producerWaiverNotification } from "@/data/emails";
 import { createHash } from "node:crypto";
 import { enforceRateLimit, getClientIp, RATE_LIMITS } from "@/lib/rateLimit";
 import { jsonResponse, parseJsonRequest } from "@/lib/http";
 import { StageWaiverSchema } from "@/lib/schemas";
 import { verifyPortalToken } from "@/lib/portalToken";
 import { fsGet, fsAdd, fsPatch } from "@/lib/firestoreRest";
+import { alertOps } from "@/lib/opsAlert";
+import { readTrimmedEnv } from "@/lib/env";
 
 export const POST: APIRoute = async ({ request }) => {
   const limited = await enforceRateLimit(request, RATE_LIMITS.stageWaiver);
@@ -86,31 +88,86 @@ export const POST: APIRoute = async ({ request }) => {
   if (showId?.trim()) stageWaiverData.showId = showId.trim();
   if (applicantId) stageWaiverData.applicantId = applicantId;
 
-  await fsAdd("stage_waivers", stageWaiverData);
-
-  // Link waiver to application document when we have the applicantId
-  if (applicantId) {
-    await fsPatch(`applications/${applicantId}`, {
-      waiverSignedAt: signedAtIso,
-    });
-    await fsAdd(`applications/${applicantId}/events`, {
-      type: "waiver_signed",
-      timestamp: signedAtIso,
-      actor: email.trim().toLowerCase(),
-      payload: { signature: signature.trim() },
-    });
-  }
+  const signerContext = {
+    name: `${firstName.trim()} ${lastName.trim()}`,
+    email: email.trim().toLowerCase(),
+    phone,
+  };
 
   try {
-    const template = waiverReceipt(firstName.trim());
-    await sendMail({
+    await fsAdd("stage_waivers", stageWaiverData);
+
+    // Link waiver to application document when we have the applicantId
+    if (applicantId) {
+      await fsPatch(`applications/${applicantId}`, {
+        waiverSignedAt: signedAtIso,
+      });
+      await fsAdd(`applications/${applicantId}/events`, {
+        type: "waiver_signed",
+        timestamp: signedAtIso,
+        actor: email.trim().toLowerCase(),
+        payload: { signature: signature.trim() },
+      });
+    }
+  } catch (err) {
+    // A failed waiver write blocks someone from going on stage; page with
+    // their contact fields so they can be walked through it.
+    await alertOps({
+      flow: "waiver",
+      stage: "firestore_write",
+      errorMessage: err instanceof Error ? err.message : String(err),
+      context: signerContext,
+    });
+    return jsonResponse(
+      { error: "Could not save your waiver. Please try again." },
+      500,
+    );
+  }
+
+  const notificationEmail = readTrimmedEnv(import.meta.env.NOTIFICATION_EMAIL);
+  const template = waiverReceipt(firstName.trim());
+  const [signerResult, producerResult] = await Promise.allSettled([
+    sendMail({
       to: email.trim().toLowerCase(),
       subject: template.subject,
       text: template.text,
       html: template.html,
+    }),
+    notificationEmail
+      ? sendMail({
+          to: notificationEmail,
+          ...producerWaiverNotification({
+            name: signerContext.name,
+            email: signerContext.email,
+            phone: signerContext.phone,
+            flow: "Stage-only waiver",
+          }),
+        })
+      : Promise.resolve(),
+  ]);
+  if (signerResult.status === "rejected") {
+    // Waiver is already signed; receipt email failure should not block the
+    // response, but a silently dead mailer must still page.
+    await alertOps({
+      flow: "waiver",
+      stage: "receipt_email",
+      errorMessage:
+        signerResult.reason instanceof Error
+          ? signerResult.reason.message
+          : String(signerResult.reason),
+      context: signerContext,
     });
-  } catch {
-    // Waiver is already signed; receipt email failure should not block the response
+  }
+  if (notificationEmail && producerResult.status === "rejected") {
+    await alertOps({
+      flow: "waiver",
+      stage: "producer_notify_email",
+      errorMessage:
+        producerResult.reason instanceof Error
+          ? producerResult.reason.message
+          : String(producerResult.reason),
+      context: signerContext,
+    });
   }
 
   return jsonResponse({ ok: true });

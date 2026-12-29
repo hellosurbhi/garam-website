@@ -1,6 +1,7 @@
 import type { Timestamp } from "firebase/firestore";
 
 export type ApplicantStatus =
+  | "Draft"
   | "New"
   | "Contacted"
   | "Responded"
@@ -16,21 +17,24 @@ export type ApplicantStatus =
 /** Firestore document shape for a contestant application. */
 export interface Application {
   id: string;
-  name: string;
-  age: number;
-  gender: string;
-  orientation: string;
-  city: string;
+  // WHY every form field is optional: a Draft is saved as the person types, so
+  // a name-only draft is a normal document. Render code must guard each one.
+  name?: string;
+  age?: number;
+  ageUnder18?: boolean; // set by the server when age < 18; saved, never rejected
+  gender?: string;
+  orientation?: string;
+  city?: string;
   country?: string;
   state?: string;
   email?: string;
   emailNormalized?: string; // email.toLowerCase(), set on create; used for webhook correlation
   phone?: string;
-  height: string;
-  instagram: string;
-  community: string;
-  income: string;
-  applicationType: string;
+  height?: string;
+  instagram?: string;
+  community?: string;
+  income?: string;
+  applicationType?: string;
   referrerName?: string;
   nominationConsent?: boolean;
   pitch?: string;
@@ -39,13 +43,17 @@ export interface Application {
   howHeard?: string;
   marketingConsent?: "yes" | "no";
   termsAgreedAt?: Timestamp;
-  photoUrl?: string; // legacy single-photo field — use getApplicantPhotos() to read
-  photoUrls?: string[]; // canonical multi-photo array for new applications
+  photoUrl?: string; // legacy single-photo field, read via getApplicantPhotoSources()
+  photoUrls?: string[]; // legacy multi-photo tokened URLs (pre July 2026 docs)
+  photoPaths?: string[]; // canonical: Storage paths, resolved by admin session (getBlob)
+  photoUploadFailed?: boolean; // application saved but one or more photo uploads failed; chase the applicant for photos
+  isSynthetic?: boolean; // true only for the synthetic monitor submission (legacy ledger records; the apply form is no longer synthetically submitted)
   castEventId?: string; // composite key "{isoDate}__{citySlug}" when status = Cast
   deletedAt?: Timestamp | null;
   status: ApplicantStatus;
   notes?: string;
-  submittedAt: Timestamp;
+  submittedAt: Timestamp; // first-save time; drafts carry it so admin ordering works
+  finalizedAt?: Timestamp; // set when the applicant pressed Submit
 
   // Contestant workflow fields (P2+) — all optional, not present on older docs
   contactedAt?: Timestamp;
@@ -66,6 +74,7 @@ export interface Application {
 
 /** Hex colour for each application status, used in admin UI status badges. */
 export const STATUS_COLORS: Record<ApplicantStatus, string> = {
+  Draft: "#B45309",
   New: "#D4A843",
   Contacted: "#3B82F6",
   Responded: "#10B981",
@@ -91,10 +100,14 @@ export const STATUS_ORDER: readonly ApplicantStatus[] = [
   "Not Interested",
   "Rejected",
   "Bailed",
+  // WHY last and collapsed: drafts are unfinished autosaves, not applications.
+  // Listed first they buried the real applicants (Nov 2026).
+  "Draft",
 ];
 
 /** Whether each section starts expanded (true) or collapsed (false). */
 export const STATUS_SECTION_DEFAULTS: Record<ApplicantStatus, boolean> = {
+  Draft: false,
   New: true,
   Contacted: true,
   Responded: true,

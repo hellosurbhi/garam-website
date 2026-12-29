@@ -1,3 +1,4 @@
+import { isSyntheticSubmission } from "@/lib/syntheticMonitor";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import {
   collection,
@@ -10,10 +11,6 @@ import {
   serverTimestamp,
   query,
   orderBy,
-  limit,
-  startAfter,
-  type QueryDocumentSnapshot,
-  type DocumentData,
 } from "firebase/firestore";
 import { ChevronRight, ChevronDown, Search, X } from "lucide-react";
 import Select from "react-select";
@@ -25,10 +22,12 @@ import {
   STATUS_ORDER,
   STATUS_SECTION_DEFAULTS,
 } from "@/types/application";
+import { applicantName } from "@/utils/applicantDisplay";
 import { adminSelectStyles } from "@/utils/reactSelectStyles";
 import Skeleton from "../ui/Skeleton";
 import ApplicantCard from "./ApplicantCard";
 import ApplicantModal from "./ApplicantModal";
+import { InfiniteGrid } from "./InfiniteGrid";
 import AnalyticsDashboard from "./AnalyticsDashboard";
 import ContestantFunnel from "./ContestantFunnel";
 import TaskInbox from "./TaskInbox";
@@ -105,8 +104,9 @@ function StatusSection({
           {apps.length === 0 ? (
             <p className={styles.emptySection}>No applications</p>
           ) : (
-            <div className={styles.grid}>
-              {apps.map((app) => (
+            <InfiniteGrid
+              items={apps}
+              renderItem={(app) => (
                 <ApplicantCard
                   key={app.id}
                   app={app}
@@ -119,8 +119,8 @@ function StatusSection({
                   }
                   actionsDisabled={pendingAction !== null}
                 />
-              ))}
-            </div>
+              )}
+            />
           )}
         </div>
       )}
@@ -138,8 +138,6 @@ const INBOX_EXCLUDED_STATUSES: ApplicantStatus[] = [
   "Bailed",
   "Participated",
 ];
-
-const PAGE_SIZE = 50;
 
 // A card action whose Firestore write is in flight. Tracked one at a time.
 export type PendingAdminAction = {
@@ -165,11 +163,6 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
     null,
   );
 
-  const [lastDoc, setLastDoc] =
-    useState<QueryDocumentSnapshot<DocumentData> | null>(null);
-  const [hasMore, setHasMore] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-
   const [genderFilter, setGenderFilter] = useState<readonly FilterOption[]>([]);
   const [orientationFilter, setOrientationFilter] = useState<
     readonly FilterOption[]
@@ -189,48 +182,26 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
     setToast({ msg, ok });
   }
 
-  const fetchApps = useCallback(
-    async (after?: QueryDocumentSnapshot<DocumentData> | null) => {
-      if (after) {
-        setLoadingMore(true);
-      } else {
-        setLoading(true);
-      }
-      setFetchError(false);
-      try {
-        const colRef = collection(await getFirebaseDb(), "applications");
-        const q = after
-          ? query(
-              colRef,
-              orderBy("submittedAt", "desc"),
-              startAfter(after),
-              limit(PAGE_SIZE),
-            )
-          : query(colRef, orderBy("submittedAt", "desc"), limit(PAGE_SIZE));
-        const snap = await getDocs(q);
-        const docs = snap.docs.map(
-          (d) => ({ id: d.id, ...d.data() }) as Application,
-        );
-        setHasMore(snap.docs.length === PAGE_SIZE);
-        setLastDoc(snap.docs[snap.docs.length - 1] ?? null);
-        if (after) {
-          setApplications((prev) => [...prev, ...docs]);
-        } else {
-          setApplications(docs);
-        }
-      } catch {
-        if (after) {
-          setToast({ msg: "Failed to load more applications", ok: false });
-        } else {
-          setFetchError(true);
-        }
-      } finally {
-        setLoading(false);
-        setLoadingMore(false);
-      }
-    },
-    [],
-  );
+  // WHY no paging: the roster is a few hundred documents. A 50 row page hid
+  // most applicants behind an unstyled "Load more" button and the status
+  // counts read as if the rest did not exist (Nov 2026 "applicants missing").
+  const fetchApps = useCallback(async () => {
+    setLoading(true);
+    setFetchError(false);
+    try {
+      const colRef = collection(await getFirebaseDb(), "applications");
+      const snap = await getDocs(query(colRef, orderBy("submittedAt", "desc")));
+      setApplications(
+        snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }) as Application)
+          .filter((a) => !isSyntheticSubmission(a.email)),
+      );
+    } catch {
+      setFetchError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -251,7 +222,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
       const snap = await getDocs(q);
       const docs = snap.docs
         .map((d) => ({ id: d.id, ...d.data() }) as Application)
-        .filter((a) => !a.deletedAt);
+        .filter((a) => !a.deletedAt && !isSyntheticSubmission(a.email));
       setInboxApps(docs);
     } catch {
       setInboxError(true);
@@ -349,7 +320,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
     const cities = new Set(
       applications
         .filter((a) => !a.deletedAt && a.city?.trim())
-        .map((a) => a.city.trim()),
+        .map((a) => (a.city ?? "").trim()),
     );
     return [...cities].sort().map((c) => ({ value: c, label: c }));
   }, [applications]);
@@ -373,20 +344,22 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
     let result = [...active];
     if (genderFilter.length > 0) {
       const selected = new Set(genderFilter.map((o) => o.value));
-      result = result.filter((a) => selected.has(a.gender));
+      result = result.filter((a) => selected.has(a.gender ?? ""));
     }
     if (orientationFilter.length > 0) {
       const selected = new Set(orientationFilter.map((o) => o.value));
-      result = result.filter((a) => selected.has(a.orientation));
+      result = result.filter((a) => selected.has(a.orientation ?? ""));
     }
     if (cityFilter.length > 0) {
       const selected = new Set(cityFilter.map((o) => o.value));
-      result = result.filter((a) => selected.has(a.city?.trim()));
+      result = result.filter((a) => selected.has((a.city ?? "").trim()));
     }
 
     const nameQuery = nameSearch.trim().toLowerCase();
     if (nameQuery) {
-      result = result.filter((a) => a.name.toLowerCase().includes(nameQuery));
+      result = result.filter((a) =>
+        applicantName(a).toLowerCase().includes(nameQuery),
+      );
     }
 
     result.sort(
@@ -397,10 +370,10 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
     let filteredParticipated = [...participated];
     if (nameQuery) {
       filteredDeleted = filteredDeleted.filter((a) =>
-        a.name.toLowerCase().includes(nameQuery),
+        applicantName(a).toLowerCase().includes(nameQuery),
       );
       filteredParticipated = filteredParticipated.filter((a) =>
-        a.name.toLowerCase().includes(nameQuery),
+        applicantName(a).toLowerCase().includes(nameQuery),
       );
     }
 
@@ -702,15 +675,17 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                   </button>
 
                   {participatedOpen && (
-                    <div id="participated-apps-list" className={styles.grid}>
-                      {participatedApps.map((app) => (
+                    <InfiniteGrid
+                      id="participated-apps-list"
+                      items={participatedApps}
+                      renderItem={(app) => (
                         <ApplicantCard
                           key={app.id}
                           app={app}
                           onClick={() => setSelectedApp(app)}
                         />
-                      ))}
-                    </div>
+                      )}
+                    />
                   )}
                 </div>
               )}
@@ -732,8 +707,10 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                   </button>
 
                   {deletedOpen && (
-                    <div id="deleted-apps-list" className={styles.grid}>
-                      {deletedApps.map((app) => (
+                    <InfiniteGrid
+                      id="deleted-apps-list"
+                      items={deletedApps}
+                      renderItem={(app) => (
                         <ApplicantCard
                           key={app.id}
                           app={app}
@@ -747,8 +724,8 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                           }
                           actionsDisabled={pendingAction !== null}
                         />
-                      ))}
-                    </div>
+                      )}
+                    />
                   )}
                 </div>
               )}
@@ -770,18 +747,6 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
           }
           actionsDisabled={pendingAction !== null}
         />
-      )}
-
-      {activeTab === "applicants" && hasMore && !loading && !fetchError && (
-        <div className={styles.loadMoreRow}>
-          <button
-            className={styles.loadMoreBtn}
-            onClick={() => void fetchApps(lastDoc)}
-            disabled={loadingMore}
-          >
-            {loadingMore ? "Loading..." : "Load more"}
-          </button>
-        </div>
       )}
 
       {toast && (

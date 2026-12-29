@@ -11,9 +11,799 @@ Every admin-restricted API route (Waitlist/Email List, Analytics, all applicant 
 - Drift-guard unit tests parse `firestore.rules`, `storage.rules` and the script. They fail the gate if any allowlist copy diverges from `ADMIN_EMAILS` and assert both rules files keep the `email_verified` requirement conjunctive with the allowlist.
 - `ADMIN_UIDS` remains only as local input to `npm run admin:grant-claims` (documented in `.env.example`). `architecture-map.md` updated to match.
 
+## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
+
+- A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.
+- The share button on ticket cards sends our `/api/go/<show>` link, not the vendor link.
+- Partner, City Winery and other-platform links go out exactly as stored. Our own Eventbrite shows carry one `aff=garamsite` label plus any UTMs the visitor arrived with.
+- Philadelphia moved from Jan 31 to Sun, Jan 17 2027, 6:30 PM.
+
+## fix(llms): both llms files list every city by live status, not by file (2026-12-25)
+
+- `llms-full.txt` built its coming-soon section from `active.ts` only, so about 300 coming-soon cities (Canada, Europe, India, UK and others) were missing. Both llms files now call `partitionCitiesForLlms()` in `src/data/cities/index.ts`: a city is active when its stored status says so or `events.ts` holds an upcoming show, and every other city is coming soon. `llms-full.txt` now lists 307 city pages, none twice. `llms.txt` stays active-only.
+- The `domutils` override in `package.json` (added to clear six high audit advisories) is why this show PR touches `package-lock.json`. svgo output over the repo SVGs and selector test SVGs is byte-identical with and without it, and `npm audit --audit-level=high --omit=dev` reports 0 vulnerabilities. See LESSONS.md for when to remove it.
+- The PR screenshot tool now treats a removed inline space or a re-indented `<pre>` block as a change, and a duplicated or reordered line counts as an edit, so those pages are no longer sampled out.
+
+## fix(events): take the Los Angeles Dec 27 show off the site (2026-12-25)
+
+- The Dec 27 Lyric Hyperion Theater show is marked canceled, so it disappears from the tickets page, home cards, city page ticket box, event schema and `llms.txt`. The entry stays in `events.ts` and is logged in `EVENTS-HISTORY.md`. Its permanent `/events/los-angeles-2026-11-13` page now says it was canceled, carries `noindex`, and is left out of the sitemap, as is every other canceled or hidden show. The Los Angeles city page no longer says a show is below; it asks for waitlist signups instead. Los Angeles returns as a Notify Me card whenever its waitlist demand ranks it.
+
+## fix(ci): PR screenshots no longer time out when one data change reaches hundreds of pages (2026-12-24)
+
+- Adding a show adds a city link to about 600 pages, so the screenshot job tried to photograph all of them and hit its 30-minute limit. Template pages that received the identical markup edit are now sampled (3 per group), a page with its own distinct edit is still photographed, and whitespace-only reformatting no longer counts as a change.
+- The PR description now has a size budget. Pages that stand alone (home, one city) are listed first, bulk template pages last, and anything that no longer fits is named by folder with a page count, so the publish step no longer fails on GitHub's 65536 character limit.
+
+## feat(events): one edit in events.ts updates every show surface (2026-12-24)
+
+- A city is now "live" only because `events.ts` holds an upcoming ticketed show for it. The city page meta description and FAQ, the cities hub badge and sort, `llms.txt`, `llms-full.txt` and the sitemap priority all read that one rule, so Toronto (and any city whose file says "coming soon") updates with no per-city edit. Stored waitlist-era FAQ answers about another date or venue are filtered out of the live page, never rewritten. Past shows revert on the next build.
+- `llms.txt` and `llms-full.txt` list every city, not only the ones in `active.ts`, split upcoming and past at the same date (a show dated today is upcoming), and print the show's own time zone instead of "ET".
+- On-sale times use the show's time zone, Eventbrite order sync records the order's own currency, and `eventZone.ts` holds the currency and zone defaults.
+- New `eventConsistency.test.ts` fails the build when an announced show is missing its city file, venue, matching ticket source, currency, time zone, unique slug or history line. New `docs/ADDING-A-SHOW.md` documents the steps. Removed the unused `citiesIndex` export.
+
+## feat(events): Toronto April 3 2027 at Comedy Bar (2026-12-24)
+
+- Toronto now has a real show card and event page with a ticket link to the venue's own page. Event structured data now reads an optional `priceCurrency` per show (default USD) so Toronto lists as CAD instead of wrongly claiming US dollars.
+
+## feat(tickets): coming-soon show cards stand out, and every UI PR gets screenshots (2026-12-14)
+
+- Monitoring: the alert sender now logs why a channel failed (error name, code and command only, never an address). The monitor's notification drill returned 503 on 15 Dec with no recorded cause. The apply canary setup now documents an outside scheduler (cron-job.org) because GitHub's own cron started it only about twice a day.
+- Dated shows without tickets yet (Manhattan Jan 29 and the pre-sale cards) no longer look like undated waitlist cities. They get a red date, a full-strength city name, a "Tickets soon" badge and a red-outlined Notify Me button on the tickets page, and a yellow-outlined Notify Me on the home page. Undated waitlist cards stay muted.
+- Ticket card buttons now use 16px text and a 48px touch height.
+- New "PR screenshots" workflow: on any PR that changes pages, components, styles, data or public files, it builds the site twice on the GitHub runner (the commit the PR branched from, and the PR), serves both on localhost, screenshots the home page, the tickets page and any changed page on phone and desktop, and writes a clickable Vercel preview link plus only the areas that differ (before on the left, after on the right) into the PR description. It never loads the live site or a preview, so it costs no Vercel requests (the first version opened about 640 pages on both per push and used 375,000 of the 1,000,000 monthly free requests in one day; a built-in check now refuses any address that is not localhost). Every changed area is shown and nothing is capped. The description lists only pages that changed, with one summary line for the rest. Pages are scrolled top to bottom before the screenshot so lazy images and reveal-on-scroll sections are loaded on both sides. Pages new or removed by the PR show the one image that exists. Before any browser opens, the two builds are compared as files: a page whose built HTML is identical on both sides is not photographed, a page whose HTML differs always is (including city, event and journal pages), and when only a shared stylesheet or script changed, static pages are photographed and big page types such as cities and events get 3 evenly spaced examples. A three-page change now takes about 15 seconds instead of 28 minutes and 1,280 photos. The page list comes from the two build folders themselves, not from a guess about which source files changed, so data, dependency and config changes are caught too, and a stylesheet or script that points at a replaced image or font (including relative paths and imports) counts as a change. The description names the commit the PR started from (not "live"), says the images come from local builds and that cities and events show up to 3 examples on style-only changes, and the preview link is optional. The workflow is two jobs: one builds and photographs with a read-only token, one with the write token never installs packages and checks the capture output before publishing. Third-party scripts are blocked during capture so results are repeatable. Images live on the `pr-screenshots` branch. The `VERCEL_AUTOMATION_BYPASS_SECRET` repo secret is no longer used.
+
+## fix(admin): every applicant is visible, drafts stop burying them, and "New" means complete (2026-11-12)
+
+- The admin loaded only the newest 50 records behind a small unstyled "Load more" button, so with unfinished drafts at the top most real applicants looked missing. It now loads the whole roster (a few hundred records) with no button. Nothing was deleted: a live count showed 147 active, 15 participated and 16 soft-deleted.
+- Draft is now the last section and starts collapsed, so New applicants show first.
+- The server finalize step now keeps a draft as Draft unless name, a valid email, phone, Instagram and the terms agreement are present. It still never rejects the applicant. Previously any finalize became New, so a card with no email or Instagram could look submitted.
+- Phone is now required on the apply form (label, required attribute and field check), matching the server gate. The smoke and canary specs fill it in.
+- Tests: incomplete finalizes for each missing field stay Draft, a complete one becomes New, and a draft completed later is promoted. Existing finalize tests now use complete applications.
+
+## fix: security alerts, monitor import crash and PostHog noise (2026-12-14)
+
+- Upgraded css-what to 8.1 (override, since svgo still asks for 7) and @lhci/cli to 0.17, which drops the old rimraf and glob 7 chain. npm audit now reports 0 vulnerabilities, closing the 4 open Dependabot alerts.
+- The synthetic monitor's ticket checks imported the removed getTicketPageUpcoming and crashed on load, keeping the signup and redirect incidents open. They now import getPurchasableUpcoming.
+- PostHog "Loading chunk failed" and ".findLast is not a function" errors now classify as third party noise like the other injected-browser signatures.
+- A test now requires every Notify Me trigger to be a native button, so keyboard users can always open the signup.
+- Issues 427, 430 and 431 were already fixed on main (trailing-slash sitemap match, aborted waitlist refresh keeping the cached ranking, runtime smoke fixture errors outside the retry loop).
+
+## fix(monitor): the notification repair test sends once per incident, and failures name their channel (2026-12-14)
+
+- The "Weekly monitoring notification test" email arrived on every push and every scheduled run, not weekly. A monitoring incident (issue 420, open since Nov 16) turned on a repair test for every run, and the test's own site heartbeat used a fixed message that the site deduplicates for an hour. The second test inside the hour counted as a failure, which kept the incident open, which triggered another test.
+- The repair test now runs once per incident and is recorded in the incident marker only when every channel accepted it. A failed test retries on the next run. Two clean runs after a successful test close the incident, with the usual single recovery email.
+- The heartbeat message now carries the run id so the hourly dedupe cannot suppress it.
+- The Vercel cleanup workflow now runs hourly only. It used to wake on every Vercel preview build, which put a meaningless "skipped" check on every PR. Cleanup after a production deploy can now lag up to an hour.
+- The alarm check now runs monthly (1st of the month) instead of weekly, and the email explains itself: subject "Monthly check: your website alarm email still works (no action needed)", with a body saying nothing is wrong and why it is sent. The optional Healthchecks secret is renamed `MONITOR_MONTHLY_WATCHDOG_URL` (it was never set).
+- Channel failures in the report step used to be swallowed. They now log the channel name and error message (never credentials), so a stuck incident says what is failing.
+
+## fix(tickets): shows with a ticket link always come before shows without one (2026-12-14)
+
+- Manhattan Jan 29 (Notify Me, no link yet) appeared between Boston Jan 16 and Philadelphia Jan 31 (both Grab My Spot) because the home and tickets pages sorted every show by date alone. Both pages now use one shared rule, `getListedShows`: open checkouts first, then shows without a buyable link, each group in date order. Sold-out and not-yet-on-sale shows count as not buyable.
+- When a presale opens in the browser, the card now moves up into the live group instead of staying in its old spot.
+- The links page and city pages already list only shows with a link, so they were unaffected.
+
+## fix(deps): CI security audit passes again by forcing patched tar 8.1.8 (2026-12-14)
+
+- The "Security audit" CI step (`npm audit --audit-level=high --omit=dev`) had failed on every branch since Dec 3 because of new node-tar advisories, so no PR could be marked ready to merge. Only `tar` was high severity; its fixes exist only in 8.0.2 and later.
+- The only production path to `tar` is `@vercel/nft` then `@mapbox/node-pre-gyp`, which still asks for `^7.4.0` at its latest release, so an `overrides` entry in `package.json` forces `^8.1.8`. Dev tools (`firebase-tools`, `node-gyp`) get it too.
+- Also bumped `protobufjs` 7.6.5 to 7.6.6 (lockfile only) for 2 open Dependabot alerts. One dev-only `glob` alert stays open: its only patched release (14.0.6 and later) cannot be used by the old Lighthouse and Chrome launcher tooling; Dependabot closes it once that tooling updates.
+- No site content or behavior changes. Added Boston Jan 16 ticket link and Philadelphia Jan 31 show in the same PR.
+
+## fix(tickets): every dated show is listed on the home and tickets pages, with or without a ticket link (2026-12-01)
+
+- Boston Jan 16 was missing from the live pages. A dated show with no ticket link was treated as a signup-ranked waitlist city, so it only appeared if it ranked in the top five by email demand and Boston had no signups yet. Now the page lists every upcoming dated show in date order (buy card when there is a link, Notify Me card when there is not) and the signup-ranked waitlist only fills cities with no scheduled show. This holds for any city, not just Boston.
+- Removed the home page rule that hid Salt Lake City and Denver by name; it would have hidden a real show there. The waitlist no longer takes a clock prop because it no longer depends on ticket timing.
+- Boston and Manhattan Jan descriptions no longer say tickets are not on sale (that text went stale the moment a link is added); venue, 7 to 9 PM time and address are confirmed, not placeholders. Boston venue now cites its source.
+
+## fix(deploy): per-PR preview deployments are back on (2026-12-01)
+
+- Pull requests get a Vercel preview URL again. Previews had been switched off after the 10 GB deployment storage warning (https://github.com/hellosurbhi/garam-website/pull/330), which left no way to look at a change before merging. Removed the `git.deploymentEnabled` block from `vercel.json` and turned off the project-level `previewDeploymentsDisabled` setting. Storage stays bounded by the existing hourly prune workflow.
+- Previews use the same Firebase and other secrets as production (unchanged from before they were turned off); a staging Firebase project would be the way to isolate them.
+
+## feat(events): Boston Jan 16 and New York Jan 29 shows, tickets coming soon (2026-12-01)
+
+- Two new dated shows are on the site with no ticket link yet: Boston January 16 and New York January 29, both at City Winery. Each has its own event page with a Notify Me button. On the home and tickets pages they appear as dated "Tickets coming soon" waitlist cards through the existing ranked five-market list, so a city shows there only while it ranks in the top five by email demand.
+- Setting the show's `url` in `src/data/events.ts` turns it into a normal buy card with no other edit. Event structured data for Google appears once the link exists.
+- The CI security audit started failing on every PR because of new advisories in astro, cross-spawn, glob and minimatch. Updated them inside their allowed version ranges (astro, `@astrojs/vercel` and its `@vercel/nft` chain, plus lockfile-only patches). The production audit now reports zero vulnerabilities. Also cleared every open Dependabot alert and every finding in the full audit including developer tools: updated the speed-test tool (`@lhci/cli` 0.16.1) and the mutation-test tool (Stryker 10.1.1), and pinned the vulnerable glob, minimatch and OpenTelemetry versions inside the Firebase, link-checker and Stryker tool chains with scoped overrides in `package.json`. The full audit now reports zero vulnerabilities.
+
+## feat(events): seed tool and a manual seed job, ahead of the Shows admin (2026-11-22)
+
+- The Shows admin needs today's show list copied into the database once before it merges. This adds the copy tool (`scripts/seed-events-firestore.mjs`, `npm run events:seed`), plus `npm run events:pull` to refresh the saved list from the database (reads only), the saved show list it copies and a manual-only GitHub job (`Events Seed`) with a practice setting that writes nothing. The tool refuses to overwrite: if a show list document already exists, nothing is written.
+- Nothing on the live site changes and the build is untouched. Tests cover the dry run, the one three-document write, the already-seeded refusal, the public read-back check and the bad project id and baseline refusals.
+
+## fix(canary): a photo the bucket accepted no longer counts as a blocked upload on Android (2026-11-12)
+
+- The apply canary failed Android Chrome and the Instagram browser on its first live run, saying the direct photo upload to the bucket was blocked. Every photo had in fact been filed. Chrome reports an upload as failed when the bucket answers "OK" with an empty reply the page never reads, and the canary counted that as a block. iPhone Safari does not do this, which is why only the two Android profiles failed.
+- The canary now counts an upload as blocked only when the bucket never answered, or answered with an error. A real block (site security policy, bucket CORS rule, dropped connection) never gets an answer, so it is still caught. Reproduced locally in Chrome and Safari: an accepted upload whose reply goes unread shows as aborted after a 200 answer, and a CORS block shows as failed with no answer.
+- Tests: an aborted upload after a 200 answer passes; an upload with no answer, or with an error answer, fails the canary.
+
+## fix(monitor): the ticket redirect check no longer reports a healthy page as broken (2026-11-12)
+
+- The live ticket check looked for a link with the exact path `/api/go/<show>`, but the site rewrites each checkout link to an absolute URL with an `?eid=` tag after the page loads. The check never found the link, failed on every run and paged the owner for a working page. It now matches the link path whether relative or absolute, with or without the tag, and still refuses a longer show name that only shares the same start. Verified against the live site and 95 fixture runs, including the new `?eid=` and prefix cases.
+
+## fix(monitor): the external watchdog is optional, so a missing one no longer raises a permanent alarm (2026-11-12)
+
+- The synthetic monitor treated a missing `MONITOR_WATCHDOG_URL` or `MONITOR_WEEKLY_WATCHDOG_URL` secret as a failure, so every run opened or kept a `[Monitor] notification` issue and failed the run, which buried real alerts.
+- Real failures still email you and open their own `[Monitor]` issue. A watchdog that is configured and rejects a ping still fails the run.
+- Known gap without a watchdog: if the monitor itself stops running (GitHub Actions disabled, cron paused), nothing tells you. Adding the two secrets later turns that detection back on with no code change.
+- Tests: a missing watchdog raises no notification issue, a real failure still emails and opens an issue without one, and a rejecting configured watchdog still fails.
+
+## fix(apply): outside review round (Codex, CodeRabbit, fresh Claude) and main merge (2026-11-12)
+
+- Merged main (#331, #361) into the branch and settled every conflict, keeping the rules-free applicant path and main's synthetic monitor.
+- Autosave: an acknowledgement for a draft that was replaced mid-request no longer undoes the replacement.
+- Alerts: a duplicate failure alert that arrives while the first is still sending is no longer reported as delivered; the claim moves from "sending" to "sent" only after delivery.
+- Firestore REST: the token exchange runs on the same deadline as the request it serves. An unreachable incident log can no longer delay or fail the page (2 second wait, then moves on).
+- Draft writes: the predicted post-write document follows Firestore's field-mask rules exactly, so the photo caps are checked against what is really stored.
+- Daily digest: with no cursor, a retry hours later covers the same window; the health line states when the lockdown rules ship.
+- Photos: a path discarded by a refused confirm can never be attached later; a signing failure no longer burns one of the 40 reservation slots.
+- Dashboard: draft-only applications are no longer counted as customer applications.
+- Form: restored answers only fill fixed-choice fields with valid choices; validation messages moved into `src/data/copy.ts`.
+- Canary workflow: the pager now runs in its own job that fires on failure, cancel and timeout, and each step has a timeout under the job's.
+- Round 2: a refused confirm whose discard marker cannot be written keeps the stored photo; a duplicate alert counts as suppressed only when the claim says "sent"; a finalize ack for a replaced draft makes finalize re-settle instead of marking the replacement filed; a city in the link clears the saved country; the photo-removal message moved into `src/data/copy.ts`.
+
+## fix(apply): close the review findings on the new apply form (2026-11-11)
+
+- Revisions and drafts: the autosave revision is persisted before each request, the server's highest revision is adopted and stale fields are resent, so a reload mid-request can no longer lose a newer answer. A draft the server refuses over the text budget keeps that text queued and says so, and the server no longer marks dropped text as stored or finalizes over it.
+- Expired tokens: a 401 now replaces the draft and re-files every answer and every photo under the new one. Finalize re-settles photos and loops until the draft it finalizes is the one the photos belong to.
+- Photos: one reservation is reused across retries (retries used to exhaust the 40 reservation cap); a finalized draft refuses further photo and save calls (the canary is exempt); rate limits raised for show nights.
+- Email: server-side failure alerts are deduplicated per flow, stage and error class for an hour (`src/lib/alertDedupe.ts`), releasing the claim when no channel delivered, so one database blip no longer floods the inbox.
+- Firestore REST: a failed precondition reported as HTTP 400 is treated as a write conflict and retried; every call has a 10 second timeout.
+- Photo quotas: the reservation cap, the 100MB byte cap and the 10 photo cap are all decided inside the conditional write, so requests racing on one draft can no longer slip past them; a file refused by the quota is deleted from the bucket (a relay whose write response was lost keeps its file); the size counted at confirm is the size given back on remove; the upload loop stops at once on a quota refusal instead of re-reserving and re-uploading.
+- Submit and photos: a photo removed while uploading is detached before submit finalizes; no new draft is minted after the application is filed; an age too large to store is dropped instead of failing every save; the 10 photo cap is checked inside the confirm write and removed photos give their bytes back.
+- Email: a welcome email whose first send never finished is resent on the retried finalize; the daily digest lists an application on the day it was finished, not the day it was started.
+- Canary: requires direct bucket uploads (no relay), restamps `finalizedAt` each run and verifies `finalizedAt` and every photo were written after the run started, so a stale document can no longer read green.
+
+## fix(apply): the form no longer depends on database rules, saves as people type and never rejects a photo (2026-11-10)
+
+- Root cause of the recurring "Missing or insufficient permissions": the browser wrote straight to Firestore and Storage, so two rule books, hand deploys and anonymous phone login all sat between an applicant and a successful submit. All three are removed from the applicant path.
+- New `/api/save-application` files every field as it is typed (debounced, retried, resumed after reload, flushed on page hide) under a signed draft token. The server never rejects on content: no age upper bound, long text is trimmed only at flood scale, under 18 is saved and flagged `ageUnder18`.
+- Photos go straight to Storage over a signed URL (`/api/upload-application-photo`), any format and size. Compression is an optimization only; the original uploads if it fails, a 4MB server relay is the fallback, and a failed photo never blocks the application.
+- `firestore.rules` and `storage.rules` are now the lockdown state (admin only, no client creates). They are deployed by Surbhi once the canary is green and the digest shows 0 old-client writes for 48 hours.
+- Email: per-signup and per-application emails are gone. One daily digest (`/api/cron/daily-digest`, 12:00 UTC) lists signups, applications, unfinished drafts and problems, with tripwires for drops, missing photos and dirty env values. Failure alerts are the only instant email, with subject `APPLY FAILED: <stage>: <raw error>` and the real cause, field lengths, photo sizes and what was saved anyway. Alerts are also written to `incidents` for the digest. The alert endpoint now returns 502 when no channel delivered, and a webhook that answers 5xx no longer counts as delivered.
+- Monitoring: the fake-application synthetic monitor and the mocked weekly Firebase apply smoke are replaced by a production canary (`apply-canary.yml`) that overwrites one fixed `_canary` document per browser profile, never creates or deletes, and pages through its own channel. The Notify Me and ticket redirect monitors, the rules-drift check and the cleanup ledger from the signup reliability work stay.
+- Admin: partial drafts show as `Draft` and every field render is guarded for missing data.
+- Tests rewritten from scratch: the save endpoint, draft merge fuzzing, the autosave queue, the photo pipeline, the upload endpoint, storage signing, the digest and its cron route, the form-to-server contract, the alert path, the rules tests and the apply smoke tests.
+
+## Waitlist review corrections (2026-11-11)
+
+- Remove the unused former schema filter and document the execution limits of deferred automation work.
+
+- Initialize tracking for deferred checkout links, show accurate dated-waitlist copy and limit homepage event schemas to displayed ticket cards. Make the deferred follow-up plans discoverable by the overnight queue.
+
+- Reveal ticket links when deferred presale markup arrives after sales open and correct the documented V3 cache fallback.
+
+- Snapshot city and input evidence together before asynchronous attribution and centralize homepage card fallback copy.
+
+- Bind entered-city evidence to the last input value so a delayed geo prefill after clearing the field cannot count as explicit demand.
+
+- Exclude ambiguous historical popup and Spice List city prefills from demand ranking. New edited city inputs record explicit market interest through the existing source city field without changing Firestore rules.
+- Refresh the corrected counts under the V3 cache. Retain identity-based synthetic exclusion and remove the unused synthetic flag projection.
+- Load event inventory inside the waitlist island to preserve cacheable GET requests. Keep the ticket and waitlist selection timestamps aligned.
+- Mark Notify Me bells decorative, extract homepage card styles into a CSS module and correct the roster maintenance instructions.
+
+## Five market waitlists and ticket ordering (2026-11-11)
+
+- Withdraw the Chicago December 4 and San Diego December 24 scheduled shows while keeping their history and eligibility for Notify Me.
+- Rank five markets using unique emails across leads and applications, explicit location aliases and Edison grouped under New York. Exclude active ticket markets before selecting five.
+- Show purchasable events first, then selected dated waitlists, then undated waitlists on the homepage and tickets page. Keep the existing homepage card design through a shared card component.
+- Version the aggregate cache and fix the missing gap between ticket cards and waitlist cards. Stack purchase controls below titles on small screens to avoid cramped city names.
+
+## Resolve monitoring and waitlist review findings (2026-11-11)
+
+- Retain pending synthetic checks and incident reports with GitHub’s bounded maximum queue. Skip redirect checks for superseded revisions while retaining cleanup.
+- Isolate offline smoke builds with an allowlisted child environment and empty environment-file directory.
+- Keep qualified city requests intact instead of assigning unknown qualifiers to another city.
+- Verify valid Notify Me-only pages when no tickets are available, while requiring visible checkout links and exact destinations for available shows.
+
+## California December tickets (2026-11-11)
+
+- Enable Los Angeles December 27 ticket purchases through the venue’s Eventbrite and publish its confirmed venue and Pacific show times. Remove contradictory venue-TBD and presale copy from the LA city page.
+- Correct San Francisco December 26 to 6 PM to 8 PM Pacific while retaining its existing ticket link, attribution and permanent URLs.
+
+## Monitor fixture URL checks (2026-11-11)
+
+- Match mocked GitHub and Gmail requests by exact hostname so the test harness rejects lookalike hosts.
+
+## Monitoring review corrections (2026-11-11)
+
+- Preserve custom recovery subjects, serialize upload journal updates and isolate malformed cleanup evidence.
+- Wait for deployments on each trigger, ignore superseded checks and distinguish canceled jobs from failures. Block first-party analytics in synthetic browsers and identify ticket checks with an explicit monitor user agent.
+
+## Production monitoring and test isolation (2026-11-11)
+
+- Add exact-attempt production signup checks with durable upload evidence, conditional cleanup, crash recovery and guarded retention. Exclude reserved test identities from customer views, marketing and counts.
+- Gate writes on deployed code and rules, classify monitoring failures and verify independent notification channels and external watchdog configuration.
+- Build isolated browser fixtures with nonfunctional Firebase identifiers and verify the real SDK upload metadata parser. Return an error when alert delivery fails.
+
+## Stable ticket page city exclusions (2026-11-11)
+
+- Keep the live waitlist section aligned with the dated city cards rendered at build time so a show date passing does not add a duplicate city card before the next build.
+
+## Waitlist timeout recovery (2026-11-10)
+
+- Release a canceled ranking refresh at its 15-second deadline so the next visitor can retry. Retain the last good ranking and prevent late work from clearing a newer refresh or starting cache writes.
+
+## Review reliability fixes (2026-11-10)
+
+- Exclude slash variants of show aliases from the sitemap, trigger cleanup on successful production deployment events and retain waitlist rankings across bounded refresh failures. Add explicit Redis fixture failures, a short retry delay, complete redirect failure reporting and keyboard regression coverage.
+
+## Complete review guard edge cases (2026-11-06)
+
+- Match JavaScript email trimming at the Firestore boundary, including Unicode whitespace, and verify each supported whitespace character in the emulator. Record the November 5 withdrawal directly on each canceled Texas placeholder.
+
+## Approved Claude review follow-up (2026-11-05)
+
+- Add a read-only deployed-redirect check for canonical destinations and tracking-query preservation. Run it after the matching build reaches production.
+- Retry transient Redis health failures once, preserve one older successful production deployment for rollback and use the shared canceled status for the four withdrawn Texas placeholders. Reject the reserved smoke identity at the Firestore lead-create boundary while preserving mocked browser flows and emulator-only database tests.
+
+## Live Redis health in packaged smoke tests (2026-11-05)
+
+- Add one authenticated read-only Redis PING to the packaged smoke test, using the artifact’s actual connection. Require PONG within five seconds and fail production builds on missing configuration or failed health checks. Keep allow/deny fixtures for behavior tests without changing real counters.
+
+## Integrate runtime smoke fixes from main (2026-11-05)
+
+- Resolve the overlap with PR #332 by retaining local Redis allow/deny fixtures without thrown fetch errors or external requests. Preserve main’s lint configuration, automation changes and documentation alongside this branch’s fixes.
+
+## PR review follow-up (2026-11-05)
+
+- Name the waitlist region for assistive technology, centralize its fallback copy and clarify that the highest-demand cities appear below dated shows. Strengthen failed-cache and deployment-safety regression tests and document the affected functions.
+
+## Automatic rescheduled-show redirects (2026-11-05)
+
+- Generate permanent event-page and ticket-route redirects from each show’s current and historical dates. Preserve canonical URLs, support repeated reschedules and reject ambiguous aliases. Restore old Philadelphia links and add current-date aliases for NYC, SF, LA and San Diego without duplicate sitemap entries.
+
+## Correct deployment-storage accounting (2026-11-05)
+
+- Corrected cleanup output and documentation: deleted deployments stop counting toward storage immediately, while daily usage peaks can remain visible. Recovery retention does not continue charging storage. Verified the account is Hobby and its Deployment Storage allowance is 10 GB.
+
+## Ranked city waitlists and isolated smoke tests (2026-11-05)
+
+- Removed 599 verified historical smoke-test lead records after owner approval. Exact identity, fixture contact values, source pages and unchanged document versions were checked before deletion. Post-cleanup verification found zero fixture records and all 650 non-test records unchanged.
+
+- Add Chicago December 4 as Notify Me. Below dated shows, display the ten highest waitlist cities without an upcoming tickets-page show, sorted by unique email count with alphabetical ties. Refresh counts daily on demand using a server-only aggregate cache; repeated submissions and the known smoke fixture do not inflate rankings.
+- Keep purchase links static and available independently of the waitlist lookup. Reuse the Notify Me dialog for asynchronously loaded cards.
+- Intercept lead capture and phone updates in browser smoke tests, block unmocked mutations and reject the reserved smoke email at the lead API before persistence or notifications.
+
+## Houston and Dallas waitlists (2026-11-05)
+
+- Keep Houston and Dallas as the last two tickets-page listings with Notify Me and no dates. Austin and San Antonio remain excluded.
+
+## Automatic deployment cleanup (2026-11-05)
+
+- Enabled project-level preview blocking so branches with older configuration cannot create preview deployments. Production auto-assignment remains enabled on `main`.
+
+- Added a project-scoped cleanup workflow after successful Vercel statuses and hourly. It protects the live production target, custom domains and in-flight releases. Requires the one-time `VERCEL_TOKEN` Actions secret; deleted deployments immediately stop contributing to storage usage.
+
+## Clear packaged rate-limit checks (2026-11-05)
+
+- Replaced intentionally rejected Redis calls in packaged smoke checks with local allow and deny fixtures. Configured builds must enforce a simulated denial with HTTP 429. Output explicitly distinguishes these checks from live Redis connectivity.
+
+## Tickets page Texas listings (2026-11-05)
+
+- Removed Texas show listings and their event structured data from the tickets page. Hide the sticky ticket CTA when no listed shows remain.
+
+## Preserve cached signup locations (2026-11-05)
+
+- Decode completed legacy city caches in place so offline visitors retain their location. Read city, region, country and timezone from the same completed cache. Discard incomplete records before a fresh lookup and keep failures distinct from success.
+
+## fix(sync): bounded order sync, stuck-order cap, safe cursor, completed-show window (2026-10-21)
+
+Recovered from the old sessions 65918 and 8546 after confirming main lacked each piece.
+
+- **Completed shows drop out of sync.** `orderSyncableEvents` skips shows more than 3 days past their date (in the show's own timezone), so one stale show can no longer hold the shared `changed_since` cursor back and stall Purchase tracking for every current show.
+- **Bounded runtime.** Purchase CAPI sends run through `mapWithConcurrency` (10 at a time) and use `AbortSignal.timeout`, so a hung Meta endpoint cancels instead of piling up. Previously up to 100 retries ran one by one at 3 seconds each.
+- **Stuck orders give up.** `purchaseCapiAttempts` counts failed deliveries, at most one per order per run; after 5 (or at once when Meta rejects the payload with Graph API code 100, which a retry cannot fix) the order is marked unrecoverable so it stops crowding out new orders in the 100-row retry query. The count and the give-up flag are carried forward when Eventbrite re-reports an order, so the budget never restarts. Timeouts, 5xx and 429 keep the full budget.
+- **Credential and transient faults never spend the budget.** An expired Meta token (HTTP 400 code 190, 401, 403), a code 100 subcode 33 (pixel not accessible to the token) and any `is_transient` fault leave an order's attempt count alone and stay retryable, so replacing the token or waiting out an outage recovers every pending purchase. Every CAPI failure, including a first-pass rejection, appears in the returned errors. A failed sent-flag write after a successful Meta delivery is reported as `sent-flag:` and no longer counts as a failed delivery.
+- **Stored CAPI state survives a missing token or failed read.** The state is read for every order; a failed read skips that order's upsert (and holds the cursor) instead of resetting a delivered or exhausted order to zero.
+- **Cursor safety.** The next `changed_since` is the time the run started, not the time it ended, so an order changed mid-run is not skipped.
+
+Closes the BUGS.md entries UNBOUNDED-SYNC-RUNTIME (both) and PERMANENT-RETRY-STARVATION (both).
+
+**Files:** `src/pages/api/sync-orders.ts`, `src/utils/concurrency.ts`, `src/lib/capi.ts`, `src/lib/capiRetryState.ts`, `src/lib/eventbrite.ts`, `src/types/analytics.ts`, plus tests
+
+## chore(ci): remove the weekly mutation audit workflow (2026-11-05)
+
+- Deleted `.github/workflows/mutation-audit.yml`, `scripts/mutation-audit-summary.mjs` and `MUTATION-AUDIT.md`. The workflow opened a draft PR (#326) every Monday to carry a report that could never be merged and was never read. The owner closed #326 and disabled the workflow; this removes the files so it cannot return.
+- `stryker.config.mjs` drops the `json` reporter (only the deleted script read it) and its stale comments. `npm run mutation:ratchet` is unchanged.
+- Removed the two queued ENHANCEMENTS.md findings about the deleted workflow. The Mac-side `weekly-quality-audit.sh` launchd job still runs Stryker; that is global config and was left alone.
+
+## fix(test): runtime smoke check fails open instantly, and lint stops scanning session worktrees (2026-11-05)
+
+- `scripts/check-server-runtime.mjs` faked Upstash being offline by throwing a network error. `@upstash/redis` retries thrown fetch errors 5 times with exponential backoff, which outlasted the 1500ms ceiling in `src/lib/rateLimit.ts`, so every `postbuild` run logged "Timeout: Upstash rate limit check" instead of failing open at once. The stub now returns a 503 response, which is not retried and matches how a real outage looks. The log lines came from the isolated build copy (`gmd-server-runtime-*` temp directory) that `postbuild` loads, not from live requests.
+- `eslint.config.js` now ignores `.claude/worktrees`. Nested session checkouts each carry a tsconfig and made `npm run lint` fail with "multiple candidate TSConfigRootDirs", which blocked pre-push.
+- Verified: `npm run test:runtime` exits 0 with no timeout lines, `npm run lint` exits 0, Codex tier E review APPROVED.
+
+## Geo route coverage and deployment guidance (2026-11-04)
+
+- Added direct geo endpoint tests so the decoding regression cases count toward CI patch coverage. Corrected the older deployment lesson to match the Git branch configuration.
+
+## Decode signup city names (2026-11-04)
+
+- Decode the Vercel city header before returning geo data. Invalid city encoding leaves the optional city blank. Refresh older session caches without reusing the encoded HTTP response, so existing visitors also get readable city names.
+- Added packaged API regression checks for encoded spaces, accented names and malformed headers, plus session-cache migration tests.
+
+## Restore production deployments (2026-11-03)
+
+- Replaced the environment-dependent ignored build command with Vercel Git branch rules that enable `main` and disable feature-branch previews. The previous command canceled production deployment of the merged New York ticket update, leaving the old Notify Me button live.
+
+## New York ticket metadata (2026-11-03)
+
+- Removed stale ticket placeholder metadata and recorded the live ticket link in the show history.
+
+## New York event copy (2026-11-02)
+
+- Replaced the November 13 show description with the requested first Friday date copy.
+
+## New York ticket link (2026-11-02)
+
+- Added the City Winery ticket link for the November 13 Manhattan show using the existing ticket button flow. Added the required start time, end time and price from the City Winery listing.
+
+## fix(vercel): skip Preview builds so deployment storage stays under the free tier (2026-10-26)
+
+- Vercel warned the team had used 100% of the 10 GB Deployment Storage. Cause: every branch push stored a ~200 MB Preview build (60 deployments existed, 46 of them Previews). Added `ignoreCommand` to `vercel.json` so only production builds run (`VERCEL_ENV`; exit 0 means skip). No CI workflow uses Previews (Playwright serves `dist/client` locally). Trade-off: the manual `npm run test:smoke:preview` script (`package.json`) needs a Preview URL, so it has nothing to test until Previews are turned back on. Skipped builds still appear as Canceled deployment records.
+- Deleted 57 old deployments (kept the 3 newest production; the production alias was confirmed to point at a kept one afterwards). Project retention was already 7 days.
+
+## test(notifications): cover producer-notification branches to satisfy patch-coverage gate (2026-08-27)
+
+- PR #230's patch-coverage gate failed at 75.6% (168-line threshold requires 80%) on the producer-notification commit below. Extracted `reportClaimFailure()` (and its `PortalSignupData` type) out of `ContestantPortal.tsx` into `src/components/reportClaimFailure.ts` so it can be unit-tested directly, without a full jsdom render of `WaiverPanel` (its `ResizeObserver`-based unlock never fires in jsdom, since `clientHeight`/`scrollHeight` are always 0 there) — this also fixed a `react-refresh/only-export-components` lint error the export had introduced.
+- Added `test/stage-waiver.test.ts` (previously zero coverage), covering the signer/producer dual-send success and rejection paths.
+- Split the 3-line `import { waiverReceiptWithText, producerWaiverNotification }` in `contestant-claim.ts`, `contestant-open-claim.ts`, and `contestant-show-claim.ts` into two single-line imports — the coverage tool's exclusion regex only recognizes single-line imports as unexecutable (see the new ENHANCEMENTS.md entry), so Prettier's line-wrapped form was flagged "uncovered" even though the underlying logic was already exercised by each file's existing tests.
+- Verified: `npm run check` -> 0 errors, `npm test` -> 1243/1243 pass, `DIFF_BASE_SHA=origin/main DIFF_HEAD_SHA=HEAD node scripts/diff-coverage.mjs` -> 168/178 changed lines covered (94.4%), passing the 80% gate.
+
+## feat(notifications): producer notification emails and PostHog failure parity for lead/waiver flows (2026-08-27)
+
+- **Lead capture** (`src/pages/api/capture-lead.ts`): a successful Spice List/waitlist signup only synced to Kit and never emailed the producer. Added `producerLeadNotification()` (`src/data/emails.ts`) and an awaited, try/caught `sendMail()` call gated on `NOTIFICATION_EMAIL` being set; failures route through the existing `alertOps({flow:"lead", stage:"success_email"})` path instead of throwing.
+- **Waiver/claim flows** (`contestant-claim.ts`, `contestant-open-claim.ts`, `contestant-show-claim.ts`, `stage-waiver.ts`): none of the four ever notified the producer, only the signer. Added a shared `producerWaiverNotification()` template and changed each route's single signer-receipt send into a `Promise.allSettled` dual send (signer receipt + producer copy), so a producer-email failure can never block or delay the signer's own receipt; each leg alerts independently via `alertOps` with its own `stage` (`receipt_email` / `producer_notify_email`).
+- **PostHog failure parity**: `LeadCaptureModal.astro`, `HomeSignup.astro`, `NotifyModal.astro`, `StandaloneWaiverForm.tsx`, and `ContestantPortal.tsx` caught failures via `reportFailure()` only, with no PostHog signal — a failed lead signup never even ran `identifyLead()`, so nothing in PostHog was tagged with the person's email. Added `trackError()` calls (matching `useApplyForm.ts`'s existing pattern) to all 8 catch sites across these 5 files, each carrying the typed email so failed attempts are now queryable in PostHog by email, not just recoverable from session replay.
+- Does not include a fix for the underlying dead Zoho mailer itself (missing `ZOHO_SMTP_USER`/`ZOHO_SMTP_PASS`/`NOTIFICATION_EMAIL`/`ALERT_WEBHOOK_URL` in Vercel production) — that's a credential gap, not a code change, reported separately.
+- Found and logged, not fixed here (pre-existing, out of scope): `zohoMailer.ts`'s `sendMail` has no bounded SMTP timeout, sitewide — see BUGS.md.
+- Verified with `npm run check` (0 errors, 308 files).
+
+## fix(ops): the security-rules gate stops drifting silently, and applicant emails stop reaching the public alert topic (2026-09-02)
+
+Two HIGH findings from the Codex 2026-08-12 review rounds, both open since the emulator suite and the push alert channel shipped.
+
+- **The Firestore/Storage rules job was advisory, not a gate.** `.github/workflows/ci.yml` has run `npm run test:rules` as its own job since PR #135, but the required-check list documented in `scripts/setup-branch-protection.sh` (and in `docs/security/REMEDIATION.md`, mirroring the "Protect Main" ruleset) still named only `Lint, Types, Test, Build`. Adding a CI job does not add a gate: an unlisted job is advisory, so a red rules job could merge green, and that job is the only thing standing between a `firestore.rules`/`storage.rules` regression and production (a rules/client mismatch took the apply form down for a week in July 2026). Both files now name `Firestore/Storage rules (emulator)` too. Being honest about how far that goes: the enforcement is a GitHub ruleset that no file here can read or write, and `setup-branch-protection.sh` is commented out in full (protection on a private repo needs GitHub Pro), so this closes the drift, not the gate. The gate closes when an operator adds the string in Settings (see the operator step below), and the finding stays open in `BUGS.md` until someone confirms it. What did change: all three files now say in writing that the second check is not live yet, and new `test/required-checks.test.ts` is the tie that was missing between them. It parses the job names out of `ci.yml` and the `contexts` array out of `setup-branch-protection.sh` and fails on any drift in either direction, plus it pins the two properties that make requiring every job safe (no path filter on the trigger, no job-level `if:`), because a required check that can decline to report blocks the PR forever, which is the PR #139 deadlock.
+- **The push webhook no longer leaks applicant addresses.** `alertOps` already withheld the `context` map from the ntfy body on the grounds that a topic URL is effectively public, but it sent `errorMessage` verbatim, and the cron summaries interpolate the recipient: `src/pages/api/cron/post-show.ts` and `followups.ts` build strings like "post-show email to priya@example.com: SMTP 535". Addresses are now redacted at the sink (`redactEmails`, applied by the new `buildWebhookBody`) rather than at each caller, so no future caller can reintroduce the leak, and the unredacted message still reaches the producer over the email channel. Redaction runs BEFORE the 2000-char bound, not after: a cut landing inside an address, which the multi-failure cron summaries make a real case, would otherwise leave a fragment with no `@` left in it, which no address pattern can find and which still names the applicant. The diagnosis survives redaction; only the identity is removed. The pattern is deliberately broader than a conventional address shape, because the redactor has to cover every address the app lets in: `src/utils/validateEmail.ts` accepts any non-space, non-`@` character in the local part, so a first pass restricted to `[\w.+-]` matched none of `priya!@example.com` and sent the whole address through. Over-redacting text merely shaped like an address (a versioned package spec) is the safe direction, since the full text is on the alert email. `test/ops-alert.test.ts` pins all of it, including the truncation ordering, the punctuation local parts and the context-never-sent rule. Two later review rounds moved the pattern again; where it landed is the last bullet below.
+- Also folded the unattended pass's scratch item lists into the docs they belong in and gitignored the pattern (`.claude-*`), and left `[PUSH-GUARD-BYPASS]` open in `BUGS.md` with the fix written out: `.husky/pre-push` guards the checked-out branch instead of the refs it receives on stdin, so `git push origin HEAD:main` from a feature branch still slips past it. Every write to a git hook is refused in an unattended pass, so it needs an authorized session.
+- The first Codex round on this same work filed three HIGH findings. Two are folded in above (the local-part gap in the redaction pattern, and the overclaiming that treated a documented required check as a live one). The third, that requiring every `ci.yml` job and banning job-level `if:` is a repo-wide policy beyond the finding's scope, is recorded as a won't-fix decision in `BUGS.md`: that policy is the owner's, is written in the `ci.yml` header since 2026-07-14, and the test asserts it in the two files that can drift from it rather than inventing it.
+- **A second Codex round found the redaction pattern was still narrower than the validator, on the other half.** The first fix widened the local part to match everything `validateEmail` accepts and said so in a comment, but the domain half was rewritten at the same time into `[^\s@.]+(?:\.[^\s@.]+)+`, which requires exactly one dot between labels. The validator's `[^\s@]+\.[^\s@]+` asks only for one dot with at least one character on either side of it somewhere in the domain, and its `[^\s@]` classes treat a dot as an ordinary character, so `priya@exa..mple.com`, `priya@.example.com` and `priya@example.com.` are all accepted at the apply form and matched by NEITHER pattern, which is not a partial redaction but the whole address published to the public topic. That round widened the domain half again and asserted the coverage relation in `test/ops-alert.test.ts` for the first time, running every candidate through the real `validateEmail` before requiring it to disappear from the webhook body. A bare `@garammasaladating` handle is still left alone, since an address needs a local part.
+- **The drift test now reads the third file it was documented as guarding, and the advisory allowlist exists.** `docs/security/REMEDIATION.md` and `BUGS.md` both said `test/required-checks.test.ts` failed when three files drifted apart, and it read two: the human-facing `- Require status checks:` line in the doc was unchecked, which matters because that line is the click path an operator types into the ruleset by hand, so a stale name there hands out a check name no job reports. The test parses that line (semicolon-separated, since a check name has commas of its own) and asserts it equals the `contexts` array, and the doc now states the format so an editor knows the line is parsed. Separately, the test's header offered a named exception list for jobs that deliberately do not gate, and no such list existed. It does now: `ADVISORY_JOBS`, empty, one entry per job with the reason it does not gate, exempting only those jobs from the set-equality and no-`if:` assertions, plus a test that every entry names a real ci.yml job and carries a reason. A promised escape hatch that does not exist is the same failure as an undocumented one: the next person adding an advisory job finds no list and edits the assertion instead.
+- The second round also reported an extra blank line at the end of `BUGS.md` (`git diff --check`), fixed here, and its three fixed findings are out of `BUGS.md` and `ENHANCEMENTS.md` per the doc routing: what stays open there is the operator's ruleset click path and the won't-fix decision.
+- **A third Codex round: the coverage claim was asserted against a table, not against the grammar, so it could still go stale.** The second round's test ran each address through `validateEmail` and then through the redactor, which proves the ten addresses in the table are covered and nothing else. The claim written above them, and in the code comment, was that the redactor covers everything the validator accepts. A future loosening of `validateEmail` accepts a new shape, the table does not know about it, the suite stays green and the address ships. Both halves are fixed rather than the wording. The redactor no longer describes an address at all: it is `[^\s@]+@[^\s@]+`, a run, an `@`, a run, with the validator's one extra requirement (the dot) dropped instead of restated, so it is a superset of the front door by construction and there is no rule left in it to fall behind a widened validator. Restating someone else's grammar in a second place is what failed in both earlier rounds, so this round removed the restatement instead of correcting it a third time. And the test now sweeps the input space instead of remembering examples: every string up to eight characters over `a @ .`, every string up to seven over `a @ . space` (31,684 candidates, covering how many `@`s, where the dots fall, and how `trim()` and `\s` treat the edges), plus every printable ASCII character, tab, newline, non-breaking space, `é`, an emoji and a fullwidth full stop dropped into each of seven structural positions of an address. Every candidate `validateEmail` accepts must leave no `@` behind. Loosen the front door in any way those sweeps can express and this fails, with no row for anyone to remember to add.
+- **The advisory-job escape hatch did not actually work.** `test/required-checks.test.ts` told the next person adding a non-gating CI job that it costs one line in `ADVISORY_JOBS`, while its own parser-sanity check asserted the job list equalled exactly `["check", "rules"]`. Adding any third job failed that assertion, with a message about the parser rather than about the job, in a file the person adding the job had no reason to open. The guard now asserts the known jobs are present rather than that they are all there is (the required-context lists likewise have a floor rather than an exact count), which is all a non-vacuity guard needs: the tests that decide whether a job gates are the set-equality ones below it, and they already exempt declared advisory jobs. Adding an advisory job is now the documented one-line edit.
+- Also corrected a comment that had been wrong since the second round and was repeated into `CHANGELOG.md` and `LESSONS.md`: it said the validator allows dots anywhere but the first and last position of the domain, while its own examples (`priya@.example.com`) showed a leading dot being accepted. `[^\s@]` includes dots, so the only real requirement is one dot with a character on either side of it somewhere in the domain, which also makes `priya@example.com.` and `priya@..a` valid front-door addresses. A wrong sentence about a security boundary is how the next person decides a pattern is fine without checking it.
+- **A fourth Codex round: the redactor stopped at the first address in a run, and beheaded the second instead of removing it.** `[^\s@]+@[^\s@]+` is greedy and its runs cannot cross an `@`, so on `priya@example.com,raj@other.example` the domain run swallowed the comma and `raj` with it, then stopped: the match was `priya@example.com,raj`, and `@other.example` stayed in the public body. Both local parts were gone and the second domain was published, which on a personal address still names the person. That is not a hypothetical separator: the cron summaries join their own failure lines with newlines, but each line embeds a caught exception's message, and SMTP and transport errors list rejected recipients comma-separated with no space. The `@`-joined run now repeats (`[^\s@]+(?:@[^\s@]+)+`), so a whole `@`-joined chain redacts as one unit, which is the same over-redaction direction the rest of the pattern already takes. The repetition adds no backtracking ambiguity, since no run can match the `@` that separates it from the next. The sweep had the matching blind spot, and it was structural rather than a missing row: it fed one address at a time into a whitespace-delimited wrapper, so nothing it could generate expressed adjacency. There is now a composition sweep of the same kind as the grammar one, pairing addresses the real `validateEmail` accepted (sampled evenly across both structural sweeps, not hand-picked) and joining them with every character in the character sweep plus the empty string. What it asserts is that no `@` survives still attached to text, since a lone `@` between two redactions is the same thing the `@garammasaladating` case deliberately leaves alone.
+- **The advisory allowlist exempted four job names it never listed.** `ADVISORY_JOBS` was a plain object and membership was tested with `job.id in ADVISORY_JOBS`, which walks the prototype chain, so a `ci.yml` job named `constructor`, `toString`, `valueOf` or `hasOwnProperty` answered true and was dropped from the gating set with no entry in the list at all: an undeclared advisory job, the precise failure the list exists to make impossible, and one the parser's job-id pattern accepts. It was latent while the parser guard pinned the job list to exactly `["check", "rules"]` and became reachable when the round before this one relaxed that guard to a membership check, which was the right relaxation for the reason recorded above. `ADVISORY_JOBS` is now a `Map`, which also avoids the mirror problem on the writing side (a `__proto__:` key in an object literal sets the prototype instead of adding an entry), membership goes through one `isAdvisory()` helper so no later caller can reintroduce `in`, and a test runs those four names through the real parser and the real predicate to pin that they gate.
+- **A fifth Codex round: the pin for that fix denied the escape hatch to the four names it pinned.** The regression test added above asserts that `constructor`, `toString`, `valueOf` and `hasOwnProperty` come back non-advisory from the real parser and the real predicate, and it asserted that as a hard-coded `[]`. Correct while `ADVISORY_JOBS` is empty, wrong the moment someone declares one of those ids advisory the way the file tells every other job id it can be declared: the entry would have a reason and a matching `ci.yml` job, would satisfy the "declares every advisory job against a real ci.yml job" test beside it, and would still fail this one with a message about `Object.prototype` keys. That is the same failure the round before last fixed in the parser guard, which pinned the job list to exactly `["check", "rules"]` and greeted anyone adding a third job with a complaint about the parser. The expectation is now derived from the allowlist itself (`inherited.filter((id) => ADVISORY_JOBS.has(id))`), which evaluates to `[]` today, so the prototype-chain regression stays pinned bit for bit while a declared exemption is allowed to be one. Reintroducing `in` on a plain object still fails it, since the four ids would then answer advisory while the map lists none. `LESSONS.md` carries the general form: a regression test asserts the invariant against the source of truth, not a snapshot of what the source of truth says today, because "no prototype name is exempt" and "nothing is exempt unless listed" agree only while the list is empty.
+
+**Operator step:** the ruleset is the real enforcement and lives in GitHub, not in this repo. Open the repo on GitHub, then Settings, then Rules, then the "Protect Main" ruleset, and under "Require status checks to pass" add a second check named exactly `Firestore/Storage rules (emulator)` (copy the string, the parentheses and spacing must match `ci.yml`'s job name character for character). Until that is added, this change only fixes the documentation of the gate, not the gate. To confirm it took: open any PR, and the merge box should list two required checks instead of one.
+
+**Files:** `.github/workflows/ci.yml`, `scripts/setup-branch-protection.sh`, `docs/security/REMEDIATION.md`, `src/lib/opsAlert.ts`, `test/required-checks.test.ts`, `test/ops-alert.test.ts`, `BUGS.md`, `LESSONS.md`, `.gitignore`
+
+## fix(tests): repair the 75 failing smoke tests (2026-10-21)
+
+The weekly smoke suite had failed every run since August, and the same 75 cases failed on Node 22 and Node 24. The site was fine and the tests had gone stale: the HomeSignup, LeadCaptureModal and NotifyModal tests now complete the optional phone step before expecting success, the footer test checks the data driven city list by shape instead of five fixed cities, the city page test checks the heading is in the page (it is hidden at 1024px and below by design), the waiver test uses the waiver checkbox, and the Firebase mock answers `accounts:lookup`. The Apply happy path now proves auth, photo upload and the Firestore write are reached in order; the real success path stays with the daily synthetic monitor because the Firestore write channel cannot be faked with a canned reply. The full suite passes 319 of 320 on Node 24 (one third party accessibility flake retried green, queued in BUGS.md).
+
+**Files:** `tests/smoke/critical-flows.spec.ts`, `tests/smoke/site.spec.ts`, `LESSONS.md`
+
+## chore(runtime): move the project to Node 24 (2026-10-19)
+
+Node 22 moves to maintenance, so `.nvmrc`, `engines.node` (now `>=24.15.0 <25.0.0`, the floor set by jsdom's dependencies), all seven CI `setup-node` steps, README and CONTRIBUTING now name Node 24. Vercel reads `engines.node`, so production follows. `@types/node` moved from 26 to 24 so the types match the runtime major. Node 24 bundles npm 11, which matches the lockfile writer. Verified on Node 24.22.0: `npm ci`, lint, `astro check`, 1,304 unit tests and `astro build` all pass.
+
+## fix(deps): remove sprintf-js from the dev tree to close Dependabot alert #111 (2026-10-19)
+
+`sprintf-js` (denial of service through unbounded precision specifiers) has no patched release: 1.1.3 is the latest and is also affected. It only reached the project through Lighthouse CI: `@lhci/cli` to `@lhci/utils` to `js-yaml@3` to `argparse@1`. Bumping the parent was not an option because `@lhci/cli` 0.15.1 is already the latest, and forcing `js-yaml@4` would break `@lhci/utils`, which still calls the removed `yaml.safeLoad`.
+
+`js-yaml@3` only imports `argparse` in its own command line tool, never in the library code Lighthouse uses, so an `overrides` entry now points that one edge at `argparse@2.0.1`. That version has no dependencies and was already in the lockfile, so no new package is added. `sprintf-js` and the nested `argparse@1.0.10` are gone from `package-lock.json`. Dev tooling only, nothing ships to the live site.
+
+**Files:** `package.json`, `package-lock.json`
+
+## fix(deploy): stop installing dev-only tools on Vercel (2026-10-19)
+
+Every Vercel build installed `firebase-tools` and `@lhci/cli`, two dev-only tools the site never uses at build or run time. They were the source of all the deprecated package warnings in the build log (rimraf, inflight, glob, node-domexception, json-ptr) and of the `re2` install script note. Those old versions are pinned inside the two tools, so they cannot be upgraded away.
+
+The Vercel install command is now `npm ci --omit=dev`. Everything the build needs (`astro`, the Vercel adapter, `firebase`, React) already lives in `dependencies`. A production-only install followed by the full `npm run build`, including the after-build runtime check, passes locally with neither tool present.
+
+Left alone on purpose: the chunk size note comes from the server bundle, so it does not affect what visitors download, and `cache-dir` is a Vercel side setting. The Vercel project Node setting still says 24.x while `package.json` pins 22; that is a dashboard change, not a repo change.
+
+**Files:** `vercel.json`
+
+## fix(runtime): restore ticket redirects and API startup (2026-10-19)
+
+Ticket clicks returned Vercel's `FUNCTION_INVOCATION_FAILED` because `@astrojs/vercel` 11.0.13 (arrived via the October Dependabot bumps) made the server entrypoint import the adapter's build-time code, including Rolldown. Rolldown's native binary is not shipped to the deployed function, so the shared server crashed on startup before handling ticket, form or lead requests. Astro fixed this upstream in 11.0.14 (withastro/astro#18328) by moving the shared constants into an import-free module. The adapter is now on 11.0.16; no bundler override is needed. The lockfile picked up in-range patch and minor updates to shiki, side-channel and a few other transitive packages.
+
+The build also starts a copy of the packaged server outside the checkout, with credentials removed and external fetches blocked. It checks API module loading, the ticket links rendered on the tickets page, attribution forwarding, location lookup and form validation guards. This gate runs before a Vercel build can complete. Rebuilding with adapter 11.0.13 fails the check with the exact production native binding error; 11.0.16 passes with 29 API modules and two ticket redirects.
+
+Verification: 1,304 unit tests passed, lint passed and Astro reported zero errors or warnings. The production build and isolated runtime check passed. Live release verification remains an owner action after merging.
+
+Both actual ticket anchors opened the expected tabs at desktop and mobile sizes with no page errors. The broader critical-flow browser suite passed 12 of 24 cases; form fixture and selector failures are recorded in `BUGS.md` for the overnight lane. Successful live form delivery is not claimed by the runtime guard checks.
+
+## feat(events): new Philadelphia show Dec 6 at Next In Line Comedy (2026-10-11)
+
+Sunday December 6 2026, 6:30 to 8 PM, BYOB, tickets on the venue's Eventbrite (ID 2002925676616). Appears on the tickets page, home shows section and gets the `/events/philadelphia-2026-12-06` landing page with Event JSON-LD. Date, time and venue verified against the live Eventbrite listing; the venue matches the existing `VENUE_NEXT_IN_LINE` constant exactly, so no new venue was added. A pin test in `test/events.test.ts` protects the date, times and venue from accidental edits.
+
+**Files:** `src/data/events.ts`, `test/events.test.ts`, `EVENTS-HISTORY.md`
+
+## fix(deps): clear the 11 production advisories blocking every Dependabot PR (2026-10-11)
+
+Eight Dependabot security PRs were all failing CI and none of them could ever pass. The audit gate checks the whole production dependency tree, so each PR fixed one advisory while its own CI still saw the other seven. Four of the advisories had no Dependabot fix at all: `@firebase/firestore` pins `@grpc/grpc-js: ~1.9.0` and the patch is 1.13.6 or newer, so the fix sits outside the range firebase allows and no firebase release changes that.
+
+Resolved in one lockfile pass plus one override, taking the gate from 11 production advisories (10 high, 1 moderate) to zero. The repeat cause is fixed too: Dependabot `groups:` default to version updates only, which is why security advisories arrived one PR each, so a `security` group with `applies-to: security-updates` now batches them.
+
+`src/utils/locationDisplay.test.ts` was the other half of the deadlock. It hand rolled a Firestore `Timestamp` and asserted it with a single cast, which breaks whenever the vendor type changes shape, and that is the type error that killed the 32 package group PR #288. The four other test files that fake a `Timestamp` all use `as unknown as`, so this one now matches them. Its `income` fixture also held a stale bracket written with an en dash that `INCOME_OPTIONS` no longer contains.
+
+**Verification:** lint passed, `astro check` 0 errors across 317 files, 1303 tests passed across 99 files, build completed, and `npm audit --audit-level=high --omit=dev` reports 0 vulnerabilities.
+
+**Files:** `package.json`, `package-lock.json`, `.github/dependabot.yml`, `src/utils/locationDisplay.test.ts`, `docs/security/REMEDIATION.md`
+
+## feat(events): reschedule Philadelphia and add Chicago (2026-09-28)
+
+Philadelphia is now Sunday October 4 2026 from 7:30 to 9 PM at Next In Line Comedy. Chicago is now Saturday October 24 2026 from 6 to 7:30 PM at The Lincoln Lodge. Both shows use their live Eventbrite listings and receive updated event landing pages with Event JSON-LD. Event schema generation now respects each show's IANA timezone, so Chicago publishes its correct Central Time UTC offset.
+
+**Files:** `src/data/events.ts`, `src/utils/eventSchema.ts`, `src/utils/timezone.ts`, `test/events.test.ts`, `src/utils/eventSchema.test.ts`, `src/utils/timezone.test.ts`, `EVENTS-HISTORY.md`
+
+## feat(mixers): guest confirmation emails + auto waitlist state once a mixer ends (2026-09-15)
+
+PR #272. Two related gaps in the mixer RSVP flow, both surfaced by tonight's Romae mixer.
+
+- **RSVPs now get an email.** `/singles-mixers`' FAQ already promised "we will email you the details too", but `notify-mixer-rsvp.ts` only ever emailed the owner. It now sends a best effort guest email too, mirroring the applicant welcome pattern in `notify-application.ts`: `mixerRsvpDetails` while the mixer is still upcoming, `mixerRsvpMissed` once it has ended. `isMixerUpcoming()` is the single shared source of truth for "has this mixer ended" that the API route, `singles-mixers.astro` and `cuffing-season.astro` all read, instead of each computing it separately.
+- **cuffing-season.astro now handles a mixer that already happened.** This page (the share link for one specific event) had no such handling at all: it would keep showing the RSVP form and sending every submitter, and every returning device, to a Partiful invite for an event that was long over. It now checks `isMixerUpcoming()` the same way `singles-mixers.astro` already did: once the mixer's end time passes, the page swaps to "This Event Has Already Happened" plus a waitlist signup, the head script stops auto redirecting returning devices to a dead invite, and a failed submit shows an inline error instead of sending the person to Partiful. Pointing `NEXT_MIXER` at a real future date brings the live event copy back automatically, on both pages.
+- **singles-mixers.astro's past state copy reworded to match:** "This Event Has Already Happened. Add your name to the list below and we will email you the moment the next mixer is on the calendar."
+
+**Files:** `src/data/emails.ts`, `src/pages/api/notify-mixer-rsvp.ts`, `src/data/mixers.ts`, `src/pages/cuffing-season.astro`, `src/data/cuffing-season.ts`, `src/pages/singles-mixers.astro`, `test/notify-mixer-rsvp.test.ts`
+
+## fix(mixers): RSVP failures still reach Partiful, form errors say what is wrong (2026-09-12)
+
+PR #265 follow-up covering the two functional gaps and the open CodeRabbit threads.
+
+- **Nobody misses the party on our error.** When saving the RSVP fails on valid input, the person is sent to Partiful anyway instead of being stranded on "Something went wrong": cuffing-season always redirects, singles-mixers redirects while the mixer is upcoming and falls back to an honest inline error once it has passed (no live invite to send anyone to). The owner is still paged with the person's name and email via the keepalive failure alert, so the lead is recoverable either way. The returning-visitor storage key is not set on failure.
+- **Specific errors before the server is ever involved.** Both forms now validate client-side with the same `validateEmail` the apply form and `/api/capture-lead` use: a bad email says "Please enter a valid email address", a missing name says "Please enter your name.", errors appear inline after leaving the field (with `aria-invalid` and `aria-describedby` wiring) and the submit button stays disabled until both fields are valid. The generic failure copy is now reserved for genuine server failures.
+- **One shared module instead of two near-duplicate scripts.** The whole flow lives in `src/lib/mixerRsvpForm.ts` with 9 DOM tests; each page's `<script>` is a TS-free init call, which also clears the known dev-server 500 on TypeScript inside `.astro` scripts for these two pages.
+- **BUGS.md scope correction per CodeRabbit.** `verify-turnstile.ts` was removed from the mail-spam Origin-auth entry (it sends no mail and reads no name or email) and got its own entry for the config-dependent fail-open when `TURNSTILE_SECRET_KEY` is unset.
+
+**Files:** `src/lib/mixerRsvpForm.ts`, `src/lib/mixerRsvpForm.test.ts`, `src/pages/cuffing-season.astro`, `src/pages/singles-mixers.astro`, `src/data/cuffing-season.ts`, `src/data/mixers.ts`, `BUGS.md`
+
+## feat(events): new Philadelphia show Sep 27 at Next In Line Comedy (2026-09-02)
+
+Sunday September 27 2026, 7:30 to 9 PM, tickets on the venue's Eventbrite (ID 1999515971095). Appears on the tickets page, home shows section and gets the `/events/philadelphia-2026-09-27` landing page with Event JSON-LD. Details verified against the live Eventbrite listing.
+
+**Files:** `src/data/events.ts`
+
+## refactor(events): plain language ticket source labels + Aug 28 Philly correction (2026-09-02)
+
+The `TicketSource` values `eventbrite-owned` and `external` said nothing about who actually sells the tickets, and `external` lumped two different situations together. New values: `our-eventbrite` (our account, order data and purchase tracking available), `their-eventbrite` (a venue or promoter's Eventbrite account, clicks only), `other-platform` (non-Eventbrite ticketing like City Winery and DC Comedy Loft) and `none` (TBA notify-me cards with nothing on sale yet). Every entry remapped mechanically by URL; zero behavior change, code still only branches on "is this our account".
+
+Data correction in the same pass: the Aug 28 Philadelphia show was ticketed on Next In Line Comedy's own Eventbrite (owner confirmed), so its entry moves from our-account to their-account.
+
+The order-sync filter was extracted into an exported `orderSyncableEvents()` helper with its own test (`test/sync-orders.test.ts`) pinning the semantics: only our-account shows with a listing ID sync, and a their-eventbrite listing with a real public ID (the Los Angeles case) stays excluded. This satisfies the CI patch coverage gate on the changed line.
+
+**Files:** `src/data/events.ts`, `src/pages/api/sync-orders.ts`, `src/pages/events/[slug].astro`, `src/lib/eventbriteContent.ts`, `src/utils/eventSchema.test.ts`, `test/go-redirect.test.ts`, `test/sync-orders.test.ts`
+
+## fix(apply): CodeRabbit review round on PR #244 (2026-08-31)
+
+Seven review findings addressed on the apply overhaul before merge (one refuted as a false positive):
+
+- `firestore.rules`: an empty `photoPaths` list is now only accepted together with `photoUploadFailed: true`, so no application can exist with zero photos and no follow-up indicator (two new emulator tests pin it; still safe to deploy before or after Vercel).
+- `/api/alert-failure`: the Redis dedupe key now carries a SHA-256 digest of the identity instead of the raw email or URL (no PII in key metadata), and when delivery fails on EVERY channel the dedupe claim is released so the next report of the incident pages instead of being suppressed for an hour. `alertOps` now reports whether any configured channel actually delivered.
+- `useApplyForm`: the completed-application lead flip is guarded on the captured email, so correcting your email mid-form can never mark the old email's lead as completed.
+- `ApplicantModal`: the photos-failed notice carries `role="alert"`.
+- The synthetic monitor's values now each CROSS the former caps that rejected real applicants (height 23 chars vs old 20, phone 38 vs old 20, pitch ~2,400 vs old 2000), so a regression to any old limit fails the monitor.
+- Test fixture fixes: `submittedAt` added to the ApplicantCard fixture (required by the `Application` type).
+
+## fix(apply): no human ever hits a length limit again, photo failures stop losing applicants, abandoned forms still leave a lead (2026-08-30)
+
+The apply form worked for short answers (the synthetic monitor stayed green) but rejected real people: Firestore rules capped every text field (pitch 2000, phone 20, height 20, type 50 vs a form maxLength of 200) and the form never validated lengths, so a long pitch or "5 feet 8 inches (172cm)" died at submit with "Missing or insufficient permissions" and the whole application was thrown away. Confirmed victims since alert emails started working Aug 27: Akshay (Aug 30, Edmonton) and Dua (Aug 27, retried 4 times producing 4 duplicate alert emails).
+
+- **Invisible anti-bot ceilings replace human-facing limits.** New `src/lib/applicationFieldLimits.ts` is the single source of truth: free text 1,000 chars, pitch 50,000 (a 20-page essay), email 320 (RFC max), phone 50, instagram 100. `firestore.rules` caps are 4x the client caps because rules `size()` counts bytes while JS `.length` counts UTF-16 units, so anything the client accepts provably passes the rules. Removed the `maxLength={200}` on the type field (the deployed rules capped it at 50, a live rejection trap). `getFieldErrors()` now validates every ceiling with a plain-words inline error on the field itself, so on the rare crossing the applicant is told exactly what to trim instead of losing everything.
+- **Photo upload failure no longer costs the application.** The document is written with whatever photos succeeded plus `photoUploadFailed: true`, the success panel tells the applicant to DM photos to @garammasaladating, a `photo_upload` failure alert still pages, and the admin dashboard shows a "Photos failed" pill (`ApplicantCard`, `ApplicantModal`). Storage path extensions are sanitized to `/^[A-Za-z0-9]{1,10}$/` with a `jpg` fallback so a filename like "holiday photo.HEIC" can never produce a rules-rejected path (closes the PHOTO-PATH-MISMATCH review finding).
+- **Progressive contact capture.** On blur of a valid email the form silently creates a lead (`source: apply_form_partial`) via the existing capture-lead path, then updates it as phone, instagram and name get filled; a completed application flips the lead to `apply_form_completed`. An abandoned form now still leaves reachable contact info. `capture-lead`/`update-lead` APIs, `validLead()`/`validLeadContactUpdate()` rules, the admin Waitlist tab and CSV export all carry the new name and instagram fields.
+- **One failure incident = one email.** `/api/alert-failure` dedupes on `alert:{flow}:{stage}:{identity}` via atomic Upstash `SET NX EX 3600`, failing open when Redis is down (an alert channel never fails closed). Dua-style retry storms now page once per hour per incident.
+- **Alert emails no longer corrupt URLs.** `zohoMailer` sends body text as base64 instead of quoted-printable, fixing `?city=Edmonton` rendering as `city�monton`.
+- **The monitor now submits like a real person.** `apply-monitor.spec.ts` fills a multi-paragraph pitch, `5'8" (172 cm)` height and a formatted phone, so a future length-contract break pages within 6 hours instead of surfacing as angry applicants. Emulator rules tests pin the contract: a 40,000-char pitch, emoji-heavy text, spelled-out height and formatted phone are ACCEPTED; `photoPaths: []` + `photoUploadFailed` accepted; non-bool `photoUploadFailed` rejected.
+- Also closes the long-open CRITICAL apply-outage entry in BUGS.md: its blocking operator step (the #135/#208 rules deploy) verifiably landed (drift check green, monitor green 10 straight runs), and this change fixes the remaining mechanism that rejected real applicants.
+- Verified with scoped vitest (capture-lead, update-lead, alert-failure, admin-leads, waitlist-tab, application types: all passing) and `npm run test:rules` (45/45 passing including the new contract pins).
+
+**Operator step:** `firebase deploy --only firestore:rules` (pure loosening, safe to run before or after the Vercel deploy; it is what un-breaks Akshay/Dua-style submissions).
+
+**Files:** `src/lib/applicationFieldLimits.ts`, `firestore.rules`, `src/components/apply/useApplyForm.ts`, `src/components/ApplyPage.tsx`, `src/components/apply/ApplySuccessPanel.tsx`, `src/data/copy.ts`, `src/types/application.ts`, `src/components/admin/ApplicantCard.tsx`, `src/components/admin/ApplicantModal.tsx`, `src/components/admin/WaitlistTab.tsx`, `src/pages/api/capture-lead.ts`, `src/pages/api/update-lead.ts`, `src/pages/api/admin/leads.ts`, `src/pages/api/alert-failure.ts`, `src/lib/leadSubmission.ts`, `src/lib/failureAlert.ts`, `src/lib/zohoMailer.ts`, `test/rules/*.rules-test.ts`, `test/capture-lead.test.ts`, `test/update-lead.test.ts`, `test/alert-failure.test.ts`, `tests/synthetic/apply-monitor.spec.ts`
+
+## fix(tickets): stop blocking the redirect on tracking calls, add loading state to same-tab CTA (2026-08-27)
+
+- `/api/go/[slug].ts` was awaiting an unbounded Redis rate-limit check and a Meta CAPI call before sending the 302, so a slow Redis/Meta response stalled the entire ticket flow for up to ~10s. Both now run after the redirect via Vercel's `waitUntil()`, with a new 1.5s timeout ceiling on the Redis call (`src/lib/rateLimit.ts`) so it can never hang unbounded again.
+- The same-tab "Get Tickets" CTA (`EventTicketCta.astro`, the page paid Instagram ads land visitors on, deliberately same-tab rather than `target="_blank"` because in-app browsers handle popups unreliably) gave no feedback while waiting. Added an instant loading state: label swap, spinner, `aria-busy`, click-guard, and bfcache restore (`src/lib/ticketCtaTracking.ts`).
+- Post-review fixes (Codex, tier E): moved `getLimiter()` inside `enforceRateLimit()`'s try block so a malformed Upstash env value fails open instead of rejecting every one of the 11 routes that call it; the click-guard now calls `preventDefault()` so a second Enter/click during the loading window can't outrun the beacon-flush delay; added a regression test proving the redirect resolves before the backgrounded rate-limit/CAPI work settles.
+- `LESSONS.md`: this exact symptom ("nothing happens for 5 to 10s after tapping Get Tickets") has now recurred twice for two different root causes. Recorded the rule that any checkout hop with a network dependency needs both a non-blocking backend and instant click feedback, not just one.
+- Verified with `npm run check` (0 errors), `npm run build`, `npm run lint`, and `npm test`.
+
+**Files:** `src/pages/api/go/[slug].ts`, `src/lib/rateLimit.ts`, `src/lib/rateLimit.test.ts`, `src/lib/ticketCtaTracking.ts`, `src/components/events/EventTicketCta.astro`, `test/go-redirect.test.ts`, `LESSONS.md`
+
+## fix(deps): resolve npm audit high-severity findings via lockfile resync (2026-08-02)
+
+The required Lint/Types/Test/Build CI check (`npm audit --audit-level=high --omit=dev`) started failing on every PR because 5 transitive packages (`astro`, `svgo`, `postcss`, `brace-expansion`, `tar`) were pinned in `package-lock.json` at versions inside their existing `package.json` semver ranges that carried known high-severity advisories; the ranges themselves were never violated, so this was not a lockfile drift or an invalid-version problem. A plain `npm audit fix` (no `--force`) moved each package forward to a newer version still inside its existing range: `astro` 7.0.7 to 7.1.6, `svgo` 4.0.1 to 4.0.2, `postcss` 8.5.16 to 8.5.25, `brace-expansion` 5.0.7 to 5.0.9, `tar` 7.5.19 to 7.5.22 (all patch or minor). Zero breaking changes, `package.json` untouched. 3 remaining moderate `@opentelemetry/core` findings (via `firebase-tools`) are devDependency-only and already excluded by the CI gate; logged as an open item in `BUGS.md` rather than forcing a breaking `firebase-tools` downgrade for a non-gating finding.
+
+## fix(ci): stop the patch-coverage gate from failing already-tested code (2026-08-26)
+
+- `scripts/diff-coverage.mjs` only checked Istanbul `statementMap` hits, so it never credited function-signature lines (which `@vitest/coverage-v8` proves covered only via `fnMap`/`f`, not `statementMap`) and it counted blank lines, comments, import statements and type declarations as "uncovered" even though no coverage tool can ever instrument them. This false-flagged well-tested PR #223 at 76.3% patch coverage against the 80% threshold. Now credits `fnMap`/`f` hits, excludes structurally uninstrumentable lines from the denominator, and rescues a Prettier-wrapped declaration's opener line when the next line's hit count proves the statement ran. Re-run against the same diff: 53/53 real lines covered (100%), 27 correctly excluded. See LESSONS.md.
+- Verified with `npm run lint`, `npm run check` (0 errors), full `npx vitest run` (1228/1228 passing), and `npm run test:rules` (36/36 passing).
+
+## fix(test): stop the Firestore rules-test suite from wiping its own fixtures (2026-08-26)
+
+- `test/rules/public-write.rules-test.ts` and `test/rules/apply-flow.rules-test.ts` shared one hardcoded emulator project ID (`demo-garam-masala`), so Vitest's default parallel file execution let one file's `beforeEach(clearFirestore)` wipe a document the other file had just seeded mid-test, intermittently failing with a null `resource.data` evaluation error. Gave each file its own unique project ID so the emulator's built-in per-project isolation does the job instead of serializing the suite. See LESSONS.md.
+- Verified with 4 consecutive full runs of `npm run test:rules` (36/36 passing each time), where before the fix this failed roughly 1 in 3 to 4 runs.
+
+## fix(monitoring): close out 14 open GitHub issues from PostHog error tracking (2026-08-26)
+
+- `elementFromPoint` crash on non-finite mouse coordinates in the custom cursor script (`BaseLayout.astro`), guarded with `Number.isFinite` (#186).
+- Added `src/lib/safeStorage.ts`, a try/catch wrapper around `localStorage`/`sessionStorage`, and routed every production call site through it. WebKit throws `SecurityError` on storage access itself (not just quota) in Safari private browsing and partitioned in-app-browser storage (#197).
+- Null-guarded `gl.createShader()`'s return value in `public/js/shader-app.js` before it reaches `gl.shaderSource()`, matching the null-check the surrounding code already expected two lines later (#209).
+- Sanitized `FIREBASE_PROJECT_ID`/`FIREBASE_STORAGE_BUCKET`/`FIREBASE_ADMIN_CLIENT_EMAIL` in `scripts/check-rules-drift.mjs` and `scripts/synthetic-apply-verify.mjs` against a literal trailing `\n` in a GitHub Actions secret corrupting a constructed URL (#215, see LESSONS.md).
+- Extended `classifyErrorEvent()` in `public/js/posthog.js` with four more third-party/browser-injection signatures (Firefox's `__firefox__`, Android WebView's "Java exception was raised", LastPass's `standardSelectors`, WebGL context-loss's "must be an instance of WebGLShader") so PostHog's Error Tracking stops filing GitHub issues for noise it already knows how to classify (#191, #190, #176, #169).
+- Closed #187, #171, #167, #166 as already fixed by the `classifyErrorEvent` filter merged in PR #135 (2026-08-12): all four predate that filter and never recurred after it shipped.
+- #210 and #161 have no stack trace reachable (no PostHog API credential in the repo) and stay open, logged in BUGS.md, rather than closed on an inference.
+
+## chore(ops): apply outage blast radius counted from production data (2026-08-26)
+
+- Closes the OUTAGE-BLAST-RADIUS backlog item. Read-only queries against
+  production Firestore, Storage and the Firebase Rules release history
+  (scratchpad one-off script, admin credentials in a subshell) sized the
+  window: zero real applications landed between 2026-07-13T12:57Z and
+  2026-08-21T13:56Z, against a monthly baseline of 21 to 42, so roughly
+  35 to 45 applicants were lost. The bucket holds 421 real-sized orphaned
+  photos from failed submissions (338 of them inside the outage window in
+  22 retry clusters), left behind because the stale storage.rules also
+  blocked the client's rollback delete. An earlier count said 572: it
+  subtracted only the current photoPaths field, missing the two legacy
+  schemas (photoUrl single string Mar to Jun, photoUrls array in Jul), so
+  151 photos belonging to successful applications were miscounted as
+  orphans. Of 579 real-sized photos, 158 are referenced by the 117 saved
+  applications and 421 are true orphans. Rules release history shows the
+  true timeline: a 2026-07-14T02:23Z publish opened the outage, a
+  2026-08-19T19:15Z publish partially closed it (fully-filled forms only,
+  which is how two applications landed on Aug 21 and 23) and the
+  2026-08-26T04:11Z wrapper deploy closed it completely. No FAILURE alert
+  email ever reached the owner's Gmail (searched including spam and
+  trash); the alert path only existed after Aug 12 and its sends were
+  swallowed server-side.
+
+## feat(monitor): outage pages arrive from the show's own Gmail (2026-08-26)
+
+- The synthetic monitor's failure pages reached the producer only as GitHub
+  notification emails (deleted unread with the rest of GitHub's noise) or
+  through the site's own alert path (dead exactly when the site's email is the
+  broken thing, the July failure mode). New third channel: the workflow itself
+  emails from garammasaladating@gmail.com through the Gmail REST API
+  (scripts/send-pager-email.mjs, plain fetch, no new dependencies), placed
+  last so a failing drill can never trigger the other pagers, with 10s
+  request timeouts, a test_pager workflow_dispatch input for on-demand drills
+  and a weekly Monday heartbeat that proves the Gmail credential is still
+  alive. Reuses the garam-email-outreach OAuth client (gmail.send scope only,
+  a smaller blast radius than an app password); its four values were added as
+  repo secrets (GMAIL_USER, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET,
+  GMAIL_REFRESH_TOKEN) so the channel shipped live with zero operator steps.
+  Rotating that credential means updating both repos.
+
+## fix(monitor): synthetic cleanup deletes photos through the GCS API (2026-08-26)
+
+- The verify step's photo cleanup called Firebase's storage v0 endpoint,
+  which returns 403 for service account tokens no matter the scope, so the
+  first run that ever reached cleanup crashed after a successful submit and
+  stranded its synthetic document. The delete now uses the GCS JSON API,
+  the surface service accounts are meant to use. Proven against the live
+  bucket with the same token and object: v0 delete 403, GCS delete 204.
+  This was the last broken step in the monitor; submit, rules drift check
+  and Firestore verification all passed on run 32929338920 after the rules
+  redeploy ended the August apply outage.
+
+## fix(monitor): rules drift check reads the storage release correctly (2026-08-26)
+
+- The drift check crashed on its storage target: it URL-encoded the release
+  name "firebase.storage/bucket", and the Firebase Rules API rejects the
+  encoded slash with 400 INVALID_ARGUMENT. The release name now goes into the
+  URL verbatim. First surfaced on 2026-08-26, the first run in which the
+  monitor had working credentials; the crash also masked the drift verdict on
+  the firestore target it had already computed. Verified against the live
+  API: the fixed script reports each target separately and exits nonzero on
+  real drift.
+
+## [Unreleased]: fix/monitor-pager-and-evidence (2026-08-19)
+
+- **Synthetic apply monitor can no longer fail silently**: on failure it
+  now opens or updates a GitHub issue assigned to the owner via the
+  workflow token (GitHub emails natively, independent of the site's own
+  alert path, which returned 200 while dropping every email for a
+  week); the weekly pager heartbeat runs on always() instead of
+  success(), because a permanently failing monitor also silenced the
+  proof that the alert channel worked; and the Firestore verify and
+  rules-drift steps run on always() so the diagnosis and the
+  real-applicant impact can never again hide behind the failing submit
+  step. Root cause of the outage itself (undeployed #135 rules
+  rejecting every application since Aug 12) is diagnosed in BUGS.md
+  with the one-command owner fix.
+
+## fix(test-gate): CI patch-coverage gate + weekly scheduled mutation audit, replacing the toothless push-time Stryker check (2026-07-16)
+
+Rearchitects the test and mutation gate into layers, the standard split between a fast blocking check and a slow periodic audit (see LESSONS.md).
+
+- `scripts/diff-coverage.mjs`, wired into `.github/workflows/ci.yml`'s required "Lint, Types, Test, Build" job, fails a PR when the lines it actually changed in `src/**/*.{ts,tsx}` or `api/**/*.ts` are under 80% covered, using the vitest v8 coverage provider (`@vitest/coverage-v8`, new `coverage` block in `vitest.config.ts`). This is the real enforcement of "new code needs a test." A global coverage threshold would block unrelated PRs on the admin dashboard's pre-existing near-zero coverage, pending its rewrite (see ENHANCEMENTS.md), but patch coverage only judges the lines a PR touches.
+- `.github/workflows/mutation-audit.yml` (new) runs Stryker on a Monday-morning schedule, or on demand via `workflow_dispatch`, decoupled entirely from the push and PR path, and opens a draft PR updating `MUTATION-AUDIT.md` (built by `scripts/mutation-audit-summary.mjs`) with the score and any surviving or uncovered mutants. This is informational only and never auto-merges: some surviving mutants are equivalent mutants with no real behavior difference, not real gaps, and only a human can tell the difference.
+- Corrected a stale comment in `stryker.config.mjs` claiming `.husky/pre-push` falls through to `scripts/mutation-ratchet.sh` when the global hook is absent. It never did. `mutation:ratchet` remains available as an optional manual command, not an enforced gate.
+
+The global hook (`~/.claude/config/git-hooks/pre-push`) itself was rewritten separately, same day: `run_stryker()` is gone from the push path entirely (replaced by a single Codex review gate, `run_codex_review`), so the "STRYKER FAILED... All pre-push checks passed" contradiction this PR's LESSONS.md entry describes no longer reproduces. That edit lives in the cross-repo hook, outside this PR's diff. It leaves one overlap, not a clean retirement: `~/.claude/config/scripts/weekly-quality-audit.sh`, driven by the pre-existing `com.claude.weekly-quality-audit` launchd job, already runs `npx stryker run` weekly for this repo. `audit_repo()` in that script (line 33) skips any repo whose directory has no `package.json` before it even checks for Stryker or Playwright, then its Stryker check (lines 60 to 62) additionally requires a `"stryker"` key in that `package.json` or a `stryker.config.mjs`/`stryker.config.json` file. The repo list it walks comes from `list_repos()` in `scripts/lib/repos.sh`: every non-hidden directory directly under `WORKSPACE_ROOT` (line 39; the glob `"$root"/*/` does not match dotfile-prefixed directories) that has a `.git` entry (line 41, accepting either a directory or, for worktrees, a file), is not literally named `.worktrees` or `worktrees` (lines 42 to 44) and has an `origin` remote on `github.com` (lines 45 to 51); that function further filters to repos owned by the authenticated `gh` user only when the login lookup succeeds (line 58), otherwise it falls open and includes everything it finds regardless of owner. The same job also audits Playwright, keyed on `weekly-quality-audit.sh:49`'s `grep -q '"playwright"' package.json` (the comment describing it is on line 48; the command itself is line 49), an exact-substring match on that quoted key. This repo's `package.json` has no such key (verified: `grep -q '"playwright"' package.json` returns no match, even though `@playwright/test` and `@axe-core/playwright` both appear elsewhere in the file as different, non-matching substrings), so this repo's Playwright suite is not actually part of that weekly run today, only its Stryker run is. Unloading the job outright would still be the wrong move, since it audits Playwright for whatever other repos under `WORKSPACE_ROOT` do match that key. For now this repo's Stryker mutation test simply runs twice a week (once via that launchd job, once via `mutation-audit.yml`) until that shared script gets its own, separately authorized edit to skip Stryker for this one repo specifically. A second planned item, adding an affected-tests-only step to local pre-push, was dropped as redundant: `.husky/pre-commit` already runs the full 1157-test vitest suite (18 to 46 seconds) on every commit, which is strictly stronger than an affected-only check would be at push time on the same already-tested commits.
+
+## chore(reviews): mark unretryable skipped-review entries resolved (2026-08-19)
+
+Overnight retry-skipped-reviews.sh automation added resolved=unretryable-no-diff markers to old skipped-review ledger entries (2026-07-13 to 07-15) it found already uncommitted in this dormant worktree.
+
+## chore(pr160): merged main after a month stale, revived the test-gate rearchitecture (2026-08-19)
+
+PR #160 sat as a draft since 2026-07-16 while main picked up 18 commits (apply outage fix #135, never-delete events #194, embed removal #196, five Dependabot batches, doc bookkeeping merges). Confirmed still relevant before reviving: none of its five new files exist on main, the global pre-push hook's `run_stryker()` removal and `scripts/mutation-ratchet.sh`'s retirement from `.husky/pre-push` are both independently confirmed true today, and `@vitest/coverage-v8` already matches main's `vitest` version. Merged `origin/main`, keeping both sides' CHANGELOG/BUGS/ENHANCEMENTS/LESSONS entries with nothing dropped; `ci.yml`'s checkout step now carries both main's `persist-credentials: false` and this branch's `fetch-depth: 0` + explicit PR-head `ref:`, on main's current `setup-node@v7`. Bumped `mutation-audit.yml`'s own `setup-node@v6` to `@v7` to match the rest of the workflow file.
+
+## fix(apply): form payload and Firestore rules now agree, monitor diagnoses rules drift first (2026-08-19)
+
+The synthetic apply monitor was red on all 28 runs since Aug 12 because production apply submissions themselves fail with "Missing or insufficient permissions". Two causes: the PR #135 security rules were never deployed (production still rejects the photoPaths field every submission now carries), and independently the client sent empty strings for blank optional fields (plus referrerName on every Self application) where the rules demand non-empty text, so even a fresh rules deploy would have kept failing. The payload builder is now extracted as buildApplicationData/buildApplicationDocument in useApplyForm.ts and omits blank optional keys entirely; firestore.rules stops requiring height, community and income (UI-optional fields) while keeping their validation when present; the rules emulator tests now build their fixtures from the real client builder, so the "exact document the apply flow writes" claim is literally true and cannot drift again (verified: the new minimal-payload test fails against the old rules, passes against the new). The monitor workflow runs the rules-drift check before the Playwright submission so a stale-rules outage reports its actual cause instead of a locator timeout. The pre-push review round (CodeRabbit tier E fallback, Codex quota exhausted until Aug 20) then tightened the contract further: hasAll now requires every key buildApplicationDocument always writes (email, emailNormalized, pitch, notes, marketingConsent, termsAgreedAt, photoPaths added), city (the one free-text field sent untrimmed) is trimmed and a new rules test locks the hasAll contract by asserting docs missing email or photoPaths are rejected; the reviewer's trim-before-include finding was otherwise a false positive (the untrimmed inclusion checks are all select or geo-dataset values) and is recorded as a WONTFIX. The form stays broken in production until the one remaining operator step, deploying both rules files, happens; that step plus alert-email verification live in the PR body.
+
+## chore(pr193): merged main a third time, one more bookkeeping commit landed mid-push (2026-08-19)
+
+The first push of this catch-up merge still reported PR #193 as conflicting: `main` picked up one more commit (#206, preserving overnight review-retry and skipped-review ledger lines that two automated lanes had written directly to the main checkout) after this branch's prior merge but before this branch's push registered. Merged `origin/main` again. Both conflicts were pure additions with nothing on this branch's side to reconcile: a new "Skipped reviews (pending retry)" ledger section in ENHANCEMENTS.md and three more skipped-review lines appended after the existing 2026-07-16 Codex LOW findings section, plus a new "Review lane finding filed on the primary checkout" WONTFIX and a new "Session finding 2026-08-19 (worktree close-out sweep)" HIGH in BUGS.md. No entries dropped, no conflicts required judgment calls this time.
+
+## chore(pr193): merged main again, fixed this branch's own doc-formatting bugs (2026-08-19)
+
+PR #193 fell behind three more main commits (press mention #203, the five-Dependabot batch #204 and the engines.node range fix #205) since the prior merge. Merged `origin/main`, keeping every CHANGELOG/BUGS/ENHANCEMENTS entry from both sides in reverse-chronological order, with one exception: the branch's own `[UNSUPPORTED-NODE-RANGE]` HIGH in BUGS.md was already fixed and its line already deleted by main's engines.node commit, so re-adding it would have resurrected a closed item. Also fixed two structural bugs the 2026-08-19 Fable review flagged in this branch's own prior commit: BUGS.md carried two consecutive, identically timestamped `### Codex (2026-08-18T16:11Z)` section headers, and each of those sections packed several distinct findings under one shared checkbox. Both are now split so the overnight fixer's one-checkbox-per-finding parsing sees every item instead of silently dropping the co-listed ones. Reformatted the ENHANCEMENTS.md `[NO-GLOBAL-HOOK-FALLBACK]` entry (also written by this branch) into the standard pipe-delimited shape: as written it carried no `Files:` field, so the overnight fixer's file-allowlist parser would have skipped it forever.
+
+## fix(tooling): engines.node raised to match what the dependency tree actually installs on (2026-08-19)
+
+Follow-up to the 2026-08-18 dependency PR, closing its post-push Codex HIGH findings in-session. jsdom 30 only installs on node 22.22.2 or newer 22.x (plus specific 24/26 lines) and production undici needs 22.19.0, but package.json still advertised node >=22.0.0. With engine-strict on, a contributor on early node 22 or on node 23 would fail deep in dependency resolution instead of at the clear project-level gate. engines.node is now >=22.22.2 <23.0.0 (bounded to the node 22 line CI, Vercel and local dev all standardize on), the lockfile mirrors it and README's Quick Start states the node requirement. Also corrected this branch's DATA-MIGRATION-MISSING backlog plan: a Firestore not-equal-true query cannot reach documents missing the field, so the plan now requires the explicit backfill. Both BUGS.md finding lines deleted per the same-session close-out rule.
+
+## chore(deps): all five open Dependabot PRs folded into one update (2026-08-18)
+
+Combined follow-up to the 2026-08-14 dependency PR, same one-merge shape. Applies Dependabot PR #202's grouped minor and patch bumps (astro 7.2.2, jose 6.2.9, resend 6.20.0, @axe-core/playwright 4.13.0, eslint-plugin-react-refresh 0.5.4, firebase-tools 15.27.0, globals 17.11.0, typescript-eslint 8.67.0) plus three dev-only majors: linkinator 7 to 8 (#201), jsdom 29 to 30 (#200) and @testing-library/jest-dom 6 to 7 (#199). Majors verified against their actual usage: linkinator 8 keeps every CLI flag test:links and link-check.yml pass (recurse, timeout, retry, skip, format) and its JSON output keeps the links/state/url/status shape the workflow parses; jsdom 30 runs as the vitest environment with the full suite green; jest-dom 7 keeps the /vitest setup entry point. PR #134 (TypeScript) needed no action: main already carries 6.0.3 from the previous dependency PR, so Dependabot closes it as stale. Pre-existing npm audit chain (firebase-tools to @google-cloud/pubsub to @opentelemetry/core, 3 moderates, dev-only, no upstream fix) queued in ENHANCEMENTS.md rather than force-overridden across a major.
+
+## chore(pr193): merged main, resolved conflicts and outstanding review comments (2026-08-18)
+
+PR #193 fell behind three merged PRs (#194 events, #195 deps, #196 tickets) and picked up new CodeRabbit and Fable review comments while waiting. Merged `origin/main`, taking both sides' new CHANGELOG/BUGS/ENHANCEMENTS entries in reverse-chronological order with no content dropped. Fixed the duplicate `## Low priority enhancements` heading in `ENHANCEMENTS.md` that the earlier retry-queue migration commit left behind (Fable `[DUP-HEADING]`, Codex `[MERGE-CONFLICT-ARTIFACTS]`). Reworded the `.husky/pre-push` WHY comment and its paired CHANGELOG entry to drop the overstated "every pushed commit" / staged-files-only claims a 2026-08-12 backfill review flagged (rebased or externally created commits can still reach the pushed range without running this repo's pre-commit hook); the ENHANCEMENTS.md finding describing that wording gap is now resolved and removed. Added a one-sentence dependency note to the retry-queue migration entry: its correctness relies on `claude-global-config` PR #18 (the tooling that reads `reviews/retry-queue.md`) merging first, the cross-repo sequencing risk both CodeRabbit and Fable flagged independently.
+
+## fix(tooling): npm 11 enforced repo-wide, not just in CI (2026-08-14)
+
+Closes the two Codex HIGH findings from this branch's later review rounds: npm 11 was pinned in CI only, so a fresh local clone (or Vercel) on node 22's bundled npm 10 could still rewrite the lockfile into the shape npm 11 rejects. Now package.json declares engines.npm >=11.0.0 <12.0.0 (bounded above so a future npm 12 cannot slip through and rewrite the lockfile either) and a checked-in .npmrc sets engine-strict=true, turning that constraint into a hard install-time error (verified: npm 10 install fails with EBADENGINE, npm 11 passes and the npm-10-driven `npm install -g npm@11` bootstrap in CI is unaffected). Vercel's install is pinned via installCommand in vercel.json since its build image also bundles npm 10, and README's Quick Start now tells contributors to install npm 11 first. Both BUGS.md lines deleted per the same-session close-out rule.
+
+## fix(ci): one npm major everywhere, npm 11 pinned at every CI npm ci site (2026-08-14)
+
+Closes the Codex HIGH recurrence finding on the lockfile incident below: ci.yml's main job upgraded to npm 11 while the rules job and three other workflows ran node 22's bundled npm 10, so any npm 11 lockfile rewrite would fail half of CI again. All five npm ci sites (ci.yml both jobs, smoke-tests, synthetic-apply, link-check) now run npm install -g npm@11 first, and package-lock.json is regenerated with npm 11 to match the enforced toolchain. Both Codex findings from this branch's pushes are fixed in-session and their BUGS.md lines deleted.
+
+## fix(deps): lockfile regenerated with npm 10 so CI's npm ci accepts it (2026-08-14)
+
+The combined dependency PR's first CI run failed npm ci on a missing proxy-agent subtree. @puppeteer/browsers 3.2.0 declares proxy-agent as an optional peer dependency; npm 10 (CI) resolves optional peers into the lockfile and requires their entries, npm 11 (local) omits them. Regenerated package-lock.json with npx npm@10 install; the result validates under both npm majors. Rule recorded in LESSONS.md: validate lockfile changes with npx npm@10 ci --dry-run before pushing.
+
+## chore(ci): actions/setup-node v6 to v7 in all workflows (2026-08-14)
+
+Applies Dependabot PR #174 as part of the combined dependency PR. Six occurrences across ci.yml, smoke-tests.yml, synthetic-apply.yml, link-check.yml and article-refresh.yml. All workflows keep node-version 22; the PR's own CI run validates the new action version.
+
+## chore(deps): TypeScript 5.9.3 to 6.0.3 (2026-08-14)
+
+Applies Dependabot PR #134 as part of the combined dependency PR. Major version bump, verified compatible before landing: typescript-eslint 8.66 supports TypeScript up to 6.1 and @astrojs/check 0.9.10 supports ^6.0.0. Full verification on 6.0.3: eslint clean, astro check 0 errors across 301 files, vitest 1214/1214, production build succeeds.
+
+## fix(deps): Dependabot alert 49 resolved, extract-zip removed from the tree (2026-08-14)
+
+Alert 49 (high, GHSA-jmr9-qjv8-65gv) flagged extract-zip <= 2.0.1 for unvalidated symlink path traversal. No patched release exists (2.0.1 is the latest ever published), so Dependabot could not open a PR. The package reached us through @lhci/cli, lighthouse 12.6.1, puppeteer-core 24.x and @puppeteer/browsers 2.13.2, all dev-only tooling for the perf:lighthouse scripts. Fix: npm override pinning @puppeteer/browsers to ^3.2.0, which dropped extract-zip entirely in favor of modern-tar. Verified extract-zip is gone from package-lock.json and puppeteer-core still resolves and loads the overridden 3.2.0. The override can be removed once lighthouse ships a puppeteer-core 25+ requirement (lighthouse 13.4+ already does; @lhci/cli still pins lighthouse 12.6.1).
+
+## feat(events): tracked per-event landing pages + CAPI conversion tracking (built 2026-07-16, shipped 2026-08-14)
+
+Shows expanding onto venues and third-party organizers' own Eventbrite accounts produced zero conversion signal, since the only tracked checkout path was the inline Eventbrite embed/modal, which never loads for a listing we don't own. Resolves the `checkout_started` / `ticket_purchased` Eventbrite tracking item from ENHANCEMENTS.md (entry removed, "Option A" webhook approach implemented as a cron-based sync instead, see the new Eventbrite order webhook enhancement entry for the latency tradeoff):
+
+- New `/events/[slug]` landing page per show, built from `src/data/events.ts` + new `src/data/lineup.ts`. `getStaticPaths` calls `src/lib/eventbriteContent.ts` at build time for `ticketSource: "eventbrite-owned"` events to resolve the page description from real Eventbrite listing content (falls back to the manual `events.ts` description on a missing token or API error); third-party shows (e.g. the external Los Angeles listing) keep manual content only, since we have no API access to their listing.
+- "Get Tickets" now routes through `/api/go/[slug]`, firing server-side Meta CAPI `InitiateCheckout` (`src/lib/capi.ts`) before a 302 to the real checkout, deduped against the browser pixel via a shared `event_id`. Works even when the browser pixel is blocked, and works for shows we don't own.
+- Removed the Eventbrite inline iframe embed and checkout-modal widget everywhere (city pages, `/tickets`, home, apply-success) in favor of one consistent ticket card + tracked redirect.
+- Removed every visible ticket price from the UI, including six hardcoded "$15" mentions in city-page FAQ/hero copy (Edison NJ, Dallas, Toronto) that didn't match real per-show Eventbrite pricing. The static early-bird floor price still lives in Event JSON-LD (`offers.price`, sourced from `events.ts`, unchanged); it is the CAPI Purchase event's value, not the schema price, that is sourced from real Eventbrite order data via `sync-orders.ts`.
+- `target="_blank"` ticket CTAs (home, tickets, city, apply) no longer call `window.open()` inside a `setTimeout`: that broke the user-gesture chain and got silently popup-blocked. The click now fires the tracking beacon synchronously and lets the native `_blank` navigation proceed in-gesture; the same-tab event-page CTA keeps the `preventDefault` + `location.href` handoff.
+- `sync-orders.ts` now tracks Purchase-CAPI delivery per order (`Order.purchaseCapiSent`) instead of gating on "does the order document exist." A transient CAPI/Firestore failure on first sight of an order used to mean that Purchase was lost forever (existence check read "already synced" on every later run); now the flag stays `false` until `sendCapiEvent` actually returns `ok`, and a new retry pass (`findPendingPurchaseOrders`) re-attempts delivery for every order still pending on each run.
+- `sync-orders.ts`'s daily sync now only processes `ticketSource: "eventbrite-owned"` events; the external Los Angeles listing carries a real `eventbriteId` too, but it belongs to a third party's account with no order-read access, so including it just generated an authorization error on every run.
+- `EventTicketCta.astro`'s past/upcoming check now prefers `event.isoDate` (unambiguous ISO comparison) over the yearless `event.date` string. These pages are permanent and statically generated, so a rebuild guessing the wrong year off a bare "Feb 22" could reclassify an old show as upcoming and expose a stale checkout link.
+- `EventLineupCard.astro` renders bios with `set:html` (matching `hosts.astro`'s existing pattern for the same static, internally authored copy) instead of escaping them, so inline `<em>` markup in a bio (e.g. Wyatt's) italicizes instead of printing literal tags.
+- The Agenda section on `/events/[slug]` is now omitted for TBA/coming-soon shows (no confirmed `isoDate`) instead of showing a fabricated default 8 PM run of show; the Location section's background flips to off-white in that case so section-background alternation still never repeats two adjacent colors.
+- Logged an unrelated pre-existing bug found along the way: Event JSON-LD hardcodes the New York UTC offset for every city.
+- Logged a won't-fix/by-design decision in BUGS.md: the cookie consent banner does not gate Meta Pixel, GTM, or the new server CAPI calls, and never has, by deliberate choice (US-only audience, no EU-targeted traffic).
+- Third pre-push review pass (2026-08-14, on the merged-with-main ship branch) caught and fixed: the go redirect returned the rate limiter's 429 before resolving the destination (now the event resolves first, canceled and past shows 302 to /tickets, and a tripped limit only suppresses the CAPI call, never the redirect; new test/go-redirect.test.ts covers all branches); the build-time Eventbrite content fetch had no timeout, letting one hung request stall the whole deployment (10s AbortSignal.timeout, failing soft to manual copy); `data-event-vendor` mixed real vendors with ticketSource ownership categories across seven CTA sites (standardized on `vendorFromUrl`); formatter-escaped merge-conflict markers in this file; and a stale ENHANCEMENTS.md entry describing the deleted widget loaders. UNBOUNDED-SYNC-RUNTIME and the remaining coverage gap are queued in BUGS.md with the overnight fix lane as executor; EVENT-ID-REUSE recorded as won't-fix by design.
+- Second pre-push review pass (2026-08-03) caught six more issues, all fixed before shipping:
+  - `astro.config.mjs`'s sitemap lastmod map iterated `events` only; `/events/[slug].astro` generates a page for every entry in `allEvents` (confirmed shows plus TBA cities), so every TBA slug was unmapped and hit the sitemap serializer's "no lastmod" warning on every build. Now iterates `allEvents`.
+  - `sync-orders.ts` advanced its global `changed_since` cursor to `now` even when a per-event fetch or per-order Firestore upsert failed mid-run, permanently skipping whatever changed on Eventbrite's side during that window (it never resurfaces on its own). The cursor now only advances on a run with zero failures; a partial failure holds it at the previous value so the next run re-requests the same window (safe to replay: order upserts are keyed by the stable Eventbrite order ID, and Purchase CAPI is gated on the `purchaseCapiSent` flag).
+  - `/api/go/[slug]` fired a Meta CAPI `InitiateCheckout` for every request, including the link-preview/unfurl bots (Slack, iMessage, Meta, Discord, and others) that headlessly fetch tracked links whenever someone shares them, per the existing `rateLimit.ts` `goRedirect` comment. Added `src/lib/isBotUserAgent.ts`, a denylist of known unfurl-bot User-Agent strings, and skip the CAPI call (not the redirect) for a recognized bot.
+  - `sync-orders.ts`'s Purchase-CAPI retry pass silently skipped orders whose source event had been pruned from `events.ts`, leaving `purchaseCapiSent` at `false` forever; since the retry query has no ordering and a 100-row limit, enough of these permanent orphans could crowd out genuinely retriable orders. Added a `purchaseCapiUnrecoverable` flag (new `markPurchaseCapiUnrecoverable`, added to the query's filters) so an orphaned order drops out of the retry set for good instead of occupying a slot on every future run.
+  - `/events/[slug]` emitted two `<link rel="canonical">` tags: one from `BaseLayout.astro`'s existing default (`Astro.url.pathname` resolved against `Astro.site`) and a second, redundant one built locally from `BASE` + the event slug. Removed the local one; Google ignores all canonical tags on a page once there's more than one.
+  - `/events/[slug]`'s `<meta name="description">` was built from the raw `event.description` instead of the `description` prop `getStaticPaths` already resolves through `resolveEventDescription` (real Eventbrite listing copy when the API pull succeeds). The visible page body used the resolved copy; the meta tag search engines read did not. Now both use the same resolved `description`.
+
+## feat(events): shows are never deleted, canceled status + permanent history log (2026-08-14)
+
+Owner rule: "remove a show" means hide it, never erase it. `EventEntry` gains `status: "canceled"`, `previousDate` and `note`; the shared `isDisplayable()` predicate keeps canceled shows off every surface (tickets, home hero and shows, city CTAs, footer, apply success list, llms.txt routes, admin pickers, invite/claim/portal/waiver APIs). The Aug 16 Manhattan show deleted earlier the same day is restored as canceled; six rescheduled shows carry their original dates (`previousStartDate` + `EventRescheduled` in JSON-LD); canceled shows emit no JSON-LD because their cards are not rendered. New `EVENTS-HISTORY.md` seeds the full change log mined from the complete `git log --follow` patch history of events.ts, including six shows deleted while their ticket links were still placeholders. (Correction 2026-08-14: the commit message for 310a9b0 says "16 new tests" and "all 44 commits"; the diff adds 18 test cases and the history count moves as new commits touch the file. The mining pass reviewed every commit in the file's history at the time it ran.) Notify-me roster set to the standing three: LA, SF, New York; Chicago and Houston removed, Edison TBA hidden. TBA suppression extracted as pure `computeAllEvents()` and canceled shows no longer suppress notify cards. Plan audited by Codex (3 rounds, final verdict WARNING, all findings incorporated).
+
+## chore(queue): review retry-queue rows moved out of the tracked ENHANCEMENTS.md (2026-08-13)
+
+The "Skipped reviews (pending retry)" section was machine telemetry living in a human backlog file, and because this repo TRACKS ENHANCEMENTS.md, every session worktree carried a duplicate copy of the same rows: the nightly retry job counted them all (~286 "pending" across the workspace) and burned three expensive reviews a night for ten nights with the count never moving. All 57 pending rows now live in the gitignored `reviews/retry-queue.md` in the primary checkout, where the (claude-global-config) retry tooling reads them once. The repo-local `core.hooksPath` override was also unset the same day: it bypassed the global safety gates and made fresh worktrees run zero hooks at all; the global hooks chain to `.husky` so nothing else changes. This migration's correctness depends on `claude-global-config` PR #18 (the retry tooling that reads `reviews/retry-queue.md`) merging first; until it does, the queue is gitignored and only the primary checkout's copy is authoritative.
+
+## chore(hooks): duplicate type check removed from pre-push (2026-08-12)
+
+Owner-approved cycle-time fix. `.husky/pre-push` ran `npm run check` even though `.husky/pre-commit` already runs `astro check` and vitest at commit time, so most pushed commits re-checked code that had already passed the identical gate minutes earlier. The global pre-push chain (build, Playwright, Codex review) is unchanged. Paired with the global-config cadence change that pushes once per task instead of after every commit, the per-task gate cost drops from N full gates to one.
+
+## fix(deps): npm audit high advisories resolved in transitive dependencies (2026-08-12)
+
+CI's security audit gate failed PR #159 on js-yaml (GHSA-5p4m-2wfm-xmqj, high) and nanoid (GHSA-2v37-7h3g-55p8, high), both published after main's last CI run and unrelated to the PR's content. `npm audit fix` applied semver-compatible lockfile bumps only, no package.json changes. Three moderate advisories remain in firebase-tools, a dev dependency below the gate's `--audit-level=high --omit=dev` threshold. (PR #135 applied the same two bumps independently the same day; see its entry below.)
+
+## fix(review): CodeRabbit PR #135 review round, quick wins applied (2026-08-12)
+
+First CodeRabbit pass after the PR left draft (17 threads). Fixed same day: branch guards in both `.husky` hooks; real stack presence in the PostHog `before_send` filter so stackless injected "Script error." noise is dropped from the issues UI; the legacy-photo migration revokes tokens through the documented Cloud Storage JSON API, asserts the token is gone and warns on a full 1000-doc page; timeouts on the waiver-form and ops-webhook fetches; the ops webhook no longer forwards applicant PII (ntfy topics are effectively public, the email path keeps full context); `/api/notify-application` derives the synthetic flag from the server-verified email instead of trusting the request body; `firestore.rules` validates every `photoPaths` member against the `photos/` contract; `storage.rules` requires `customMetadata.owner` to match the uploader's uid at create; the apply terms checkbox got a testid so the synthetic monitor and smoke tests stop matching any checkbox; both cron routes got a top-level failure boundary that pages before dying. Heavy-lift findings deferred to BUGS.md; the duplicate-type-member "Critical" was disproven (one `contact` member per literal, see PR thread). Round 2 (the review body's outside-diff and minor/nitpick comments, same day): photo uploads settle before failure cleanup so no late sibling orphans PII; client failure reports truncate to the alert schema's limits; alertOps bounds message length centrally (caller slices dropped); the waiver CSS module uses root tokens, a mobile-first name row and a 48px agreement target; rules-drift normalization ignores all blank lines; CI and synthetic workflows stop persisting checkout credentials and pass expressions via env; the synthetic verifier cleans up even when verification fails and reports revoke-only docs separately; SVG uploads are rejected in storage.rules (script execution risk via blob URLs); the alert-failure suite isolates the rate limiter; the Turnstile script and admin dashboard URLs moved to src/data/brand.ts.
+
+## fix(deps): npm audit advisories resolved in js-yaml and nanoid (2026-08-12)
+
+CI's security audit gate failed on js-yaml (CVE-2026-59870, high) and nanoid (GHSA-2v37-7h3g-55p8, high). `npm audit fix` applied semver-compatible lockfile bumps only, no package.json changes. Same pattern as the 2026-08-03 audit entry.
+
+## fix(waiver): native /waiver signing form replaces the CSP-blocked JotForm embed (2026-07-13, recorded 2026-08-12)
+
+The July 7 CSP hardening never allowlisted `form.jotform.com`, so `/waiver` showed its loading spinner forever and on-stage participants could not sign online (broken 2026-07-07 to 07-13, ships in PR #135). Fix: first-party `StandaloneWaiverForm` posting to the existing `/api/stage-waiver` endpoint, sharing scroll-through and typed-signature logic with the contestant portal via `useWaiverSignature`, with failure paging and smoke coverage. BUGS.md entry removed per doc routing; root-cause rule recorded in LESSONS.md (third-party embeds).
+
+## fix(hooks): finish the hooks-architecture review response (2026-08-12)
+
+Closes out the July 14 Codex retry-review on the session/63763 branch (PR #135):
+
+- `.husky/pre-push` now sets `set -e`, so a failing `npm run check` blocks the push instead of falling through to a zero exit.
+- husky removed from devDependencies and the `prepare` script no longer touches `core.hooksPath`: husky 9.1.7's installer resets the hooks path to the gitignored `.husky/_`, which is the exact mechanism that silently disabled every quality gate in July. Hooks are the checked-in `.husky` files, run by the global `~/.git-hooks` chain; `prepare` only marks them executable.
+- `.gitignore` review-state entry anchored to `/reviews/` so nested directories named `reviews` are not silently ignored.
+- Trailing-newline fix for the `.husky` hook files (reviewer MEDIUM, fixed in 84c8cef) recorded here; entry removed from BUGS.md per doc routing.
+
+## fix(review): CodeRabbit reviews markdown again (2026-08-03)
+
+Removed the `!**/*.md` path filter from `.coderabbit.yaml`. On the free CodeRabbit plan the bot is often a PR's only reviewer, and the global pre-push rework (claude-global-config PR #15) makes markdown-only pushes skip local suites once merged; the blanket exclusion meant README/docs changes could reach a PR with no review anywhere.
+
+## fix(deps): npm audit advisories resolved in transitive dependencies (2026-08-03)
+
+CI's security audit gate failed on brace-expansion (GHSA-mh99-v99m-4gvg, high), postcss (GHSA-r28c-9q8g-f849, high) and tar (GHSA-r292-9mhp-454m, moderate). `npm audit fix` applied semver-compatible lockfile bumps only, no package.json changes. Three moderate advisories remain in firebase-tools, a dev dependency below the gate's `--audit-level=high --omit=dev` threshold.
+
+## fix(events): Boston show moved from August 2 to August 13, start time to 7 PM (2026-08-03)
+
+Same venue (Elephant and Castle), same Eventbrite listing; show now runs 7 to 9 PM (was 6 to 8 PM). Updated everywhere the date appears: the show card data in `src/data/events.ts`, plus the Boston FAQ answer, the "when we announce a date" body paragraph and the apply FAQ in `src/data/cities/us-northeast.ts` (the city-page spots were caught over two rounds of pre-push Codex review after the first pass missed them). Resolves the queued STALE-EVENT-DATE, MISSING-CHANGELOG and stale-city-copy findings from the 2026-08-03 push reviews; their BUGS.md lines are removed in the same commits.
+
+## test(contestant-workflow): backend unit coverage for zohoMailer, cal.com webhook, and cron jobs (2026-07-16)
+
+Closes the backend half of the P1 to P5 contestant workflow test-coverage gap (see BUGS.md): a Stryker mutation report found these files at 0 to 8% mutation coverage since none had a single unit test.
+
+- `src/lib/zohoMailer.test.ts` (new): missing-credential throws, SMTP transport config, from-name and reply-to defaults and overrides, error propagation from the underlying transport.
+- `test/cal-webhook.test.ts` (new): HMAC signature verification (missing signature, wrong signature, unconfigured secret), invalid JSON body, unknown trigger events, missing attendee email, New to Contacted status transition, and the reschedule/cancel `calBookingId` mismatch guards.
+- `test/post-show.test.ts` (new): auth guard, status filter, the D3 to D10 day send window boundaries, already-sent/soft-deleted/missing-participatedAt/missing-email skips, and confirming a `sendMail` failure does not mark the applicant as sent.
+- `test/followups.test.ts` (extended): all four passes now covered, scheduling follow-up (with the `MAX_PER_RUN` cap), waiver nudge (including invite-link resolution via `fsQuery`), auto-decay, and the NYC-timezone-deduped host briefing.
+
+`src/components/ContestantPortal.tsx` and the admin `TaskInbox.tsx`/`ContestantFunnel.tsx` remain untested; see ENHANCEMENTS.md for why and what ships next.
+
+## fix(tickets): recover from silent Eventbrite modal failures on mobile (2026-07-16)
+
+Seven PostHog-filed issues (#136, #151, #152, #153, #154, #155, #156) traced back to one root cause: Eventbrite's own `eb_widgets.js` click handler throws asynchronously in specific mobile in-app browsers (Instagram/Facebook WKWebView bridge probing, Firefox iOS reader mode, a ChunkLoadError from EB's webpack runtime resolving against our origin). `createWidget()` succeeding only proves EB registered a handler, not that the modal opens, and because our trigger buttons call `preventDefault()`, a failure inside EB's handler left the Buy Tickets CTA completely dead with no fallback, on 70% mobile traffic.
+
+- Added silent-failure detection and recovery to the modal-trigger path in `EventbriteWidgetInit.astro` (tickets page cards, home hero pill, home shows cards; city pages use the inline embed path, which keeps its existing 8 second iframe check) and to `ApplySuccessPanel.tsx` (apply success upsell). The shared logic lives in `src/lib/eventbriteRecovery.ts` with unit tests
+- After a trigger click, a per-click MutationObserver watches 2.5 seconds for the `div.eds-structure_main` modal to be inserted. A modal that appears counts as success even if the user closes it again before the deadline (a plain presence check at the deadline would misread that as a failure). If it never appears the helper fires a `widget_load_failed` analytics event and recovers by navigating the current tab to the fallback URL: the anchor triggers' real href, the `data-eb-url` attribute on the home shows button, or a URL built with `buildTicketUrl()` on the apply success panel. Same-tab navigation because 2.5 seconds is past the browser's transient activation window, where `window.open` gets popup-blocked
+- When `createWidget()` itself throws, the helper records the failure and installs a direct click fallback on the trigger (buttons always navigate; anchors only when something suppressed their native navigation) instead of opening checkout with no user gesture
+- Wired up `cfg.fallbackUrl` in `EventbriteWidgetInit.astro`, which `readCfg()` already computed but nothing consumed
+
+**Files:** `src/components/EventbriteWidgetInit.astro`, `src/components/apply/ApplySuccessPanel.tsx`, `src/lib/eventbriteRecovery.ts`, `src/lib/navigation.ts`
+
 ## fix(ci): required check runs on every PR, docs included (2026-07-14)
 
 The ruleset "Protect Main" requires the "Lint, Types, Test, Build" check, but ci.yml ignored markdown and docs paths, so docs-only PRs never started the check and sat permanently blocked (hit on PR #139). The paths-ignore block is gone: full CI runs on every PR to main. Owner decision: no conditional skips and no success reported without the checks actually running.
+
+## fix(portal): instant load, zero CLS and full design pass on the contestant flow (2026-07-14)
+
+The contestant portal took seconds to show anything, then shoved the whole page down when content arrived. Three root causes fixed across `/contestant-portal` and `/contestant-prep`:
+
+- New `src/lib/portalBootstrap.ts`: the `/api/portal-state` request now starts from an Astro page script the moment the HTML arrives, overlapping the serverless cold start, rate limit and Firestore read with bundle download and hydration instead of running after them. Idempotent through a window global, so the page script and the React island share one request no matter who runs first (StrictMode included). Result is parsed replayable data with a single 12s budget; the response mapping is a pure exported function with full unit coverage. Non-object JSON bodies (a literal `null`, a bare string) are treated as empty payloads so the never-rejects contract holds (review finding, fixed in the same commit).
+- Invite links (`?invite=`) are single-use bearer tokens but stayed in the URL all session, visible to analytics and history. An inline head script now stashes the link context (invite or show, one slot, latest link wins) and scrubs the URL synchronously during parse, before the deferred GTM, PostHog and Meta scripts can execute. The bootstrap keeps an in-memory fallback for storage-disabled browsers, clears the context on successful claim and on definitive server rejection and preserves it through transient failures (429, 5xx, network) so a flaky request never downgrades a contestant to the bare portal. A one-load explicit flag keeps dead-link errors visible to the person who actually followed the link while stored contexts self-heal to the session cookie.
+- The portal's "Loading..." one-liner is now a full skeleton mirroring the packet form inside a viewport-height reservation. The waiver locked hint and unlock confirmation share one always-rendered slot whose text swaps in place (no height change when messages wrap on narrow screens), the signature error keeps a reserved slot and the claim error moved below the submit button so late-arriving server text can never move the button mid interaction. `/contestant-prep` had the worst shift of all: the static build baked the full guide, hydration collapsed it to a skeleton, then re-expanded it. The gate is now derived from a `useSyncExternalStore` hydration flag so the build bakes the skeleton and nothing swaps. Measured CLS on every reachable state, desktop and mobile: 0.0000.
+- Design pass: the 442-line global style block in `contestant-portal.astro` moved to a scoped `ContestantPortal.module.css` (consumed by `ContestantPortal`, `WaiverPanel`, `WaiverDocument`), matching the prep page's CSS module pattern. Form and terminal views now sit in white cards on the off-white page like the prep guide. Fixed `var(--gray-600)` references to a token that does not exist (text silently inherited charcoal, flattening hierarchy) and small muted text that missed the 4.5:1 contrast floor. Added `role="alert"` to the portal error view and prep error card, `aria-busy` plus a screen reader announcement on skeletons, and dropped dead classes (`portal-cta`, `portal-required-note`).
+
+## chore(deps-dev): bump typescript from 5.9.3 to 6.0.3 (2026-07-14)
+
+Dependabot's TypeScript 7.0.2 bump (PR #134) could never merge: `@astrojs/check` (peer `^5 || ^6`) and `typescript-eslint` (peer `<6.1.0`) do not support TypeScript 7 (the native compiler), so `npm ci` failed with ERESOLVE in CI and on Vercel.
+
+- `package.json` retargeted to `typescript@~6.0.3`, the latest stable both peer ranges accept and the same version `astro@7.0.7` builds against. Lockfile regenerated.
+- `.github/dependabot.yml` now ignores TypeScript major bumps (with a WHY comment) so Dependabot stops re-filing a permanently red TS 7 PR weekly. Remove the rule once the Astro toolchain declares TS 7 peer support.
+- Branch merged up to date with main.
 
 ## fix(portal): industry-standard clickwrap waiver panel + portal secret documented (2026-07-13)
 

@@ -1,15 +1,18 @@
 import type { APIRoute } from "astro";
 import { fsAdd } from "@/lib/firestoreRest";
 import { cleanPhone } from "@/lib/phone";
+import { alertOps } from "@/lib/opsAlert";
 import { signPortalToken, _midnightLocalUnix } from "@/lib/portalToken";
 import { WAIVER_VERSION, WAIVER_TEXT } from "@/data/waiver";
 import { events } from "@/data/events";
 import { sendMail } from "@/lib/zohoMailer";
 import { waiverReceiptWithText } from "@/data/emails";
+import { producerWaiverNotification } from "@/data/emails";
 import { createHash } from "node:crypto";
 import { enforceRateLimit, RATE_LIMITS, getClientIp } from "@/lib/rateLimit";
 import { jsonResponse, parseJsonRequest } from "@/lib/http";
 import { ContestantShowClaimSchema } from "@/lib/schemas";
+import { readTrimmedEnv } from "@/lib/env";
 
 export const prerender = false;
 
@@ -56,6 +59,7 @@ export const POST: APIRoute = async ({ request }) => {
   const event = events.find(
     (e) =>
       !e.hidden &&
+      e.status !== "canceled" &&
       e.citySlug &&
       e.isoDate &&
       `${e.citySlug}-${e.isoDate}` === showId,
@@ -104,29 +108,83 @@ export const POST: APIRoute = async ({ request }) => {
     createdAt: signedAtIso,
   };
 
-  const contestantId = await fsAdd("contestants", contestantData);
-  const token = await signPortalToken(
-    contestantId,
+  const claimContext = {
+    name: `${firstName.trim()} ${lastName.trim()}`,
+    email: email.trim().toLowerCase(),
+    phone,
     showId,
-    showDate,
-    showTimezone,
-  );
+  };
 
+  let token: string;
   try {
-    const template = waiverReceiptWithText({
-      firstName: firstName.trim(),
-      signature: signature.trim(),
-      signedAtIso,
-      waiverText: WAIVER_TEXT,
+    const contestantId = await fsAdd("contestants", contestantData);
+    token = await signPortalToken(contestantId, showId, showDate, showTimezone);
+  } catch (err) {
+    // A failed show claim blocks a contestant right before a show; page with
+    // their contact fields so they can be walked through it.
+    await alertOps({
+      flow: "waiver",
+      stage: "show_claim_write",
+      errorMessage: err instanceof Error ? err.message : String(err),
+      context: claimContext,
     });
-    await sendMail({
+    return jsonResponse(
+      { error: "Could not save your waiver. Please try again." },
+      500,
+    );
+  }
+
+  const notificationEmail = readTrimmedEnv(import.meta.env.NOTIFICATION_EMAIL);
+  const showLabel = [event.city, showDate].filter(Boolean).join(", ");
+  const template = waiverReceiptWithText({
+    firstName: firstName.trim(),
+    signature: signature.trim(),
+    signedAtIso,
+    waiverText: WAIVER_TEXT,
+  });
+  const [signerResult, producerResult] = await Promise.allSettled([
+    sendMail({
       to: email.trim().toLowerCase(),
       subject: template.subject,
       text: template.text,
       html: template.html,
+    }),
+    notificationEmail
+      ? sendMail({
+          to: notificationEmail,
+          ...producerWaiverNotification({
+            name: claimContext.name,
+            email: claimContext.email,
+            phone: claimContext.phone,
+            flow: "Show-day claim",
+            showLabel: showLabel || undefined,
+          }),
+        })
+      : Promise.resolve(),
+  ]);
+  if (signerResult.status === "rejected") {
+    // Email failure should not block the waiver claim, but a silently dead
+    // mailer must still page.
+    await alertOps({
+      flow: "waiver",
+      stage: "receipt_email",
+      errorMessage:
+        signerResult.reason instanceof Error
+          ? signerResult.reason.message
+          : String(signerResult.reason),
+      context: claimContext,
     });
-  } catch {
-    // Email failure should not block the waiver claim
+  }
+  if (notificationEmail && producerResult.status === "rejected") {
+    await alertOps({
+      flow: "waiver",
+      stage: "producer_notify_email",
+      errorMessage:
+        producerResult.reason instanceof Error
+          ? producerResult.reason.message
+          : String(producerResult.reason),
+      context: claimContext,
+    });
   }
 
   const expireSec = _midnightLocalUnix(showDate, showTimezone);

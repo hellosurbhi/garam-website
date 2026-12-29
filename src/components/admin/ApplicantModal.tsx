@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { isEventDatePast } from "@/utils/eventDate";
 import { X, Trash2, ArchiveRestore, Send } from "lucide-react";
 import {
   collection,
@@ -18,8 +19,12 @@ import {
   STATUS_COLORS,
   STATUS_ORDER,
 } from "@/types/application";
-import { formatLocation } from "@/utils/locationDisplay";
-import { getApplicantPhotos } from "@/utils/applicantPhotos";
+import {
+  applicantHandle,
+  applicantName,
+  applicantSummary,
+} from "@/utils/applicantDisplay";
+import { useApplicantPhotos } from "@/components/admin/useApplicantPhotos";
 import { Modal } from "@/components/ui/Modal";
 import Spinner from "@/components/ui/Spinner";
 import { events } from "@/data/events";
@@ -87,8 +92,6 @@ const EVENT_LABELS: Record<string, string> = {
   participated: "Marked participated",
 };
 
-const TODAY_ISO = new Date().toISOString().slice(0, 10);
-
 function castEventKey(e: (typeof events)[number]): string {
   return `${e.isoDate ?? ""}__${e.citySlug ?? e.city}`;
 }
@@ -116,15 +119,19 @@ export default function ApplicantModal({
   const [noteText, setNoteText] = useState("");
   const [noteSaving, setNoteSaving] = useState(false);
   const [noteError, setNoteError] = useState("");
-  const handle = app.instagram.replace(/^@/, "");
+  const handle = applicantHandle(app);
   const isDeleted = !!app.deletedAt;
   const isNomination = app.applicationType === "Nomination";
 
-  const photos = useMemo(() => getApplicantPhotos(app), [app]);
+  const { photos } = useApplicantPhotos(app);
   const currentPhoto = photos[selectedPhotoIndex] ?? photos[0];
 
   const upcomingEvents = useMemo(
-    () => events.filter((e) => e.isoDate && e.isoDate >= TODAY_ISO),
+    // Admin deliberately sees hidden shows; only canceled ones are unpickable.
+    () =>
+      events.filter(
+        (e) => e.status !== "canceled" && e.isoDate && !isEventDatePast(e),
+      ),
     [],
   );
 
@@ -287,7 +294,7 @@ export default function ApplicantModal({
         {currentPhoto ? (
           <img
             src={currentPhoto}
-            alt={`${app.name} photo ${selectedPhotoIndex + 1}`}
+            alt={`${applicantName(app)} photo ${selectedPhotoIndex + 1}`}
             className={styles.image}
             loading="lazy"
           />
@@ -327,7 +334,7 @@ export default function ApplicantModal({
             >
               <img
                 src={url}
-                alt={`${app.name} photo ${i + 1}`}
+                alt={`${applicantName(app)} photo ${i + 1}`}
                 loading="lazy"
               />
             </button>
@@ -339,7 +346,7 @@ export default function ApplicantModal({
         <div className={styles.lightbox} onClick={() => setLightbox(false)}>
           <img
             src={currentPhoto}
-            alt={app.name}
+            alt={applicantName(app)}
             className={styles.lightboxImage}
           />
         </div>
@@ -360,13 +367,29 @@ export default function ApplicantModal({
         </div>
 
         {/* ── Identity summary ────────────────────────────── */}
-        <p className={styles.identitySummary}>
-          {app.age} · {app.gender} · {formatLocation(app)}
-        </p>
+        <p className={styles.identitySummary}>{applicantSummary(app)}</p>
 
         <div className={styles.appTypePill} data-nomination={isNomination}>
           {isNomination ? "Nomination" : "Self"}
         </div>
+        {app.photoUploadFailed && (
+          <p
+            role="alert"
+            style={{
+              display: "inline-block",
+              margin: "8px 0 0",
+              padding: "2px 8px",
+              borderRadius: "100px",
+              fontSize: "11px",
+              fontWeight: 600,
+              background: "rgba(255, 214, 0, 0.25)",
+              color: "var(--charcoal)",
+              letterSpacing: "0.02em",
+            }}
+          >
+            Photos failed to upload, chase them for photos
+          </p>
+        )}
 
         {/* ── Info grid ────────────────────────────────────── */}
         <div className={styles.infoGrid}>

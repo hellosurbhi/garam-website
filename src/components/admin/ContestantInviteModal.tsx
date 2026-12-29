@@ -2,8 +2,9 @@ import { useState, type SyntheticEvent } from "react";
 import { X } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { getFirebaseAuth } from "@/lib/firebase";
-import { events } from "@/data/events";
+import { events, isDisplayable } from "@/data/events";
 import { type Application } from "@/types/application";
+import { applicantName } from "@/utils/applicantDisplay";
 import styles from "./ContestantInviteModal.module.css";
 
 type ContestantRole = "female" | "male";
@@ -42,7 +43,7 @@ export default function ContestantInviteModal({
 
   const today = new Date().toLocaleDateString("en-CA");
   const upcomingEvents = events.filter(
-    (e) => e.isoDate && e.isoDate > today && !e.hidden,
+    (e) => e.isoDate && e.isoDate > today && isDisplayable(e),
   );
 
   async function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
@@ -103,7 +104,7 @@ export default function ContestantInviteModal({
       };
       setInviteResult(result);
       onSuccess(
-        app.email ?? app.name,
+        app.email ?? applicantName(app),
         result.inviteUrl,
         result.emailSent,
         result.emailError,

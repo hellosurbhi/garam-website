@@ -6,7 +6,24 @@ import { execSync } from "child_process";
 import { readFileSync, readdirSync } from "fs";
 import { journalPostsPublished } from "./src/data/journal/index.ts";
 import { cities } from "./src/data/cities/index.ts";
-import { events } from "./src/data/events.ts";
+import { events, allEvents, isDisplayable } from "./src/data/events.ts";
+import { isUpcomingEvent } from "./src/utils/cityEvents.ts";
+
+import {
+  buildEventRedirects,
+  isEventRedirectUrl,
+} from "./src/utils/eventRedirects.ts";
+
+const eventRedirects = buildEventRedirects(allEvents);
+
+// WHY: a canceled or hidden show keeps its permanent /events page (never-delete
+// rule) so old links still resolve, but it must not be offered to search
+// engines. The page itself also sends noindex; this keeps the sitemap in step.
+const withdrawnEventUrls = new Set(
+  allEvents
+    .filter((e) => !isDisplayable(e))
+    .map((e) => `https://garammasaladating.com/events/${e.slug}`),
+);
 
 const SITE = "https://garammasaladating.com";
 const TODAY_STR = new Date().toISOString().slice(0, 10);
@@ -67,6 +84,31 @@ function buildCityLastmodMap() {
 const cityLastmodMap = buildCityLastmodMap();
 
 /**
+ * Map each event slug to a lastmod date for /events/[slug] sitemap entries.
+ * Unlike cities/journal (one file per item), all events live in a single
+ * src/data/events.ts, so there is no per-event git history to read: every
+ * slug shares that file's git-lastmod date. Still strictly better than the
+ * DEFAULT_LASTMOD fallback, which recomputes to "today" on every build/deploy
+ * and would make an unchanged event page's lastmod churn on every deploy.
+ *
+ * WHY: must iterate allEvents, not events. /events/[slug].astro generates a
+ * static page for every entry in allEvents (confirmed shows + TBA/coming-soon
+ * cities like chicago-tba), but this map used to iterate only `events`
+ * (confirmed shows). That left every TBA slug unmapped, so the sitemap
+ * serializer fell into its "no lastmod for event slug" warning branch on
+ * every build. Caught by Codex pre-push review (2026-08-03) after the build
+ * log was checked and the warnings were confirmed real.
+ */
+function buildEventLastmodMap() {
+  const gitDate = getGitDate("src/data/events.ts") || TODAY_STR;
+  const map = {};
+  for (const e of allEvents) map[e.slug] = gitDate;
+  return map;
+}
+
+const eventLastmodMap = buildEventLastmodMap();
+
+/**
  * Scan src/pages/ and build a URL → git-lastmod map for all non-dynamic static pages.
  * Skips dynamic routes ([slug].astro), 404, and admin-only pages.
  * New pages are picked up automatically — no manual registration needed.
@@ -75,7 +117,12 @@ function buildStaticLastmod() {
   const SKIP = new Set(["404.astro", "admin.astro", "contestant-prep.astro"]);
   const files = readdirSync("src/pages", { recursive: true })
     .map((f) => f.toString())
-    .filter((f) => f.endsWith(".astro") && !f.includes("[") && !SKIP.has(f.split("/").pop()));
+    .filter(
+      (f) =>
+        f.endsWith(".astro") &&
+        !f.includes("[") &&
+        !SKIP.has(f.split("/").pop()),
+    );
 
   const map = {};
   for (const f of files) {
@@ -120,20 +167,27 @@ const contentLastmod = new Map(
   journalPostsPublished.map((p) => [
     `${SITE}/journal/${p.slug}`,
     new Date(effectiveDate(p.dateModified, p.slug)),
-  ])
+  ]),
 );
 
-/** City slugs that have at least one upcoming confirmed event. */
+/** City slugs with an upcoming ticketed show: the shared "city is live" rule. */
 const citiesWithEvents = new Set(
-  events
-    .filter((e) => !e.hidden && e.isoDate && e.isoDate >= TODAY_STR && e.url && e.citySlug)
-    .map((e) => e.citySlug),
+  events.filter((e) => isUpcomingEvent(e)).map((e) => e.citySlug),
 );
 
 /** Assign sitemap priority by page type. */
 function getPriority(url) {
   if (url === `${SITE}/`) return 1.0;
-  if (/\/(tickets|apply|faq|hosts|corporate|sponsorship)$/.test(url)) return 0.8;
+  if (
+    /\/(tickets|apply|faq|hosts|corporate|sponsorship|singles-mixers)$/.test(
+      url,
+    )
+  )
+    return 0.8;
+  // Per-event landing pages: the page paid ads land on and the highest-intent
+  // conversion surface on the site (single show, single "get tickets" goal),
+  // grouped with /tickets rather than with the city index pages below.
+  if (/\/events\//.test(url)) return 0.8;
   if (/\/(journal|cities)$/.test(url)) return 0.7;
   if (/\/journal\//.test(url)) return 0.6;
   if (/\/cities\//.test(url)) {
@@ -151,6 +205,7 @@ function getChangefreq(url) {
   if (url === `${SITE}/`) return "daily";
   if (/\/(journal|cities)$/.test(url)) return "weekly";
   if (/\/(journal|cities)\//.test(url)) return "monthly";
+  if (/\/events\//.test(url)) return "monthly";
   return "monthly";
 }
 
@@ -164,6 +219,7 @@ export default defineConfig({
   },
   adapter: vercel(),
   redirects: {
+    ...eventRedirects,
     "/south-asian-dating-tips": "/journal",
     "/south-asian-dating-tips/how-to-find-love-as-a-desi-in-new-york":
       "/journal/how-to-find-love-as-a-desi-in-new-york",
@@ -177,13 +233,17 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         if (page.includes("?")) return false;
+        if (isEventRedirectUrl(page, eventRedirects)) return false;
+        if (withdrawnEventUrls.has(page)) return false;
         if (
           page.includes("/admin") ||
           page.includes("/contestant-prep") ||
           page.includes("/waiver") ||
           page.includes("/consent") ||
           page.includes("/thank-you") ||
-          page.includes("/contestant-portal")
+          page.includes("/contestant-portal") ||
+          // Share link only: instantly redirects and is never meant to rank.
+          page.includes("/cuffing-season")
         )
           return false;
         if (page.includes("/journal/")) {
@@ -198,11 +258,19 @@ export default defineConfig({
           if (item.url.includes("/cities/")) {
             const slug = item.url.split("/cities/")[1];
             const cityDate = cityLastmodMap[slug];
-            if (!cityDate) console.warn(`[sitemap] no lastmod for city slug: ${slug}`);
+            if (!cityDate)
+              console.warn(`[sitemap] no lastmod for city slug: ${slug}`);
             lastmod = cityDate ? new Date(cityDate) : DEFAULT_LASTMOD;
+          } else if (item.url.includes("/events/")) {
+            const slug = item.url.split("/events/")[1];
+            const eventDate = eventLastmodMap[slug];
+            if (!eventDate)
+              console.warn(`[sitemap] no lastmod for event slug: ${slug}`);
+            lastmod = eventDate ? new Date(eventDate) : DEFAULT_LASTMOD;
           } else {
             const staticDate = staticLastmod[item.url];
-            if (!staticDate) console.warn(`[sitemap] unmapped page: ${item.url}`);
+            if (!staticDate)
+              console.warn(`[sitemap] unmapped page: ${item.url}`);
             lastmod = staticDate ? new Date(staticDate) : DEFAULT_LASTMOD;
           }
         }
@@ -217,7 +285,10 @@ export default defineConfig({
   ],
   vite: {
     define: {
-      "process.env.NODE_ENV": '"development"',
+      "import.meta.env.BUILD_COMMIT_SHA": JSON.stringify(
+        process.env.VERCEL_GIT_COMMIT_SHA ||
+          execSync("git rev-parse HEAD", { encoding: "utf8" }).trim(),
+      ),
     },
     plugins: [gitDatesPlugin()],
     resolve: {

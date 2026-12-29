@@ -40,6 +40,12 @@ coverage/
 *.sw?
 .vercel
 .claude
+# Scratch item lists an unattended fix pass writes at the repo root
+# (.claude-fixed-items.txt, .claude-wontfix-items.txt). The `.claude` entry
+# above only matches that exact name, so these were landing in commits; the
+# findings themselves belong in BUGS.md and CHANGELOG.md, never here.
+# Anchored: only the root scratch files, so a nested .claude-* path stays visible.
+/.claude-*
 .firebaserc
 .beads
 .ralph-tui
@@ -67,8 +73,15 @@ link-results.json
 .lighthouseci/
 
 
-# Review pipeline artifacts (pre-commit reviewer outputs + verdict cache).
+# Review pipeline artifacts (reviewer outputs + verdict cache at the repo root).
 # Untracked AND ignored on purpose: CodeRabbit CLI scans untracked files, so
 # unignored review records made the pipeline review its own exhaust and block
 # commits over stale artifact contents (hit 2026-07-14).
-reviews/
+# Anchored: only the root reviews/ dir, not any nested directory of that name.
+/reviews/
+# Legacy husky-generated shims (never commit; hooks are the checked-in .husky files)
+.husky/_/
+
+# Local browser fixture build and sanitized monitor result
+.smoke-dist/
+synthetic-cleanup.json

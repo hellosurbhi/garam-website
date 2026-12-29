@@ -3,16 +3,18 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const mocks = vi.hoisted(() => {
   const fsGet = vi.fn();
   const verifyPortalToken = vi.fn();
-  const isEventPast = vi.fn();
+  const isEventDatePast = vi.fn();
 
-  return { fsGet, verifyPortalToken, isEventPast };
+  return { fsGet, verifyPortalToken, isEventDatePast };
 });
 
 vi.mock("@/lib/firestoreRest", () => ({ fsGet: mocks.fsGet }));
 vi.mock("@/lib/portalToken", () => ({
   verifyPortalToken: mocks.verifyPortalToken,
 }));
-vi.mock("@/utils/eventDate", () => ({ isEventPast: mocks.isEventPast }));
+vi.mock("@/utils/eventDate", () => ({
+  isEventDatePast: mocks.isEventDatePast,
+}));
 vi.mock("@/data/events", () => ({
   events: [
     {
@@ -21,6 +23,16 @@ vi.mock("@/data/events", () => ({
       isoDate: "2099-12-31",
       city: "New York",
       date: "December 31, 2099",
+      startTime: "20:00",
+      venue: { name: "Test Venue" },
+    },
+    {
+      hidden: false,
+      status: "canceled",
+      citySlug: "nyc",
+      isoDate: "2099-11-30",
+      city: "New York",
+      date: "November 30, 2099",
       startTime: "20:00",
       venue: { name: "Test Venue" },
     },
@@ -42,7 +54,7 @@ function makeRequestWithCookie(cookie: string): Request {
 describe("portal-state GET /api/portal-state", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.isEventPast.mockReturnValue(false);
+    mocks.isEventDatePast.mockReturnValue(false);
   });
 
   describe("show param", () => {
@@ -64,8 +76,16 @@ describe("portal-state GET /api/portal-state", () => {
       expect(body.state).toBe("error");
     });
 
+    it("returns 404 for a canceled show", async () => {
+      const req = makeRequest("/api/portal-state?show=nyc-2099-11-30");
+      const res = await GET({ request: req } as Parameters<typeof GET>[0]);
+      expect(res.status).toBe(404);
+      const body = await res.json();
+      expect(body.state).toBe("error");
+    });
+
     it("returns error when show has already passed", async () => {
-      mocks.isEventPast.mockReturnValue(true);
+      mocks.isEventDatePast.mockReturnValue(true);
       const req = makeRequest("/api/portal-state?show=nyc-2099-12-31");
       const res = await GET({ request: req } as Parameters<typeof GET>[0]);
       const body = await res.json();

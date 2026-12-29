@@ -519,8 +519,10 @@ export function markupEditShape(beforeHtml, afterHtml, route) {
   }
   const slug = route.split("/").filter(Boolean).pop();
   const shape = [];
+  const moved = new Set();
   for (const [line, count] of net) {
-    if (count === 0) continue;
+    // WHY closing tags are ignored: "</div>" moves with any edit around it.
+    if (count === 0 && line.startsWith("</")) continue;
     const tag = line.match(/^<\/?[a-z][a-z0-9-]*/i)?.[0] ?? "";
     const classes = line.match(/^<[^>]*?\sclass="([^"]*)"/)?.[1] ?? "";
     // WHY these values are kept: they change what is drawn, so a swapped
@@ -531,12 +533,19 @@ export function markupEditShape(beforeHtml, afterHtml, route) {
     if (slug) drawn = drawn.replaceAll(slug, "{slug}");
     // WHY the count stays: a block that appears twice is its own layout.
     const entry = `${tag}.${classes}${drawn}`;
+    // WHY moves are listed once per kind: a page that reorders something the
+    // others leave alone must not share their shape, however many lines moved.
+    if (count === 0) {
+      moved.add(`~${entry}`);
+      continue;
+    }
     for (let i = 0; i < Math.abs(count); i++) {
       shape.push(`${count > 0 ? "+" : "-"}${entry}`);
     }
   }
-  if (shape.length === 0) return null;
-  return createHash("sha1").update(shape.sort().join("\n")).digest("hex");
+  const all = [...shape, ...moved].sort();
+  if (all.length === 0) return null;
+  return createHash("sha1").update(all.join("\n")).digest("hex");
 }
 
 // WHY a cap: the diff runs on every page of a template. Past this many changed

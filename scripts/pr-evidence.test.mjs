@@ -593,10 +593,12 @@ describe("template-wide layout edits", () => {
     expect(select(routes)).toHaveLength(3);
   });
 
-  it("ignores untouched lines that only moved", () => {
-    const moved = "<p>one</p><p>two</p><h2>new</h2>";
-    expect(markupEditShape("<p>one</p><p>two</p>", moved, "/a")).toBe(
-      markupEditShape("<p>x</p>", "<p>x</p><h2>new</h2>", "/b"),
+  it("separates a page that also reorders its content", () => {
+    const before = "<ul><li>one</li><li>two</li></ul>";
+    const added = `${before}<i>new</i>`;
+    const swapped = "<ul><li>two</li><li>one</li></ul><i>new</i>";
+    expect(markupEditShape(before, swapped, "/a")).not.toBe(
+      markupEditShape(before, added, "/b"),
     );
   });
 

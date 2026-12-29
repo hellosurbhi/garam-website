@@ -8,6 +8,7 @@
 - Automatic related articles stay within the same topic.
 - City apply links, ticket tracking links and the sitemap no longer waste
   Google's visits or leave pages out.
+- The sitemap sends no date for an article whose update date is still in the future.
 
 ## feat(cities): a calmer city page with no jumping (2026-12-29)
 

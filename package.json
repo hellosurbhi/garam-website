@@ -25,6 +25,7 @@
     "events:pull": "node --env-file-if-exists=.env.local scripts/fetch-published-events.mjs --pull",
     "events:seed": "node --env-file-if-exists=.env.local scripts/seed-events-firestore.mjs",
     "admin:grant-claims": "node --env-file=.env.local scripts/grant-admin-claims.mjs",
+    "admin:verify-emails": "node --env-file=.env.local scripts/verify-admin-emails.mjs",
     "test": "vitest run",
     "test:redirects": "node scripts/check-event-redirects.mjs",
     "test:runtime": "node scripts/check-server-runtime.mjs",

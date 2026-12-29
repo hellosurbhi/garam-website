@@ -49,6 +49,12 @@ const contexts: Record<string, () => RulesTestContext> = {
       email: "someone@example.com",
       firebase: { sign_in_provider: "password" },
     }),
+  "unconfirmed allowlisted email": () =>
+    testEnv.authenticatedContext("unverified-uid", {
+      email: "messagesurbhi@gmail.com",
+      email_verified: false,
+      firebase: { sign_in_provider: "password" },
+    }),
   "anonymous session claiming the admin flag": () =>
     testEnv.authenticatedContext("anon-admin-uid", {
       admin: true,
@@ -60,6 +66,7 @@ const admins: Record<string, () => RulesTestContext> = {
   "allowlisted admin email": () =>
     testEnv.authenticatedContext("admin-uid", {
       email: "messagesurbhi@gmail.com",
+      email_verified: true,
       firebase: { sign_in_provider: "password" },
     }),
   "admin custom claim": () =>

@@ -51,6 +51,7 @@ import {
 import {
   firstStrayRow,
   pictureRects,
+  pictureZone,
   assertLocalUrl,
   classifyStatus,
   cropRegion,
@@ -3341,4 +3342,13 @@ describe("twenty second review round", () => {
     expect(found.changes.every(isPainted)).toBe(true);
     expect(describeWords(found.changes).note).toBe("image changed");
   });
+});
+
+it.each([
+  [{ x: 0, y: 0, width: 100, height: 4 }, 50, 2, "inside"],
+  [{ x: 0, y: 0, width: 100, height: 100 }, 50, 50, "inside"],
+  [{ x: 0, y: 0, width: 100, height: 100 }, 1, 50, "rim"],
+  [{ x: 0, y: 0, width: 100, height: 100 }, 103, 50, false],
+])("places a pixel in %j at %i,%i: %s", (rect, x, y, zone) => {
+  expect(pictureZone([rect], x, y)).toBe(zone);
 });

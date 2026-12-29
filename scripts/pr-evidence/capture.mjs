@@ -841,12 +841,33 @@ export function firstStrayRow(
 export const pictureRects = (node) =>
   /^img$/i.test(node.tag) ? [node.rect] : node.children.flatMap(pictureRects);
 
+/**
+ * Whether a page pixel is "inside" one of the pictures, on its two pixel "rim"
+ * or neither. WHY no rim on a picture 4px thin: it would be all rim, and a
+ * changed backdrop behind it went uncompared.
+ * Self-contained: it also runs inside the page.
+ */
+export function pictureZone(rects, x, y) {
+  const within = (r, by) =>
+    x >= r.x - by &&
+    x < r.x + r.width + by &&
+    y >= r.y - by &&
+    y < r.y + r.height + by;
+  const hit = rects.find((r) => within(r, 2));
+  if (!hit) return false;
+  const thin = Math.min(hit.width, hit.height) <= 4;
+  return within(hit, thin ? 0 : -2) ? "inside" : "rim";
+}
+
 export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
   await canvasPage.evaluate(
     `globalThis.differingPixels = ${differingPixels.toString()}`,
   );
   await canvasPage.evaluate(
     `globalThis.firstStrayRow = ${firstStrayRow.toString()}`,
+  );
+  await canvasPage.evaluate(
+    `globalThis.pictureZone = ${pictureZone.toString()}`,
   );
   return canvasPage.evaluate(
     async ({ a, b, pairs, size }) => {
@@ -910,17 +931,12 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
           // WHY: a photo or logo drawn a fraction lower is redrawn a row off,
           // thousands of pixels apart. The block's sources and places are
           // equal, and a replaced file is found by its bytes.
-          const redrawn = (row, col) => {
-            const pageX = Math.round(after.x) + col;
-            const pageY = Math.round(after.y) + row;
-            const within = (r, by) =>
-              pageX >= r.x - by &&
-              pageX < r.x + r.width + by &&
-              pageY >= r.y - by &&
-              pageY < r.y + r.height + by;
-            const hit = still.find((r) => within(r, 2));
-            return !!hit && (within(hit, -2) ? "inside" : "rim");
-          };
+          const redrawn = (row, col) =>
+            globalThis.pictureZone(
+              still,
+              Math.round(after.x) + col,
+              Math.round(after.y) + row,
+            );
           return globalThis.firstStrayRow(
             at(x, before, 0),
             at(y, after, 0),

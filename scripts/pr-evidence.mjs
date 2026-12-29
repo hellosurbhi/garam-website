@@ -128,7 +128,15 @@ const LITERALS = {
 };
 const JS_ESCAPE =
   /\\(?:x([0-9a-f]{2})|u([0-9a-f]{4})|u\{([0-9a-f]{1,6})\}|(\r\n|[^]))/gi;
-const JS_CONTROLS = { b: "\b", f: "\f", n: "\n", r: "\r", t: "\t", v: "\v" };
+const JS_CONTROLS = {
+  b: "\b",
+  f: "\f",
+  n: "\n",
+  r: "\r",
+  t: "\t",
+  v: "\v",
+  0: "\0",
+};
 /** "./a\x62.js" in a script names the file "./ab.js". */
 const jsUnescape = (value) =>
   value.replace(JS_ESCAPE, (_, two, four, many, character) =>

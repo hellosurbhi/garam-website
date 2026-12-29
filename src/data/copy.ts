@@ -373,8 +373,6 @@ export const NOTIFY_MODAL = {
   announced: {
     title: "{city} is booked: {date}",
     subtitle:
-      "{venue}. Tickets aren't out yet. Leave your email and we'll send you the link.",
-    subtitleNoVenue:
       "Tickets aren't out yet. Leave your email and we'll send you the link.",
     button: "Send Me the Link",
     success: "You're on the list! We'll email you the link.",

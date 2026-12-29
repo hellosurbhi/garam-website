@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import {
+  announcedDetails,
   announcedNotifyAttrs,
   buildLiveCityCopy,
   getAnnouncedEventForCity,
@@ -370,11 +371,27 @@ describe("booked show with no ticket link yet", () => {
     );
   });
 
-  it("gives the popup the date, city and venue", () => {
+  it("lists the date, time, venue and address, never the price", () => {
+    const timed = { ...booked, startTime: "17:00", price: "15" };
+    expect(announcedDetails(timed)).toEqual([
+      "Sunday, April 11, 2027",
+      "5 PM",
+      "Dallas Comedy Club",
+      "3036 Elm St, Dallas, TX, 75226",
+    ]);
+    expect(announcedDetails({ ...timed, endTime: "19:00" })[1]).toBe(
+      "5 PM to 7 PM",
+    );
+    expect(
+      announcedDetails({ ...booked, startTime: undefined, venue: undefined }),
+    ).toEqual(["Sunday, April 11, 2027"]);
+  });
+
+  it("gives the popup the date, city and details", () => {
     expect(announcedNotifyAttrs(booked)).toEqual({
       "data-notify-date": "April 11",
       "data-notify-city-name": "Dallas",
-      "data-notify-venue": "Dallas Comedy Club",
+      "data-notify-details": announcedDetails(booked).join("\n"),
     });
     expect(announcedNotifyAttrs({ ...booked, isoDate: undefined })).toEqual({});
   });

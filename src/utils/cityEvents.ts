@@ -6,7 +6,15 @@
 import { events, isDisplayable } from "../data/events";
 import type { EventEntry } from "../data/events";
 import type { CityData } from "../data/cities/types";
-import { formatOnSaleDate, longDate, monthDay, MONTH_NAMES } from "./eventDate";
+import {
+  formatDisplayTime,
+  formatOnSaleDate,
+  longDate,
+  monthDay,
+  MONTH_NAMES,
+  weekdayName,
+} from "./eventDate";
+import { formatVenueAddress } from "./eventCity";
 import { showDay } from "./eventZone";
 
 /** True when there is somewhere to buy. "" and "#" both mean no link yet. */
@@ -15,7 +23,25 @@ export function hasTicketLink(e: EventEntry): boolean {
 }
 
 /**
- * Data attributes that make the notify popup name the date and venue. Empty
+ * Everything known about a booked show, one line each: full date, then time,
+ * venue and address when stored. Never the ticket price.
+ */
+export function announcedDetails(e: EventEntry): string[] {
+  if (!e.isoDate) return [];
+  const time = [e.startTime, e.endTime]
+    .filter((t): t is string => !!t)
+    .map(formatDisplayTime)
+    .join(" to ");
+  return [
+    `${weekdayName(e.isoDate)}, ${longDate(e.isoDate)}`,
+    e.startTime ? time : "",
+    e.venue?.name ?? "",
+    e.venue ? formatVenueAddress(e.venue) : "",
+  ].filter(Boolean);
+}
+
+/**
+ * Data attributes that make the notify popup show the date and details. Empty
  * for undated, ticketed and future-presale shows, which keep their own wording.
  */
 export function announcedNotifyAttrs(e: EventEntry): Record<string, string> {
@@ -24,7 +50,7 @@ export function announcedNotifyAttrs(e: EventEntry): Record<string, string> {
   return {
     "data-notify-date": monthDay(e.isoDate),
     "data-notify-city-name": e.city,
-    ...(e.venue ? { "data-notify-venue": e.venue.name } : {}),
+    "data-notify-details": announcedDetails(e).join("\n"),
   };
 }
 

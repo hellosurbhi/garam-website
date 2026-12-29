@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { cities } from "@/data/cities";
 import type { CityData } from "@/data/cities";
 import {
+  announcedDetails,
   buildLiveCityCopy,
   getAnnouncedEventForCity,
   getUpcomingEventsForCity,
@@ -176,19 +177,11 @@ const followWaitlistIntro = announced ? "" : fill(CITY_FOLLOW.waitlistIntro);
 const signup = announced
   ? {
       modalTitle: fill(NOTIFY_MODAL.announced.title),
-      modalSubtitle: fill(
-        announced.venue
-          ? NOTIFY_MODAL.announced.subtitle
-          : NOTIFY_MODAL.announced.subtitleNoVenue,
-      ),
+      modalSubtitle: NOTIFY_MODAL.announced.subtitle,
       modalButton: NOTIFY_MODAL.announced.button,
       modalSuccess: NOTIFY_MODAL.announced.success,
       boxTitle: fill(NOTIFY_MODAL.announced.title),
-      boxText: fill(
-        announced.venue
-          ? NOTIFY_MODAL.announced.subtitle
-          : NOTIFY_MODAL.announced.subtitleNoVenue,
-      ),
+      boxText: NOTIFY_MODAL.announced.subtitle,
       boxButton: NOTIFY_MODAL.announced.button,
     }
   : {
@@ -620,6 +613,11 @@ function renderCityText(text: string, href: string): string {
           </button>
           <div id="waitlist-form-view">
             <h2 class="modal-title">{signup.modalTitle}</h2>
+            {announced && (
+              <p class="modal-details">
+                {announcedDetails(announced).join("\n")}
+              </p>
+            )}
             <p class="modal-subtitle">{signup.modalSubtitle}</p>
             <form
               id="waitlist-form"
@@ -1600,6 +1598,18 @@ function renderCityText(text: string, href: string): string {
     font-weight: 600;
     color: var(--charcoal);
     margin-bottom: 8px;
+    /* Keeps long headings clear of the close button on both sides. */
+    padding: 0 40px;
+    text-wrap: balance;
+  }
+  /* One detail per line, from announcedDetails(). */
+  .modal-details {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+    line-height: 1.5;
+    white-space: pre-line;
   }
   .modal-subtitle {
     font-size: 15px;

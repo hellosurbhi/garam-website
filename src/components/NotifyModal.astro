@@ -43,7 +43,10 @@ const { source = "notify-modal" } = Astro.props;
           {NOTIFY_MODAL.default.subtitle}{" "}
           <strong id="notify-city-name"></strong>.
         </p>
-        <p id="notify-subtitle-announced" class="modal-subtitle" hidden></p>
+        <p id="notify-details" class="modal-details" hidden></p>
+        <p id="notify-subtitle-announced" class="modal-subtitle" hidden>
+          {NOTIFY_MODAL.announced.subtitle}
+        </p>
         <p id="notify-subtitle-presale" class="modal-subtitle" hidden>
           {NOTIFY_MODAL.presaleBefore}{" "}
           <strong id="notify-on-sale-date"></strong>.{" "}
@@ -217,7 +220,6 @@ const { source = "notify-modal" } = Astro.props;
       const titleEl = document.getElementById("notify-modal-title");
       const buttonEl = dialog.querySelector("#notify-form .modal-submit");
       const date = el.dataset.notifyDate ?? "";
-      const venue = el.dataset.notifyVenue ?? "";
       const variant = date ? NOTIFY_MODAL.announced : NOTIFY_MODAL.default;
       wording = variant;
       if (titleEl)
@@ -225,11 +227,11 @@ const { source = "notify-modal" } = Astro.props;
           .replace("{city}", el.dataset.notifyCityName ?? city)
           .replace("{date}", date);
       if (buttonEl) buttonEl.textContent = variant.button;
-      if (announcedEl) {
-        announcedEl.textContent = venue
-          ? NOTIFY_MODAL.announced.subtitle.replace("{venue}", venue)
-          : NOTIFY_MODAL.announced.subtitleNoVenue;
-        announcedEl.toggleAttribute("hidden", !date);
+      announcedEl?.toggleAttribute("hidden", !date);
+      const detailsEl = document.getElementById("notify-details");
+      if (detailsEl) {
+        detailsEl.textContent = el.dataset.notifyDetails ?? "";
+        detailsEl.toggleAttribute("hidden", !date);
       }
       if (onSaleAt) {
         const formatted = new Date(onSaleAt).toLocaleString(
@@ -567,12 +569,24 @@ const { source = "notify-modal" } = Astro.props;
     font-weight: 600;
     color: var(--charcoal);
     margin-bottom: 8px;
+    /* Keeps long headings clear of the close button on both sides. */
+    padding: 0 40px;
+    text-wrap: balance;
   }
   .modal-subtitle {
     font-size: 15px;
     color: var(--text-light);
     margin-bottom: 24px;
     line-height: 1.5;
+  }
+  /* One detail per line, from announcedDetails(). */
+  .modal-details {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+    line-height: 1.5;
+    white-space: pre-line;
   }
   .modal-form {
     display: flex;

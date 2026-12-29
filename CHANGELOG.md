@@ -1,5 +1,12 @@
 # Changelog
 
+## fix(popup,sponsorship,footer): show details for booked shows, no sponsor prices (2026-12-29)
+
+- The signup popup for a booked show with no ticket link lists the date, time, venue and address.
+- Sponsorship packages show no prices anywhere (page, search data, `llms-full.txt`). The contact is the shared contact@ address.
+- "Links" is gone from the footer. The `/links` page stays.
+- The live `/sponsorship` URL is still redirected by a Vercel Firewall rule, which has to be turned off after this deploys.
+
 ## fix(shows): shows outside the US name the country, not the province (2026-12-29)
 
 - Toronto and Vancouver shows read "Toronto, Canada" and "Vancouver, Canada" everywhere a show is labelled. Waitlist cards abroad do the same. US labels are unchanged, and street addresses keep the province with the country added. Signups that send the new label still count toward the right city.

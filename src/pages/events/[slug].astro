@@ -29,7 +29,7 @@ import {
   EVENT_PAGE,
   TESTIMONIALS,
 } from "@/data/copy";
-import { foreignCountryName, formatEventLocation } from "@/utils/eventCity";
+import { formatEventLocation, formatVenueAddress } from "@/utils/eventCity";
 import { addMinutesToTime, formatDisplayTime } from "@/utils/eventDate";
 import { buildBreadcrumbJsonLd, BASE } from "@/utils/breadcrumbs";
 import { buildEventSchemas } from "@/utils/eventSchema";
@@ -134,17 +134,7 @@ const agendaRows = SHOW_AGENDA.map((slot) => ({
 }));
 
 const venue = event.venue;
-const venueAddress = venue
-  ? [
-      venue.streetAddress,
-      venue.addressLocality,
-      venue.addressRegion,
-      venue.postalCode,
-      foreignCountryName(venue.addressCountry),
-    ]
-      .filter(Boolean)
-      .join(", ")
-  : "";
+const venueAddress = venue ? formatVenueAddress(venue) : "";
 const mapsHref = venue
   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name}, ${venueAddress}`)}`
   : "";

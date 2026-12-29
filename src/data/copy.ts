@@ -116,6 +116,8 @@ export const PAGES = {
   },
   links: {
     subtitle: "NYC's hottest desi comedy dating show 🌶️",
+    notifyCta: "Notify Me",
+    onSale: "On sale",
   },
   thankYou: {
     eyebrow: "You're in",
@@ -229,6 +231,9 @@ export const COOKIE_CONSENT = {
 } as const;
 
 export const EVENTS = {
+  notifyCta: "Notify Me",
+  onSale: "Tickets on sale",
+  presaleHeading: "Tickets go on sale soon",
   showName: "Garam Masala Comedy Dating Show",
   ticketCta: "Grab My Spot",
   soldOutCta: "Sold Out",

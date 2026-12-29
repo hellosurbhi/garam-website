@@ -19,6 +19,7 @@ import CityEventTicketEmbed from "@/components/cities/CityEventTicketEmbed.astro
 import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
 import { EVENTS, CITY_FOLLOW } from "@/data/copy";
+import { isAwaitingOnSale } from "@/utils/eventFilters";
 
 export function getStaticPaths() {
   return Object.keys(cities).map((slug) => ({
@@ -219,7 +220,9 @@ function renderCityText(text: string, href: string): string {
       {cityEvents.length > 0 && (
         <section class="city-ticket-hero" aria-label="Buy tickets">
           <h2 class="city-ticket-hero__title">
-            Grab a seat, {cityEvents[0]?.city ?? ""} shows fill fast
+            {cityEvents.every((event) => isAwaitingOnSale(event))
+              ? EVENTS.presaleHeading
+              : `Grab a seat, ${cityEvents[0]?.city ?? ""} shows fill fast`}
           </h2>
           <div class="city-ticket-hero__embeds">
             {cityEvents.map((event) => (
@@ -268,68 +271,70 @@ function renderCityText(text: string, href: string): string {
              jumping up to the inline Eventbrite embed; that embed is retired (see
              CityEventTicketEmbed.astro), so it now routes through the same tracked
              redirect as every other "Get Tickets" CTA on the site instead. */}
-        {cityEvents.map((event) => {
-          const isSoldOut = event.soldOut ?? false;
-          const evLocation = formatEventLocation(event);
-          const evTicketUrl = buildTicketUrl(event);
-          const evTitle = `Garam Masala Dating - ${evLocation} - ${event.date}`;
-          const evCtaText = isSoldOut
-            ? "Sold Out"
-            : `${event.date}: ${EVENTS.ticketCta}`;
-          const goHref = `/api/go/${event.slug}`;
-          const ticketHref = isSoldOut ? evTicketUrl : goHref;
-          return (
-            <a
-              href={ticketHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              class={`city-cta city-cta--primary${isSoldOut ? " city-cta--soldout" : ""}`}
-              data-go-ticket={isSoldOut ? undefined : true}
-              data-no-utm-forward={utmOptOut(event)}
-              data-ph-capture="ticket_click"
-              data-ph-cta="city_event_ticket"
-              data-ph-section="cities"
-              data-ph-price={event.price}
-              data-ph-event-date={event.isoDate ?? event.date}
-              data-ph-event-title={evTitle}
-              data-cta-position="city_event_ticket"
-              data-cta-text={evCtaText}
-              data-event-slug={event.slug}
-              data-event-city={evLocation}
-              data-event-date={event.isoDate ?? event.date}
-              data-event-title={evTitle}
-              data-event-vendor={vendorFromUrl(event.url)}
-              data-city-slug={city.slug}
-              {...(isSoldOut
-                ? {
-                    "data-destination-url": evTicketUrl,
-                    "data-link-url": evTicketUrl,
-                    "data-link-domain": domainFromUrl(evTicketUrl),
-                  }
-                : {})}
-            >
-              <span>{evCtaText}</span>
-              {!isSoldOut && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="city-cta__arrow"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              )}
-            </a>
-          );
-        })}
+        {cityEvents
+          .filter((event) => !isAwaitingOnSale(event))
+          .map((event) => {
+            const isSoldOut = event.soldOut ?? false;
+            const evLocation = formatEventLocation(event);
+            const evTicketUrl = buildTicketUrl(event);
+            const evTitle = `Garam Masala Dating - ${evLocation} - ${event.date}`;
+            const evCtaText = isSoldOut
+              ? "Sold Out"
+              : `${event.date}: ${EVENTS.ticketCta}`;
+            const goHref = `/api/go/${event.slug}`;
+            const ticketHref = isSoldOut ? evTicketUrl : goHref;
+            return (
+              <a
+                href={ticketHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`city-cta city-cta--primary${isSoldOut ? " city-cta--soldout" : ""}`}
+                data-go-ticket={isSoldOut ? undefined : true}
+                data-no-utm-forward={utmOptOut(event)}
+                data-ph-capture="ticket_click"
+                data-ph-cta="city_event_ticket"
+                data-ph-section="cities"
+                data-ph-price={event.price}
+                data-ph-event-date={event.isoDate ?? event.date}
+                data-ph-event-title={evTitle}
+                data-cta-position="city_event_ticket"
+                data-cta-text={evCtaText}
+                data-event-slug={event.slug}
+                data-event-city={evLocation}
+                data-event-date={event.isoDate ?? event.date}
+                data-event-title={evTitle}
+                data-event-vendor={vendorFromUrl(event.url)}
+                data-city-slug={city.slug}
+                {...(isSoldOut
+                  ? {
+                      "data-destination-url": evTicketUrl,
+                      "data-link-url": evTicketUrl,
+                      "data-link-domain": domainFromUrl(evTicketUrl),
+                    }
+                  : {})}
+              >
+                <span>{evCtaText}</span>
+                {!isSoldOut && (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="city-cta__arrow"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                )}
+              </a>
+            );
+          })}
         {/* Contextual waitlist prompt for cities with events */}
         {cityEvents.length > 0 && (
           <p class="city-waitlist-prompt">

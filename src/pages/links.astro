@@ -7,22 +7,24 @@ import { pressItems } from "@/data/press";
 import { SOCIAL_URLS } from "@/data/socials";
 import { buildBreadcrumbJsonLd } from "@/utils/breadcrumbs";
 import { formatEventLocation } from "@/utils/eventCity";
-import { isDatedUpcoming } from "@/utils/eventFilters";
-import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
+import {
+  getListedShows,
+  getPurchasableUpcoming,
+  isAwaitingOnSale,
+} from "@/utils/eventFilters";
+import { formatOnSaleDate } from "@/utils/eventDate";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
+import { PAGES } from "@/data/copy";
 
 const TITLE = "Tickets, Shows & More";
 const DESC =
   "Get tickets to upcoming Garam Masala Dating shows, apply as a contestant, join a city waitlist, or watch full episodes.";
 
-const upcomingEvents = events
-  .filter((event) => isDatedUpcoming(event))
-  .sort((a, b) => a.isoDate!.localeCompare(b.isoDate!));
-
-const liveTicketEvents = upcomingEvents.filter(
-  (event) => event.url && event.url !== "#" && !event.soldOut,
-);
-const featuredEvents = liveTicketEvents.slice(0, 4);
+const purchasableCount = getPurchasableUpcoming(events).length;
+// Shows awaiting their on-sale time stay listed, as a notify button.
+const featuredEvents = getListedShows(events)
+  .filter((event) => event.url && event.url !== "#" && !event.soldOut)
+  .slice(0, 4);
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Home", url: "https://garammasaladating.com/" },
@@ -41,8 +43,8 @@ const primaryActions = [
     eventName: "cta_clicked",
     ctaId: "buy_tickets",
     description:
-      liveTicketEvents.length > 0
-        ? `${liveTicketEvents.length} upcoming shows`
+      purchasableCount > 0
+        ? `${purchasableCount} upcoming shows`
         : "See the next drop",
   },
   {
@@ -184,34 +186,64 @@ const pressLinks = pressItems
           <div class="event-list">
             {featuredEvents.map((event, index) => {
               const city = formatEventLocation(event);
-              const ticketUrl = buildTicketUrl(event);
+              const goHref = `/api/go/${event.slug}`;
               const title = `Garam Masala Dating - ${city} - ${event.date}`;
+              const eventDate = event.isoDate ?? event.date;
+              const presale = isAwaitingOnSale(event);
+              const tracking = {
+                "data-ph-section": "links_events",
+                "data-cta-position": `links_event_${index + 1}`,
+                "data-event-city": city,
+                "data-event-date": eventDate,
+                "data-event-title": title,
+              };
               return (
-                <a
-                  href={ticketUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="event-link"
-                  data-no-utm-forward={utmOptOut(event)}
-                  data-ph-capture="ticket_click"
-                  data-ph-cta="ticket_vendor"
-                  data-ph-section="links_events"
-                  data-cta-position={`links_event_${index + 1}`}
-                  data-cta-text={`Get Tickets: ${city}`}
-                  data-destination-url={ticketUrl}
-                  data-link-url={ticketUrl}
-                  data-link-domain={domainFromUrl(ticketUrl)}
-                  data-event-city={city}
-                  data-event-date={event.isoDate ?? event.date}
-                  data-event-title={title}
-                  data-event-vendor={vendorFromUrl(ticketUrl)}
-                >
-                  <span>
-                    <strong>{city}</strong>
-                    <small>{event.date}</small>
-                  </span>
-                  <span class="event-link__cta">Get Tickets</span>
-                </a>
+                <>
+                  {presale && (
+                    <button
+                      type="button"
+                      class="event-link"
+                      data-open-modal="links-spice-modal"
+                      data-presale-notify={event.onSaleAt}
+                      data-ph-capture="waitlist_click"
+                      data-ph-cta="links_presale_notify"
+                      data-cta-text={PAGES.links.notifyCta}
+                      {...tracking}
+                    >
+                      <span>
+                        <strong>{city}</strong>
+                        <small>
+                          {event.date} · {PAGES.links.onSale}{" "}
+                          {formatOnSaleDate(event.onSaleAt!, event.timezone)}
+                        </small>
+                      </span>
+                      <span class="event-link__cta">
+                        {PAGES.links.notifyCta}
+                      </span>
+                    </button>
+                  )}
+                  <a
+                    href={goHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="event-link"
+                    hidden={presale}
+                    data-presale-live={presale || undefined}
+                    data-go-ticket
+                    data-ph-capture="ticket_click"
+                    data-ph-cta="ticket_vendor"
+                    data-cta-text={`Get Tickets: ${city}`}
+                    data-event-slug={event.slug}
+                    data-event-vendor={vendorFromUrl(event.url)}
+                    {...tracking}
+                  >
+                    <span>
+                      <strong>{city}</strong>
+                      <small>{event.date}</small>
+                    </span>
+                    <span class="event-link__cta">Get Tickets</span>
+                  </a>
+                </>
               );
             })}
           </div>
@@ -293,6 +325,12 @@ const pressLinks = pressItems
     successMessage="You're on the list. Deals incoming!"
     collectCity={true}
   />
+
+  <script>
+    import "@/lib/presaleReveal";
+    import { wireTicketCtaTracking } from "@/lib/ticketCtaTracking";
+    wireTicketCtaTracking();
+  </script>
 </BaseLayout>
 
 <style>
@@ -371,6 +409,18 @@ const pressLinks = pressItems
     appearance: none;
     cursor: pointer;
     text-align: left;
+  }
+
+  button.event-link {
+    appearance: none;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+  }
+
+  /* display: flex above would otherwise override the hidden attribute. */
+  .event-link[hidden] {
+    display: none;
   }
 
   .action-link--primary {

@@ -228,20 +228,20 @@ export const eventsPosts: JournalPost[] = [
     slug: "irl-dating-revival",
     title: "The IRL Dating Revival: Why In-Person Events Are Exploding",
     metaDescription:
-      "In-person dating events are up 42% year-over-year as 79% of singles report app burnout. Here's why IRL is back and where to start.",
+      "Eventbrite reported higher attendance at dating events and a 2024 survey found most app users feel burned out. Here is why IRL is back and where to start.",
     datePublished: "2026-05-25",
-    dateModified: "2026-07-12",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "App downloads are up. Match rates are down. Connection is the product nobody knows how to sell. And then people started leaving their apartments again.",
     faqs: [
       {
         q: "Are in-person dating events actually growing?",
-        a: "Yes. In-person dating event attendance grew 42% year-over-year in 2025-2026, driven primarily by app fatigue. EventBrite data and event organizer surveys consistently show that the 25-35 demographic is the fastest-growing segment buying tickets to singles events and live dating shows.",
+        a: "Yes, on the evidence available. Eventbrite reported that attendance at dating and singles events on its US platform rose 42 percent from 2022 to 2023.",
       },
       {
         q: "What is app burnout in dating?",
-        a: "Dating app burnout is the exhaustion and cynicism that comes from sustained, high-volume swiping with low conversion to real connection. Research in 2025 found that 79% of active dating app users report significant fatigue with the format. Symptoms include compulsive checking despite low engagement, cynicism about matches, and emotional numbness to rejection.",
+        a: "Dating app burnout is the exhaustion and cynicism that comes from sustained, high-volume swiping with low conversion to real connection. In a 2024 Forbes Health survey of US adults who had used a dating app in the past year, 78 percent said they felt burned out sometimes, often or always. Symptoms include compulsive checking despite low engagement, cynicism about matches, and emotional numbness to rejection.",
       },
       {
         q: "What are the best in-person dating events?",
@@ -249,7 +249,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         q: "Why is IRL dating better than apps?",
-        a: "In-person dating gives you information apps cannot: how someone moves, how they react when they're nervous, whether their energy matches their bio, whether they make you laugh in real life. Apps compress people into a profile. Real life expands them. The 42% growth in IRL event attendance suggests millions of singles have reached the same conclusion.",
+        a: "In-person dating gives you information apps cannot: how someone moves, how they react when they're nervous, whether their energy matches their bio, whether they make you laugh in real life. Apps compress people into a profile. Real life expands them. Rising attendance at singles events suggests plenty of people have reached the same conclusion.",
       },
     ],
     relatedSlugs: [
@@ -260,7 +260,7 @@ export const eventsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "App downloads are up. Match rates are down. Connection is the product nobody knows how to sell. And then people started leaving their apartments again. In-person dating event attendance rose 42% year-over-year in 2025-2026. That's not a niche shift. That's millions of single people deciding that swiping is not a life.",
+        text: "App downloads are up. Match rates are down. Connection is the product nobody knows how to sell. And then people started leaving their apartments again. Eventbrite reported that attendance at dating and singles events on its US platform rose 42 percent from 2022 to 2023. That's a lot of single people deciding that swiping is not a life.",
       },
       {
         type: "p",
@@ -280,7 +280,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The 79% burnout rate is the number behind the 42% IRL growth. When enough people hit their limit simultaneously, the event calendar fills up. New organizers enter the market. Old formats get updated. What you're seeing now is not a fad, it's a correction.",
+        text: "App burnout is a large part of why in-person events are growing. When enough people hit their limit simultaneously, the event calendar fills up. New organizers enter the market. Old formats get updated. What you're seeing now is not a fad, it's a correction.",
       },
       {
         type: "h2",
@@ -328,7 +328,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The IRL wave is not going back. The 42% growth is a signal, not a spike. The 79% burnout rate means there's a large and growing population of people who are ready for a different approach. The question is whether you're going to wait for the apps to fix themselves, which they won't, the incentives won't change, or whether you're going to walk into a room. We make it easy. Tickets to Garam Masala Dating are at garammasaladating.com.",
+        text: "The IRL wave is not going back. Rising attendance is a signal, not a spike. Widespread app burnout means there's a large and growing population of people who are ready for a different approach. The question is whether you're going to wait for the apps to fix themselves, which they won't, the incentives won't change, or whether you're going to walk into a room. We make it easy. Tickets to Garam Masala Dating are at garammasaladating.com.",
       },
     ],
   },

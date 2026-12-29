@@ -152,18 +152,18 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "A real guide to Sikh dating in America: the community network, Anand Karaj, kesh and turban questions and what Sikh families actually want in a partner.",
     datePublished: "2026-11-21",
-    dateModified: "2026-11-21",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "There are 700,000 Sikhs in the US. The dating conversation about Sikh singles is almost entirely missing. Let's fix that.",
     faqs: [
       {
         q: "What is Anand Karaj and why does it matter for Sikh dating?",
-        a: "Anand Karaj is the Sikh marriage ceremony, conducted in the presence of the Guru Granth Sahib (the Sikh holy scripture). It involves four laavaan, circumambulations around the Guru Granth Sahib, each representing a stage of the spiritual journey toward union. For many Sikh families, Anand Karaj is not optional. If your partner is Sikh and their family is practicing, they will want an Anand Karaj. For non-Sikh partners, this requires understanding the ceremony's significance and, in many gurdwaras, questions about the non-Sikh partner's participation.",
+        a: "Anand Karaj is the Sikh marriage ceremony, conducted in the presence of the Guru Granth Sahib (the Sikh holy scripture). It involves four laavaan, circumambulations around the Guru Granth Sahib, each representing a stage of the spiritual journey toward union. Under the SGPC code of conduct, Anand Karaj is for two Sikhs, so ask the gurdwara early if one of you is not. For many Sikh families, Anand Karaj is not optional. If your partner is Sikh and their family is practicing, they will want an Anand Karaj. For non-Sikh partners, this requires understanding the ceremony's significance and, in many gurdwaras, questions about the non-Sikh partner's participation.",
       },
       {
         q: "Does a Sikh partner's turban or kesh affect dating?",
-        a: "It depends on the individual. Amritdhari Sikhs (those who have taken Amrit, the Sikh initiation) observe the Five Ks including kesh (uncut hair) and the turban. For dating, this is a personal identity matter, not a negotiable external feature. If you're dating an Amritdhari Sikh, the kesh and turban are not 'a look.' They are a religious commitment and a spiritual identity. Some Sikh men are non-practicing and do not wear a turban. Some are in between. Ask your partner where they stand rather than assuming.",
+        a: "It depends on the individual. Amritdhari Sikhs (those who have taken Amrit, the Sikh initiation) observe the Five Ks including kesh (uncut hair), and many wear the turban. For dating, this is a personal identity matter, not a negotiable external feature. If you're dating an Amritdhari Sikh, the kesh and turban are not 'a look.' They are a religious commitment and a spiritual identity. Some Sikh men are non-practicing and do not wear a turban. Some are in between. Ask your partner where they stand rather than assuming.",
       },
       {
         q: "What do Sikh families look for in a partner for their child?",
@@ -910,7 +910,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "The interfaith children conversation every South Asian couple needs to have before marriage. What to decide, when to decide it and how to do it without a crisis.",
     datePublished: "2026-12-27",
-    dateModified: "2026-12-27",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "You're in love. Religion feels manageable. Then someone says 'but what about the children?' And suddenly it's not manageable at all.",
@@ -923,7 +923,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         q: "What decisions does an interfaith couple actually need to make about children's religion?",
-        a: "The specific decisions: Will children be raised in one faith, both faiths or neither? If one faith, which one? Which religious holidays will be observed and how? Will there be a religious naming ceremony, baptism, namakarana or anand karaj? Will children attend religious education classes? Which religious community will the family participate in? How will you handle grandparents' expectations about religious involvement? These are concrete decisions, not abstract values questions, and they all have practical implications for how you will live.",
+        a: "The specific decisions: Will children be raised in one faith, both faiths or neither? If one faith, which one? Which religious holidays will be observed and how? Will there be a religious naming ceremony, baptism, namakarana or naam karan? Will children attend religious education classes? Which religious community will the family participate in? How will you handle grandparents' expectations about religious involvement? These are concrete decisions, not abstract values questions, and they all have practical implications for how you will live.",
       },
       {
         q: "What do grandparents expect and how do we plan for that?",

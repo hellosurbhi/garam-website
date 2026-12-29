@@ -7,7 +7,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     metaDescription:
       "Love marriage vs arranged marriage: what the data actually says about divorce rates, satisfaction, and how modern arranged marriages work in 2026.",
     datePublished: "2026-07-20",
-    dateModified: "2026-07-20",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "The love marriage vs arranged marriage debate has been running for decades, and both sides have been using bad data. Here is what the research actually says, and what it cannot tell you.",
@@ -53,7 +53,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The most commonly cited figure is that arranged marriages in India have a divorce rate of around 1-3%, compared to roughly 40-50% in the United States. This number gets shared endlessly as proof that arranged marriage works. It is not proof of anything useful.",
+        text: "The most commonly cited figure is that arranged marriages in India have a divorce rate of around 1 to 3 percent, compared to roughly 40 to 50 percent in the United States. This number gets shared endlessly as proof that arranged marriage works. It is not proof of anything useful.",
       },
       {
         type: "p",
@@ -836,7 +836,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     metaDescription:
       "The arranged marriage divorce rate statistic is real, and nearly meaningless. Here is what it actually measures, and what success in marriage really means.",
     datePublished: "2026-07-27",
-    dateModified: "2026-07-27",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "The arranged marriage divorce rate statistic gets shared constantly. It is also one of the most misleading pieces of data in the entire debate. Here is what it actually means.",
@@ -848,7 +848,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     faqs: [
       {
         q: "What is the divorce rate for arranged marriages?",
-        a: "In India, the divorce rate is estimated at 1-3%. This is one of the lowest in the world and is frequently cited as proof that arranged marriages succeed. However, India also has severe legal, social, and financial barriers to divorce, making the comparison to countries with easier divorce processes almost meaningless.",
+        a: "In India, the divorce rate is estimated at 1 to 3 percent. This is one of the lowest in the world and is frequently cited as proof that arranged marriages succeed. However, India also has severe legal, social, and financial barriers to divorce, making the comparison to countries with easier divorce processes almost meaningless.",
       },
       {
         q: "Are arranged marriages more stable than love marriages?",
@@ -870,7 +870,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "The arranged marriage success rate argument usually goes like this: arranged marriages have a 1-3% divorce rate in India. Love marriages in the West have a 40-50% divorce rate. Therefore arranged marriages are dramatically more successful. This argument is made by people who have a conclusion they want to reach, and have found a statistic that lets them reach it.",
+        text: "The arranged marriage success rate argument usually goes like this: arranged marriages have a 1 to 3 percent divorce rate in India. Love marriages in the West have a 40 to 50 percent divorce rate. Therefore arranged marriages are dramatically more successful. This argument is made by people who have a conclusion they want to reach, and have found a statistic that lets them reach it.",
       },
       {
         type: "p",

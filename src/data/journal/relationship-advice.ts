@@ -348,7 +348,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "Desi long distance relationships carry pressures beyond time zones: visa uncertainty, family pressure on both sides and a decision timeline that never stops ticking.",
     datePublished: "2026-08-30",
-    dateModified: "2026-11-30",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "You’re in New York. They’re in Bangalore or London or Houston. Your parents are asking when you’re getting married. And you’re still figuring out the time zones.",
@@ -364,7 +364,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         q: "How does immigration status complicate desi long distance?",
-        a: "Significantly. If one partner is on an H-1B or student visa, marriage changes their immigration status in ways that affect job flexibility, location options and timeline urgency. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
+        a: "Significantly. Marriage on its own does not change anyone’s US immigration status. If one partner is on an H-1B or student visa, marrying may make someone eligible to apply for a different status, which needs its own application and approval and can affect work, location and timing. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
       },
       {
         q: "How do you handle family pressure during a long distance desi relationship?",
@@ -470,7 +470,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Significantly. If one partner is on an H-1B or student visa, marriage changes their immigration status in ways that affect job flexibility, location options and timeline urgency. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
+        text: "Significantly. Marriage on its own does not change anyone’s US immigration status. If one partner is on an H-1B or student visa, marrying may make someone eligible to apply for a different status, which needs its own application and approval and can affect work, location and timing. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
       },
       {
         type: "h3",

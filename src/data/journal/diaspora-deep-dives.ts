@@ -497,7 +497,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Kerala has the highest literacy rate in India, some of the most educated diaspora families in the US and a dating scene that is both more modern and more traditional than you’d expect. Christian Malayali versus Hindu Malayali dynamics, education pressure and the family network explained.",
     datePublished: "2026-09-05",
-    dateModified: "2026-12-05",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Kerala has the highest literacy rate in India, some of the most educated diaspora families in the US and a dating scene that is somehow both more modern and more traditional than you’d expect.",
@@ -512,7 +512,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "How important is education in Malayali partner selection?",
-        a: "Extremely important. Kerala’s 99% literacy rate and culture of educational achievement follow the diaspora. Malayali families in America tend to be highly educated across generations, concentrated in medicine, nursing, engineering and academia. The expectation for a potential partner is typically a professional with advanced degrees. The medical profession has particularly high status in both Christian and Hindu Malayali communities. A match who is not professionally accomplished in a recognized field is a harder sell to most Malayali families regardless of other qualities.",
+        a: "Extremely important. Kerala’s high literacy rate and culture of educational achievement follow the diaspora. Malayali families in America tend to be highly educated across generations, concentrated in medicine, nursing, engineering and academia. The expectation for a potential partner is typically a professional with advanced degrees. The medical profession has particularly high status in both Christian and Hindu Malayali communities. A match who is not professionally accomplished in a recognized field is a harder sell to most Malayali families regardless of other qualities.",
       },
       {
         q: "What should someone know before dating a Malayali person?",
@@ -962,14 +962,14 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Canada has one of the largest South Asian diaspora populations in the world. The dating scene is different in ways people don’t realize: Brampton versus NYC dynamics, community pressure in a context where South Asians are a major percentage of the population, and what Americans notice immediately.",
     datePublished: "2026-10-02",
-    dateModified: "2026-10-02",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Canada has one of the largest South Asian diaspora populations in the world. The dating scene is different in ways people don’t realize.",
     faqs: [
       {
         q: "How is South Asian dating in Canada different from South Asian dating in the US?",
-        a: "The most significant difference is scale and density. Brampton, Ontario has a South Asian population of over 60%, which means the community dynamics operate at a completely different density than in US cities where South Asians are a smaller minority. The community pressure around dating and marriage operates at a higher intensity because everyone actually does know everyone. Canadian multicultural policy also creates a different relationship to cultural preservation: South Asians in Canada are more often encouraged to maintain cultural practices rather than assimilate, which can mean more traditional family expectations persist longer.",
+        a: "The most significant difference is scale and density. Brampton, Ontario is a city where South Asians were about 52 percent of residents at the 2021 census, which means the community dynamics operate at a completely different density than in US cities where South Asians are a smaller minority. The community pressure around dating and marriage operates at a higher intensity because everyone actually does know everyone. Canadian multicultural policy also creates a different relationship to cultural preservation: South Asians in Canada are more often encouraged to maintain cultural practices rather than assimilate, which can mean more traditional family expectations persist longer.",
       },
       {
         q: "What is the Brampton dating scene like for South Asian singles?",
@@ -1004,7 +1004,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Brampton, Ontario, known in some circles as Browntown, has a South Asian population that is well over 60% of the total city. It is the most concentrated South Asian community in the Western hemisphere. The Punjabi Sikh community is the largest single group. The community density creates social dynamics that American South Asian cities simply do not have.",
+        text: "Brampton, Ontario, known in some circles as Browntown, had a South Asian population of about 52 percent at the 2021 census. It is the most concentrated South Asian community in the Western hemisphere. The Punjabi Sikh community is the largest single group. The community density creates social dynamics that American South Asian cities simply do not have.",
       },
       {
         type: "p",

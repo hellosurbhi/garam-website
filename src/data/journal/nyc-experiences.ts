@@ -8,7 +8,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "You've done the cocktail bar thing. You've done the dinner thing. Here are the unique date ideas in NYC that actually create chemistry instead of just a pleasant evening.",
     datePublished: "2026-08-06",
-    dateModified: "2026-11-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "You've done the cocktail bar thing. You've done the 'let's grab dinner' thing. NYC has approximately 10,000 better options.",
@@ -20,7 +20,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     faqs: [
       {
         q: "What are the best unique date ideas in NYC?",
-        a: "The best unique date ideas in NYC are ones that create a shared experience rather than a structured interview over food. Live comedy shows, museum late nights, rooftop cinemas, immersive experiences like Sleep No More, cooking classes and live dating shows all outperform a standard dinner date for actual chemistry building. Garam Masala Dating at City Winery NYC in Manhattan is one of the best date experiences in the city.",
+        a: "The best unique date ideas in NYC are ones that create a shared experience rather than a structured interview over food. Live comedy shows, museum late nights, rooftop cinemas, late nights at the Met, cooking classes and live dating shows all outperform a standard dinner date for actual chemistry building. Garam Masala Dating at City Winery NYC in Manhattan is one of the best date experiences in the city.",
       },
       {
         q: "Why are live comedy shows good for dates in NYC?",
@@ -819,7 +819,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "There's a whole category of NYC experiences between free and concert prices that most people never find. Here are the ticketed events in NYC that are genuinely worth it.",
     datePublished: "2026-10-20",
-    dateModified: "2026-10-20",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "There's a whole category of NYC experiences between 'free' and '$200 concert ticket' that most people never find.",
@@ -843,7 +843,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         q: "What are good ticketed experiences in NYC beyond concerts and Broadway?",
-        a: "Live comedy shows at Comedy Cellar or City Winery NYC, Garam Masala Dating (live dating show and mixer), Sleep No More immersive theater, escape rooms like Komnata Quest, cocktail masterclasses and themed dining experiences. All of these fall in the $20 to $75 range and produce better memories than most $100+ concerts.",
+        a: "Live comedy shows at Comedy Cellar or City Winery NYC, Garam Masala Dating (live dating show and mixer), escape rooms like Komnata Quest, cocktail masterclasses and themed dining experiences. All of these fall in the $20 to $75 range and produce better memories than most $100+ concerts.",
       },
     ],
     body: [
@@ -881,7 +881,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Immersive theater. Sleep No More in the Meatpacking District is the classic example. You wander through a five-story building watching a non-linear version of Macbeth unfold around you. It's disorienting, cinematic and creates strong opinions that people discuss for weeks. The conversation it generates is unlike anything a passive theater experience produces.",
+        text: "Museum late nights. The Met stays open late on Fridays and Saturdays. You walk, you react to the same things and the conversation comes from the room instead of from a list of interview questions.",
       },
       {
         type: "p",
@@ -914,10 +914,6 @@ export const nycExperiencesPosts: JournalPost[] = [
       {
         type: "p",
         text: "West Village, $25 to $40: Comedy Cellar. Stand-up from name comedians in an intimate room. Friday and Saturday shows book fast. Reserve early.",
-      },
-      {
-        type: "p",
-        text: "Meatpacking District, $120 to $140: Sleep No More. Expensive but genuinely extraordinary and worth doing at least once. Goes on sale periodically.",
       },
       {
         type: "p",
@@ -969,7 +965,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live comedy shows at Comedy Cellar or City Winery NYC, Garam Masala Dating, Sleep No More immersive theater, escape rooms like Komnata Quest, cocktail masterclasses and themed dining experiences. All of these fall in the $20 to $75 range and produce better memories than most $100+ concerts.",
+        text: "Live comedy shows at Comedy Cellar or City Winery NYC, Garam Masala Dating, escape rooms like Komnata Quest, cocktail masterclasses and themed dining experiences. All of these fall in the $20 to $75 range and produce better memories than most $100+ concerts.",
       },
     ],
   },

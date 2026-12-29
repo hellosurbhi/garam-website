@@ -18,6 +18,7 @@ import { Picture } from "astro:assets";
 import { HF_IMAGES_ASSETS } from "@/assets/backgrounds";
 import { slugToImageIndex } from "@/data/images";
 import { JOURNAL_FAQ_HEADING, VERDICT_BOX } from "@/data/copy";
+import { resolveFaqs } from "@/utils/journalFaqs";
 
 export function getStaticPaths() {
   return journalPostsPublished.map((post) => ({
@@ -78,11 +79,12 @@ const articleJsonLd = JSON.stringify({
   },
 });
 
-const faqJsonLd = post.faqs?.length
+const faqs = resolveFaqs(post);
+const faqJsonLd = faqs.all.length
   ? JSON.stringify({
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: post.faqs.map(({ q, a }: JournalFaq) => ({
+      mainEntity: faqs.all.map(({ q, a }: JournalFaq) => ({
         "@type": "Question",
         name: q,
         acceptedAnswer: { "@type": "Answer", text: a },
@@ -275,10 +277,10 @@ const cta3Idx = Math.max(post.body.length - 2, cta2Idx + 2);
       {/* WHY: FAQPage JSON-LD above is only allowed for questions a reader can
           see. Removing this section leaves markup with no visible content.
           Answers use set:html because some carry inline links. */}
-      {post.faqs?.length ? (
+      {faqs.extra.length ? (
         <section class="post-faq">
           <h2 class="post-h2">{JOURNAL_FAQ_HEADING}</h2>
-          {post.faqs.map(({ q, a }: JournalFaq) => (
+          {faqs.extra.map(({ q, a }: JournalFaq) => (
             <>
               <h3 class="post-h3">{q}</h3>
               <p class="post-p" set:html={a} />

@@ -780,7 +780,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "Explicit dowry is illegal in India and largely rejected by diaspora families, but informal financial expectations around marriage persist. Here's the honest breakdown.",
     datePublished: "2026-09-30",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "The formal dowry system has mostly ended. The informal financial expectations around marriage have not. Here's the honest breakdown.",
@@ -875,7 +875,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         q: "What is the difference between dowry and wedding gifts?",
-        a: "Legally, dowry is a pre-marital wealth transfer from the bride's family to the groom's family as a precondition of the marriage. Wedding gifts are voluntary. In practice, the line between expected gifts and informal dowry expectations is often blurry, with significant social pressure attached to what is nominally voluntary.",
+        a: "Under India’s Dowry Prohibition Act, dowry is property or valuable security given or agreed to be given, directly or indirectly, by either side of a marriage to the other in connection with it, whether before, at or any time after the wedding. It covers parents and others too, and it does not include mahr. Voluntary gifts are treated differently, subject to the Act’s rules. In practice, the line between expected gifts and informal dowry expectations is often blurry, with significant social pressure attached to what is nominally voluntary.",
       },
     ],
     relatedSlugs: [

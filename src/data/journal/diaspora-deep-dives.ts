@@ -962,7 +962,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Canada has one of the largest South Asian diaspora populations in the world. The dating scene is different in ways people don’t realize: Brampton versus NYC dynamics, community pressure in a context where South Asians are a major percentage of the population, and what Americans notice immediately.",
     datePublished: "2026-10-02",
-    dateModified: "2027-01-02",
+    dateModified: "2026-10-02",
     author: "Surbhi",
     excerpt:
       "Canada has one of the largest South Asian diaspora populations in the world. The dating scene is different in ways people don’t realize.",
@@ -1078,7 +1078,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Marathi Manoos energy follows you to New Jersey. Here’s what Maharashtrian dating culture actually looks like in the diaspora: Mumbai identity, community dynamics, caste layers and what it means to date into a Marathi family.",
     datePublished: "2026-11-06",
-    dateModified: "2027-02-06",
+    dateModified: "2026-11-06",
     author: "Surbhi",
     excerpt:
       "Marathi Manoos energy follows you to New Jersey. Here’s what that means for your love life.",
@@ -1194,7 +1194,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Goan-Americans are Catholic, coastal and often invisible in conversations about South Asian dating. Here’s what makes Goan identity distinct, how Goan dating culture actually works and why the community deserves its own honest examination.",
     datePublished: "2026-11-09",
-    dateModified: "2027-02-09",
+    dateModified: "2026-11-09",
     author: "Surbhi",
     excerpt:
       "Goan-Americans are Catholic, coastal and often invisible in conversations about South Asian dating. Let’s fix that.",

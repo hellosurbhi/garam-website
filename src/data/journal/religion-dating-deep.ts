@@ -8,7 +8,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "Dating a Hindu partner and not sure what to expect? This guide covers festivals, family dynamics, vegetarian households and the children conversation.",
     datePublished: "2026-11-15",
-    dateModified: "2027-02-15",
+    dateModified: "2026-11-15",
     author: "Surbhi",
     excerpt:
       "Hinduism isn't just religion. It's culture, calendar, food, ritual, family expectation and worldview. If you're not Hindu and you're dating someone who is, here's what nobody tells you.",
@@ -152,7 +152,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "A real guide to Sikh dating in America: the community network, Anand Karaj, kesh and turban questions and what Sikh families actually want in a partner.",
     datePublished: "2026-11-21",
-    dateModified: "2027-02-21",
+    dateModified: "2026-11-21",
     author: "Surbhi",
     excerpt:
       "There are 700,000 Sikhs in the US. The dating conversation about Sikh singles is almost entirely missing. Let's fix that.",
@@ -285,7 +285,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "An honest guide to Muslim-Hindu relationships in America: family tensions, religious logistics, the children question and what couples who succeed actually do.",
     datePublished: "2026-11-27",
-    dateModified: "2027-02-27",
+    dateModified: "2026-11-27",
     author: "Surbhi",
     excerpt:
       "One of the most loaded interfaith combinations in South Asian culture. Also one of the most common. Here's an honest look at what it actually involves.",
@@ -409,7 +409,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "A guide to Jain dating in America: vegetarianism as a dealbreaker, tight community networks, business family culture and what Jain singles actually look for.",
     datePublished: "2026-12-03",
-    dateModified: "2027-03-03",
+    dateModified: "2026-12-03",
     author: "Surbhi",
     excerpt:
       "Jains are a small but significant South Asian community. The dating dynamics are specific, the vegetarian requirement is non-negotiable for most families and the community network is tight.",
@@ -532,7 +532,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "South Asian Christians (Goan, Keralite, Tamil Christian, converted) navigate unique dating dynamics. Here's the guide nobody wrote for them.",
     datePublished: "2026-12-09",
-    dateModified: "2027-03-09",
+    dateModified: "2026-12-09",
     author: "Surbhi",
     excerpt:
       "South Asian Christians are Goan, Keralite, Tamil Christian, converted. They navigate both South Asian cultural expectations and Christian faith community expectations. It's a specific combination.",
@@ -653,7 +653,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "You're culturally Hindu but not religious. Your family disagrees. Here's how to navigate dating when your actual values and your family's expectations don't match.",
     datePublished: "2026-12-15",
-    dateModified: "2027-03-15",
+    dateModified: "2026-12-15",
     author: "Surbhi",
     excerpt:
       "You haven't been to temple in three years. Your parents are planning the next puja. You have no idea how to tell a date that you're essentially agnostic but culturally Hindu.",
@@ -779,7 +779,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "How to assess religious compatibility in a South Asian relationship before it becomes a crisis. The actual questions to ask by date three.",
     datePublished: "2026-12-21",
-    dateModified: "2027-03-21",
+    dateModified: "2026-12-21",
     author: "Surbhi",
     excerpt:
       "You both say you're 'spiritual but not religious.' You haven't figured out what that means for your daily life, your holidays, your parents or your kids.",
@@ -910,7 +910,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "The interfaith children conversation every South Asian couple needs to have before marriage. What to decide, when to decide it and how to do it without a crisis.",
     datePublished: "2026-12-27",
-    dateModified: "2027-03-27",
+    dateModified: "2026-12-27",
     author: "Surbhi",
     excerpt:
       "You're in love. Religion feels manageable. Then someone says 'but what about the children?' And suddenly it's not manageable at all.",

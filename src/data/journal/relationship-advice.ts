@@ -952,7 +952,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "Defining the relationship is already hard. In desi culture it’s layered with arranged marriage pressure, family expectations and a much higher bar for what ‘official’ even means.",
     datePublished: "2026-10-28",
-    dateModified: "2027-01-28",
+    dateModified: "2026-10-28",
     author: "Surbhi",
     excerpt:
       "In America, there’s usually a DTR talk. In desi culture, it’s complicated. Because ‘official’ means something much heavier.",
@@ -1110,7 +1110,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "You said one thing and they heard something completely different. This is not a you problem. Here’s how high-context versus low-context communication creates gaps in desi relationships.",
     datePublished: "2026-10-30",
-    dateModified: "2027-01-30",
+    dateModified: "2026-10-30",
     author: "Surbhi",
     excerpt:
       "You said one thing. They heard something completely different. This is not a you problem. It’s a cultural communication gap that nobody explains.",
@@ -1268,7 +1268,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "You’re not hiding. You’re being strategic. Here’s how to have a great first date in NYC without ending up in an aunty WhatsApp group screenshot.",
     datePublished: "2026-11-01",
-    dateModified: "2027-02-01",
+    dateModified: "2026-11-01",
     author: "Surbhi",
     excerpt:
       "You’re not hiding. You’re being strategic. There’s a difference. Here’s how to have a great first date without ending up in an aunty WhatsApp group screenshot.",
@@ -1428,7 +1428,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "Conflict avoidance is a South Asian love language. And it’s destroying relationships. Here’s how desi couples can actually fight and actually resolve it.",
     datePublished: "2026-11-03",
-    dateModified: "2027-02-03",
+    dateModified: "2026-11-03",
     author: "Surbhi",
     excerpt:
       "Conflict avoidance is basically a South Asian love language. And it’s destroying relationships.",
@@ -1582,7 +1582,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "You’ve been on four dates and they’ve mentioned what your wedding might look like. Here’s how to navigate desi dating timeline pressure without killing the momentum.",
     datePublished: "2026-11-05",
-    dateModified: "2027-02-05",
+    dateModified: "2026-11-05",
     author: "Surbhi",
     excerpt:
       "You’ve been on four dates. They’ve already casually mentioned what your wedding might look like. Is this love or is this anxiety?",

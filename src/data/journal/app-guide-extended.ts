@@ -8,7 +8,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "South Asian singles are blending into the Hinge background with generic prompts. Here’s how to actually stand out with profile tips built for desi daters.",
     datePublished: "2026-11-17",
-    dateModified: "2027-02-17",
+    dateModified: "2026-11-17",
     author: "Surbhi",
     excerpt:
       "Your profile says you “love to travel” and “are close with your family.” So does everyone else on the app. Here’s how to actually stand out.",
@@ -164,7 +164,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "The complete Dil Mil guide for 2026. How the app works, whether premium is worth it and how to use it alongside Hinge for the best results as a desi single.",
     datePublished: "2026-11-23",
-    dateModified: "2027-02-23",
+    dateModified: "2026-11-23",
     author: "Surbhi",
     excerpt:
       "Dil Mil is the biggest app specifically for South Asian singles. Here’s the honest, complete picture: what works, what doesn’t and how to use it well.",
@@ -322,7 +322,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Bumble or Hinge? For South Asian singles the experience on each is genuinely different. Here’s the honest comparison of pool size, match quality and which app to prioritize.",
     datePublished: "2026-11-29",
-    dateModified: "2027-02-28",
+    dateModified: "2026-11-29",
     author: "Surbhi",
     excerpt:
       "Both apps have millions of users. One makes women message first. One shows you prompts. For desi singles, the experience on each is genuinely different.",
@@ -458,7 +458,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Your first photo is doing more work than any bio you write. Here’s what actually works for South Asian singles on dating apps and what to stop doing immediately.",
     datePublished: "2026-12-05",
-    dateModified: "2027-03-05",
+    dateModified: "2026-12-05",
     author: "Surbhi",
     excerpt:
       "Your first photo is doing more work than any bio you write. Here’s what actually works for South Asian singles on the apps.",
@@ -613,7 +613,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Hi! doesn’t work and neither does a compliment. Here’s how to write a first message on dating apps that actually gets a response from South Asian singles.",
     datePublished: "2026-12-11",
-    dateModified: "2027-03-11",
+    dateModified: "2026-12-11",
     author: "Surbhi",
     excerpt:
       "Hi! Hey! I love hiking too! You’re terrible at this. But most people are. Here’s how to actually write a first message that gets a response.",
@@ -744,7 +744,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Two weeks of texting and still no date? Here’s when to stop and just ask, and how to do it in a way that signals confidence and actually gets a yes.",
     datePublished: "2026-12-17",
-    dateModified: "2027-03-17",
+    dateModified: "2026-12-17",
     author: "Surbhi",
     excerpt:
       "You’ve been texting for two weeks. It’s going great. You haven’t asked them out yet. The longer you wait, the more the chemistry evaporates.",
@@ -878,7 +878,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Three years on Hinge with nothing to show for it? Here’s the real recovery guide for desi singles who are burned out on dating apps and what to do instead.",
     datePublished: "2026-12-23",
-    dateModified: "2027-03-23",
+    dateModified: "2026-12-23",
     author: "Surbhi",
     excerpt:
       "You’ve been on Hinge for three years. You recognize your own match queue. You want to quit but you feel like you’ll miss something. You need a break protocol.",
@@ -1015,7 +1015,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "The video pre-date is back as a screening call before you meet in person. Here’s how to set one up, what to ask and how to turn 30 minutes into a real first date.",
     datePublished: "2026-12-29",
-    dateModified: "2027-03-29",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "The video call is back. Not just for pandemic safety but as a screening call before you meet in person. Here’s how to not be terrible at it.",

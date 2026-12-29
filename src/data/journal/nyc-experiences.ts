@@ -329,7 +329,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "Single in NYC on a Saturday? You have so many options. Most people pick the wrong ones. Here are the weekend activities that actually help you meet people and have a good time.",
     datePublished: "2026-10-03",
-    dateModified: "2027-01-03",
+    dateModified: "2026-10-03",
     author: "Surbhi",
     excerpt:
       "Single in NYC on a Saturday? You have so many options. Most people pick the wrong ones.",
@@ -490,7 +490,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "Friday night in NYC and you're bored of the bar circuit. Here are the best things to do on a Friday night in NYC that actually make for a memorable evening.",
     datePublished: "2026-10-10",
-    dateModified: "2027-01-10",
+    dateModified: "2026-10-10",
     author: "Surbhi",
     excerpt:
       "Friday night in NYC. Everyone's trying to make it something. Here's how to actually make it something.",
@@ -655,7 +655,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "A comedy show is one of the best first dates in NYC. If you pick the right one. Here's what's actually worth your time and money for a comedy date in New York.",
     datePublished: "2026-10-15",
-    dateModified: "2027-01-15",
+    dateModified: "2026-10-15",
     author: "Surbhi",
     excerpt:
       "A comedy show is one of the best first dates in existence. If you pick the right one.",
@@ -819,7 +819,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "There's a whole category of NYC experiences between free and concert prices that most people never find. Here are the ticketed events in NYC that are genuinely worth it.",
     datePublished: "2026-10-20",
-    dateModified: "2027-01-20",
+    dateModified: "2026-10-20",
     author: "Surbhi",
     excerpt:
       "There's a whole category of NYC experiences between 'free' and '$200 concert ticket' that most people never find.",
@@ -979,7 +979,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "NYC nightlife has more going on than the same three bars in the same three neighborhoods. Here's what the interesting crowd is actually doing on a Friday night in 2026.",
     datePublished: "2026-10-26",
-    dateModified: "2027-01-26",
+    dateModified: "2026-10-26",
     author: "Surbhi",
     excerpt:
       "NYC nightlife has more going on than the same three bars in the same three neighborhoods. Here's what the interesting crowd is doing.",

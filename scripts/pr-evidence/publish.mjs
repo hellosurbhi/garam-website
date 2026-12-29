@@ -239,6 +239,28 @@ export function buildFailureBlock({ runUrl, sha }) {
   ].join("\n");
 }
 
+const BLANK_LINE = "blank line";
+const HTML_BLOCK_TAGS =
+  "address|article|aside|blockquote|body|caption|center|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|head|header|hr|html|legend|li|link|main|menu|nav|ol|optgroup|option|p|param|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul";
+const BLOCK_TAG_LINE = new RegExp(
+  `^ {0,3}</?(?:${HTML_BLOCK_TAGS})(?=[\\s/>]|$)`,
+  "i",
+);
+
+/** What ends the Markdown HTML block a line opens, or null. */
+function htmlBlockEnd(line) {
+  const raw = line.match(
+    /^ {0,3}<(pre|script|style|textarea)(?=[\s>]|$)/i,
+  )?.[1];
+  if (raw) return `</${raw.toLowerCase()}>`;
+  if (/^ {0,3}<!--/.test(line)) return "-->";
+  if (/^ {0,3}<\?/.test(line)) return "?>";
+  if (/^ {0,3}<!\[CDATA\[/.test(line)) return "]]>";
+  if (/^ {0,3}<![a-z]/i.test(line)) return ">";
+  const alone = /^ {0,3}<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>\s*$/i;
+  return BLOCK_TAG_LINE.test(line) || alone.test(line) ? BLANK_LINE : null;
+}
+
 /**
  * Where the last evidence block sits. WHY whole lines outside code fences: a
  * marker quoted in a sentence or an example must never take words with it.
@@ -254,27 +276,29 @@ function ownBlock(text) {
     const bare = line.trimEnd();
     // A backtick run followed by another backtick is inline code, not a fence.
     const mark = bare.match(/^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/)?.[1];
-    // An HTML block that keeps its text literal, like a fence does.
-    const raw = bare.match(
-      /^ {0,3}<(pre|script|style|textarea)(?=[\s>]|$)/i,
-    )?.[1];
-    if (html) {
-      if (bare.toLowerCase().includes(`</${html}>`)) html = null;
+    if (html === BLANK_LINE) {
+      if (bare === "") html = null;
+    } else if (html) {
+      if (bare.toLowerCase().includes(html)) html = null;
     } else if (fence) {
       if (mark?.startsWith(fence) && bare.trim() === mark) fence = null;
     } else if (mark) [fence, opened] = [mark, offset];
-    else if (raw) {
-      if (!bare.toLowerCase().includes(`</${raw.toLowerCase()}>`)) {
-        [html, opened] = [raw.toLowerCase(), offset];
-      }
-    } else if (bare === BLOCK_START) start = offset;
+    else if (bare === BLOCK_START) start = offset;
     else if (bare === BLOCK_END && start !== null) {
       found = { from: start, to: offset + bare.length };
       start = null;
+    } else {
+      const end = htmlBlockEnd(bare);
+      if (end === BLANK_LINE) html = end;
+      else if (end && !bare.toLowerCase().includes(end)) {
+        [html, opened] = [end, offset];
+      }
     }
     offset += line.length + 1;
   }
-  return { found, unclosed: fence || html ? opened : null };
+  // A block that a blank line ends is closed by the one written before ours.
+  const open = fence || (html && html !== BLANK_LINE);
+  return { found, unclosed: open ? opened : null };
 }
 
 /** Swap the evidence block in place, or append it. Everything outside the markers is left byte for byte. */

@@ -20,7 +20,7 @@
 
 **What went wrong:** The PR screenshot tool put 334 pictures in one description for a single new show. Two earlier fixes sampled pages and capped the text, and it was still unreadable.
 **Why:** The wrong assumption was that the unit of review is a page. A reviewer reviews changes, and a shared footer or template turns one change into hundreds of pages.
-**Rule:** A report on generated output is keyed by distinct change, with the pages as a count. Compare moved content strip by strip with a row of tolerance, because text that moves by a fraction of a pixel rounds differently from line to line. Check a reporting tool by replaying a real past PR and reading what it produces, not only with unit tests.
+**Rule:** A report on generated output is keyed by distinct change, with the pages as a count. Compare moved content strip by strip with a row of tolerance, because text that moves by a fraction of a pixel rounds differently from line to line. Never let that tolerance look outside the block, or a thin border slides out of view. Check a reporting tool by replaying a real past PR and reading what it produces, not only with unit tests.
 
 ## Opening every accordion from a script left them all closed
 

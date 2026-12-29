@@ -3,7 +3,16 @@
  * distinct change. `body` writes that report into the PR description.
  */
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  rm,
+  writeFile,
+} from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
@@ -65,6 +74,19 @@ const MAX_STYLE_PAGES = 60;
 // change apart. The lookbehind skips absolute URLs such as https://host/a.png.
 const ASSET_REFERENCE =
   /(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
+const RELATIVE_ASSET =
+  /((?:\s(?:src|href|poster|srcset)\s*=\s*["']|url\(\s*["']?|,\s+))(?![/#?]|[a-z][a-z0-9+.-]*:)([^"'\s,()<>]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))(?=["'\s,)?#])/gi;
+
+/**
+ * WHY: a page may name a file as ./photo.svg. Unresolved, its bytes were never
+ * hashed, so replacing the file looked like no change.
+ */
+export const absoluteReferences = (html, route) =>
+  html.replace(
+    RELATIVE_ASSET,
+    (_, lead, ref) => lead + path.posix.join(path.posix.dirname(route), ref),
+  );
+
 const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
 const SAMPLE_PER_TEMPLATE = 3;
 
@@ -276,10 +298,14 @@ async function fingerprintRoute(dir, route) {
       continue;
     }
     const assets = new Map();
-    for (const ref of html.match(ASSET_REFERENCE) ?? []) {
+    const resolved = absoluteReferences(html, route);
+    for (const ref of resolved.match(ASSET_REFERENCE) ?? []) {
       assets.set(ref, await readAssetDeep(dir, ref));
     }
-    const fingerprint = pageFingerprint(html, (ref) => assets.get(ref) ?? null);
+    const fingerprint = pageFingerprint(
+      resolved,
+      (ref) => assets.get(ref) ?? null,
+    );
     return { html, fingerprint };
   }
   return null;
@@ -298,12 +324,37 @@ const pageStyling = (html) =>
     part.replace(ASSET_REFERENCE, (ref) => ref.replace(HASHED_ASSET, "$1.$2")),
   );
 
-/** What one list has and the other does not, both ways. */
-const unshared = (a, b) => [
-  ...a.filter((x) => !b.includes(x)),
-  "|",
-  ...b.filter((x) => !a.includes(x)),
-];
+/**
+ * What was taken out of and put into an ordered list. WHY order counts: moving
+ * a later CSS rule above an earlier one restyles the page.
+ */
+export function editedParts(a, b) {
+  const matches = alignLists(
+    a,
+    b,
+    (x) => x,
+    (x) => x,
+  );
+  return [
+    ...matches.filter((m) => m.after === null).map((m) => a[m.before]),
+    "|",
+    ...matches.filter((m) => m.before === null).map((m) => b[m.after]),
+  ];
+}
+
+/** The part of two strings that differs, with a little around it. */
+export function changedSpan(a, b, around = 80) {
+  let start = 0;
+  while (start < a.length && a[start] === b[start]) start += 1;
+  let end = 0;
+  const limit = Math.min(a.length, b.length) - start;
+  while (end < limit && a[a.length - 1 - end] === b[b.length - 1 - end]) {
+    end += 1;
+  }
+  return [a, b].map((text) =>
+    text.slice(Math.max(0, start - around), text.length - end + around),
+  );
+}
 
 /**
  * WHY a suffix: "page styling" on two unrelated pages is two changes. They share
@@ -347,7 +398,9 @@ export function selectStylePages(styleChanged, templateOf) {
   ];
   // A source spacing edit rarely paints, so it never takes another page's place.
   const faint = (route) =>
-    styleChanged.get(route).causes.every((c) => c === SPACING_CAUSE);
+    styleChanged
+      .get(route)
+      .causes.every((c) => c.startsWith(`${SPACING_CAUSE}:`));
   return [...picked.filter((r) => !faint(r)), ...picked.filter(faint)];
 }
 
@@ -410,18 +463,28 @@ export async function compareBuilds(beforeDir, afterDir) {
       sourceSpacing(before.html) !== sourceSpacing(after.html);
     if (kind !== "html" && kind !== "assets" && !spaced) continue;
     const causes = changedAssetNames(before.fingerprint, after.fingerprint);
-    if (spaced) causes.push(SPACING_CAUSE);
     const template = templateOf(route);
     const local = (name, delta) =>
       causes.push(localCause(name, template, delta));
+    if (spaced) {
+      const [a, b] = [before, after].map((side) => sourceSpacing(side.html));
+      local(SPACING_CAUSE, changedSpan(a, b));
+    }
     const [was, is] = [before, after].map((side) => pageStyling(side.html));
     if (was.join("") !== is.join("")) {
-      local("page styling", unshared(was, is));
+      local("page styling", editedParts(was, is));
     }
     let blocks = [];
     if (kind === "html") {
+      // WHY noscript is dropped: parsed without scripts, the tracking pixel in
+      // <head> moves into <body> and becomes a block no browser shows.
       const [x, y] = [before, after].map((side) =>
-        parse(normalizeWhitespace(side.html)),
+        parse(
+          normalizeWhitespace(side.html).replace(
+            /<noscript\b[\s\S]*?<\/noscript>/gi,
+            "",
+          ),
+        ),
       );
       blocks = pageChanges(x, y);
       const [h, i] = [hiddenMarkup(x), hiddenMarkup(y)];
@@ -506,14 +569,22 @@ export function takeTurns(lists) {
 }
 
 /**
- * Where to look for one entry's picture: three of its own pages, then three of
- * the blocks folded into it for saying the same words.
+ * Where to look for one entry's picture: three of its own pages, then the blocks
+ * folded into it for saying the same words. WHY pages are capped and blocks are
+ * not: each new page is a load, while another block on a loaded page costs
+ * nothing, and the first four of five identical sections may all be hidden.
  */
 export function candidateSightings({ example, blocks, alternates = [] }) {
   const own = [...new Set([example, ...blocks.keys()])]
     .slice(0, 3)
     .map((route) => ({ route, block: blocks.get(route) }));
-  return [...own, ...alternates.slice(0, 3)];
+  const pages = new Set(own.map((o) => o.route));
+  const others = alternates.filter(({ route }) => {
+    if (!pages.has(route) && pages.size >= 6) return false;
+    pages.add(route);
+    return true;
+  });
+  return [...own, ...others];
 }
 
 /** True when a block sits elsewhere sideways, or further from the one above. */
@@ -532,6 +603,15 @@ const visible = (block) => block && block.rect.height > 0;
 
 const sameSize = (a, b) =>
   Math.abs(a.width - b.width) <= 1 && Math.abs(a.height - b.height) <= 1;
+
+/** Same elements, words, pictures, styles and sizes, wherever they now sit. */
+export const sameTree = (a, b) =>
+  a.tag === b.tag &&
+  a.style === b.style &&
+  said(a) === said(b) &&
+  sameSize(a.rect, b.rect) &&
+  a.children.length === b.children.length &&
+  a.children.every((child, i) => sameTree(child, b.children[i]));
 
 /**
  * The first element inside a block that is styled differently, on both sides, or
@@ -615,7 +695,7 @@ export const styleVariants = (items) =>
  * `markup` lists the blocks already reported for their words; in those, only
  * pixels away from the edited elements are compared.
  */
-async function restyledBlocks(canvas, before, after, markup) {
+async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
   const [olds, news] = [before, after].map((s) => s.blocks.filter(visible));
   const identity = (b) => b.key;
   const exact = (b) => `${b.key}\u0001${said(b)}`;
@@ -659,6 +739,18 @@ async function restyledBlocks(canvas, before, after, markup) {
       }
       continue;
     }
+    // WHY skipped: where only markup changed, an identical block that moved can
+    // differ only in what shows through it, such as the page's gradient. Each
+    // one below an inserted section was listed as a change.
+    if (
+      !known &&
+      onlyMarkup &&
+      Math.abs(old.rect.y - block.rect.y) > 1 &&
+      !displaced(olds, old, news, block) &&
+      sameTree(old, block)
+    ) {
+      continue;
+    }
     // WHY fixed bars are ignored inside other blocks: the navigation floats
     // over the first section, so its change would be reported twice.
     const ignore = [
@@ -687,15 +779,19 @@ async function restyledBlocks(canvas, before, after, markup) {
     after.png,
     pairs.map((p) => p.rects),
   );
+  const faint = [];
   const differing = pairs
     .map((pair, i) => {
       const moved = !pair.known && displaced(olds, pair.old, news, pair.block);
       const worded = listedNodes(pair.block, pair.known, () => true);
       const parts = restyledParts(pair.old, pair.block, new Set(), worded);
-      return { ...pair, parts, row: rows[i] ?? (moved ? 0 : null) };
+      const row = rows[i] ?? (moved ? 0 : null);
+      // Too faint or too small to see, so it is only named in the download.
+      if (row === null && parts.length > 0) faint.push(pair.block.label);
+      return { ...pair, parts, row };
     })
     .filter((pair) => pair.row !== null);
-  return [...differing, ...single];
+  return { restyled: [...differing, ...single], faint };
 }
 
 /**
@@ -718,9 +814,8 @@ async function pictureChange(canvas, entry, before, after) {
     [row] = await compareBlocks(canvas, before.png, after.png, [
       { before: old.rect, after: now.rect, ignore: [], exact },
     ]);
-    if (row === null && !displaced(before.blocks, old, after.blocks, now)) {
-      return null;
-    }
+    const [olds, news] = [before, after].map((s) => s.blocks.filter(visible));
+    if (row === null && !displaced(olds, old, news, now)) return null;
   }
   const side = (shot, found, key, label, absent) => {
     if (!found) return { png: null, from: 0, to: 0, outlines: [], label };
@@ -811,26 +906,38 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
   // must not need a Playwright browser installed.
   const { chromium } = await import("@playwright/test");
   await mkdir(outDir, { recursive: true });
+  // WHY outside outDir: everything there is uploaded.
+  const spill = await mkdtemp(path.join(tmpdir(), "pr-evidence-"));
+  let spilled = 0;
+  // WHY on disk: full-page pictures of up to 60 pages, twice each, in both
+  // screen sizes, would sit in memory until the groups are pictured.
+  const keepOnDisk = async (data) => {
+    const file = path.join(spill, `${(spilled += 1)}.b64`);
+    await writeFile(file, data.png);
+    Object.defineProperty(data, "png", {
+      get: () => readFileSync(file, "utf8"),
+    });
+  };
   const browser = await chromium.launch();
   try {
     const canvas = await (await browser.newContext()).newPage();
     const urls = { before: beforeUrl, after: afterUrl };
     const shots = new Map();
     // Where which answer starts open is itself the change, none is forced.
-    const answers = (route) => ({
+    const answers = (side, route) => ({
       keepAnswers: (found.pages.get(route) ?? [])
         .flatMap((b) => b.changes)
         .filter((c) => c.name === "open")
-        .map((c) => c.asked),
+        .map((c) => c.asked[side === "before" ? 0 : 1]),
     });
     // WHY one bad page is reported and not fatal: it would discard every other
     // picture. A run where no page loads still fails.
     let loaded = 0;
     let lastError = null;
     const failed = new Set();
-    const note = (route, error) => {
+    const note = (route, viewport, error) => {
       lastError = error;
-      failed.add(route);
+      failed.add(`${route} (${viewport.name})`);
       process.stderr.write(`${route}: ${error.message}\n`);
     };
     const take = async (side, viewport, route) => {
@@ -839,7 +946,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
         viewport,
         urls[side],
         route,
-        answers(route),
+        answers(side, route),
       );
       loaded += 1;
       return data;
@@ -854,27 +961,34 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
 
     // Style pass: a stylesheet can change blocks whose markup did not.
     const sightings = [];
+    const faint = new Set();
     for (const viewport of VIEWPORTS) {
       const results = new Map();
-      // WHY not cached: full-page pictures of every checked page would fill the
-      // runner's memory. Only pages with a sighting are kept.
+      // Only pages with a sighting are kept.
       await pool(stylePages, async (route) => {
         try {
           const [before, after] = [
             await take("before", viewport, route),
             await take("after", viewport, route),
           ];
-          const restyled = await restyledBlocks(
+          const seen = await restyledBlocks(
             canvas,
             before,
             after,
             found.pages.get(route) ?? [],
+            found.styleChanged
+              .get(route)
+              .causes.every((c) => /^(markup|hidden content):/.test(c)),
           );
+          for (const label of seen.faint) faint.add(`${label} on ${route}`);
+          const { restyled } = seen;
           if (restyled.length > 0) {
+            await keepOnDisk(before);
+            await keepOnDisk(after);
             results.set(route, { before, after, restyled });
           }
         } catch (error) {
-          note(route, error);
+          note(route, viewport, error);
         }
       });
       for (const route of stylePages) {
@@ -915,7 +1029,9 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
           const crop = cropRegion(found.rect, [at], Number.MAX_SAFE_INTEGER);
           const rects = parts.map((p) => p.rect);
           return {
-            png: data.png,
+            get png() {
+              return data.png;
+            },
             label: name,
             outlines: rects,
             ...snapCrop(found, crop),
@@ -989,10 +1105,13 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
       const tries =
         entry.kind === "markup" ? candidateSightings(entry) : [entry.example];
       let pictured = null;
-      for (const attempt of tries) {
+      for (const attempt of entry.kind === "style" ? [] : tries) {
         const route = attempt.route ?? attempt;
-        try {
-          for (const viewport of VIEWPORTS) {
+        const taken = {};
+        // WHY each size on its own: a page that fails to load on desktop must
+        // not throw away its phone picture.
+        for (const viewport of VIEWPORTS) {
+          try {
             if (entry.kind === "markup") {
               const before = await shot("before", viewport, route);
               const after = await shot("after", viewport, route);
@@ -1003,11 +1122,11 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
                 after,
               );
               if (result === "unlocated") missing += 1;
-              else if (result) sides[viewport.name] = result;
-            } else if (entry.kind !== "style") {
+              else if (result) taken[viewport.name] = result;
+            } else {
               const key = entry.kind === "new" ? "after" : "before";
               const data = await shot(key, viewport, route);
-              sides[viewport.name] = [
+              taken[viewport.name] = [
                 {
                   png: data.png,
                   label: entry.kind === "new" ? "NEW" : "REMOVED",
@@ -1017,22 +1136,18 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
                 },
               ];
             }
+          } catch (error) {
+            note(route, viewport, error);
+            missing += 1;
           }
-        } catch (error) {
-          note(route, error);
-          missing += 1;
-          continue;
         }
-        example = route;
-        pictured = attempt.block;
-        if (Object.keys(sides).length > 0) break;
+        if (Object.keys(taken).length > 0) {
+          [sides, example, pictured] = [taken, route, attempt.block];
+          break;
+        }
       }
       // Only a pictured block renames the entry, not the last one tried.
-      if (
-        entry.kind === "markup" &&
-        Object.keys(sides).length > 0 &&
-        pictured !== tries[0].block
-      ) {
+      if (entry.kind === "markup" && pictured && pictured !== tries[0].block) {
         Object.assign(entry, describeWords(pictured.changes));
       }
       const cut = Object.values(sides)
@@ -1088,8 +1203,8 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
       styleChecked: stylePages.length,
       styleTotal: found.styleChanged.size,
       more: candidates.length - examined,
-      unseen: unseen.slice(0, 200),
-      unlocated: unlocated.slice(0, 200),
+      unseen: unseen.slice(0, 200).map((name) => name.slice(0, 200)),
+      unlocated: unlocated.slice(0, 200).map((name) => name.slice(0, 200)),
       overlays: found.overlays,
       entries: entries.map((e, i) => ({
         kind: e.kind,
@@ -1111,9 +1226,11 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
         entries,
         candidates.filter((c) => !entries.some((e) => e.routes === c.routes)),
         selected.slice(MAX_STYLE_PAGES),
+        [...faint].sort(),
       ),
     );
   } finally {
+    await rm(spill, { recursive: true, force: true });
     await browser.close();
   }
 }
@@ -1123,10 +1240,11 @@ const plain = (text) =>
   String(text)
     .replace(/\p{Cf}/gu, "")
     .replace(/\s+/g, " ")
-    .replace(/[\\`*_{}[\]()<>!|#~@&:]/g, "\\$&");
+    .replace(/[\\`*_{}[\]()<>!|#~@&:]/g, "\\$&")
+    .replace(/www\./gi, (found) => `${found.slice(0, 3)}\\.`);
 
 /** Every change with every page it is on, for the download. */
-export function fullReport(entries, others = [], skipped = []) {
+export function fullReport(entries, others = [], skipped = [], faint = []) {
   const listed = (route) => `- ${plain(encodeURI(route))}`;
   const section = (title, e) =>
     [
@@ -1155,6 +1273,11 @@ export function fullReport(entries, others = [], skipped = []) {
     ...(skipped.length > 0
       ? [
           `## Pages with style changes cut by the page limit\n${skipped.map(listed).join("\n")}`,
+        ]
+      : []),
+    ...(faint.length > 0
+      ? [
+          `## Style values differ but the pictures look alike\n${faint.map((line) => `- ${plain(line)}`).join("\n")}`,
         ]
       : []),
   ].join("\n\n");

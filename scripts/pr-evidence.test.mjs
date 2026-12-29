@@ -17,6 +17,10 @@ import {
   templateFinder,
   restyledPart,
   restyledParts,
+  absoluteReferences,
+  changedSpan,
+  editedParts,
+  sameTree,
   fullReport,
   styleDigest,
   styleVariants,
@@ -1279,7 +1283,7 @@ describe("fifth review round", () => {
   it("keeps only the asked answer in its starting state", () => {
     document.body.innerHTML =
       "<main><details><summary>One  two</summary>a</details><details><summary>Three</summary>b</details></main>";
-    openAnswers(["One two"]);
+    openAnswers([0]);
     expect(
       [...document.querySelectorAll("details")].map((d) => d.open),
     ).toEqual([false, true]);
@@ -1338,7 +1342,9 @@ describe("fifth review round", () => {
       return dir;
     };
     const found = await compareBuilds(await site(""), await site(" "));
-    expect(found.styleChanged.get("/").causes).toEqual(["source spacing"]);
+    expect(found.styleChanged.get("/").causes).toEqual([
+      expect.stringMatching(/^source spacing:/),
+    ]);
   });
 
   it("writes page words into the download as plain text", () => {
@@ -1372,6 +1378,135 @@ describe("fifth review round", () => {
     await writeFile(path.join(after, "index.html"), page(" open"));
     const { pages } = await compareBuilds(before, after);
     const asked = pages.get("/")[0].changes.map((c) => c.asked);
-    expect(asked).toEqual(["How much?"]);
+    expect(asked).toEqual([[0, 0]]);
+  });
+});
+
+describe("eighth review round", () => {
+  const WIDTH = 40;
+  const HEIGHT = 40;
+  const ink = (rows) => {
+    const data = new Uint8Array(WIDTH * HEIGHT * 4).fill(255);
+    for (const row of rows)
+      data.fill(0, row * WIDTH * 4, (row + 1) * WIDTH * 4);
+    return data;
+  };
+  const count = (before, after) =>
+    differingPixels(
+      ink(before),
+      [0, -1, 1].map((dy) =>
+        ink(after.map((r) => r - dy).filter((r) => r >= 0 && r < HEIGHT)),
+      ),
+      WIDTH,
+      HEIGHT,
+      () => false,
+      { strip: 4, context: 2 },
+    ).differing;
+
+  it.each([0, 1, 2, 37, 38, 39])(
+    "sees a thin border added or removed on row %i",
+    (row) => {
+      expect(count([], [row])).toBeGreaterThan(0);
+      expect(count([row], [])).toBeGreaterThan(0);
+    },
+  );
+
+  it("resolves a relative asset address against the page", () => {
+    expect(
+      absoluteReferences(
+        '<img src="./photo.svg" srcset="a.png 1x, b.png 2x"><a href="/x.pdf">x</a><img src="https://h/y.png">',
+        "/cities/boston",
+      ),
+    ).toBe(
+      '<img src="/cities/photo.svg" srcset="/cities/a.png 1x, /cities/b.png 2x"><a href="/x.pdf">x</a><img src="https://h/y.png">',
+    );
+  });
+
+  it("keeps the order of styling edits and where spacing changed", () => {
+    expect(editedParts(["a", "b"], ["b", "a"])).not.toEqual(["|"]);
+    expect(editedParts(["a", "b"], ["b", "a"])).not.toEqual(
+      editedParts(["c", "d"], ["d", "c"]),
+    );
+    expect(changedSpan("<p>one</p><p>x</p>", "<p>one</p> <p>x</p>", 3)).toEqual(
+      ["/p><p>", "/p> <p>"],
+    );
+  });
+
+  it("tries every repeated section on a page until one can be pictured", () => {
+    const blocks = new Map([["/", 1]]);
+    const alternates = [2, 3, 4, 5].map((block) => ({ route: "/", block }));
+    expect(
+      candidateSightings({ example: "/", blocks, alternates }),
+    ).toHaveLength(5);
+  });
+
+  it("recognises a block that only moved", () => {
+    const rect = { x: 0, y: 0, width: 10, height: 10 };
+    const was = { tag: "P", text: "a", style: "s", rect, children: [] };
+    expect(sameTree(was, { ...was, rect: { ...rect, y: 50 } })).toBe(true);
+    expect(sameTree(was, { ...was, style: "t" })).toBe(false);
+  });
+
+  it("marks a page that leaves out the html tag", () => {
+    expect(stampSource("<!DOCTYPE html><title-card>a</title-card>")).toBe(
+      '<!DOCTYPE html><html data-pr-src=""><title-card data-pr-src="">a</title-card>',
+    );
+    expect(stampSource("<html><!--><p>x</p></html>")).toContain(
+      '<p data-pr-src="">',
+    );
+  });
+
+  it("splits the same blocks when a hidden sibling is shown", () => {
+    document.body.innerHTML =
+      '<main><div class="w"><section>a</section><section>b</section></div><aside hidden="" data-pr-extra="">x</aside></main>';
+    const keys = describeBlocks(document, "[data-nothing]").map((b) => b.key);
+    expect(keys).toEqual(["section", "section", "aside"]);
+    document.body.innerHTML = "";
+  });
+
+  const site = async (html) => {
+    const dir = await tempDir();
+    await writeFile(path.join(dir, "index.html"), html);
+    return dir;
+  };
+
+  it("sees an external script switched off", async () => {
+    const page = (type) =>
+      `<html><head><script type="${type}" src="/a.js"></script></head><body><p>x</p></body></html>`;
+    const found = await compareBuilds(
+      await site(page("module")),
+      await site(page("text/plain")),
+    );
+    expect(found.styleChanged.get("/").causes.join()).toContain(
+      "page wrapper or script:",
+    );
+  });
+
+  it("ignores a tracking pixel inside noscript", async () => {
+    const page = (id) =>
+      `<html><head><noscript><img src="https://t.example/${id}"></noscript></head><body><p>x</p></body></html>`;
+    const found = await compareBuilds(await site(page(1)), await site(page(2)));
+    expect(found.pages.size).toBe(0);
+  });
+
+  it("names faint differences in the download without web links", () => {
+    const text = fullReport([], [], [], ["www.evil.example on /"]);
+    expect(text).toContain("pictures look alike");
+    expect(text).not.toContain("www.");
+  });
+
+  it.each([
+    ["<![CDATA[", "]]>"],
+    ["<!--", "-->"],
+    ["<div>", ""],
+    ["<?x", "?>"],
+  ])("ignores markers quoted inside %s", (open, close) => {
+    const example = `${open}\n${BLOCK_START}\nold\n${BLOCK_END}\n${close}`;
+    const body = replaceEvidenceBlock(
+      example,
+      `${BLOCK_START}\nnew\n${BLOCK_END}`,
+    );
+    expect(body).toContain("old");
+    expect(body).toContain("new");
   });
 });

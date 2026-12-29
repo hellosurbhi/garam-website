@@ -44,8 +44,12 @@ export function describeBlocks(doc, skip) {
   };
   // WHY script-added elements do not count: one beside <main>'s only wrapper
   // stopped the live page splitting into the blocks the built HTML has.
+  // WHY hidden ones neither, shown or not: the built HTML leaves them out, and
+  // both sides must decide the same way where to split.
   const written = (el) =>
-    kids(el).filter((c) => !c.hasAttribute("data-pr-added"));
+    kids(el).filter(
+      (c) => !c.matches("[data-pr-added], [data-pr-extra], [hidden]"),
+    );
   const expand = (el) => {
     let box = el;
     const beside = [];
@@ -215,7 +219,11 @@ export function pageFrame(doc) {
   const scripts = [...doc.querySelectorAll("script:not([src])")]
     .filter((s) => /^(|module|text\/javascript)$/.test(s.type))
     .map((s) => s.textContent.replace(HASHED_NAME, "$1$2"));
-  return JSON.stringify([attributes, scripts]);
+  // WHY these too: type="text/plain" on an external script stops it running.
+  const linked = [...doc.querySelectorAll("script[src]")].map((s) => [
+    ...attributesOf(s),
+  ]);
+  return JSON.stringify([attributes, scripts, linked]);
 }
 
 /** Longest common subsequence as index pairs. Blocks and siblings are few. */
@@ -296,8 +304,11 @@ function diffElement(before, after, path, a, b, memo, out) {
       b,
     });
   }
-  // Which answer this is, so only it keeps its starting state in the pictures.
-  const asked = collapse(after.querySelector(":scope > summary")?.textContent);
+  // Which answer this is on each side, so only it keeps its starting state.
+  const asked = () =>
+    [before, after].map((el) =>
+      [...el.ownerDocument.querySelectorAll("main details")].indexOf(el),
+    );
   for (const name of new Set([...x.keys(), ...y.keys()])) {
     if (x.get(name) === y.get(name)) continue;
     out.push({
@@ -308,7 +319,7 @@ function diffElement(before, after, path, a, b, memo, out) {
       after: y.get(name) ?? "",
       a,
       b,
-      ...(name === "open" && { asked }),
+      ...(name === "open" && { asked: asked() }),
     });
   }
   const [oldText, newText] = [directText(before), directText(after)];

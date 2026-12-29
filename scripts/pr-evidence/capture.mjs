@@ -65,7 +65,7 @@ export const STYLE_PROPERTIES =
  */
 export function stampExtras(skip) {
   // Wrappers a browser adds by itself, so they are never in the source tags.
-  const implied = /^(HTML|HEAD|BODY|TBODY|COLGROUP)$/;
+  const implied = /^(HTML|HEAD|BODY|TBODY|COLGROUP|TR|P)$/;
   const seen = new WeakSet();
   let parsed = false;
   const stamp = (records) => {
@@ -104,15 +104,24 @@ export function stampExtras(skip) {
 
 // Comments, then raw text elements (only their opening tag counts), then tags.
 const SOURCE_TAG =
-  /<!--[\s\S]*?-->|<(script|style|noscript|textarea|title)\b((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?<\/\1\s*>)|<([a-zA-Z][^\s/>]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/gi;
+  /<!--(?:>|->|[\s\S]*?(?:-->|--!>))|<(script|style|noscript|textarea|title)(?=[\s/>])((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?<\/\1\s*>)|<([a-zA-Z][^\s/>]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/gi;
 
 /** Mark every element written in the page source, so stampExtras can tell. */
 export function stampSource(html) {
-  return html.replace(SOURCE_TAG, (all, raw, rawRest, body, tag, rest) => {
-    if (raw) return `<${raw} data-pr-src=""${rawRest}>${body}`;
-    if (tag) return `<${tag} data-pr-src=""${rest}>`;
-    return all;
-  });
+  const marked = html.replace(
+    SOURCE_TAG,
+    (all, raw, rawRest, body, tag, rest) => {
+      if (raw) return `<${raw} data-pr-src=""${rawRest}>${body}`;
+      if (tag) return `<${tag} data-pr-src=""${rest}>`;
+      return all;
+    },
+  );
+  if (/<html[\s/>]/i.test(marked)) return marked;
+  // WHY added: the tag is optional, and stampExtras reads the mark from it.
+  return marked.replace(
+    /^(\s*(?:<!--[\s\S]*?-->\s*)*(?:<!doctype[^>]*>)?)/i,
+    '$1<html data-pr-src="">',
+  );
 }
 
 /**
@@ -125,12 +134,16 @@ export function openAnswers(keep = []) {
     (event) => event.stopImmediatePropagation(),
     true,
   );
+  // WHY by position among the page's own answers: the question may be reworded
+  // by the same change, or missing.
+  const own = [...document.querySelectorAll("main details")].filter(
+    (details) => !details.hasAttribute("data-pr-added"),
+  );
   for (const details of document.querySelectorAll("main details")) {
     details.removeAttribute("name");
     // WHY some are left alone: where the change is which answer starts open,
     // that one keeps its own state and every other answer still opens.
-    const asked = details.querySelector("summary")?.textContent;
-    if (!keep.includes(asked?.replace(/\s+/g, " ").trim())) details.open = true;
+    if (!keep.includes(own.indexOf(details))) details.open = true;
   }
 }
 
@@ -276,14 +289,21 @@ async function captureOnce(browser, viewport, url, route, { keepAnswers }) {
         return route.abort();
       }
       if (request.resourceType() !== "document") return route.continue();
-      const source = await route.fetch({ maxRedirects: 0 });
-      if (source.status() >= 300 && source.status() < 400) {
-        return route.continue();
+      try {
+        const source = await route.fetch({ maxRedirects: 0 });
+        if (source.status() >= 300 && source.status() < 400) {
+          return await route.continue();
+        }
+        return await route.fulfill({
+          response: source,
+          body: stampSource(await source.text()),
+        });
+      } catch (error) {
+        // WHY caught: thrown from a handler it ends the whole run. Aborting
+        // fails this page's load, which is reported for this page alone.
+        process.stderr.write(`${target.pathname}: ${error.message}\n`);
+        return route.abort("failed").catch(() => {});
       }
-      return route.fulfill({
-        response: source,
-        body: stampSource(await source.text()),
-      });
     });
     await context.addInitScript(stampExtras, SKIP_SELECTOR);
     const page = await context.newPage();
@@ -406,23 +426,57 @@ const CONTEXT = 2;
  */
 export function differingPixels(left, rights, width, height, covered, size) {
   const { strip, context } = size;
-  // WHY no margin on thin blocks: a 1px rule is all margin.
-  const edge = height > 2 ? 1 : 0;
+  // The two rows at the top and at the bottom are compared on their own.
+  const rim = [...new Set([0, 1, height - 2, height - 1])].filter(
+    (row) => row >= 0 && row < height,
+  );
+  const edge = height > 4 ? 1 : 0;
+  const gap = (a, i, b, j) =>
+    Math.abs(a[i] - b[j]) +
+    Math.abs(a[i + 1] - b[j + 1]) +
+    Math.abs(a[i + 2] - b[j + 2]);
   const differs = (right, row, col) => {
     const i = (row * width + col) * 4;
-    const delta =
-      Math.abs(left[i] - right[i]) +
-      Math.abs(left[i + 1] - right[i + 1]) +
-      Math.abs(left[i + 2] - right[i + 2]);
-    return delta > 24 && !covered(row, col);
+    return gap(left, i, right, i) > 24 && !covered(row, col);
   };
+  // WHY both ways and never outside the block: a shift slid a 1px border out of
+  // view. A rim pixel matches if the other side has it within one row.
+  const lost = (a, b, row, col) =>
+    [row - 1, row, row + 1]
+      .filter((other) => other >= 0 && other < height)
+      .every(
+        (other) =>
+          gap(a, (row * width + col) * 4, b, (other * width + col) * 4) > 24,
+      );
   let differing = 0;
   let densest = 0;
   let first = null;
   let widestRow = 0;
   const squares = new Map();
-  for (let start = edge; start < height - edge; start += strip) {
-    const end = Math.min(start + strip, height - edge);
+  const count = (row, isDifferent) => {
+    let inRow = 0;
+    for (let col = 0; col < width; col += 1) {
+      if (!isDifferent(col)) continue;
+      differing += 1;
+      inRow += 1;
+      if (first === null || row < first) first = row;
+      const square = (row >> 4) * 4096 + (col >> 4);
+      const inSquare = (squares.get(square) ?? 0) + 1;
+      squares.set(square, inSquare);
+      densest = Math.max(densest, inSquare);
+    }
+    widestRow = Math.max(widestRow, inRow);
+  };
+  for (const row of rim) {
+    count(
+      row,
+      (col) =>
+        !covered(row, col) &&
+        (lost(left, rights[0], row, col) || lost(rights[0], left, row, col)),
+    );
+  }
+  for (let start = 2; start < height - 2; start += strip) {
+    const end = Math.min(start + strip, height - 2);
     const from = Math.max(edge, start - context);
     const to = Math.min(height - edge, end + context);
     let chosen = rights[0];
@@ -439,18 +493,7 @@ export function differingPixels(left, rights, width, height, covered, size) {
     }
     if (fewest === 0) continue;
     for (let row = start; row < end; row += 1) {
-      let inRow = 0;
-      for (let col = 0; col < width; col += 1) {
-        if (!differs(chosen, row, col)) continue;
-        differing += 1;
-        inRow += 1;
-        first ??= row;
-        const square = (row >> 4) * 4096 + (col >> 4);
-        const inSquare = (squares.get(square) ?? 0) + 1;
-        squares.set(square, inSquare);
-        densest = Math.max(densest, inSquare);
-      }
-      widestRow = Math.max(widestRow, inRow);
+      count(row, (col) => differs(chosen, row, col));
     }
   }
   return { differing, densest, widestRow, first };
@@ -521,7 +564,8 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
         const noise = exact
           ? differing < 4
           : densest < 28 && differing < 500 && widestRow < width / 2;
-        if (noise && !resized) return null;
+        // A grown block's first real difference is its new tail.
+        if (noise) return resized ? height - 1 : null;
         // Nothing differs in the shared part: the change is the added tail.
         return first ?? (resized ? height - 1 : null);
       };

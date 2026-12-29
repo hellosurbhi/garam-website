@@ -43,8 +43,20 @@ describe("city signup box", () => {
     const button = document.querySelector("button")!;
     type("nope");
     expect(button.disabled).toBe(true);
+    type("priya@gmail");
+    expect(button.disabled).toBe(true);
+    type("priya@example..com");
+    expect(button.disabled).toBe(true);
     type("a@example.com");
     expect(button.disabled).toBe(false);
+  });
+
+  it("turns the button on when autofill only fires change", () => {
+    mount();
+    const input = document.querySelector("input")!;
+    input.value = "a@example.com";
+    input.dispatchEvent(new Event("change"));
+    expect(document.querySelector("button")!.disabled).toBe(false);
   });
 
   it("sends one signup even if the visitor keeps typing", () => {

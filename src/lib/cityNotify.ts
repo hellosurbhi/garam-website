@@ -11,6 +11,7 @@ import {
 import { cleanPhone } from "@/lib/phone";
 import { safeLocalStorage } from "@/lib/safeStorage";
 import type { CityBox } from "@/utils/cityBox";
+import { validateEmail } from "@/utils/validateEmail";
 
 /**
  * WHY: keyed by city, not the site-wide "gmd-popup-subscribed" flag. That flag
@@ -93,6 +94,9 @@ export function wireCityNotify(root: HTMLElement): void {
       if (isValid(input)) error.hidden = true;
     };
     input.addEventListener("input", sync);
+    // Autofill and form restore can fill the field without an input event.
+    input.addEventListener("change", sync);
+    window.addEventListener("pageshow", sync);
     input.addEventListener("blur", () => {
       if (input.value.trim() && !isValid(input)) fail(invalid);
     });
@@ -131,8 +135,11 @@ export function wireCityNotify(root: HTMLElement): void {
     });
   };
 
+  // WHY: needs both checks. The browser passes "name@gmail", which the server
+  // rejects; the server's rule passes "a@b..com", which the browser refuses to
+  // submit. Dropping either leaves a button that turns on and then fails.
   const emailValid = (input: HTMLInputElement) =>
-    input.value !== "" && input.validity.valid;
+    input.validity.valid && !validateEmail(input.value);
   bind(
     "email",
     CITY_NOTIFY.emailError,

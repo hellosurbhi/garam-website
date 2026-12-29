@@ -70,28 +70,43 @@ export function resolveCityBox(
 
   const source = "city-page";
   const onSale = getOnSaleEvents(ticketed);
-  if (onSale.length === 1) {
-    return box(CITY_BOX.onSale, source, monthDay(onSale[0].isoDate!));
-  }
-  if (onSale.length) {
-    const { headingSeveral } = CITY_BOX.onSale;
-    return box({ ...CITY_BOX.onSale, heading: headingSeveral }, source);
-  }
   // Sales can open out of show order, so take the earliest opening.
-  const [presale] = ticketed
+  const pending = ticketed
     .filter((e) => !e.soldOut && isAwaitingOnSale(e))
     .sort((a, b) => Date.parse(a.onSaleAt!) - Date.parse(b.onSaleAt!));
+  const onSaleBox = (shows: EventEntry[]) => {
+    if (shows.length === 1) {
+      return box(CITY_BOX.onSale, source, monthDay(shows[0].isoDate!));
+    }
+    const { headingSeveral } = CITY_BOX.onSale;
+    return box({ ...CITY_BOX.onSale, heading: headingSeveral }, source);
+  };
+  /** The box once the next pending sales open, counting every show then live. */
+  const openedAt = (at: string) => ({
+    ...onSaleBox([
+      ...onSale,
+      ...pending.filter((e) => Date.parse(e.onSaleAt!) === Date.parse(at)),
+    ]),
+    at,
+  });
+
+  const [presale] = pending;
+  if (onSale.length) {
+    const current = onSaleBox(onSale);
+    return presale
+      ? { ...current, opened: openedAt(presale.onSaleAt!) }
+      : current;
+  }
   // A later booked date beats "the next one"; its card already has the details.
   if (!presale) {
     return next?.isoDate ? announced() : box(CITY_BOX.soldOut, "city_sold_out");
   }
-  const opened = box(CITY_BOX.onSale, source, monthDay(presale.isoDate!));
   return {
     ...box(
       CITY_BOX.presale,
       "city_presale",
       formatOnSaleDate(presale.onSaleAt!, presale.timezone),
     ),
-    opened: { ...opened, at: presale.onSaleAt! },
+    opened: openedAt(presale.onSaleAt!),
   };
 }

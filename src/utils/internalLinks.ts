@@ -16,7 +16,8 @@ const SOFT_CAP = 3;
  * others.
  * WHY: search engines skip pages nothing points at, and hand-picked lists
  * leave many pages with one link or none. Picks stay first; extras go to pages
- * the target already links to, then the same group, spread evenly. The result
+ * the target already links to, then the same group, spread evenly. A page
+ * outside the group is used only when no related page is left. The result
  * depends only on the input, so links do not move between builds.
  */
 export function withMinimumLinks(
@@ -49,6 +50,7 @@ export function withMinimumLinks(
       .filter((n) => n.id !== target.id && !out.get(n.id)!.includes(target.id))
       .sort(
         (a, b) =>
+          Number(tier(a) === 2) - Number(tier(b) === 2) ||
           Number(added.get(a.id)! >= SOFT_CAP) -
             Number(added.get(b.id)! >= SOFT_CAP) ||
           tier(a) - tier(b) ||

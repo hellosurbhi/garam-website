@@ -157,8 +157,19 @@ const boxProps = {
                 <CityEventTicketEmbed event={event} citySlug={city.slug} />
               ) : (
                 <div class="city-also">
-                  {announcedDetails(event).map((line) => (
-                    <p class="city-also__line">{line}</p>
+                  {announcedDetails(event).map((line, i) => (
+                    <p class="city-also__line">
+                      {i === 0 ? (
+                        <a
+                          href={`/events/${event.slug}`}
+                          class="city-also__show"
+                        >
+                          {line}
+                        </a>
+                      ) : (
+                        line
+                      )}
+                    </p>
                   ))}
                   <p class="city-also__line">{CITY_PAGE.notOnSale}</p>
                 </div>
@@ -442,6 +453,15 @@ const boxProps = {
     font-size: 16px;
     line-height: 1.5;
     color: var(--charcoal);
+  }
+
+  /* Padding widens the tap area without moving the text. */
+  .city-also__show {
+    display: inline-block;
+    color: inherit;
+    text-underline-offset: 3px;
+    padding-block: 12px;
+    margin-block: -12px;
   }
 
   .city-h1 {

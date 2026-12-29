@@ -28,6 +28,7 @@ const onSaleLine = presale
 // still needed. Live events route through the tracked redirect below.
 const soldOutUrl = buildTicketUrl(event);
 const goHref = `/api/go/${event.slug}`;
+const showHref = `/events/${event.slug}`;
 const eventTitle = `Garam Masala Dating - ${eventLocation} - ${event.date}`;
 const ctaText = isSoldOut
   ? `${event.date}: Sold Out`
@@ -95,7 +96,11 @@ const arrowPath2 = "m12 5 7 7-7 7";
     {presale && (
       <div class="vendor-card" data-presale-notify={event.onSaleAt}>
         <p class="vendor-card__eyebrow">{EVENTS.showName}</p>
-        <p class="vendor-card__date">{event.date}</p>
+        <p class="vendor-card__date">
+          <a href={showHref} class="vendor-card__show">
+            {event.date}
+          </a>
+        </p>
         <p class="vendor-card__venue">{venueDisplay}</p>
         <p class="vendor-card__onsale">{onSaleLine}</p>
       </div>
@@ -107,7 +112,9 @@ const arrowPath2 = "m12 5 7 7-7 7";
     >
       <p class="vendor-card__eyebrow">{EVENTS.showName}</p>
       <p class="vendor-card__date">
-        {event.date}
+        <a href={showHref} class="vendor-card__show">
+          {event.date}
+        </a>
         {timeDisplay && (
           <>
             {" "}
@@ -194,6 +201,15 @@ const arrowPath2 = "m12 5 7 7-7 7";
     font-weight: 600;
     color: var(--charcoal);
     margin: 0;
+  }
+
+  /* Padding widens the tap area without moving the text. */
+  .vendor-card__show {
+    display: inline-block;
+    color: inherit;
+    text-underline-offset: 3px;
+    padding-block: 12px;
+    margin-block: -12px;
   }
 
   .vendor-card__venue {

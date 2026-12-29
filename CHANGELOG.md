@@ -1,5 +1,14 @@
 # Changelog
 
+## feat(seo): get every page that belongs in Google into Google (2026-12-29)
+
+- Show pages are linked from ticket cards and city pages, and past shows are
+  listed at the bottom of the tickets page.
+- The first mention of a city in an article links to its page.
+- Automatic related articles stay within the same topic.
+- City apply links, ticket tracking links and the sitemap no longer waste
+  Google's visits or leave pages out.
+
 ## feat(cities): a calmer city page with no jumping (2026-12-29)
 
 - Each city page has one signup box, the video, the article and about half as many links.

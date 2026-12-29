@@ -192,26 +192,18 @@ const notifyTrackingAttrs = {
     style={`--stagger-delay: ${staggerDelay}`}
     data-event-date={event.isoDate ?? event.date}
   >
-    <a
-      href={isSoldOut ? ticketUrl : goHref}
-      target="_blank"
-      rel="nofollow noopener noreferrer"
-      class="ticket-card__inner"
-      data-go-ticket={isSoldOut ? undefined : true}
-      data-no-utm-forward={utmOptOut(event)}
-      data-ph-capture="cta_clicked"
-      data-ph-cta="get_tickets"
-      data-ph-section={sourcePage}
-      data-ph-city={cityLabel}
-      data-ph-event-date={event.isoDate ?? event.date}
-      data-ph-event-title={eventTitle}
-      data-ph-price={event.price}
-      {...trackingAttrs}
-      {...(isSoldOut ? soldOutTrackingAttrs : {})}
-    >
+    {/* WHY: the name opens the show page and the rest of the card still buys.
+        One link cannot sit inside another, so the buy link is stretched over
+        the card by CSS and the name sits above it. */}
+    <div class="ticket-card__inner">
       <div class="ticket-card__info">
         <span class="ticket-card__date">{event.date}</span>
-        <span class="ticket-card__city">{cityLabel}</span>
+        <a
+          href={`/events/${event.slug}`}
+          class="ticket-card__city ticket-card__show"
+        >
+          {cityLabel}
+        </a>
         {whenWhere && <span class="ticket-card__tagline">{whenWhere}</span>}
         {showCountdown && !isSoldOut && (
           <span class="ticket-card__countdown">{countdownLabel}</span>
@@ -220,8 +212,23 @@ const notifyTrackingAttrs = {
           <span class="ticket-card__tagline">{tagline}</span>
         )}
       </div>
-      <span
-        class={`ticket-card__cta${isSoldOut ? " ticket-card__cta--soldout" : ""}`}
+      <a
+        href={isSoldOut ? ticketUrl : goHref}
+        target="_blank"
+        rel="nofollow noopener noreferrer"
+        class={`ticket-card__cta ticket-card__buy${isSoldOut ? " ticket-card__cta--soldout" : ""}`}
+        aria-label={`${isSoldOut ? "Sold Out" : "Grab My Spot"}: ${cityLabel}, ${event.date}`}
+        data-go-ticket={isSoldOut ? undefined : true}
+        data-no-utm-forward={utmOptOut(event)}
+        data-ph-capture="cta_clicked"
+        data-ph-cta="get_tickets"
+        data-ph-section={sourcePage}
+        data-ph-city={cityLabel}
+        data-ph-event-date={event.isoDate ?? event.date}
+        data-ph-event-title={eventTitle}
+        data-ph-price={event.price}
+        {...trackingAttrs}
+        {...(isSoldOut ? soldOutTrackingAttrs : {})}
       >
         {isSoldOut ? "Sold Out" : "Grab My Spot"}
         {!isSoldOut && (
@@ -242,8 +249,8 @@ const notifyTrackingAttrs = {
             <path d="m12 5 7 7-7 7" />
           </svg>
         )}
-      </span>
-    </a>
+      </a>
+    </div>
     {!isSoldOut && (
       <button
         type="button"
@@ -519,6 +526,33 @@ const notifyTrackingAttrs = {
     text-decoration: none;
     color: inherit;
     min-width: 0;
+  }
+
+  .ticket-card__inner {
+    position: relative;
+  }
+
+  .ticket-card__buy {
+    text-decoration: none;
+  }
+
+  .ticket-card__buy::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Padding widens the tap area without moving the text. */
+  .ticket-card__show {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    padding-block: 12px;
+    margin-block: -12px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(var(--brand-red-rgb), 0.4);
+    text-underline-offset: 4px;
   }
 
   @media (max-width: 480px) {

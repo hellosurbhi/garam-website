@@ -15,8 +15,10 @@ import {
   getPostBySlug,
   type JournalPost,
   type JournalFaq,
+  journalTopics,
 } from "@/data/journal";
 import { withMinimumLinks } from "@/utils/internalLinks";
+import { linkCityMentions } from "@/utils/cityMentions";
 import { buildBreadcrumbJsonLd } from "@/utils/breadcrumbs";
 import { deriveSeoTitle } from "@/utils/meta";
 import { Picture } from "astro:assets";
@@ -26,7 +28,11 @@ import { ARTICLE_ASKS, VERDICT_BOX } from "@/data/copy";
 
 export function getStaticPaths() {
   const relatedLinks = withMinimumLinks(
-    journalPostsPublished.map((p) => ({ id: p.slug, links: p.relatedSlugs })),
+    journalPostsPublished.map((p) => ({
+      id: p.slug,
+      links: p.relatedSlugs,
+      group: journalTopics.get(p.slug),
+    })),
   );
   return journalPostsPublished.map((post) => ({
     params: { slug: post.slug },
@@ -229,7 +235,7 @@ const [earlySlot, clipSlot, lateSlot] = articleSlots(post.body);
 
       <!-- Article body -->
       <article class="post-body">
-        {post.body.map((block, i) => (
+        {linkCityMentions(post.body).map((block, i) => (
           <>
             {i === earlySlot && (
               <ArticleAsk slot="early" articleSlug={post.slug} />

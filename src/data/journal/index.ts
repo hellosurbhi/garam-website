@@ -47,44 +47,52 @@ import { socialMediaDesiDatingPosts } from "./social-media-desi-dating";
 import { businessPagesPosts } from "./business-pages";
 import { celebrationsPosts } from "./celebrations";
 
-/** All journal posts combined */
-export const journalPosts: JournalPost[] = [
-  ...corePosts,
-  ...appAlternativesPosts,
-  ...datingCulturePosts,
-  ...identityPosts,
-  ...entertainmentPosts,
-  ...eventsPosts,
-  ...seasonalPosts,
-  ...matrimonyPosts,
-  ...communitySinglesPosts,
-  ...bollywoodPosts,
-  ...crossCulturalPosts,
-  ...toxicPatternsPosts,
-  ...casteClassPosts,
-  ...arrangedMarriagePosts,
-  ...communityDeepDivesPosts,
-  ...tipsPosts,
-  ...liveShowsPosts,
-  ...outsidePerspectivePosts,
-  ...mentalHealthDatingPosts,
-  ...diasporaDeepDivesPosts,
-  ...cityDatingGuidesPosts,
-  ...relationshipAdvicePosts,
-  ...nycExperiencesPosts,
-  ...desiCultureValuesPosts,
-  ...relationshipMilestonesPosts,
-  ...popCultureDatingPosts,
-  ...searchAnswersPosts,
-  ...careerLifeDatingPosts,
-  ...attachmentPsychologyDesiPosts,
-  ...religionDatingDeepPosts,
-  ...lifestyleCompatibilityPosts,
-  ...appGuideExtendedPosts,
-  ...socialMediaDesiDatingPosts,
-  ...businessPagesPosts,
-  ...celebrationsPosts,
+/** One list per category file. */
+const categories: JournalPost[][] = [
+  corePosts,
+  appAlternativesPosts,
+  datingCulturePosts,
+  identityPosts,
+  entertainmentPosts,
+  eventsPosts,
+  seasonalPosts,
+  matrimonyPosts,
+  communitySinglesPosts,
+  bollywoodPosts,
+  crossCulturalPosts,
+  toxicPatternsPosts,
+  casteClassPosts,
+  arrangedMarriagePosts,
+  communityDeepDivesPosts,
+  tipsPosts,
+  liveShowsPosts,
+  outsidePerspectivePosts,
+  mentalHealthDatingPosts,
+  diasporaDeepDivesPosts,
+  cityDatingGuidesPosts,
+  relationshipAdvicePosts,
+  nycExperiencesPosts,
+  desiCultureValuesPosts,
+  relationshipMilestonesPosts,
+  popCultureDatingPosts,
+  searchAnswersPosts,
+  careerLifeDatingPosts,
+  attachmentPsychologyDesiPosts,
+  religionDatingDeepPosts,
+  lifestyleCompatibilityPosts,
+  appGuideExtendedPosts,
+  socialMediaDesiDatingPosts,
+  businessPagesPosts,
+  celebrationsPosts,
 ];
+
+/** All journal posts combined */
+export const journalPosts: JournalPost[] = categories.flat();
+
+/** Which category file each post lives in, to keep related picks on topic. */
+export const journalTopics = new Map(
+  categories.flatMap((posts, i) => posts.map((p) => [p.slug, String(i)])),
+);
 
 /** Sorted newest-first by datePublished. */
 export const journalPostsSorted = [...journalPosts].sort(

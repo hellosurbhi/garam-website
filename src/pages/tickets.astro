@@ -6,7 +6,8 @@ import { allEvents } from "@/data/events";
 import { buildEventSchemas } from "@/utils/eventSchema";
 import LeadCaptureModal from "@/components/LeadCaptureModal.astro";
 import { buildTaglineMap } from "@/utils/eventTaglines";
-import { getUpcomingDated } from "@/utils/eventFilters";
+import { getPastDated, getUpcomingDated } from "@/utils/eventFilters";
+import { formatEventLocation } from "@/utils/eventCity";
 import { EMAIL_SIGNUP, PAGES } from "@/data/copy";
 import InlineEmailSignup from "@/components/email/InlineEmailSignup.astro";
 import TicketCard from "@/components/tickets/TicketCard.astro";
@@ -22,6 +23,9 @@ const now = new Date();
 // It previously listed only purchasable shows, which pushed a dated show with no
 // link into the signup-ranked waitlist and hid Boston Jan 16 (zero signups).
 const upcomingEvents = getUpcomingDated(allEvents, now);
+// WHY: each past show keeps its page, and a page nothing links to is one
+// search engines rarely find.
+const pastEvents = getPastDated(allEvents, now);
 
 const taglineMap = buildTaglineMap(upcomingEvents);
 
@@ -176,6 +180,23 @@ const eventSeriesJsonLd = JSON.stringify({
         successMessage="Got it! We'll reach out when we're headed your way."
         collectCity={true}
       />
+
+      {pastEvents.length > 0 && (
+        <details class="tickets-past">
+          <summary class="tickets-past__heading">
+            {PAGES.tickets.pastHeading}
+          </summary>
+          <ul class="tickets-past__list">
+            {pastEvents.map((event) => (
+              <li>
+                <a href={`/events/${event.slug}`} class="tickets-past__link">
+                  {formatEventLocation(event)}, {event.date}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       {/* Footer */}
       <div class="tickets-footer">
@@ -363,6 +384,43 @@ const eventSeriesJsonLd = JSON.stringify({
   .tickets-city-request__btn:hover {
     background: var(--brand-red);
     color: white;
+  }
+
+  /* ─── Past shows ─────────────────────────────────────── */
+
+  .tickets-past {
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    margin-top: 8px;
+  }
+
+  .tickets-past__heading {
+    min-height: var(--touch-target);
+    padding: 12px 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--text-light);
+    cursor: pointer;
+  }
+
+  .tickets-past__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tickets-past__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--text-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tickets-past__link:hover {
+    color: var(--brand-red);
   }
 
   /* ─── Footer ─────────────────────────────────────────── */

@@ -3,6 +3,7 @@ import type { EventEntry } from "@/data/events";
 import { offsetForZone } from "@/utils/timezone";
 import { getEventCurrency, getEventZone } from "@/utils/eventZone";
 import { addMinutesToTime } from "@/utils/eventDate";
+import { hasTicketLink } from "@/utils/cityEvents";
 import { BASE } from "@/utils/breadcrumbs";
 
 const EVENT_DESCRIPTION =
@@ -10,20 +11,19 @@ const EVENT_DESCRIPTION =
 
 /**
  * Build an array of individual Event JSON-LD strings from a list of events.
- * Only displayable events with an isoDate and venue produce schema output.
+ * Only displayable events with an isoDate and venue produce schema output;
+ * offers are included only once there is a ticket link.
  * Canceled shows emit nothing: their cards are not rendered and structured
  * data must describe user-visible page content.
  */
 export function buildEventSchemas(eventsList: EventEntry[]): string[] {
   return eventsList
-    .filter(
-      (e) => isDisplayable(e) && e.isoDate && e.venue && e.url && e.url !== "#",
-    )
+    .filter((e) => isDisplayable(e) && e.isoDate && e.venue)
     .map((e) => {
       const start = e.startTime ?? "20:00";
       const end = e.endTime ?? "22:00";
       const missing = [
-        !e.price && "price",
+        hasTicketLink(e) && !e.price && "price",
         !e.startTime && "startTime",
         !e.endTime && "endTime",
       ].filter(Boolean);
@@ -91,20 +91,24 @@ export function buildEventSchemas(eventsList: EventEntry[]): string[] {
             url: "https://www.instagram.com/wyattfeegrado/",
           },
         ],
-        offers: {
-          "@type": "Offer",
-          // Points at our own landing page, not the vendor checkout: Google's
-          // structured-data spec only requires offers.url to "clearly and
-          // predominantly provide the opportunity to buy a ticket," which our
-          // page does. Landing here first (instead of deep-linking straight to
-          // Eventbrite/the venue) is also where InitiateCheckout tracking and
-          // ad-trust content live, see /api/go/[slug].
-          url: `${BASE}/events/${e.slug}`,
-          price: e.price ?? "15",
-          priceCurrency: getEventCurrency(e),
-          availability,
-          ...(e.onSaleAt ? { validFrom: e.onSaleAt } : {}),
-        },
+        // A booked show with no ticket link yet is still an event, but there
+        // is nothing to offer.
+        ...(hasTicketLink(e) && {
+          offers: {
+            "@type": "Offer",
+            // Points at our own landing page, not the vendor checkout: Google's
+            // structured-data spec only requires offers.url to "clearly and
+            // predominantly provide the opportunity to buy a ticket," which our
+            // page does. Landing here first (instead of deep-linking straight to
+            // Eventbrite/the venue) is also where InitiateCheckout tracking and
+            // ad-trust content live, see /api/go/[slug].
+            url: `${BASE}/events/${e.slug}`,
+            price: e.price ?? "15",
+            priceCurrency: getEventCurrency(e),
+            availability,
+            ...(e.onSaleAt ? { validFrom: e.onSaleAt } : {}),
+          },
+        }),
         image: "https://garammasaladating.com/og-image.jpg",
         superEvent: {
           "@type": "EventSeries",

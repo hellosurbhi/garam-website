@@ -212,6 +212,12 @@ jobs:
               git checkout -q --orphan pr-screenshots
             fi
             mkdir -p "$dest"
+            # WHY: this branch holds only pictures, and Vercel built every push to
+            # it as the website and failed ("vite: command not found"). Vercel
+            # reads vercel.json from the branch being built, so the switch has to
+            # live here, not on main. Removing it brings the failed builds back.
+            printf '{"git":{"deploymentEnabled":false}}\n' > vercel.json
+            git add vercel.json
             # WHY nullglob: a PR with no visible change produces no images, and a
             # plain glob would pass the literal pattern to cp and fail the job.
             shopt -s nullglob

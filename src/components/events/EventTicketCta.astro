@@ -13,6 +13,8 @@ import type { EventEntry } from "@/data/events";
 import { formatEventLocation } from "@/utils/eventCity";
 import { formatOnSaleDate, isEventDatePast } from "@/utils/eventDate";
 import { vendorFromUrl } from "@/lib/analyticsCapture";
+import { announcedNotifyAttrs, hasTicketLink } from "@/utils/cityEvents";
+import { NO_LINK_CTA } from "@/data/copy";
 
 interface Props {
   event: EventEntry;
@@ -36,7 +38,9 @@ const isPast = isEventDatePast(event);
 // for old shared links that bypass this page.
 const isCanceled = event.status === "canceled";
 const isSoldOut = event.soldOut ?? false;
-const isLive = Boolean(event.url) && event.url !== "#";
+const isLive = hasTicketLink(event);
+const noLinkAttrs = announcedNotifyAttrs(event);
+const isAnnounced = Boolean(noLinkAttrs["data-notify-date"]);
 const isPresale =
   Boolean(event.onSaleAt) && new Date(event.onSaleAt!) > new Date();
 const onSaleLabel = event.onSaleAt
@@ -136,18 +140,22 @@ const sharedTrackingAttrs = {
 )}
 
 {!isCanceled && !isPast && !isSoldOut && !isPresale && !isLive && (
-  <button
-    type="button"
-    class="event-cta__button event-cta__button--notify"
-    data-notify-city={cityLabel}
-    data-notify-city-slug={event.citySlug}
-    data-ph-capture="cta_clicked"
-    data-ph-cta="notify_me"
-    data-cta-text="Notify Me"
-    {...sharedTrackingAttrs}
-  >
-    Notify Me When Tickets Drop
-  </button>
+  <>
+    {isAnnounced && <p class="event-cta__note">{NO_LINK_CTA.eventNote}</p>}
+    <button
+      type="button"
+      class="event-cta__button event-cta__button--notify"
+      data-notify-city={cityLabel}
+      data-notify-city-slug={event.citySlug}
+      {...noLinkAttrs}
+      data-ph-capture="cta_clicked"
+      data-ph-cta="notify_me"
+      data-cta-text={isAnnounced ? NO_LINK_CTA.eventButton : "Notify Me"}
+      {...sharedTrackingAttrs}
+    >
+      {isAnnounced ? NO_LINK_CTA.eventButton : "Notify Me When Tickets Drop"}
+    </button>
+  </>
 )}
 
 {!isCanceled && !isPast && !isSoldOut && !isPresale && isLive && (

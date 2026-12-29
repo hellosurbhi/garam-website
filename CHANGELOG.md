@@ -1,5 +1,13 @@
 # Changelog
 
+## fix(shows): booked shows without a ticket link read as booked (2026-12-29)
+
+- A show with a date and venue but no ticket link is now "announced". The popup names the city, date and venue, cards say "Get the Link", the event page says "Send Me the Ticket Link" and the city page headline, button, signup box and badge all announce the date. Adding a ticket link to `events.ts` switches every one of these to buying.
+- These shows now publish Google Event data, without a ticket offer or price.
+- Popup and city signup wording moved into `src/data/copy.ts`.
+- The `pr-screenshots` branch now carries a `vercel.json` that turns deployments off, so it stops showing up as failed Vercel builds.
+- Nothing emails the list when a ticket link is added. That send is still manual.
+
 ## feat(events): Dallas Apr 11 and Vancouver Apr 18, shows listed in date order (2026-12-29)
 
 - Added Dallas Comedy Club (Sun, Apr 11 2027, 5 PM) and Little Mountain Gallery in Vancouver (Sun, Apr 18 2027, 8 PM). Neither has a ticket link yet, so both show Notify Me.

@@ -98,7 +98,7 @@ export const canadaCities: Record<string, CityData> = {
       "The format from New York: singles go on dates on stage, comedians host, and the full room mingles before and after. In Vancouver, that means bringing together the Surrey Punjabi crowd, the UBC international students, the SFU commuters, and the downtown tech workers for one night that cuts through the infamous Vancouver freeze.",
       "Vancouver’s dating scene has a reputation for being cold and cliquey. The “Vancouver freeze” is real and it hits harder when your parents are asking why you haven’t found someone yet. UBC and SFU pump out thousands of South Asian grads every year who end up in Burnaby or New West or back in Surrey, swiping through the same twenty profiles. This show breaks that loop.",
       "The Bollywood film market in Vancouver is one of the biggest in Canada. Desi culture isn’t niche here, it’s mainstream. A live dating show that speaks to that audience is overdue.",
-      "We’re building the waitlist now. Drop your email to get first access when we announce, or apply to be a contestant so you’re ready when we arrive.",
+      "Drop your email to get Vancouver ticket news first, or apply to be a contestant so you’re ready when we arrive.",
     ],
     ctas: [
       { label: "Join the Vancouver Waitlist", href: "#waitlist" },
@@ -155,7 +155,7 @@ export const canadaCities: Record<string, CityData> = {
         heading: "What a Garam Masala night in Vancouver will look like",
         paragraphs: [
           "One room, both sides of the river. Surrey Punjabi kids, downtown tech workers, Richmond and Burnaby professionals, all watching two real singles go on a blind date on stage with comedians steering. The audience votes, the mixer follows and the freeze thaws fast when everyone has just spent 90 minutes laughing at the same jokes.",
-          "Vancouver is high on the Canadian list and waitlist volume decides the order. Join the waitlist for first tickets, or apply to be a contestant if you want the blind date to be yours.",
+          "Vancouver is high on the Canadian list, and a packed local list is how we keep coming back. Join the waitlist for first tickets, or apply to be a contestant if you want the blind date to be yours.",
         ],
       },
     ],

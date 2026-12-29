@@ -6,8 +6,43 @@
 import { events, isDisplayable } from "../data/events";
 import type { EventEntry } from "../data/events";
 import type { CityData } from "../data/cities/types";
-import { formatOnSaleDate } from "./eventDate";
+import { formatOnSaleDate, longDate, monthDay, MONTH_NAMES } from "./eventDate";
 import { showDay } from "./eventZone";
+
+/** True when there is somewhere to buy. "" and "#" both mean no link yet. */
+export function hasTicketLink(e: EventEntry): boolean {
+  return e.url !== "" && e.url !== "#";
+}
+
+/**
+ * Data attributes that make the notify popup name the date and venue. Empty
+ * for undated, ticketed and future-presale shows, which keep their own wording.
+ */
+export function announcedNotifyAttrs(e: EventEntry): Record<string, string> {
+  const presale = !!e.onSaleAt && Date.parse(e.onSaleAt) > Date.now();
+  if (!e.isoDate || hasTicketLink(e) || presale) return {};
+  return {
+    "data-notify-date": monthDay(e.isoDate),
+    "data-notify-city-name": e.city,
+    ...(e.venue ? { "data-notify-venue": e.venue.name } : {}),
+  };
+}
+
+/** Soonest booked show in a city that has no ticket link yet. */
+export function getAnnouncedEventForCity(
+  citySlug: string,
+  today?: string,
+  eventList: EventEntry[] = events,
+): EventEntry | undefined {
+  return eventList
+    .filter(
+      (e) =>
+        e.citySlug === citySlug &&
+        isAnnouncedEvent(e, today) &&
+        !hasTicketLink(e),
+    )
+    .sort((a, b) => (a.isoDate ?? "").localeCompare(b.isoDate ?? ""))[0];
+}
 
 /**
  * An event is "upcoming" for a city when it is displayable (not hidden, not
@@ -22,8 +57,7 @@ export function isUpcomingEvent(e: EventEntry, today?: string): boolean {
     isDisplayable(e) &&
     !!e.isoDate &&
     e.isoDate >= showDay(e, today) &&
-    e.url !== "#" &&
-    e.url !== "" &&
+    hasTicketLink(e) &&
     !!e.citySlug
   );
 }
@@ -76,9 +110,9 @@ export function isCityLive(
 }
 
 /**
- * Hub and summary badge. Live cities read "Tickets Available". Otherwise the
- * stored label, except one that claims tickets (nothing is on sale), which
- * becomes "Announced" when a ticket-less show exists and "Coming Soon" if not.
+ * Hub and summary badge. Live cities read "Tickets Available" and booked ones
+ * without a link read "Announced". Otherwise the stored label, except one that
+ * claims tickets (nothing is on sale), which becomes "Coming Soon".
  */
 export function resolveCityBadge(
   city: Pick<CityData, "slug" | "badgeLabel">,
@@ -86,27 +120,11 @@ export function resolveCityBadge(
   eventList: EventEntry[] = events,
 ): string {
   if (isCityLive(city.slug, today, eventList)) return "Tickets Available";
-  if (!/ticket|upcoming/i.test(city.badgeLabel)) return city.badgeLabel;
-  const announced = eventList.some(
-    (e) => e.citySlug === city.slug && isAnnouncedEvent(e, today),
-  );
-  return announced ? "Announced" : "Coming Soon";
+  if (getAnnouncedEventForCity(city.slug, today, eventList)) return "Announced";
+  return /ticket|upcoming/i.test(city.badgeLabel)
+    ? "Coming Soon"
+    : city.badgeLabel;
 }
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 // Waitlist-era wording. Any stored answer that says one of these describes a
 // city with no show, so it is wrong the moment a show is live. Deliberately
@@ -117,12 +135,6 @@ const STALE_PHRASES =
 
 /** Clock times ("7 PM", "7:30 PM") in stored copy go stale when a show moves. */
 const CLOCK_TIME = /\b\d{1,2}(:\d{2})?\s?(am|pm)\b/i;
-
-/** "April 3, 2027" from an ISO date, with no timezone math. */
-function longDate(isoDate: string): string {
-  const [y, m, d] = isoDate.split("-").map(Number);
-  return `${MONTHS[m - 1]} ${d}, ${y}`;
-}
 
 function normalizeVenue(name: string): string {
   return name
@@ -146,7 +158,7 @@ function mentionedDates(text: string): Array<{ month: number; day: number }> {
   const re =
     /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})\b/gi;
   for (const m of text.matchAll(re)) {
-    const month = MONTHS.findIndex((n) =>
+    const month = MONTH_NAMES.findIndex((n) =>
       n.toLowerCase().startsWith(m[1].toLowerCase().slice(0, 3)),
     );
     out.push({ month: month + 1, day: Number(m[2]) });
@@ -188,9 +200,9 @@ export function isStaleCityAnswer(
 }
 
 /**
- * Meta description and FAQ for a city with a live show, built from the event
- * so the stored waitlist-era copy never contradicts it. Stored copy is only
- * filtered at render time, never edited. Returns null when no show is live.
+ * Meta description and FAQ for a city with a live or announced show, built from
+ * the event so the stored waitlist-era copy never contradicts it. Stored copy
+ * is only filtered at render time, never edited. Null when nothing is booked.
  */
 export function buildLiveCityCopy(
   city: CityData,
@@ -200,24 +212,30 @@ export function buildLiveCityCopy(
   metaDescription: string;
   faqItems: Array<{ q: string; a: string }>;
 } | null {
-  const live = eventList
-    .filter((e) => e.citySlug === city.slug && isUpcomingEvent(e, today))
-    .sort((a, b) => (a.isoDate ?? "").localeCompare(b.isoDate ?? ""))[0];
+  const live =
+    eventList
+      .filter((e) => e.citySlug === city.slug && isUpcomingEvent(e, today))
+      .sort((a, b) => (a.isoDate ?? "").localeCompare(b.isoDate ?? ""))[0] ??
+    getAnnouncedEventForCity(city.slug, today, eventList);
   if (!live?.isoDate) return null;
   const when = longDate(live.isoDate);
   const venue = live.venue?.name;
   const soon = live.onSaleAt && Date.parse(live.onSaleAt) > Date.now();
+  const linked = hasTicketLink(live);
   const saleLine = live.soldOut
     ? "This show is sold out."
-    : soon
-      ? `Tickets go on sale ${formatOnSaleDate(live.onSaleAt!, live.timezone)}.`
-      : "Tickets are on sale now.";
+    : !linked && !soon
+      ? "Tickets are coming soon."
+      : soon
+        ? `Tickets go on sale ${formatOnSaleDate(live.onSaleAt!, live.timezone)}.`
+        : "Tickets are on sale now.";
   const where = venue
     ? [venue, live.venue?.streetAddress].filter(Boolean).join(", ")
     : `${city.displayName}`;
-  const generatedMeta = venue
-    ? `Garam Masala Dating is live in ${city.displayName} on ${when} at ${venue}. Get tickets to the live comedy dating show.`
-    : `Garam Masala Dating is live in ${city.displayName} on ${when}. Get tickets to the live comedy dating show.`;
+  const at = venue ? ` at ${venue}` : "";
+  const generatedMeta = linked
+    ? `Garam Masala Dating is live in ${city.displayName} on ${when}${at}. Get tickets to the live comedy dating show.`
+    : `Garam Masala Dating comes to ${city.displayName} on ${when}${at}. Tickets are coming soon.`;
   // Hand-written meta that is still true stays untouched.
   const metaDescription = isStaleCityAnswer(
     city.metaDescription,

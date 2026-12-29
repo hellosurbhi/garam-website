@@ -359,6 +359,55 @@ export const JOURNAL_CITY_LINKS = {
 } as const;
 
 /**
+ * Notify popup and city page signup. {city}, {date}, {venue} are replaced at
+ * render time. "announced" = show booked, no ticket link yet.
+ */
+export const NOTIFY_MODAL = {
+  default: {
+    title: "Get Notified",
+    subtitle: "We'll email you when tickets drop for",
+    button: "Notify Me",
+    success: "You're on the list! Check your email when tickets drop.",
+    textSuccess: "You're on the list! We'll text you when tickets drop.",
+  },
+  announced: {
+    title: "{city} is booked: {date}",
+    subtitle:
+      "{venue}. Tickets aren't out yet. Leave your email and we'll send you the link.",
+    subtitleNoVenue:
+      "Tickets aren't out yet. Leave your email and we'll send you the link.",
+    button: "Send Me the Link",
+    success: "You're on the list! We'll email you the link.",
+    textSuccess: "You're on the list! We'll text you the link.",
+  },
+  presaleBefore: "Tickets go on sale",
+  presaleAfter: "We'll email you the moment they drop.",
+  sending: "Sending...",
+} as const;
+
+export const NO_LINK_CTA = {
+  card: "Get the Link",
+  eventButton: "Send Me the Ticket Link",
+  eventNote: "Tickets aren't out yet.",
+  cityButton: "Send Me the Ticket Link",
+} as const;
+
+export const CITY_SIGNUP = {
+  modalTitle: "Join the {city} Waitlist",
+  modalSubtitle: "We'll email you the moment tickets drop for {city}.",
+  modalButton: "Join the Waitlist",
+  modalSuccess: "You're on the list! We'll let you know.",
+  boxTitle: "Stay in the Loop",
+  boxText:
+    "Get notified about future {city} shows, discount codes, and free ticket drops.",
+  boxButton: "Get Notified",
+  announcedStatus: "{city}: {date} at {venue}",
+  announcedStatusNoVenue: "{city}: {date}",
+  announcedStatusText: "Tickets coming soon.",
+  announcedFollow: "Follow for updates before {date}.",
+} as const;
+
+/**
  * Follow CTA shown as the PRIMARY action on city pages with no live event.
  */
 export const CITY_FOLLOW = {

@@ -5,7 +5,8 @@ import { showDay } from "@/utils/eventZone";
 import { formatEventLocation } from "@/utils/eventCity";
 import { formatOnSaleDate } from "@/utils/eventDate";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
-import { PAGES } from "@/data/copy";
+import { PAGES, NO_LINK_CTA, NOTIFY_MODAL } from "@/data/copy";
+import { announcedNotifyAttrs, hasTicketLink } from "@/utils/cityEvents";
 
 interface Props {
   event: EventEntry;
@@ -19,7 +20,11 @@ const { event, index, sourcePage, tagline } = Astro.props;
 const staggerDelay = `${0.1 + index * 0.06}s`;
 const isPresale =
   Boolean(event.onSaleAt) && new Date(event.onSaleAt!) > new Date();
-const isLive = !!event.url && event.url !== "#";
+const isLive = hasTicketLink(event);
+const noLinkAttrs = announcedNotifyAttrs(event);
+const noLinkLabel = noLinkAttrs["data-notify-date"]
+  ? NO_LINK_CTA.card
+  : NOTIFY_MODAL.default.button;
 const isSoldOut = event.soldOut ?? false;
 // A dated show whose tickets are not out yet gets its own look so it does not
 // read as an undated waitlist city.
@@ -76,7 +81,7 @@ const soldOutTrackingAttrs = {
 };
 const notifyTrackingAttrs = {
   "data-cta-position": `tickets_event_${index + 1}`,
-  "data-cta-text": "Notify Me",
+  "data-cta-text": noLinkLabel,
   "data-event-city": cityLabel,
   "data-event-date": event.isoDate ?? event.date,
   "data-event-title": eventTitle,
@@ -268,6 +273,7 @@ const notifyTrackingAttrs = {
     style={`--stagger-delay: ${staggerDelay}`}
     data-notify-city={cityLabel}
     data-notify-city-slug={event.citySlug}
+    {...noLinkAttrs}
     data-ph-capture="cta_clicked"
     data-ph-cta="notify_me"
     data-ph-section={sourcePage}
@@ -285,7 +291,7 @@ const notifyTrackingAttrs = {
       {showTagline && <span class="ticket-card__tagline">{tagline}</span>}
     </div>
     <span class="ticket-card__cta ticket-card__cta--notify">
-      Notify Me
+      {noLinkLabel}
       <svg
         aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"

@@ -4,6 +4,7 @@ import { cities } from "@/data/cities";
 import type { CityData } from "@/data/cities";
 import {
   buildLiveCityCopy,
+  getAnnouncedEventForCity,
   getUpcomingEventsForCity,
 } from "@/utils/cityEvents";
 import { buildBreadcrumbJsonLd } from "@/utils/breadcrumbs";
@@ -18,7 +19,14 @@ import { SOCIAL_URLS } from "@/data/socials";
 import CityEventTicketEmbed from "@/components/cities/CityEventTicketEmbed.astro";
 import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
-import { EVENTS, CITY_FOLLOW } from "@/data/copy";
+import {
+  EVENTS,
+  CITY_FOLLOW,
+  CITY_SIGNUP,
+  NOTIFY_MODAL,
+  NO_LINK_CTA,
+} from "@/data/copy";
+import { monthDay } from "@/utils/eventDate";
 
 export function getStaticPaths() {
   return Object.keys(cities).map((slug) => ({
@@ -38,8 +46,8 @@ const nearbyCities = (city.nearbyCities ?? [])
   .filter((c): c is CityData => c !== undefined)
   .slice(0, 5);
 
-// Live copy is built from the event so waitlist-era stored copy ("No date
-// confirmed", "Venue TBD") never contradicts a live show; null when no show.
+// Copy is built from the live or announced event so waitlist-era stored copy ("No date
+// confirmed", "Venue TBD") never contradicts it; null when nothing is booked.
 const liveCopy = buildLiveCityCopy(city);
 const title = city.titleTag;
 const description = liveCopy?.metaDescription ?? city.metaDescription;
@@ -47,6 +55,10 @@ const faqItems = liveCopy?.faqItems ?? city.faqItems;
 
 // Upcoming events for this city — derived from events data, not city.status
 const cityEvents = getUpcomingEventsForCity(city.slug);
+// Booked but not yet buyable. A live show always wins.
+const announced = cityEvents.length
+  ? undefined
+  : getAnnouncedEventForCity(city.slug);
 
 /* ── City JSON-LD ─────────────────────────────────────────── */
 
@@ -89,7 +101,9 @@ function buildCityJsonLd(c: CityData): string {
 }
 
 const cityJsonLd = buildCityJsonLd(city);
-const cityEventSchemas = buildEventSchemas(cityEvents);
+const cityEventSchemas = buildEventSchemas(
+  announced ? [announced] : cityEvents,
+);
 
 const speakableJsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -138,16 +152,54 @@ const waitlistCta = city.ctas.find((c) => c.href === "#waitlist") ?? {
   href: "#waitlist",
 };
 const applyCtas = city.ctas.filter((c) => c.href !== "#waitlist");
-const staticPrimaryCta = cityEvents.length === 0 ? waitlistCta : null;
+const staticPrimaryCta = announced
+  ? { label: NO_LINK_CTA.cityButton, href: "#waitlist" }
+  : cityEvents.length === 0
+    ? waitlistCta
+    : null;
 const staticSecondaryCtas = applyCtas;
 
 // State C copy: no live event, so follow CTAs are primary and the waitlist
 // is the data capture beneath. {city} placeholders resolved here.
-const followIntro = CITY_FOLLOW.intro.replace("{city}", city.displayName);
-const followWaitlistIntro = CITY_FOLLOW.waitlistIntro.replace(
-  "{city}",
-  city.displayName,
+const announcedDate = announced?.isoDate ? monthDay(announced.isoDate) : "";
+const fill = (text: string) =>
+  text
+    .replace("{city}", city.displayName)
+    .replace("{date}", announcedDate)
+    .replace("{venue}", announced?.venue?.name ?? "");
+
+const followIntro = fill(
+  announced ? CITY_SIGNUP.announcedFollow : CITY_FOLLOW.intro,
 );
+const followWaitlistIntro = announced ? "" : fill(CITY_FOLLOW.waitlistIntro);
+
+const signup = announced
+  ? {
+      modalTitle: fill(NOTIFY_MODAL.announced.title),
+      modalSubtitle: fill(
+        announced.venue
+          ? NOTIFY_MODAL.announced.subtitle
+          : NOTIFY_MODAL.announced.subtitleNoVenue,
+      ),
+      modalButton: NOTIFY_MODAL.announced.button,
+      modalSuccess: NOTIFY_MODAL.announced.success,
+      boxTitle: fill(NOTIFY_MODAL.announced.title),
+      boxText: fill(
+        announced.venue
+          ? NOTIFY_MODAL.announced.subtitle
+          : NOTIFY_MODAL.announced.subtitleNoVenue,
+      ),
+      boxButton: NOTIFY_MODAL.announced.button,
+    }
+  : {
+      modalTitle: fill(CITY_SIGNUP.modalTitle),
+      modalSubtitle: fill(CITY_SIGNUP.modalSubtitle),
+      modalButton: CITY_SIGNUP.modalButton,
+      modalSuccess: CITY_SIGNUP.modalSuccess,
+      boxTitle: CITY_SIGNUP.boxTitle,
+      boxText: fill(CITY_SIGNUP.boxText),
+      boxButton: CITY_SIGNUP.boxButton,
+    };
 
 const cityStatus = cityEvents.length
   ? {
@@ -157,20 +209,29 @@ const cityStatus = cityEvents.length
           ? `${cityEvents[0].date} tickets are live.`
           : `${cityEvents.length} upcoming dates are live.`,
     }
-  : city.status === "past"
+  : announced
     ? {
-        label: "Past show",
-        text: "Join the waitlist for the next drop.",
+        label: fill(
+          announced.venue
+            ? CITY_SIGNUP.announcedStatus
+            : CITY_SIGNUP.announcedStatusNoVenue,
+        ),
+        text: CITY_SIGNUP.announcedStatusText,
       }
-    : city.status === "coming-soon"
+    : city.status === "past"
       ? {
-          label: `We're Coming to ${city.displayName}!`,
-          text: `${city.displayName} is on the tour list. Sign up below and help us get there! Everyone on the list gets tickets first when we announce.`,
+          label: "Past show",
+          text: "Join the waitlist for the next drop.",
         }
-      : {
-          label: `${city.displayName} Waitlist`,
-          text: "No date is live yet. Get on the list and be first when tickets drop.",
-        };
+      : city.status === "coming-soon"
+        ? {
+            label: `We're Coming to ${city.displayName}!`,
+            text: `${city.displayName} is on the tour list. Sign up below and help us get there! Everyone on the list gets tickets first when we announce.`,
+          }
+        : {
+            label: `${city.displayName} Waitlist`,
+            text: "No date is live yet. Get on the list and be first when tickets drop.",
+          };
 
 function renderCityText(text: string, href: string): string {
   return text
@@ -417,7 +478,9 @@ function renderCityText(text: string, href: string): string {
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
               </svg>
             </a>
-            <p class="city-follow__support">{followWaitlistIntro}</p>
+            {followWaitlistIntro && (
+              <p class="city-follow__support">{followWaitlistIntro}</p>
+            )}
             <a
               href="/tickets"
               class="city-cta city-follow__btn city-follow__btn--nearby"
@@ -556,10 +619,8 @@ function renderCityText(text: string, href: string): string {
             </svg>
           </button>
           <div id="waitlist-form-view">
-            <h2 class="modal-title">Join the {city.displayName} Waitlist</h2>
-            <p class="modal-subtitle">
-              We'll email you the moment tickets drop for {city.displayName}.
-            </p>
+            <h2 class="modal-title">{signup.modalTitle}</h2>
+            <p class="modal-subtitle">{signup.modalSubtitle}</p>
             <form
               id="waitlist-form"
               class="modal-form"
@@ -594,12 +655,12 @@ function renderCityText(text: string, href: string): string {
                 role="alert"
               ></p>
               <button type="submit" class="modal-submit">
-                Join the Waitlist
+                {signup.modalButton}
               </button>
             </form>
           </div>
           <div id="waitlist-success" class="modal-success" hidden>
-            <p>You're on the list! We'll let you know.</p>
+            <p>{signup.modalSuccess}</p>
           </div>
         </div>
       </dialog>
@@ -611,11 +672,8 @@ function renderCityText(text: string, href: string): string {
         <div id="waitlist" class="city-notify">
           <div class="city-notify__steps">
             <div id="city-notify-step1">
-              <h3 class="city-notify__title">Stay in the Loop</h3>
-              <p class="city-notify__desc">
-                Get notified about future {city.displayName} shows, discount
-                codes, and free ticket drops.
-              </p>
+              <h3 class="city-notify__title">{signup.boxTitle}</h3>
+              <p class="city-notify__desc">{signup.boxText}</p>
               <form
                 id="city-notify-email-form"
                 class="city-notify__form"
@@ -638,7 +696,7 @@ function renderCityText(text: string, href: string): string {
                   hidden
                   role="alert"
                 />
-                <button type="submit">Get Notified</button>
+                <button type="submit">{signup.boxButton}</button>
               </form>
             </div>
             <div id="city-notify-step2" hidden>

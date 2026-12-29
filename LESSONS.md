@@ -1,5 +1,13 @@
 # Lessons
 
+## Vercel builds every pushed branch, including one that only holds pictures
+
+**What went wrong**: Every failed Vercel deployment was the `pr-screenshots` branch, which holds PNG files only. Vercel built it as the website and failed with `vite: command not found`.
+
+**Why**: "Nothing deploys from it" was assumed because no code ever points at that branch. Vercel deploys any pushed branch unless told not to.
+
+**Rule**: A branch that is not the website commits its own `vercel.json` with `git.deploymentEnabled: false`. Vercel reads the file from the branch being built, so the setting on `main` does not reach it.
+
 ## "Today" in UTC ends a US show while its doors are still opening
 
 **What went wrong**: On Dec 26 2026 the San Francisco ticket link reloaded the tickets page during show day. `/api/go` thought the show was over and redirected to `/tickets`.

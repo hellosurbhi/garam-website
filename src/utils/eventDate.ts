@@ -162,3 +162,29 @@ export function msUntilMidnight(): number {
   );
   return midnight.getTime() - now.getTime();
 }
+
+export const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** "April 11" from an ISO date, with no timezone math. */
+export function monthDay(isoDate: string): string {
+  const [, m, d] = isoDate.split("-").map(Number);
+  return `${MONTH_NAMES[m - 1]} ${d}`;
+}
+
+/** "April 11, 2027" from an ISO date. */
+export function longDate(isoDate: string): string {
+  return `${monthDay(isoDate)}, ${isoDate.slice(0, 4)}`;
+}

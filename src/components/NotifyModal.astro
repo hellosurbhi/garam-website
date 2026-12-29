@@ -1,4 +1,6 @@
 ---
+import { NOTIFY_MODAL } from "@/data/copy";
+
 interface Props {
   source?: string;
 }
@@ -35,15 +37,17 @@ const { source = "notify-modal" } = Astro.props;
     <div class="notify-steps-wrapper">
       <div id="notify-form-view">
         <h2 id="notify-modal-title" class="modal-title">
-          Get Notified
+          {NOTIFY_MODAL.default.title}
         </h2>
         <p id="notify-subtitle-default" class="modal-subtitle">
-          We'll email you when tickets drop for{" "}
+          {NOTIFY_MODAL.default.subtitle}{" "}
           <strong id="notify-city-name"></strong>.
         </p>
+        <p id="notify-subtitle-announced" class="modal-subtitle" hidden></p>
         <p id="notify-subtitle-presale" class="modal-subtitle" hidden>
-          Tickets go on sale <strong id="notify-on-sale-date"></strong>. We'll
-          email you the moment they drop.
+          {NOTIFY_MODAL.presaleBefore}{" "}
+          <strong id="notify-on-sale-date"></strong>.{" "}
+          {NOTIFY_MODAL.presaleAfter}
         </p>
         <form
           id="notify-form"
@@ -74,7 +78,7 @@ const { source = "notify-modal" } = Astro.props;
             class="modal-submit"
             data-testid="notify-submit"
           >
-            Notify Me
+            {NOTIFY_MODAL.default.button}
           </button>
         </form>
       </div>
@@ -120,9 +124,7 @@ const { source = "notify-modal" } = Astro.props;
         tabindex="-1"
         hidden
       >
-        <p id="notify-success-text">
-          You're on the list! Check your email when tickets drop.
-        </p>
+        <p id="notify-success-text">{NOTIFY_MODAL.default.success}</p>
       </div>
     </div>
   </div>
@@ -141,6 +143,7 @@ const { source = "notify-modal" } = Astro.props;
     type LeadSubmissionPayload,
   } from "@/lib/leadSubmission";
   import { ON_SALE_DATE_FORMAT } from "@/utils/eventDate";
+  import { NOTIFY_MODAL } from "@/data/copy";
 
   const dialog = document.getElementById("notify-modal") as HTMLDialogElement;
   if (dialog) {
@@ -167,6 +170,9 @@ const { source = "notify-modal" } = Astro.props;
     let openerEl: HTMLElement | null = null;
     let notifyDocId: LeadCaptureResult | null = null;
     let notifyEmail = "";
+    // Wording for the show that opened the popup.
+    let wording: { success: string; textSuccess: string } =
+      NOTIFY_MODAL.default;
 
     // Restore focus to the element that opened the modal
     dialog.addEventListener("close", () => {
@@ -207,6 +213,24 @@ const { source = "notify-modal" } = Astro.props;
         "notify-subtitle-presale",
       );
       const onSaleDateEl = document.getElementById("notify-on-sale-date");
+      const announcedEl = document.getElementById("notify-subtitle-announced");
+      const titleEl = document.getElementById("notify-modal-title");
+      const buttonEl = dialog.querySelector("#notify-form .modal-submit");
+      const date = el.dataset.notifyDate ?? "";
+      const venue = el.dataset.notifyVenue ?? "";
+      const variant = date ? NOTIFY_MODAL.announced : NOTIFY_MODAL.default;
+      wording = variant;
+      if (titleEl)
+        titleEl.textContent = variant.title
+          .replace("{city}", el.dataset.notifyCityName ?? city)
+          .replace("{date}", date);
+      if (buttonEl) buttonEl.textContent = variant.button;
+      if (announcedEl) {
+        announcedEl.textContent = venue
+          ? NOTIFY_MODAL.announced.subtitle.replace("{venue}", venue)
+          : NOTIFY_MODAL.announced.subtitleNoVenue;
+        announcedEl.toggleAttribute("hidden", !date);
+      }
       if (onSaleAt) {
         const formatted = new Date(onSaleAt).toLocaleString(
           "en-US",
@@ -218,7 +242,7 @@ const { source = "notify-modal" } = Astro.props;
         subtitleDefault?.setAttribute("hidden", "");
         subtitlePresale?.removeAttribute("hidden");
       } else {
-        subtitleDefault?.removeAttribute("hidden");
+        subtitleDefault?.toggleAttribute("hidden", !!date);
         subtitlePresale?.setAttribute("hidden", "");
       }
       // Reset to form state
@@ -274,7 +298,7 @@ const { source = "notify-modal" } = Astro.props;
         const originalBtnText = submitBtn?.textContent ?? "";
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = "Sending...";
+          submitBtn.textContent = NOTIFY_MODAL.sending;
         }
         try {
           const citySlug = (
@@ -358,9 +382,7 @@ const { source = "notify-modal" } = Astro.props;
             "notify-success",
           ) as HTMLElement | null;
           const successText = document.getElementById("notify-success-text");
-          if (successText)
-            successText.textContent =
-              "You're on the list! Check your email when tickets drop.";
+          if (successText) successText.textContent = wording.success;
           successEl?.removeAttribute("hidden");
           successEl?.focus();
           return;
@@ -380,7 +402,7 @@ const { source = "notify-modal" } = Astro.props;
         const originalBtnText = submitBtn?.textContent ?? "";
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = "Sending...";
+          submitBtn.textContent = NOTIFY_MODAL.sending;
         }
         try {
           const citySlug = (
@@ -415,9 +437,7 @@ const { source = "notify-modal" } = Astro.props;
             "notify-success",
           ) as HTMLElement | null;
           const successText = document.getElementById("notify-success-text");
-          if (successText)
-            successText.textContent =
-              "You're on the list! We'll text you when tickets drop.";
+          if (successText) successText.textContent = wording.textSuccess;
           successEl?.removeAttribute("hidden");
           successEl?.focus();
         } catch (err) {
@@ -460,9 +480,7 @@ const { source = "notify-modal" } = Astro.props;
         "notify-success",
       ) as HTMLElement | null;
       const successText = document.getElementById("notify-success-text");
-      if (successText)
-        successText.textContent =
-          "You're on the list! Check your email when tickets drop.";
+      if (successText) successText.textContent = wording.success;
       successEl?.removeAttribute("hidden");
       successEl?.focus();
     });

@@ -4,6 +4,38 @@
 
 - The admin panel has a new Shows tab with Upcoming (soonest first), Past (newest first) and No date sections, read from the show list. Canceled and hidden shows stay listed with a label, and a show whose sale has not opened yet reads "Sale not open".
 - Dependencies: ran `npm audit fix` for the cross-spawn, glob and minimatch advisories that failed the CI security audit. Lockfile only.
+## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
+
+- A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.
+- The share button on ticket cards sends our `/api/go/<show>` link, not the vendor link.
+- Partner, City Winery and other-platform links go out exactly as stored. Our own Eventbrite shows carry one `aff=garamsite` label plus any UTMs the visitor arrived with.
+- Philadelphia moved from Jan 31 to Sun, Jan 17 2027, 6:30 PM.
+
+## fix(llms): both llms files list every city by live status, not by file (2026-12-25)
+
+- `llms-full.txt` built its coming-soon section from `active.ts` only, so about 300 coming-soon cities (Canada, Europe, India, UK and others) were missing. Both llms files now call `partitionCitiesForLlms()` in `src/data/cities/index.ts`: a city is active when its stored status says so or `events.ts` holds an upcoming show, and every other city is coming soon. `llms-full.txt` now lists 307 city pages, none twice. `llms.txt` stays active-only.
+- The `domutils` override in `package.json` (added to clear six high audit advisories) is why this show PR touches `package-lock.json`. svgo output over the repo SVGs and selector test SVGs is byte-identical with and without it, and `npm audit --audit-level=high --omit=dev` reports 0 vulnerabilities. See LESSONS.md for when to remove it.
+- The PR screenshot tool now treats a removed inline space or a re-indented `<pre>` block as a change, and a duplicated or reordered line counts as an edit, so those pages are no longer sampled out.
+
+## fix(events): take the Los Angeles Dec 27 show off the site (2026-12-25)
+
+- The Dec 27 Lyric Hyperion Theater show is marked canceled, so it disappears from the tickets page, home cards, city page ticket box, event schema and `llms.txt`. The entry stays in `events.ts` and is logged in `EVENTS-HISTORY.md`. Its permanent `/events/los-angeles-2026-11-13` page now says it was canceled, carries `noindex`, and is left out of the sitemap, as is every other canceled or hidden show. The Los Angeles city page no longer says a show is below; it asks for waitlist signups instead. Los Angeles returns as a Notify Me card whenever its waitlist demand ranks it.
+
+## fix(ci): PR screenshots no longer time out when one data change reaches hundreds of pages (2026-12-24)
+
+- Adding a show adds a city link to about 600 pages, so the screenshot job tried to photograph all of them and hit its 30-minute limit. Template pages that received the identical markup edit are now sampled (3 per group), a page with its own distinct edit is still photographed, and whitespace-only reformatting no longer counts as a change.
+- The PR description now has a size budget. Pages that stand alone (home, one city) are listed first, bulk template pages last, and anything that no longer fits is named by folder with a page count, so the publish step no longer fails on GitHub's 65536 character limit.
+
+## feat(events): one edit in events.ts updates every show surface (2026-12-24)
+
+- A city is now "live" only because `events.ts` holds an upcoming ticketed show for it. The city page meta description and FAQ, the cities hub badge and sort, `llms.txt`, `llms-full.txt` and the sitemap priority all read that one rule, so Toronto (and any city whose file says "coming soon") updates with no per-city edit. Stored waitlist-era FAQ answers about another date or venue are filtered out of the live page, never rewritten. Past shows revert on the next build.
+- `llms.txt` and `llms-full.txt` list every city, not only the ones in `active.ts`, split upcoming and past at the same date (a show dated today is upcoming), and print the show's own time zone instead of "ET".
+- On-sale times use the show's time zone, Eventbrite order sync records the order's own currency, and `eventZone.ts` holds the currency and zone defaults.
+- New `eventConsistency.test.ts` fails the build when an announced show is missing its city file, venue, matching ticket source, currency, time zone, unique slug or history line. New `docs/ADDING-A-SHOW.md` documents the steps. Removed the unused `citiesIndex` export.
+
+## feat(events): Toronto April 3 2027 at Comedy Bar (2026-12-24)
+
+- Toronto now has a real show card and event page with a ticket link to the venue's own page. Event structured data now reads an optional `priceCurrency` per show (default USD) so Toronto lists as CAD instead of wrongly claiming US dollars.
 
 ## feat(tickets): coming-soon show cards stand out, and every UI PR gets screenshots (2026-12-14)
 

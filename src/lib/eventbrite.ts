@@ -3,6 +3,7 @@ import type { Order } from "@/types/analytics";
 // Raw Eventbrite API types (not exported)
 interface EBOrderCost {
   major_value: string;
+  currency?: string;
 }
 
 interface EBAttendee {
@@ -54,7 +55,7 @@ function mapEBOrderToOrder(
     quantity: order.attendees.length || 1,
     grossRevenue: parseFloat(order.costs.gross.major_value) || 0,
     netRevenue: parseFloat(order.costs.net.major_value) || 0,
-    currency: "USD",
+    currency: order.costs.gross.currency ?? "USD",
     status,
     createdAt: order.created,
     syncedAt,

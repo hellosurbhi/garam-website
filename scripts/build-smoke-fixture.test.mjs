@@ -84,18 +84,23 @@ it("loads the real config without attempting environment-file access during boot
     if (!config.site) throw new Error("Real config was not loaded");
     console.log("GMD_ENV_PROBE:" + attempts);
   `;
+  // WHY: this spawns a fresh Node process that loads the full Astro config. It
+  // takes ~14s on an idle machine and passed alone, but the pre-commit gate runs
+  // it inside the whole suite, and under load (several sessions sharing the
+  // laptop) it blew the old 20s spawn cap and failed with a null exit status.
+  // 60s spawn / 70s test leaves headroom; lowering it brings the false failures back.
   const result = spawnSync(
     process.execPath,
     ["--input-type=module", "-e", probe],
     {
       encoding: "utf8",
-      timeout: 20000,
+      timeout: 60000,
       env: fixtureEnvironment(process.env),
     },
   );
   expect(result.status, result.stderr).toBe(0);
   expect(result.stdout).toContain("GMD_ENV_PROBE:0");
-}, 25000);
+}, 70000);
 
 it("recognizes a symlinked entry path without building during helper imports", () => {
   const directory = mkdtempSync(join(tmpdir(), "gmd-entry-probe-"));

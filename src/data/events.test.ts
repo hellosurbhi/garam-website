@@ -55,7 +55,7 @@ describe("dated email-capture placeholders", () => {
 
   it("suppresses the generic TBA card for a city with a dated placeholder", () => {
     const merged = computeAllEvents(events, comingSoonEvents, "2026-10-22");
-    for (const slug of ["los-angeles", "san-francisco", "manhattan"]) {
+    for (const slug of ["san-francisco", "manhattan"]) {
       expect(
         merged.some((e) => e.citySlug === slug && e.date === "TBA"),
         slug,
@@ -85,17 +85,28 @@ describe("withdrawn Texas placeholders", () => {
   });
 });
 
+describe("withdrawn Los Angeles Dec 27 show", () => {
+  it("stays in history but is hidden everywhere, and Los Angeles reverts to its generic coming-soon entry", () => {
+    const event = events.find((e) => e.slug === "los-angeles-2026-11-13")!;
+    expect(event.isoDate).toBe("2026-12-27");
+    expect(event.status).toBe("canceled");
+    expect(isDisplayable(event)).toBe(false);
+    const shown = computeAllEvents(
+      events,
+      comingSoonEvents,
+      "2026-12-25",
+    ).filter((e) => e.citySlug === "los-angeles" && isDisplayable(e));
+    expect(
+      shown.filter(
+        (e) => e.date !== "TBA" && (e.isoDate ?? "") >= "2026-12-25",
+      ),
+    ).toHaveLength(0);
+    expect(shown.some((e) => e.date === "TBA")).toBe(true);
+  });
+});
+
 describe("December California ticket sales", () => {
   it.each([
-    [
-      "los-angeles",
-      "2026-12-27",
-      "2026-11-13",
-      "19:30",
-      "21:30",
-      "their-eventbrite",
-      "2004696892370",
-    ],
     [
       "san-francisco",
       "2026-12-26",
@@ -138,4 +149,20 @@ describe("December California ticket sales", () => {
       ).toHaveLength(0);
     },
   );
+  it("lists Toronto Apr 3 2027 at Comedy Bar in CAD and Toronto time", () => {
+    const event = events.find((e) => e.slug === "toronto-2027-04-03")!;
+    expect(event.ticketSource).toBe("other-platform");
+    expect(event.url).toBe(
+      "https://comedybar.ca/shows/garam-masala-dating-show",
+    );
+    expect(event.timezone).toBe("America/Toronto");
+    const schema = JSON.parse(buildEventSchemas([event])[0]);
+    expect(schema.startDate).toBe("2027-04-03T17:00:00-04:00");
+    expect(schema.offers.priceCurrency).toBe("CAD");
+    expect(schema.location.address.addressCountry).toBe("CA");
+    const merged = computeAllEvents(events, comingSoonEvents, "2026-12-24");
+    expect(
+      merged.filter((e) => e.citySlug === "toronto" && e.date === "TBA"),
+    ).toHaveLength(0);
+  });
 });

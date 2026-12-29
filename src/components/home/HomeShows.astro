@@ -6,9 +6,8 @@ import WaitlistCities from "@/components/tickets/WaitlistCities.astro";
 import { PAGES } from "@/data/copy";
 interface Props {
   events: EventEntry[];
-  todayISO: string;
 }
-const { events, todayISO } = Astro.props;
+const { events } = Astro.props;
 ---
 
 <section class="shows" id="shows" aria-labelledby="shows-heading">
@@ -23,8 +22,8 @@ const { events, todayISO } = Astro.props;
     <HomeShowCards events={events} />
     <WaitlistCities
       server:defer
-      todayISO={todayISO}
       scheduledCount={events.length}
+      builtAt={new Date().toISOString()}
       sourcePage="home"
     >
       <p slot="fallback">{PAGES.tickets.waitlistLoading}</p>

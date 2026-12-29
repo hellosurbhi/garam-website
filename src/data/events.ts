@@ -9,8 +9,8 @@
 // this restriction no longer applies.
 import type { PerformerId } from "./lineup";
 import { DEFAULT_LINEUP } from "./lineup";
-
-const TODAY_ISO = new Date().toISOString().slice(0, 10);
+import { showDay } from "../utils/eventZone";
+import type { DayClock } from "../utils/eventZone";
 
 export interface EventVenue {
   name: string;
@@ -58,10 +58,11 @@ export interface EventEntry {
   url: string;
   hidden?: boolean;
   isoDate?: string; // YYYY-MM-DD — present only for events with a specific date
-  startTime?: string; // HH:MM 24h format, ET (default: "20:00")
-  endTime?: string; // HH:MM 24h format, ET (default: "22:00")
+  startTime?: string; // HH:MM 24h format, in the show's own zone (default: "20:00")
+  endTime?: string; // HH:MM 24h format, in the show's own zone (default: "22:00")
   venue?: EventVenue;
-  price?: string; // USD amount, e.g. "15": JSON-LD (offers.price) only, never rendered in UI
+  price?: string; // Amount in `priceCurrency`, e.g. "15": JSON-LD (offers.price) only, never rendered in UI
+  priceCurrency?: string; // ISO 4217 code for `price` (default "USD"); set "CAD" for Canadian shows
   soldOut?: boolean; // Machine-readable sold-out flag; do not use tagline for control flow
   tagline?: string; // Short status line shown on the card (e.g. "Selling fast")
   eventbriteId?: string; // Numeric Eventbrite event ID
@@ -149,6 +150,15 @@ const VENUE_NEXT_IN_LINE: EventVenue = {
   addressRegion: "PA",
   postalCode: "19123",
   addressCountry: "US",
+};
+
+const VENUE_COMEDY_BAR_TORONTO: EventVenue = {
+  name: "Comedy Bar Danforth",
+  streetAddress: "2800 Danforth Avenue",
+  addressLocality: "Toronto",
+  addressRegion: "ON",
+  postalCode: "M4C 1M1",
+  addressCountry: "CA",
 };
 
 const VENUE_LINCOLN_LODGE: EventVenue = {
@@ -796,7 +806,8 @@ export const events: EventEntry[] = [
     eventbriteId: "2004696892370",
     timezone: "America/Los_Angeles",
     previousDate: "2026-11-13",
-    note: "Moved from Nov 13",
+    status: "canceled",
+    note: "Moved from Nov 13. Dec 27 show taken off the site Dec 25 2026; entry kept",
   },
   {
     date: "Jan 16",
@@ -818,6 +829,29 @@ export const events: EventEntry[] = [
     note: "Added Dec 1 2026; ticket link added Dec 14 2026, start moved from 7 PM to 7:30 PM",
   },
   {
+    date: "Jan 17",
+    city: "Philadelphia",
+    state: "Pennsylvania",
+    stateAbbr: "PA",
+    citySlug: "philadelphia",
+    // WHY: slug keeps the original date so links already shared for Jan 31
+    // still resolve after the move.
+    slug: buildEventSlug("philadelphia", "2027-01-31"),
+    description:
+      "Garam Masala Dating returns to Next In Line Comedy in Philadelphia for a BYOB Sunday evening with two real singles meeting for the first time on stage and an audience that decides how it ends.",
+    lineup: DEFAULT_LINEUP,
+    ticketSource: "their-eventbrite",
+    url: "https://www.eventbrite.com/e/garam-masala-1-desi-dating-show-byob-tickets-2006131708945",
+    isoDate: "2027-01-17",
+    startTime: "18:30",
+    endTime: "20:00",
+    venue: VENUE_NEXT_IN_LINE,
+    price: "15",
+    eventbriteId: "2006131708945",
+    previousDate: "2027-01-31",
+    note: "Moved from Jan 31",
+  },
+  {
     date: "Jan 29",
     city: "Manhattan",
     state: "New York",
@@ -837,23 +871,25 @@ export const events: EventEntry[] = [
     note: "Added Dec 1 2026 with venue and time confirmed; ticket link to come",
   },
   {
-    date: "Jan 31",
-    city: "Philadelphia",
-    state: "Pennsylvania",
-    stateAbbr: "PA",
-    citySlug: "philadelphia",
-    slug: buildEventSlug("philadelphia", "2027-01-31"),
+    date: "Apr 3",
+    city: "Toronto",
+    state: "Ontario",
+    stateAbbr: "ON",
+    citySlug: "toronto",
+    slug: buildEventSlug("toronto", "2027-04-03"),
     description:
-      "Garam Masala Dating returns to Next In Line Comedy in Philadelphia to close out January. A BYOB Sunday evening, two real singles meeting for the first time on stage and an audience that decides how it ends.",
+      "Garam Masala Dating comes to Toronto for the first time at Comedy Bar on the Danforth, with two real singles on a blind date in front of a live audience.",
     lineup: DEFAULT_LINEUP,
-    ticketSource: "their-eventbrite",
-    url: "https://www.eventbrite.com/e/garam-masala-1-desi-dating-show-byob-tickets-2006131708945",
-    isoDate: "2027-01-31",
-    startTime: "18:30",
-    endTime: "20:00",
-    venue: VENUE_NEXT_IN_LINE,
-    price: "15",
-    eventbriteId: "2006131708945",
+    ticketSource: "other-platform",
+    url: "https://comedybar.ca/shows/garam-masala-dating-show",
+    isoDate: "2027-04-03",
+    startTime: "17:00",
+    endTime: "19:00",
+    timezone: "America/Toronto",
+    venue: VENUE_COMEDY_BAR_TORONTO,
+    price: "35.75",
+    priceCurrency: "CAD",
+    note: "Added Dec 24 2026 at Comedy Bar Danforth; ticket link is the venue's own show page",
   },
 ];
 
@@ -919,7 +955,7 @@ export function isDisplayable(
 export function computeAllEvents(
   eventList: EventEntry[],
   tbaList: EventEntry[],
-  todayISO: string,
+  clock?: DayClock,
 ): EventEntry[] {
   return [
     ...eventList,
@@ -930,7 +966,7 @@ export function computeAllEvents(
             e.citySlug === tba.citySlug &&
             e.status !== "canceled" &&
             e.isoDate &&
-            e.isoDate >= todayISO,
+            e.isoDate >= showDay(e, clock),
         ),
     ),
   ];
@@ -940,7 +976,6 @@ export function computeAllEvents(
 export const allEvents: EventEntry[] = computeAllEvents(
   events,
   comingSoonEvents,
-  TODAY_ISO,
 );
 
 /**

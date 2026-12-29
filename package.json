@@ -104,6 +104,7 @@
     "@grpc/grpc-js": "^1.14.6",
     "@puppeteer/browsers": "^3.2.0",
     "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
     "qs": "^6.15.2",
     "tar": "^8.1.8",
     "tmp": "^0.2.6",

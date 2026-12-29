@@ -109,6 +109,10 @@ One-time setup: add a Vercel token scoped to the owning team as the repository A
 
 Packaged runtime checks use local Redis allow/deny fixtures when Redis is configured. They verify the rate-limit integration, including HTTP 429 on denial, without contacting the production database. The packaged smoke test also sends a real authenticated PING using the Redis connection exercised by the artifact. It requires PONG within five seconds per attempt, waits 250 ms before retrying a temporary network failure, HTTP 429 or HTTP 5xx once and fails if the retry fails. Authentication and invalid-response failures do not get retries. Production builds fail if no Redis connection was exercised; unconfigured local and CI builds explicitly report the health check as skipped. The PING does not write keys or change rate-limit counters.
 
+### Adding a show
+
+Edit `src/data/events.ts` only. Every page, badge and summary file derives from it. Full steps in [docs/ADDING-A-SHOW.md](docs/ADDING-A-SHOW.md).
+
 ### Ticket-page city waitlists
 
 Purchasable upcoming shows appear first on the homepage and tickets page. The five markets with the most unique emails appear below them, with dated waitlists before undated waitlists. A date alone does not make a show purchasable: presales and sold-out shows do not qualify. Chicago December 4 and San Diego December 24 are withdrawn, but both markets remain eligible for Notify Me.

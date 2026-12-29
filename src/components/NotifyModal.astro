@@ -199,6 +199,7 @@ const { source = "notify-modal" } = Astro.props;
       if (citySlugInput) citySlugInput.value = citySlug;
       // Toggle presale vs default subtitle
       const onSaleAt = el.dataset.notifyOnSaleAt ?? "";
+      const onSaleZone = el.dataset.notifyTimezone;
       const subtitleDefault = document.getElementById(
         "notify-subtitle-default",
       );
@@ -209,7 +210,9 @@ const { source = "notify-modal" } = Astro.props;
       if (onSaleAt) {
         const formatted = new Date(onSaleAt).toLocaleString(
           "en-US",
-          ON_SALE_DATE_FORMAT,
+          onSaleZone
+            ? { ...ON_SALE_DATE_FORMAT, timeZone: onSaleZone }
+            : ON_SALE_DATE_FORMAT,
         );
         if (onSaleDateEl) onSaleDateEl.textContent = formatted;
         subtitleDefault?.setAttribute("hidden", "");

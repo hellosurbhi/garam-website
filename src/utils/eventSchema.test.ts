@@ -320,6 +320,12 @@ describe("buildEventSchemas", () => {
     expect(parsed.offers.priceCurrency).toBe("USD");
   });
 
+  it("uses the event's own priceCurrency when set", () => {
+    const schemas = buildEventSchemas([makeEvent({ priceCurrency: "CAD" })]);
+    const parsed = JSON.parse(schemas[0]);
+    expect(parsed.offers.priceCurrency).toBe("CAD");
+  });
+
   it("includes correct availability URL", () => {
     const schemas = buildEventSchemas([makeEvent()]);
     const parsed = JSON.parse(schemas[0]);

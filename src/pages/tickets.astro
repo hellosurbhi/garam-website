@@ -17,11 +17,10 @@ const DESC =
   "Get tickets to Garam Masala Dating shows in New York and beyond. America's #1 live desi comedy dating show and South Asian singles mixer. Find upcoming shows and join the waitlist for your city.";
 
 const now = new Date();
-const today = now.toISOString().slice(0, 10);
 // WHY: every dated show is listed here, with or without a ticket link yet.
 // It previously listed only purchasable shows, which pushed a dated show with no
 // link into the signup-ranked waitlist and hid Boston Jan 16 (zero signups).
-const upcomingEvents = getListedShows(allEvents, today, now);
+const upcomingEvents = getListedShows(allEvents, now);
 
 const taglineMap = buildTaglineMap(upcomingEvents);
 
@@ -129,8 +128,8 @@ const eventSeriesJsonLd = JSON.stringify({
       >
         <WaitlistCities
           server:defer
-          todayISO={today}
           scheduledCount={upcomingEvents.length}
+          builtAt={new Date().toISOString()}
         >
           <p slot="fallback">{PAGES.tickets.waitlistLoading}</p>
         </WaitlistCities>

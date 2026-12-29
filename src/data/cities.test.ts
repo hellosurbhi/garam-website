@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { cities, citiesIndex, getCityBySlug, citiesByRegion } from "./cities";
+import {
+  cities,
+  getCityBySlug,
+  citiesByRegion,
+  partitionCitiesForLlms,
+} from "./cities";
 
 const VALID_STATUSES = new Set(["active", "coming-soon", "past"]);
 
@@ -156,23 +161,6 @@ describe("cities", () => {
   });
 });
 
-describe("citiesIndex", () => {
-  it("is a non-empty array", () => {
-    expect(citiesIndex.length).toBeGreaterThan(0);
-  });
-
-  it("active cities come first", () => {
-    const firstInactive = citiesIndex.findIndex((c) => c.status !== "active");
-    const lastActive = citiesIndex.reduce(
-      (acc, c, i) => (c.status === "active" ? i : acc),
-      -1,
-    );
-    if (lastActive >= 0 && firstInactive >= 0) {
-      expect(lastActive).toBeLessThan(firstInactive);
-    }
-  });
-});
-
 describe("citiesByRegion", () => {
   it("returns non-empty region groups", () => {
     const regions = citiesByRegion();
@@ -190,5 +178,31 @@ describe("getCityBySlug", () => {
 
   it("returns undefined for a non-existent slug", () => {
     expect(getCityBySlug("nonexistent-city-abc")).toBeUndefined();
+  });
+});
+
+describe("partitionCitiesForLlms", () => {
+  const { active, comingSoon } = partitionCitiesForLlms(cities, "2026-12-25");
+  const activeSlugs = new Set(active.map((c) => c.slug));
+  const comingSoonSlugs = new Set(comingSoon.map((c) => c.slug));
+
+  it("puts every city in exactly one list", () => {
+    expect(active.length + comingSoon.length).toBe(Object.keys(cities).length);
+    expect([...activeSlugs].filter((s) => comingSoonSlugs.has(s))).toEqual([]);
+  });
+
+  it("lists Toronto as active though it sits in canada.ts", () => {
+    expect(activeSlugs.has("toronto")).toBe(true);
+    expect(comingSoonSlugs.has("toronto")).toBe(false);
+  });
+
+  it("lists coming-soon cities from files other than active.ts", () => {
+    const otherFile = comingSoon.filter((c) => c.region === "Canada");
+    expect(otherFile.length).toBeGreaterThan(0);
+  });
+
+  it("moves Toronto back once its show has passed", () => {
+    const later = partitionCitiesForLlms(cities, "2027-04-04");
+    expect(later.active.map((c) => c.slug)).not.toContain("toronto");
   });
 });

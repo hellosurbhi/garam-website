@@ -6,6 +6,7 @@ export {
   isSocialUrl,
   isTicketVendorUrl,
   normalizeDomain,
+  socialEventName,
   TICKET_VENDOR_DOMAINS,
   trackOutbound,
   vendorFromUrl,

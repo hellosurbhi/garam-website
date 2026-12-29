@@ -134,10 +134,12 @@ const {
         capture,
         domainFromUrl,
         isSocialUrl,
+        socialEventName,
         isTicketVendorUrl,
         trackOutbound,
         vendorFromUrl,
       } from "@/lib/analytics";
+      import { wireCtaViewed } from "@/lib/ctaViewed";
       import {
         forwardUtmsToVendorAnchor,
         preserveUtmsOnInternalLinks,
@@ -155,6 +157,7 @@ const {
         });
       }
       bootstrapLeadAttribution();
+      wireCtaViewed();
       preserveUtmsOnInternalLinks();
       function preserveTicketVendorUtms(anchor: HTMLAnchorElement): void {
         forwardUtmsToVendorAnchor(anchor, getStoredUtms());
@@ -254,12 +257,14 @@ const {
               link_url: linked.href,
             });
           }
+          // WHY not ticket_click: a tap on the nav "Tickets" link is browsing,
+          // not buying. ticket_click is reserved for links to a checkout.
           if (
             linkUrl?.origin === window.location.origin &&
             linkUrl.pathname.startsWith("/tickets") &&
-            eventName !== "ticket_click"
+            eventName !== "tickets_page_click"
           ) {
-            capture("ticket_click", {
+            capture("tickets_page_click", {
               ...props,
               inferred_event: true,
               destination_url: linked.href,
@@ -336,6 +341,16 @@ const {
                 link.dataset.eventTitle ?? link.dataset.phEventTitle ?? null,
             });
           }
+        }
+
+        // One named event per social platform, however the link was declared.
+        const social = socialEventName(link.href);
+        if (social && dataCapture?.dataset.phCapture !== social) {
+          capture(social, {
+            destination_url: link.href,
+            link_url: link.href,
+            cta_position: link.dataset.ctaPosition ?? null,
+          });
         }
 
         // Safe-navigation: delay same-tab unmodified clicks so beacon can flush

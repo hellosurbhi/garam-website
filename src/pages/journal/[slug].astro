@@ -180,30 +180,22 @@ const cta3Idx = Math.max(post.body.length - 2, cta2Idx + 2);
 >
   <Fragment slot="head">
     <meta property="article:published_time" content={post.datePublished} />
-    {
-      dateModified && (
-        <meta property="article:modified_time" content={dateModified} />
-      )
-    }
+    {dateModified && (
+      <meta property="article:modified_time" content={dateModified} />
+    )}
     <meta property="article:author" content="Surbhi" />
     <script type="application/ld+json" set:html={articleJsonLd} />
     <script type="application/ld+json" set:html={breadcrumbJsonLd} />
     {faqJsonLd && <script type="application/ld+json" set:html={faqJsonLd} />}
-    {
-      speakableJsonLd && (
-        <script type="application/ld+json" set:html={speakableJsonLd} />
-      )
-    }
-    {
-      itemListJsonLd && (
-        <script type="application/ld+json" set:html={itemListJsonLd} />
-      )
-    }
-    {
-      reviewJsonLd && (
-        <script type="application/ld+json" set:html={reviewJsonLd} />
-      )
-    }
+    {speakableJsonLd && (
+      <script type="application/ld+json" set:html={speakableJsonLd} />
+    )}
+    {itemListJsonLd && (
+      <script type="application/ld+json" set:html={itemListJsonLd} />
+    )}
+    {reviewJsonLd && (
+      <script type="application/ld+json" set:html={reviewJsonLd} />
+    )}
   </Fragment>
 
   <main id="main-content" class="post-page">
@@ -221,7 +213,9 @@ const cta3Idx = Math.max(post.body.length - 2, cta2Idx + 2);
     />
     <div class="post-container">
       <!-- Back link -->
-      <a href="/journal" class="post-back">&larr; Journal</a>
+      <a href="/journal" class="post-back">
+        &larr; Journal
+      </a>
 
       <!-- Article header -->
       <header class="post-header">
@@ -236,56 +230,53 @@ const cta3Idx = Math.max(post.body.length - 2, cta2Idx + 2);
 
       <!-- Article body -->
       <article class="post-body">
-        {
-          post.body.map((block, i) => {
-            const injectCta1 = i === cta1Idx;
-            const injectCta2 = i === cta2Idx;
-            const injectCta3 = i === cta3Idx;
+        {post.body.map((block, i) => {
+          const injectCta1 = i === cta1Idx;
+          const injectCta2 = i === cta2Idx;
+          const injectCta3 = i === cta3Idx;
 
-            if (block.type === "h2") {
-              return (
-                <>
-                  {injectCta1 && <JournalCtaSocial articleSlug={post.slug} />}
-                  {injectCta2 && <JournalCtaWaitlist articleSlug={post.slug} />}
-                  {injectCta3 && <JournalCtaTickets articleSlug={post.slug} />}
-                  <h2
-                    class="post-h2"
-                    style={i === 0 ? "margin-top: 0;" : "margin-top: 16px;"}
-                  >
-                    {block.text}
-                  </h2>
-                </>
-              );
-            }
-            if (block.type === "h3") {
-              return (
-                <>
-                  {injectCta1 && <JournalCtaSocial articleSlug={post.slug} />}
-                  {injectCta2 && <JournalCtaWaitlist articleSlug={post.slug} />}
-                  {injectCta3 && <JournalCtaTickets articleSlug={post.slug} />}
-                  <h3
-                    class="post-h3"
-                    style={i === 0 ? "margin-top: 0;" : "margin-top: 12px;"}
-                  >
-                    {block.text}
-                  </h3>
-                </>
-              );
-            }
+          if (block.type === "h2") {
             return (
               <>
                 {injectCta1 && <JournalCtaSocial articleSlug={post.slug} />}
                 {injectCta2 && <JournalCtaWaitlist articleSlug={post.slug} />}
                 {injectCta3 && <JournalCtaTickets articleSlug={post.slug} />}
-                <p class="post-p" set:html={block.text} />
+                <h2
+                  class="post-h2"
+                  style={i === 0 ? "margin-top: 0;" : "margin-top: 16px;"}
+                >
+                  {block.text}
+                </h2>
               </>
             );
-          })
-        }
+          }
+          if (block.type === "h3") {
+            return (
+              <>
+                {injectCta1 && <JournalCtaSocial articleSlug={post.slug} />}
+                {injectCta2 && <JournalCtaWaitlist articleSlug={post.slug} />}
+                {injectCta3 && <JournalCtaTickets articleSlug={post.slug} />}
+                <h3
+                  class="post-h3"
+                  style={i === 0 ? "margin-top: 0;" : "margin-top: 12px;"}
+                >
+                  {block.text}
+                </h3>
+              </>
+            );
+          }
+          return (
+            <>
+              {injectCta1 && <JournalCtaSocial articleSlug={post.slug} />}
+              {injectCta2 && <JournalCtaWaitlist articleSlug={post.slug} />}
+              {injectCta3 && <JournalCtaTickets articleSlug={post.slug} />}
+              <p class="post-p" set:html={block.text} />
+            </>
+          );
+        })}
       </article>
 
-      {
-        /* WHY: the verdict box and the recap below render at the END of the
+      {/* WHY: the verdict box and the recap below render at the END of the
           article on purpose. Both started life above the body (the recap as a
           top-of-page "Quick answer" callout, commit 6c1a8dd) and killed
           retention: readers got the verdict or the full answer above the fold
@@ -294,63 +285,58 @@ const cta3Idx = Math.max(post.body.length - 2, cta2Idx + 2);
           targets the .post-answer__text selector and Google's review snippet
           policy only requires the rating to be visible on the page; neither
           constrains position. Moving either block back above the body
-          re-introduces the bounce and the spoiler. */
-      }
-      {
-        post.appReview && (
-          <aside
-            class="verdict-box"
-            aria-label={`${VERDICT_BOX.eyebrow}: ${post.appReview.appName}`}
-          >
-            <p class="verdict-box__eyebrow">{VERDICT_BOX.eyebrow}</p>
-            <div class="verdict-box__header">
-              <span class="verdict-box__app">{post.appReview.appName}</span>
-              <span
-                class="verdict-box__rating"
-                role="img"
-                aria-label={`Rated ${post.appReview.ratingValue} ${VERDICT_BOX.outOfLabel}`}
-              >
-                <span class="verdict-box__score" aria-hidden="true">
-                  {post.appReview.ratingValue}
-                </span>
-                <span class="verdict-box__outof" aria-hidden="true">
-                  {VERDICT_BOX.outOfLabel}
-                </span>
+          re-introduces the bounce and the spoiler. */}
+      {post.appReview && (
+        <aside
+          class="verdict-box"
+          aria-label={`${VERDICT_BOX.eyebrow}: ${post.appReview.appName}`}
+        >
+          <p class="verdict-box__eyebrow">{VERDICT_BOX.eyebrow}</p>
+          <div class="verdict-box__header">
+            <span class="verdict-box__app">{post.appReview.appName}</span>
+            <span
+              class="verdict-box__rating"
+              role="img"
+              aria-label={`Rated ${post.appReview.ratingValue} ${VERDICT_BOX.outOfLabel}`}
+            >
+              <span class="verdict-box__score" aria-hidden="true">
+                {post.appReview.ratingValue}
               </span>
+              <span class="verdict-box__outof" aria-hidden="true">
+                {VERDICT_BOX.outOfLabel}
+              </span>
+            </span>
+          </div>
+          <div class="verdict-box__cols">
+            <div class="verdict-box__col">
+              <p class="verdict-box__label verdict-box__label--pros">
+                {VERDICT_BOX.prosLabel}
+              </p>
+              <ul class="verdict-box__list">
+                {post.appReview.pros.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
             </div>
-            <div class="verdict-box__cols">
-              <div class="verdict-box__col">
-                <p class="verdict-box__label verdict-box__label--pros">
-                  {VERDICT_BOX.prosLabel}
-                </p>
-                <ul class="verdict-box__list">
-                  {post.appReview.pros.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div class="verdict-box__col">
-                <p class="verdict-box__label verdict-box__label--cons">
-                  {VERDICT_BOX.consLabel}
-                </p>
-                <ul class="verdict-box__list">
-                  {post.appReview.cons.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-              </div>
+            <div class="verdict-box__col">
+              <p class="verdict-box__label verdict-box__label--cons">
+                {VERDICT_BOX.consLabel}
+              </p>
+              <ul class="verdict-box__list">
+                {post.appReview.cons.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
             </div>
-          </aside>
-        )
-      }
-      {
-        post.keyTakeaway && (
-          <aside class="post-answer" aria-label="The short version">
-            <p class="post-answer__label">The short version</p>
-            <p class="post-answer__text">{post.keyTakeaway}</p>
-          </aside>
-        )
-      }
+          </div>
+        </aside>
+      )}
+      {post.keyTakeaway && (
+        <aside class="post-answer" aria-label="The short version">
+          <p class="post-answer__label">The short version</p>
+          <p class="post-answer__text">{post.keyTakeaway}</p>
+        </aside>
+      )}
 
       <JournalCityLinks
         articleSlug={post.slug}
@@ -361,61 +347,61 @@ const cta3Idx = Math.max(post.body.length - 2, cta2Idx + 2);
       <AuthorBio />
 
       <!-- Related articles -->
-      {
-        related.length > 0 && (
-          <section class="related-section">
-            <h2 class="related-heading">You might also like</h2>
-            <div class="related-grid">
-              {related.map((r) => (
-                <a
-                  href={`/journal/${r.slug}`}
-                  class="related-card"
-                  data-ph-capture="cta_clicked"
-                  data-ph-cta="related_journal"
-                  data-ph-section="journal_related"
-                  data-cta-position="journal_related"
-                  data-cta-text={r.title}
-                  data-article-slug={post.slug}
-                  data-destination-url={`/journal/${r.slug}`}
-                >
-                  <span class="related-card-title">{r.title}</span>
-                  <span class="related-card-arrow">&rarr;</span>
-                </a>
-              ))}
-            </div>
-          </section>
-        )
-      }
+      {related.length > 0 && (
+        <section class="related-section">
+          <h2 class="related-heading">You might also like</h2>
+          <div class="related-grid">
+            {related.map((r) => (
+              <a
+                href={`/journal/${r.slug}`}
+                class="related-card"
+                data-ph-capture="cta_clicked"
+                data-ph-cta="related_journal"
+                data-ph-section="journal_related"
+                data-cta-position="journal_related"
+                data-cta-text={r.title}
+                data-article-slug={post.slug}
+                data-destination-url={`/journal/${r.slug}`}
+              >
+                <span class="related-card-title">{r.title}</span>
+                <span class="related-card-arrow">&rarr;</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <!-- Footer -->
       <div class="post-footer">
-        <a href="/journal" class="post-footer-back">&larr; All posts</a>
+        <a href="/journal" class="post-footer-back">
+          &larr; All posts
+        </a>
         <a
           href="/tickets"
           class="post-footer-cta"
-          data-ph-capture="ticket_click"
+          data-ph-capture="tickets_page_click"
           data-ph-cta="journal_footer_tickets"
           data-ph-section="journal_footer"
           data-cta-position="journal_footer"
           data-cta-text="Get Tickets"
           data-article-slug={post.slug}
-          data-destination-url="/tickets">Get Tickets &rarr;</a
+          data-destination-url="/tickets"
         >
+          Get Tickets &rarr;
+        </a>
       </div>
     </div>
   </main>
 
-  {
-    hasModalCta && (
-      <LeadCaptureModal
-        id="links-spice-modal"
-        source="journal-article"
-        heading="Get on the List"
-        subheading="Cheap and free tickets, exclusive drops."
-        collectCity={true}
-      />
-    )
-  }
+  {hasModalCta && (
+    <LeadCaptureModal
+      id="links-spice-modal"
+      source="journal-article"
+      heading="Get on the List"
+      subheading="Cheap and free tickets, exclusive drops."
+      collectCity={true}
+    />
+  )}
 </BaseLayout>
 
 <style>

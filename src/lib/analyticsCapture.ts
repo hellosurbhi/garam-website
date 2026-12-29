@@ -88,6 +88,17 @@ export function isSocialUrl(url: string): boolean {
   }
 }
 
+/** Named event for a click through to our two priority social channels. */
+export function socialEventName(
+  url: string,
+): "youtube_click" | "instagram_click" | null {
+  const domain = domainFromUrl(url);
+  if (matchesDomain(domain, ["youtube.com", "youtu.be"]))
+    return "youtube_click";
+  if (matchesDomain(domain, ["instagram.com"])) return "instagram_click";
+  return null;
+}
+
 export function vendorFromUrl(url: string): string {
   const domain = domainFromUrl(url);
   if (!domain) return "";

@@ -11,7 +11,7 @@ const { cta, placement, articleSlug } = Astro.props;
 const variant = cta.variant ?? "primary";
 const eventName =
   cta.ctaId === "tickets"
-    ? "ticket_click"
+    ? "tickets_page_click"
     : cta.ctaId === "apply"
       ? "apply_click"
       : cta.ctaId === "waitlist"
@@ -19,51 +19,47 @@ const eventName =
         : "cta_clicked";
 ---
 
-{
-  cta.href && (
-    <aside
-      class={`article-cta article-cta--${variant}`}
-      aria-label="Show promotion"
+{cta.href && (
+  <aside
+    class={`article-cta article-cta--${variant}`}
+    aria-label="Show promotion"
+  >
+    <a
+      href={cta.href}
+      class="article-cta__link"
+      data-ph-capture={eventName}
+      data-ph-cta={cta.ctaId}
+      data-ph-section="journal"
+      data-cta-position={`journal_${placement}`}
+      data-cta-text={cta.text}
+      data-article-slug={articleSlug}
+      data-destination-url={cta.href}
     >
-      <a
-        href={cta.href}
-        class="article-cta__link"
-        data-ph-capture={eventName}
-        data-ph-cta={cta.ctaId}
-        data-ph-section="journal"
-        data-cta-position={`journal_${placement}`}
-        data-cta-text={cta.text}
-        data-article-slug={articleSlug}
-        data-destination-url={cta.href}
-      >
-        {cta.text}
-      </a>
-    </aside>
-  )
-}
+      {cta.text}
+    </a>
+  </aside>
+)}
 
-{
-  cta.modal && !cta.href && (
-    <aside
-      class={`article-cta article-cta--${variant}`}
-      aria-label="Show promotion"
+{cta.modal && !cta.href && (
+  <aside
+    class={`article-cta article-cta--${variant}`}
+    aria-label="Show promotion"
+  >
+    <button
+      type="button"
+      class="article-cta__link"
+      data-open-modal={cta.modal}
+      data-ph-capture={eventName}
+      data-ph-cta={cta.ctaId}
+      data-ph-section="journal"
+      data-cta-position={`journal_${placement}`}
+      data-cta-text={cta.text}
+      data-article-slug={articleSlug}
     >
-      <button
-        type="button"
-        class="article-cta__link"
-        data-open-modal={cta.modal}
-        data-ph-capture={eventName}
-        data-ph-cta={cta.ctaId}
-        data-ph-section="journal"
-        data-cta-position={`journal_${placement}`}
-        data-cta-text={cta.text}
-        data-article-slug={articleSlug}
-      >
-        {cta.text}
-      </button>
-    </aside>
-  )
-}
+      {cta.text}
+    </button>
+  </aside>
+)}
 
 <style>
   .article-cta {

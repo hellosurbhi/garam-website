@@ -249,7 +249,7 @@ const BLOCK_TAG_LINE = new RegExp(
 
 // One whole tag alone on its line. A quoted value may hold ">".
 const LONE_TAG =
-  /^ {0,3}<(?:[a-z][a-z0-9-]*(?:\s+[^\s"'=<>`/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?|\/[a-z][a-z0-9-]*\s*)>\s*$/i;
+  /^ {0,3}<(?:[a-z][a-z0-9-]*(?:\s+[a-z_:][a-z0-9_.:-]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?|\/[a-z][a-z0-9-]*\s*)>\s*$/i;
 
 // Any of these closes a block that any of them opened.
 const RAW_END = /<\/(?:pre|script|style|textarea)>/;
@@ -308,6 +308,8 @@ function ownBlock(text) {
       // Headings and rules are one line each; other text carries on.
       paragraph =
         !end &&
+        // Four spaces outside a paragraph make a code line.
+        (inParagraph || !/^(?: {4}|\t)/.test(bare)) &&
         bare !== "" &&
         !/^ {0,3}(?:#{1,6}(?:\s|$)|([-*_])(?: *\1){2,}$)/.test(bare) &&
         // A line of = or - under text makes it a heading.
@@ -330,7 +332,10 @@ export function replaceEvidenceBlock(body, block) {
   // WHY before an unclosed fence: after it the block would render as code and
   // never be found again, so every run would add another.
   if (unclosed !== null) {
-    return `${text.slice(0, unclosed)}${block}\n\n${text.slice(unclosed)}`;
+    const head = text.slice(0, unclosed);
+    // WHY a blank line: without one an open HTML block swallows ours.
+    const gap = head === "" || /\n\r?\n$/.test(head) ? "" : "\n";
+    return `${head}${gap}${block}\n\n${text.slice(unclosed)}`;
   }
   return `${text.trimEnd()}\n\n${block}\n`;
 }

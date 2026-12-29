@@ -113,7 +113,7 @@ export function stampExtras(skip) {
 
 // Comments, then raw text elements (only their opening tag counts), then tags.
 const SOURCE_TAG =
-  /<!--(?:>|->|[\s\S]*?(?:-->|--!>))|<(script|style|noscript|textarea|title)(?=[\s/>])((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?<\/\1\s*>)|<([a-zA-Z][^\s/>]*)((?:"[^"]*"|'[^']*'|[^'">])*)>|<\/(main|template)(?=[\s/>])[^>]*>/gi;
+  /<!--(?:>|->|[\s\S]*?(?:-->|--!>))|<(script|style|noscript|textarea|title|iframe|noembed|noframes|xmp)(?=[\s/>])((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?<\/\1\s*>)|<([a-zA-Z][^\s/>]*)((?:"[^"]*"|'[^']*'|[^'">])*)>|<\/(main|template|select)(?=[\s/>])[^>]*>/gi;
 
 /** Mark every element written in the page source, so stampExtras can tell. */
 export function stampSource(html) {
@@ -122,16 +122,22 @@ export function stampSource(html) {
   let answers = 0;
   // WHY counted tag by tag: "<main" in a script or comment opens nothing, and
   // details kept in a <template> are not on the page.
-  const open = { main: 0, template: 0 };
+  const open = { main: 0, template: 0, select: 0 };
   const marked = html.replace(
     SOURCE_TAG,
     (all, raw, rawRest, body, tag, rest, closed) => {
       if (raw) return `<${raw} data-pr-src=""${rawRest}>${body}`;
-      if (closed) open[closed.toLowerCase()] -= 1;
+      // WHY clamped: a stray closing tag closes nothing in a browser.
+      const count = (name, by) => {
+        if (name === "main" && open.template > 0) return;
+        open[name] = Math.max(0, open[name] + by);
+      };
+      if (closed) count(closed.toLowerCase(), -1);
       if (tag) {
         const name = tag.toLowerCase();
-        if (name in open) open[name] += 1;
-        const asked = name === "details" && open.main > 0 && !open.template;
+        if (name in open) count(name, 1);
+        const asked =
+          name === "details" && open.main > 0 && !open.template && !open.select;
         const number = asked ? ` data-pr-answer="${answers++}"` : "";
         return `<${tag} data-pr-src=""${number}${rest}>`;
       }
@@ -515,6 +521,33 @@ export function differingPixels(left, rights, width, height, covered, size) {
       unmatched(left, rights[0], shift) || unmatched(rights[0], left, -shift)
     );
   };
+  // WHY measured: the one shift lets two rows of a thicker border both match
+  // the old single one. Only thin runs count, padding rounds by a pixel.
+  const run = (data, from, step) => {
+    let length = 1;
+    const same = (row) => {
+      for (let col = 0; col < width; col += 1) {
+        const at = (r) => (r * width + col) * 4;
+        if (gap(data, at(from), data, at(row)) > 24) return false;
+      }
+      return true;
+    };
+    while (length < 5 && length < height && same(from + step * length)) {
+      length += 1;
+    }
+    return length;
+  };
+  const thickened = [
+    [0, 1],
+    [height - 1, -1],
+  ].flatMap(([from, step]) => {
+    const [a, b] = [run(left, from, step), run(rights[0], from, step)];
+    const alike =
+      gap(left, from * width * 4, rights[0], from * width * 4) <= 24;
+    return height > 8 && alike && a !== b && a <= 4 && b <= 4
+      ? [from + step * Math.min(a, b)]
+      : [];
+  });
   let differing = 0;
   let densest = 0;
   let first = null;
@@ -536,6 +569,10 @@ export function differingPixels(left, rights, width, height, covered, size) {
   };
   for (const row of rim) {
     count(row, (col) => !covered(row, col) && lost(row, col));
+  }
+  for (const row of thickened) {
+    const counted = rim.includes(row);
+    count(row, (col) => !covered(row, col) && !(counted && lost(row, col)));
   }
   for (let start = 2; start < height - 2; start += strip) {
     const end = Math.min(start + strip, height - 2);

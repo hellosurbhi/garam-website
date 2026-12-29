@@ -51,8 +51,8 @@ export function describeBlocks(doc, skip, whole = false) {
       (c) => !c.matches("[data-pr-added], [data-pr-extra], [hidden]"),
     );
   const sectional = (el) => /^(SECTION|ARTICLE|ASIDE|FORM)$/.test(el.tagName);
-  // True once a lone section was opened, which `whole` forbids.
-  let opened = false;
+  // How many lone sections were opened, which `whole` forbids.
+  let opened = 0;
   const expand = (el) => {
     let box = el;
     let section = false;
@@ -68,7 +68,7 @@ export function describeBlocks(doc, skip, whole = false) {
       section =
         sectional(box) &&
         (whole || !(inside.length > 0 && inside.every(sectional)));
-      if (sectional(box) && !section) opened = true;
+      if (sectional(box) && !section) opened += 1;
     }
     // WHY kept whole with loose text: splitting would leave that text in no block.
     const split = !section && written(box).length > 1 && !ownText(box);
@@ -714,7 +714,13 @@ export function groupChanges(pages, templateOf) {
       folders.length === 1 && folders[0] !== "-"
         ? `${folders[0]}|${shapeKey(block)}|${block.slot}`
         : key;
-    const entry = merged.get(mergeKey) ?? {
+    // WHY the next key: two pages' slots need not line up, and one page's
+    // second block must never overwrite its first.
+    let at = mergeKey;
+    for (let n = 1; routes.some((r) => merged.get(at)?.blocks.has(r)); n += 1) {
+      at = `${mergeKey}|${n}`;
+    }
+    const entry = merged.get(at) ?? {
       blocks: new Map(),
       repeats: [],
       variants: 0,
@@ -722,7 +728,7 @@ export function groupChanges(pages, templateOf) {
     for (const [route, value] of group.blocks) entry.blocks.set(route, value);
     entry.repeats.push(...group.repeats);
     entry.variants += 1;
-    merged.set(mergeKey, entry);
+    merged.set(at, entry);
   }
   return [...merged.values()].map(({ blocks, repeats, variants }) => {
     const routes = [...blocks.keys()].sort();
@@ -757,7 +763,8 @@ export function foldSameWords(entries) {
   const byWords = new Map();
   const result = [];
   for (const entry of sorted) {
-    const words = entry.fold;
+    // WHY only uniform ones: one example cannot stand for several versions.
+    const words = entry.variants > 1 ? null : entry.fold;
     const first = words && byWords.get(words);
     if (first) {
       first.places.push(entry.label);

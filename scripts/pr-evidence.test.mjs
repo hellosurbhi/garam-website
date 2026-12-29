@@ -1564,7 +1564,9 @@ describe("ninth review round", () => {
 
   it("keeps noscript shaped text inside a text box", () => {
     const box = "<textarea><noscript>x</noscript></textarea>";
-    expect(withoutNoscript(`${box}<noscript><img></noscript>`)).toBe(box);
+    expect(withoutNoscript(`${box}<noscript><img></noscript>`)).toBe(
+      `${box}<template></template>`,
+    );
   });
 
   it("sees a child that moved inside an unchanged block", () => {
@@ -1637,6 +1639,11 @@ describe("ninth review round", () => {
     for (const [was, is] of [
       [[0], [0, 1]],
       [[19], [18, 19]],
+      // The line below moves down with the thicker border.
+      [
+        [0, 10],
+        [0, 1, 11],
+      ],
     ]) {
       const { differing } = differingPixels(
         image(was),
@@ -1926,4 +1933,195 @@ describe("eleventh review round", () => {
     const old = `text\n</x-box a="1">\n${BLOCK_START}\nold\n${BLOCK_END}`;
     expect(replaceEvidenceBlock(old, evidence)).not.toContain("old");
   });
+});
+
+describe("twelfth review round", () => {
+  const parse = (html) => new JSDOM(html).window.document;
+  const rect = (y, height, x = 0) => ({ x, y, width: 100, height });
+  const styles = (position) =>
+    STYLE_PROPERTIES.map((p) => (p === "position" ? position : "")).join("|");
+  const node = (props = {}) => ({
+    tag: "DIV",
+    text: "",
+    media: "",
+    style: styles("static"),
+    rect: rect(0, 100),
+    children: [],
+    ...props,
+  });
+
+  const references = (html, route = "/deep/page") => {
+    const seen = [];
+    pageFingerprint(absoluteReferences(html, route), (ref) => {
+      seen.push(ref);
+      return null;
+    });
+    return seen;
+  };
+
+  it.each([
+    '<p style="background:url(&quot;/img/a.svg&quot;)">t</p>',
+    '<p style="background:url(&#39;/img/a.svg&#39;)">t</p>',
+    '<p data-s="[&quot;/img/a.svg&quot;,&quot;/img/b.svg&quot;]">t</p>',
+  ])("reads a path in escaped quotes: %s", (html) => {
+    expect(references(html)).toContain("/img/a.svg");
+  });
+
+  it("reads a quoted url holding a parenthesis", () => {
+    expect(
+      references("<p style=\"background:url('./a(1),b.svg')\">t</p>"),
+    ).toContain("/deep/a(1),b.svg");
+  });
+
+  it.each(["\\\\[x.png", "\\\\a:b.png", "\\/[a.png", "\\\\host\\a.png"])(
+    "leaves an unusable address alone: %s",
+    (address) => {
+      const html = `<base href="${address}"><img src="${address}">`;
+      expect(absoluteReferences(html, "/")).toContain(`src="${address}"`);
+    },
+  );
+
+  it("ignores a base that is only text", () => {
+    const html = [
+      '<title><base href="/no/"></title>',
+      "<template><template></template><base href='/no/'></template>",
+      '<img src="a.svg">',
+    ].join("");
+    expect(absoluteReferences(html, "/")).toContain('src="/a.svg"');
+  });
+
+  it("resolves imports in an ecmascript script", () => {
+    const html = '<script type="text/ecmascript">import("./a.js")</script>';
+    expect(absoluteReferences(html, "/d/p")).toContain('"/d/a.js"');
+  });
+
+  it.each([" a", "a "])("notices one space at a text edge: '%s'", (text) => {
+    const page = (words) => `<body><section>${words}</section></body>`;
+    expect(spacingEdit(page(text), page("a")).length).toBeGreaterThan(1);
+  });
+
+  it("splits alike when only the depth of wrappers differs", () => {
+    const main = (extra) =>
+      parse(
+        `<main><article><section class="w">${extra}<section id="a"><h2>A</h2></section><section id="b"><h2>B</h2></section></section></article></main>`,
+      );
+    expect(splitsWhole(main(""), main("<h2>New</h2>"))).toBe(true);
+    expect(
+      pageChanges(main(""), main("<h2>New</h2>")).map((b) =>
+        b.changes.map((c) => c.type),
+      ),
+    ).toEqual([["added"]]);
+  });
+
+  it("shows a child out of the flow that moved beside a text edit", () => {
+    const at = (x) =>
+      node({
+        children: [node({ style: styles("absolute"), rect: rect(10, 20, x) })],
+      });
+    const [old, now] = [at(20), at(100)];
+    expect(restyledParts(old, now, new Set(), new Set([now]))).toEqual([
+      { before: old, after: now, redrawn: true },
+    ]);
+  });
+
+  it("shows a picture whose file was replaced", () => {
+    const at = () =>
+      node({
+        children: [node({ tag: "IMG", media: "/img/a.png" })],
+      });
+    const [old, now] = [at(), at()];
+    expect(
+      restyledParts(old, now, new Set(), new Set(), ["/img/a.png"]),
+    ).toEqual([
+      { before: old.children[0], after: now.children[0], redrawn: true },
+    ]);
+    expect(restyledParts(old, now, new Set(), new Set(), ["/b.png"])).toEqual(
+      [],
+    );
+  });
+
+  it.each([
+    [140, true],
+    [1140, false],
+  ])("explains growth to %i only by what was added", (height, explained) => {
+    const part = {
+      before: node(),
+      after: node({ rect: rect(0, height) }),
+    };
+    const edits = [{ type: "added", was: rect(0, 0), is: rect(10, 40) }];
+    expect(explainsResize(part, edits, new Set())).toBe(explained);
+  });
+
+  it("counts a restyle of a second element as its own version", () => {
+    const part = (to) => ({
+      before: node({ style: "a" }),
+      after: node({ style: to }),
+    });
+    expect(
+      styleVariants([
+        { parts: [part("b"), part("c")] },
+        { parts: [part("b"), part("d")] },
+      ]),
+    ).toBe(2);
+  });
+
+  it("keeps every block when slots do not line up", () => {
+    const block = (name) => ({
+      label: name,
+      blockKey: "section",
+      changes: [
+        {
+          type: "text",
+          path: "section>p",
+          before: "",
+          after: name,
+          a: [0],
+          b: [0],
+        },
+      ],
+    });
+    const entries = groupChanges(
+      new Map([
+        ["/c/a", [block("x"), block("y")]],
+        ["/c/b", [block("y"), block("z")]],
+      ]),
+      () => "/c/",
+    );
+    const listed = entries.flatMap((e) =>
+      [...e.blocks].map(([route, b]) => `${route} ${b.label}`),
+    );
+    expect(listed.sort()).toEqual(["/c/a x", "/c/a y", "/c/b y", "/c/b z"]);
+  });
+
+  it("folds only entries that have one version", () => {
+    const entry = (label, variants) => ({
+      label,
+      variants,
+      fold: "same",
+      routes: ["/"],
+    });
+    expect(foldSameWords([entry("a", 1), entry("b", 2)])).toHaveLength(2);
+    expect(foldSameWords([entry("a", 1), entry("b", 1)])).toHaveLength(1);
+  });
+
+  it.each([
+    "</template><main><details>",
+    "</main><main><details>",
+    "<template><main></template><main><details>",
+    "<main><iframe><details></iframe><details>",
+    "<main><select><details></select><details>",
+  ])("numbers the first answer 0 in %s", (html) => {
+    const numbered = [...stampSource(html).matchAll(/data-pr-answer="(\d+)"/g)];
+    expect(numbered.map((m) => m[1])).toEqual(["0"]);
+  });
+
+  it.each(["<x 1a>\n```", "<x @click=go>\n```", "    code\n<span>\n~~~"])(
+    "puts the block where it renders: %s",
+    (body) => {
+      const block = `${BLOCK_START}\nnew\n${BLOCK_END}`;
+      const out = replaceEvidenceBlock(`Intro\n\n${body}`, block);
+      const at = out.indexOf(BLOCK_START);
+      expect(out.slice(0, at).endsWith("\n\n")).toBe(true);
+    },
+  );
 });

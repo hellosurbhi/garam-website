@@ -76,18 +76,33 @@ const MAX_STYLE_PAGES = 60;
 // change apart. The lookbehind skips absolute URLs such as https://host/a.png.
 // The first form takes a whole quoted value, so "(" and "," may be in the name.
 const ASSET_REFERENCE =
-  /(?<=["'])\/(?!\/)(?:(?!,\/)[^"'\s?#<>])*\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?=["'?#])|(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
+  /(?<=["']|&(?:quot|apos|#34|#39|#x27);)\/(?!\/)(?:(?!,\/|&(?:quot|apos|#34|#39|#x27);)[^"'\s?#<>])*\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?=["'?#]|&(?:quot|apos|#34|#39|#x27);)|(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
 const RELATIVE_FILE =
   /^(?![/#?]|[a-z][a-z0-9+.-]*:)[^?#]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?:[?#]|$)/i;
 const TAG = /<[a-z][^\s/>]*(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
 const REFERENCE_ATTRIBUTE =
   /(\s(?:src|srcset|imagesrcset|href|xlink:href|poster|data)\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
-const CSS_URL = /(url\(\s*(?:["']|&quot;)?)([^"'\s)&]+)/gi;
+// WHY quoted values are read to their quote: a name may hold ")".
+const CSS_URL =
+  /(url\(\s*)(?:(")([^"]*)"|(')([^']*)'|(&(?:quot|apos|#34|#39|#x27);)?([^"'\s)&]+))/gi;
 const BASE_HREF = /<base\b[^>]*?\shref\s*=\s*["']?([^"'\s>]+)/i;
 const STYLE_OR_SCRIPT = /(<(style|script)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)/gi;
 const STYLE_ATTRIBUTE = /\sstyle\s*=\s*(?:"[^"]*"|'[^']*')/gi;
 const NOT_MARKUP =
-  /<!--[\s\S]*?-->|<(script|style|template|textarea)\b[\s\S]*?<\/\1\s*>/gi;
+  /<!--[\s\S]*?-->|<(script|style|textarea|title|noscript|noembed|noframes|iframe|xmp)\b[\s\S]*?<\/\1\s*>/gi;
+// Innermost first, since templates nest.
+const INNER_TEMPLATE =
+  /<template\b(?:(?!<template\b)[\s\S])*?<\/template\s*>/gi;
+
+function liveMarkup(html) {
+  let text = html.replace(NOT_MARKUP, "");
+  let before;
+  do {
+    before = text;
+    text = text.replace(INNER_TEMPLATE, "");
+  } while (text !== before);
+  return text;
+}
 // Only for resolving addresses, never requested.
 const LOCAL = "http://site.invalid";
 const CSS_IMPORT = /(@import\s+["'])([^"']+)/g;
@@ -102,7 +117,7 @@ const RELATIVE_IMPORT = /(\b(?:import|from)\s*\(?\s*["'])(\.{1,2}\/[^"']+)/g;
 export function absoluteReferences(html, route) {
   // WHY <base>: it moves where every relative address on the page points. One
   // written in a comment, a script or a template moves nothing.
-  const base = html.replace(NOT_MARKUP, "").match(BASE_HREF)?.[1] ?? "";
+  const base = liveMarkup(html).match(BASE_HREF)?.[1] ?? "";
   const page = new URL(route, LOCAL);
   const root = URL.canParse(base, page) ? new URL(base, page) : page;
   const resolve = (ref) => {
@@ -114,11 +129,18 @@ export function absoluteReferences(html, route) {
     if (root.host !== page.host || !RELATIVE_FILE.test(plain)) {
       return plain.startsWith("/") ? plain : ref;
     }
+    // WHY: "\\host\a.png" is another host, and "\\[x.png" is no address at all.
+    if (!URL.canParse(plain, root)) return ref;
     const url = new URL(plain, root);
+    if (url.host !== page.host) return ref;
     return url.pathname + url.search + url.hash;
   };
   const styled = (css) =>
-    css.replace(CSS_URL, (_, lead, ref) => lead + resolve(ref));
+    css.replace(CSS_URL, (_, lead, dq, d, sq, s, entity = "", bare) => {
+      if (dq) return `${lead}"${resolve(d)}"`;
+      if (sq) return `${lead}'${resolve(s)}'`;
+      return lead + entity + resolve(bare);
+    });
   // WHY split on a comma only after a size: "a.png 1x,b.png" is two files,
   // while a data: address may hold commas of its own.
   const srcset = (value) =>
@@ -155,7 +177,8 @@ export function absoluteReferences(html, route) {
       }
       // JSON and other data only look like code.
       const type = open.match(/\stype\s*=\s*["']?([^"'\s>]*)/i)?.[1] ?? "";
-      if (type && !/^module$|javascript/i.test(type)) return all;
+      if (type && !/^module$|(?:java|ecma|j|live)script/i.test(type))
+        return all;
       const next = body.replace(
         RELATIVE_IMPORT,
         (_, lead, ref) => lead + resolve(ref),
@@ -311,7 +334,11 @@ async function readAssetDeep(dir, ref, seen = new Set(), depth = 0) {
   if (depth >= 3 || !/\.(?:css|m?js)$/.test(ref)) return content;
   const text = content.toString("utf8");
   const found = new Set();
-  for (const m of text.matchAll(/url\(\s*["']?([^)"'\s]+)/g)) found.add(m[1]);
+  for (const m of text.matchAll(
+    /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)"'\s]+))/g,
+  )) {
+    found.add(m[1] ?? m[2] ?? m[3]);
+  }
   for (const m of text.matchAll(/@import\s+["']([^"']+)/g)) found.add(m[1]);
   for (const m of text.matchAll(ASSET_REFERENCE)) found.add(m[0]);
   // import "./a.js", export * from "./b.js" and import("./c.js").
@@ -481,8 +508,16 @@ function tagGaps(html) {
     const where = open.join(">");
     if (next)
       gaps.push(`${where}:${closing}${name}${JSON.stringify(gap)}${next}`);
-    const runs = `${gap}${text ?? ""}`.match(/\s{2,}|[\n\t]/g);
-    if (!next && runs) gaps.push(`${where}:${JSON.stringify(runs)}`);
+    if (next) continue;
+    // WHY the edges too: under white-space: pre one space there paints.
+    const spaces = [
+      `${gap}${text ?? ""}`.match(/\s{2,}|[\n\t]/g),
+      gap.length > 0,
+      /\s$/.test(text ?? ""),
+    ];
+    if (spaces.some(Boolean)) {
+      gaps.push(`${where}:${JSON.stringify(spaces)}`);
+    }
   }
   return gaps;
 }
@@ -494,10 +529,12 @@ function tagGaps(html) {
 export const spacingEdit = (a, b) => editedParts(tagGaps(a), tagGaps(b));
 
 /** WHY not a plain pattern: a script or text box may hold the word as text. */
+// WHY an empty template and not nothing: deleting could join the text around it
+// into a new tag, and a template is never a block.
 export const withoutNoscript = (html) =>
   html.replace(
     /(<!--[\s\S]*?-->|<(script|style|textarea|title)\b[\s\S]*?<\/\2\s*>)|<noscript\b[\s\S]*?<\/noscript\s*>/gi,
-    (_, kept) => kept ?? "",
+    (_, kept) => kept ?? "<template></template>",
   );
 
 /**
@@ -788,11 +825,20 @@ export function restyledParts(
   now,
   listed = new Set(),
   worded = new Set(),
+  swapped = [],
 ) {
   if (listed.has(now)) return [];
   // Not looked inside: children inherit, and would repeat their parent.
   if (old.style !== now.style && now.rect.height > 0) {
     return [{ before: old, after: now }];
+  }
+  // WHY by file name: a picture replaced in place keeps its address.
+  if (
+    now.rect.height > 0 &&
+    holds(now, swapped) &&
+    !now.children.some((child) => holds(child, swapped))
+  ) {
+    return [{ before: old, after: now, redrawn: true }];
   }
   // WHY words and pictures too: CSS can show a [hidden] element, which the
   // markup comparison does not read.
@@ -817,6 +863,23 @@ export function restyledParts(
       (child, i) => !samePlace(child, old, now.children[i], now),
     );
   if (shuffled && now.rect.height > 0) return [{ before: old, after: now }];
+  // WHY even beside an edit: longer words cannot push a child out of the flow.
+  const moved =
+    sameSize(old.rect, now.rect) &&
+    old.children.length === now.children.length &&
+    old.children.some((child, i) => {
+      const next = now.children[i];
+      return (
+        !worded.has(next) &&
+        /^(absolute|fixed)$/.test(next.style.split("|")[POSITION]) &&
+        said(child) === said(next) &&
+        sameSize(child.rect, next.rect) &&
+        !samePlace(child, old, next, now)
+      );
+    });
+  if (moved && now.rect.height > 0) {
+    return [{ before: old, after: now, redrawn: true }];
+  }
   return alignLists(
     old.children,
     now.children,
@@ -830,13 +893,25 @@ export function restyledParts(
         now.children[match.after],
         listed,
         reported ? new Set([...worded, now.children[match.after]]) : worded,
+        swapped,
       ),
     );
 }
 
 /** The topmost of those, or null. */
-export const restyledPart = (old, now, listed, worded) =>
-  restyledParts(old, now, listed, worded)[0] ?? null;
+export const restyledPart = (old, now, listed, worded, swapped) =>
+  restyledParts(old, now, listed, worded, swapped)[0] ?? null;
+
+const POSITION = STYLE_PROPERTIES.indexOf("position");
+
+/** True when an element draws one of these files. */
+const holds = (node, files) =>
+  files.some((file) => {
+    const name = file.slice(file.lastIndexOf("/") + 1);
+    return [node.media ?? "", node.style].some((text) =>
+      text.split(/[\s"'(/]+/).some((part) => part.split(/[?#)]/)[0] === name),
+    );
+  });
 
 const said = (node) => `${node.text}\u0001${node.media ?? ""}`;
 
@@ -911,6 +986,9 @@ const margins = (box, rects) => [
   box.y + box.height - Math.max(...rects.map((r) => r.y + r.height)),
 ];
 
+// Margins and gaps that come with an added element.
+const SPACE = 64;
+
 /**
  * True when the listed edits account for a part changing size. WHY the room
  * around them: a new bottom border or a taller minimum grows the part below the
@@ -920,7 +998,19 @@ const margins = (box, rects) => [
 export function explainsResize({ before, after }, edits, edited) {
   const inner = edits.filter((e) => encloses(after.rect, e.is));
   if (inner.length === 0) return false;
-  if (inner.some((e) => e.type !== "text")) return true;
+  if (inner.some((e) => e.type === "moved")) return true;
+  if (inner.some((e) => e.type !== "text")) {
+    const height = (type, e) =>
+      (type === "removed" ? 0 : e.is.height) -
+      (type === "added" ? 0 : e.was.height);
+    const account = inner.reduce((sum, e) => sum + height(e.type, e), 0);
+    const growth = after.rect.height - before.rect.height;
+    // WHY a range: cards added side by side grow a row by one card, not three.
+    return (
+      growth >= Math.min(0, account) - SPACE &&
+      growth <= Math.max(0, account) + SPACE
+    );
+  }
   if (edited.has(after) && before.style !== after.style) return false;
   const [was, is] = [
     margins(
@@ -962,14 +1052,26 @@ export function styleDigest(part) {
 
 /** How many different restyles were located; unlocated ones say nothing. */
 export const styleVariants = (items) =>
-  new Set(items.filter((i) => i.part).map((i) => styleDigest(i.part))).size;
+  new Set(
+    items
+      .map((i) => (i.parts?.length ? i.parts : [i.part]).filter(Boolean))
+      .filter((parts) => parts.length > 0)
+      .map((parts) => parts.map(styleDigest).join("\n")),
+  ).size;
 
 /**
  * Block pairs on one rendered page that look different, whatever the markup.
  * `markup` lists the blocks already reported for their words; in those, only
  * pixels away from the edited elements are compared.
  */
-async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
+async function restyledBlocks(
+  canvas,
+  before,
+  after,
+  markup,
+  onlyMarkup,
+  swapped = [],
+) {
   const [olds, news] = [before, after].map((s) => s.blocks.filter(visible));
   const identity = (b) => b.key;
   const exact = (b) => `${b.key}\u0001${said(b)}`;
@@ -1005,6 +1107,7 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
         block,
         listedNodes(block, known, painted),
         edited,
+        swapped,
       );
       if (parts.length > 0) {
         const ignore = editedRects(old, block, known.changes.filter(edit));
@@ -1055,14 +1158,22 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
     const moved = !pair.known && displaced(olds, pair.old, news, pair.block);
     const worded = listedNodes(pair.block, pair.known, () => true);
     // WHY what is already pictured is skipped: it would be reported twice.
-    const parts = restyledParts(pair.old, pair.block, pair.listed, worded);
+    const parts = restyledParts(
+      pair.old,
+      pair.block,
+      pair.listed,
+      worded,
+      swapped,
+    );
     const row = rows[i] ?? (moved ? 0 : null);
     if (row !== null) {
       differing.push({ ...pair, parts, row });
       return;
     }
     // A shadow or outline paints outside the block just compared.
-    const styled = parts.filter((p) => p.before.style !== p.after.style);
+    const styled = parts.filter(
+      (p) => p.redrawn || p.before.style !== p.after.style,
+    );
     if (styled.length > 0) {
       const { block, old, rects } = pair;
       const edited = new Set();
@@ -1095,6 +1206,10 @@ async function restyledBlocks(canvas, before, after, markup, onlyMarkup) {
     }),
   );
   const seen = await compareBlocks(canvas, before.png, after.png, checks);
+  // Where to point the camera: a shadow or a border can be far from the top.
+  checks.forEach((check, i) => {
+    if (seen[i] !== null) check.part.firstRow = seen[i];
+  });
   const unseen = new Set(
     checks.filter((_, i) => seen[i] === null).map((c) => c.part),
   );
@@ -1297,6 +1412,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
             found.styleChanged
               .get(route)
               .causes.every((c) => /^(markup|hidden content):/.test(c)),
+            found.styleChanged.get(route).causes.filter((c) => c[0] === "/"),
           );
           for (const label of seen.faint) faint.add(`${label} on ${route}`);
           const { restyled } = seen;
@@ -1343,7 +1459,8 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
           }
           // Each side is centred on its own element when both were located.
           const rects = paintedRects(parts);
-          const y = rects[0] ? rects[0].y : found.rect.y + row;
+          const seen = parts[0]?.firstRow;
+          let y = rects[0] ? rects[0].y : found.rect.y + row;
           // A shadow may reach past the block.
           const top = Math.min(found.rect.y, ...areas.map((r) => r.y));
           const bottom = Math.max(
@@ -1351,6 +1468,10 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
             ...areas.map((r) => r.y + r.height),
           );
           const box = { ...found.rect, y: top, height: bottom - top };
+          // WHY held back from the end: a short block is shown whole.
+          if (seen !== undefined) {
+            y = Math.max(top, Math.min(areas[0].y + seen, bottom - 600));
+          }
           const at = { ...found.rect, y, height: 600 };
           const crop = cropRegion(box, [at], Number.MAX_SAFE_INTEGER);
           return {
@@ -1529,7 +1650,9 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
       version: REPORT_VERSION,
       checked: found.checked,
       hidden: found.hidden + trackingOnly.size,
-      styleChecked: stylePages.length,
+      styleChecked: stylePages.filter((route) =>
+        VIEWPORTS.every(({ name }) => !failed.has(`${route} (${name})`)),
+      ).length,
       styleTotal: found.styleChanged.size,
       more: candidates.length - examined,
       unseen: unseen.slice(0, 200).map((name) => name.slice(0, 200)),

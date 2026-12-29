@@ -9,6 +9,7 @@ Every admin-restricted API route (Waitlist/Email List, Analytics, all applicant 
 - `firestore.rules` and `storage.rules` `isAdmin()` now require `email_verified` on the email branch too. Rollout order matters: the verify script below must pass BEFORE merging this change (the API enforces `email_verified` the moment Vercel deploys it) and before deploying the rules files.
 - New `npm run admin:verify-emails` (`scripts/verify-admin-emails.mjs`): two-step service-account script. Without arguments it only lists every account holding an allowlisted email (uid, created, last login, providers); it marks accounts verified only for uids the operator explicitly passes via `CONFIRM_UIDS`, so a squatter account can never be verified by accident.
 - Drift-guard unit tests parse `firestore.rules`, `storage.rules` and the script. They fail the gate if any allowlist copy diverges from `ADMIN_EMAILS` and assert both rules files keep the `email_verified` requirement conjunctive with the allowlist.
+- A signed in admin with an unconfirmed email now sees a notice that sends the confirmation link and refreshes the session, so confirming needs no service account key.
 - `ADMIN_UIDS` remains only as local input to `npm run admin:grant-claims` (documented in `.env.example`). `architecture-map.md` updated to match.
 
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)

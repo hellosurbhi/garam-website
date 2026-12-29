@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { events } from "@/data/events";
-import {
-  getListedShows,
-  getPurchasableUpcoming,
-  getUpcomingDated,
-} from "./eventFilters";
+import { getPurchasableUpcoming, getUpcomingDated } from "./eventFilters";
 
 const today = "2026-12-01";
 const now = new Date(`${today}T12:00:00Z`);
@@ -41,7 +37,7 @@ describe("dated show listing", () => {
   });
 });
 
-describe("getListedShows ordering", () => {
+describe("listed show ordering", () => {
   const show = (city: string, isoDate: string, url: string) => ({
     ...events[0],
     city,
@@ -55,10 +51,17 @@ describe("getListedShows ordering", () => {
   });
   const link = "https://example.com/t";
 
-  it("puts open checkouts before no-link shows regardless of date", () => {
-    const list = getListedShows(
+  it("orders by date whether or not a show can be bought", () => {
+    const soldOut = { ...show("Sold", "2027-03-01", link), soldOut: true };
+    const presale = {
+      ...show("Presale", "2027-02-01", link),
+      onSaleAt: "2099-01-01T00:00:00Z",
+    };
+    const list = getUpcomingDated(
       [
+        soldOut,
         show("Philadelphia", "2027-01-31", link),
+        presale,
         show("Manhattan", "2027-01-29", ""),
         show("Boston", "2027-01-16", link),
       ],
@@ -66,34 +69,10 @@ describe("getListedShows ordering", () => {
     );
     expect(list.map((e) => e.city)).toEqual([
       "Boston",
-      "Philadelphia",
       "Manhattan",
+      "Philadelphia",
+      "Presale",
+      "Sold",
     ]);
-  });
-
-  it("keeps each group in date order", () => {
-    const list = getListedShows(
-      [
-        show("B", "2027-02-10", ""),
-        show("A", "2027-02-01", ""),
-        show("D", "2027-03-10", link),
-        show("C", "2027-03-01", link),
-      ],
-      now,
-    );
-    expect(list.map((e) => e.city)).toEqual(["C", "D", "A", "B"]);
-  });
-
-  it("ranks sold-out and not-yet-on-sale shows with the no-link group", () => {
-    const soldOut = { ...show("Sold", "2027-01-05", link), soldOut: true };
-    const presale = {
-      ...show("Presale", "2027-01-06", link),
-      onSaleAt: "2099-01-01T00:00:00Z",
-    };
-    const list = getListedShows(
-      [soldOut, presale, show("Open", "2027-01-20", link)],
-      now,
-    );
-    expect(list.map((e) => e.city)).toEqual(["Open", "Sold", "Presale"]);
   });
 });

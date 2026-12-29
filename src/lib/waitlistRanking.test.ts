@@ -141,9 +141,10 @@ describe("five-market presentation", () => {
       "chicago",
       "austin",
       "houston",
-      "dallas",
       "san-diego",
+      "seattle",
     ]);
+    // Dallas has a dated show (Apr 11 2027), so it leaves the waitlist.
     expect(cards.every((event) => !event.isoDate && !event.url)).toBe(true);
     expect(
       events.find((event) => event.slug === "chicago-2026-12-04")?.status,

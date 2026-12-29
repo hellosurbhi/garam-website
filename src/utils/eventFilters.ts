@@ -7,6 +7,14 @@ export function isDatedUpcoming(e: EventEntry, clock?: DayClock): boolean {
   return isDisplayable(e) && !!e.isoDate && e.isoDate >= showDay(e, clock);
 }
 
+/**
+ * Every dated show in date order, with or without a ticket link. This is the
+ * list the home and tickets pages display.
+ *
+ * WHY: the owner chose pure date order on 2026-12-29. It replaces the
+ * "buyable shows first" grouping from #450, which pushed dated shows without a
+ * link to the bottom. Do not group by ticket availability again.
+ */
 export function getUpcomingDated(
   events: EventEntry[],
   clock?: DayClock,
@@ -37,24 +45,4 @@ export function getPurchasableUpcoming(
   return getUpcomingDated(events, now).filter((event) =>
     hasPurchasableTickets(event, now),
   );
-}
-
-/**
- * Every dated show for display: open checkouts first, then announced shows
- * without a buyable link, each group in date order.
- *
- * WHY: #440 started listing no-link shows and sorted all of them by date
- * alone, which put "Notify Me" Manhattan Jan 29 between two live shows. This
- * is the one place that owns the rule. Do not re-sort a display list by
- * isoDate inline.
- */
-export function getListedShows(
-  events: EventEntry[],
-  now = new Date(),
-): EventEntry[] {
-  const dated = getUpcomingDated(events, now);
-  return [
-    ...dated.filter((event) => hasPurchasableTickets(event, now)),
-    ...dated.filter((event) => !hasPurchasableTickets(event, now)),
-  ];
 }

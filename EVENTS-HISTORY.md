@@ -4,6 +4,7 @@ Permanent record of every show change: cancellations, date moves, time moves, ro
 
 ## Log
 
+- 2026-12-29: Added Dallas Apr 11 2027 (Dallas Comedy Club, 5 PM to 7 PM Central) and Vancouver Apr 18 2027 (Little Mountain Gallery, 8 PM to 10 PM Pacific) with no ticket link yet.
 - 2026-12-28: Philadelphia moved from Jan 31 to Jan 17 2027, still 6:30 PM to 8 PM at Next In Line Comedy, same Eventbrite listing.
 - 2026-12-25: Los Angeles Dec 27 (Lyric Hyperion Theater) taken off the site: `status: "canceled"`, entry kept. The Los Angeles city page body now asks for waitlist signups instead of pointing at a show.
 

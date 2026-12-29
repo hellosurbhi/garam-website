@@ -1,5 +1,10 @@
 # Changelog
 
+## feat(events): Dallas Apr 11 and Vancouver Apr 18, shows listed in date order (2026-12-29)
+
+- Added Dallas Comedy Club (Sun, Apr 11 2027, 5 PM) and Little Mountain Gallery in Vancouver (Sun, Apr 18 2027, 8 PM). Neither has a ticket link yet, so both show Notify Me.
+- The home and tickets pages list every dated show by date. Shows without a ticket link, sold out or not yet on sale are no longer moved below the others.
+
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
 
 - A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.

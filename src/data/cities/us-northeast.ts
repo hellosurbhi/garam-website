@@ -435,7 +435,7 @@ export const usNortheastCities: Record<string, CityData> = {
       "Providence is a college town that doesn't always get treated like one. Brown and URI anchor a student population that includes a meaningful South Asian contingent, and the young professionals who stick around after graduation quietly build lives here without a lot of social infrastructure to support them. Cranston and Warwick add suburban families to the mix, but the singles scene is basically Boston's shadow.",
       "The show format from New York works especially well in smaller markets: real contestants go on live dates on stage while the audience watches and reacts. Afterward, everyone mingles. In a place like Providence where the dating pool feels exhausted, this format brings people from across the region into one room. New faces, new energy.",
       "The truth about Providence is that the South Asian community is small enough that everyone knows everyone, which makes dating feel impossible. You need fresh energy in the room. A show like this pulls people from the broader region, which means you're not just recycling the same group chat.",
-      "We're considering Providence for a future date. If the waitlist shows enough demand, we'll make it happen. Sign up below to be first in line for tickets, or apply to be a contestant. Rhode Island is small. The show doesn't have to be.",
+      "We're considering Providence for a future date. If the waitlist shows enough demand, we'll make it happen. Sign up to be first in line for tickets, or apply to be a contestant. Rhode Island is small. The show doesn't have to be.",
     ],
     ctas: [
       { label: "Join the Providence Waitlist", href: "#waitlist" },
@@ -601,7 +601,7 @@ export const usNortheastCities: Record<string, CityData> = {
       "Penn State has one of the largest Indian student populations of any university in the country, and State College is essentially an island built around it. If you're desi and you're here, your social world is the university. Your dating world is also the university. And the apps cycle through the same people in about two weeks.",
       "The show format from New York works perfectly in college towns: real contestants go on dates in front of a live audience, the room reacts, and afterward everyone mingles. In State College, where the dating pool is intense but small, this adds new energy to a market that desperately needs it.",
       "State College doesn't get a lot of cultural events targeted at the South Asian community beyond what the student organizations put together. ISA does its thing, but there's a gap between Nittany Lion football weekends and actual social events where single people can meet. That's the gap we fill.",
-      "The isolation of State College is actually an advantage for a show like this. There's nowhere else to go. When we announce a date, the room fills itself. Get on the waitlist below, or apply to be a contestant. Happy Valley is about to get a lot more interesting on a Saturday night.",
+      "The isolation of State College is actually an advantage for a show like this. There's nowhere else to go. When we announce a date, the room fills itself. Get on the waitlist, or apply to be a contestant. Happy Valley is about to get a lot more interesting on a Saturday night.",
     ],
     ctas: [
       { label: "Join the State College Waitlist", href: "#waitlist" },
@@ -1015,7 +1015,7 @@ export const usNortheastCities: Record<string, CityData> = {
       "Albany doesn't get the attention that NYC does, but the Capital Region has a South Asian community that's been growing quietly for years. RPI in Troy and UAlbany together bring in a steady stream of Indian grad students. State government employs its share of South Asian professionals. The tech sector along the I-87 corridor, from Clifton Park down to Latham, adds engineers and researchers to the mix.",
       "The format from New York: real contestants go on live dates on stage while the audience watches and reacts. Afterward, everyone mingles. It's designed for exactly the kind of mid-sized market Albany is: big enough to fill a room, spread out enough that people need a reason to converge.",
       "The problem in Albany is the same problem every mid-sized city has. The desi community is big enough to exist but too spread out to naturally create a singles scene. Saratoga Springs in one direction, Schenectady in another, Troy across the river. Everyone knows a few other South Asian singles but nobody knows where to find the rest of them.",
-      "We're looking at the Capital Region for a future show. If the waitlist numbers prove the demand, we'll bring it. Sign up below for first access to tickets, or apply to be a contestant. Albany, Troy, Clifton Park, it doesn't matter where you're coming from. Just come.",
+      "We're looking at the Capital Region for a future show. If the waitlist numbers prove the demand, we'll bring it. Sign up for first access to tickets, or apply to be a contestant. Albany, Troy, Clifton Park, it doesn't matter where you're coming from. Just come.",
     ],
     ctas: [
       { label: "Join the Albany Waitlist", href: "#waitlist" },

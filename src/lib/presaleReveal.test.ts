@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { revealPresales } from "./presaleReveal";
 
 const expired =
@@ -12,6 +12,17 @@ function expectTicketsVisible(): void {
 afterEach(() => document.body.replaceChildren());
 
 describe("presale checkout reveal", () => {
+  it("reveals an open page when the on sale time arrives", () => {
+    vi.useFakeTimers();
+    const opens = new Date(Date.now() + 1000).toISOString();
+    document.body.innerHTML = expired.replace("2000-01-01T00:00:00Z", opens);
+    revealPresales(document);
+    expect(document.querySelector<HTMLElement>("a")?.hidden).toBe(true);
+    vi.advanceTimersByTime(1000);
+    expectTicketsVisible();
+    vi.useRealTimers();
+  });
+
   it("reveals expired cards in the initial document", () => {
     document.body.innerHTML = expired;
     revealPresales(document);

@@ -228,7 +228,7 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to San Diego?",
-        a: "No date is confirmed yet. We are actively planning our first San Diego show and the waitlist helps us determine timing. Join below and you will be first to know.",
+        a: "No date is confirmed yet. We are actively planning our first San Diego show and the waitlist helps us determine timing. Join and you will be first to know.",
       },
       {
         q: "How do I get on the San Diego waitlist?",
@@ -373,7 +373,7 @@ export const activeCities: Record<string, CityData> = {
     bodyParagraphs: [
       "The Bay Area has more South Asian professionals per square mile than almost anywhere outside of South Asia. The dating scene looks exactly like you would expect: everyone is on the apps, everyone is also always working, and the one IRL event you attended was a networking mixer that should have been an email.",
       "Garam Masala Dating is now running shows in San Francisco. Real singles volunteer for live dates on stage while a packed room watches it unfold. Before and after, the whole crowd mingles. It is part comedy, part dating show, part social event. The format that sells out in New York every few weeks.",
-      "Shows are at The Faight Collective on Haight Street in San Francisco. Grab tickets for the next one below. If you want to be on stage instead of in the audience, apply to be a contestant.",
+      "Shows are at The Faight Collective on Haight Street in San Francisco. Grab tickets for the next one. If you want to be on stage instead of in the audience, apply to be a contestant.",
     ],
     ctas: [
       {
@@ -538,7 +538,7 @@ export const activeCities: Record<string, CityData> = {
     bodyParagraphs: [
       "Philadelphia has four major universities, a massive medical community, and a South Asian population that stretches from Center City out to King of Prussia, Exton, and across the bridge into Cherry Hill. Penn, Drexel, Temple, Villanova. The talent pool is deep. The dating scene for desi singles? Not so much.",
       "Garam Masala Dating is now running shows in Philadelphia. Real contestants go on live dates on stage while a packed room watches, reacts, and picks favorites. Before and after, the entire crowd mingles. The format that sells out in New York every few weeks, now in your city.",
-      "Shows are at Next In Line Comedy, 1025 Hamilton Street in Philadelphia. Grab tickets for the next one below. The King of Prussia and Main Line suburbs, Cherry Hill, University City, Center City: everyone is welcome and the room is exactly what you think it is.",
+      "Shows are at Next In Line Comedy, 1025 Hamilton Street in Philadelphia. Grab tickets for the next one. The King of Prussia and Main Line suburbs, Cherry Hill, University City, Center City: everyone is welcome and the room is exactly what you think it is.",
       "If you want to be on stage instead of in the audience, apply to be a contestant. You already know how to rep your city.",
     ],
     ctas: [
@@ -606,7 +606,7 @@ export const activeCities: Record<string, CityData> = {
         heading: "What the Hamilton Street show is like",
         paragraphs: [
           "Next In Line Comedy gives the show a proper standup room: low ceiling, close seats, zero places for a blind date to hide. Two Philly singles meet on stage for the first time, the hosts run the date, the crowd reacts like it has money on the outcome and the mixer after collapses the distance between University City, Fishtown and the suburbs into one bar.",
-          "Grab tickets below before the next one sells through, or apply to be a contestant and show the city what confident looks like north of Washington Avenue.",
+          "Grab tickets before the next one sells through, or apply to be a contestant and show the city what confident looks like north of Washington Avenue.",
         ],
       },
     ],

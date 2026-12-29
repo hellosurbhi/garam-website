@@ -282,7 +282,7 @@ export const EVENTS = {
   waitlistDatedTagline: "Tickets coming soon",
   waitlistUndatedTagline: "Dates to be announced",
   stickyCta: "Get Tickets",
-  doorsLabel: "Doors",
+  showLabel: "Show",
   getTicketsCta: "Get tickets",
 } as const;
 

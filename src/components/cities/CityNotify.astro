@@ -12,6 +12,7 @@ interface Props {
   citySlug: string;
   /** Time, venue and address of a booked show. */
   details?: string[];
+  opened?: { at: string; heading: string; body: string };
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   city,
   citySlug,
   details = [],
+  opened,
 } = Astro.props;
 ---
 
@@ -31,6 +33,9 @@ const {
   data-source={source}
   data-city={city}
   data-city-slug={citySlug}
+  data-opens-at={opened?.at}
+  data-opened-heading={opened?.heading}
+  data-opened-body={opened?.body}
   data-ph-view={`email_${source}`}
 >
   <h2 class="city-notify__title">{heading}</h2>

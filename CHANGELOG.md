@@ -9,6 +9,10 @@
 - Signup buttons stay off until the email or number is valid.
 - Presale, sold out and can't make it signups are now counted apart.
 - A sold out show with a later booked date names that date.
+- A page left open over the on sale time now shows the ticket button by itself.
+- Ticket cards say "Show" next to the time, which was wrongly labeled "Doors".
+- Dates stay in calendar order, signups report their city again and screen
+  readers get the city headline on phones.
 
 ## fix(review): sold-early button, article boxes and saved location (2026-12-29)
 

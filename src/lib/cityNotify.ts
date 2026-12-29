@@ -26,6 +26,17 @@ export function wireCityNotify(root: HTMLElement): void {
   let email = "";
   let saved: LeadCaptureResult | null = null;
 
+  const { opensAt, openedHeading, openedBody } = root.dataset;
+  const showOpened = () => {
+    root.querySelector(".city-notify__title")!.textContent = openedHeading!;
+    root.querySelector(".city-notify__desc")!.textContent = openedBody!;
+  };
+  if (opensAt) {
+    const wait = Date.parse(opensAt) - Date.now();
+    if (wait <= 0) showOpened();
+    else if (wait < 2 ** 31) setTimeout(showOpened, wait);
+  }
+
   const steps = root.querySelector<HTMLElement>(".city-notify__steps");
   const showStep = (name: "email" | "phone" | "done") => {
     root.querySelectorAll<HTMLElement>("[data-step]").forEach((step) => {

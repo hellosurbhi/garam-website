@@ -1005,7 +1005,7 @@ test.describe("Cities", () => {
         // Structure
         await expect(page.locator("main.city-page")).toBeVisible();
 
-        // WHY: [slug].astro hides .city-h1 with display:none at <=1024px on
+        // WHY: [slug].astro hides .city-h1 from view at <=1024px on
         // purpose (the eyebrow carries the heading on phones and tablets), so
         // toBeVisible failed on every non-desktop viewport. Assert the h1 is in
         // the DOM with text so the SEO heading is still guarded everywhere.

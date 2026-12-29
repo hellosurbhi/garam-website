@@ -29,8 +29,9 @@ export async function submitEmailSignup({
     ...(city ? { city, cityInputSource } : {}),
     ...attribution,
   });
-  identifyLead(email, attribution);
-  trackLeadEvent("lead_email_submitted", attribution);
-  trackLeadEvent("email_signup", attribution);
+  const counted = city ? { ...attribution, city } : attribution;
+  identifyLead(email, counted);
+  trackLeadEvent("lead_email_submitted", counted);
+  trackLeadEvent("email_signup", counted);
   return { captured, attribution };
 }

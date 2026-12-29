@@ -183,17 +183,18 @@ const boxProps = {
             )}
           </h2>
           <div class="city-ticket-hero__embeds">
-            {ticketed.map((event) => (
-              <CityEventTicketEmbed event={event} citySlug={city.slug} />
-            ))}
-            {unlinked.map((event) => (
-              <div class="city-also">
-                {announcedDetails(event).map((line) => (
-                  <p class="city-also__line">{line}</p>
-                ))}
-                <p class="city-also__line">{CITY_PAGE.notOnSale}</p>
-              </div>
-            ))}
+            {confirmed.map((event) =>
+              ticketed.includes(event) ? (
+                <CityEventTicketEmbed event={event} citySlug={city.slug} />
+              ) : (
+                <div class="city-also">
+                  {announcedDetails(event).map((line) => (
+                    <p class="city-also__line">{line}</p>
+                  ))}
+                  <p class="city-also__line">{CITY_PAGE.notOnSale}</p>
+                </div>
+              ),
+            )}
           </div>
         </section>
       )}
@@ -513,7 +514,17 @@ const boxProps = {
   }
 
   @media (max-width: 1024px) {
-    .city-h1,
+    /* WHY: hidden to the eye only. display:none also took the page headline
+       away from screen readers. */
+    .city-h1 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     .city-ticket-hero__title {
       display: none;
     }

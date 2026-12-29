@@ -76,7 +76,7 @@ const taglineMap = buildTaglineMap(events);
       <a
         href={goHref}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="nofollow noopener noreferrer"
         class={`${styles["show-card"]} show-card show-card--live`}
         data-go-ticket
         data-presale-live
@@ -103,7 +103,7 @@ const taglineMap = buildTaglineMap(events);
     <a
       href={isSoldOut ? buildTicketUrl(event) : goHref}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="nofollow noopener noreferrer"
       class={`${styles["show-card"]} show-card show-card--live`}
       data-go-ticket={isSoldOut ? undefined : true}
       data-no-utm-forward={utmOptOut(event)}

@@ -123,6 +123,7 @@ const sharedTrackingAttrs = {
     </button>
     <a
       href={goHref}
+      rel="nofollow"
       class="event-cta__button event-cta__button--primary"
       data-go-ticket
       data-presale-live
@@ -161,6 +162,7 @@ const sharedTrackingAttrs = {
 {!isCanceled && !isPast && !isSoldOut && !isPresale && isLive && (
   <a
     href={goHref}
+    rel="nofollow"
     class="event-cta__button event-cta__button--primary"
     data-go-ticket
     data-event-slug={event.slug}

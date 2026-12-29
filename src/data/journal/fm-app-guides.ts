@@ -21,7 +21,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
     faqs: [
       {
         q: "Why can’t I send likes on my new Hinge account in India?",
-        a: "You may be on the waitlist. Hinge says some new members in India join through a phased waitlist after creating a profile. While waiting you can add photos, answer prompts and verify your profile, but you cannot like or match yet. Hinge has not published how long the wait lasts.",
+        a: "You may be on the waitlist. Hinge says some new members in India join through a phased waitlist after creating a profile. While waiting you can add photos, answer prompts and verify your profile, but you cannot like or match yet. Hinge says the wait can run from a few hours to a few months or more, depending on things such as the balance of your local community.",
       },
       {
         q: "Can I use Hinge in India without my relatives finding my profile?",
@@ -40,7 +40,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "What Hinge changed for India" },
       {
         type: "p",
-        text: "On 28 September 2026, Hinge announced an updated experience for singles in India. Some new members now join through a phased waitlist. While you wait, you can finish your photos and prompts and verify your profile, but you cannot like or match. Hinge has not said how long the wait is or how people are let in, so ignore anyone online who claims to know a shortcut.",
+        text: "On 28 September 2026, Hinge announced an updated experience for singles in India. Some new members now join through a phased waitlist. While you wait, you can finish your photos and prompts and verify your profile, but you cannot like or match. Hinge says the wait can run from a few hours to a few months or more, and that your location and the effect of your profile on the balance of the local community play a part. A finished, verified profile is worth having, but ignore anyone online who claims to know a shortcut.",
       },
       {
         type: "p",
@@ -74,7 +74,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The second is endless texting. Move from the app to a short call, then to a public meeting, once the conversation has some shape. A verified badge or Face Check tells you a person is real. It does not tell you they are single, honest or safe. If anyone asks for money or pushes an investment, stop replying. In India, call 1930 and also complete the complaint at cybercrime.gov.in. Our guide to <a href='/journal/indian-dating-app-scams'>dating and matrimony app scams</a> shows the common patterns.",
+        text: "The second is endless texting. Move from the app to a short call, then to a public meeting, once the conversation has some shape. A verified badge or Face Check tells you a person is real. It does not tell you they are single, honest or safe. If anyone asks for money or pushes an investment, stop replying. In India, if money has gone, call 1930 at once and file a complaint at cybercrime.gov.in. If someone has only tried, you can report their number or profile through Report Suspect on the same site. Our guide to <a href='/journal/indian-dating-app-scams'>dating and matrimony app scams</a> shows the common patterns.",
       },
       { type: "h2", text: "When Hinge is the wrong tool" },
       {
@@ -182,7 +182,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
     excerpt:
       "Muzz is free to use for the basics. You can download it, make a profile, browse, like, match and send messages without paying.",
     keyTakeaway:
-      "Muzz is free to download, browse, match and chat. Muzz Gold is an optional paid membership that adds things like extra filters, undo, boosts and invisible mode. The app also offers ways to hide or blur photos, a chaperone option that sends chat transcripts to a wali and tools to block phone contacts from seeing you.",
+      "Muzz is free to download, browse, match and chat. Muzz Gold is an optional paid membership that adds things like extra filters, undo, boosts and invisible mode. Members can hide their profile, women can also blur their photos and there is a chaperone option that sends chat transcripts to a wali. You can block phone contacts by number so they cannot see you.",
     relatedSlugs: ["salams-app-review", "muzz-alternative-south-asian-love"],
     ctaConfig: { intent: "advice", cityLinks: ["manhattan", "jersey-city"] },
     faqs: [
@@ -220,12 +220,12 @@ export const fmAppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The filters are the feature most people buy for. If religiosity or future plans are non negotiable for you, they can save time. If your area is small, filtering harder will mostly show you an empty screen.",
+        text: "If religiosity or future plans are non negotiable for you, the advanced filters can save time. If your area is small, filtering harder will mostly show you an empty screen.",
       },
       { type: "h2", text: "Photos and privacy" },
       {
         type: "p",
-        text: "Muzz lets members hide photos until they choose to reveal them, and you can reveal them to one match and hide them again later. Its help pages also describe a visibility setting for women, with options to show photos to everyone, only to people they have liked or blurred for all. You can upload your phone contacts so those people cannot see your profile.",
+        text: "Muzz lets any member hide their profile from other users. Photo blurring is only for women, whose settings can show photos to everyone, only to people they have liked or blurred for all. You can upload your phone contacts to block them, and Muzz matches them by phone number.",
       },
       {
         type: "p",
@@ -319,7 +319,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "General apps and faith based apps" },
       {
         type: "p",
-        text: "Hinge, Bumble and Tinder have large mixed audiences, which helps if you live outside the big Asian centres or are open to dating anyone. Muslim singles often start with Muzz, where matching and chatting are free and there are options to blur photos or add a chaperone. Sikh and Hindu singles who care about community may want a matrimony site alongside a general app.",
+        text: "Hinge, Bumble and Tinder have large mixed audiences, which helps if you live outside the big Asian centres or are open to dating anyone. Muslim singles often start with Muzz, where matching and chatting are free and there is a chaperone option and women can blur their photos. Sikh and Hindu singles who care about community may want a matrimony site alongside a general app.",
       },
       { type: "h2", text: "A simple way to choose" },
       {
@@ -539,7 +539,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Protect yourself while you are tender" },
       {
         type: "p",
-        text: "Scammers look for people who are lonely and ready to trust. Never send money, never discuss your settlement and stop replying if an investment tip appears. In India, call 1930 and complete the complaint at cybercrime.gov.in. Our <a href='/journal/indian-dating-app-scams'>scam guide</a> has the patterns.",
+        text: "Scammers look for people who are lonely and ready to trust. Never send money, never discuss your settlement and stop replying if an investment tip appears. In India, if money has gone, call 1930 at once and file a complaint at cybercrime.gov.in. If someone has only tried, you can report their number or profile through Report Suspect on the same site. Our <a href='/journal/indian-dating-app-scams'>scam guide</a> has the patterns.",
       },
       {
         type: "p",
@@ -632,7 +632,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Safety matters more when you have more to lose" },
       {
         type: "p",
-        text: "People with savings and a home are attractive targets. Be careful with anyone who declares love quickly, always has a reason not to meet or brings up crypto, gold or a sure thing. Stop replying at the first request for money. In India, call 1930 and complete the complaint at cybercrime.gov.in. Elsewhere, call your bank first and report it to the police or national fraud service. More signs are in our <a href='/journal/indian-dating-app-scams'>scam guide</a>.",
+        text: "People with savings and a home are attractive targets. Be careful with anyone who declares love quickly, always has a reason not to meet or brings up crypto, gold or a sure thing. Stop replying at the first request for money. In India, if money has gone, call 1930 at once and file a complaint at cybercrime.gov.in. If someone has only tried, you can report their number or profile through Report Suspect on the same site. Elsewhere, call your bank first and report it to the police or national fraud service. More signs are in our <a href='/journal/indian-dating-app-scams'>scam guide</a>.",
       },
       { type: "h2", text: "Beyond the screen" },
       {
@@ -645,14 +645,14 @@ export const fmAppGuidesPosts: JournalPost[] = [
     slug: "hide-dating-profile-from-family",
     title: "How to Stop Family and Coworkers Seeing Your Dating Profile",
     metaDescription:
-      "Block contacts, hide or pause your profile and blur photos on Hinge, Tinder, Bumble, Muzz, Dil Mil and matrimony sites, with the limits of each.",
+      "Block contacts, hide or pause your profile and see who can blur photos on Hinge, Tinder, Bumble, Muzz, Dil Mil and matrimony sites, with the limits of each.",
     datePublished: "2027-03-13",
     dateModified: "2027-03-13",
     author: "Surbhi",
     excerpt:
       "You can cut the risk a long way down. You cannot take it to zero.",
     keyTakeaway:
-      "Use contact blocking where the app offers it (Hinge, Tinder and Muzz do), enter numbers and emails for the people who matter, keep identifying details out of your photos and consider a paid incognito mode. Pausing hides you from new people only. No setting guarantees privacy, because blocks miss unknown numbers and anyone can describe what they saw.",
+      "Use contact blocking where the app offers it (Hinge, Tinder and Muzz do), enter the phone numbers of the people who matter (and emails where the app accepts them), keep identifying details out of your photos and consider a paid incognito mode. Pausing does not always hide you from people you have already liked. No setting guarantees privacy, because blocks miss unknown numbers and anyone can describe what they saw.",
     relatedSlugs: [
       "secret-relationship-indian-parents",
       "social-media-privacy-desi-couples",
@@ -684,7 +684,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Block the people you know" },
       {
         type: "p",
-        text: "Hinge has a Block List under account settings: sync contacts and pick names, or type in a number or email. Tinder has Block Contacts in its settings. Muzz offers to block your phone contacts under its privacy settings. In each case, add work emails and second numbers if you already have them, because a block misses anyone who signed up with details you did not enter.",
+        text: "Hinge has a Block List under account settings: sync contacts and pick names, or type in a number or email. Tinder has Block Contacts in its settings. Muzz offers to block your phone contacts under its privacy settings and matches them by phone number. Add every number you have, plus work emails where the app accepts them, because a block misses anyone who signed up with details you did not enter.",
       },
       {
         type: "p",
@@ -693,7 +693,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Hide, pause or go incognito" },
       {
         type: "p",
-        text: "Hinge lets you pause from settings, and Bumble has Snooze. Tinder lets you turn off discovery. Dil Mil has a Profile Discovery switch in settings, and Muzz lets you deactivate temporarily. These stop new people from finding you while keeping existing chats, so they are good for a family visit or wedding season. They also stop you meeting anyone new.",
+        text: "Hinge lets you pause from settings. It stops you being shown to new people and you can still chat with matches, but anyone you liked before pausing still gets that like and can match with you. Tinder lets you turn off discovery, though people you already liked may still see you. Bumble has Snooze, Dil Mil has a Profile Discovery switch in settings and Muzz lets you take a temporary break. Check what each one hides before you rely on it, and remember that a paused profile will not bring you new people to meet.",
       },
       {
         type: "p",
@@ -702,7 +702,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Matrimony sites" },
       {
         type: "p",
-        text: "Shaadi.com has photo privacy settings, separately for your main photo and album, and a temporary option to hide the whole profile from members. It does not offer hiding from selected people. Jeevansathi has privacy levels for your profile and controls for photos and contact details. Check what a logged out visitor can see.",
+        text: "Shaadi.com has photo privacy settings, separately for your main photo and album, and a temporary option to hide the whole profile from members. You can also block a particular member, which stops them viewing your profile or contacting you, but only once you have found their account. Jeevansathi has privacy levels for your profile and controls for photos and contact details. Check what a logged out visitor can see.",
       },
       { type: "h2", text: "Set it up in this order" },
       {
@@ -761,7 +761,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       },
       {
         q: "Can I share my date plans from inside the app?",
-        a: "Tinder has a Share My Date feature that sends a link with the match, place and time to people you choose. Whatever app you use, a message to a friend with a screenshot of the profile does the same job.",
+        a: "Tinder has a Share My Date feature that sends a link with the match, place and time to people you choose. On any app, you can send a friend your match’s name, age and a description, with a profile screenshot if the app allows one. Some apps block profile screenshots in some places.",
       },
       {
         q: "Is it safe to say which community or neighbourhood I am from?",
@@ -785,7 +785,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Money requests and investment tips end the conversation. Stop replying, report the profile and keep screenshots. In India, call 1930 and complete the complaint at cybercrime.gov.in. The <a href='/journal/indian-dating-app-scams'>scam guide</a> shows how these stories usually unfold.",
+        text: "Money requests and investment tips end the conversation. Stop replying, keep whatever evidence you can and report the profile before you unmatch. In India, if money has gone, call 1930 at once and file a complaint at cybercrime.gov.in. If someone has only tried, you can report their number or profile through Report Suspect on the same site. The <a href='/journal/indian-dating-app-scams'>scam guide</a> shows how these stories usually unfold.",
       },
       { type: "h2", text: "The first meeting" },
       {
@@ -802,7 +802,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This threat works because of shame, so take the shame off yourself first. Do not pay and do not send anything more. Save messages and usernames, report the account and go to the police or your national cybercrime service. StopNCII.org is a free tool for adults that creates a digital fingerprint of an intimate image on your own device, so participating platforms can spot and act on copies. It does not cover every site.",
+        text: "This threat works because of shame, so take the shame off yourself first. Do not pay and do not send anything more. Save messages and usernames, report the account and go to the police or your national cybercrime service. StopNCII.org is a free tool for adults that creates a digital fingerprint of an intimate image on your own device, so participating platforms can spot and act on copies. It is for images taken when you were 18 or older. If you were under 18 in the image, use Take It Down at takeitdown.ncmec.org, even if you are an adult now. Neither covers every site.",
       },
       {
         type: "p",
@@ -829,7 +829,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "After the date" },
       {
         type: "p",
-        text: "Check in with your contact. If something felt wrong, unmatch and report it, even if you cannot name exactly why. If it went well, keep the same habits for a while. Someone worth seeing again will not mind that you still prefer to meet in town for date two or three. When apps feel like too much, meeting people in a room with others around is another route. Start with <a href='/journal/indian-singles-events-near-me'>how to judge a singles event</a>.",
+        text: "Check in with your contact. If something felt wrong, note their profile details, save what you can and report them before you unmatch, even if you cannot name exactly why. Unmatching can remove the conversation. If it went well, keep the same habits for a while. Someone worth seeing again will not mind that you still prefer to meet in town for date two or three. When apps feel like too much, meeting people in a room with others around is another route. Start with <a href='/journal/indian-singles-events-near-me'>how to judge a singles event</a>.",
       },
     ],
   },
@@ -906,7 +906,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "Put a ceiling on it" },
       {
         type: "p",
-        text: "Decide before you buy how long you are prepared to pay without a result, and write the end date in your calendar. When it arrives, judge the plan by what happened: replies from people you liked, calls, dates and whether you felt better or worse using it. A discount offered as you cancel changes the price. It does not change that record.",
+        text: "Decide before you buy how long you are prepared to pay without a result, and put a review date in your calendar a few days before the plan renews. When it arrives, judge the plan by what happened: replies from people you liked, calls, dates and whether you felt better or worse using it. A discount offered as you cancel changes the price. It does not change that record.",
       },
       {
         type: "p",

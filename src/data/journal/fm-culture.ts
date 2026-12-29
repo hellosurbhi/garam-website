@@ -58,7 +58,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In cities, dating apps and matrimony platforms sit side by side, and people often use both for different purposes. College, coaching classes and the workplace are also common places to meet, though workplaces carry their own risks. Apps offer privacy that family introductions cannot, but they also bring fake profiles and money requests. Never send money to someone you have not met, and if you suspect fraud in India, stop replying, call 1930 and file a complaint at cybercrime.gov.in. Our guide to <a href='/journal/indian-dating-app-scams'>dating and matrimony scams</a> goes deeper.",
+        text: "In cities, dating apps and matrimony platforms sit side by side, and people often use both for different purposes. College, coaching classes and the workplace are also common places to meet, though workplaces carry their own risks. Apps offer privacy that family introductions cannot, but they also bring fake profiles and money requests. Never send money to someone you have not met, and if you suspect fraud, stop replying. In India, if money has gone, call 1930 at once and file a complaint at cybercrime.gov.in. If someone has only tried, you can report their number or profile through Report Suspect on the same site. Our guide to <a href='/journal/indian-dating-app-scams'>dating and matrimony scams</a> goes deeper.",
       },
       {
         type: "h2",
@@ -359,7 +359,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Quran asks believing men and women to lower their gaze and guard their modesty (24:30 and 24:31) and warns against going near sex outside marriage (17:32). Scholars also discuss khalwa, being alone in private with someone who is not a close relative or spouse, which many treat as something to avoid. These ideas shape why dating as practiced in much of popular culture is often rejected.",
+        text: "The Quran asks believing men and women to lower their gaze and guard their modesty (24:30 and 24:31) and warns against going near sex outside marriage (17:32). Scholars also discuss khalwa, a man and a woman being alone in private when they are neither married nor mahram (relatives who can never marry, so cousins do not count), which many treat as something to avoid. These ideas shape why dating as practiced in much of popular culture is often rejected.",
       },
       {
         type: "p",
@@ -522,7 +522,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you feel unsafe at home or fear a forced marriage, get support before raising any of this. In the US call 1 800 799 7233. In the UK the Forced Marriage Unit is on 020 7008 0151.",
+        text: "If you feel unsafe at home or fear a forced marriage, get support before raising any of this. In the US call the National Domestic Violence Hotline on 1 800 799 7233. In the UK the Forced Marriage Unit is on 020 7008 0151.",
       },
       {
         type: "p",
@@ -581,7 +581,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "It depends on where you marry. In the US or UK a civil marriage is usually the legal step, with religious ceremonies beside it. In India, the Hindu Marriage Act covers marriages between Hindus, and the Madras High Court has held a Hindu rite marriage between a Christian and a Hindu invalid. Couples often use the Special Marriage Act, which lets two people of any religion marry without converting. It involves a notice period, so start early. Christian marriage law in India may also apply depending on the ceremony, so speak to a family lawyer before relying on any single route.",
+        text: "It depends on where you marry. In New York, and in England and Wales, a religious ceremony can itself be the legal marriage if the officiant and paperwork meet the local rules, and in England and Wales the building matters too. Otherwise a civil ceremony does that job. A Catholic wedding cannot be followed or preceded by a second religious ceremony in which you give or renew consent, though a blessing may be possible. In India, the Hindu Marriage Act covers marriages between Hindus, and the Madras High Court has held a Hindu rite marriage between a Christian and a Hindu invalid. Couples often use the Special Marriage Act, which lets two people of any religion marry without converting. It involves a notice period, so start early. Christian marriage law in India may also apply depending on the ceremony, so speak to a family lawyer before relying on any single route.",
       },
       {
         type: "h2",
@@ -613,7 +613,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Next agree the must haves with each family, then the venue, then the guest list. If two ceremonies are planned, decide which one is the legal marriage and make sure the registration is actually done. A beautiful ceremony is not always a registered one, and couples who move abroad later will need the certificate for visas and paperwork.",
+        text: "Next agree the must haves with each family, then the venue, then the guest list. If two ceremonies are planned, confirm with both officiants that this is allowed, decide which one is the legal marriage and make sure the registration is actually done. A beautiful ceremony is not always a registered one, and couples who move abroad later will need the certificate for visas and paperwork.",
       },
       {
         type: "p",
@@ -625,7 +625,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If anyone might respond with violence, confinement or a forced marriage, plan your safety first. In the US call 1 800 799 7233, and in the UK the Forced Marriage Unit on 020 7008 0151. In India emergencies go to 112.",
+        text: "If anyone might respond with violence, confinement or a forced marriage, plan your safety first. In the US call the National Domestic Violence Hotline on 1 800 799 7233, and in the UK the Forced Marriage Unit on 020 7008 0151. In India emergencies go to 112.",
       },
       {
         type: "p",
@@ -637,7 +637,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Pause if one of you is expected to convert but has not agreed. The same goes for a family that keeps making decisions the couple has not approved, or a partner who tells their parents one thing and you another. Those are not wedding details. They are the marriage. A counselor experienced with interfaith couples can help before the invitations go out.",
+        text: "Pause if one of you is expected to convert but has not agreed. The same goes for a family that keeps making decisions the couple has not approved, or a partner who tells their parents one thing and you another. Each of these will shape your marriage long after the wedding. A counselor experienced with interfaith couples can help before the invitations go out.",
       },
     ],
     faqs: [
@@ -647,7 +647,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         q: "Can we have both ceremonies on the same day?",
-        a: "Often yes, though some clergy and priests have rules about timing or about combining rites. Check with both officiants before booking a venue.",
+        a: "Sometimes. The Catholic Church does not allow a second religious ceremony in which you give or renew consent, and other clergy have their own rules about timing or combining rites. Check with both officiants before booking a venue.",
       },
       {
         q: "Do we need premarital counseling?",
@@ -720,7 +720,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If there is any risk of violence or forced marriage, safety comes first. In the US call 1 800 799 7233 and in the UK the Forced Marriage Unit on 020 7008 0151 before you push back.",
+        text: "If there is any risk of violence or forced marriage, safety comes first. In the US call the National Domestic Violence Hotline on 1 800 799 7233 and in the UK the Forced Marriage Unit on 020 7008 0151 before you push back.",
       },
       {
         type: "p",
@@ -835,7 +835,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you fear violence, being locked in or a forced marriage, do not announce anything yet. In the US call 1 800 799 7233, in the UK the Forced Marriage Unit on 020 7008 0151 and in India 112. Speak to a support group or a lawyer first.",
+        text: "If you fear violence, being locked in or a forced marriage, do not announce anything yet. In the US call the National Domestic Violence Hotline on 1 800 799 7233, in the UK the Forced Marriage Unit on 020 7008 0151 and in India 112. Speak to a support group or a lawyer first.",
       },
       {
         type: "p",
@@ -1041,7 +1041,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Keep your passport, money and drink in sight. Do not send money to anyone, including for emergencies, and do not share your OTPs or document photos. If you suspect fraud, stop replying, call 1930 and complete the complaint at cybercrime.gov.in. Emergencies go to 112. Our guide to <a href='/journal/indian-dating-app-scams'>app scams</a> lists the usual warning signs.",
+        text: "Keep your passport, money and drink in sight. Do not send money to anyone, including for emergencies, and do not share your OTPs or document photos. If you suspect fraud, stop replying. If money has gone, call 1930 at once and file a complaint at cybercrime.gov.in. If someone has only tried, you can report their number or profile through Report Suspect on the same site. Emergencies go to 112. Our guide to <a href='/journal/indian-dating-app-scams'>app scams</a> lists the usual warning signs.",
       },
       {
         type: "h2",
@@ -1069,7 +1069,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Relatives may treat a coffee as an engagement. If you have no plans to marry, say so early and calmly. If you feel pressured toward a marriage you do not want, keep your passport with you, book your own return and contact your embassy if you hold a foreign passport. In an emergency call 112. UK nationals can call the Forced Marriage Unit on 020 7008 0151, and in the US you can call 1 800 799 7233 before you travel.",
+        text: "Relatives may treat a coffee as an engagement. If you have no plans to marry, say so early and calmly. If you feel pressured toward a marriage you do not want, keep your passport with you, book your own return and contact your embassy if you hold a foreign passport. In an emergency call 112. UK nationals can call the Forced Marriage Unit on +44 20 7008 0151 from overseas (+44 20 7008 5000 outside office hours), and in the US you can call the National Domestic Violence Hotline on 1 800 799 7233 before you travel.",
       },
       {
         type: "h2",
@@ -1172,7 +1172,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "On screen, hostility is often just attention in disguise. A good version lets both people learn something and apologize. A bad one asks you to believe that cruelty is flirting. If someone insults you, ignores a no or keeps score, that is not a meet cute. It is information. Our look at <a href='/journal/bollywood-toxic-heroes-red-flags'>Bollywood red flags</a> goes further.",
+        text: "On screen, hostility is often just attention in disguise. A good version lets both people learn something and apologize. A bad one asks you to believe that cruelty is flirting. If someone insults you, ignores a no or keeps score, treat it as a warning about how they behave. Our look at <a href='/journal/bollywood-toxic-heroes-red-flags'>Bollywood red flags</a> goes further.",
       },
       {
         type: "h2",
@@ -1410,7 +1410,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Shashanka Ghosh’s comedy follows four childhood friends, played by Kareena Kapoor Khan, Sonam Kapoor, Swara Bhasker and Shikha Talsania, as one of them agrees to marry and then starts to doubt it. Reviews were harsh in places, but it is a rare wedding films where friendship, not the groom, carries the story. It has adult jokes, so maybe not with your grandmother.",
+        text: "Shashanka Ghosh’s comedy follows four childhood friends, played by Kareena Kapoor Khan, Sonam Kapoor, Swara Bhasker and Shikha Talsania, as one of them agrees to marry and then starts to doubt it. Reviews were harsh in places, but it is a rare wedding film where friendship, not the groom, carries the story. It has adult jokes, so maybe not with your grandmother.",
       },
       {
         type: "h2",

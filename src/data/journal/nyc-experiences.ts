@@ -877,7 +877,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live dating shows. This is a category that NYC does better than anywhere else in the country. Garam Masala Dating at City Winery NYC is the most developed version: a 90-minute live show where real singles go on blind dates in front of 250 people, followed by a singles mixer where the whole room meets. Tickets start around $15. There is nothing else in the city that produces this much entertainment and social opportunity per dollar.",
+        text: "Live dating shows. Garam Masala Dating at City Winery NYC is one: a 90-minute live show where real singles go on blind dates in front of 250 people, followed by a singles mixer where the whole room meets. Tickets start around $15.",
       },
       {
         type: "p",
@@ -929,7 +929,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "It's the only event in NYC that is specifically designed so that the entertainment serves the social moment. The show is genuinely excellent on its own. But the reason people come back is that the show and the mixer together produce something that no bar, concert or dinner experience can replicate.",
+        text: "It is designed so that the entertainment serves the social moment. The show is genuinely excellent on its own. The mixer then gives the night a second half.",
       },
       {
         type: "h2",
@@ -1069,7 +1069,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "There is no other event in the city where you can sit in a room with 250 South Asian professionals in their 20s and 30s, watch something genuinely excellent and then be in a social environment with all of them afterward. That specific combination doesn't exist anywhere else.",
+        text: "You can sit in a room of 250 people, watch something genuinely excellent and then be in a social environment with that same crowd afterward.",
       },
       {
         type: "p",

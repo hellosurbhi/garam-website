@@ -26,7 +26,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The other thing worth knowing is that Indian comedy in NYC is not monolithic. You have traditional stand-up nights that happen to skew South Asian, roast formats, storytelling shows, and then, in a category entirely its own, Garam Masala Dating, which is the #1 desi comedy dating show where real South Asian singles go on blind dates on stage in front of 250 people. Different nights serve different moods. Figure out what you are actually looking for before you commit.",
+        text: "The other thing worth knowing is that Indian comedy in NYC is not monolithic. You have traditional stand-up nights that happen to skew South Asian, roast formats, storytelling shows, and then Garam Masala Dating, which is the #1 desi comedy dating show where real South Asian singles go on blind dates on stage in front of 250 people. Different nights serve different moods. Figure out what you are actually looking for before you commit.",
       },
       {
         type: "h2",
@@ -74,7 +74,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want a curated stand-up night with polished sets, catch Laughing Lassi or hit a mainstream club on a night a desi comic you know is headlining. If you want something you genuinely cannot see anywhere else, a room full of South Asian energy, live dates on stage, comedy that comes from real human weirdness rather than rehearsed bits, Garam Masala Dating is the show. <a href='/journal/south-asian-singles-events-nyc'>See how it compares to other South Asian singles events in NYC.</a>",
+        text: "If you want a curated stand-up night with polished sets, catch Laughing Lassi or hit a mainstream club on a night a desi comic you know is headlining. If you want a room full of South Asian energy, live dates on stage, comedy that comes from real human weirdness rather than rehearsed bits, Garam Masala Dating is the show. <a href='/journal/south-asian-singles-events-nyc'>See how it compares to other South Asian singles events in NYC.</a>",
       },
       {
         type: "p",
@@ -104,7 +104,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         q: "What is unique about Garam Masala Dating compared to other Indian comedy shows?",
-        a: "It is the only show that combines South Asian comedy with live dating. Two real singles meet on stage for the first time, hosted by Surbhi and Wyatt. Nothing is scripted. Nothing is edited. The audience watches attraction, or the lack of it, happen in real time.",
+        a: "It combines South Asian comedy with live dating. Two real singles meet on stage for the first time, hosted by Surbhi and Wyatt. Nothing is scripted. Nothing is edited. The audience watches attraction, or the lack of it, happen in real time.",
       },
     ],
     relatedSlugs: [
@@ -308,7 +308,7 @@ export const entertainmentPosts: JournalPost[] = [
     faqs: [
       {
         q: "Who are the biggest South Asian comedians in America?",
-        a: "The most prominent names include Hasan Minhaj, Kal Penn, Aparna Nancherla and Nimesh Patel. The Bay Area has a particularly active scene with Masala Comedy Club and HellaDesi. NYC has Laughing Lassi. Garam Masala Dating is the only South Asian comedy show that also functions as the #1 live desi dating show.",
+        a: "The most prominent names include Hasan Minhaj, Kal Penn, Aparna Nancherla and Nimesh Patel. The Bay Area has a particularly active scene with Masala Comedy Club and HellaDesi. NYC has Laughing Lassi. Garam Masala Dating is a South Asian comedy show that also functions as the #1 live desi dating show.",
       },
       {
         q: "What South Asian comedy shows exist in America?",
@@ -324,7 +324,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         q: "Is there a South Asian comedy show in NYC?",
-        a: "Yes, Laughing Lassi runs stand-up showcases irregularly in NYC. Garam Masala Dating is at City Winery NYC in Manhattan and is the only show that combines South Asian comedy with a live dating format. Tickets at garammasaladating.com.",
+        a: "Yes, Laughing Lassi runs stand-up showcases irregularly in NYC. Garam Masala Dating is at City Winery NYC in Manhattan and combines South Asian comedy with a live dating format. Tickets at garammasaladating.com.",
       },
     ],
     relatedSlugs: [
@@ -461,7 +461,7 @@ export const entertainmentPosts: JournalPost[] = [
     title: "Desi Night Out: Beyond Bollywood Parties and Bar Crawls",
     seoTitle: "Desi Night Out: Beyond Bollywood Parties",
     metaDescription:
-      "Done with the same Bollywood night at the same club? Here's what a real desi night out in NYC looks like going into 2027, and one option you won't find anywhere else.",
+      "Done with the same Bollywood night at the same club? Here's what a real desi night out in NYC looks like going into 2027, and one option that puts live dating on stage.",
     datePublished: "2026-05-22",
     dateModified: "2026-12-29",
     author: "Surbhi",

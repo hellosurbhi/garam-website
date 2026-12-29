@@ -621,7 +621,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "Indian Matchmaking, Love Is Blind, MAFS, Dil Mil events and Garam Masala Dating: ranked honestly by someone who runs a live South Asian dating show.",
     datePublished: "2026-09-21",
-    dateModified: "2026-12-21",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Indian Matchmaking. Love Is Blind. MAFS. Dil Mil events. And the show that's actually happening live in New York every week. Here's the ranking.",
@@ -705,11 +705,11 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Yes, first place goes to my own show, and I will tell you exactly why. The live format is the only one where real connection can happen in real time, in the same room, with actual social stakes. You are not editing yourself for a camera. You are not performing for a confessional. You are meeting a real person and the room is watching.",
+        text: "Yes, first place goes to my own show, and I will tell you exactly why. The live format lets real connection happen in real time, in the same room, with actual social stakes. You are not editing yourself for a camera. You are not performing for a confessional. You are meeting a real person and the room is watching.",
       },
       {
         type: "p",
-        text: "The mixer after the show means that the audience, not just the contestants, gets to date. This is unique. Every other format on this list creates a boundary between the entertainment and the actual meeting. Ours removes it. A significant number of couples who met at Garam Masala Dating met in the audience, not on stage. That is the point. Read more about <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>what actually happens at the show</a>.",
+        text: "The mixer after the show means that the audience, not just the contestants, gets to date. The entertainment and the actual meeting happen in one night. A significant number of couples who met at Garam Masala Dating met in the audience, not on stage. That is the point. Read more about <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>what actually happens at the show</a>.",
       },
       {
         type: "h2",
@@ -739,7 +739,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         q: "What live dating shows exist for South Asian singles?",
-        a: "Garam Masala Dating calls City Winery NYC in Manhattan home and tours nationally. It is the only recurring live comedy dating show specifically for South Asian singles.",
+        a: "Garam Masala Dating calls City Winery NYC in Manhattan home and tours nationally.",
       },
     ],
     relatedSlugs: [

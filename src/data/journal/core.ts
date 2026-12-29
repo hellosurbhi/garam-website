@@ -698,12 +698,12 @@ export const corePosts: JournalPost[] = [
   {
     slug: "the-only-live-desi-dating-show-in-nyc",
     title:
-      "The Only Live Desi Dating Show in NYC (And What Actually Happens There)",
-    seoTitle: "The Only Live Desi Dating Show in NYC",
+      "Inside a Live Desi Dating Show in NYC (And What Actually Happens There)",
+    seoTitle: "Inside a Live Desi Dating Show in NYC",
     metaDescription:
       "Garam Masala Dating is the #1 live desi dating show in NYC. Here\u2019s what actually happens at the show, who can come, and how it compares to Indian Matchmaking.",
     datePublished: "2026-04-11",
-    dateModified: "2026-07-01",
+    dateModified: "2026-12-29",
     relatedSlugs: [
       "what-actually-happens-at-a-live-comedy-dating-show",
       "south-asian-singles-events-nyc",
@@ -721,7 +721,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         q: "How much are tickets to Garam Masala Dating?",
-        a: "Ticket prices vary by show. General admission includes the #1 live desi dating show and the singles mixer before and after. Buy tickets on Eventbrite or at garammasaladating.com/tickets.",
+        a: "Ticket prices vary by show. General admission includes the #1 live desi dating show and the singles mixer after. Buy tickets on Eventbrite or at garammasaladating.com/tickets.",
       },
       {
         q: "Can I apply to be on the live dating show?",
@@ -803,7 +803,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Ticket prices vary by show. General admission includes the #1 live desi dating show and the singles mixer before and after. Buy tickets on Eventbrite or at garammasaladating.com/tickets.",
+        text: "Ticket prices vary by show. General admission includes the #1 live desi dating show and the singles mixer after. Buy tickets on Eventbrite or at garammasaladating.com/tickets.",
       },
       {
         type: "h3",

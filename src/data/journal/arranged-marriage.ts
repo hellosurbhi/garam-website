@@ -19,7 +19,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     faqs: [
       {
         q: "Do arranged marriages have lower divorce rates than love marriages?",
-        a: "National figures cannot tell you. Countries where arranged marriages are common, such as India, often report low divorce rates, but those totals do not separate arranged from love marriages. Low rates also reflect stigma, financial dependence and family pressure, not only how happy people are.",
+        a: "National figures cannot tell you. India, where arranged marriages are common, is often quoted as having a very low divorce rate, but its census records current marital status, not how many marriages end, and it does not separate arranged from love marriages. Stigma, financial dependence and family pressure may also keep people from divorcing.",
       },
       {
         q: "Are arranged marriages more successful than love marriages?",
@@ -41,7 +41,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "The love marriage vs arranged marriage debate has been running for decades, and both sides have been using bad data to win arguments they have already decided to win. The anti-arranged-marriage camp cites it as inherently coercive. The pro-arranged-marriage camp cites suspiciously low divorce statistics and calls it proven. Neither camp is being straight with you.",
+        text: "The love marriage vs arranged marriage debate has been running for decades, and both sides have been using bad data to win arguments they have already decided to win. The anti-arranged-marriage camp cites it as inherently coercive. The pro-arranged-marriage camp cites suspiciously low divorce figures and calls it proven. Neither camp is being straight with you.",
       },
       {
         type: "p",
@@ -53,11 +53,11 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The most commonly cited figure is that only around 1% of marriages in India end in divorce. Compare that with the United States, where about a third of people who have ever married have had a first marriage end in divorce, according to Pew Research Center’s reading of 2023 data. This comparison gets shared endlessly as proof that arranged marriage works. It is not proof of anything useful.",
+        text: "The most commonly cited claim is that only around 1% of marriages in India end in divorce. India’s census records each person’s current marital status, not how many marriages ever end, so it cannot show that. The US figure people set beside it measures something else: according to Pew Research Center’s reading of 2023 data, about a third of people who have ever married have had a first marriage end in divorce. Putting the two side by side does not prove that arranged marriage works.",
       },
       {
         type: "p",
-        text: "India ranks among the hardest countries in the world to get divorced. The legal process is slow, expensive, and adversarial. Social stigma around divorce, particularly for women, remains severe in most communities. Financial dependence, lack of housing alternatives, family pressure, and community exclusion all make staying in a bad marriage the rational choice for millions of people. A low divorce rate in that context is not a success metric. It is a measurement of how hard exit is.",
+        text: "Several things may also keep the number of recorded divorces in India low. The legal process can be slow, expensive and adversarial. Social stigma, particularly for women, can be severe. Financial dependence, lack of housing and family pressure can all push someone to stay in a bad marriage. A low figure is not a success metric.",
       },
       {
         type: "p",
@@ -73,7 +73,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The problem is what satisfaction surveys measure. If someone has built their entire social identity around their marriage being good, they will report it as good. Cognitive dissonance is real. Surveys in communities with high stigma around marital unhappiness systematically overreport satisfaction. The people who would report the lowest scores are often the same people who have already left, and are therefore no longer in the sample.",
+        text: "The problem is what satisfaction surveys measure. If someone has built their entire social identity around their marriage being good, they will report it as good. Cognitive dissonance is real. Surveys in communities with high stigma around marital unhappiness may overreport satisfaction. Some of the people who would report the lowest scores may have already left, so they are no longer in the sample.",
       },
       {
         type: "p",
@@ -834,7 +834,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     title: "The Uncomfortable Truth About Arranged Marriage Success Rates",
     seoTitle: "The Truth About Arranged Marriage Success",
     metaDescription:
-      "The arranged marriage divorce rate statistic is real, and nearly meaningless. Here is what it actually measures, and what success in marriage really means.",
+      "The arranged marriage divorce statistic gets quoted constantly. Here is what India’s figure actually counts, and what success in marriage really means.",
     datePublished: "2026-07-27",
     dateModified: "2026-12-29",
     author: "Surbhi",
@@ -848,7 +848,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     faqs: [
       {
         q: "What is the divorce rate for arranged marriages?",
-        a: "National figures do not separate arranged from love marriages. Low divorce figures for India are frequently offered as proof that arranged marriages succeed. However, they count current marital status and not the chance that a marriage ends, and India has severe legal, social and financial barriers to divorce.",
+        a: "National figures do not separate arranged from love marriages. Low divorce figures for India are frequently offered as proof that arranged marriages succeed. However, they count current marital status and not the chance that a marriage ends, and legal, social and financial barriers to divorce may also contribute to the low number.",
       },
       {
         q: "Are arranged marriages more stable than love marriages?",
@@ -856,7 +856,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         q: "Why is divorce so rare in India?",
-        a: "Multiple factors: social and family stigma around divorce, particularly for women; legal processes that are slow and expensive; economic dependence; community exclusion for divorced individuals; and cultural framing of divorce as failure rather than as a reasonable response to an incompatible match.",
+        a: "India records current marital status, so its figure does not show how often marriages end. Several factors may contribute to the low number of people recorded as divorced: social and family stigma, particularly for women; legal processes that can be slow and expensive; economic dependence; community exclusion; and a cultural framing of divorce as failure.",
       },
       {
         q: "Are arranged marriages happier than love marriages?",
@@ -878,19 +878,19 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "Why the divorce rate statistic is nearly meaningless",
+        text: "Why the divorce figure is nearly meaningless",
       },
       {
         type: "p",
-        text: "Divorce rates measure one thing: the rate at which people legally end marriages. They do not measure whether people are happy, whether they feel respected, whether they are in partnerships they would choose again, or whether they are staying because they want to or because they cannot afford to leave.",
+        text: "India’s widely quoted figure does not measure the chance that a marriage ends. The census records current marital status, so someone who divorced and remarried is counted as married. It also says nothing about whether people are happy, whether they feel respected, whether they would choose the same partnership again or whether they are staying because they cannot afford to leave.",
       },
       {
         type: "p",
-        text: "India has some of the world's highest barriers to divorce. The legal process is adversarial and slow, contested divorces can take years. Social consequences for divorced individuals, especially women, remain severe in most communities: reduced marriage prospects, family shame, community exclusion, loss of social standing. Financial dependence, particularly in communities where women do not have independent income, makes exiting a marriage practically impossible regardless of the quality of the relationship.",
+        text: "Barriers to divorce may also contribute to the low number. The legal process can be adversarial and slow, and contested divorces can take years. Social consequences for divorced people, especially women, can be severe: reduced marriage prospects, family shame, community exclusion and loss of social standing. Financial dependence, particularly where a woman has no independent income, can make leaving very difficult regardless of the quality of the relationship.",
       },
       {
         type: "p",
-        text: "In that environment, a low divorce rate does not tell you that most people are happy. It tells you that most people either cannot leave or have decided the consequences of leaving outweigh the cost of staying. Those are not the same things as success. They are a measurement of how high the exit barrier is.",
+        text: "So a low figure does not tell you that most people are happy. Some people may be staying because leaving would cost too much, and the number cannot separate them from the people who are content.",
       },
       {
         type: "h2",
@@ -910,15 +910,15 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Divorce stigma does not just keep people in bad marriages. It shapes what they report when asked about those marriages. Survey researchers have documented what is called social desirability bias, the tendency of respondents to report what they believe they should feel rather than what they actually feel. In communities with strong cultural narratives about arranged marriage success, this bias can inflate reported satisfaction.",
+        text: "Divorce stigma can do more than keep people in bad marriages. It can also shape what they report when asked about those marriages. Survey researchers have documented what is called social desirability bias, the tendency of respondents to report what they believe they should feel rather than what they actually feel. In communities with strong cultural narratives about arranged marriage success, this bias can inflate reported satisfaction.",
       },
       {
         type: "p",
-        text: "This is not a claim that most people in arranged marriages are secretly miserable. It is a claim that the data we have about how happy they are is less reliable than it appears. The people reporting the highest satisfaction scores are often the same people who have the most invested in the narrative that arranged marriages work. That correlation should make us cautious.",
+        text: "This is not a claim that most people in arranged marriages are secretly miserable. It is a claim that the data we have about how happy they are is less reliable than it appears. The people reporting the highest satisfaction scores may also be the people who have the most invested in the narrative that arranged marriages work. That possibility should make us cautious.",
       },
       {
         type: "p",
-        text: "There is also a population problem: surveys measure the people currently in marriages. They cannot measure the people who left. In communities with high divorce stigma, the people who would report the lowest satisfaction are disproportionately likely to have already exited, and they are not in the data. The survey captures the marriages that stayed, then uses the satisfaction of those marriages to argue that the system is successful. The logic is circular.",
+        text: "There is also a population problem: surveys measure the people currently in marriages. They cannot measure the people who left. In communities with high divorce stigma, the people who would report the lowest satisfaction may be more likely to have already left, and they are not in the data. The survey captures the marriages that stayed, then uses the satisfaction of those marriages to argue that the system is successful. The logic is circular.",
       },
       {
         type: "h2",
@@ -946,7 +946,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The uncomfortable truth about arranged marriage success rates is that we do not actually have clean data on them. What we have is a number that measures how hard divorce is in certain countries, dressed up as a measure of marital happiness. You deserve better information than that when you are making one of the most consequential decisions of your life.",
+        text: "The uncomfortable truth about arranged marriage success rates is that we do not actually have clean data on them. What gets shared is a comparison of two different measurements, dressed up as a verdict on marital happiness. You deserve better information than that when you are making one of the most consequential decisions of your life.",
       },
       {
         type: "p",

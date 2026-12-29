@@ -365,7 +365,7 @@ export const matrimonyPosts: JournalPost[] = [
     metaDescription:
       "Step-by-step guide to Indian matrimony sites and matrimonial biodata. How to write a profile that gets responses and avoid the mistakes most people make.",
     datePublished: "2026-06-05",
-    dateModified: "2026-08-03",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Most people set up an Indian matrimony profile, get overwhelmed and ghost it within a month. Here is exactly how to not do that, from someone who has watched this pattern play out at scale.",
@@ -420,7 +420,7 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Matrimony sites move slower than modern dating apps. A week between messages is normal. This is partly because users are more intentional and partly because a large percentage of the user base is not checking every day. Set a realistic cadence: log in every two to three days, respond to messages promptly and follow up on conversations you started. Disappearing for two weeks and then reappearing is how you lose momentum.",
+        text: "Matrimony sites can move slower than dating apps, so do not read too much into a gap between messages. Set a realistic cadence: log in every two to three days, respond to messages promptly and follow up on conversations you started. Disappearing for two weeks and then reappearing is how you lose momentum.",
       },
       {
         type: "p",
@@ -428,15 +428,15 @@ export const matrimonyPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "When to get offline and actually meet",
+        text: "When to move from chat to a call or meeting",
       },
       {
         type: "p",
-        text: "The rule I give everyone: if a conversation has been going for more than two weeks and you still haven\u2019t had a phone or video call, you are building a relationship with a profile, not a person. After a few message exchanges, suggest a phone call. After the phone call, if there\u2019s still interest, suggest meeting in person (public place, casual, low pressure).",
+        text: "Keep early chats in the app. When you both feel comfortable, a phone or video call is a good next step, and if there is still interest, a meeting in a public place that is casual and low pressure. Set that pace together rather than by a deadline.",
       },
       {
         type: "p",
-        text: "The temptation to keep chatting online indefinitely is real, especially if the conversation is enjoyable. Resist it. The information you get from ten minutes in person is worth more than ten days of messages. And the sooner you get that information, the sooner you know whether to invest more time or move on. <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>Live environments accelerate that process</a> even further, which is part of why I run one.",
+        text: "A call or a meeting can tell you things that messages cannot, so be open about wanting one when you feel ready. <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>Live environments</a> put you face to face from the start, which is part of why I run one.",
       },
       {
         type: "p",

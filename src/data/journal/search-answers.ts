@@ -1700,7 +1700,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "Three years on the apps, nothing clicked. Here's what actually comes next for South Asian singles who are done with Hinge, Dil Mil and the swipe-and-hope model.",
     datePublished: "2026-11-12",
-    dateModified: "2027-02-12",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "You've swiped until your thumb hurts. You've been on the apps for three years. Nothing has clicked. Here's what's actually next.",
@@ -1777,7 +1777,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating calls <a href='/cities/manhattan'>Manhattan</a> home and tours to <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/los-angeles'>Los Angeles</a> and other cities across the US. The format is a comedy dating show followed by a singles mixer. It is the only live format specifically designed for South Asian singles that also includes a built-in social event afterward. Most people who come once come back. Read about <a href='/journal/the-realest-way-to-meet-desi-singles-in-nyc'>the realest way to meet desi singles in NYC</a> for the full comparison of options.",
+        text: "Garam Masala Dating calls <a href='/cities/manhattan'>Manhattan</a> home and tours to <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/los-angeles'>Los Angeles</a> and other cities across the US. The format is a comedy dating show followed by a singles mixer. It is a live format designed for South Asian singles, with a built-in social event afterward. Read about <a href='/journal/the-realest-way-to-meet-desi-singles-in-nyc'>the realest way to meet desi singles in NYC</a> for the full comparison of options.",
       },
       {
         type: "p",

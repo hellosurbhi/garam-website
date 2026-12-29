@@ -67,7 +67,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge has the biggest reach but the worst cultural context. Indian users on Hinge have talked about being matched with people who fetishize them or have zero understanding of what their life actually looks like. Dil Mil is better for cultural context but it gets thin outside the big metros. Muzz and Salams serve Muslims, including Muslim South Asians, so they won’t cover everyone else. None of these apps are bad exactly. They\u2019re just incomplete.",
+        text: "Hinge is a mainstream app with no South Asian community focus. Indian users on Hinge have talked about being matched with people who fetishize them or have zero understanding of what their life actually looks like. Dil Mil is better for cultural context but it gets thin outside the big metros. Muzz and Salams serve Muslims, including Muslim South Asians, so they won’t cover everyone else. None of these apps are bad exactly. They\u2019re just incomplete.",
       },
       {
         type: "p",
@@ -83,7 +83,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you\u2019re tired of the apps and you\u2019re in or near NYC, come to Garam Masala Dating. You can come as an audience member and watch three blind dates happen on stage (which is honestly one of the best nights out in the city) or you can <a href='/apply'>apply to be a contestant</a>. Either way, you leave having actually talked to people. That\u2019s more than most apps can promise.",
+        text: "If you\u2019re tired of the apps and you\u2019re in or near NYC, come to Garam Masala Dating. You can come as an audience member and watch a blind date happen on stage (which is honestly one of the best nights out in the city) or you can <a href='/apply'>apply to be a contestant</a>. Either way, you leave having actually talked to people. That\u2019s more than most apps can promise.",
       },
     ],
     faqs: [
@@ -122,7 +122,7 @@ export const appAlternativesPosts: JournalPost[] = [
     excerpt:
       "Dil Mil is the best-known South Asian dating app, but it\u2019s not the only option, and for a lot of people it\u2019s not even the best one. Here\u2019s what else is out there.",
     keyTakeaway:
-      "The best Dil Mil alternatives for South Asian singles in 2027 are Hinge (bigger pool), Aisle (built for serious relationships), Muzz or Salams (for Muslim South Asians) and Ishq (application only), plus live IRL events. The right one depends on your city and what you want, and pairing an app with in-person events works well.",
+      "The best Dil Mil alternatives for South Asian singles in 2027 are Hinge (mainstream), Aisle (built for serious relationships), Muzz or Salams (for Muslim South Asians) and Ishq (application only), plus live IRL events. The right one depends on your city and what you want, and pairing an app with in-person events works well.",
     body: [
       {
         type: "p",
@@ -150,7 +150,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge is one of the biggest dating apps in the US and has a large Indian user base, particularly in major metros. The prompts-based format helps with conversation starters and you\u2019re much less likely to hit a dead pool in smaller cities. The downside is the lack of South Asian cultural filters. You\u2019ll encounter people who don\u2019t understand your context, people who are fetishizing you and the standard Hinge noise. For South Asian users, Hinge works best as a volume play combined with very specific bios that filter for cultural fit upfront.",
+        text: "Hinge is a mainstream dating app in the US. The prompts-based format helps with conversation starters. The downside is the lack of a South Asian community focus. You\u2019ll encounter people who don\u2019t understand your context, people who are fetishizing you and the standard Hinge noise. For South Asian users, Hinge works best with very specific prompt answers that filter for cultural fit upfront.",
       },
       {
         type: "h3",
@@ -212,7 +212,7 @@ export const appAlternativesPosts: JournalPost[] = [
     faqs: [
       {
         q: "What is the best alternative to Dil Mil?",
-        a: "It depends on your background and location. Hinge has the largest pool but less cultural context. Muzz is best for Muslim South Asians. Aisle is built for serious relationships. Ishq is invite-only and curated. For a completely different approach, live IRL events like Garam Masala Dating in NYC bypass the app problem entirely.",
+        a: "It depends on your background and location. Hinge is a mainstream option with less cultural context. Muzz is best for Muslim South Asians. Aisle is built for serious relationships. Ishq is invite-only and curated. For a completely different approach, live IRL events like Garam Masala Dating in NYC bypass the app problem entirely.",
       },
       {
         q: "Is Dil Mil still popular in 2027?",
@@ -340,7 +340,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you\u2019re in NYC and tired of the app carousel, come to one of our shows. Watch three blind dates unfold live on stage. Stay for the mixer after. Or <a href='/apply'>apply to be a contestant</a> and see what happens when there\u2019s no profile to hide behind. That\u2019s the Dil Mil alternative nobody\u2019s talking about.",
+        text: "If you\u2019re in NYC and tired of the app carousel, come to one of our shows. Watch a blind date unfold live on stage. Stay for the mixer after. Or <a href='/apply'>apply to be a contestant</a> and see what happens when there\u2019s no profile to hide behind. That\u2019s the Dil Mil alternative nobody\u2019s talking about.",
       },
     ],
     faqs: [
@@ -350,7 +350,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "Dil Mil vs Hinge: which is better?",
-        a: "Dil Mil is better for a South Asian only pool. Hinge is better for reach and has free ethnicity and religion filters. In a large metro you can use both.",
+        a: "Dil Mil is better for a South Asian only pool. Hinge is a general app with free ethnicity and religion filters. In a large metro you can use both.",
       },
       {
         q: "Is Dil Mil worth the money?",
@@ -394,7 +394,7 @@ export const appAlternativesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Indian singles are on Hinge. A lot of them. This is about South Asian singles in the US. The conversations I have after my New York shows tell a consistent story: Hinge works okay for getting matches, terrible for getting dates and even worse for getting to a second date with someone who actually fits your life. The gap between \u201cI\u2019m on Hinge\u201d and \u201cHinge is working for me\u201d is enormous for South Asian users specifically.",
+        text: "Indian singles are on Hinge. This is about South Asian singles in the US. The conversations I have after my New York shows tell a consistent story: Hinge works okay for getting matches, terrible for getting dates and even worse for getting to a second date with someone who actually fits your life. The gap between \u201cI\u2019m on Hinge\u201d and \u201cHinge is working for me\u201d is enormous for South Asian users specifically.",
       },
       {
         type: "h2",
@@ -430,7 +430,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "There\u2019s also the South Asian premium issue. Indian users on Hinge cluster in certain metros, which is fine if you\u2019re in NYC or San Jose. If you\u2019re in a city with a smaller desi population, you might be the most active South Asian user in your radius and still not see anyone who fits your cultural context.",
+        text: "There\u2019s also the South Asian premium issue. South Asian communities cluster in certain metros, which is fine if you\u2019re in NYC or San Jose. If you\u2019re in a city with a smaller desi population, you might be the most active South Asian user in your radius and still not see anyone who fits your cultural context.",
       },
       {
         type: "h3",
@@ -462,7 +462,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you\u2019re in NYC and you\u2019re done making dating feel like a second job, come to <a href='/journal/the-only-live-desi-dating-show-in-nyc'>Garam Masala Dating</a>. Three blind dates on stage, a packed room, a great mixer after. Or <a href='/apply'>apply to be a contestant</a>. You don\u2019t need a perfect profile for this one. You just need to show up.",
+        text: "If you\u2019re in NYC and you\u2019re done making dating feel like a second job, come to <a href='/journal/the-only-live-desi-dating-show-in-nyc'>Garam Masala Dating</a>. A blind date on stage, a packed room, a great mixer after. Or <a href='/apply'>apply to be a contestant</a>. You don\u2019t need a perfect profile for this one. You just need to show up.",
       },
     ],
     faqs: [
@@ -480,7 +480,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "Is there a South Asian version of Hinge?",
-        a: "Dil Mil is often described as the South Asian Hinge. It has a similar UX with South Asian cultural filters built in. Aisle is the marriage minded South Asian alternative. Ishq is an invite-only option. None of them match Hinge\u2019s scale, which is why many South Asian users use both.",
+        a: "Dil Mil is often described as the South Asian Hinge. It has a similar UX with South Asian cultural filters built in. Aisle is the marriage minded South Asian alternative. Ishq is an invite-only option. You can use any of them alongside Hinge.",
       },
     ],
     relatedSlugs: [
@@ -530,11 +530,11 @@ export const appAlternativesPosts: JournalPost[] = [
     excerpt:
       "I\u2019ve run the #1 live South Asian dating show for four years and talked to hundreds of contestants about what\u2019s working. Here\u2019s the honest ranking of Indian dating apps in 2027.",
     keyTakeaway:
-      "The best Indian dating apps in 2027, ranked: Dil Mil (best cultural fit in major metros), Hinge (best reach), Aisle (built for serious relationships), Muzz (best for Muslim South Asians), then Salams and Ishq. No app solves the core problem that chemistry does not transmit over text, which is why in-person events matter.",
+      "The best Indian dating apps in 2027, ranked: Dil Mil (best cultural fit in major metros), Hinge (a mainstream option), Aisle (built for serious relationships), Muzz (best for Muslim South Asians), then Salams and Ishq. No app solves the core problem that chemistry does not transmit over text, which is why in-person events matter.",
     body: [
       {
         type: "p",
-        text: "Looking for an Indian dating app? Start with Dil Mil if you live in a big South Asian metro, Hinge if you want the most people and Aisle if you are dating to marry. The full ranking is below. If you live in India, see the <a href='/journal/best-dating-apps-in-india'>best dating apps in India</a> instead.",
+        text: "Looking for an Indian dating app? Start with Dil Mil if you live in a big South Asian metro, Hinge if you want a mainstream app and Aisle if you are dating to marry. The full ranking is below. If you live in India, see the <a href='/journal/best-dating-apps-in-india'>best dating apps in India</a> instead.",
       },
       {
         type: "p",
@@ -582,11 +582,11 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "2. Hinge: best for volume and major metro reach",
+        text: "2. Hinge: a mainstream option in major metros",
       },
       {
         type: "p",
-        text: "Hinge is the second-largest dating app in the US and has a substantial Indian user base. The prompts format creates better conversation starters than most desi-specific apps, and the pool is much larger. The cost is cultural dilution: you\u2019ll spend more time filtering for cultural fit. Best used alongside a desi-specific app, not instead of one. I\u2019ve written more about <a href='/journal/why-hinge-doesnt-work-for-indians'>why Hinge specifically struggles for Indian users</a> and what you can do about it.",
+        text: "Hinge is a mainstream dating app in the US. The prompts format creates better conversation starters than most desi-specific apps. The cost is cultural dilution: you\u2019ll spend more time filtering for cultural fit. Best used alongside a desi-specific app, not instead of one. I\u2019ve written more about <a href='/journal/why-hinge-doesnt-work-for-indians'>why Hinge specifically struggles for Indian users</a> and what you can do about it.",
       },
       {
         type: "h2",
@@ -606,7 +606,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Which is why if you\u2019re in NYC and you\u2019re tired of the ranking and the optimizing, come to Garam Masala Dating. It\u2019s not an app. It\u2019s a room full of South Asian singles who showed up to actually meet people. The show gives you three live blind dates to watch. The mixer gives you everyone else. <a href='/apply'>Apply to be on stage</a> or just buy a ticket and come see it. Either way, you\u2019re in the room.",
+        text: "Which is why if you\u2019re in NYC and you\u2019re tired of the ranking and the optimizing, come to Garam Masala Dating. It\u2019s not an app. It\u2019s a room full of South Asian singles who showed up to actually meet people. The show gives you a live blind date to watch. The mixer gives you everyone else. <a href='/apply'>Apply to be on stage</a> or just buy a ticket and come see it. Either way, you\u2019re in the room.",
       },
     ],
     faqs: [
@@ -843,7 +843,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge is where you go for volume. The prompts format helps. The pool is large. The cultural miss rate is also large. I\u2019ve written about <a href='/journal/why-hinge-doesnt-work-for-indians'>why Hinge specifically underperforms for Indian singles</a>. The short version is that the app\u2019s cultural defaults don\u2019t account for the South Asian dating experience. But the pool is big enough that you can find people who fit despite the friction, especially if your bio does the filtering work upfront.",
+        text: "Hinge is the mainstream option. The prompts format helps. The cultural miss rate can be high. I\u2019ve written about <a href='/journal/why-hinge-doesnt-work-for-indians'>why Hinge specifically underperforms for Indian singles</a>. The short version is that the app\u2019s cultural defaults don\u2019t account for the South Asian dating experience. But you can find people who fit despite the friction, especially if your bio does the filtering work upfront.",
       },
       {
         type: "h3",
@@ -1028,7 +1028,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is the #1 desi comedy dating show in NYC built for South Asian singles. Three blind dates on stage in front of 250 people. The chemistry is real and unscripted. The mixer after is warm and loud and full of people who are actually trying to connect rather than curate. You can come as an audience member or <a href='/apply'>apply to be a contestant</a>. Three couples have met here. More are in the pipeline. The algorithm didn\u2019t make that happen. The room did.",
+        text: "Garam Masala Dating is the #1 desi comedy dating show in NYC built for South Asian singles. A blind date on stage in front of 250 people. The chemistry is real and unscripted. The mixer after is warm and loud and full of people who are actually trying to connect rather than curate. You can come as an audience member or <a href='/apply'>apply to be a contestant</a>. Three couples have met here. More are in the pipeline. The algorithm didn\u2019t make that happen. The room did.",
       },
     ],
     faqs: [
@@ -1071,15 +1071,15 @@ export const appAlternativesPosts: JournalPost[] = [
     excerpt:
       "Canada has one of the densest South Asian populations outside South Asia, so you'd expect the apps to work here. Density is not the same as a dating scene, and Canadian desis know the difference.",
     keyTakeaway:
-      "In Canada, Dil Mil is the South Asian app to try first in the GTA and Metro Vancouver, Hinge has wide reach in major cities and Muzz leads for Muslim South Asians. Outside Toronto and Vancouver the pools thin fast, so Canadian desis increasingly pair apps with community events.",
+      "In Canada, Dil Mil is the South Asian app to try first in the GTA and Metro Vancouver, Hinge is a mainstream option in major cities and Muzz is the pick for Muslim South Asians. Outside Toronto and Vancouver expect smaller pools, so pair apps with community events.",
     faqs: [
       {
         q: "What is the best Indian dating app in Canada?",
-        a: "Dil Mil is the South Asian specific app to try first in the GTA and Metro Vancouver, two big desi metros. Hinge is a sensible general pick in major cities. Muzz leads for Muslim South Asians. Running two apps widens your pool, and you can pair them with in-person events.",
+        a: "Dil Mil is the South Asian specific app to try first in the GTA and Metro Vancouver, two big desi metros. Hinge is a mainstream option in major cities. Muzz is built for Muslims, including Muslim South Asians. Running two apps widens your pool, and you can pair them with in-person events.",
       },
       {
         q: "Does Dil Mil work in Canada?",
-        a: "In Toronto, Brampton, Mississauga and Metro Vancouver, yes, the pools are genuinely deep. Outside those metros it thins out fast. If you are in Calgary, Ottawa, Winnipeg or the Maritimes, expect a smaller pool and more app-hopping.",
+        a: "Toronto, Brampton, Mississauga and Metro Vancouver have large South Asian communities to draw from. Outside those metros, for example in Calgary, Ottawa, Winnipeg or the Maritimes, expect a smaller pool and more app-hopping.",
       },
       {
         q: "Where do South Asian singles in Canada meet in person?",
@@ -1122,15 +1122,15 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Muslim South Asians in Canada, Muzz is the primary app before anything else. Muzz says it has 20 million members, lets you add an optional chaperone to chats and serves people who understand the specific expectations. The Canadian pools in the GTA and Vancouver are strong.",
+        text: "For Muslim South Asians in Canada, Muzz is the first app I would try. Muzz says it has 20 million members, lets you add an optional chaperone to chats and serves people who understand the specific expectations.",
       },
       {
         type: "h2",
-        text: "2. Hinge, best for overall reach in major cities",
+        text: "2. Hinge, a mainstream option in major cities",
       },
       {
         type: "p",
-        text: "Hinge is the mainstream default in Toronto, Vancouver, Montreal and Calgary, and it has a substantial South Asian user base in all four. The prompts format produces better conversation starters than most desi-specific apps, but you spend more time filtering for cultural fit. Best used alongside a desi-specific app, not instead of one. Our piece on <a href='/journal/why-hinge-doesnt-work-for-indians'>why Hinge struggles for Indian users</a> applies just as much north of the border.",
+        text: "Hinge is a mainstream option in Toronto, Vancouver, Montreal and Calgary. The prompts format produces better conversation starters than most desi-specific apps, but you spend more time filtering for cultural fit. Best used alongside a desi-specific app, not instead of one. Our piece on <a href='/journal/why-hinge-doesnt-work-for-indians'>why Hinge struggles for Indian users</a> is worth reading north of the border too.",
       },
       {
         type: "h2",
@@ -1190,11 +1190,11 @@ export const appAlternativesPosts: JournalPost[] = [
     excerpt:
       "People born in India are now Australia's largest overseas born group, but a big population does not guarantee a busy app where you live.",
     keyTakeaway:
-      "In Australia, Hinge has the broadest reach in Sydney and Melbourne, Dil Mil works there with a thinner pool, and Muzz leads for Muslim South Asians. Because Australia's desi community is newer, app density lags the population, which makes in-person events disproportionately valuable for meeting South Asian singles.",
+      "In Australia, Hinge is a mainstream option in Sydney and Melbourne, Dil Mil adds South Asian community filters and Muzz serves Muslim South Asians. Pairing apps with community events gives you more ways to meet South Asian singles.",
     faqs: [
       {
         q: "What is the best Indian dating app in Australia?",
-        a: "Hinge has the broadest reach in Sydney and Melbourne, where most of Australia's South Asian population lives. Dil Mil works in those two cities but the pools are thinner than in North America or the UK. Muzz leads for Muslim South Asians. Given the smaller pools, most Australian desis pair apps with community events rather than relying on apps alone.",
+        a: "Hinge is a mainstream option in Sydney and Melbourne. Dil Mil adds South Asian community filters, and Muzz is built for Muslims, including Muslim South Asians. Pair apps with community events rather than relying on apps alone.",
       },
       {
         q: "Does Dil Mil work in Australia?",
@@ -1233,7 +1233,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Muslim South Asians across Australia, Muzz is the primary app, with the strongest pools in Sydney and Melbourne. The halal dating features and community norms are the reason to start here before anything else.",
+        text: "For Muslim South Asians across Australia, I would start with Muzz. The halal dating features and community norms are the reason to try it before anything else.",
       },
       {
         type: "h2",
@@ -1245,11 +1245,11 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "1. Hinge, best for overall reach",
+        text: "1. Hinge, a mainstream option",
       },
       {
         type: "p",
-        text: "Hinge has the largest usable pool for South Asian singles in Sydney and Melbourne simply because it is where everyone is. You will filter more for cultural fit, but the volume is there in a way the niche apps cannot match yet in Australia. Our piece on <a href='/journal/why-hinge-doesnt-work-for-indians'>why Hinge struggles for Indian users</a> still applies, so treat it as one tool, not the whole toolbox.",
+        text: "Hinge is a mainstream option for South Asian singles in Sydney and Melbourne. You will filter more for cultural fit. Our piece on <a href='/journal/why-hinge-doesnt-work-for-indians'>why Hinge struggles for Indian users</a> still applies, so treat it as one tool, not the whole toolbox.",
       },
       {
         type: "h2",
@@ -1352,7 +1352,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble offers ID verification and encourages you to share date details with someone you trust. Its rule that women had to message first ended in August 2026, so either person can now start a chat. The India App Store lists Premium at ₹279 or ₹399 for seven days and ₹799 for one month, Premium Plus at ₹599 for seven days, Boost at ₹149 for seven days and a one day vote add on at ₹9. It also lists Premium at ₹449 and ₹899 with no length shown. It suits people who want to see an ID verified badge before chatting. Skip it if you want to reply to a specific prompt without paying, because Bumble’s direct prompt replies use paid Notes.",
+        text: "Bumble offers ID verification and encourages you to share date details with someone you trust. Its rule that women had to message first ended in August 2026, so either person can now start a chat. The India App Store lists Premium at ₹279 or ₹399 for seven days and ₹799 for one month, Premium Plus at ₹599 for seven days, Boost at ₹149 for seven days and a one day vote add on at ₹9. It also lists Premium at ₹449 and ₹899 with no length shown. It suits people who want to see an ID verified badge before chatting. Skip it if you want to send a message before you match without paying, because that takes a paid Note. After you match, you can bring up their profile prompts in an ordinary opening message.",
       },
       {
         type: "h2",
@@ -1360,7 +1360,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge tops the list because its profiles give you something to reply to and its safety controls are the most detailed here. In September 2026 it announced an updated experience for India: Face Check to confirm you are a real person, a block list you can set up while joining to keep family or colleagues from seeing you, screenshot protection on profiles and a comment filter. The block list only works on the contact details you give it, so someone who signed up with a different number or email may still see you. Some new users are placed on a waitlist before they can match. The India App Store lists Hinge+ from ₹499 to ₹1,699 and HingeX from ₹749 to ₹2,499, with no plan lengths shown. It suits people who want a relationship and will write real prompt answers. Skip it if you want to match today with no waitlist. If you live in the US, read <a href='/journal/why-hinge-doesnt-work-for-indians'>where Hinge falls short for South Asians there</a>.",
+        text: "Hinge tops the list because you can comment on a prompt or photo before matching and its safety controls are the most detailed here. In September 2026 it announced an updated experience for India: Face Check to confirm you are a real person, a block list you can set up while joining to keep family or colleagues from seeing you, screenshot protection on profiles and a comment filter. The block list only works on the contact details you give it, so someone who signed up with a different number or email may still see you. Some new users are placed on a waitlist before they can match. The India App Store lists Hinge+ from ₹499 to ₹1,699 and HingeX from ₹749 to ₹2,499, with no plan lengths shown. It suits people who want a relationship and will write real prompt answers. Skip it if you want to match today with no waitlist. If you live in the US, read <a href='/journal/why-hinge-doesnt-work-for-indians'>where Hinge falls short for South Asians there</a>.",
       },
       {
         type: "h2",

@@ -112,13 +112,17 @@ const MARKUP = new RegExp(
 const LOCAL = "http://site.invalid";
 // A stylesheet a script writes out.
 const SCRIPT_IMPORT = /(@import\s*["'])((?:\\[\s\S]|[^"'\\])+)/g;
+// What an SVG file itself loads; a link inside it loads nothing.
+const SVG_HREF =
+  /<(?:image|use|feImage|script|link|\?xml-stylesheet)\b[^>]*?\s(?:xlink:)?href\s*=\s*(["'])([^"'#][^"']*)\1/gi;
+const SVG_STYLE = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
 // "a\20 b.svg" in a stylesheet names the file "a b.svg".
 const CSS_ESCAPE = /\\(?:([0-9a-f]{1,6})[ \t\n\f]?|\r?\n|([\s\S]))/gi;
 // Space and comments, as allowed between the parts of an import.
-const GAP = String.raw`(?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*`;
+const GAP = String.raw`(?:\s|\/\*(?:(?!\*\/)[^]){0,500}\*\/|\/\/[^\n]{0,500}\n)*`;
 // import "./a.js", export * from "./b.js" and import("./c.js").
 const RELATIVE_IMPORT = new RegExp(
-  String.raw`(\b(?:import|from)${GAP}(?:\(${GAP})?["'\x60])(\.{1,2}\/[^"'\x60]+)`,
+  String.raw`(\b(?:import|from)${GAP}(?:\(${GAP})?(["'\x60]))(\.{1,2}\/[^"'\x60]+)`,
   "g",
 );
 // new URL("./art.svg", import.meta.url): a file named from the module's folder.
@@ -239,8 +243,8 @@ export function absoluteReferences(html, route) {
     const type = element.getAttribute("type") ?? "";
     if (type && !/^module$|(?:java|ecma|j|live)script/i.test(type)) return;
     element.textContent = element.textContent
-      .replace(RELATIVE_IMPORT, (all, lead, ref) =>
-        ref.includes("${") ? all : lead + resolve(ref),
+      .replace(RELATIVE_IMPORT, (all, lead, quote, ref) =>
+        isTemplate(quote, ref) ? all : lead + resolve(ref),
       )
       .replace(MODULE_URL, (all, lead, quote, ref) =>
         isTemplate(quote, ref) ? all : lead + resolve(ref),
@@ -466,12 +470,20 @@ async function readAssetDeep(dir, ref, files, seen = new Set()) {
   // WHY each file by its own name: a page names /main.css, while the element
   // that redraws draws the /art.svg inside it.
   files.set(plainPath(ref), createHash("sha1").update(content).digest("hex"));
-  if (!/\.(?:css|m?js)$/.test(ref)) return content;
+  if (!/\.(?:css|m?js|svg)$/i.test(ref)) return content;
   const text = content.toString("utf8");
   const found = new Set();
   if (ref.endsWith(".css")) {
     // WHY in source order: of two imported font faces the later one wins.
     for (const { value } of cssReferences(text)) found.add(cssUnescape(value));
+  } else if (/\.svg$/i.test(ref)) {
+    for (const [, , value] of text.matchAll(SVG_HREF)) found.add(value);
+    for (const [, css] of text.matchAll(SVG_STYLE)) {
+      for (const { value } of cssReferences(css)) found.add(cssUnescape(value));
+    }
+    for (const x of text.matchAll(new RegExp(CSS_URL.source, "g"))) {
+      found.add(cssUnescape(x[3] ?? x[5] ?? x[6]));
+    }
   } else {
     // WHY lower case only: new URL(a, b) in a script is not a url().
     for (const m of text.matchAll(new RegExp(CSS_URL.source, "g"))) {
@@ -482,11 +494,10 @@ async function readAssetDeep(dir, ref, files, seen = new Set()) {
     }
   }
   for (const m of text.matchAll(ASSET_REFERENCE)) found.add(m[0]);
-  for (const [, , specifier] of text.matchAll(RELATIVE_IMPORT)) {
-    if (!specifier.includes("${")) found.add(specifier);
-  }
-  for (const [, , quote, ref] of text.matchAll(MODULE_URL)) {
-    if (!isTemplate(quote, ref)) found.add(ref);
+  for (const pattern of [RELATIVE_IMPORT, MODULE_URL]) {
+    for (const [, , quote, ref] of text.matchAll(pattern)) {
+      if (!isTemplate(quote, ref)) found.add(ref);
+    }
   }
   const parts = [content];
   for (const reference of found) {
@@ -986,8 +997,13 @@ export function followsItsContent(pair, matched) {
   return (
     Math.abs(own) >= 1 &&
     wordless(pair.block) &&
+    Math.abs(pair.old.rect.x - pair.block.rect.x) <= 2 &&
+    Math.abs(pair.old.rect.width - pair.block.rect.width) <= 1 &&
     matched.some(
       (other) =>
+        other.known &&
+        Math.abs(growth(other)) >= 1 &&
+        Math.sign(growth(other)) === Math.sign(own) &&
         !wordless(other.block) &&
         overlaps(other.block.rect, pair.block.rect) &&
         Math.abs(growth(other) - own) <= 2,
@@ -1127,7 +1143,8 @@ const holds = (node, files) => {
   );
 };
 
-const said = (node) => `${node.text}\u0001${node.media ?? ""}`;
+const said = (node) =>
+  `${node.text}\u0001${node.media ?? ""}\u0001${node.state ?? ""}`;
 
 /** The elements of a block whose own edit is already listed. */
 function listedNodes(block, known, include) {
@@ -1332,7 +1349,7 @@ async function restyledBlocks(
       if (!known) single.push({ block, old, row: 0 });
       continue;
     }
-    matched.push({ old, block });
+    matched.push({ old, block, known });
     const painted = (c) =>
       c.type === "added" || (c.type === "attribute" && isPainted(c));
     // WHY by styles: an added element shifts its neighbours and a listed edit

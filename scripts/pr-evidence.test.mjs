@@ -1,3 +1,4 @@
+import { cssReferences } from "./pr-evidence/css.mjs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -47,7 +48,7 @@ import {
   splitsWhole,
 } from "./pr-evidence/changes.mjs";
 import {
-  firstDriftedRow,
+  firstStrayRow,
   assertLocalUrl,
   classifyStatus,
   cropRegion,
@@ -2805,35 +2806,163 @@ describe("fifteenth review round", () => {
       rect: { x, y: 0, width: 100, height },
     });
     const backdrop = { old: node(500, ""), block: node(573, "") };
-    const words = { old: node(500, "a"), block: node(573, "b") };
+    const words = {
+      old: node(500, "a"),
+      block: node(573, "b"),
+      known: {},
+    };
     expect(followsItsContent(backdrop, [backdrop, words])).toBe(true);
-    const aside = { old: node(500, "a", 200), block: node(573, "b", 200) };
+    const aside = {
+      ...words,
+      old: node(500, "a", 200),
+      block: node(573, "b", 200),
+    };
     expect(followsItsContent(backdrop, [backdrop, aside])).toBe(false);
-    const still = { old: node(500, "a"), block: node(500, "a") };
+    const still = { ...words, block: node(500, "a") };
+    const unlisted = { ...words, known: undefined };
+    expect(followsItsContent(backdrop, [backdrop, unlisted])).toBe(false);
     expect(followsItsContent(backdrop, [backdrop, still])).toBe(false);
   });
 });
 
 describe("an unchanged block that moved by a fraction of a pixel", () => {
-  const grey = (values) =>
-    Uint8ClampedArray.from(values.flatMap((v) => [v, v, v, 255]));
-  const size = { cell: 8, drift: 64 };
-  const image = (column) =>
-    grey(Array.from({ length: 256 }, (_, i) => (column(i % 16) ? 255 : 0)));
-  const row = (a, b) => firstDriftedRow(a, b, 16, 16, () => false, size);
+  const image = (value) =>
+    Uint8ClampedArray.from(
+      Array.from({ length: 256 }, (_, i) => value(i % 16)).flatMap((v) => [
+        v,
+        v,
+        v,
+        255,
+      ]),
+    );
+  const row = (a, b) => firstStrayRow(a, b, 16, 16, () => false, { drift: 32 });
 
   it("ignores an edge resampled by half a pixel", () => {
-    const sharp = image((x) => x >= 4);
-    const soft = sharp.map((v, i) => (Math.floor(i / 4) % 16 === 4 ? 128 : v));
+    const sharp = image((x) => (x >= 4 ? 255 : 0));
+    const soft = image((x) => (x > 4 ? 255 : x === 4 ? 128 : 0));
     expect(row(sharp, soft)).toBe(null);
   });
 
-  it("still finds a line or a picture that changed", () => {
-    expect(
-      row(
-        image(() => false),
-        image((x) => x === 3 || x === 4),
+  it.each([
+    ["appeared", () => 0, (x) => (x === 3 ? 255 : 0)],
+    ["moved", (x) => (x === 2 ? 0 : 255), (x) => (x === 6 ? 0 : 255)],
+  ])("still finds a stripe that %s", (_, before, after) => {
+    expect(row(image(before), image(after))).toBe(0);
+  });
+});
+
+describe("nineteenth review round", () => {
+  it("keeps reading image-set after a bare url()", () => {
+    const css = 'a{x:image-set(url(a.svg) 1x, "b.svg" 2x)}';
+    expect(cssReferences(css).map((r) => r.value)).toEqual(["a.svg", "b.svg"]);
+  });
+
+  it("does not stall on a script full of comment markers", () => {
+    const code = `<script>import /*${"*//*".repeat(60)}</script>`;
+    expect(absoluteReferences(code, "/p")).toContain("*//*");
+  }, 2000);
+});
+
+describe("nineteenth review round, names and colours", () => {
+  it.each(["a{x:u\\72l(a.png)}", 'a{x:image("a.png")}', 'a{x:src("a.png")}'])(
+    "finds the file in %s",
+    (css) => {
+      expect(cssReferences(css).map((r) => r.value)).toEqual(["a.png"]);
+    },
+  );
+
+  it("groups one edit around a name that differs on every page", () => {
+    const routes = Array.from({ length: 14 }, (_, i) => `/p${i}`);
+    const main = (lead) => (route) =>
+      page({ main: `<p>${lead} then <strong>${route.slice(1)}</strong></p>` });
+    const entries = entriesFor(
+      changesFor(routes, main("You are here"), main("Location")),
+    );
+    expect(entries).toHaveLength(1);
+    expect(entries[0].added).toContain("Location then p");
+  });
+
+  it("finds a slight recolour", () => {
+    const fill = (rgb) =>
+      Uint8ClampedArray.from(
+        Array.from({ length: 64 }, () => [...rgb, 255]).flat(),
+      );
+    const white = fill([255, 255, 255]);
+    const cream = fill([255, 248, 240]);
+    expect(firstStrayRow(white, cream, 8, 8, () => false, { drift: 8 })).toBe(
+      0,
+    );
+  });
+});
+
+describe("nineteenth review round, pictures and fields", () => {
+  it("tells apart two fields holding different values", () => {
+    const node = (state) => ({
+      tag: "INPUT",
+      style: "",
+      text: "",
+      state,
+      rect: { x: 0, y: 0, width: 10, height: 10 },
+      children: [],
+    });
+    expect(sameTree(node("100"), node("101"))).toBe(false);
+  });
+
+  it("keeps a backdrop that also widened", () => {
+    const node = (width, height, text) => ({
+      text,
+      children: [],
+      rect: { x: 0, y: 0, width, height },
+    });
+    const backdrop = { old: node(80, 60, ""), block: node(200, 120, "") };
+    const words = {
+      old: node(200, 60, "a"),
+      block: node(200, 120, "b"),
+      known: {},
+    };
+    expect(followsItsContent(backdrop, [backdrop, words])).toBe(false);
+  });
+
+  it("reports a replaced background attribute as a picture", () => {
+    const table = (file) =>
+      page({ main: `<table background="${file}"><tr><td>a</td></tr></table>` });
+    const [entry] = entriesFor(
+      changesFor(
+        ["/"],
+        () => table("a.svg"),
+        () => table("b.svg"),
       ),
-    ).toBe(0);
+    );
+    expect(entry.note).toBe("image changed");
+  });
+});
+
+describe("nineteenth review round, files behind files", () => {
+  const build = async (files) => {
+    const dir = await mkdtemp(path.join(tmpdir(), "pr-evidence-"));
+    for (const [name, content] of Object.entries(files)) {
+      await writeFile(path.join(dir, name), content);
+    }
+    return dir;
+  };
+
+  it.each([
+    [
+      "a picture inside an SVG",
+      '<object data="/hero.svg"></object>',
+      { "hero.svg": '<svg><image href="photo.svg"/></svg>' },
+      "photo.svg",
+    ],
+    [
+      "a quoted import whose name holds ${}",
+      '<script type="module" src="/main.js"></script>',
+      { "main.js": 'import "./${theme}.js";' },
+      "${theme}.js",
+    ],
+  ])("notices a replaced %s", async (_, html, files, replaced) => {
+    const side = (content) =>
+      build({ "faq.html": html, ...files, [replaced]: content });
+    const found = await compareBuilds(await side("one"), await side("two"));
+    expect([...found.styleChanged.keys()]).toEqual(["/faq"]);
   });
 });

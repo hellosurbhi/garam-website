@@ -277,6 +277,12 @@ async function measureBlocks(page, whole) {
             .filter(Boolean)
             .join(" ")
             .replace(/(\\/_astro\\/[^ ]*?)\\.[A-Za-z0-9_-]{8}(?=\\.[a-z0-9]+(?:[ ?#]|$))/g, "$1"),
+          // WHY: what a script types into a field is in no attribute or style.
+          state: JSON.stringify(
+            [el, ...el.querySelectorAll("input, textarea, select")]
+              .filter((c) => c.matches("input, textarea, select"))
+              .map((c) => [c.value, c.checked]),
+          ),
           rect: rect(el),
           extra: el.hasAttribute("data-pr-extra"),
           fixed: getComputedStyle(el).position === "fixed",
@@ -412,7 +418,7 @@ async function captureOnce(
         const type = source.headers()["content-type"] ?? "";
         if (
           request.resourceType() !== "document" ||
-          !/text\/html|application\/xhtml/i.test(type)
+          !/text\/html/i.test(type)
         ) {
           return await route.fulfill({ response: source });
         }
@@ -702,34 +708,49 @@ export function differingPixels(left, rights, width, height, covered, size) {
  * pixels reported that unchanged section as changed. Real text and colour
  * changes fill a square; thin lines add up to hundreds.
  */
-// The side of one averaged square, and how far its colour may drift.
-const CELL = 8;
-const DRIFT = 64;
+// How far a colour may fall outside what surrounds it in the other picture.
+const DRIFT = 8;
 
 /**
- * The first row where two equally sized RGBA blocks differ in the average
- * colour of a small square, or null. WHY averaged: a picture drawn a fraction
- * of a pixel lower is resampled, so thousands of its edge pixels differ while
- * each square keeps its colour. An unchanged footer was listed for its logo.
- * Self-contained: it also runs inside the page.
+ * The first row where two equally sized RGBA blocks hold colours the other has
+ * nowhere near, or null. WHY the neighbourhood: a picture drawn a fraction of a
+ * pixel lower is resampled, so its edge pixels take values between their
+ * neighbours. An unchanged footer was listed for its logo. Averaging squares
+ * instead let a moved stripe cancel itself out. Self-contained: it also runs
+ * inside the page.
  */
-export function firstDriftedRow(left, right, width, height, covered, size) {
-  const { cell, drift } = size;
-  for (let top = 0; top < height; top += cell) {
-    for (let start = 0; start < width; start += cell) {
-      const sum = [0, 0, 0];
-      let count = 0;
-      for (let row = top; row < Math.min(height, top + cell); row += 1) {
-        for (let col = start; col < Math.min(width, start + cell); col += 1) {
-          if (covered(row, col)) continue;
-          const i = (row * width + col) * 4;
-          for (let k = 0; k < 3; k += 1) sum[k] += left[i + k] - right[i + k];
-          count += 1;
+export function firstStrayRow(left, right, width, height, covered, size) {
+  const { drift } = size;
+  const strays = (a, b, row, col) => {
+    const i = (row * width + col) * 4;
+    for (let k = 0; k < 3; k += 1) {
+      const value = a[i + k];
+      if (Math.abs(value - b[i + k]) <= drift) continue;
+      let low = 255;
+      let high = 0;
+      for (let y = row - 1; y <= row + 1; y += 1) {
+        for (let x = col - 1; x <= col + 1; x += 1) {
+          if (y < 0 || y >= height || x < 0 || x >= width) continue;
+          const near = b[(y * width + x) * 4 + k];
+          low = Math.min(low, near);
+          high = Math.max(high, near);
         }
       }
-      if (sum.reduce((all, n) => all + Math.abs(n), 0) > drift * count) {
-        return top;
+      if (value < low - drift || value > high + drift) return true;
+    }
+    return false;
+  };
+  let count = 0;
+  let first = null;
+  for (let row = 0; row < height; row += 1) {
+    for (let col = 0; col < width; col += 1) {
+      if (covered(row, col)) continue;
+      if (!strays(left, right, row, col) && !strays(right, left, row, col)) {
+        continue;
       }
+      first ??= row;
+      count += 1;
+      if (count === 4) return first;
     }
   }
   return null;
@@ -740,7 +761,7 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
     `globalThis.differingPixels = ${differingPixels.toString()}`,
   );
   await canvasPage.evaluate(
-    `globalThis.firstDriftedRow = ${firstDriftedRow.toString()}`,
+    `globalThis.firstStrayRow = ${firstStrayRow.toString()}`,
   );
   return canvasPage.evaluate(
     async ({ a, b, pairs, size }) => {
@@ -800,7 +821,7 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
           );
         };
         if (identical && !aligned) {
-          return globalThis.firstDriftedRow(
+          return globalThis.firstStrayRow(
             at(x, before, 0),
             at(y, after, 0),
             width,
@@ -833,7 +854,7 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
       a: beforePng,
       b: afterPng,
       pairs,
-      size: { strip: STRIP, context: CONTEXT, cell: CELL, drift: DRIFT },
+      size: { strip: STRIP, context: CONTEXT, drift: DRIFT },
     },
   );
 }

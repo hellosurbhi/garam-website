@@ -165,9 +165,7 @@ const quoted = (el, text) => {
   let next = 0;
   return text.replaceAll(SLOT, () => {
     const child = children[next++];
-    return INLINE.test(child?.tagName)
-      ? child.textContent.replace(/\s+/g, " ")
-      : " ";
+    return INLINE.test(child?.tagName) ? wordsOf(child) : " ";
   });
 };
 
@@ -374,8 +372,11 @@ function diffElement(before, after, path, a, b, memo, out) {
     out.push({
       type: "text",
       path,
-      before: quoted(before, oldText),
-      after: quoted(after, newText),
+      before: oldText.replaceAll(SLOT, " "),
+      after: newText.replaceAll(SLOT, " "),
+      // WHY apart: a link or a name inside the sentence differs from page to
+      // page, and one edit to the words around it became one entry per page.
+      shown: { before: quoted(before, oldText), after: quoted(after, newText) },
       a,
       b,
     });
@@ -595,6 +596,9 @@ const ATTRIBUTE_NAMES = {
   href: "link changed",
   src: "image changed",
   srcset: "image changed",
+  background: "image changed",
+  poster: "image changed",
+  data: "image changed",
   class: "style changed",
   tag: "style changed",
   style: "style changed",
@@ -603,10 +607,12 @@ const ATTRIBUTE_NAMES = {
 // WHY a list: a changed data- attribute or link target paints nothing, and
 // outlining those boxed half the page around one changed date.
 const PAINTED = new Set(
-  "tag class style src srcset width height placeholder value type disabled checked open hidden rows cols".split(
+  "tag class style src srcset background poster data width height placeholder value type disabled checked open hidden rows cols".split(
     " ",
   ),
 );
+
+const PICTURES = new Set("src srcset background poster data".split(" "));
 
 const UNSEEN_NOTE = "behind the scenes change";
 
@@ -627,6 +633,7 @@ export function describeWords(changes) {
   const added = [];
   const removed = [];
   const notes = [];
+  const quotes = new Map();
   for (const change of changes) {
     if (change.type === "moved") {
       notes.push("order changed");
@@ -643,6 +650,11 @@ export function describeWords(changes) {
     }
     added.push(collapse(change.after));
     removed.push(collapse(change.before));
+    for (const side of ["before", "after"]) {
+      if (change.shown) {
+        quotes.set(collapse(change[side]), collapse(change.shown[side]));
+      }
+    }
   }
   const [after, before] = [unique(added), unique(removed)];
   const plus = after.filter((words) => !before.includes(words));
@@ -650,7 +662,7 @@ export function describeWords(changes) {
   // WHY `fold` keeps the full text: two edits that start alike must not merge.
   const media = unique(
     changes.flatMap((c) =>
-      c.name === "src" || c.name === "srcset" ? [c.before, c.after] : [c.media],
+      PICTURES.has(c.name) ? [c.before, c.after] : [c.media],
     ),
   );
   // WHY: the same new words painted a different way are two changes.
@@ -660,8 +672,7 @@ export function describeWords(changes) {
         (c) =>
           c.type === "attribute" &&
           PAINTED.has(c.name) &&
-          c.name !== "src" &&
-          c.name !== "srcset",
+          !PICTURES.has(c.name),
       )
       .map((c) => JSON.stringify([c.name, c.before, c.after])),
   ).sort();
@@ -675,7 +686,9 @@ export function describeWords(changes) {
     // WHY no name: of two swapped items the matcher cannot know which moved.
     notes.unshift(reordered ? "order changed" : "spacing changed");
   }
-  const [x, y] = [plus.join(", "), minus.join(", ")];
+  const [x, y] = [plus, minus].map((list) =>
+    list.map((words) => quotes.get(words) ?? words).join(", "),
+  );
   const seen = unique(notes).filter((note) => note !== UNSEEN_NOTE);
   const said = seen.length > 0 || x || y ? seen : unique(notes);
   return {

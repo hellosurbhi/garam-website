@@ -9,6 +9,7 @@
 - Ticket cards show venue and time. /links leads with tickets and Full Episodes. The home hero buttons say "Buy Tickets" and "Apply to Be on Stage".
 - The home hero shows the minutes of a show's start time (a 7:30 show read as 7 PM).
 - Unused PostHog preconnects removed: analytics goes through /ingest.
+- Pull request screenshots sample a page type when the whole template changes, so the job finishes inside its time limit.
 
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
 

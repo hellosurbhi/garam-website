@@ -116,7 +116,7 @@ export function buildEvidenceBlock({
     // WHY a standing disclosure: the images come from local test builds, and
     // pages whose built files are identical are skipped, so the reader needs
     // to know what "checked" covers.
-    "_Photographed from local builds with test data, not the live site. Pages whose built files are identical are skipped. When only a shared style or script changed, a page type with many pages (cities, events) shows up to 3 examples._",
+    `_Photographed from local builds with test data, not the live site. Pages whose built files are identical are skipped. A page type with many pages (cities, articles, events) shows examples when its pages changed alike, and at most ${MAX_EDITS_PER_TEMPLATE} when the whole page type changed._`,
     "",
   );
   // WHY a size budget, with the leftovers named: GitHub caps a PR description at
@@ -386,6 +386,12 @@ const ASSET_REFERENCE =
   /(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|mp4|webm|css|m?js))/g;
 const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
 const SAMPLE_PER_TEMPLATE = 3;
+// WHY: identical edits group into one sample, but a template change that also
+// prints each page's own city or title gives every page its own edit, so
+// nothing grouped and about 600 pages were photographed until the job hit its
+// time limit. Past this many different edits in one page type the template
+// itself changed, so a spread of that many pages stands for all of them.
+export const MAX_EDITS_PER_TEMPLATE = 12;
 
 const VERBATIM_BLOCK =
   /(<(pre|textarea|script|style)\b[^>]*>)([\s\S]*?)(<\/\2>)/gi;
@@ -620,10 +626,9 @@ export function sampleRoutes(routes, count = SAMPLE_PER_TEMPLATE) {
  * Pages to photograph. New and removed pages and the always pages are
  * photographed in full, as is a page whose markup edit is unlike its
  * template's others. Template pages that received the identical markup edit are
- * sampled, like those that differ only because a shared
- * stylesheet or script changed is photographed for static pages, but for a
- * template with many instances (cities, events) only a sample is, since they
- * share one layout and the same style change shows on all of them alike.
+ * sampled, as are those that differ only because a shared stylesheet or script
+ * changed. A template whose pages have more than MAX_EDITS_PER_TEMPLATE
+ * different edits gets a spread of that many pages.
  */
 export function selectRoutesToShoot({
   changes,
@@ -632,7 +637,7 @@ export function selectRoutesToShoot({
   signatures = new Map(),
 }) {
   const chosen = new Set(always);
-  const assetOnlyByTemplate = new Map();
+  const byTemplate = new Map();
   for (const [route, kind] of changes) {
     if (kind === "same") continue;
     const prefix = templateOf(route);
@@ -640,17 +645,20 @@ export function selectRoutesToShoot({
       // WHY grouped by which files changed: pages that differ by the same
       // stylesheet look alike, so a sample covers them. Pages that differ by
       // different files (four event images replaced) each need their own photo.
-      const group = `${prefix}|${kind}|${signatures.get(route) ?? ""}`;
-      assetOnlyByTemplate.set(group, [
-        ...(assetOnlyByTemplate.get(group) ?? []),
-        route,
-      ]);
+      const group = `${kind}|${signatures.get(route) ?? ""}`;
+      const groups = byTemplate.get(prefix) ?? new Map();
+      groups.set(group, [...(groups.get(group) ?? []), route]);
+      byTemplate.set(prefix, groups);
     } else {
       chosen.add(route);
     }
   }
-  for (const routes of assetOnlyByTemplate.values()) {
-    for (const route of sampleRoutes(routes)) chosen.add(route);
+  for (const groups of byTemplate.values()) {
+    const picks =
+      groups.size > MAX_EDITS_PER_TEMPLATE
+        ? sampleRoutes([...groups.values()].flat(), MAX_EDITS_PER_TEMPLATE)
+        : [...groups.values()].flatMap((routes) => sampleRoutes(routes));
+    for (const route of picks) chosen.add(route);
   }
   return [...chosen];
 }

@@ -12,6 +12,7 @@ import {
   templateFinder,
   pageFingerprint,
   sampleRoutes,
+  MAX_EDITS_PER_TEMPLATE,
   selectRoutesToShoot,
   markupEditSignature,
   diffLines,
@@ -324,6 +325,17 @@ describe("only pages that changed are photographed", () => {
     expect(chosen).toHaveLength(4);
   });
 
+  it("samples a page type where every page has its own edit", () => {
+    const routes = Array.from({ length: 300 }, (_, i) => `/cities/c${i}`);
+    const chosen = selectRoutesToShoot({
+      changes: new Map(routes.map((r) => [r, "html"])),
+      templateOf: () => "/cities/",
+      always: ["/"],
+      signatures: new Map(routes.map((r) => [r, `edit ${r}`])),
+    });
+    expect(chosen).toHaveLength(MAX_EDITS_PER_TEMPLATE + 1);
+  });
+
   it("treats a whitespace-only reformat as no change", () => {
     const before = pageFingerprint("<div><p>a</p></div>", read({}));
     const after = pageFingerprint("<div>\n    <p>a</p>\n  </div>", read({}));
@@ -565,7 +577,7 @@ describe("the description says what the before image is", () => {
     expect(block).toContain("`1234567`");
     expect(block).not.toContain("live now");
     expect(block).toContain("local builds");
-    expect(block).toContain("up to 3 examples");
+    expect(block).toContain("shows examples");
     expect(block).not.toContain("Open the live preview");
   });
 });

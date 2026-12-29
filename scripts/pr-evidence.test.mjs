@@ -102,6 +102,11 @@ const changesFor = (routes, before, after) =>
   new Map(routes.map((r) => [r, pageChanges(doc(before(r)), doc(after(r)))]));
 const entriesFor = (pages) => foldSameWords(groupChanges(pages, cityTemplate));
 
+// WHY longer than the 5s default: these tests read multi megabyte inputs and
+// hundreds of pages, which takes 3s here and more than 5s on a CI runner with
+// coverage on. The default made the required check fail at random.
+vi.setConfig({ testTimeout: 30_000 });
+
 describe("one entry per change, not per page", () => {
   it("reports a footer link added to 240 pages once", () => {
     const routes = [

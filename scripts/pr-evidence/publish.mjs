@@ -16,7 +16,7 @@ const IMAGE_NAME = /^\d{1,2}-(?:phone|desktop)\.png$/;
 // Percent-encoded paths only: no spaces, backticks or angle brackets.
 const ROUTE = /^\/[A-Za-z0-9._~/%+'()!*,;:@&=$#-]{0,300}$/;
 const PREVIEW = /^https:\/\/[A-Za-z0-9.-]+\.vercel\.app\/?$/;
-const MAX_IMAGE_BYTES = 5_000_000;
+export const MAX_IMAGE_BYTES = 5_000_000;
 const PNG_SIGNATURE = Buffer.from("89504e470d0a1a0a", "hex");
 
 const fail = (what) => {
@@ -92,6 +92,8 @@ export async function validateReport(report, outDir) {
 /** Page text as an inert code span: no markup, links, mentions or markers. */
 function quote(text) {
   const safe = text
+    // Invisible and text-direction characters would hide or reorder words.
+    .replace(/\p{Cf}/gu, "")
     .replace(/[`<>|\r\n]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -243,6 +245,7 @@ export function buildFailureBlock({ runUrl, sha }) {
  */
 function ownBlock(text) {
   let fence = null;
+  let html = null;
   let opened = null;
   let start = null;
   let found = null;
@@ -251,17 +254,27 @@ function ownBlock(text) {
     const bare = line.trimEnd();
     // A backtick run followed by another backtick is inline code, not a fence.
     const mark = bare.match(/^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/)?.[1];
-    if (fence) {
+    // An HTML block that keeps its text literal, like a fence does.
+    const raw = bare.match(
+      /^ {0,3}<(pre|script|style|textarea)(?=[\s>]|$)/i,
+    )?.[1];
+    if (html) {
+      if (bare.toLowerCase().includes(`</${html}>`)) html = null;
+    } else if (fence) {
       if (mark?.startsWith(fence) && bare.trim() === mark) fence = null;
     } else if (mark) [fence, opened] = [mark, offset];
-    else if (bare === BLOCK_START) start = offset;
+    else if (raw) {
+      if (!bare.toLowerCase().includes(`</${raw.toLowerCase()}>`)) {
+        [html, opened] = [raw.toLowerCase(), offset];
+      }
+    } else if (bare === BLOCK_START) start = offset;
     else if (bare === BLOCK_END && start !== null) {
       found = { from: start, to: offset + bare.length };
       start = null;
     }
     offset += line.length + 1;
   }
-  return { found, unclosed: fence ? opened : null };
+  return { found, unclosed: fence || html ? opened : null };
 }
 
 /** Swap the evidence block in place, or append it. Everything outside the markers is left byte for byte. */

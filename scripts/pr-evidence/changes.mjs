@@ -42,11 +42,21 @@ export function describeBlocks(doc, skip) {
     const words = clean(name.replace(/[-_]+/g, " "));
     return words ? `${words.slice(0, 40)} block` : `${tag} block`;
   };
+  // WHY script-added elements do not count: one beside <main>'s only wrapper
+  // stopped the live page splitting into the blocks the built HTML has.
+  const written = (el) =>
+    kids(el).filter((c) => !c.hasAttribute("data-pr-added"));
   const expand = (el) => {
     let box = el;
-    while (kids(box).length === 1 && !ownText(box)) box = kids(box)[0];
+    const beside = [];
+    while (written(box).length === 1 && !ownText(box)) {
+      const inner = written(box)[0];
+      beside.push(...kids(box).filter((c) => c !== inner));
+      box = inner;
+    }
     // WHY kept whole with loose text: splitting would leave that text in no block.
-    return kids(box).length > 1 && !ownText(box) ? kids(box) : [box];
+    const split = written(box).length > 1 && !ownText(box);
+    return [...(split ? kids(box) : [box]), ...beside];
   };
   const elements = [];
   for (const child of ownText(doc.body) ? [] : kids(doc.body)) {
@@ -286,6 +296,8 @@ function diffElement(before, after, path, a, b, memo, out) {
       b,
     });
   }
+  // Which answer this is, so only it keeps its starting state in the pictures.
+  const asked = collapse(after.querySelector(":scope > summary")?.textContent);
   for (const name of new Set([...x.keys(), ...y.keys()])) {
     if (x.get(name) === y.get(name)) continue;
     out.push({
@@ -296,6 +308,7 @@ function diffElement(before, after, path, a, b, memo, out) {
       after: y.get(name) ?? "",
       a,
       b,
+      ...(name === "open" && { asked }),
     });
   }
   const [oldText, newText] = [directText(before), directText(after)];
@@ -328,11 +341,25 @@ function diffElement(before, after, path, a, b, memo, out) {
   );
   // WHY an anchor for the missing side: an added card has nothing to outline
   // before, so the picture there centres on the sibling it was added after.
-  let lastA = a;
-  let lastB = b;
+  // The partner of the nearest matched sibling above, else the list itself.
+  const anchor = (path, known, wanted, index) => {
+    let best = null;
+    for (const p of pairs) {
+      if (p[known] === null || p[wanted] === null || p[known] >= index)
+        continue;
+      if (!best || p[known] > best[known]) best = p;
+    }
+    return best ? [...path, best[wanted]] : path;
+  };
   for (const pair of pairs) {
-    const aPath = pair.before === null ? lastA : [...a, pair.before];
-    const bPath = pair.after === null ? lastB : [...b, pair.after];
+    const aPath =
+      pair.before === null
+        ? anchor(a, "after", "before", pair.after)
+        : [...a, pair.before];
+    const bPath =
+      pair.after === null
+        ? anchor(b, "before", "after", pair.before)
+        : [...b, pair.after];
     if (pair.before === null || pair.after === null) {
       const el = pair.before === null ? right[pair.after] : left[pair.before];
       const added = pair.before === null;
@@ -360,8 +387,6 @@ function diffElement(before, after, path, a, b, memo, out) {
         out,
       );
     }
-    if (pair.before !== null) lastA = aPath;
-    if (pair.after !== null) lastB = bPath;
   }
   return out;
 }
@@ -616,8 +641,10 @@ export function groupChanges(pages, templateOf) {
       // WHY only templates are masked: a page called /tickets would otherwise
       // group its /tickets links apart from the same link on other pages.
       const key = exactKey(templateOf(route) ? route : "", block);
-      const group = exact.get(key) ?? { blocks: new Map() };
-      group.blocks.set(route, block);
+      const group = exact.get(key) ?? { blocks: new Map(), repeats: [] };
+      // WHY kept: of two identical sections CSS may hide the one stored first.
+      if (group.blocks.has(route)) group.repeats.push({ route, block });
+      else group.blocks.set(route, block);
       exact.set(key, group);
     }
   }
@@ -630,12 +657,17 @@ export function groupChanges(pages, templateOf) {
       folders.length === 1 && folders[0] !== "-"
         ? `${folders[0]}|${shapeKey(block)}|${block.slot}`
         : key;
-    const entry = merged.get(mergeKey) ?? { blocks: new Map(), variants: 0 };
+    const entry = merged.get(mergeKey) ?? {
+      blocks: new Map(),
+      repeats: [],
+      variants: 0,
+    };
     for (const [route, value] of group.blocks) entry.blocks.set(route, value);
+    entry.repeats.push(...group.repeats);
     entry.variants += 1;
     merged.set(mergeKey, entry);
   }
-  return [...merged.values()].map(({ blocks, variants }) => {
+  return [...merged.values()].map(({ blocks, repeats, variants }) => {
     const routes = [...blocks.keys()].sort();
     const example = exampleRoute(routes);
     const block = blocks.get(example);
@@ -653,6 +685,7 @@ export function groupChanges(pages, templateOf) {
       variants,
       block,
       blocks,
+      alternates: repeats,
       ...describeWords(block.changes),
     };
   });
@@ -673,9 +706,11 @@ export function foldSameWords(entries) {
       first.places.push(entry.label);
       // WHY kept: CSS may hide the first block while this one is on screen.
       const block = entry.blocks?.get(entry.example);
-      if (block) {
-        (first.alternates ??= []).push({ route: entry.example, block });
-      }
+      first.alternates = [
+        ...(first.alternates ?? []),
+        ...(block ? [{ route: entry.example, block }] : []),
+        ...(entry.alternates ?? []),
+      ];
       first.routes = unique([...first.routes, ...entry.routes]).sort();
       continue;
     }

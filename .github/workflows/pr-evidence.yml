@@ -180,8 +180,12 @@ jobs:
           set -euo pipefail
           # WHY: the capture job runs PR code, so its output is untrusted data.
           # Only plain image and data file names are allowed through.
-          if find "$OUT_DIR" -type f | sed "s|^$OUT_DIR/||" | grep -vE '^[A-Za-z0-9._-]+\.(png|json|txt|md)$'; then
-            echo "Unexpected file in the capture output" >&2
+          # WHY a count and never the names: they are untrusted, and a printed
+          # name can be read as a workflow command.
+          names=$(find "$OUT_DIR" -type f) || { echo "Cannot list the capture output" >&2; exit 1; }
+          bad=$(printf '%s\n' "$names" | sed "s|^$OUT_DIR/||" | grep -cvE '^[A-Za-z0-9._-]+\.(png|json|txt|md)$' || true)
+          if [ "$bad" != "0" ]; then
+            echo "$bad unexpected file names in the capture output" >&2
             exit 1
           fi
           base=$(cat "$OUT_DIR/base-sha.txt")
@@ -223,15 +227,14 @@ jobs:
             else
               git checkout -q --orphan pr-screenshots
             fi
-            mkdir -p "$dest"
-            # A PR with no visible change produces no images.
-            if [ ! -s "$RUNNER_TEMP/images.txt" ]; then exit 0; fi
+            # No images and none from an earlier run of this commit: done.
+            if [ ! -s "$RUNNER_TEMP/images.txt" ] && [ -z "$(git ls-files "$dest")" ]; then exit 0; fi
             # A rerun of this commit replaces its own pictures, so none are left
             # behind that the description no longer shows.
             git rm -q --ignore-unmatch "$dest/*.png"
             mkdir -p "$dest"
             while read -r name; do cp "$OUT_DIR/$name" "$dest/"; done < "$RUNNER_TEMP/images.txt"
-            git add "$dest"
+            if [ -s "$RUNNER_TEMP/images.txt" ]; then git add "$dest"; fi
             # WHY the diff check: a rerun after a failed description update
             # copies identical PNGs, and a plain commit then exits 1 under set -e
             # so the rerun never reached the push or the body step. The push

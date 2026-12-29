@@ -64,6 +64,8 @@ export const STYLE_PROPERTIES =
  * [hidden] element, or CSS that shows one, would otherwise shift every sibling.
  */
 export function stampExtras(skip) {
+  // Wrappers a browser adds by itself, so they are never in the source tags.
+  const implied = /^(HTML|HEAD|BODY|TBODY|COLGROUP)$/;
   const seen = new WeakSet();
   let parsed = false;
   const stamp = (records) => {
@@ -73,7 +75,16 @@ export function stampExtras(skip) {
         for (const el of [node, ...node.querySelectorAll("*")]) {
           if (seen.has(el)) continue;
           seen.add(el);
-          if (parsed || el.matches(skip)) el.setAttribute("data-pr-extra", "");
+          // WHY the source mark too: a classic script inserts while the page is
+          // still parsing, so timing alone counted its elements as markup.
+          // Ignored when the page was not marked at all.
+          const unsourced =
+            document.documentElement.hasAttribute("data-pr-src") &&
+            !el.hasAttribute("data-pr-src") &&
+            !implied.test(el.tagName);
+          const added = parsed || unsourced;
+          if (added) el.setAttribute("data-pr-added", "");
+          if (added || el.matches(skip)) el.setAttribute("data-pr-extra", "");
         }
       }
     }
@@ -91,11 +102,24 @@ export function stampExtras(skip) {
   );
 }
 
+// Comments, then raw text elements (only their opening tag counts), then tags.
+const SOURCE_TAG =
+  /<!--[\s\S]*?-->|<(script|style|noscript|textarea|title)\b((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?<\/\1\s*>)|<([a-zA-Z][^\s/>]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/gi;
+
+/** Mark every element written in the page source, so stampExtras can tell. */
+export function stampSource(html) {
+  return html.replace(SOURCE_TAG, (all, raw, rawRest, body, tag, rest) => {
+    if (raw) return `<${raw} data-pr-src=""${rawRest}>${body}`;
+    if (tag) return `<${tag} data-pr-src=""${rest}>`;
+    return all;
+  });
+}
+
 /**
  * Open every FAQ answer. WHY the toggle listener: the site's accordions close
  * the other answers when one opens, which left every answer shut again.
  */
-export function openAnswers() {
+export function openAnswers(keep = []) {
   document.addEventListener(
     "toggle",
     (event) => event.stopImmediatePropagation(),
@@ -103,7 +127,10 @@ export function openAnswers() {
   );
   for (const details of document.querySelectorAll("main details")) {
     details.removeAttribute("name");
-    details.open = true;
+    // WHY some are left alone: where the change is which answer starts open,
+    // that one keeps its own state and every other answer still opens.
+    const asked = details.querySelector("summary")?.textContent;
+    if (!keep.includes(asked?.replace(/\s+/g, " ").trim())) details.open = true;
   }
 }
 
@@ -242,11 +269,21 @@ async function captureOnce(browser, viewport, url, route, { keepAnswers }) {
     // WHY only this build's own origin is allowed: the pages also call Google
     // Tag Manager, Meta Pixel and PostHog. Letting them load made captures
     // differ at random and sent hundreds of needless requests from the runner.
-    await context.route("**/*", (request) => {
-      const target = new URL(request.request().url());
-      return target.origin === origin && target.pathname !== "/api/geo"
-        ? request.continue()
-        : request.abort();
+    await context.route("**/*", async (route) => {
+      const request = route.request();
+      const target = new URL(request.url());
+      if (target.origin !== origin || target.pathname === "/api/geo") {
+        return route.abort();
+      }
+      if (request.resourceType() !== "document") return route.continue();
+      const source = await route.fetch({ maxRedirects: 0 });
+      if (source.status() >= 300 && source.status() < 400) {
+        return route.continue();
+      }
+      return route.fulfill({
+        response: source,
+        body: stampSource(await source.text()),
+      });
     });
     await context.addInitScript(stampExtras, SKIP_SELECTOR);
     const page = await context.newPage();
@@ -269,7 +306,7 @@ async function captureOnce(browser, viewport, url, route, { keepAnswers }) {
     });
     // WHY answers are opened: a reworded FAQ answer is otherwise never in a
     // picture. Not where the change is which answer starts open.
-    if (!keepAnswers) await page.evaluate(openAnswers);
+    await page.evaluate(openAnswers, keepAnswers ?? []);
     // WHY scroll the whole page first: a full-page screenshot never scrolls, so
     // sections that reveal on scroll stay blurred or blank and CSS background
     // photos further down never start loading (the sponsorship stats section
@@ -354,12 +391,76 @@ export function focusable(located, absent) {
 
 export const rectAt = (block, path) => nodeAt(block, path).rect;
 
+// Rows compared together, and the rows either side that pick their shift.
+const STRIP = 4;
+const CONTEXT = 2;
+
+/**
+ * Count the pixels that differ between two equally sized RGBA blocks. `rights`
+ * holds the second block read at each tried vertical shift.
+ * WHY a shift per strip and not per block: text moved by a fraction of a pixel
+ * rounds up in some lines and not in others, so no single shift matched and
+ * every letter of an unchanged section counted as changed (/links).
+ * WHY the context rows: chosen on the strip alone, a shift could slide an added
+ * 1px line out of view. Self-contained: it also runs inside the page.
+ */
+export function differingPixels(left, rights, width, height, covered, size) {
+  const { strip, context } = size;
+  // WHY no margin on thin blocks: a 1px rule is all margin.
+  const edge = height > 2 ? 1 : 0;
+  const differs = (right, row, col) => {
+    const i = (row * width + col) * 4;
+    const delta =
+      Math.abs(left[i] - right[i]) +
+      Math.abs(left[i + 1] - right[i + 1]) +
+      Math.abs(left[i + 2] - right[i + 2]);
+    return delta > 24 && !covered(row, col);
+  };
+  let differing = 0;
+  let densest = 0;
+  let first = null;
+  let widestRow = 0;
+  const squares = new Map();
+  for (let start = edge; start < height - edge; start += strip) {
+    const end = Math.min(start + strip, height - edge);
+    const from = Math.max(edge, start - context);
+    const to = Math.min(height - edge, end + context);
+    let chosen = rights[0];
+    let fewest = Infinity;
+    for (const right of rights) {
+      let count = 0;
+      for (let row = from; row < to && count < fewest; row += 1) {
+        for (let col = 0; col < width; col += 1) {
+          if (differs(right, row, col)) count += 1;
+        }
+      }
+      if (count < fewest) [chosen, fewest] = [right, count];
+      if (count === 0) break;
+    }
+    if (fewest === 0) continue;
+    for (let row = start; row < end; row += 1) {
+      let inRow = 0;
+      for (let col = 0; col < width; col += 1) {
+        if (!differs(chosen, row, col)) continue;
+        differing += 1;
+        inRow += 1;
+        first ??= row;
+        const square = (row >> 4) * 4096 + (col >> 4);
+        const inSquare = (squares.get(square) ?? 0) + 1;
+        squares.set(square, inSquare);
+        densest = Math.max(densest, inSquare);
+      }
+      widestRow = Math.max(widestRow, inRow);
+    }
+  }
+  return { differing, densest, widestRow, first };
+}
+
 /**
  * For each pair of block rectangles, the first row that differs, or null when
  * they look the same. WHY per block and not per page: each side is cut out at
  * its own position, so content added higher up moves a block without marking
- * it changed. WHY a one pixel shift is tried: a fractional height above can
- * round the same block onto a different pixel row.
+ * it changed.
  * WHY differences must be dense or many: the same round photo resampled after
  * moving down the page differs in scattered edge pixels (97 of them, at most
  * 20 in any 16 pixel square, on the home page hosts section). Counting any 12
@@ -367,8 +468,11 @@ export const rectAt = (block, path) => nodeAt(block, path).rect;
  * changes fill a square; thin lines add up to hundreds.
  */
 export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
+  await canvasPage.evaluate(
+    `globalThis.differingPixels = ${differingPixels.toString()}`,
+  );
   return canvasPage.evaluate(
-    async ({ a, b, pairs }) => {
+    async ({ a, b, pairs, size }) => {
       const load = async (data) => {
         const img = new Image();
         img.src = `data:image/png;base64,${data}`;
@@ -393,61 +497,44 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
         const at = (ctx, r, dy) =>
           ctx.getImageData(Math.round(r.x), Math.round(r.y) + dy, width, height)
             .data;
-        const left = at(x, before, 0);
-        let best = null;
-        for (const dy of [0, -1, 1]) {
-          const right = at(y, after, dy);
-          let differing = 0;
-          let densest = 0;
-          let first = null;
-          let widestRow = 0;
-          // WHY no margin on thin blocks: a 1px rule is all margin.
-          const edge = height > 2 ? 1 : 0;
-          const squares = new Map();
-          for (let row = edge; row < height - edge; row += 1) {
-            let inRow = 0;
-            const pageY = Math.round(after.y) + row;
-            for (let col = 0; col < width; col += 1) {
-              const i = (row * width + col) * 4;
-              const delta =
-                Math.abs(left[i] - right[i]) +
-                Math.abs(left[i + 1] - right[i + 1]) +
-                Math.abs(left[i + 2] - right[i + 2]);
-              if (delta <= 24) continue;
-              const pageX = Math.round(after.x) + col;
-              const covered = ignore.some(
-                (r) =>
-                  pageX >= r.x &&
-                  pageX < r.x + r.width &&
-                  pageY >= r.y &&
-                  pageY < r.y + r.height,
-              );
-              if (covered) continue;
-              differing += 1;
-              inRow += 1;
-              widestRow = Math.max(widestRow, inRow);
-              first ??= row;
-              const square = (row >> 4) * 4096 + (col >> 4);
-              const inSquare = (squares.get(square) ?? 0) + 1;
-              squares.set(square, inSquare);
-              densest = Math.max(densest, inSquare);
-            }
-          }
-          // A line across half the block is a divider or border, not noise.
-          const noise = exact
-            ? differing < 4
-            : densest < 28 && differing < 500 && widestRow < width / 2;
-          if (noise && !resized) return null;
-          if (!best || differing < best.differing) best = { differing, first };
-        }
+        const covered = (row, col) => {
+          const pageX = Math.round(after.x) + col;
+          const pageY = Math.round(after.y) + row;
+          return ignore.some(
+            (r) =>
+              pageX >= r.x &&
+              pageX < r.x + r.width &&
+              pageY >= r.y &&
+              pageY < r.y + r.height,
+          );
+        };
+        const { differing, densest, widestRow, first } =
+          globalThis.differingPixels(
+            at(x, before, 0),
+            [0, -1, 1].map((dy) => at(y, after, dy)),
+            width,
+            height,
+            covered,
+            size,
+          );
+        // A line across half the block is a divider or border, not noise.
+        const noise = exact
+          ? differing < 4
+          : densest < 28 && differing < 500 && widestRow < width / 2;
+        if (noise && !resized) return null;
         // Nothing differs in the shared part: the change is the added tail.
-        return best.first ?? (resized ? height - 1 : null);
+        return first ?? (resized ? height - 1 : null);
       };
       return pairs.map(({ before, after, ignore, exact }) =>
         firstDifference(before, after, ignore, exact),
       );
     },
-    { a: beforePng, b: afterPng, pairs },
+    {
+      a: beforePng,
+      b: afterPng,
+      pairs,
+      size: { strip: STRIP, context: CONTEXT },
+    },
   );
 }
 
@@ -509,8 +596,10 @@ export function snapCrop(tree, crop) {
   }
   if (to - from > MAX_HEIGHT) {
     to = from + MAX_HEIGHT;
-    const last = cut(to);
-    if (last && last[0] - 4 > from) to = Math.round(last[0] - 4);
+    // Repeated: the line above the one just avoided can sit on the new edge.
+    for (let last = cut(to); last && last[0] - 4 > from; last = cut(to)) {
+      to = Math.round(last[0] - 4);
+    }
   }
   return { from, to };
 }
@@ -539,9 +628,9 @@ export function cropRegion(blockRect, changeRects, pageHeight) {
  * Draw BEFORE and AFTER into one labelled picture, with the changed elements
  * outlined. Phone sides sit next to each other, desktop sides are stacked.
  */
-export async function compose(canvasPage, { sides, stacked }) {
+export async function compose(canvasPage, { sides, stacked, maxBytes }) {
   return canvasPage.evaluate(
-    async ({ sides, stacked, maxHeight }) => {
+    async ({ sides, stacked, maxHeight, maxBytes }) => {
       const images = [];
       for (const side of sides) {
         let img = null;
@@ -614,8 +703,20 @@ export async function compose(canvasPage, { sides, stacked }) {
         if (stacked) y += height + LABEL + GAP;
         else x += widest + GAP;
       });
-      return canvas.toDataURL("image/png").split(",")[1];
+      // WHY shrunk and not rejected: the publisher refuses an oversized file,
+      // and one noisy photo would then fail the whole run.
+      let out = canvas;
+      let data = out.toDataURL("image/png").split(",")[1];
+      while (maxBytes && (data.length * 3) / 4 > maxBytes && out.width > 100) {
+        const small = document.createElement("canvas");
+        small.width = Math.round(out.width * 0.75);
+        small.height = Math.round(out.height * 0.75);
+        small.getContext("2d").drawImage(out, 0, 0, small.width, small.height);
+        out = small;
+        data = out.toDataURL("image/png").split(",")[1];
+      }
+      return data;
     },
-    { sides, stacked, maxHeight: MAX_HEIGHT },
+    { sides, stacked, maxHeight: MAX_HEIGHT, maxBytes },
   );
 }

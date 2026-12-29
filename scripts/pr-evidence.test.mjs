@@ -16,14 +16,16 @@ import {
   takeTurns,
   templateFinder,
   restyledPart,
+  restyledParts,
+  fullReport,
   styleDigest,
   styleVariants,
   candidateSightings,
-  markupOnly,
 } from "./pr-evidence.mjs";
 import {
   alignLists,
   describeWords,
+  describeBlocks,
   foldSameWords,
   groupChanges,
   overlayWords,
@@ -42,6 +44,8 @@ import {
   focusable,
   openAnswers,
   stampExtras,
+  stampSource,
+  differingPixels,
   STYLE_PROPERTIES,
 } from "./pr-evidence/capture.mjs";
 import {
@@ -1124,11 +1128,6 @@ describe("fifth review round", () => {
     });
   });
 
-  it("trusts pixels of moved blocks only when a file changed", () => {
-    expect(markupOnly(["markup", "hidden content"])).toBe(true);
-    expect(markupOnly(["markup", "index.css"])).toBe(false);
-  });
-
   it("does not cut through a short row or a line of a long paragraph", () => {
     const row = node({
       rect: { y: 390, height: 60 },
@@ -1211,5 +1210,168 @@ describe("fifth review round", () => {
     );
     expect(block).not.toContain("****");
     expect(block).toContain("**1. page**");
+  });
+
+  const WIDTH = 40;
+  const HEIGHT = 40;
+  const image = (ink) => {
+    const data = new Uint8Array(WIDTH * HEIGHT * 4).fill(255);
+    for (const [row, col] of ink)
+      data.fill(0, (row * WIDTH + col) * 4, (row * WIDTH + col) * 4 + 3);
+    return data;
+  };
+  // Three shifts of `after`, read the way the page reads them.
+  const shifts = (ink) =>
+    [0, -1, 1].map((dy) =>
+      image(
+        ink
+          .map(([row, col]) => [row - dy, col])
+          .filter(([row]) => row >= 0 && row < HEIGHT),
+      ),
+    );
+  const count = (before, after) =>
+    differingPixels(image(before), shifts(after), WIDTH, HEIGHT, () => false, {
+      strip: 4,
+      context: 2,
+    }).differing;
+  const line = (row, from = 5, to = 25) =>
+    Array.from({ length: to - from }, (_, i) => [row, from + i]);
+
+  it("ignores lines of text that round to different pixel rows", () => {
+    const before = [...line(8), ...line(28)];
+    expect(count(before, [...line(8), ...line(29)])).toBe(0);
+    expect(count(before, [...line(7), ...line(28)])).toBe(0);
+  });
+
+  it.each([5, 8, 9, 12, 13, 20, 21])(
+    "still sees a 1px line added on row %i",
+    (row) => {
+      expect(count([], line(row))).toBeGreaterThan(0);
+    },
+  );
+
+  it("still sees changed words", () => {
+    expect(count(line(10), line(10, 26, 38))).toBeGreaterThan(0);
+  });
+
+  it("does not count elements inserted during parsing as markup", () => {
+    const marked = stampSource(
+      '<!DOCTYPE html><html><head><script>if (a < b) x("<p>")</script></head><body><!-- <i> --><div title="a>b"><br/></div></body></html>',
+    );
+    expect(marked).toContain(
+      '<script data-pr-src="">if (a < b) x("<p>")</script>',
+    );
+    expect(marked).toContain("<!-- <i> -->");
+    expect(marked).toContain(
+      '<div data-pr-src="" title="a>b"><br data-pr-src=""/>',
+    );
+    expect(marked.startsWith("<!DOCTYPE html>")).toBe(true);
+  });
+
+  it("splits the same blocks when a script adds a sibling to the wrapper", () => {
+    document.body.innerHTML =
+      '<main><div class="w"><section>a</section><section>b</section></div><aside data-pr-added="">x</aside></main>';
+    const keys = describeBlocks(document, "[data-nothing]").map((b) => b.key);
+    expect(keys).toEqual(["section", "section", "aside"]);
+    document.body.innerHTML = "";
+  });
+
+  it("keeps only the asked answer in its starting state", () => {
+    document.body.innerHTML =
+      "<main><details><summary>One  two</summary>a</details><details><summary>Three</summary>b</details></main>";
+    openAnswers(["One two"]);
+    expect(
+      [...document.querySelectorAll("details")].map((d) => d.open),
+    ).toEqual([false, true]);
+    document.body.innerHTML = "";
+  });
+
+  it("finds every restyled element in a block", () => {
+    const was = node({ children: [node({ text: "a" }), node({ text: "b" })] });
+    const now = node({
+      children: [
+        node({ text: "a", style: "x" }),
+        node({ text: "b", style: "y" }),
+      ],
+    });
+    expect(restyledParts(was, now).map((p) => p.after)).toEqual(now.children);
+  });
+
+  it("keeps both of two identical sections on one page", async () => {
+    const page = (word) =>
+      `<html><body><main><section class="s"><p>${word}</p></section><section class="s"><p>${word}</p></section></main></body></html>`;
+    const before = await tempDir();
+    const after = await tempDir();
+    await writeFile(path.join(before, "index.html"), page("Old"));
+    await writeFile(path.join(after, "index.html"), page("New"));
+    const found = await compareBuilds(before, after);
+    const [kept] = entriesFor(found.pages);
+    expect(candidateSightings(kept).map((s) => s.block.after.ordinal)).toEqual([
+      0, 1,
+    ]);
+  });
+
+  it("keeps the same head style edit on two one-off pages apart", async () => {
+    const site = async (a, b) => {
+      const dir = await tempDir();
+      const page = (css) =>
+        `<html><head><style>${css}</style></head><body><p>x</p></body></html>`;
+      await writeFile(path.join(dir, "index.html"), page(a));
+      await writeFile(path.join(dir, "faq.html"), page(b));
+      return dir;
+    };
+    const found = await compareBuilds(
+      await site("p{color:red}", "p{color:red}"),
+      await site("p{color:blue}", "p{color:green}"),
+    );
+    const [one, two] = [...found.styleChanged.values()].map((c) => c.causes);
+    expect(one).not.toEqual(two);
+  });
+
+  it("looks at a page whose only change is spacing beside a block tag name", async () => {
+    const site = async (gap) => {
+      const dir = await tempDir();
+      await writeFile(
+        path.join(dir, "index.html"),
+        `<html><body><div>a</div>${gap}<div>b</div></body></html>`,
+      );
+      return dir;
+    };
+    const found = await compareBuilds(await site(""), await site(" "));
+    expect(found.styleChanged.get("/").causes).toEqual(["source spacing"]);
+  });
+
+  it("writes page words into the download as plain text", () => {
+    const text = fullReport([
+      {
+        places: ["Home"],
+        routes: ["/"],
+        added: "![x](https://evil.example/p.png) @someone",
+      },
+    ]);
+    expect(text).not.toContain("![x](");
+    expect(text).not.toContain(" @someone");
+  });
+
+  it("ignores markers inside an HTML pre example", () => {
+    const example = `<pre>\n${BLOCK_START}\nold\n${BLOCK_END}\n</pre>`;
+    const body = replaceEvidenceBlock(
+      example,
+      `${BLOCK_START}\nnew\n${BLOCK_END}`,
+    );
+    expect(body.startsWith(example)).toBe(true);
+    expect(body).toContain("new");
+  });
+
+  it("names the answer whose starting state changed", async () => {
+    const page = (open) =>
+      `<html><body><main><details${open}><summary>How  much?</summary>x</details></main></body></html>`;
+    const before = await tempDir();
+    const after = await tempDir();
+    await writeFile(path.join(before, "index.html"), page(""));
+    await writeFile(path.join(after, "index.html"), page(" open"));
+    const { pages } = await compareBuilds(before, after);
+    const asked = pages.get("/")[0].changes.map((c) => c.asked);
+    expect(asked).toEqual(["How much?"]);
   });
 });

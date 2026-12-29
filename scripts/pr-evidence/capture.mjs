@@ -236,7 +236,7 @@ async function measureBlocks(page, whole) {
           return [...values(getComputedStyle(el)), ...pseudo]
             .join("\\n")
             .split(location.origin).join("")
-            .replace(/\\.[A-Za-z0-9_-]{8}\\.(?=[a-z0-9]+["')])/g, ".");
+            .replace(/(\\/_astro\\/[^"')]*?)\\.[A-Za-z0-9_-]{8}(?=\\.[a-z0-9]+["')])/g, "$1");
         };
         const lines = (el) =>
           [...el.childNodes]
@@ -251,15 +251,32 @@ async function measureBlocks(page, whole) {
                 height: r.height,
               }));
             });
+        // WHY resolved: a replaced file is matched by its full path.
+        const address = (value) => {
+          if (!URL.canParse(value, document.baseURI)) return value;
+          const url = new URL(value, document.baseURI);
+          return url.origin === location.origin ? url.pathname : url.href;
+        };
+        const sources = (el) => {
+          const src = el.getAttribute("src");
+          const set = (el.getAttribute("srcset") ?? "")
+            .split(/,\\s+|(?<=\\s[\\d.]+[wx]),/)
+            .map((candidate) => {
+              const [url, size] = candidate.trim().split(/\\s+/);
+              return url ? [address(url), size].filter(Boolean).join(" ") : "";
+            });
+          const poster = el.getAttribute("poster");
+          return [src && address(src), poster && address(poster), ...set];
+        };
         const tree = (el) => ({
           tag: el.tagName,
           text: el.textContent.replace(/\\s+/g, " ").trim(),
           style: styleOf(el),
           media: [el, ...el.querySelectorAll("img, source, video")]
-            .flatMap((m) => [m.getAttribute("src"), m.getAttribute("srcset")])
+            .flatMap(sources)
             .filter(Boolean)
             .join(" ")
-            .replace(/\\.[A-Za-z0-9_-]{8}\\.(?=[a-z0-9]+)/g, "."),
+            .replace(/(\\/_astro\\/[^ ]*?)\\.[A-Za-z0-9_-]{8}(?=\\.[a-z0-9]+)/g, "$1"),
           rect: rect(el),
           extra: el.hasAttribute("data-pr-extra"),
           fixed: getComputedStyle(el).position === "fixed",
@@ -545,10 +562,14 @@ export function differingPixels(left, rights, width, height, covered, size) {
   };
   // WHY only where both blocks start at the same fraction of a pixel: otherwise
   // the browser rounds plain padding to one row more or less.
-  const thickened = (size.aligned === false ? [] : [
-    [0, 1],
-    [height - 1, -1],
-  ]).flatMap(([from, step]) => {
+  const thickened = (
+    size.aligned === false
+      ? []
+      : [
+          [0, 1],
+          [height - 1, -1],
+        ]
+  ).flatMap(([from, step]) => {
     const [a, b] = [run(left, from, step), run(rights[0], from, step)];
     const alike =
       gap(left, from * width * 4, rights[0], from * width * 4) <= 24;
@@ -583,8 +604,7 @@ export function differingPixels(left, rights, width, height, covered, size) {
     // Only pixels that do differ, and not those the rim already counted.
     count(
       row,
-      (col) =>
-        differs(rights[0], row, col) && !(counted && lost(row, col)),
+      (col) => differs(rights[0], row, col) && !(counted && lost(row, col)),
     );
   }
   for (let start = 2; start < height - 2; start += strip) {
@@ -640,23 +660,37 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
         return ctx;
       };
       const [x, y] = [await load(a), await load(b)];
-      const firstDifference = (before, after, ignore, exact, explained) => {
+      const firstDifference = ({
+        before,
+        after,
+        ignore,
+        exact,
+        explained,
+        bordered,
+      }) => {
         const width = Math.round(before.width);
         const heights = [before, after].map((r) => Math.round(r.height));
         if (width !== Math.round(after.width)) return 0;
         // WHY the shared height is still compared: row 0 showed the top of a
         // tall block when the words that grew it were far below.
         const grown = Math.abs(heights[0] - heights[1]) > 1;
-        const resized = grown && !explained;
+        // WHY one row counts for a border: a bottom border that grew by 1px
+        // adds its row below everything the two have in common.
+        const resized =
+          (grown && !explained) || (bordered && heights[0] !== heights[1]);
         const height = grown ? Math.min(...heights) : heights[0];
         if (width < 1 || height < 1) return null;
         const at = (ctx, r, dy) =>
           ctx.getImageData(Math.round(r.x), Math.round(r.y) + dy, width, height)
             .data;
         const part = (n) => n - Math.floor(n);
-        const aligned = ["y", "height"].every(
-          (key) => Math.abs(part(before[key]) - part(after[key])) < 0.01,
-        );
+        const apart = (key) => Math.abs(part(before[key]) - part(after[key]));
+        // WHY not for a changed border: its extra row is the change.
+        const aligned =
+          bordered ||
+          ["y", "height"].every(
+            (key) => Math.min(apart(key), 1 - apart(key)) < 0.01,
+          );
         const covered = (row, col) => {
           const pageX = Math.round(after.x) + col;
           const pageY = Math.round(after.y) + row;
@@ -686,9 +720,7 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
         // Nothing differs in the shared part: the change is the added tail.
         return first ?? (resized ? height - 1 : null);
       };
-      return pairs.map(({ before, after, ignore, exact, explained }) =>
-        firstDifference(before, after, ignore, exact, explained),
-      );
+      return pairs.map(firstDifference);
     },
     {
       a: beforePng,

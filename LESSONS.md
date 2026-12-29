@@ -16,6 +16,12 @@
 
 **Rule**: Before widening a transitive dependency past its range, install from the lockfile and from the base branch, run the real consumer on real inputs plus one input that hits the changed code (here svgo with `inlineStyles` over child, `:nth-child`, attribute and `:not` selectors) and diff the outputs. Verified identical on 2026-12-25. Remove the override once svgo ships `css-select ^7` (which declares `domutils ^4.0.2`), and re-run `npm audit --audit-level=high --omit=dev`.
 
+## Text patterns cannot read HTML the way a browser does
+
+**What went wrong:** The screenshot tool found file addresses in built pages with regular expressions. Review round after review round turned up another spelling it missed (coded characters, spaces, a `<base>` inside a comment) and each miss meant a replaced picture was never shown.
+**Why:** Each fix added one more pattern for the case just reported, on the assumption that the list of cases was short.
+**Rule:** Read HTML with an HTML parser (`jsdom` here) and addresses with `new URL()`. When a second review finding lands on the same hand-written parser, replace the parser instead of extending it.
+
 ## A screenshot report organised by page cannot be read
 
 **What went wrong:** The PR screenshot tool put 334 pictures in one description for a single new show. Two earlier fixes sampled pages and capped the text, and it was still unreadable.

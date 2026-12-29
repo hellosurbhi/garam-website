@@ -12,6 +12,7 @@ import {
   rm,
   writeFile,
 } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -77,84 +78,66 @@ const MAX_STYLE_PAGES = 60;
 // The first form takes a whole quoted value, so "(" and "," may be in the name.
 const ASSET_REFERENCE =
   /(?<=["']|&(?:quot|apos|#34|#39|#x27);)\/(?!\/)(?:(?!,[\s/]|&(?:quot|apos|#34|#39|#x27);)[^"'\t\n\r?#<>])*\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?=["'?#]|&(?:quot|apos|#34|#39|#x27);)|(?<=["'(\s,=])\/(?:_astro\/[^"'\s)?#,]+|[^"'\s)?#,]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js))/gi;
-const RELATIVE_FILE =
-  /^(?![/#?]|[a-z][a-z0-9+.-]*:)[^?#]+\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)(?:[?#]|$)/i;
-const TAG = /<[a-z][^\s/>]*(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
-const REFERENCE_ATTRIBUTE =
-  /(\s(?:src|srcset|imagesrcset|href|xlink:href|poster|data)\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
+const SERVED_FILE =
+  /\.(?:png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|mp3|pdf|json|css|m?js)$/i;
+const REFERENCE_ATTRIBUTES = new Set(
+  "src srcset imagesrcset href xlink:href poster data".split(" "),
+);
 // WHY quoted values are read to their quote: a name may hold ")".
 const CSS_URL = /(url\(\s*)(?:(")([^"]*)"|(')([^']*)'|([^"'\s)]+))/gi;
-const STYLE_OR_SCRIPT = /(<(style|script)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)/gi;
-const STYLE_ATTRIBUTE = /\sstyle\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+)/gi;
-// One token at a time: a comment, a whole element whose content is only text, or
-// any other tag. WHY whole tags, quotes included: "<base" inside an attribute
-// value is only text.
-const ATTRIBUTES = String.raw`(?:=\s*"[^"]*"|=\s*'[^']*'|=(?!\s*["'])|[^>=])*`;
-const BASE_SCAN = new RegExp(
-  String.raw`<!--[\s\S]*?-->|<(script|style|textarea|title|noscript|noembed|noframes|iframe|xmp)\b${ATTRIBUTES}>[\s\S]*?<\/\1\s*>|<(\/?)([a-z][^\s/>]*)(${ATTRIBUTES})>`,
-  "gi",
-);
-const ATTRIBUTE =
-  /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
-
-/** The page's own <base> address, never one that is only text or inert. */
-function baseAddress(html) {
-  let templates = 0;
-  for (const [, , slash, name, attributes] of html.matchAll(BASE_SCAN)) {
-    const tag = name?.toLowerCase();
-    // WHY never below zero: a stray </template> closes nothing.
-    if (tag === "template") {
-      templates = Math.max(0, templates + (slash ? -1 : 1));
-    } else if (tag === "base" && !slash && templates === 0) {
-      for (const [, key, double, single, bare] of attributes.matchAll(
-        ATTRIBUTE,
-      )) {
-        const href = double ?? single ?? bare;
-        if (key.toLowerCase() === "href" && href) return decodeEntities(href);
-      }
-    }
-  }
-  return "";
-}
-
-const QUOTE_ENTITIES = { quot: '"', apos: "'", "#34": '"', "#39": "'" };
-/** The characters a browser reads where an address writes them as entities. */
-const decodeEntities = (value) =>
-  value
-    .replace(/&(quot|apos|#34|#39);/gi, (_, n) => QUOTE_ENTITIES[n.toLowerCase()])
-    .replace(/&#x27;/gi, "'")
-    .replace(/&(?:amp|#38|#x26);/gi, "&");
 // Only for resolving addresses, never requested.
 const LOCAL = "http://site.invalid";
 const CSS_IMPORT = /(@import\s+["'])([^"']+)/g;
 // import "./a.js", export * from "./b.js" and import("./c.js").
 const RELATIVE_IMPORT = /(\b(?:import|from)\s*\(?\s*["'])(\.{1,2}\/[^"']+)/g;
+// Only under /_astro/ is a middle part a build hash; elsewhere it is the name.
+const HASH_SEGMENT = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}(?=\.[a-z0-9]+$)/i;
+
+const safeDecode = (value) => {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    // A stray % is part of the name.
+    return value;
+  }
+};
+/** One spelling per file: no spaces, quotes or commas left in an address. */
+const canonicalPath = (pathname) =>
+  pathname
+    .split("/")
+    .map((part) => encodeURIComponent(safeDecode(part)).replace(/'/g, "%27"))
+    .join("/");
+/** A file's own name: decoded, without query or build hash. */
+const plainPath = (address) =>
+  safeDecode(address.split(/[?#]/)[0]).replace(HASH_SEGMENT, "$1");
 
 /**
  * WHY: a page may name a file as ./photo.svg. Unresolved, its bytes were never
  * hashed, so replacing the file looked like no change. Only attribute values and
  * url() are read, so a file name in a sentence is left alone.
+ * WHY a parser: patterns over the source text kept missing what a browser reads
+ * (entities, spaces, a <base> in a comment or a template), and each miss hid a
+ * replaced picture. Required here, not imported at the top: the publish job
+ * installs no packages.
  */
 export function absoluteReferences(html, route) {
-  // WHY <base>: it moves where every relative address on the page points. One
-  // written in a comment, a script or a template moves nothing.
-  const base = baseAddress(html);
+  const { JSDOM } = createRequire(import.meta.url)("jsdom");
+  const dom = new JSDOM(html);
+  const { document } = dom.window;
   const page = new URL(route, LOCAL);
+  // WHY <base>: it moves where every relative address on the page points. The
+  // first one with an address counts, even an empty one.
+  const base = document.querySelector("base[href]")?.getAttribute("href") ?? "";
   const root = URL.canParse(base, page) ? new URL(base, page) : page;
   const resolve = (ref) => {
-    // "%76" and "v" are the same address.
-    const plain = ref.replace(/%([0-9a-f]{2})/gi, (all, hex) => {
-      const char = String.fromCharCode(parseInt(hex, 16));
-      return /[a-z0-9._~-]/i.test(char) ? char : all;
-    });
-    if (root.host !== page.host || !RELATIVE_FILE.test(plain)) {
-      return plain.startsWith("/") ? plain : ref;
-    }
-    // WHY: "\\host\a.png" is another host, and "\\[x.png" is no address at all.
-    if (!URL.canParse(plain, root)) return ref;
-    const url = new URL(plain, root);
-    if (url.host !== page.host) return ref;
-    return url.pathname + url.search + url.hash;
+    const value = ref.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, "");
+    // WHY: "\\[x.png" is no address at all.
+    if (!value || /^[#?]/.test(value) || !URL.canParse(value, root)) return ref;
+    const url = new URL(value, root);
+    // Another host, such as "\\host\a.png", is not a file of this build.
+    if (url.host !== page.host || !SERVED_FILE.test(safeDecode(url.pathname)))
+      return ref;
+    return canonicalPath(url.pathname) + url.search + url.hash;
   };
   const styled = (css) =>
     css.replace(CSS_URL, (_, lead, dq, d, sq, s, bare) => {
@@ -176,39 +159,41 @@ export function absoluteReferences(html, route) {
             ),
       )
       .join("");
-  return html
-    .replace(TAG, (tag) =>
-      tag
-        // "&amp;" and "&" are the same address.
-        .replace(/&(?:amp|#38|#x26);/gi, "&")
-        .replace(REFERENCE_ATTRIBUTE, (_, lead, double, single, bare) => {
-          const value = double ?? single ?? bare;
-          const quote =
-            double !== undefined ? '"' : single !== undefined ? "'" : "";
-          const next = /srcset/i.test(lead) ? srcset(value) : resolve(value);
-          return `${lead}${quote}${next}${quote}`;
-        })
-        // WHY decoded: url(&quot;a(1).svg&quot;) is a quoted name to a browser.
-        .replace(STYLE_ATTRIBUTE, (all) => styled(decodeEntities(all))),
-    )
-    .replace(STYLE_OR_SCRIPT, (all, open, name, body, close) => {
-      if (name.toLowerCase() === "style") {
-        const next = styled(body).replace(
-          CSS_IMPORT,
-          (_, lead, ref) => lead + resolve(ref),
-        );
-        return open + next + close;
-      }
-      // JSON and other data only look like code.
-      const type = open.match(/\stype\s*=\s*["']?([^"'\s>]*)/i)?.[1] ?? "";
-      if (type && !/^module$|(?:java|ecma|j|live)script/i.test(type))
-        return all;
-      const next = body.replace(
-        RELATIVE_IMPORT,
+  const code = (element) => {
+    if (element.localName === "style") {
+      element.textContent = styled(element.textContent).replace(
+        CSS_IMPORT,
         (_, lead, ref) => lead + resolve(ref),
       );
-      return open + next + close;
-    });
+    }
+    if (element.localName !== "script") return;
+    // JSON and other data only look like code.
+    const type = element.getAttribute("type") ?? "";
+    if (type && !/^module$|(?:java|ecma|j|live)script/i.test(type)) return;
+    element.textContent = element.textContent.replace(
+      RELATIVE_IMPORT,
+      (_, lead, ref) => lead + resolve(ref),
+    );
+  };
+  const visit = (parent) => {
+    for (const element of parent.querySelectorAll("*")) {
+      if (element.localName === "base") continue;
+      for (const attribute of element.attributes) {
+        const { name, value } = attribute;
+        if (name === "style") attribute.value = styled(value);
+        else if (REFERENCE_ATTRIBUTES.has(name)) {
+          attribute.value = /srcset$/.test(name)
+            ? srcset(value)
+            : resolve(value);
+        }
+      }
+      code(element);
+      // A template's content is a document of its own.
+      if (element.localName === "template") visit(element.content);
+    }
+  };
+  visit(document);
+  return dom.serialize();
 }
 
 const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
@@ -330,9 +315,36 @@ export function sampleRoutes(routes, count = SAMPLE_PER_TEMPLATE) {
 function resolveReference(from, reference) {
   if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|data:|#)/i.test(reference)) return null;
   const clean = reference.split(/[?#]/)[0];
-  return clean.startsWith("/")
-    ? clean
-    : path.posix.join(path.posix.dirname(from), clean);
+  const base = new URL(from, LOCAL);
+  if (!URL.canParse(clean, base)) return null;
+  return canonicalPath(new URL(clean, base).pathname);
+}
+
+/** The first family of a font-family list, the one a browser tries first. */
+const familyName = (list) =>
+  list
+    .split(",")[0]
+    .trim()
+    .replace(/^["']|["']$/g, "")
+    .toLowerCase();
+
+/**
+ * WHY: a measured style names a font by family only, so a replaced font file
+ * matched no element. Each family is recorded with the bytes of its files.
+ */
+function fontFamilies(css, from, files) {
+  for (const [, face] of css.matchAll(/@font-face\s*\{([^}]*)\}/gi)) {
+    const family = face.match(/font-family\s*:\s*([^;]+)/i)?.[1];
+    if (!family) continue;
+    const key = `font:${familyName(family)}`;
+    for (const match of face.matchAll(CSS_URL)) {
+      const target = resolveReference(from, match[3] ?? match[5] ?? match[6]);
+      const hash = target && files.get(plainPath(target));
+      if (!hash) continue;
+      const joined = `${files.get(key) ?? ""}${hash}`;
+      files.set(key, createHash("sha1").update(joined).digest("hex"));
+    }
+  }
 }
 
 // WHY follow references inside stylesheets and scripts, to a depth: a font or
@@ -345,22 +357,14 @@ async function readAssetDeep(dir, ref, files, seen = new Set(), depth = 0) {
   let content;
   try {
     // The address is percent-encoded, the file name on disk is not.
-    let file = ref;
-    try {
-      file = decodeURIComponent(ref);
-    } catch {
-      // A stray % is part of the name.
-    }
+    const file = safeDecode(ref);
     content = await readFile(path.join(dir, path.posix.normalize(file)));
   } catch {
     content = Buffer.from(`missing:${ref}`);
   }
   // WHY each file by its own name: a page names /main.css, while the element
   // that redraws draws the /art.svg inside it.
-  files.set(
-    ref.replace(/^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}(?=\.[a-z0-9]+$)/i, "$1"),
-    createHash("sha1").update(content).digest("hex"),
-  );
+  files.set(plainPath(ref), createHash("sha1").update(content).digest("hex"));
   if (depth >= 3 || !/\.(?:css|m?js)$/.test(ref)) return content;
   const text = content.toString("utf8");
   const found = new Set();
@@ -384,6 +388,7 @@ async function readAssetDeep(dir, ref, files, seen = new Set(), depth = 0) {
       parts.push(await readAssetDeep(dir, target, files, seen, depth + 1));
     }
   }
+  if (ref.endsWith(".css")) fontFamilies(text, ref, files);
   return Buffer.concat(parts);
 }
 
@@ -452,6 +457,8 @@ async function fingerprintRoute(dir, route) {
     for (const ref of resolved.match(ASSET_REFERENCE) ?? []) {
       assets.set(ref, await readAssetDeep(dir, ref, files));
     }
+    // A page may declare its fonts in its own <style>.
+    fontFamilies(resolved, "/", files);
     const fingerprint = pageFingerprint(
       resolved,
       (ref) => assets.get(ref) ?? null,
@@ -939,14 +946,28 @@ export function restyledParts(
 export const restyledPart = (old, now, listed, worded, swapped) =>
   restyledParts(old, now, listed, worded, swapped)[0] ?? null;
 
-/** True when an element draws one of these files. */
-const holds = (node, files) =>
-  files.some((file) => {
-    const name = file.slice(file.lastIndexOf("/") + 1);
-    return [node.media ?? "", node.style].some((text) =>
-      text.split(/[\s"'(/]+/).some((part) => part.split(/[?#)]/)[0] === name),
-    );
-  });
+/** The files an element draws, by their own names. */
+const drawnBy = (node) =>
+  [
+    ...(node.media ?? "").split(/\s+/),
+    ...[...node.style.matchAll(/url\((?:"([^"]*)"|([^)]*))\)/g)].map(
+      (m) => m[1] ?? m[2],
+    ),
+  ]
+    .filter(Boolean)
+    .map(plainPath);
+
+/** True when an element draws one of these files or writes in one of its fonts. */
+const holds = (node, files) => {
+  if (files.length === 0) return false;
+  const drawn = drawnBy(node);
+  const family = node.style.split("\n")[FONT_FAMILY];
+  return files.some((file) =>
+    file.startsWith("font:")
+      ? Boolean(node.text && family && `font:${familyName(family)}` === file)
+      : drawn.includes(file),
+  );
+};
 
 const said = (node) => `${node.text}\u0001${node.media ?? ""}`;
 
@@ -970,6 +991,13 @@ function changedStyles({ before, after }) {
     is[i],
   ]).filter(([, a, b]) => a !== b);
 }
+
+const FONT_FAMILY = STYLE_PROPERTIES.indexOf("font-family");
+const BORDER = /^border-(?:top|right|bottom|left)$/;
+const RESIZES = /^(?:border-(?:top|right|bottom|left)|padding|min-height)$/;
+/** True when one of the changed values is of this kind. */
+const restyles = (part, kind) =>
+  changedStyles(part).some(([i]) => kind.test(STYLE_PROPERTIES[i] ?? ""));
 
 // These paint beyond an element's own box, as ::before and ::after can.
 const PAINTS_OUTSIDE = /shadow|^outline|^transform$|^filter$/;
@@ -1048,6 +1076,8 @@ export function explainsResize({ before, after }, edits, edited) {
     );
   }
   if (edited.has(after) && before.style !== after.style) return false;
+  // WHY: a new 2px border fits the room allowed below, and is not rewording.
+  if (restyles({ before, after }, RESIZES)) return false;
   const [was, is] = [
     margins(
       before.rect,
@@ -1238,6 +1268,7 @@ async function restyledBlocks(
         ignore: ignore.filter((r) => !encloses(r, part.after.rect)),
         exact: true,
         explained: explainsResize(part, edits, edited),
+        bordered: restyles(part, BORDER),
       };
     }),
   );
@@ -1500,7 +1531,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
           const rects = paintedRects(parts);
           // WHY the block's own differing row otherwise: a change far down a
           // tall part was framed on the part's top.
-          let y = Math.max(areas[0]?.y ?? 0, found.rect.y + row);
+          let y = row > 0 ? found.rect.y + row : (areas[0]?.y ?? found.rect.y);
           // A shadow may reach past the block.
           const top = Math.min(found.rect.y, ...areas.map((r) => r.y));
           const bottom = Math.max(

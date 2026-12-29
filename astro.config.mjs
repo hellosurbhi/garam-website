@@ -13,10 +13,8 @@ import {
 } from "./src/data/events.ts";
 import { isUpcomingEvent } from "./src/utils/cityEvents.ts";
 
-import {
-  buildEventRedirects,
-} from "./src/utils/eventRedirects.ts";
-import { isSitemapPage } from "./src/utils/sitemap.ts";
+import { buildEventRedirects } from "./src/utils/eventRedirects.ts";
+import { isSitemapPage, sitemapLastmod } from "./src/utils/sitemap.ts";
 
 const eventRedirects = buildEventRedirects(
   allEvents,
@@ -40,7 +38,7 @@ const SITE = "https://garammasaladating.com";
 const articleLastmod = new Map(
   journalPostsPublished.map((p) => [
     `${SITE}/journal/${p.slug}`,
-    new Date(p.dateModified),
+    sitemapLastmod(p.dateModified, new Date()),
   ]),
 );
 

@@ -39,3 +39,12 @@ export function isSitemapPage(page: string, rules: SitemapRules): boolean {
   }
   return true;
 }
+
+/**
+ * WHY capped at the build time: some published articles carry a later
+ * dateModified, and a sitemap must not report a change that has not happened.
+ */
+export function sitemapLastmod(dateModified: string, now: Date): Date {
+  const authored = new Date(dateModified);
+  return authored > now ? now : authored;
+}

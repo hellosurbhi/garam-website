@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isSitemapPage } from "../src/utils/sitemap";
+import { isSitemapPage, sitemapLastmod } from "../src/utils/sitemap";
 
 const SITE = "https://garammasaladating.com";
 const article = `${SITE}/journal/cuffing-season-desi-edition`;
@@ -40,5 +40,14 @@ describe("isSitemapPage", () => {
     "/singles-mixers",
   ])("lists %s", (path) => {
     expect(included(path)).toBe(true);
+  });
+});
+
+describe("sitemapLastmod", () => {
+  const now = new Date("2026-12-29T12:00:00Z");
+
+  it("keeps the authored date and never reports a future one", () => {
+    expect(sitemapLastmod("2026-10-07", now)).toEqual(new Date("2026-10-07"));
+    expect(sitemapLastmod("2027-01-07", now)).toEqual(now);
   });
 });

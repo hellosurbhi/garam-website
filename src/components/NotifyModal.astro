@@ -171,7 +171,7 @@ const { source = "notify-modal" } = Astro.props;
     let notifyDocId: LeadCaptureResult | null = null;
     let notifyEmail = "";
     // Wording for the show that opened the popup.
-    let wording: { success: string; textSuccess: string } =
+    let wording: { button: string; success: string; textSuccess: string } =
       NOTIFY_MODAL.default;
 
     // Restore focus to the element that opened the modal
@@ -295,7 +295,6 @@ const { source = "notify-modal" } = Astro.props;
           e.target as HTMLFormElement
         ).querySelector<HTMLButtonElement>('[type="submit"]');
         const errorEl = document.getElementById("notify-error");
-        const originalBtnText = submitBtn?.textContent ?? "";
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = NOTIFY_MODAL.sending;
@@ -357,7 +356,9 @@ const { source = "notify-modal" } = Astro.props;
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = originalBtnText;
+            // WHY: the popup may have been reopened for another show while
+            // this request ran, so restore the label of the current variant.
+            submitBtn.textContent = wording.button;
           }
         }
       });

@@ -102,6 +102,44 @@ export const MARQUEE_ITEMS = [
 ];
 
 /** Page-level content strings that aren't tied to a data model. */
+/** Words for the inline email field. Signups are emailed from a separate tool. */
+export const EMAIL_SIGNUP = {
+  placeholder: "Your email",
+  cityPlaceholder: "Your city",
+  button: "Keep Me Posted",
+  success: "You're on the list! We'll email you show news and discount codes.",
+  error: "Something went wrong. Please try again.",
+  linksHeading: "None of these dates work?",
+  linksBody: "Leave your email and we'll tell you about new shows.",
+  cityHeading: "Tell me when {city} has a date",
+  cityBody: "Leave your email and we'll send you the link when tickets open.",
+} as const;
+
+/** The one ask each article block makes. {city} and {date} come from events.ts. */
+export const ARTICLE_ASKS = {
+  ticketHeading: "We're coming to {city}",
+  ticketBody: "{date}. Real singles and real blind dates, live on stage.",
+  ticketButton: "Get Tickets",
+  stickyLabel: "{city}, {date}: Get Tickets",
+  soonHeading: "Tell me when {city} goes on sale",
+  soonBody: "Leave your email and we'll write when tickets open.",
+  cityHeading: "Want a show in your city?",
+  cityBody: "Leave your email and city so we know where to go next.",
+  emailHeading: "Show news and discount codes",
+  emailBody: "New dates and discounts, in your inbox.",
+  findHeading: "See the show live",
+  findBody: "Check the dates and pick your city.",
+  findButton: "Find a Show Near You",
+  clipLabel: "Play a clip from the show",
+  clipTitle: "Garam Masala Dating show highlight",
+} as const;
+
+/** Buying a seat and going on stage are different asks: say which is which. */
+export const HERO_CTAS = {
+  tickets: "Buy Tickets",
+  apply: "Apply to Be on Stage",
+} as const;
+
 export const PAGES = {
   home: {
     description:
@@ -116,6 +154,10 @@ export const PAGES = {
   },
   links: {
     subtitle: "NYC's hottest desi comedy dating show 🌶️",
+    notifyCta: "Notify Me",
+    onSale: "On sale",
+    episodesDescription: "Watch the show on YouTube",
+    followHeading: "Follow the show",
   },
   thankYou: {
     eyebrow: "You're in",
@@ -229,6 +271,9 @@ export const COOKIE_CONSENT = {
 } as const;
 
 export const EVENTS = {
+  notifyCta: "Notify Me",
+  onSale: "Tickets on sale",
+  presaleHeading: "Tickets go on sale soon",
   showName: "Garam Masala Comedy Dating Show",
   ticketCta: "Grab My Spot",
   soldOutCta: "Sold Out",
@@ -330,12 +375,6 @@ export const JOURNAL_CTA_SOCIAL = {
   ariaLabel: "Watch the show",
 } as const;
 
-export const JOURNAL_CTA_WAITLIST = {
-  intro:
-    "We're on a national tour and adding new cities fast. Drop your email and we'll let you know when we hit your city!",
-  ctaLabel: "Alert Me When You're Near",
-} as const;
-
 export const JOURNAL_CTA_TICKETS = {
   introPre: "We tour nationally and internationally. Find out if we're ",
   introPerformingText: "performing near you",
@@ -387,7 +426,6 @@ export const NO_LINK_CTA = {
   card: "Get the Link",
   eventButton: "Send Me the Ticket Link",
   eventNote: "Tickets aren't out yet.",
-  cityButton: "Send Me the Ticket Link",
 } as const;
 
 export const CITY_SIGNUP = {
@@ -399,23 +437,14 @@ export const CITY_SIGNUP = {
   boxText:
     "Get notified about future {city} shows, discount codes, and free ticket drops.",
   boxButton: "Get Notified",
-  announcedStatus: "{city}: {date} at {venue}",
-  announcedStatusNoVenue: "{city}: {date}",
-  announcedStatusText: "Tickets coming soon.",
-  announcedFollow: "Follow for updates before {date}.",
 } as const;
 
 /**
- * Follow CTA shown as the PRIMARY action on city pages with no live event.
+ * Follow buttons under the signup box on city pages with no live event.
  */
 export const CITY_FOLLOW = {
-  // {city} is replaced at render time with the city display name.
-  intro:
-    "No {city} dates are live yet. The show tours nationally and sells out every stop. Watch full episodes while we make our way to you!",
   youtubeLabel: "Watch Full Episodes on YouTube",
   instagramLabel: "Follow on Instagram",
-  waitlistIntro:
-    "Help bring us to {city}! Everyone on the list gets first access when tickets drop.",
   nearbyCtaLabel: "See All Upcoming Shows",
 } as const;
 

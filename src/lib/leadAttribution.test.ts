@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
+  getVisitor,
   bootstrapLeadAttribution,
   buildLeadAttribution,
   getGeoCity,
@@ -314,28 +315,28 @@ describe("buildLeadAttribution", () => {
   /* ── Geo data in build ──────────────────────────────── */
 
   it("includes geoCity when present in sessionStorage", async () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     sessionStorage.setItem("gmd-geo-city", "New York");
     const result = await buildLeadAttribution({ source: "apply" });
     expect(result.geoCity).toBe("New York");
   });
 
   it("includes geoRegion when present in sessionStorage", async () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     sessionStorage.setItem("gmd-geo-region", "NY");
     const result = await buildLeadAttribution({ source: "apply" });
     expect(result.geoRegion).toBe("NY");
   });
 
   it("includes geoCountry when present in sessionStorage", async () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     sessionStorage.setItem("gmd-geo-country", "US");
     const result = await buildLeadAttribution({ source: "apply" });
     expect(result.geoCountry).toBe("US");
   });
 
   it("includes geoTimezone when present in sessionStorage", async () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     sessionStorage.setItem("gmd-geo-timezone", "America/New_York");
     const result = await buildLeadAttribution({ source: "apply" });
     expect(result.geoTimezone).toBe("America/New_York");
@@ -350,7 +351,7 @@ describe("buildLeadAttribution", () => {
   });
 
   it("includes all geo fields when all present", async () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     sessionStorage.setItem("gmd-geo-city", "Boston");
     sessionStorage.setItem("gmd-geo-region", "MA");
     sessionStorage.setItem("gmd-geo-country", "US");
@@ -519,7 +520,7 @@ describe("bootstrapLeadAttribution — geo data", () => {
   });
 
   it("does not fetch geo data on second bootstrap", () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
       .mockResolvedValue(new Response("{}", { status: 200 }));
@@ -552,7 +553,7 @@ describe("bootstrapLeadAttribution — geo data", () => {
       expect(result.geoRegion).toBe("NY");
       expect(result.geoCountry).toBe("US");
       expect(result.geoTimezone).toBe("America/New_York");
-      expect(sessionStorage.getItem("gmd-geo-fetched")).toBe("2");
+      expect(sessionStorage.getItem("gmd-geo-fetched")).toBe("3");
       expect(fetchSpy).not.toHaveBeenCalled();
     },
   );
@@ -679,7 +680,7 @@ describe("bootstrapLeadAttribution — geo data", () => {
     );
     bootstrapLeadAttribution();
     await new Promise((r) => setTimeout(r, 50));
-    expect(sessionStorage.getItem("gmd-geo-fetched")).toBe("2");
+    expect(sessionStorage.getItem("gmd-geo-fetched")).toBe("3");
   });
 
   it("stores only region when response has only region field", async () => {
@@ -792,5 +793,18 @@ describe("bootstrapLeadAttribution — geo data", () => {
     await vi.runAllTimersAsync();
     expect(getGeoCity()).toBe("Boston");
     vi.useRealTimers();
+  });
+});
+
+describe("getVisitor", () => {
+  it("returns the stored situation and show", async () => {
+    sessionStorage.setItem("gmd-geo-fetched", "3");
+    sessionStorage.setItem("gmd-visitor-situation", "on_sale_near");
+    const show = { slug: "new-york", city: "New York, NY", date: "Jan 29" };
+    sessionStorage.setItem("gmd-visitor-show", JSON.stringify(show));
+    await expect(getVisitor()).resolves.toEqual({
+      situation: "on_sale_near",
+      show,
+    });
   });
 });

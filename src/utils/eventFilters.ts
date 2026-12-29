@@ -24,6 +24,14 @@ export function getUpcomingDated(
     .sort((a, b) => a.isoDate!.localeCompare(b.isoDate!));
 }
 
+/** Announced with an on-sale time that has not arrived yet. */
+export function isAwaitingOnSale(
+  event: Pick<EventEntry, "onSaleAt">,
+  now = new Date(),
+): boolean {
+  return !!event.onSaleAt && Date.parse(event.onSaleAt) > now.getTime();
+}
+
 /** A checkout must be open now, not sold out or awaiting its on-sale time. */
 export function hasPurchasableTickets(
   event: EventEntry,
@@ -33,7 +41,7 @@ export function hasPurchasableTickets(
     isDisplayable(event) &&
     Boolean(event.url && event.url !== "#") &&
     !event.soldOut &&
-    (!event.onSaleAt || Date.parse(event.onSaleAt) <= now.getTime())
+    !isAwaitingOnSale(event, now)
   );
 }
 

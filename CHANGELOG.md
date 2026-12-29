@@ -1,5 +1,10 @@
 # Changelog
 
+## fix(cities): one signup box on city pages without tickets (2026-12-29)
+
+- A city page with no tickets on sale says its status once, in one box with one email field: booked cities show the date, time, venue and address, others say "Tell me when {city} has a date". The red waitlist box, the lower button, the repeated signup box and the "no dates are live" paragraph are gone. That box asks for email only.
+- People already on the list still see a booked show's details. Cities with tickets on sale do not change.
+
 ## fix(popup,sponsorship,footer): show details for booked shows, no sponsor prices (2026-12-29)
 
 - The signup popup for a booked show with no ticket link lists the date, time, venue and address.
@@ -23,6 +28,16 @@
 
 - Added Dallas Comedy Club (Sun, Apr 11 2027, 5 PM) and Little Mountain Gallery in Vancouver (Sun, Apr 18 2027, 8 PM). Neither has a ticket link yet, so both show Notify Me.
 - The home and tickets pages list every dated show by date. Shows without a ticket link, sold out or not yet on sale are no longer moved below the others.
+
+## feat(conversion): make each page ask for the right next thing (2026-12-29)
+
+- Checkout, social and "block seen" events are counted once and only when true, and visitors are tagged by whether a show is near them.
+- Shows are never offered for sale before their on-sale time on /links or city pages.
+- An email field sits in the page on /links, /tickets, articles and city pages with no date.
+- Articles place a show or email ask, a clip and a second email ask at section ends, with a named show in the phone bar. The waitlist popup button they replaced is gone.
+- Ticket cards show venue and time. /links leads with tickets and Full Episodes. The home hero buttons say "Buy Tickets" and "Apply to Be on Stage".
+- The home hero shows the minutes of a show's start time (a 7:30 show read as 7 PM).
+- Unused PostHog preconnects removed: analytics goes through /ingest.
 
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
 

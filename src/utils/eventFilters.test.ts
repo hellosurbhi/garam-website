@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { events } from "@/data/events";
-import { getPurchasableUpcoming, getUpcomingDated } from "./eventFilters";
+import {
+  getPurchasableUpcoming,
+  getUpcomingDated,
+  isAwaitingOnSale,
+} from "./eventFilters";
 
 const today = "2026-12-01";
 const now = new Date(`${today}T12:00:00Z`);
@@ -74,5 +78,19 @@ describe("listed show ordering", () => {
       "Presale",
       "Sold",
     ]);
+  });
+});
+
+describe("isAwaitingOnSale", () => {
+  const now = new Date("2026-08-01T00:00:00Z");
+
+  it("is true only before the on-sale time", () => {
+    expect(isAwaitingOnSale({ onSaleAt: "2026-08-02T00:00:00Z" }, now)).toBe(
+      true,
+    );
+    expect(isAwaitingOnSale({ onSaleAt: "2026-07-31T00:00:00Z" }, now)).toBe(
+      false,
+    );
+    expect(isAwaitingOnSale({}, now)).toBe(false);
   });
 });

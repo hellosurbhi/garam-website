@@ -2,8 +2,9 @@
 import type { EventEntry } from "@/data/events";
 import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
 import { formatEventLocation } from "@/utils/eventCity";
-import { formatDisplayTime } from "@/utils/eventDate";
+import { formatDisplayTime, formatOnSaleDate } from "@/utils/eventDate";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
+import { isAwaitingOnSale } from "@/utils/eventFilters";
 import { EVENTS } from "@/data/copy";
 
 interface Props {
@@ -15,6 +16,10 @@ const { event, citySlug } = Astro.props;
 
 const isSoldOut = event.soldOut ?? false;
 const eventLocation = formatEventLocation(event);
+const presale = !isSoldOut && isAwaitingOnSale(event);
+const onSaleLabel = presale
+  ? `${EVENTS.onSale} ${formatOnSaleDate(event.onSaleAt!, event.timezone)}`
+  : "";
 // Sold-out clicks go straight to the Eventbrite/vendor listing (there's no
 // checkout to track), so this is the only place the tagged direct URL is
 // still needed. Live events route through the tracked redirect below.
@@ -81,50 +86,77 @@ const arrowPath2 = "m12 5 7 7-7 7";
    * EventbriteWidgetInit.astro, which mounted it) is retired in favor of
    * this single consistent treatment for both.
    */
-  <div class="vendor-card">
-    <p class="vendor-card__eyebrow">{EVENTS.showName}</p>
-    <p class="vendor-card__date">
-      {event.date}
-      {timeDisplay && (
-        <>
-          {" "}
-          · {EVENTS.doorsLabel} {timeDisplay}
-        </>
-      )}
-    </p>
-    <p class="vendor-card__venue">{venueDisplay}</p>
-    <a
-      href={goHref}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="city-cta city-cta--primary vendor-card__cta"
-      data-go-ticket
-      data-event-slug={event.slug}
-      data-event-vendor={vendorFromUrl(event.url)}
-      {...sharedAttrs}
-    >
-      <span>{EVENTS.getTicketsCta}</span>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="city-cta__arrow"
-        aria-hidden="true"
+  <>
+    {presale && (
+      <button
+        type="button"
+        class="city-cta city-cta--primary"
+        data-waitlist-trigger
+        data-presale-notify={event.onSaleAt}
+        data-event-date={event.isoDate ?? event.date}
+        data-ph-capture="waitlist_click"
+        data-ph-cta="city_presale_notify"
+        data-ph-section="cities"
+        data-cta-position="city_card"
+        data-cta-text={EVENTS.notifyCta}
+        data-event-city={eventLocation}
+        data-city-slug={citySlug}
       >
-        <path d={arrowPath1} />
-        <path d={arrowPath2} />
-      </svg>
-    </a>
-  </div>
+        <span>
+          {event.date}: {EVENTS.notifyCta}. {onSaleLabel}
+        </span>
+      </button>
+    )}
+    <div
+      class="vendor-card"
+      hidden={presale}
+      data-presale-live={presale || undefined}
+    >
+      <p class="vendor-card__eyebrow">{EVENTS.showName}</p>
+      <p class="vendor-card__date">
+        {event.date}
+        {timeDisplay && (
+          <>
+            {" "}
+            · {EVENTS.doorsLabel} {timeDisplay}
+          </>
+        )}
+      </p>
+      <p class="vendor-card__venue">{venueDisplay}</p>
+      <a
+        href={goHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="city-cta city-cta--primary vendor-card__cta"
+        data-go-ticket
+        data-event-slug={event.slug}
+        data-event-vendor={vendorFromUrl(event.url)}
+        {...sharedAttrs}
+      >
+        <span>{EVENTS.getTicketsCta}</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="city-cta__arrow"
+          aria-hidden="true"
+        >
+          <path d={arrowPath1} />
+          <path d={arrowPath2} />
+        </svg>
+      </a>
+    </div>
+  </>
 )}
 
 <script>
+  import "@/lib/presaleReveal";
   import { wireTicketCtaTracking } from "@/lib/ticketCtaTracking";
   wireTicketCtaTracking();
 </script>
@@ -145,6 +177,11 @@ const arrowPath2 = "m12 5 7 7-7 7";
     border-radius: 12px;
     text-align: center;
     scroll-margin-top: 80px;
+  }
+
+  /* display: flex above would otherwise override the hidden attribute. */
+  .vendor-card[hidden] {
+    display: none;
   }
 
   .vendor-card__eyebrow {

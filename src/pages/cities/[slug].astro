@@ -24,9 +24,13 @@ import {
   EVENTS,
   CITY_FOLLOW,
   CITY_SIGNUP,
+  EMAIL_SIGNUP,
   NOTIFY_MODAL,
-  NO_LINK_CTA,
 } from "@/data/copy";
+import InlineEmailSignup from "@/components/email/InlineEmailSignup.astro";
+import ArticleClip from "@/components/journal/ArticleClip.astro";
+import { YOUTUBE_VIDEO_ID } from "@/lib/constants";
+import { isAwaitingOnSale } from "@/utils/eventFilters";
 import { monthDay } from "@/utils/eventDate";
 
 export function getStaticPaths() {
@@ -148,83 +152,28 @@ const relatedPosts = relatedSlugs
 const applyHref =
   city.ctas.find((c) => c.href !== "#waitlist")?.href ?? "/apply";
 
-const waitlistCta = city.ctas.find((c) => c.href === "#waitlist") ?? {
-  label: `Join the ${city.displayName} Waitlist`,
-  href: "#waitlist",
-};
+// The waitlist entry in city data is not rendered: the signup box does that job.
 const applyCtas = city.ctas.filter((c) => c.href !== "#waitlist");
-const staticPrimaryCta = announced
-  ? { label: NO_LINK_CTA.cityButton, href: "#waitlist" }
-  : cityEvents.length === 0
-    ? waitlistCta
-    : null;
-const staticSecondaryCtas = applyCtas;
 
-// State C copy: no live event, so follow CTAs are primary and the waitlist
-// is the data capture beneath. {city} placeholders resolved here.
+// {city} and {date} placeholders resolve here.
 const announcedDate = announced?.isoDate ? monthDay(announced.isoDate) : "";
 const fill = (text: string) =>
-  text
-    .replace("{city}", city.displayName)
-    .replace("{date}", announcedDate)
-    .replace("{venue}", announced?.venue?.name ?? "");
+  text.replace("{city}", city.displayName).replace("{date}", announcedDate);
 
-const followIntro = fill(
-  announced ? CITY_SIGNUP.announcedFollow : CITY_FOLLOW.intro,
-);
-const followWaitlistIntro = announced ? "" : fill(CITY_FOLLOW.waitlistIntro);
-
+// Words for the waitlist popup, opened by inline copy and the on-sale prompt.
 const signup = announced
   ? {
       modalTitle: fill(NOTIFY_MODAL.announced.title),
       modalSubtitle: NOTIFY_MODAL.announced.subtitle,
       modalButton: NOTIFY_MODAL.announced.button,
       modalSuccess: NOTIFY_MODAL.announced.success,
-      boxTitle: fill(NOTIFY_MODAL.announced.title),
-      boxText: NOTIFY_MODAL.announced.subtitle,
-      boxButton: NOTIFY_MODAL.announced.button,
     }
   : {
       modalTitle: fill(CITY_SIGNUP.modalTitle),
       modalSubtitle: fill(CITY_SIGNUP.modalSubtitle),
       modalButton: CITY_SIGNUP.modalButton,
       modalSuccess: CITY_SIGNUP.modalSuccess,
-      boxTitle: CITY_SIGNUP.boxTitle,
-      boxText: fill(CITY_SIGNUP.boxText),
-      boxButton: CITY_SIGNUP.boxButton,
     };
-
-const cityStatus = cityEvents.length
-  ? {
-      label: "Upcoming show",
-      text:
-        cityEvents.length === 1
-          ? `${cityEvents[0].date} tickets are live.`
-          : `${cityEvents.length} upcoming dates are live.`,
-    }
-  : announced
-    ? {
-        label: fill(
-          announced.venue
-            ? CITY_SIGNUP.announcedStatus
-            : CITY_SIGNUP.announcedStatusNoVenue,
-        ),
-        text: CITY_SIGNUP.announcedStatusText,
-      }
-    : city.status === "past"
-      ? {
-          label: "Past show",
-          text: "Join the waitlist for the next drop.",
-        }
-      : city.status === "coming-soon"
-        ? {
-            label: `We're Coming to ${city.displayName}!`,
-            text: `${city.displayName} is on the tour list. Sign up below and help us get there! Everyone on the list gets tickets first when we announce.`,
-          }
-        : {
-            label: `${city.displayName} Waitlist`,
-            text: "No date is live yet. Get on the list and be first when tickets drop.",
-          };
 
 function renderCityText(text: string, href: string): string {
   return text
@@ -273,7 +222,9 @@ function renderCityText(text: string, href: string): string {
       {cityEvents.length > 0 && (
         <section class="city-ticket-hero" aria-label="Buy tickets">
           <h2 class="city-ticket-hero__title">
-            Grab a seat, {cityEvents[0]?.city ?? ""} shows fill fast
+            {cityEvents.every((event) => isAwaitingOnSale(event))
+              ? EVENTS.presaleHeading
+              : `Grab a seat, ${cityEvents[0]?.city ?? ""} shows fill fast`}
           </h2>
           <div class="city-ticket-hero__embeds">
             {cityEvents.map((event) => (
@@ -285,132 +236,39 @@ function renderCityText(text: string, href: string): string {
 
       {city.communityStats && <p class="city-stat">{city.communityStats}</p>}
 
+      {/* No tickets on sale: this box is the one signup on the page, with the
+          video and follow buttons beneath. */}
       {cityEvents.length === 0 && (
-        <a href="#waitlist" class="city-status city-status--demand">
-          <span class="city-status__label">{cityStatus.label}</span>
-          <p class="city-status__text">{cityStatus.text}</p>
-        </a>
-      )}
-
-      {/* Body */}
-      <div class="city-body">
-        {city.bodyParagraphs.map((para) => (
-          <p
-            class="city-paragraph"
-            set:html={renderCityText(para, applyHref)}
-          />
-        ))}
-      </div>
-
-      {/* Deep-dive sections (h2 + paragraphs) for enriched city pages */}
-      {(city.sections ?? []).map((section) => (
-        <section class="city-section">
-          <h2 class="city-section__heading">{section.heading}</h2>
-          {section.paragraphs.map((para) => (
-            <p
-              class="city-paragraph"
-              set:html={renderCityText(para, applyHref)}
+        <>
+          {announced ? (
+            <InlineEmailSignup
+              source="city_booked"
+              heading={fill(NOTIFY_MODAL.announced.title)}
+              body={NOTIFY_MODAL.announced.subtitle}
+              button={NOTIFY_MODAL.announced.button}
+              success={NOTIFY_MODAL.announced.success}
+              city={city.displayName}
+              citySlug={city.slug}
+            >
+              <p slot="details" class="city-booked__details">
+                {announcedDetails(announced).join("\n")}
+              </p>
+            </InlineEmailSignup>
+          ) : (
+            <InlineEmailSignup
+              source="city_no_date"
+              heading={fill(EMAIL_SIGNUP.cityHeading)}
+              body={EMAIL_SIGNUP.cityBody}
+              city={city.displayName}
+              citySlug={city.slug}
             />
-          ))}
-        </section>
-      ))}
-
-      {/* CTAs */}
-      <div class="city-ctas">
-        {/* Per-event repeat CTA, lower on the page than the CityEventTicketEmbed
-             card above. Used to be a same-page scroll anchor (`#buy-{eventbriteId}`)
-             jumping up to the inline Eventbrite embed; that embed is retired (see
-             CityEventTicketEmbed.astro), so it now routes through the same tracked
-             redirect as every other "Get Tickets" CTA on the site instead. */}
-        {cityEvents.map((event) => {
-          const isSoldOut = event.soldOut ?? false;
-          const evLocation = formatEventLocation(event);
-          const evTicketUrl = buildTicketUrl(event);
-          const evTitle = `Garam Masala Dating - ${evLocation} - ${event.date}`;
-          const evCtaText = isSoldOut
-            ? "Sold Out"
-            : `${event.date}: ${EVENTS.ticketCta}`;
-          const goHref = `/api/go/${event.slug}`;
-          const ticketHref = isSoldOut ? evTicketUrl : goHref;
-          return (
-            <a
-              href={ticketHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              class={`city-cta city-cta--primary${isSoldOut ? " city-cta--soldout" : ""}`}
-              data-go-ticket={isSoldOut ? undefined : true}
-              data-no-utm-forward={utmOptOut(event)}
-              data-ph-capture="ticket_click"
-              data-ph-cta="city_event_ticket"
-              data-ph-section="cities"
-              data-ph-price={event.price}
-              data-ph-event-date={event.isoDate ?? event.date}
-              data-ph-event-title={evTitle}
-              data-cta-position="city_event_ticket"
-              data-cta-text={evCtaText}
-              data-event-slug={event.slug}
-              data-event-city={evLocation}
-              data-event-date={event.isoDate ?? event.date}
-              data-event-title={evTitle}
-              data-event-vendor={vendorFromUrl(event.url)}
-              data-city-slug={city.slug}
-              {...(isSoldOut
-                ? {
-                    "data-destination-url": evTicketUrl,
-                    "data-link-url": evTicketUrl,
-                    "data-link-domain": domainFromUrl(evTicketUrl),
-                  }
-                : {})}
-            >
-              <span>{evCtaText}</span>
-              {!isSoldOut && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="city-cta__arrow"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              )}
-            </a>
-          );
-        })}
-        {/* Contextual waitlist prompt for cities with events */}
-        {cityEvents.length > 0 && (
-          <p class="city-waitlist-prompt">
-            {cityEvents.length === 1
-              ? `Can't make it ${cityEvents[0].date}?`
-              : "None of these dates work?"}{" "}
-            <button
-              type="button"
-              class="city-waitlist-prompt__btn"
-              data-waitlist-trigger
-              data-ph-capture="waitlist_click"
-              data-ph-cta="future_show_waitlist"
-              data-ph-section="city_event_ctas"
-              data-cta-position="city_event_waitlist_prompt"
-              data-cta-text="Add your name to the waitlist for future shows."
-              data-event-city={city.displayName}
-              data-city-slug={city.slug}
-            >
-              Add your name to the waitlist for future shows.
-            </button>
-          </p>
-        )}
-        {/* State C: no live event. Follow buttons are the primary CTA (the
-            show only exists on YouTube/Instagram), waitlist is the capture. */}
-        {cityEvents.length === 0 && (
+          )}
+          <ArticleClip
+            videoId={YOUTUBE_VIDEO_ID}
+            place="city"
+            withLink={false}
+          />
           <div class="city-follow">
-            <p class="city-follow__intro">{followIntro}</p>
             <a
               href={SOCIAL_URLS.youtube}
               target="_blank"
@@ -471,13 +329,10 @@ function renderCityText(text: string, href: string): string {
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
               </svg>
             </a>
-            {followWaitlistIntro && (
-              <p class="city-follow__support">{followWaitlistIntro}</p>
-            )}
             <a
               href="/tickets"
               class="city-cta city-follow__btn city-follow__btn--nearby"
-              data-ph-capture="ticket_click"
+              data-ph-capture="tickets_page_click"
               data-ph-cta="city_follow_nearby"
               data-ph-section="city_follow"
               data-cta-position="city_follow_nearby"
@@ -489,74 +344,127 @@ function renderCityText(text: string, href: string): string {
               <span>{CITY_FOLLOW.nearbyCtaLabel}</span>
             </a>
           </div>
-        )}
-        {/* Primary static CTA */}
-        {staticPrimaryCta &&
-          (staticPrimaryCta.href === "#waitlist" ? (
+        </>
+      )}
+
+      {/* Body */}
+      <div class="city-body">
+        {city.bodyParagraphs.map((para) => (
+          <p
+            class="city-paragraph"
+            set:html={renderCityText(para, applyHref)}
+          />
+        ))}
+      </div>
+
+      {/* Deep-dive sections (h2 + paragraphs) for enriched city pages */}
+      {(city.sections ?? []).map((section) => (
+        <section class="city-section">
+          <h2 class="city-section__heading">{section.heading}</h2>
+          {section.paragraphs.map((para) => (
+            <p
+              class="city-paragraph"
+              set:html={renderCityText(para, applyHref)}
+            />
+          ))}
+        </section>
+      ))}
+
+      {/* CTAs */}
+      <div class="city-ctas">
+        {/* Per-event repeat CTA, lower on the page than the CityEventTicketEmbed
+             card above. Used to be a same-page scroll anchor (`#buy-{eventbriteId}`)
+             jumping up to the inline Eventbrite embed; that embed is retired (see
+             CityEventTicketEmbed.astro), so it now routes through the same tracked
+             redirect as every other "Get Tickets" CTA on the site instead. */}
+        {cityEvents
+          .filter((event) => !isAwaitingOnSale(event))
+          .map((event) => {
+            const isSoldOut = event.soldOut ?? false;
+            const evLocation = formatEventLocation(event);
+            const evTicketUrl = buildTicketUrl(event);
+            const evTitle = `Garam Masala Dating - ${evLocation} - ${event.date}`;
+            const evCtaText = isSoldOut
+              ? "Sold Out"
+              : `${event.date}: ${EVENTS.ticketCta}`;
+            const goHref = `/api/go/${event.slug}`;
+            const ticketHref = isSoldOut ? evTicketUrl : goHref;
+            return (
+              <a
+                href={ticketHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`city-cta city-cta--primary${isSoldOut ? " city-cta--soldout" : ""}`}
+                data-go-ticket={isSoldOut ? undefined : true}
+                data-no-utm-forward={utmOptOut(event)}
+                data-ph-capture="ticket_click"
+                data-ph-cta="city_event_ticket"
+                data-ph-section="cities"
+                data-ph-price={event.price}
+                data-ph-event-date={event.isoDate ?? event.date}
+                data-ph-event-title={evTitle}
+                data-cta-position="city_event_ticket"
+                data-cta-text={evCtaText}
+                data-event-slug={event.slug}
+                data-event-city={evLocation}
+                data-event-date={event.isoDate ?? event.date}
+                data-event-title={evTitle}
+                data-event-vendor={vendorFromUrl(event.url)}
+                data-city-slug={city.slug}
+                {...(isSoldOut
+                  ? {
+                      "data-destination-url": evTicketUrl,
+                      "data-link-url": evTicketUrl,
+                      "data-link-domain": domainFromUrl(evTicketUrl),
+                    }
+                  : {})}
+              >
+                <span>{evCtaText}</span>
+                {!isSoldOut && (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="city-cta__arrow"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                )}
+              </a>
+            );
+          })}
+        {/* Contextual waitlist prompt for cities with events */}
+        {cityEvents.length > 0 && (
+          <p class="city-waitlist-prompt">
+            {cityEvents.length === 1
+              ? `Can't make it ${cityEvents[0].date}?`
+              : "None of these dates work?"}{" "}
             <button
               type="button"
-              class="city-cta city-cta--primary"
+              class="city-waitlist-prompt__btn"
               data-waitlist-trigger
               data-ph-capture="waitlist_click"
-              data-ph-cta="city_waitlist"
-              data-ph-section="city_ctas"
-              data-cta-position="city_primary"
-              data-cta-text={staticPrimaryCta.label}
+              data-ph-cta="future_show_waitlist"
+              data-ph-section="city_event_ctas"
+              data-cta-position="city_event_waitlist_prompt"
+              data-cta-text="Add your name to the waitlist for future shows."
               data-event-city={city.displayName}
               data-city-slug={city.slug}
             >
-              <span>{staticPrimaryCta.label}</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="city-cta__arrow"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
+              Add your name to the waitlist for future shows.
             </button>
-          ) : (
-            <a
-              href={staticPrimaryCta.href}
-              class="city-cta city-cta--primary"
-              data-ph-capture="apply_click"
-              data-ph-cta="city_apply"
-              data-ph-section="city_ctas"
-              data-cta-position="city_primary"
-              data-cta-text={staticPrimaryCta.label}
-              data-destination-url={staticPrimaryCta.href}
-              data-event-city={city.displayName}
-              data-city-slug={city.slug}
-            >
-              <span>{staticPrimaryCta.label}</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="city-cta__arrow"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
-          ))}
+          </p>
+        )}
         {/* Secondary CTAs as text links */}
-        {staticSecondaryCtas.map((cta) =>
+        {applyCtas.map((cta) =>
           cta.href === "#waitlist" ? (
             <button
               type="button"
@@ -663,15 +571,14 @@ function renderCityText(text: string, href: string): string {
         </div>
       </dialog>
 
-      {/* Email + phone signup. Renders in every state: for event cities it
-          captures repeat interest, for no-event cities it is the data
-          capture for future tickets that pairs with the follow buttons. */}
-      {
+      {/* Email + phone signup for cities with tickets on sale, to capture
+          interest in later shows. Other cities use the box at the top. */}
+      {cityEvents.length > 0 && (
         <div id="waitlist" class="city-notify">
           <div class="city-notify__steps">
             <div id="city-notify-step1">
-              <h3 class="city-notify__title">{signup.boxTitle}</h3>
-              <p class="city-notify__desc">{signup.boxText}</p>
+              <h3 class="city-notify__title">{CITY_SIGNUP.boxTitle}</h3>
+              <p class="city-notify__desc">{fill(CITY_SIGNUP.boxText)}</p>
               <form
                 id="city-notify-email-form"
                 class="city-notify__form"
@@ -694,7 +601,7 @@ function renderCityText(text: string, href: string): string {
                   hidden
                   role="alert"
                 />
-                <button type="submit">{signup.boxButton}</button>
+                <button type="submit">{CITY_SIGNUP.boxButton}</button>
               </form>
             </div>
             <div id="city-notify-step2" hidden>
@@ -737,7 +644,7 @@ function renderCityText(text: string, href: string): string {
             </div>
           </div>
         </div>
-      }
+      )}
 
       {/* FAQ section */}
       {faqItems && faqItems.length > 0 && (
@@ -1113,43 +1020,6 @@ function renderCityText(text: string, href: string): string {
     margin-bottom: 20px;
   }
 
-  .city-status {
-    display: block;
-    margin: 0 0 28px;
-    padding: 16px 18px;
-    border: 1.5px solid rgba(var(--brand-red-rgb), 0.28);
-    border-radius: 10px;
-    background: rgba(var(--brand-red-rgb), 0.05);
-    text-decoration: none;
-    transition:
-      background 0.15s ease,
-      border-color 0.15s ease;
-  }
-
-  .city-status--demand:hover {
-    background: rgba(var(--brand-red-rgb), 0.09);
-    border-color: rgba(var(--brand-red-rgb), 0.4);
-  }
-
-  .city-status__label {
-    display: block;
-    font-family: var(--font-body), sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--brand-red);
-    margin-bottom: 6px;
-  }
-
-  .city-status__text {
-    margin: 0;
-    font-family: var(--font-body), sans-serif;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--charcoal);
-  }
-
   .city-h1 {
     font-family: var(--font-playfair);
     font-size: clamp(28px, 5vw, 40px);
@@ -1250,14 +1120,16 @@ function renderCityText(text: string, href: string): string {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    margin-bottom: 24px;
   }
 
-  .city-follow__intro {
-    font-family: var(--font-body);
-    font-size: 15px;
+  .city-booked__details {
+    margin: 0;
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
     line-height: 1.6;
     color: var(--charcoal);
-    margin: 0 0 2px;
+    white-space: pre-line;
   }
 
   .city-follow__btn {
@@ -1295,14 +1167,6 @@ function renderCityText(text: string, href: string): string {
 
   .city-follow__icon {
     flex-shrink: 0;
-  }
-
-  .city-follow__support {
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--muted);
-    margin: 6px 0 2px;
   }
 
   .city-follow__btn--nearby {

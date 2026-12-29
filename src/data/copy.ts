@@ -410,7 +410,7 @@ export const NOTIFY_MODAL = {
     textSuccess: "You're on the list! We'll text you when tickets drop.",
   },
   announced: {
-    title: "{city} is booked: {date}",
+    title: "Next {city} show: {date}",
     subtitle:
       "Tickets aren't out yet. Leave your email and we'll send you the link.",
     button: "Send Me the Link",
@@ -428,24 +428,75 @@ export const NO_LINK_CTA = {
   eventNote: "Tickets aren't out yet.",
 } as const;
 
-export const CITY_SIGNUP = {
-  modalTitle: "Join the {city} Waitlist",
-  modalSubtitle: "We'll email you the moment tickets drop for {city}.",
-  modalButton: "Join the Waitlist",
-  modalSuccess: "You're on the list! We'll let you know.",
-  boxTitle: "Stay in the Loop",
-  boxText:
-    "Get notified about future {city} shows, discount codes, and free ticket drops.",
-  boxButton: "Get Notified",
-} as const;
-
 /**
- * Follow buttons under the signup box on city pages with no live event.
+ * Follow links under the video on city pages with nothing on sale.
  */
 export const CITY_FOLLOW = {
   youtubeLabel: "Watch Full Episodes on YouTube",
   instagramLabel: "Follow on Instagram",
-  nearbyCtaLabel: "See All Upcoming Shows",
+} as const;
+
+/**
+ * Words for the one signup box on a city page, by what the city has booked.
+ * {city} and {date} are replaced at render time.
+ */
+export const CITY_BOX = {
+  announced: {
+    heading: "Next {city} show: {date}",
+    body: "Tickets aren't on sale yet. Leave your email and we'll send you the link when they are.",
+    button: "Email Me the Link",
+    done: "Got it. We'll email you the {city} ticket link.",
+  },
+  noDate: {
+    heading: "Want the show in {city}?",
+    body: "Leave your email and we'll tell you as soon as {city} has a date.",
+    button: "Keep Me Posted",
+    done: "Got it. We'll email you when {city} has a date.",
+  },
+  onSale: {
+    heading: "Can't make {date}?",
+    headingSeveral: "Can't make these dates?",
+    body: "Leave your email and we'll tell you about the next {city} show.",
+    button: "Keep Me Posted",
+    done: "You're on the list.",
+  },
+  presale: {
+    heading: "Want the {city} ticket link?",
+    body: "Leave your email and we'll send it when tickets go on sale.",
+    button: "Email Me the Link",
+    done: "Got it. We'll email you the {city} ticket link.",
+  },
+  soldOut: {
+    heading: "Sold out. Want the next one?",
+    body: "Leave your email and we'll tell you about the next {city} show.",
+    button: "Keep Me Posted",
+    done: "You're on the list.",
+  },
+} as const;
+
+/** The email then phone steps inside the city signup box. */
+export const CITY_NOTIFY = {
+  emailPlaceholder: "Your email",
+  phoneBody: "Want a text too? Add your number.",
+  phonePlaceholder: "(555) 123-4567",
+  phoneLabel: "Phone number",
+  phoneButton: "Text Me",
+  skip: "No thanks",
+  emailError: "Something went wrong. Please try again.",
+  phoneInvalid: "Please enter a valid phone number.",
+  phoneError: "Something went wrong. Please try again or skip.",
+} as const;
+
+export const CITY_PAGE = {
+  ticketsLabel: "Buy tickets",
+  nextShow: "Next {city} show",
+  nextShows: "Next {city} shows",
+  onSaleLine: "Tickets go on sale {when}",
+  notOnSale: "Tickets aren't on sale yet.",
+  endTicket: "Get Tickets for {date}",
+  faqHeading: "Questions About {city} Shows",
+  journalHeading: "From the Journal",
+  moreCitiesHeading: "More cities",
 } as const;
 
 /** Labels for the visible review verdict box on app review journal posts. */

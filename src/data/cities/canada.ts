@@ -43,7 +43,7 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Toronto?",
-        a: "No date confirmed yet. Toronto is at the top of our international tour list for fall 2026. Join the waitlist to be notified first.",
+        a: "No date confirmed yet. Toronto is at the top of our international tour list. Join the waitlist to be notified first.",
       },
       {
         q: "Will the show be downtown or in Brampton?",
@@ -120,7 +120,7 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Vancouver?",
-        a: "No date confirmed yet. Vancouver is a top priority for our Canada tour in fall 2026. Join the waitlist for presale access and casting priority.",
+        a: "No date confirmed yet. Vancouver is a top priority for our Canada tour. Join the waitlist for presale access and casting priority.",
       },
       {
         q: "Will the show be in downtown Vancouver or Surrey?",

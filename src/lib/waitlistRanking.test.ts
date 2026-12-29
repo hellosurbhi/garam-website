@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { events, type EventEntry } from "@/data/events";
 import { getPurchasableUpcoming, getUpcomingDated } from "@/utils/eventFilters";
 import {
+  isPrefilledCitySource,
   rankWaitlistCities,
   resolveWaitlistMarket,
   selectWaitlistCards,
-  isPrefilledCitySource,
 } from "./waitlistRanking";
 
 const today = "2026-11-11";
@@ -299,11 +299,11 @@ describe("resolveWaitlistMarket for shows abroad", () => {
   });
 });
 
-describe("location prefilled signup forms", () => {
-  it.each(["article_city", "tickets_none_work"])(
-    "does not count an untouched city from %s",
-    (source) => {
+describe("isPrefilledCitySource", () => {
+  it("covers every form that fills the city in from the visitor's location", () => {
+    for (const source of ["popup", "article_city", "tickets_none_work"]) {
       expect(isPrefilledCitySource(source)).toBe(true);
-    },
-  );
+    }
+    expect(isPrefilledCitySource("city_no_date")).toBe(false);
+  });
 });

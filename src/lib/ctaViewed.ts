@@ -11,7 +11,8 @@ export function wireCtaViewed(root: ParentNode = document): void {
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        // isIntersecting is also true below the threshold, so check the ratio.
+        // WHY: isIntersecting turns true as soon as an edge touches the
+        // viewport, before the 50% threshold, so the ratio is checked too.
         if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
         if (seen.has(entry.target)) continue;
         seen.add(entry.target);

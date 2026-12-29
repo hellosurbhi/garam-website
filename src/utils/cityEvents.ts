@@ -93,6 +93,47 @@ export function getUpcomingEventsForCity(citySlug: string): EventEntry[] {
 }
 
 /**
+ * Confirmed dates for a city, soonest first, with or without a ticket link. A
+ * city page uses this so a booked show is never presented as "no date".
+ */
+export function getAnnouncedEventsForCity(
+  citySlug: string,
+  today?: string,
+  eventList: EventEntry[] = events,
+): EventEntry[] {
+  return eventList
+    .filter((e) => e.citySlug === citySlug && isAnnouncedEvent(e, today))
+    .sort((a, b) => (a.isoDate ?? "").localeCompare(b.isoDate ?? ""));
+}
+
+export interface CityPageState {
+  /** Every confirmed upcoming show. */
+  confirmed: EventEntry[];
+  /** Those with a ticket link, sold out and not yet on sale included. */
+  ticketed: EventEntry[];
+  /** Those with a date and no ticket link. */
+  unlinked: EventEntry[];
+}
+
+/**
+ * Everything a city page branches on. `confirmed` is every dated show, soonest
+ * first, so a second date without a ticket link is never hidden behind one
+ * that is on sale.
+ */
+export function resolveCityPageState(
+  citySlug: string,
+  today?: string,
+  eventList: EventEntry[] = events,
+): CityPageState {
+  const confirmed = getAnnouncedEventsForCity(citySlug, today, eventList);
+  return {
+    confirmed,
+    ticketed: confirmed.filter((e) => isUpcomingEvent(e, today)),
+    unlinked: confirmed.filter((e) => !hasTicketLink(e)),
+  };
+}
+
+/**
  * Unique slugs of cities with at least one upcoming event, ordered by each
  * city's soonest show date. Consumers render these as "tickets on sale"
  * lists, so the order must not depend on how events.ts happens to be
@@ -226,9 +267,10 @@ export function isStaleCityAnswer(
 }
 
 /**
- * Meta description and FAQ for a city with a live or announced show, built from
- * the event so the stored waitlist-era copy never contradicts it. Stored copy
- * is only filtered at render time, never edited. Null when nothing is booked.
+ * Meta description and FAQ for a city with a confirmed show, built from the
+ * event so the stored waitlist-era copy never contradicts it. A show with a
+ * ticket link wins over one without. Stored copy is only filtered at render
+ * time, never edited. Returns null when no show is announced.
  */
 export function buildLiveCityCopy(
   city: CityData,
@@ -238,11 +280,8 @@ export function buildLiveCityCopy(
   metaDescription: string;
   faqItems: Array<{ q: string; a: string }>;
 } | null {
-  const live =
-    eventList
-      .filter((e) => e.citySlug === city.slug && isUpcomingEvent(e, today))
-      .sort((a, b) => (a.isoDate ?? "").localeCompare(b.isoDate ?? ""))[0] ??
-    getAnnouncedEventForCity(city.slug, today, eventList);
+  const announced = getAnnouncedEventsForCity(city.slug, today, eventList);
+  const live = announced.find((e) => isUpcomingEvent(e, today)) ?? announced[0];
   if (!live?.isoDate) return null;
   const when = longDate(live.isoDate);
   const venue = live.venue?.name;
@@ -251,7 +290,7 @@ export function buildLiveCityCopy(
   const saleLine = live.soldOut
     ? "This show is sold out."
     : !linked && !soon
-      ? "Tickets are coming soon."
+      ? "Tickets are not on sale yet."
       : soon
         ? `Tickets go on sale ${formatOnSaleDate(live.onSaleAt!, live.timezone)}.`
         : "Tickets are on sale now.";
@@ -259,9 +298,10 @@ export function buildLiveCityCopy(
     ? [venue, live.venue?.streetAddress].filter(Boolean).join(", ")
     : `${city.displayName}`;
   const at = venue ? ` at ${venue}` : "";
-  const generatedMeta = linked
-    ? `Garam Masala Dating is live in ${city.displayName} on ${when}${at}. Get tickets to the live comedy dating show.`
-    : `Garam Masala Dating comes to ${city.displayName} on ${when}${at}. Tickets are coming soon.`;
+  const invite = linked
+    ? "Get tickets to the live comedy dating show."
+    : "Sign up to hear when tickets open.";
+  const generatedMeta = `Garam Masala Dating ${linked ? "is live in" : "comes to"} ${city.displayName} on ${when}${at}. ${invite}`;
   // Hand-written meta that is still true stays untouched.
   const metaDescription = isStaleCityAnswer(
     city.metaDescription,

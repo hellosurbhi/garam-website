@@ -34,7 +34,8 @@ interface ErrorProperties {
     | "unhandled_rejection"
     | "react_boundary"
     | "form_submission"
-    | "api_error";
+    | "api_error"
+    | "analytics_error";
   component?: string;
   page_url?: string;
   [key: string]: string | number | boolean | null | undefined;
@@ -90,7 +91,17 @@ export function identifyLead(email: string, properties: AnalyticsProps = {}) {
   // PostHog automatically aliases the anonymous distinct_id to the email so all
   // prior anonymous events are attributed to this person.
   // $set: email always stays current. $set_once: attribution data locked to first-touch.
-  window.posthog?.identify?.(email, { email }, cleanProps);
+  // WHY: the lead is already saved when this runs, so an analytics failure must
+  // not reach the caller and tell the visitor their signup did not work.
+  try {
+    window.posthog?.identify?.(email, { email }, cleanProps);
+  } catch (error) {
+    trackError({
+      error_message: error instanceof Error ? error.message : String(error),
+      error_type: "analytics_error",
+      component: "identifyLead",
+    });
+  }
 
   // Mirror identification to GTM dataLayer for GA4 / downstream tools
   window.dataLayer?.push({ event: "identify", email, ...cleanProps });

@@ -139,6 +139,13 @@ describe("identifyLead", () => {
     );
   });
 
+  it("does not fail the signup when identify throws", () => {
+    identifyMock.mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    expect(() => identifyLead("test@example.com")).not.toThrow();
+  });
+
   it("returns early for empty string — identify not called", () => {
     identifyLead("");
     expect(identifyMock).not.toHaveBeenCalled();

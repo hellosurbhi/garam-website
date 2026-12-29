@@ -388,7 +388,7 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Seattle?",
-        a: "No date confirmed yet. Seattle is a priority market for fall 2026. Join the waitlist for presale access and casting priority.",
+        a: "No date confirmed yet. Seattle is a priority market. Join the waitlist for presale access and casting priority.",
       },
       {
         q: "Will the show be in Seattle or the Eastside?",

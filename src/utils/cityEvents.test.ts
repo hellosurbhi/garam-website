@@ -4,6 +4,7 @@ import {
   announcedNotifyAttrs,
   buildLiveCityCopy,
   getAnnouncedEventForCity,
+  getAnnouncedEventsForCity,
   isAnnouncedEvent,
   isCityLive,
   isPastEvent,
@@ -183,6 +184,39 @@ describe("Toronto goes live from events.ts alone, then reverts", () => {
   });
 });
 
+describe("a confirmed show with no ticket link", () => {
+  const linkless = makeEvent({
+    city: "New York",
+    citySlug: "manhattan",
+    url: "",
+    isoDate: "2027-01-29",
+    venue: NYC_VENUE,
+  });
+
+  it("is announced for its city until the day passes", () => {
+    expect(
+      getAnnouncedEventsForCity("manhattan", "2027-01-01", [linkless]),
+    ).toEqual([linkless]);
+    expect(
+      getAnnouncedEventsForCity("manhattan", "2027-01-30", [linkless]),
+    ).toEqual([]);
+  });
+
+  it("lists soonest first", () => {
+    const later = { ...linkless, isoDate: "2027-03-01" };
+    expect(
+      getAnnouncedEventsForCity("manhattan", "2027-01-01", [later, linkless]),
+    ).toEqual([linkless, later]);
+  });
+
+  it("states the date without claiming tickets are on sale", () => {
+    const copy = buildLiveCityCopy(cities.manhattan, "2027-01-01", [linkless])!;
+    const text = copy.faqItems.map((f) => `${f.q} ${f.a}`).join("\n");
+    expect(text).toMatch(/January 29, 2027\. Tickets are not on sale yet\./);
+    expect(copy.metaDescription).not.toMatch(/get tickets/i);
+  });
+});
+
 describe("resolveCityBadge never claims tickets that do not exist", () => {
   it("Manhattan's stored 'Tickets Live' becomes Announced when only a ticket-less show exists", () => {
     const e = makeEvent({
@@ -349,9 +383,11 @@ describe("booked show with no ticket link yet", () => {
   it("announces the date and venue and drops the stale waitlist copy", () => {
     const copy = buildLiveCityCopy(cities.dallas, "2027-01-01", [booked])!;
     expect(copy.metaDescription).toBe(
-      "Garam Masala Dating comes to Dallas on April 11, 2027 at Dallas Comedy Club. Tickets are coming soon.",
+      "Garam Masala Dating comes to Dallas on April 11, 2027 at Dallas Comedy Club. Sign up to hear when tickets open.",
     );
-    expect(copy.faqItems[0].a).toBe("April 11, 2027. Tickets are coming soon.");
+    expect(copy.faqItems[0].a).toBe(
+      "April 11, 2027. Tickets are not on sale yet.",
+    );
     expect(copy.faqItems.map((i) => i.a).join(" ")).not.toMatch(
       /no date|waitlist/i,
     );

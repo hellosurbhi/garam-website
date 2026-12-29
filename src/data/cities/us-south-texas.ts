@@ -46,7 +46,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Dallas?",
-        a: "No date confirmed yet. DFW is a priority market for fall 2026. Join the waitlist and you will be first in line for presale tickets and casting.",
+        a: "No date confirmed yet. DFW is a priority market. Join the waitlist and you will be first in line for presale tickets and casting.",
       },
       {
         q: "Where in DFW will the show be?",
@@ -131,7 +131,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Houston?",
-        a: "No date confirmed yet. Houston is a top priority for fall 2026. Join the waitlist to hear first when a date and venue are locked.",
+        a: "No date confirmed yet. Houston is a top priority. Join the waitlist to hear first when a date and venue are locked.",
       },
       {
         q: "Will the show be near the Hillcroft corridor or Sugar Land?",
@@ -217,7 +217,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Austin?",
-        a: "No date confirmed yet. Austin is a priority for fall 2026. Join the waitlist for presale access and casting priority.",
+        a: "No date confirmed yet. Austin is a priority. Join the waitlist for presale access and casting priority.",
       },
       {
         q: "Is this show only for South Asian people?",

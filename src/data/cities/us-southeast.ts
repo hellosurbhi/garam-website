@@ -46,7 +46,7 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to DC?",
-        a: "No date confirmed yet. DC is a top priority for fall 2026. Join the waitlist to be first in line for presale and casting.",
+        a: "No date confirmed yet. DC is a top priority. Join the waitlist to be first in line for presale and casting.",
       },
       {
         q: "Will the show be in DC or Northern Virginia?",
@@ -131,7 +131,7 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Atlanta?",
-        a: "No date confirmed yet. Atlanta is a priority for fall 2026. Join the waitlist for presale access and casting priority.",
+        a: "No date confirmed yet. Atlanta is a priority. Join the waitlist for presale access and casting priority.",
       },
       {
         q: "Where in Atlanta will the show be held?",
@@ -532,7 +532,7 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Miami?",
-        a: "No date confirmed yet. Miami is on our Southeast tour radar for fall 2026. Join the waitlist for presale access and casting priority.",
+        a: "No date confirmed yet. Miami is on our Southeast tour radar. Join the waitlist for presale access and casting priority.",
       },
       {
         q: "Where in Miami will the show be held?",

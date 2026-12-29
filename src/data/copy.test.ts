@@ -35,10 +35,6 @@ describe("CITY_FOLLOW copy", () => {
     expect(CITY_FOLLOW.youtubeLabel).toContain("YouTube");
     expect(CITY_FOLLOW.instagramLabel).toContain("Instagram");
   });
-
-  it("has a nearby CTA label for the See All Upcoming Shows link", () => {
-    expect(CITY_FOLLOW.nearbyCtaLabel.length).toBeGreaterThan(0);
-  });
 });
 
 describe("JOURNAL_CTA_SOCIAL copy", () => {

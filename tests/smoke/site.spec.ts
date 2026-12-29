@@ -1026,24 +1026,17 @@ test.describe("Cities", () => {
           "City should have body paragraphs",
         ).toBeGreaterThan(0);
 
-        // CTAs
-        const ctas = page.locator(".city-ctas .city-cta");
+        // Every city has exactly one signup box, and a link to apply or buy
+        await expect(page.locator("section.city-notify")).toHaveCount(1);
+        const ctaLinks = await page.locator(".city-ctas a").all();
         expect(
-          await ctas.count(),
-          "City should have at least one CTA",
+          ctaLinks.length,
+          "City should have at least one CTA link",
         ).toBeGreaterThan(0);
-
-        // CTA links/buttons are valid
-        const ctaLinks = await page.locator(".city-ctas a.city-cta").all();
         for (const cta of ctaLinks) {
           const href = await cta.getAttribute("href");
           expect(href, "City CTA link should have href").toBeTruthy();
         }
-
-        // Back to all cities
-        await expect(
-          page.locator('a.city-footer__link[href="/cities"]'),
-        ).toBeVisible();
 
         // Nearby cities (if present) should be valid links
         const nearbyLinks = await page.locator("a.city-nearby__link").all();
@@ -1062,29 +1055,16 @@ test.describe("Cities", () => {
     });
   }
 
-  test("Waitlist modal on coming-soon city", async ({ page }) => {
-    // Use chicago (coming-soon city)
+  test("Nothing on a city page jumps elsewhere on the page", async ({
+    page,
+  }) => {
     await page.goto("/cities/chicago", { waitUntil: "domcontentloaded" });
 
-    const trigger = page.locator("[data-waitlist-trigger]");
-    const triggerCount = await trigger.count();
-
-    if (triggerCount > 0) {
-      await trigger.first().click();
-
-      const dialog = page.locator("dialog#waitlist-modal");
-      await expect(dialog).toHaveAttribute("open", { timeout: 3000 });
-
-      // Modal contents
-      await expect(page.locator("#waitlist-email")).toBeVisible();
-      await expect(dialog.locator('button[type="submit"]')).toBeVisible();
-
-      // Close
-      await page.keyboard.press("Escape");
-      await expect(dialog).not.toHaveAttribute("open", {
-        timeout: 3000,
-      });
-    }
+    await expect(page.locator("#city-notify-email")).toBeVisible();
+    const content = page.locator(".city-container");
+    await expect(content.locator('a[href^="#"]')).toHaveCount(0);
+    await expect(content.locator("[data-waitlist-trigger]")).toHaveCount(0);
+    expect(await content.locator("a").count()).toBeLessThanOrEqual(9);
   });
 });
 
@@ -1179,7 +1159,7 @@ test.describe("Footer deep", () => {
     expect(await footer.locator('a[href="/tickets"]').count()).toBeGreaterThan(
       0,
     );
-    expect(await footer.locator('a[href="/links"]').count()).toBeGreaterThan(0);
+    await expect(footer.locator('a[href="/links"]')).toHaveCount(0);
 
     // Explore column
     expect(await footer.locator('a[href="/faq"]').count()).toBeGreaterThan(0);
@@ -1221,8 +1201,12 @@ test.describe("Notify modal", () => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
     // Find a TBA card with data-notify-city
-    const notifyBtn = page.locator("button[data-notify-city]").first();
-    const count = await page.locator("button[data-notify-city]").count();
+    // Booked and presale cards reword the box, so pick a card with no date.
+    const undated = page.locator(
+      "button[data-notify-city]:not([data-notify-date]):not([data-notify-on-sale-at])",
+    );
+    const notifyBtn = undated.first();
+    const count = await undated.count();
 
     if (count > 0) {
       await notifyBtn.click();

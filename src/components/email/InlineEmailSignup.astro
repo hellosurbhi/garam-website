@@ -10,23 +10,9 @@ interface Props {
   citySlug?: string;
   /** Show an optional city field, filled in from the visitor's location. */
   askCity?: boolean;
-  /** Override the default button and confirmation words. */
-  button?: string;
-  success?: string;
 }
 
-const {
-  source,
-  heading,
-  body,
-  city,
-  citySlug,
-  askCity,
-  button = EMAIL_SIGNUP.button,
-  success = EMAIL_SIGNUP.success,
-} = Astro.props;
-// Show details stay readable for people who are already on the list.
-const hasDetails = Astro.slots.has("details");
+const { source, heading, body, city, citySlug, askCity } = Astro.props;
 const fieldId = `inline-signup-${source}`;
 ---
 
@@ -36,10 +22,8 @@ const fieldId = `inline-signup-${source}`;
   data-ph-view={`email_${source}`}
   data-city={city}
   data-city-slug={citySlug}
-  data-has-details={hasDetails ? "" : undefined}
 >
   <h2 class="inline-signup__heading">{heading}</h2>
-  <slot name="details" />
   <p class="inline-signup__body">{body}</p>
   <form class="inline-signup__form">
     <input
@@ -66,14 +50,14 @@ const fieldId = `inline-signup-${source}`;
       />
     )}
     <button type="submit" class="inline-signup__button">
-      {button}
+      {EMAIL_SIGNUP.button}
     </button>
   </form>
   <p id={`${fieldId}-error`} class="inline-signup__error" role="alert" hidden>
     {EMAIL_SIGNUP.error}
   </p>
   <p class="inline-signup__success" role="status" hidden>
-    {success}
+    {EMAIL_SIGNUP.success}
   </p>
 </section>
 
@@ -90,15 +74,7 @@ const fieldId = `inline-signup-${source}`;
     .forEach((root) => {
       // People already on the list are not asked again.
       if (safeLocalStorage.getItem("gmd-popup-subscribed")) {
-        if (root.dataset.hasDetails === undefined) {
-          root.hidden = true;
-          return;
-        }
-        root
-          .querySelectorAll<HTMLElement>(
-            ".inline-signup__form, .inline-signup__body",
-          )
-          .forEach((el) => (el.hidden = true));
+        root.hidden = true;
         return;
       }
       const form = root.querySelector("form");
@@ -173,8 +149,7 @@ const fieldId = `inline-signup-${source}`;
   }
 
   .inline-signup[hidden],
-  .inline-signup__form[hidden],
-  .inline-signup__body[hidden] {
+  .inline-signup__form[hidden] {
     display: none;
   }
 

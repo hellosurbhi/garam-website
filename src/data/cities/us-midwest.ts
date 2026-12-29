@@ -45,7 +45,7 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Chicago?",
-        a: "No date is confirmed yet. Chicago is a top priority for fall 2026. Join the waitlist and you will hear from us as soon as a venue and date are locked.",
+        a: "No date is confirmed yet. Chicago is a top priority. Join the waitlist and you will hear from us as soon as a venue and date are locked.",
       },
       {
         q: "Will the show be in the city or the suburbs?",

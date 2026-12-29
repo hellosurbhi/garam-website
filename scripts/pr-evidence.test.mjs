@@ -584,11 +584,29 @@ describe("template-wide layout edits", () => {
       signatures: new Map(
         edited.map((r) => [r, markupEditSignature(before, page(r), r)]),
       ),
-      shapes: new Map(edited.map((r) => [r, markupEditShape(before, page(r))])),
+      shapes: new Map(
+        edited.map((r) => [r, markupEditShape(before, page(r), r)]),
+      ),
     });
 
   it("samples many pages that differ only in their words", () => {
     expect(select(routes)).toHaveLength(3);
+  });
+
+  it("ignores untouched lines that only moved", () => {
+    const moved = "<p>one</p><p>two</p><h2>new</h2>";
+    expect(markupEditShape("<p>one</p><p>two</p>", moved, "/a")).toBe(
+      markupEditShape("<p>x</p>", "<p>x</p><h2>new</h2>", "/b"),
+    );
+  });
+
+  it("separates a doubled block and a different picture", () => {
+    const shape = (after) => markupEditShape("<div></div>", after, "/a");
+    const once = '<div></div><p class="n">a</p>';
+    expect(shape(`${once}<p class="n">b</p>`)).not.toBe(shape(once));
+    expect(shape('<div></div><img src="/one.jpg">')).not.toBe(
+      shape('<div></div><img src="/two.jpg">'),
+    );
   });
 
   it("photographs each of a handful of differently worded pages", () => {

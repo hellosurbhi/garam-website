@@ -507,19 +507,36 @@ export function markupEditSignature(beforeHtml, afterHtml, route = "") {
  * got hundreds of exact signatures, all were photographed and the capture job
  * passed its 30 minute limit. Returns null past MAX_DIFF_LINES.
  */
-export function markupEditShape(beforeHtml, afterHtml) {
+export function markupEditShape(beforeHtml, afterHtml, route) {
   const split = (html) => html.replace(/></g, ">\n<").split("\n");
   const ops = diffLines(split(beforeHtml), split(afterHtml));
   if (!ops) return null;
-  const shape = ops.map(({ sign, line }) => {
+  // WHY moves cancel: a box inserted mid-article moves a different number of
+  // untouched paragraphs on every article, which is not part of the change.
+  const net = new Map();
+  for (const { sign, line } of ops) {
+    net.set(line, (net.get(line) ?? 0) + (sign === "+" ? 1 : -1));
+  }
+  const slug = route.split("/").filter(Boolean).pop();
+  const shape = [];
+  for (const [line, count] of net) {
+    if (count === 0) continue;
     const tag = line.match(/^<\/?[a-z][a-z0-9-]*/i)?.[0] ?? "";
     const classes = line.match(/^<[^>]*?\sclass="([^"]*)"/)?.[1] ?? "";
-    return `${sign}${tag}.${classes}`;
-  });
-  // WHY a set: a box inserted mid-article moves a different number of
-  // paragraphs on every article, which is still the same layout change.
-  const kinds = [...new Set(shape)].sort();
-  return createHash("sha1").update(kinds.join("\n")).digest("hex");
+    // WHY these values are kept: they change what is drawn, so a swapped
+    // picture on one page must not hide behind another page's swap.
+    let drawn = [...line.matchAll(/\s(?:src|srcset|poster|style)="[^"]*"/g)]
+      .map((match) => match[0])
+      .join("");
+    if (slug) drawn = drawn.replaceAll(slug, "{slug}");
+    // WHY the count stays: a block that appears twice is its own layout.
+    const entry = `${tag}.${classes}${drawn}`;
+    for (let i = 0; i < Math.abs(count); i++) {
+      shape.push(`${count > 0 ? "+" : "-"}${entry}`);
+    }
+  }
+  if (shape.length === 0) return null;
+  return createHash("sha1").update(shape.sort().join("\n")).digest("hex");
 }
 
 // WHY a cap: the diff runs on every page of a template. Past this many changed
@@ -811,7 +828,7 @@ async function changedRoutes({ beforeDir, afterDir, routes, templateOf }) {
         route,
         markupEditSignature(before.structure, after.structure, route),
       );
-      const shape = markupEditShape(before.structure, after.structure);
+      const shape = markupEditShape(before.structure, after.structure, route);
       if (shape) shapes.set(route, shape);
     } else if (kind === "assets") {
       signatures.set(

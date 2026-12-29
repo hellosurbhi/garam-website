@@ -2,7 +2,7 @@
 
 ## fix(screenshots): finish on changes that reach hundreds of pages (2026-12-29)
 
-- The capture job hit its 30 minute limit because city pages that differ only by city name were each photographed. The same layout edit on 8 or more pages of one kind is now sampled: 79 pages for this change instead of 628.
+- The capture job hit its 30 minute limit because city pages that differ only by city name were each photographed. The same layout edit on 8 or more pages of one kind is now sampled: 122 pages for this change instead of 628. Pages with a different picture or a repeated block are still photographed separately.
 
 ## fix(leads): review findings on the new signup boxes (2026-12-29)
 

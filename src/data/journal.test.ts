@@ -273,20 +273,23 @@ describe("daily calendar from 2027", () => {
 
   // WHY: a future dated post has no page until its day, so a link to it from
   // an earlier post is a live 404.
-  // WHY: only sentences about tickets. Banning every amount would fail a
-  // legitimate article about, say, a scam that took money.
+  // WHY: only passages about tickets. Banning every amount would fail a
+  // legitimate article about, say, a scam that took money. Sentences were
+  // judged one at a time at first, which passed "Get tickets. They cost $25."
   it("quotes no ticket prices", () => {
     for (const post of scheduled) {
       const aboutTickets = /ticket|admission|cover charge/i;
-      // An answer often prices the thing only its question names, so each
-      // FAQ is judged as one passage.
-      const faqs = (post.faqs ?? []).map((f) => `${f.q} ${f.a}`);
-      const sentences = visibleText({ ...post, faqs: [] }).split(
-        /(?<=[.!?])\s+|\n/,
-      );
-      for (const line of [...sentences, ...faqs].filter((l) =>
-        aboutTickets.test(l),
-      )) {
+      const passages = [
+        post.title,
+        post.seoTitle ?? "",
+        post.metaDescription,
+        post.excerpt,
+        post.keyTakeaway ?? "",
+        ...post.body.map((b) => b.text),
+        // An answer often prices the thing only its question names.
+        ...(post.faqs ?? []).map((f) => `${f.q} ${f.a}`),
+      ];
+      for (const line of passages.filter((l) => aboutTickets.test(l))) {
         expect(line, post.slug).not.toMatch(
           /[$₹£€]\s?\d|\d\s?(?:dollars|USD|rupees)\b/i,
         );

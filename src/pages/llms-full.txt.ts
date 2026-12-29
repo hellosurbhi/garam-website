@@ -1,3 +1,4 @@
+import { foreignCountryName } from "@/utils/eventCity";
 import type { APIRoute } from "astro";
 import {
   SITE,
@@ -78,7 +79,15 @@ export const GET: APIRoute = () => {
             const lines = [`### ${e.date}: ${e.city}`];
             if (e.venue)
               lines.push(
-                `Venue: ${e.venue.name}${e.venue.streetAddress ? `, ${e.venue.streetAddress}` : ""}, ${e.venue.addressLocality}, ${e.venue.addressRegion}`,
+                `Venue: ${[
+                  e.venue.name,
+                  e.venue.streetAddress,
+                  e.venue.addressLocality,
+                  e.venue.addressRegion,
+                  foreignCountryName(e.venue.addressCountry),
+                ]
+                  .filter(Boolean)
+                  .join(", ")}`,
               );
             if (e.startTime)
               lines.push(

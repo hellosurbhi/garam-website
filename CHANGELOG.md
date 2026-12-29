@@ -1,5 +1,9 @@
 # Changelog
 
+## fix(shows): shows outside the US name the country, not the province (2026-12-29)
+
+- Toronto and Vancouver shows read "Toronto, Canada" and "Vancouver, Canada" everywhere a show is labelled. Waitlist cards abroad do the same. US labels are unchanged, and street addresses keep the province with the country added. Signups that send the new label still count toward the right city.
+
 ## fix(shows): booked shows without a ticket link read as booked (2026-12-29)
 
 - A show with a date and venue but no ticket link is now "announced". The popup names the city, date and venue, cards say "Get the Link", the event page says "Send Me the Ticket Link" and the city page headline, button, signup box and badge all announce the date. Adding a ticket link to `events.ts` switches every one of these to buying.

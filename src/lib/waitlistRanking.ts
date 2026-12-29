@@ -8,6 +8,7 @@ import {
 } from "@/data/waitlistMarkets";
 import { getUpcomingDated } from "@/utils/eventFilters";
 import type { DayClock } from "@/utils/eventZone";
+import { foreignCountryName } from "@/utils/eventCity";
 import { DEFAULT_LINEUP } from "@/data/lineup";
 
 export interface CityWaitlistCount {
@@ -39,12 +40,15 @@ function normalize(value: string): string {
 
 const aliases = new Map<string, string>();
 for (const city of Object.values(cities)) {
+  const country = foreignCountryName(city.addressCountry);
   for (const name of [
     city.slug,
     city.displayName,
     city.addressLocality,
     city.areaServed,
     `${city.addressLocality} ${city.addressRegion}`,
+    // Signup popups send the show label, which abroad is "City, Country".
+    ...(country ? [`${city.addressLocality} ${country}`] : []),
   ]) {
     const key = normalize(name);
     // Ambiguous names need a slug or region rather than guessing a city.
@@ -155,6 +159,7 @@ export function selectWaitlistCards(
         citySlug,
         state: city.addressRegion,
         stateAbbr: city.addressRegion,
+        country: city.addressCountry,
         slug: `${citySlug}-waitlist`,
         date: "",
         description: "",

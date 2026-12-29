@@ -47,6 +47,7 @@ export interface EventEntry {
   city: string;
   state: string;
   stateAbbr: string;
+  country?: string; // ISO 3166 code, for cards with no venue to read it from
   citySlug?: string; // Stable slug matching src/data/cities key (e.g. "manhattan")
   /** Unique slug for this specific show's /events/[slug] landing page. */
   slug: string;

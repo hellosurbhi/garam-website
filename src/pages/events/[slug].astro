@@ -29,7 +29,7 @@ import {
   EVENT_PAGE,
   TESTIMONIALS,
 } from "@/data/copy";
-import { formatEventLocation } from "@/utils/eventCity";
+import { foreignCountryName, formatEventLocation } from "@/utils/eventCity";
 import { addMinutesToTime, formatDisplayTime } from "@/utils/eventDate";
 import { buildBreadcrumbJsonLd, BASE } from "@/utils/breadcrumbs";
 import { buildEventSchemas } from "@/utils/eventSchema";
@@ -140,6 +140,7 @@ const venueAddress = venue
       venue.addressLocality,
       venue.addressRegion,
       venue.postalCode,
+      foreignCountryName(venue.addressCountry),
     ]
       .filter(Boolean)
       .join(", ")

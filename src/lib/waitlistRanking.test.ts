@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { events, type EventEntry } from "@/data/events";
 import { getPurchasableUpcoming, getUpcomingDated } from "@/utils/eventFilters";
-import { rankWaitlistCities, selectWaitlistCards } from "./waitlistRanking";
+import {
+  rankWaitlistCities,
+  resolveWaitlistMarket,
+  selectWaitlistCards,
+} from "./waitlistRanking";
 
 const today = "2026-11-11";
 const now = new Date(`${today}T12:00:00Z`);
@@ -284,5 +288,12 @@ describe("prefilled city provenance", () => {
         lead("Chicago", "seven@real.test"),
       ]),
     ).toEqual([{ citySlug: "chicago", count: 2 }]);
+  });
+});
+
+describe("resolveWaitlistMarket for shows abroad", () => {
+  it("matches the City, Country label a signup popup sends", () => {
+    expect(resolveWaitlistMarket("", "Toronto, Canada")).toBe("toronto");
+    expect(resolveWaitlistMarket("", "Vancouver, Canada")).toBe("vancouver");
   });
 });

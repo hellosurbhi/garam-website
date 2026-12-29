@@ -35,6 +35,7 @@ import {
   assertLocalUrl,
   capture,
   compareBlocks,
+  pictureRects,
   compose,
   cropRegion,
   firstCluster,
@@ -112,17 +113,16 @@ const MARKUP = new RegExp(
 const LOCAL = "http://site.invalid";
 // A stylesheet a script writes out.
 const SCRIPT_IMPORT = /(@import\s*["'])((?:\\[\s\S]|[^"'\\])+)/g;
-// What an SVG file itself loads; a link inside it loads nothing.
-const SVG_HREF =
-  /<(?:image|use|feImage|script|link|\?xml-stylesheet)\b[^>]*?\s(?:xlink:)?href\s*=\s*(["'])([^"'#][^"']*)\1/gi;
-const SVG_STYLE = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
 // "a\20 b.svg" in a stylesheet names the file "a b.svg".
 const CSS_ESCAPE = /\\(?:([0-9a-f]{1,6})[ \t\n\f]?|\r?\n|([\s\S]))/gi;
 // Space and comments, as allowed between the parts of an import.
-const GAP = String.raw`(?:\s|\/\*(?:(?!\*\/)[^]){0,500}\*\/|\/\/[^\n]{0,500}\n)*`;
+// WHY a block comment stops at the next opener: thousands of unclosed ones are
+// then scanned once each, and a closed one may be any length. A line comment is
+// bounded instead: "import //" repeated on one line rescanned the rest of it.
+const GAP = String.raw`(?:\s|\/\*(?:(?!\*\/|\/\*)[^])*\*\/|\/\/[^\n]{0,2000}\n)*`;
 // import "./a.js", export * from "./b.js" and import("./c.js").
 const RELATIVE_IMPORT = new RegExp(
-  String.raw`(\b(?:import|from)${GAP}(?:\(${GAP})?(["'\x60]))(\.{1,2}\/[^"'\x60]+)`,
+  String.raw`(\b(?:import|from)${GAP}(?:\(${GAP})?(["'\x60]))(\.{1,2}\/(?:\\[^]|(?!\2)[^\\\n])+)(?=\2)`,
   "g",
 );
 // new URL("./art.svg", import.meta.url): a file named from the module's folder.
@@ -130,6 +130,18 @@ const MODULE_URL = new RegExp(
   String.raw`(\bnew\s+URL\(${GAP}(["'\x60]))((?:(?!\2)[^\\\n])+)(?=\2${GAP},${GAP}import\.meta\.url\b)`,
   "g",
 );
+const JS_ESCAPE =
+  /\\(?:x([0-9a-f]{2})|u([0-9a-f]{4})|u\{([0-9a-f]{1,6})\}|([^]))/gi;
+/** "./a\x62.js" in a script names the file "./ab.js". */
+const jsUnescape = (value) =>
+  value.replace(
+    JS_ESCAPE,
+    (_, two, four, many, character) =>
+      character ??
+      String.fromCodePoint(
+        Math.min(parseInt(two ?? four ?? many, 16), 0x10ffff),
+      ),
+  );
 // Only a template string can hold a substitution; "$" elsewhere is the name.
 const isTemplate = (quote, value) => quote === "`" && value.includes("${");
 // Only under /_astro/ is a middle part a build hash; elsewhere it is the name.
@@ -452,6 +464,50 @@ function fontFamilies(css, from, files) {
   }
 }
 
+/**
+ * What an SVG file itself loads; a link inside it loads nothing.
+ * WHY a parser: patterns missed entities ("photo&#46;svg") and the HTML inside
+ * <foreignObject>.
+ */
+function svgReferences(text) {
+  const { JSDOM } = createRequire(import.meta.url)("jsdom");
+  let document;
+  try {
+    document = new JSDOM(text, { contentType: "image/svg+xml" }).window
+      .document;
+  } catch {
+    // Not well formed: the browser draws an error in its place.
+    return [];
+  }
+  const found = [];
+  const styles = (css) => {
+    for (const { value } of cssReferences(css)) found.push(cssUnescape(value));
+  };
+  for (const node of document.childNodes) {
+    if (node.nodeName !== "xml-stylesheet") continue;
+    const href = node.data.match(/\bhref\s*=\s*(["'])(.*?)\1/)?.[2];
+    if (href) found.push(href);
+  }
+  for (const element of document.querySelectorAll("*")) {
+    if (element.localName === "style") styles(element.textContent);
+    for (const { localName, value } of element.attributes) {
+      if (localName === "style") styles(`a{${value}}`);
+      else if (/url\(/i.test(value)) styles(`a{b:${value}}`);
+      if (localName === "srcset") {
+        found.push(
+          ...value.split(",").map((part) => part.trim().split(/\s/)[0]),
+        );
+      } else if (
+        ["src", "data", "poster"].includes(localName) ||
+        (localName === "href" && element.localName !== "a")
+      ) {
+        found.push(value);
+      }
+    }
+  }
+  return found.filter((ref) => ref && !ref.startsWith("#"));
+}
+
 // WHY follow references inside stylesheets and scripts: a font or
 // image replaced in place under public/ changes neither the page markup nor
 // the stylesheet or script that points at it. A file that cannot be read is
@@ -473,17 +529,11 @@ async function readAssetDeep(dir, ref, files, seen = new Set()) {
   if (!/\.(?:css|m?js|svg)$/i.test(ref)) return content;
   const text = content.toString("utf8");
   const found = new Set();
-  if (ref.endsWith(".css")) {
+  if (/\.css$/i.test(ref)) {
     // WHY in source order: of two imported font faces the later one wins.
     for (const { value } of cssReferences(text)) found.add(cssUnescape(value));
   } else if (/\.svg$/i.test(ref)) {
-    for (const [, , value] of text.matchAll(SVG_HREF)) found.add(value);
-    for (const [, css] of text.matchAll(SVG_STYLE)) {
-      for (const { value } of cssReferences(css)) found.add(cssUnescape(value));
-    }
-    for (const x of text.matchAll(new RegExp(CSS_URL.source, "g"))) {
-      found.add(cssUnescape(x[3] ?? x[5] ?? x[6]));
-    }
+    for (const value of svgReferences(text)) found.add(value);
   } else {
     // WHY lower case only: new URL(a, b) in a script is not a url().
     for (const m of text.matchAll(new RegExp(CSS_URL.source, "g"))) {
@@ -496,7 +546,7 @@ async function readAssetDeep(dir, ref, files, seen = new Set()) {
   for (const m of text.matchAll(ASSET_REFERENCE)) found.add(m[0]);
   for (const pattern of [RELATIVE_IMPORT, MODULE_URL]) {
     for (const [, , quote, ref] of text.matchAll(pattern)) {
-      if (!isTemplate(quote, ref)) found.add(ref);
+      if (!isTemplate(quote, ref)) found.add(jsUnescape(ref));
     }
   }
   const parts = [content];
@@ -506,7 +556,7 @@ async function readAssetDeep(dir, ref, files, seen = new Set()) {
       parts.push(await readAssetDeep(dir, target, files, seen));
     }
   }
-  if (ref.endsWith(".css")) fontFamilies(text, ref, files);
+  if (/\.css$/i.test(ref)) fontFamilies(text, ref, files);
   return Buffer.concat(parts);
 }
 
@@ -979,6 +1029,9 @@ export const sameTree = (a, b) =>
       samePlace(child, a, b.children[i], b) && sameTree(child, b.children[i]),
   );
 
+// A script or a film paints these; no file or style comparison sees inside.
+const drawn = (node) =>
+  /^(canvas|video)$/i.test(node.tag) || node.children.some(drawn);
 const wordless = (node) => !node.text && node.children.every(wordless);
 const overlaps = (a, b) =>
   a.x < b.x + b.width &&
@@ -997,6 +1050,7 @@ export function followsItsContent(pair, matched) {
   return (
     Math.abs(own) >= 1 &&
     wordless(pair.block) &&
+    !drawn(pair.block) &&
     Math.abs(pair.old.rect.x - pair.block.rect.x) <= 2 &&
     Math.abs(pair.old.rect.width - pair.block.rect.width) <= 1 &&
     matched.some(
@@ -1006,6 +1060,12 @@ export function followsItsContent(pair, matched) {
         Math.sign(growth(other)) === Math.sign(own) &&
         !wordless(other.block) &&
         overlaps(other.block.rect, pair.block.rect) &&
+        // WHY: a decoration that moved down and grew is its own change.
+        Math.abs(
+          pair.old.rect.y -
+            other.old.rect.y -
+            (pair.block.rect.y - other.block.rect.y),
+        ) <= 2 &&
         Math.abs(growth(other) - own) <= 2,
     )
   );
@@ -1407,6 +1467,7 @@ async function restyledBlocks(
         after: block.rect,
         ignore,
         identical: !known && sameTree(old, block),
+        still: pictureRects(block),
       },
     });
   }

@@ -377,6 +377,7 @@ function diffElement(before, after, path, a, b, memo, out) {
       // WHY apart: a link or a name inside the sentence differs from page to
       // page, and one edit to the words around it became one entry per page.
       shown: { before: quoted(before, oldText), after: quoted(after, newText) },
+      order: [collapse(oldText), collapse(newText)],
       a,
       b,
     });
@@ -643,7 +644,9 @@ export function describeWords(changes) {
       // WHY no raw names for the rest: "data-ph-event changed" means nothing
       // to the person reading the description.
       notes.push(
-        ATTRIBUTE_NAMES[change.name] ??
+        (Object.hasOwn(ATTRIBUTE_NAMES, change.name)
+          ? ATTRIBUTE_NAMES[change.name]
+          : null) ??
           (PAINTED.has(change.name) ? `${change.name} changed` : UNSEEN_NOTE),
       );
       continue;
@@ -676,19 +679,40 @@ export function describeWords(changes) {
       )
       .map((c) => JSON.stringify([c.name, c.before, c.after])),
   ).sort();
+  // WHY only for a pure move: "<b>A</b> Hello" and "Hello <b>B</b>" hold the
+  // same words and are two changes.
+  const order =
+    plus.length + minus.length === 0
+      ? unique(changes.map((c) => c.order && JSON.stringify(c.order))).sort()
+      : [];
   const fold =
     after.length + before.length > 0
-      ? JSON.stringify([after, before, media, painted])
+      ? JSON.stringify([after, before, media, painted, order])
       : null;
   // The same words taken out and put back elsewhere is a move.
   if (plus.length === 0 && minus.length === 0 && after.length > 0) {
-    const reordered = changes.some((c) => c.type !== "text" && c.shape);
+    // Inline words kept in `shown` tell a moved link from a changed space.
+    const squash = (text) => text.replace(/\s+/g, "");
+    const reordered = changes.some(
+      (c) =>
+        (c.type !== "text" && c.shape) ||
+        (c.shown && squash(c.shown.before) !== squash(c.shown.after)),
+    );
     // WHY no name: of two swapped items the matcher cannot know which moved.
     notes.unshift(reordered ? "order changed" : "spacing changed");
   }
   const [x, y] = [plus, minus].map((list) =>
     list.map((words) => quotes.get(words) ?? words).join(", "),
   );
+  // Every word sits in an inline child: only the space between them moved.
+  if (
+    notes.length === 0 &&
+    !x &&
+    !y &&
+    changes.some((c) => c.type === "text")
+  ) {
+    notes.push("spacing changed");
+  }
   const seen = unique(notes).filter((note) => note !== UNSEEN_NOTE);
   const said = seen.length > 0 || x || y ? seen : unique(notes);
   return {

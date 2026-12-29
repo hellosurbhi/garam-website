@@ -1,6 +1,9 @@
 // One letter of "url", plain or escaped.
 const letter = (char, ...codes) =>
-  String.raw`(?:${char}|\\0{0,4}(?:${codes.join("|")})\s?)`;
+  String.raw`(?:\\?${char}|\\0{0,4}(?:${codes.join("|")})\s?)`;
+// A character of a name. WHY the hex form first: the space that ends "\\72 "
+// belongs to the escape, not between two names.
+const CHAR = String.raw`(?:\\[0-9a-f]{1,6}\s?|\\[\s\S]|[-\w\u0080-\uffff])`;
 const URL_NAME =
   letter("u", 75, 55) + letter("r", 72, 52) + letter("l", "6c", "4c");
 
@@ -18,8 +21,8 @@ const TOKEN = new RegExp(
     String.raw`(?<comment>\/\*[\s\S]*?(?:\*\/|$))`,
     String.raw`(?<string>"(?:\\[\s\S]|[^"\\\n])*"?|'(?:\\[\s\S]|[^'\\\n])*'?)`,
     String.raw`(?<lead>${URL_NAME}\(\s*)(?<bare>(?:\\[0-9a-f]{1,6}\s?|\\[\s\S]|[^"'\s)\\])+)`,
-    String.raw`@(?<at>[-\w]+)`,
-    String.raw`(?<name>(?:\\[\s\S]|[-\w\u0080-\uffff])+)(?<call>\()?`,
+    String.raw`@(?<at>${CHAR}+)`,
+    String.raw`(?<name>${CHAR}+)(?<call>\()?`,
     String.raw`(?<open>\()`,
     String.raw`(?<close>\))`,
     String.raw`(?<space>\s+)`,
@@ -59,7 +62,7 @@ export function cssReferences(css) {
     } else if (groups.call || groups.open) {
       inside.push(unescaped(name ?? "").toLowerCase());
     } else if (groups.close) inside.pop();
-    importing = at?.toLowerCase() === "import";
+    importing = unescaped(at ?? "").toLowerCase() === "import";
   }
   return found;
 }

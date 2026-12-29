@@ -49,6 +49,7 @@ import {
 } from "./pr-evidence/changes.mjs";
 import {
   firstStrayRow,
+  pictureRects,
   assertLocalUrl,
   classifyStatus,
   cropRegion,
@@ -2964,5 +2965,190 @@ describe("nineteenth review round, files behind files", () => {
       build({ "faq.html": html, ...files, [replaced]: content });
     const found = await compareBuilds(await side("one"), await side("two"));
     expect([...found.styleChanged.keys()]).toEqual(["/faq"]);
+  });
+});
+
+describe("twentieth review round", () => {
+  it("finds a pattern that changed only its mix of colours", () => {
+    const columns = (values) =>
+      Uint8ClampedArray.from(
+        Array.from({ length: 16 * 16 }, (_, i) => {
+          const v = values[(i % 16) % 3];
+          return [v, v, v, 255];
+        }).flat(),
+      );
+    expect(
+      firstStrayRow(
+        columns([0, 0, 255]),
+        columns([0, 255, 255]),
+        16,
+        16,
+        () => false,
+        { drift: 8 },
+      ),
+    ).toBe(0);
+  });
+
+  it("follows an import behind a long comment", async () => {
+    const dir = async (text) => {
+      const at = await mkdtemp(path.join(tmpdir(), "pr-evidence-"));
+      await writeFile(
+        path.join(at, "faq.html"),
+        '<script type="module" src="/main.js"></script>',
+      );
+      await writeFile(
+        path.join(at, "main.js"),
+        `import /* ${"long ".repeat(400)}*/ "./a.js";`,
+      );
+      await writeFile(path.join(at, "a.js"), text);
+      return at;
+    };
+    const found = await compareBuilds(await dir("one"), await dir("two"));
+    expect([...found.styleChanged.keys()]).toEqual(["/faq"]);
+  });
+
+  it.each([
+    'a{b:u\\72 l("./a.svg")}',
+    "a{b:\\url(./a.svg)}",
+    '@\\69mport "./a.svg";',
+  ])("reads an escaped name: %s", (css) => {
+    expect(cssReferences(css).map((r) => r.value)).toEqual(["./a.svg"]);
+  });
+
+  const changed = async (files, name) => {
+    const at = async (bytes) => {
+      const dir = await mkdtemp(path.join(tmpdir(), "pr-evidence-"));
+      for (const [file, text] of Object.entries({ ...files, [name]: bytes })) {
+        await writeFile(path.join(dir, file), text);
+      }
+      return dir;
+    };
+    const found = await compareBuilds(await at("one"), await at("two"));
+    return [...found.styleChanged.keys()];
+  };
+
+  it.each([
+    '<image href="b&#46;png"/>',
+    '<foreignObject><img xmlns="http://www.w3.org/1999/xhtml" src="b.png"/></foreignObject>',
+  ])("follows a picture inside an SVG: %s", async (inside) => {
+    const files = {
+      "faq.html": '<object data="/a.svg"></object>',
+      "a.svg": `<svg xmlns="http://www.w3.org/2000/svg">${inside}</svg>`,
+    };
+    expect(await changed(files, "b.png")).toEqual(["/faq"]);
+  });
+
+  it("follows an import whose name holds the other quote", async () => {
+    const files = {
+      "faq.html": '<script type="module" src="/main.js"></script>',
+      "main.js": `import "./a'b.js";`,
+    };
+    expect(await changed(files, "a'b.js")).toEqual(["/faq"]);
+  });
+
+  it("keeps a backdrop that moved down as it grew", () => {
+    const node = (y, height, text) => ({
+      text,
+      children: [],
+      rect: { x: 0, y, width: 100, height },
+    });
+    const backdrop = { old: node(0, 100, ""), block: node(200, 200, "") };
+    const words = {
+      old: node(0, 500, "a"),
+      block: node(0, 600, "b"),
+      known: {},
+    };
+    expect(followsItsContent(backdrop, [backdrop, words])).toBe(false);
+  });
+
+  it("keeps two different moves of an inline word apart", () => {
+    const move = (route, before, after) =>
+      pageChanges(
+        doc(page({ main: `<p>${before}</p>` })),
+        doc(page({ main: `<p>${after}</p>` })),
+      );
+    const entries = entriesFor(
+      new Map([
+        [
+          "/a",
+          move("/a", "Hello <b>Alice</b> there", "<b>Alice</b> Hello there"),
+        ],
+        ["/b", move("/b", "Hello <b>Bob</b> there", "Hello there <b>Bob</b>")],
+      ]),
+    );
+    expect(entries).toHaveLength(2);
+  });
+});
+
+describe("twentieth review round, Fable", () => {
+  it.each([
+    'a{b:ur\\6c ("./a.svg")}',
+    'a{b:imag\\65 ("./a.svg")}',
+    "a{b:\\75 rl(./a.svg)}",
+    '@imp\\6frt "./a.svg";',
+  ])("reads an escaped name: %s", (css) => {
+    expect(cssReferences(css).map((r) => r.value)).toEqual(["./a.svg"]);
+  });
+
+  it("leaves a picture out of an identical block's compare", () => {
+    const node = (tag, y, children = []) => ({ tag, rect: { y }, children });
+    const tree = node("SECTION", 0, [
+      node("DIV", 1, [node("IMG", 2), node("svg", 3)]),
+      node("CANVAS", 4),
+    ]);
+    expect(pictureRects(tree)).toEqual([{ y: 2 }, { y: 3 }]);
+  });
+
+  it("tolerates a sharp edge rounded onto the next row", () => {
+    const edge = (at) =>
+      Uint8ClampedArray.from(
+        Array.from({ length: 32 * 16 }, (_, i) => {
+          const v = Math.floor(i / 16) < at ? 26 : 248;
+          return [v, v, v, 255];
+        }).flat(),
+      );
+    expect(
+      firstStrayRow(edge(16), edge(17), 16, 32, () => false, { drift: 8 }),
+    ).toBe(null);
+  });
+
+  it.each(["constructor", "__proto__"])(
+    "names a change to an attribute called %s",
+    (name) => {
+      const { note } = describeWords([
+        { type: "attribute", name, before: "a", after: "b" },
+      ]);
+      expect(note).not.toMatch(/function|object/);
+    },
+  );
+
+  it.each([
+    ["<a>Home</a> <a>About</a>", "<a>Home</a><a>About</a>", "spacing changed"],
+    ["Tickets <a>here</a> now", "Tickets now <a>here</a>", "order changed"],
+  ])("labels %s becoming %s", (before, after, label) => {
+    const [found] = pageChanges(
+      doc(page({ main: `<p>${before}</p>` })),
+      doc(page({ main: `<p>${after}</p>` })),
+    );
+    expect(describeWords(found.changes).note).toBe(label);
+  });
+
+  it("keeps a grown canvas", () => {
+    const node = (tag, height, text) => ({
+      tag,
+      text,
+      children: [],
+      rect: { x: 0, y: 0, width: 100, height },
+    });
+    const backdrop = {
+      old: node("CANVAS", 500, ""),
+      block: node("CANVAS", 573, ""),
+    };
+    const words = {
+      old: node("P", 500, "a"),
+      block: node("P", 573, "b"),
+      known: {},
+    };
+    expect(followsItsContent(backdrop, [backdrop, words])).toBe(false);
   });
 });

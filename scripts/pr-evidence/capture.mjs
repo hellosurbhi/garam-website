@@ -280,7 +280,12 @@ async function measureBlocks(page, whole) {
           // WHY: what a script types into a field is in no attribute or style.
           state: JSON.stringify(
             [el, ...el.querySelectorAll("input, textarea, select")]
-              .filter((c) => c.matches("input, textarea, select"))
+              .filter(
+                (c) =>
+                  c.matches("input, textarea, select") &&
+                  c.type !== "hidden" &&
+                  c.getBoundingClientRect().width > 0,
+              )
               .map((c) => [c.value, c.checked]),
           ),
           rect: rect(el),
@@ -710,17 +715,47 @@ export function differingPixels(left, rights, width, height, covered, size) {
  */
 // How far a colour may fall outside what surrounds it in the other picture.
 const DRIFT = 8;
+// The side of one averaged square, and how far its colour may move in total.
+const CELL = 8;
+const AVERAGE_DRIFT = 64;
 
 /**
  * The first row where two equally sized RGBA blocks hold colours the other has
  * nowhere near, or null. WHY the neighbourhood: a picture drawn a fraction of a
  * pixel lower is resampled, so its edge pixels take values between their
  * neighbours. An unchanged footer was listed for its logo. Averaging squares
- * instead let a moved stripe cancel itself out. Self-contained: it also runs
- * inside the page.
+ * instead let a moved stripe cancel itself out.
+ * WHY squares are averaged as well: a pattern that changes only its mix of
+ * colours (two dark columns in three becoming one) holds no new value near any
+ * pixel. Self-contained: it also runs inside the page.
  */
 export function firstStrayRow(left, right, width, height, covered, size) {
-  const { drift } = size;
+  const { drift, cell = 8, average = 64 } = size;
+  // How far one square's colour sits from the other picture's, `dy` rows away.
+  const apart = (top, start, dy) => {
+    const sum = [0, 0, 0];
+    let count = 0;
+    for (let row = top; row < Math.min(height, top + cell); row += 1) {
+      const other = Math.min(height - 1, Math.max(0, row + dy));
+      for (let col = start; col < Math.min(width, start + cell); col += 1) {
+        if (covered(row, col)) continue;
+        const i = (row * width + col) * 4;
+        const j = (other * width + col) * 4;
+        for (let k = 0; k < 3; k += 1) sum[k] += left[i + k] - right[j + k];
+        count += 1;
+      }
+    }
+    return sum.reduce((all, n) => all + Math.abs(n), 0) > average * count;
+  };
+  const shifted = () => {
+    for (let top = 0; top < height; top += cell) {
+      for (let start = 0; start < width; start += cell) {
+        // WHY one row either way: a sharp edge rounded onto the next row.
+        if ([0, -1, 1].every((dy) => apart(top, start, dy))) return top;
+      }
+    }
+    return null;
+  };
   const strays = (a, b, row, col) => {
     const i = (row * width + col) * 4;
     for (let k = 0; k < 3; k += 1) {
@@ -750,11 +785,17 @@ export function firstStrayRow(left, right, width, height, covered, size) {
       }
       first ??= row;
       count += 1;
-      if (count === 4) return first;
+      if (count === 4) return Math.min(first, shifted() ?? first);
     }
   }
-  return null;
+  return shifted();
 }
+
+/** Where a block draws a picture from a file or markup. */
+export const pictureRects = (node) =>
+  /^(img|svg|video)$/i.test(node.tag)
+    ? [node.rect]
+    : node.children.flatMap(pictureRects);
 
 export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
   await canvasPage.evaluate(
@@ -785,6 +826,7 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
         explained,
         bordered,
         identical,
+        still = [],
       }) => {
         const width = Math.round(before.width);
         const heights = [before, after].map((r) => Math.round(r.height));
@@ -821,12 +863,26 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
           );
         };
         if (identical && !aligned) {
+          // WHY: a photo or logo drawn a fraction lower is redrawn a row off,
+          // thousands of pixels apart. The block's sources and places are
+          // equal, and a replaced file is found by its bytes.
+          const redrawn = (row, col) => {
+            const pageX = Math.round(after.x) + col;
+            const pageY = Math.round(after.y) + row;
+            return still.some(
+              (r) =>
+                pageX >= r.x - 2 &&
+                pageX < r.x + r.width + 2 &&
+                pageY >= r.y - 2 &&
+                pageY < r.y + r.height + 2,
+            );
+          };
           return globalThis.firstStrayRow(
             at(x, before, 0),
             at(y, after, 0),
             width,
             height,
-            covered,
+            (row, col) => covered(row, col) || redrawn(row, col),
             size,
           );
         }
@@ -854,7 +910,13 @@ export async function compareBlocks(canvasPage, beforePng, afterPng, pairs) {
       a: beforePng,
       b: afterPng,
       pairs,
-      size: { strip: STRIP, context: CONTEXT, drift: DRIFT },
+      size: {
+        strip: STRIP,
+        context: CONTEXT,
+        drift: DRIFT,
+        cell: CELL,
+        average: AVERAGE_DRIFT,
+      },
     },
   );
 }

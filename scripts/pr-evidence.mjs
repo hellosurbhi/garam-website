@@ -126,10 +126,11 @@ const SCRIPT_KEYWORD = /\b(?:import|from|new)\b/g;
 const LINE_END = /[\n\r\u2028\u2029]/g;
 const SCRIPT_SPACE = /\s*/y;
 const LITERALS = {
-  '"': /(?:\\(?:\r\n|[^])|[^\\\n\r"])+/y,
-  "'": /(?:\\(?:\r\n|[^])|[^\\\n\r'])+/y,
+  // WHY plain runs are taken whole: a step per character overflowed the stack.
+  '"': /(?:[^\\\n\r"]+|\\(?:\r\n|[^]))*/y,
+  "'": /(?:[^\\\n\r']+|\\(?:\r\n|[^]))*/y,
   // May run over lines; a real "${" ends it, so no closing quote follows.
-  "`": /(?:\\(?:\r\n|[^])|\$(?!\{)|[^\\`$])+/y,
+  "`": /(?:[^\\`$]+|\\(?:\r\n|[^])|\$(?!\{))*/y,
 };
 const JS_ESCAPE =
   /\\(?:x([0-9a-fA-F]{2})|u([0-9a-fA-F]{4})|u\{0*([0-9a-fA-F]{1,6})\}|(\r\n|[^]))/g;
@@ -235,7 +236,10 @@ function scriptReferences(text) {
     if (url) {
       const comma = skip(end + 1);
       if (text[comma] !== ",") continue;
-      if (!spells(comma + 1, ["import", ".", "meta", ".", "url"])) continue;
+      // The base may sit in brackets.
+      let base = skip(comma + 1);
+      while (text[base] === "(") base = skip(base + 1);
+      if (!spells(base, ["import", ".", "meta", ".", "url"])) continue;
     } else if (!/^\.{0,2}\//.test(jsUnescape(value))) continue;
     found.push({ start: i + 1, end, value });
   }
@@ -244,7 +248,7 @@ function scriptReferences(text) {
 /**
  * The names to rewrite, in order and apart. WHY the shorter of two that
  * overlap: a stray quote in a comment opens a long false name that runs into
- * the real one. Every candidate is still hashed.
+ * the real one. The other may be the real one instead, so it is still listed.
  */
 function apartReferences(text) {
   const kept = [];
@@ -350,7 +354,7 @@ export function absoluteReferences(html, route) {
   const srcset = (value) =>
     splitSrcset(value)
       .map((part, i) =>
-        i % 2 ? part.replace(/^\S+/, (ref) => resolve(ref)) : part,
+        i % 2 ? part.replace(/^[^\t\n\f\r ]+/, (ref) => resolve(ref)) : part,
       )
       .join("");
   const code = (element) => {
@@ -364,13 +368,22 @@ export function absoluteReferences(html, route) {
     const text = element.textContent;
     let out = "";
     let done = 0;
-    for (const { start, end, value } of apartReferences(text)) {
+    const kept = apartReferences(text);
+    for (const { start, end, value } of kept) {
       const found = local(jsUnescape(value));
       if (found === null) continue;
       out += text.slice(done, start) + found;
       done = end;
     }
-    element.textContent = out + text.slice(done);
+    // WHY listed after the code: a name that was not rewritten in place would
+    // stay relative, and its file would never be hashed.
+    const starts = new Set(kept.map(({ start }) => start));
+    const others = scriptReferences(text)
+      .filter(({ start }) => !starts.has(start))
+      .map(({ value }) => local(jsUnescape(value)))
+      .filter((found) => found !== null)
+      .map((found) => `\n//from ${JSON.stringify(found)}`);
+    element.textContent = out + text.slice(done) + others.join("");
   };
   const visit = (parent) => {
     for (const element of parent.querySelectorAll("*")) {
@@ -635,7 +648,7 @@ function parseSvg(text) {
         found.push(
           ...splitSrcset(value)
             .filter((_, i) => i % 2)
-            .map((part) => part.split(/\s/)[0]),
+            .map((part) => part.split(/[\t\n\f\r ]/)[0]),
         );
       } else if (
         ["src", "data", "poster"].includes(localName) ||

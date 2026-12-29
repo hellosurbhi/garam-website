@@ -1,13 +1,14 @@
-// The space that may end a hex escape; a Windows line end counts as one.
 /**
  * One candidate of a srcset: its address, then its sizes. WHY as a browser
  * splits it: the address runs to the next space and drops trailing commas, and
  * the sizes run to the next comma outside brackets. So "a.png 1x,b.png" is two
- * files and a data: address keeps its own commas.
+ * files and a data: address keeps its own commas. A space is one of the five a
+ * browser splits on: a no break space is part of a name.
  */
 export const SRCSET_CANDIDATE =
-  /[^\s,](?:\S*[^\s,])?(?:\s+(?:\([^)]*\)?|[^,(\s])+)*/g;
+  /[^\t\n\f\r ,](?:[^\t\n\f\r ]*[^\t\n\f\r ,])?(?:[\t\n\f\r ]+(?:\([^)]*\)?|[^,(\t\n\f\r ])+)*/g;
 
+// The space that may end a hex escape; a Windows line end counts as one.
 const END = String.raw`(?:\r\n|\s)?`;
 // One letter of "url", plain or escaped.
 const letter = (char, ...codes) =>
@@ -30,8 +31,9 @@ const URL_NAME =
 const TOKEN = new RegExp(
   [
     String.raw`(?<comment>\/\*[\s\S]*?(?:\*\/|$))`,
-    String.raw`(?<string>"(?:\\\r\n|\\[\s\S]|[^"\\\n])*"?|'(?:\\\r\n|\\[\s\S]|[^'\\\n])*'?)`,
-    String.raw`(?<lead>${URL_NAME}\(\s*)(?<bare>(?:\\[0-9a-f]{1,6}${END}|\\[\s\S]|[^"'\s)\\])+)`,
+    // WHY plain runs are taken whole: a step per character overflowed the stack.
+    String.raw`(?<string>"(?:[^"\\\n]+|\\\r\n|\\[\s\S])*"?|'(?:[^'\\\n]+|\\\r\n|\\[\s\S])*'?)`,
+    String.raw`(?<lead>${URL_NAME}\(\s*)(?<bare>(?:\\[0-9a-f]{1,6}${END}|\\[\s\S]|[^"'\s)\\]+)+)`,
     String.raw`@(?<at>${CHAR}+)`,
     String.raw`(?<name>${CHAR}+)(?<call>\()?`,
     String.raw`(?<open>\()`,

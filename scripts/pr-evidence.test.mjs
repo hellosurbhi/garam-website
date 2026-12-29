@@ -1,3 +1,4 @@
+import { rewriteCss } from "./pr-evidence/css.mjs";
 import { cssReferences } from "./pr-evidence/css.mjs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -3408,9 +3409,84 @@ describe("twenty third review round", () => {
   it.each([
     ["stripes", checker, level],
     ["checkerboard", level, checker],
-    ["grey", checker, grey],
   ])("sees a checkerboard or stripes turned into %s", (_, a, b) => {
     expect(stray(a, b)).toBe(0);
     expect(stray(a, b, () => "inside")).toBe(0);
+  });
+});
+
+describe("twenty fourth review round", () => {
+  const size = 32;
+  const block = (value) => {
+    const data = new Uint8ClampedArray(size * size * 4).fill(255);
+    for (let y = 0; y < size; y += 1)
+      for (let x = 0; x < size; x += 1)
+        data.fill(value(x, y), (y * size + x) * 4, (y * size + x) * 4 + 3);
+    return data;
+  };
+  const stray = (a, b) =>
+    firstStrayRow(
+      a,
+      b,
+      size,
+      size,
+      () => false,
+      { drift: 8 },
+      () => "inside",
+    );
+  const checker = (low, high) => block((x, y) => ((x + y) % 2 ? high : low));
+  const level = (low, high) => block((_, y) => (y % 2 ? high : low));
+
+  it.each([
+    [64, 192],
+    [128, 255],
+  ])("sees faint checkerboards turned level (%i, %i)", (low, high) => {
+    expect(stray(checker(low, high), level(low, high))).toBe(0);
+    expect(stray(level(low, high), checker(low, high))).toBe(0);
+  });
+
+  it("passes a checkerboard drawn half a pixel off", () => {
+    const grey = block(() => 127);
+    expect(stray(checker(0, 255), grey)).toBeNull();
+    expect(stray(grey, checker(0, 255))).toBeNull();
+  });
+
+  const run = (script) =>
+    absoluteReferences(`<script type="module">${script}</script>`, "/a/");
+
+  it.each([
+    ["import \"./from './b.js'.js\";", "/a/from%20%27./b.js%27.js"],
+    [
+      "new URL(\"./art.svg?from './fake.js'\", import.meta.url);",
+      "/a/art.svg?from%20%27./fake.js%27",
+    ],
+  ])("still lists the outer name in %j", (script, outer) => {
+    expect(run(script)).toContain(`//from "${outer}"`);
+  });
+
+  it("reads a base address in brackets", () => {
+    expect(run('new URL("./art.svg", ((import.meta.url)));')).toContain(
+      '"/a/art.svg"',
+    );
+  });
+
+  it("keeps a no break space in a srcset name", () => {
+    expect(
+      absoluteReferences('<img srcset="a\u00a0b.png 1x">', "/a/"),
+    ).toContain("/a/a%C2%A0b.png 1x");
+  });
+
+  it("reads huge literals without overflowing", () => {
+    const long = "x".repeat(9_000_000);
+    expect(() => run(`from\`${long}`)).not.toThrow();
+    expect(() => run(`import "./${long}";`)).not.toThrow();
+    const escaped = "\\x".repeat(5_000_000);
+    expect(() => run(`import "./${escaped}";`)).not.toThrow();
+    expect(() =>
+      rewriteCss(`a{c:"${escaped}"}`, ({ value }) => value),
+    ).not.toThrow();
+    expect(() =>
+      rewriteCss(`a{b:url(${long});c:"${long}"}`, ({ value }) => value),
+    ).not.toThrow();
   });
 });

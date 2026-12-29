@@ -263,7 +263,7 @@ async function measureBlocks(page, whole) {
           const set = (el.getAttribute("srcset") ?? "")
             .match(${SRCSET_CANDIDATE})
             ?.map((candidate) => {
-              const [url, size] = candidate.split(/\\s+/);
+              const [url, size] = candidate.split(/[\\t\\n\\f\\r ]+/);
               return [address(url), size].filter(Boolean).join(" ");
             }) ?? [""];
           const poster = el.getAttribute("poster");
@@ -727,8 +727,8 @@ const AVERAGE_DRIFT = 64;
 // How far the pixels of one square may sit from the other picture's on average,
 // summed over the three colours.
 const SPREAD_DRIFT = 96;
-// How much the step from a pixel to its right neighbour may change on average.
-const TEXTURE_DRIFT = 384;
+// How much the steps between neighbouring pixels may differ on average.
+const TEXTURE_DRIFT = 96;
 
 /**
  * The first row where two equally sized RGBA blocks hold colours the other has
@@ -744,6 +744,10 @@ const TEXTURE_DRIFT = 384;
  * pixel lower turns fine rows into grey, whichever side it happens on.
  * WHY steps along a row as well: that averaging turns a fine checkerboard and
  * level stripes into the same grey, and only one of them changes sideways.
+ * WHY the flatter side must still change downwards: resampling blurs both
+ * directions alike, so a checkerboard drawn half a pixel off is flat both ways
+ * and passes. Stripes stay sharp one way. A checkerboard turned into flat grey
+ * looks the same as that blur, so it is not reported.
  * `redrawn` marks pictures: their pixels skip the first test, so a changed
  * backdrop behind a see through one still shows in the squares. Only their
  * "rim", where coverage of the background changes, skips both.
@@ -758,12 +762,14 @@ export function firstStrayRow(
   size,
   redrawn = () => false,
 ) {
-  const { drift, cell = 8, average = 64, spread = 96, texture = 384 } = size;
+  const { drift, cell = 8, average = 64, spread = 96, texture = 96 } = size;
   // How far one square's colour sits from the other picture's, `dy` rows away.
   const apart = (top, start, dy) => {
     const sum = [0, 0, 0];
     let total = 0;
-    let steps = 0;
+    // Steps sideways and downwards, on the left and on the right.
+    const h = [0, 0];
+    const v = [0, 0];
     let count = 0;
     const clamp = (row) => Math.min(height - 1, Math.max(0, row));
     for (let row = top; row < Math.min(height, top + cell); row += 1) {
@@ -782,11 +788,16 @@ export function firstStrayRow(
           sum[k] += left[i + k] - (right[j + k] + right[l + k]) / 2;
           // WHY each row's steps apart: blending two checkerboard rows first
           // would leave none.
-          steps +=
-            Math.abs(left[i + next + k] - left[i + k]) -
+          h[0] += Math.abs(left[i + next + k] - left[i + k]);
+          h[1] +=
             (Math.abs(right[j + next + k] - right[j + k]) +
               Math.abs(right[l + next + k] - right[l + k])) /
-              2;
+            2;
+          v[0] += Math.abs(left[i + di + k] - left[i + k]);
+          v[1] +=
+            (Math.abs(right[j + dj + k] - right[j + k]) +
+              Math.abs(right[l + dl + k] - right[l + k])) /
+            2;
           total += Math.abs(
             (left[i + k] + left[i + di + k]) / 2 -
               (right[j + k] +
@@ -800,11 +811,11 @@ export function firstStrayRow(
       }
     }
     const mix = sum.reduce((all, n) => all + Math.abs(n), 0);
-    return (
-      mix > average * count ||
-      total > spread * count ||
-      Math.abs(steps) > texture * count
-    );
+    const flat = h[0] < h[1] ? 0 : 1;
+    const turned =
+      Math.abs(h[0] - h[1]) > texture * count &&
+      v[flat] - h[flat] > texture * count;
+    return mix > average * count || total > spread * count || turned;
   };
   const shifted = () => {
     for (let top = 0; top < height; top += cell) {

@@ -31,6 +31,7 @@ import {
   candidateSightings,
   paintArea,
   explainsResize,
+  sizeNote,
 } from "./pr-evidence.mjs";
 import {
   alignLists,
@@ -57,6 +58,7 @@ import {
   stampExtras,
   stampSource,
   differingPixels,
+  redirectsStayLocal,
   STYLE_PROPERTIES,
 } from "./pr-evidence/capture.mjs";
 import {
@@ -2386,5 +2388,120 @@ describe("fourteenth review round", () => {
       );
     expect(run("")).toBe(true);
     expect(run("2px solid")).toBe(false);
+  });
+});
+
+describe("fifteenth review round", () => {
+  it.each([
+    '<noscript><base href="/x/"></noscript>',
+    '<head><noscript><base href="/x/"></noscript></head>',
+  ])("ignores a base a scripting browser never reads: %s", (before) => {
+    const out = absoluteReferences(`${before}<img src="a.png">`, "/deep/page");
+    expect(out).toContain('src="/deep/a.png"');
+    expect(out).toContain('<noscript><base href="/x/"></noscript>');
+  });
+
+  it("finds a replaced font used as a fallback", () => {
+    const part = {
+      tag: "P",
+      text: "a",
+      media: "",
+      style: STYLE_PROPERTIES.map((p) =>
+        p === "font-family" ? "Gone, Nunito, serif" : "",
+      ).join("\n"),
+      rect: { x: 0, y: 0, width: 100, height: 20 },
+      children: [],
+    };
+    const parts = restyledParts(part, part, new Set(), new Set(), [
+      "font:nunito",
+    ]);
+    expect(parts).toHaveLength(1);
+  });
+
+  it("counts a pixel once when two passes find it", () => {
+    const image = (rows) => {
+      const data = new Uint8ClampedArray(100 * 20 * 4).fill(255);
+      for (const row of rows) {
+        for (const col of [3, 4]) {
+          data.set([0, 0, 0], (row * 100 + col) * 4);
+        }
+      }
+      return data;
+    };
+    const right = image([0, 1, 4]);
+    const { differing } = differingPixels(
+      image([0, 1, 2, 4]),
+      [right, right, right],
+      100,
+      20,
+      () => false,
+      { strip: 4, context: 2 },
+    );
+    expect(differing).toBe(2);
+  });
+
+  it("says where and how much an unmarked block was resized", () => {
+    const side = (height) => ({ rect: { y: 80, height } });
+    const at = (was, is, parts = []) =>
+      sizeNote({ old: side(was), block: side(is), parts });
+    expect(at(60, 70.5)).toBe("height was 60px, now 71px, 80px down the page");
+    expect(at(60, 60.6)).toBe("");
+    expect(at(60, 70, [{}])).toBe("");
+  });
+
+  it.each([
+    ["<p style='background:url(\"a\\20 b.svg\")'>t</p>", "/deep/a%20b.svg"],
+    ["<style>p{background:url(a\\ b.svg)}</style>", "/deep/a%20b.svg"],
+    ["<style>p{background:url(a\\(1\\).svg)}</style>", "/deep/a(1).svg"],
+  ])("reads an address written with CSS escapes: %s", (html, ref) => {
+    const seen = [];
+    pageFingerprint(absoluteReferences(html, "/deep/page"), (found) => {
+      seen.push(found);
+      return null;
+    });
+    expect(seen).toContain(ref);
+  });
+
+  const redirect = (location) => ({
+    status: () => (location ? 308 : 200),
+    headers: () => ({ location }),
+  });
+  it.each([
+    [["/next"], true],
+    [["http://elsewhere.test/"], false],
+    [["/next", "http://elsewhere.test/"], false],
+  ])("checks every hop of a redirect: %j", async (hops, stays) => {
+    const [first, ...rest] = hops;
+    const route = { fetch: async () => redirect(rest.shift()) };
+    const allowed = (url) => url.origin === "http://127.0.0.1";
+    expect(
+      await redirectsStayLocal(
+        route,
+        redirect(first),
+        "http://127.0.0.1/",
+        allowed,
+      ),
+    ).toBe(stays);
+  });
+
+  const part = (before, after) => ({
+    before: { style: before, rect: { x: 0, y: 0, width: 100, height: 40 } },
+    after: { style: after, rect: { x: 0, y: 0, width: 100, height: 60 } },
+  });
+  const styled = (color) =>
+    STYLE_PROPERTIES.map((name) => {
+      if (name === "color") return color;
+      return name.startsWith("border-") && name !== "border-radius"
+        ? `0px none ${color}`
+        : "auto";
+    }).join("\n");
+  it("keeps a reworded box explained when only its colour also changed", () => {
+    const box = part(styled("rgb(0, 0, 0)"), styled("rgb(1, 0, 0)"));
+    const words = {
+      type: "text",
+      was: { x: 10, y: 10, width: 80, height: 20 },
+      is: { x: 10, y: 10, width: 80, height: 40 },
+    };
+    expect(explainsResize(box, [words], new Set([box.after]))).toBe(true);
   });
 });

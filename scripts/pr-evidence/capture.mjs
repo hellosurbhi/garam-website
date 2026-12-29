@@ -276,7 +276,7 @@ async function measureBlocks(page, whole) {
             .flatMap(sources)
             .filter(Boolean)
             .join(" ")
-            .replace(/(\\/_astro\\/[^ ]*?)\\.[A-Za-z0-9_-]{8}(?=\\.[a-z0-9]+)/g, "$1"),
+            .replace(/(\\/_astro\\/[^ ]*?)\\.[A-Za-z0-9_-]{8}(?=\\.[a-z0-9]+(?:[ ?#]|$))/g, "$1"),
           rect: rect(el),
           extra: el.hasAttribute("data-pr-extra"),
           fixed: getComputedStyle(el).position === "fixed",
@@ -327,6 +327,22 @@ async function measureBlocks(page, whole) {
   );
 }
 
+/**
+ * WHY walked here: a browser follows a redirect without asking the request
+ * guard again, so one could leave this build. Every hop is checked first.
+ */
+export async function redirectsStayLocal(route, response, from, allowed) {
+  let [current, address] = [response, from];
+  for (let hop = 0; hop < 10; hop += 1) {
+    if (current.status() < 300 || current.status() >= 400) return true;
+    const next = new URL(current.headers().location ?? "", address);
+    if (!allowed(next)) return false;
+    address = next.href;
+    current = await route.fetch({ url: address, maxRedirects: 0 });
+  }
+  return false;
+}
+
 async function captureOnce(
   browser,
   viewport,
@@ -347,17 +363,26 @@ async function captureOnce(
     // WHY only this build's own origin is allowed: the pages also call Google
     // Tag Manager, Meta Pixel and PostHog. Letting them load made captures
     // differ at random and sent hundreds of needless requests from the runner.
+    const allowed = (target) =>
+      target.origin === origin && target.pathname !== "/api/geo";
     await context.route("**/*", async (route) => {
       const request = route.request();
       const target = new URL(request.url());
-      if (target.origin !== origin || target.pathname === "/api/geo") {
-        return route.abort();
-      }
-      if (request.resourceType() !== "document") return route.continue();
+      if (!allowed(target)) return route.abort();
       try {
         const source = await route.fetch({ maxRedirects: 0 });
         if (source.status() >= 300 && source.status() < 400) {
-          return await route.continue();
+          return (await redirectsStayLocal(
+            route,
+            source,
+            request.url(),
+            allowed,
+          ))
+            ? await route.continue()
+            : await route.abort();
+        }
+        if (request.resourceType() !== "document") {
+          return await route.fulfill({ response: source });
         }
         return await route.fulfill({
           response: source,
@@ -582,30 +607,30 @@ export function differingPixels(left, rights, width, height, covered, size) {
   let first = null;
   let widestRow = 0;
   const squares = new Map();
+  // The passes overlap: a pixel counts once, whichever finds it first.
+  const seen = new Set();
+  const rows = new Map();
   const count = (row, isDifferent) => {
-    let inRow = 0;
     for (let col = 0; col < width; col += 1) {
-      if (!isDifferent(col)) continue;
+      const pixel = row * width + col;
+      if (seen.has(pixel) || !isDifferent(col)) continue;
+      seen.add(pixel);
       differing += 1;
-      inRow += 1;
+      rows.set(row, (rows.get(row) ?? 0) + 1);
+      widestRow = Math.max(widestRow, rows.get(row));
       if (first === null || row < first) first = row;
       const square = (row >> 4) * 4096 + (col >> 4);
       const inSquare = (squares.get(square) ?? 0) + 1;
       squares.set(square, inSquare);
       densest = Math.max(densest, inSquare);
     }
-    widestRow = Math.max(widestRow, inRow);
   };
   for (const row of rim) {
     count(row, (col) => !covered(row, col) && lost(row, col));
   }
   for (const row of thickened) {
-    const counted = rim.includes(row);
-    // Only pixels that do differ, and not those the rim already counted.
-    count(
-      row,
-      (col) => differs(rights[0], row, col) && !(counted && lost(row, col)),
-    );
+    // Only pixels that do differ.
+    count(row, (col) => differs(rights[0], row, col));
   }
   for (let start = 2; start < height - 2; start += strip) {
     const end = Math.min(start + strip, height - 2);

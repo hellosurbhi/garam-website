@@ -84,15 +84,24 @@ const REFERENCE_ATTRIBUTES = new Set(
   "src srcset imagesrcset href xlink:href poster data".split(" "),
 );
 // WHY quoted values are read to their quote: a name may hold ")".
-const CSS_URL = /(url\(\s*)(?:(")([^"]*)"|(')([^']*)'|([^"'\s)]+))/gi;
+const CSS_URL =
+  /(url\(\s*)(?:(")((?:\\[\s\S]|[^"\\])*)"|(')((?:\\[\s\S]|[^'\\])*)'|((?:\\[0-9a-f]{1,6}\s?|\\[\s\S]|[^"'\s)\\])+))/gi;
 // Only for resolving addresses, never requested.
 const LOCAL = "http://site.invalid";
-const CSS_IMPORT = /(@import\s+["'])([^"']+)/g;
+const CSS_IMPORT = /(@import\s+["'])((?:\\[\s\S]|[^"'\\])+)/g;
+// "a\20 b.svg" in a stylesheet names the file "a b.svg".
+const CSS_ESCAPE = /\\(?:([0-9a-f]{1,6})[ \t\n\f]?|\r?\n|([\s\S]))/gi;
 // import "./a.js", export * from "./b.js" and import("./c.js").
 const RELATIVE_IMPORT = /(\b(?:import|from)\s*\(?\s*["'])(\.{1,2}\/[^"']+)/g;
 // Only under /_astro/ is a middle part a build hash; elsewhere it is the name.
 const HASH_SEGMENT = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}(?=\.[a-z0-9]+$)/i;
 
+const cssUnescape = (value) =>
+  value.replace(CSS_ESCAPE, (_, hex, character) => {
+    if (!hex) return character ?? "";
+    const code = Number.parseInt(hex, 16);
+    return String.fromCodePoint(code <= 0x10ffff ? code : 0xfffd);
+  });
 const safeDecode = (value) => {
   try {
     return decodeURIComponent(value);
@@ -121,8 +130,14 @@ const plainPath = (address) =>
  * installs no packages.
  */
 export function absoluteReferences(html, route) {
-  const { JSDOM } = createRequire(import.meta.url)("jsdom");
-  const dom = new JSDOM(html);
+  const { JSDOM, VirtualConsole } = createRequire(import.meta.url)("jsdom");
+  // WHY renamed: jsdom parses as a browser with scripts off, which reads a
+  // <base> inside <noscript>. The capture browser runs scripts and sees only
+  // text there, as this parser does for <noframes>, also allowed in <head>.
+  const dom = new JSDOM(html.replace(/(<\/?)noscript\b/gi, "$1noframes"), {
+    // Silent: it logs a line per page for an @import it cannot resolve.
+    virtualConsole: new VirtualConsole(),
+  });
   const { document } = dom.window;
   const page = new URL(route, LOCAL);
   // WHY <base>: it moves where every relative address on the page points. The
@@ -139,11 +154,20 @@ export function absoluteReferences(html, route) {
       return ref;
     return canonicalPath(url.pathname) + url.search + url.hash;
   };
+  // Left as written unless it names a file of this build.
+  const fromCss = (written) => {
+    const value = cssUnescape(written);
+    const found = resolve(value);
+    return found === value ? written : found;
+  };
   const styled = (css) =>
     css.replace(CSS_URL, (_, lead, dq, d, sq, s, bare) => {
-      if (dq) return `${lead}"${resolve(d)}"`;
-      if (sq) return `${lead}'${resolve(s)}'`;
-      return lead + resolve(bare);
+      if (dq) return `${lead}"${fromCss(d)}"`;
+      if (sq) return `${lead}'${fromCss(s)}'`;
+      const found = fromCss(bare);
+      // A bracket an escape protected needs quotes once the escape is gone.
+      const quoted = found !== bare && /[()]/.test(found);
+      return lead + (quoted ? `"${found}"` : found);
     });
   // WHY split on a comma only after a size: "a.png 1x,b.png" is two files,
   // while a data: address may hold commas of its own.
@@ -163,7 +187,7 @@ export function absoluteReferences(html, route) {
     if (element.localName === "style") {
       element.textContent = styled(element.textContent).replace(
         CSS_IMPORT,
-        (_, lead, ref) => lead + resolve(ref),
+        (_, lead, ref) => lead + fromCss(ref),
       );
     }
     if (element.localName !== "script") return;
@@ -193,7 +217,7 @@ export function absoluteReferences(html, route) {
     }
   };
   visit(document);
-  return dom.serialize();
+  return dom.serialize().replace(/(<\/?)noframes\b/g, "$1noscript");
 }
 
 const HASHED_ASSET = /^(\/_astro\/.+?)\.[A-Za-z0-9_-]{8}\.(css|m?js)$/;
@@ -320,10 +344,9 @@ function resolveReference(from, reference) {
   return canonicalPath(new URL(clean, base).pathname);
 }
 
-/** The first family of a font-family list, the one a browser tries first. */
+/** One family name, without quotes or case. */
 const familyName = (list) =>
   list
-    .split(",")[0]
     .trim()
     .replace(/^["']|["']$/g, "")
     .toLowerCase();
@@ -338,11 +361,13 @@ function fontFamilies(css, from, files) {
     if (!family) continue;
     const key = `font:${familyName(family)}`;
     for (const match of face.matchAll(CSS_URL)) {
-      const target = resolveReference(from, match[3] ?? match[5] ?? match[6]);
+      const written = match[3] ?? match[5] ?? match[6];
+      const target = resolveReference(from, cssUnescape(written));
       const hash = target && files.get(plainPath(target));
       if (!hash) continue;
-      const joined = `${files.get(key) ?? ""}${hash}`;
-      files.set(key, createHash("sha1").update(joined).digest("hex"));
+      // WHY a sorted set: the order stylesheets are read in is not a change.
+      const hashes = new Set([...(files.get(key)?.split(",") ?? []), hash]);
+      files.set(key, [...hashes].sort().join(","));
     }
   }
 }
@@ -368,12 +393,13 @@ async function readAssetDeep(dir, ref, files, seen = new Set(), depth = 0) {
   if (depth >= 3 || !/\.(?:css|m?js)$/.test(ref)) return content;
   const text = content.toString("utf8");
   const found = new Set();
-  for (const m of text.matchAll(
-    /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)"'\s]+))/g,
-  )) {
-    found.add(m[1] ?? m[2] ?? m[3]);
+  // WHY stylesheets only: in a script, new URL(a, b) reads the same.
+  if (ref.endsWith(".css")) {
+    for (const m of text.matchAll(CSS_URL)) {
+      found.add(cssUnescape(m[3] ?? m[5] ?? m[6]));
+    }
   }
-  for (const m of text.matchAll(/@import\s+["']([^"']+)/g)) found.add(m[1]);
+  for (const m of text.matchAll(CSS_IMPORT)) found.add(cssUnescape(m[2]));
   for (const m of text.matchAll(ASSET_REFERENCE)) found.add(m[0]);
   // import "./a.js", export * from "./b.js" and import("./c.js").
   for (const m of text.matchAll(
@@ -942,6 +968,19 @@ export function restyledParts(
   );
 }
 
+/**
+ * WHY: an empty spacer that grew shows two blank pictures. With no part to
+ * outline, the caption says where the block is and what size changed.
+ */
+export function sizeNote({ old, block, parts }) {
+  if (!old || !block || parts.length > 0) return "";
+  const [was, is] = [old, block].map((b) => Math.round(b.rect.height));
+  if (Math.abs(was - is) <= 1) return "";
+  const down = Math.round(block.rect.y);
+  const where = down > 0 ? `${down}px down the page` : "at the top of the page";
+  return `height was ${was}px, now ${is}px, ${where}`;
+}
+
 /** The topmost of those, or null. */
 export const restyledPart = (old, now, listed, worded, swapped) =>
   restyledParts(old, now, listed, worded, swapped)[0] ?? null;
@@ -961,10 +1000,14 @@ const drawnBy = (node) =>
 const holds = (node, files) => {
   if (files.length === 0) return false;
   const drawn = drawnBy(node);
-  const family = node.style.split("\n")[FONT_FAMILY];
+  // Any family of the list: a browser falls back past one it cannot load.
+  const list = node.style.split("\n")[FONT_FAMILY] ?? "";
+  const fonts = (list.match(/"[^"]*"|'[^']*'|[^,]+/g) ?? []).map(
+    (name) => `font:${familyName(name)}`,
+  );
   return files.some((file) =>
     file.startsWith("font:")
-      ? Boolean(node.text && family && `font:${familyName(family)}` === file)
+      ? Boolean(node.text) && fonts.includes(file)
       : drawn.includes(file),
   );
 };
@@ -995,9 +1038,25 @@ function changedStyles({ before, after }) {
 const FONT_FAMILY = STYLE_PROPERTIES.indexOf("font-family");
 const BORDER = /^border-(?:top|right|bottom|left)$/;
 const RESIZES = /^(?:border-(?:top|right|bottom|left)|padding|min-height)$/;
-/** True when one of the changed values is of this kind. */
+// These repaint a box without moving or resizing anything.
+const PAINT_ONLY =
+  /^(?:color|background-color|background-image|box-shadow|text-shadow|opacity|outline-.*|filter|transform|clip-path)$/;
+// WHY colour is stripped: a border's colour follows the text colour by default,
+// so a text colour change read as a border change, even where no border exists.
+const shape = (value = "") =>
+  value.replace(/ (?:rgba?|hsla?|oklab|oklch|lab|lch|color)\([^)]*\)/g, "");
+/** True when one of the changed values is of this kind, colour aside. */
 const restyles = (part, kind) =>
-  changedStyles(part).some(([i]) => kind.test(STYLE_PROPERTIES[i] ?? ""));
+  changedStyles(part).some(
+    ([i, was, is]) =>
+      kind.test(STYLE_PROPERTIES[i] ?? "") && shape(was) !== shape(is),
+  );
+/** True when a change could move or resize something. A pseudo element can. */
+const reshapes = (part) =>
+  changedStyles(part).some(
+    ([i, was, is]) =>
+      !PAINT_ONLY.test(STYLE_PROPERTIES[i] ?? "") && shape(was) !== shape(is),
+  );
 
 // These paint beyond an element's own box, as ::before and ::after can.
 const PAINTS_OUTSIDE = /shadow|^outline|^transform$|^filter$/;
@@ -1075,7 +1134,7 @@ export function explainsResize({ before, after }, edits, edited) {
       growth <= Math.max(0, account) + SPACE
     );
   }
-  if (edited.has(after) && before.style !== after.style) return false;
+  if (edited.has(after) && reshapes({ before, after })) return false;
   // WHY: a new 2px border fits the room allowed below, and is not rewording.
   if (restyles({ before, after }, RESIZES)) return false;
   const [was, is] = [
@@ -1605,6 +1664,7 @@ async function shoot({ beforeUrl, afterUrl, beforeDir, afterDir, outDir }) {
             ),
           ],
           ...describeWords([]),
+          note: sizeNote(items.find((i) => i.route === route)),
         };
       })
       .sort((a, b) => b.routes.length - a.routes.length);

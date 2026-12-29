@@ -1,5 +1,9 @@
 # Changelog
 
+## fix(cities): remove past show details from the Boston page (2026-12-29)
+
+- The body text and FAQs no longer name the August 13 show or Elephant and Castle. Dates and venues come from the show listing on the page.
+
 ## fix(cities): one signup box on city pages without tickets (2026-12-29)
 
 - A city page with no tickets on sale says its status once, in one box with one email field: booked cities show the date, time, venue and address, others say "Tell me when {city} has a date". The red waitlist box, the lower button, the repeated signup box and the "no dates are live" paragraph are gone. That box asks for email only.

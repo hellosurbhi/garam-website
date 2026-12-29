@@ -33,6 +33,20 @@ export function getUpcomingEventsForCity(citySlug: string): EventEntry[] {
 }
 
 /**
+ * Confirmed dates for a city, soonest first, with or without a ticket link. A
+ * city page uses this so a booked show is never presented as "no date".
+ */
+export function getAnnouncedEventsForCity(
+  citySlug: string,
+  today?: string,
+  eventList: EventEntry[] = events,
+): EventEntry[] {
+  return eventList
+    .filter((e) => e.citySlug === citySlug && isAnnouncedEvent(e, today))
+    .sort((a, b) => (a.isoDate ?? "").localeCompare(b.isoDate ?? ""));
+}
+
+/**
  * Unique slugs of cities with at least one upcoming event, ordered by each
  * city's soonest show date. Consumers render these as "tickets on sale"
  * lists, so the order must not depend on how events.ts happens to be
@@ -188,9 +202,10 @@ export function isStaleCityAnswer(
 }
 
 /**
- * Meta description and FAQ for a city with a live show, built from the event
- * so the stored waitlist-era copy never contradicts it. Stored copy is only
- * filtered at render time, never edited. Returns null when no show is live.
+ * Meta description and FAQ for a city with a confirmed show, built from the
+ * event so the stored waitlist-era copy never contradicts it. A show with a
+ * ticket link wins over one without. Stored copy is only filtered at render
+ * time, never edited. Returns null when no show is announced.
  */
 export function buildLiveCityCopy(
   city: CityData,
@@ -200,24 +215,28 @@ export function buildLiveCityCopy(
   metaDescription: string;
   faqItems: Array<{ q: string; a: string }>;
 } | null {
-  const live = eventList
-    .filter((e) => e.citySlug === city.slug && isUpcomingEvent(e, today))
-    .sort((a, b) => (a.isoDate ?? "").localeCompare(b.isoDate ?? ""))[0];
+  const announced = getAnnouncedEventsForCity(city.slug, today, eventList);
+  const ticketed = announced.find((e) => isUpcomingEvent(e, today));
+  const live = ticketed ?? announced[0];
   if (!live?.isoDate) return null;
   const when = longDate(live.isoDate);
   const venue = live.venue?.name;
   const soon = live.onSaleAt && Date.parse(live.onSaleAt) > Date.now();
   const saleLine = live.soldOut
     ? "This show is sold out."
-    : soon
-      ? `Tickets go on sale ${formatOnSaleDate(live.onSaleAt!, live.timezone)}.`
-      : "Tickets are on sale now.";
+    : !ticketed
+      ? "Tickets are not on sale yet."
+      : soon
+        ? `Tickets go on sale ${formatOnSaleDate(live.onSaleAt!, live.timezone)}.`
+        : "Tickets are on sale now.";
   const where = venue
     ? [venue, live.venue?.streetAddress].filter(Boolean).join(", ")
     : `${city.displayName}`;
-  const generatedMeta = venue
-    ? `Garam Masala Dating is live in ${city.displayName} on ${when} at ${venue}. Get tickets to the live comedy dating show.`
-    : `Garam Masala Dating is live in ${city.displayName} on ${when}. Get tickets to the live comedy dating show.`;
+  const at = venue ? ` at ${venue}` : "";
+  const invite = ticketed
+    ? "Get tickets to the live comedy dating show."
+    : "Sign up to hear when tickets open.";
+  const generatedMeta = `Garam Masala Dating is live in ${city.displayName} on ${when}${at}. ${invite}`;
   // Hand-written meta that is still true stays untouched.
   const metaDescription = isStaleCityAnswer(
     city.metaDescription,

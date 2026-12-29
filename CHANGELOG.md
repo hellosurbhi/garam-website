@@ -1,5 +1,12 @@
 # Changelog
 
+## feat(cities): one ask per city page and better linking (2026-12-29)
+
+- A city with a confirmed date and no ticket link now shows the date and venue with "tickets are not on sale yet". Adding the link switches it to ticket buttons.
+- City pages have one signup box (email then phone). The waitlist popup, status card, second email box and footer signup are gone there, and "join the waitlist" words scroll to the box. Instagram and All Shows are text links.
+- Journal cards on city pages are a short list, and "More cities" adds cities with shows on sale.
+- Every city page and published article is linked from at least 3 others, worked out at build time.
+
 ## feat(conversion): make each page ask for the right next thing (2026-12-29)
 
 - Checkout, social and "block seen" events are counted once and only when true, and visitors are tagged by whether a show is near them.

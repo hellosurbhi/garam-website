@@ -16,6 +16,7 @@ import {
   type JournalPost,
   type JournalFaq,
 } from "@/data/journal";
+import { withMinimumLinks } from "@/utils/internalLinks";
 import { buildBreadcrumbJsonLd } from "@/utils/breadcrumbs";
 import { deriveSeoTitle } from "@/utils/meta";
 import { Picture } from "astro:assets";
@@ -25,23 +26,24 @@ import { gitDates } from "virtual:git-dates";
 import { ARTICLE_ASKS, VERDICT_BOX } from "@/data/copy";
 
 export function getStaticPaths() {
+  const relatedLinks = withMinimumLinks(
+    journalPostsPublished.map((p) => ({ id: p.slug, links: p.relatedSlugs })),
+  );
   return journalPostsPublished.map((post) => ({
     params: { slug: post.slug },
-    props: { post },
+    props: { post, relatedSlugs: relatedLinks.get(post.slug)! },
   }));
 }
 
 interface Props {
   post: JournalPost;
+  relatedSlugs: string[];
 }
 
-const { post } = Astro.props;
-const publishedSlugs = new Set(journalPostsPublished.map((p) => p.slug));
-const related = post.relatedSlugs
+const { post, relatedSlugs } = Astro.props;
+const related = relatedSlugs
   .map((s) => getPostBySlug(s))
-  .filter(
-    (p): p is JournalPost => p !== undefined && publishedSlugs.has(p.slug),
-  );
+  .filter((p): p is JournalPost => p !== undefined);
 
 const heroImage =
   HF_IMAGES_ASSETS[slugToImageIndex(post.slug, HF_IMAGES_ASSETS.length)];

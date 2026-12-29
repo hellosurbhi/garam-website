@@ -1,4 +1,5 @@
 import type { PostBlock } from "@/data/journal/types";
+import { stripHtml } from "@/utils/stripHtml";
 
 /**
  * How far through the article's words the three in-body blocks aim to sit.
@@ -11,10 +12,7 @@ const TARGETS = [0.2, 0.4, 0.6];
 const SECTION_REACH = 0.08;
 
 const countWords = (html: string) =>
-  html
-    .replace(/<[^>]+>/g, "")
-    .split(/\s+/)
-    .filter(Boolean).length;
+  stripHtml(html).split(/\s+/).filter(Boolean).length;
 
 /**
  * Body indices to insert a block before, in reading order. A block ends a

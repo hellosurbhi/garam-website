@@ -1,3 +1,4 @@
+import { stripHtml } from "@/utils/stripHtml";
 import { describe, expect, it } from "vitest";
 import type { PostBlock } from "@/data/journal/types";
 import { journalPostsPublished } from "@/data/journal";
@@ -39,7 +40,7 @@ describe("articleSlots", () => {
   it("asks early enough on every published article", () => {
     const words = (body: PostBlock[]) =>
       body
-        .map((block) => block.text.replace(/<[^>]+>/g, ""))
+        .map((block) => stripHtml(block.text))
         .join(" ")
         .split(/\s+/)
         .filter(Boolean).length;

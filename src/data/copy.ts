@@ -410,6 +410,36 @@ export const CITY_FOLLOW = {
   nearbyCtaLabel: "See All Upcoming Shows",
 } as const;
 
+/** City page with a confirmed date that has no ticket link yet. */
+export const CITY_ANNOUNCED = {
+  // {city} and {date} are replaced at render time.
+  title: "{date} in {city}",
+  note: "The date is confirmed and tickets are not on sale yet.",
+  signupHeading: "Tell me when {city} tickets open",
+  signupBody: "Leave your email and we'll write when you can buy.",
+} as const;
+
+/** The one email then phone box on city pages. */
+export const CITY_NOTIFY = {
+  heading: "Stay in the Loop",
+  body: "Get news about future {city} shows, discount codes and free ticket drops.",
+  emailPlaceholder: "Your email",
+  emailButton: "Get Notified",
+  phoneBody: "Add your number for text only discounts and free ticket drops.",
+  phonePlaceholder: "(555) 123-4567",
+  phoneButton: "Send Me Deals",
+  skip: "Maybe later",
+  done: "You're on the list!",
+  emailError: "Something went wrong. Please try again.",
+  phoneInvalid: "Please enter a valid phone number.",
+  phoneError: "Something went wrong. Please try again or skip.",
+} as const;
+
+export const CITY_PAGE = {
+  journalHeading: "From the Journal",
+  moreCitiesHeading: "More cities",
+} as const;
+
 /** Labels for the visible review verdict box on app review journal posts. */
 export const VERDICT_BOX = {
   eyebrow: "The Verdict",

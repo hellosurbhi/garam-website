@@ -4,6 +4,8 @@ import { cities } from "@/data/cities";
 import type { CityData } from "@/data/cities";
 import {
   buildLiveCityCopy,
+  citySlugsWithUpcomingEvents,
+  getAnnouncedEventsForCity,
   getUpcomingEventsForCity,
 } from "@/utils/cityEvents";
 import { buildBreadcrumbJsonLd } from "@/utils/breadcrumbs";
@@ -18,29 +20,46 @@ import { SOCIAL_URLS } from "@/data/socials";
 import CityEventTicketEmbed from "@/components/cities/CityEventTicketEmbed.astro";
 import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
 import { domainFromUrl, vendorFromUrl } from "@/lib/analyticsCapture";
-import { EVENTS, CITY_FOLLOW, EMAIL_SIGNUP } from "@/data/copy";
-import InlineEmailSignup from "@/components/email/InlineEmailSignup.astro";
+import {
+  EVENTS,
+  CITY_ANNOUNCED,
+  CITY_FOLLOW,
+  CITY_NOTIFY,
+  CITY_PAGE,
+  EMAIL_SIGNUP,
+} from "@/data/copy";
+import CityNotify from "@/components/cities/CityNotify.astro";
+import { withMinimumLinks } from "@/utils/internalLinks";
 import ArticleClip from "@/components/journal/ArticleClip.astro";
 import { YOUTUBE_VIDEO_ID } from "@/lib/constants";
 import { isAwaitingOnSale } from "@/utils/eventFilters";
 
 export function getStaticPaths() {
+  const links = withMinimumLinks(
+    Object.values(cities).map((c) => ({
+      id: c.slug,
+      links: (c.nearbyCities ?? []).slice(0, 5),
+      group: c.region,
+    })),
+  );
+  const liveSlugs = citySlugsWithUpcomingEvents();
   return Object.keys(cities).map((slug) => ({
     params: { slug },
-    props: { city: cities[slug] },
+    props: { city: cities[slug], linkedSlugs: links.get(slug)!, liveSlugs },
   }));
 }
 
-const { city } = Astro.props;
+const { city, linkedSlugs, liveSlugs } = Astro.props;
 
 const heroImage =
   SHOW_IMAGES_ASSETS[slugToImageIndex(city.slug, SHOW_IMAGES_ASSETS.length)];
 
-// Nearby cities for cross-linking
-const nearbyCities = (city.nearbyCities ?? [])
+// Nearby cities first (plus any extra link another city needs to be found),
+// then cities with a show on sale.
+const moreCities = [...new Set([...linkedSlugs, ...liveSlugs])]
+  .filter((slug) => slug !== city.slug)
   .map((slug) => cities[slug])
-  .filter((c): c is CityData => c !== undefined)
-  .slice(0, 5);
+  .filter((c): c is CityData => c !== undefined);
 
 // Live copy is built from the event so waitlist-era stored copy ("No date
 // confirmed", "Venue TBD") never contradicts a live show; null when no show.
@@ -137,50 +156,19 @@ const relatedPosts = relatedSlugs
 const applyHref =
   city.ctas.find((c) => c.href !== "#waitlist")?.href ?? "/apply";
 
-const waitlistCta = city.ctas.find((c) => c.href === "#waitlist") ?? {
-  label: `Join the ${city.displayName} Waitlist`,
-  href: "#waitlist",
-};
 const applyCtas = city.ctas.filter((c) => c.href !== "#waitlist");
-const staticPrimaryCta = cityEvents.length === 0 ? waitlistCta : null;
-const staticSecondaryCtas = applyCtas;
 
-// State C copy: no live event, so follow CTAs are primary and the waitlist
-// is the data capture beneath. {city} placeholders resolved here.
-const followIntro = CITY_FOLLOW.intro.replace("{city}", city.displayName);
-const followWaitlistIntro = CITY_FOLLOW.waitlistIntro.replace(
-  "{city}",
-  city.displayName,
-);
+// Booked dates still waiting for a ticket link.
+const announced = cityEvents.length ? [] : getAnnouncedEventsForCity(city.slug);
 
-const cityStatus = cityEvents.length
-  ? {
-      label: "Upcoming show",
-      text:
-        cityEvents.length === 1
-          ? `${cityEvents[0].date} tickets are live.`
-          : `${cityEvents.length} upcoming dates are live.`,
-    }
-  : city.status === "past"
-    ? {
-        label: "Past show",
-        text: "Join the waitlist for the next drop.",
-      }
-    : city.status === "coming-soon"
-      ? {
-          label: `We're Coming to ${city.displayName}!`,
-          text: `${city.displayName} is on the tour list. Sign up below and help us get there! Everyone on the list gets tickets first when we announce.`,
-        }
-      : {
-          label: `${city.displayName} Waitlist`,
-          text: "No date is live yet. Get on the list and be first when tickets drop.",
-        };
+/** Resolve the {city} placeholder in stored copy. */
+const fill = (text: string) => text.replace("{city}", city.displayName);
 
 function renderCityText(text: string, href: string): string {
   return text
     .replace(
       /get on the list|join the waitlist/gi,
-      `<button class="city-inline-cta" data-waitlist-trigger data-ph-capture="waitlist_click" data-ph-cta="inline_waitlist" data-ph-section="city_body" data-cta-position="city_body_inline" data-cta-text="$&" data-event-city="${city.displayName}" data-city-slug="${city.slug}">$&</button>`,
+      `<a class="city-inline-link" href="#waitlist" data-ph-capture="waitlist_click" data-ph-cta="inline_waitlist" data-ph-section="city_body" data-cta-position="city_body_inline" data-cta-text="$&" data-event-city="${city.displayName}" data-city-slug="${city.slug}">$&</a>`,
     )
     .replace(
       /apply to be a contestant|apply now/gi,
@@ -189,7 +177,7 @@ function renderCityText(text: string, href: string): string {
 }
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} hideSpiceList>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={cityJsonLd} />
     <script type="application/ld+json" set:html={breadcrumbJsonLd} />
@@ -237,34 +225,50 @@ function renderCityText(text: string, href: string): string {
 
       {city.communityStats && <p class="city-stat">{city.communityStats}</p>}
 
-      {cityEvents.length === 0 && (
-        <a href="#waitlist" class="city-status city-status--demand">
-          <span class="city-status__label">{cityStatus.label}</span>
-          <p class="city-status__text">{cityStatus.text}</p>
-        </a>
+      {/* A confirmed date with no ticket link yet */}
+      {announced.length > 0 && (
+        <section class="city-announced">
+          {announced.map((event) => (
+            <>
+              <h2 class="city-announced__title">
+                {fill(CITY_ANNOUNCED.title).replace("{date}", event.date)}
+              </h2>
+              {event.venue && (
+                <p class="city-announced__text">{event.venue.name}</p>
+              )}
+            </>
+          ))}
+          <p class="city-announced__text">{CITY_ANNOUNCED.note}</p>
+        </section>
       )}
 
-      {/* State C: no live event. Email sits on top (we can reach them when a
-          date goes on sale), with the two follow buttons beneath. */}
+      {/* No ticket link: one email box, one video button, then text links */}
       {cityEvents.length === 0 && (
         <>
-          <InlineEmailSignup
-            source="city_no_date"
-            heading={EMAIL_SIGNUP.cityHeading.replace(
-              "{city}",
-              city.displayName,
+          <CityNotify
+            source={announced.length ? "city_announced" : "city_no_date"}
+            heading={fill(
+              announced.length
+                ? CITY_ANNOUNCED.signupHeading
+                : EMAIL_SIGNUP.cityHeading,
             )}
-            body={followWaitlistIntro}
+            body={fill(
+              announced.length
+                ? CITY_ANNOUNCED.signupBody
+                : CITY_FOLLOW.waitlistIntro,
+            )}
             city={city.displayName}
             citySlug={city.slug}
           />
-          <ArticleClip
-            videoId={YOUTUBE_VIDEO_ID}
-            place="city"
-            withLink={false}
-          />
           <div class="city-follow">
-            <p class="city-follow__intro">{followIntro}</p>
+            {announced.length === 0 && (
+              <p class="city-follow__intro">{fill(CITY_FOLLOW.intro)}</p>
+            )}
+            <ArticleClip
+              videoId={YOUTUBE_VIDEO_ID}
+              place="city"
+              withLink={false}
+            />
             <a
               href={SOCIAL_URLS.youtube}
               target="_blank"
@@ -292,53 +296,38 @@ function renderCityText(text: string, href: string): string {
                 <path d="M23 12s0-3.5-.44-5.17a2.78 2.78 0 0 0-1.96-1.96C18.93 4.43 12 4.43 12 4.43s-6.93 0-8.6.44a2.78 2.78 0 0 0-1.96 1.96C1 8.5 1 12 1 12s0 3.5.44 5.17a2.78 2.78 0 0 0 1.96 1.96c1.67.44 8.6.44 8.6.44s6.93 0 8.6-.44a2.78 2.78 0 0 0 1.96-1.96C23 15.5 23 12 23 12ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z" />
               </svg>
             </a>
-            <a
-              href={SOCIAL_URLS.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="city-cta city-follow__btn city-follow__btn--instagram"
-              data-ph-capture="cta_clicked"
-              data-ph-cta="city_follow_instagram"
-              data-ph-section="city_follow"
-              data-cta-position="city_follow_primary"
-              data-cta-text={CITY_FOLLOW.instagramLabel}
-              data-destination-url={SOCIAL_URLS.instagram}
-              data-event-city={city.displayName}
-              data-city-slug={city.slug}
-            >
-              <span>{CITY_FOLLOW.instagramLabel}</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="city-follow__icon"
-                aria-hidden="true"
+            <div class="city-follow__links">
+              <a
+                href={SOCIAL_URLS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="city-follow__link"
+                data-ph-capture="cta_clicked"
+                data-ph-cta="city_follow_instagram"
+                data-ph-section="city_follow"
+                data-cta-position="city_follow_link"
+                data-cta-text={CITY_FOLLOW.instagramLabel}
+                data-destination-url={SOCIAL_URLS.instagram}
+                data-event-city={city.displayName}
+                data-city-slug={city.slug}
               >
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-            </a>
-            <a
-              href="/tickets"
-              class="city-cta city-follow__btn city-follow__btn--nearby"
-              data-ph-capture="tickets_page_click"
-              data-ph-cta="city_follow_nearby"
-              data-ph-section="city_follow"
-              data-cta-position="city_follow_nearby"
-              data-cta-text={CITY_FOLLOW.nearbyCtaLabel}
-              data-destination-url="/tickets"
-              data-event-city={city.displayName}
-              data-city-slug={city.slug}
-            >
-              <span>{CITY_FOLLOW.nearbyCtaLabel}</span>
-            </a>
+                {CITY_FOLLOW.instagramLabel}
+              </a>
+              <a
+                href="/tickets"
+                class="city-follow__link"
+                data-ph-capture="tickets_page_click"
+                data-ph-cta="city_follow_nearby"
+                data-ph-section="city_follow"
+                data-cta-position="city_follow_nearby"
+                data-cta-text={CITY_FOLLOW.nearbyCtaLabel}
+                data-destination-url="/tickets"
+                data-event-city={city.displayName}
+                data-city-slug={city.slug}
+              >
+                {CITY_FOLLOW.nearbyCtaLabel}
+              </a>
+            </div>
           </div>
         </>
       )}
@@ -443,10 +432,9 @@ function renderCityText(text: string, href: string): string {
             {cityEvents.length === 1
               ? `Can't make it ${cityEvents[0].date}?`
               : "None of these dates work?"}{" "}
-            <button
-              type="button"
-              class="city-waitlist-prompt__btn"
-              data-waitlist-trigger
+            <a
+              href="#waitlist"
+              class="city-waitlist-prompt__link"
               data-ph-capture="waitlist_click"
               data-ph-cta="future_show_waitlist"
               data-ph-section="city_event_ctas"
@@ -456,257 +444,37 @@ function renderCityText(text: string, href: string): string {
               data-city-slug={city.slug}
             >
               Add your name to the waitlist for future shows.
-            </button>
+            </a>
           </p>
         )}
-        {/* Primary static CTA */}
-        {staticPrimaryCta &&
-          (staticPrimaryCta.href === "#waitlist" ? (
-            <button
-              type="button"
-              class="city-cta city-cta--primary"
-              data-waitlist-trigger
-              data-ph-capture="waitlist_click"
-              data-ph-cta="city_waitlist"
-              data-ph-section="city_ctas"
-              data-cta-position="city_primary"
-              data-cta-text={staticPrimaryCta.label}
-              data-event-city={city.displayName}
-              data-city-slug={city.slug}
-            >
-              <span>{staticPrimaryCta.label}</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="city-cta__arrow"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </button>
-          ) : (
-            <a
-              href={staticPrimaryCta.href}
-              class="city-cta city-cta--primary"
-              data-ph-capture="apply_click"
-              data-ph-cta="city_apply"
-              data-ph-section="city_ctas"
-              data-cta-position="city_primary"
-              data-cta-text={staticPrimaryCta.label}
-              data-destination-url={staticPrimaryCta.href}
-              data-event-city={city.displayName}
-              data-city-slug={city.slug}
-            >
-              <span>{staticPrimaryCta.label}</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="city-cta__arrow"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
-          ))}
-        {/* Secondary CTAs as text links */}
-        {staticSecondaryCtas.map((cta) =>
-          cta.href === "#waitlist" ? (
-            <button
-              type="button"
-              class="city-cta--tertiary"
-              data-waitlist-trigger
-              data-ph-capture="waitlist_click"
-              data-ph-cta="city_waitlist"
-              data-ph-section="city_ctas"
-              data-cta-position="city_secondary"
-              data-cta-text={cta.label}
-              data-event-city={city.displayName}
-              data-city-slug={city.slug}
-            >
-              {cta.label} &rarr;
-            </button>
-          ) : (
-            <a
-              href={cta.href}
-              class="city-cta--tertiary"
-              data-ph-capture="apply_click"
-              data-ph-cta="city_apply"
-              data-ph-section="city_ctas"
-              data-cta-position="city_secondary"
-              data-cta-text={cta.label}
-              data-destination-url={cta.href}
-              data-event-city={city.displayName}
-              data-city-slug={city.slug}
-            >
-              {cta.label} &rarr;
-            </a>
-          ),
-        )}
+        {applyCtas.map((cta) => (
+          <a
+            href={cta.href}
+            class="city-cta--tertiary"
+            data-ph-capture="apply_click"
+            data-ph-cta="city_apply"
+            data-ph-section="city_ctas"
+            data-cta-position="city_secondary"
+            data-cta-text={cta.label}
+            data-destination-url={cta.href}
+            data-event-city={city.displayName}
+            data-city-slug={city.slug}
+          >
+            {cta.label} &rarr;
+          </a>
+        ))}
       </div>
 
-      {/* Waitlist modal */}
-      <dialog id="waitlist-modal" class="modal-dialog">
-        <div class="modal-inner">
-          <button type="button" class="modal-close" aria-label="Close">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18"></path>
-              <path d="m6 6 12 12"></path>
-            </svg>
-          </button>
-          <div id="waitlist-form-view">
-            <h2 class="modal-title">Join the {city.displayName} Waitlist</h2>
-            <p class="modal-subtitle">
-              We'll email you the moment tickets drop for {city.displayName}.
-            </p>
-            <form
-              id="waitlist-form"
-              class="modal-form"
-              toolname="join-city-show-waitlist"
-              tooldescription="Join the waitlist for Garam Masala Dating shows in this city. You will be notified when tickets go on sale."
-            >
-              <input
-                type="email"
-                id="waitlist-email"
-                class="ph-mask"
-                placeholder="Your email"
-                required
-                aria-label="Email address"
-                aria-describedby="waitlist-error"
-                toolparamdescription="Email address to be notified when show tickets go on sale in this city"
-              />
-              <input
-                type="tel"
-                id="waitlist-phone"
-                class="ph-mask"
-                placeholder="Phone for text drops (optional)"
-                aria-label="Phone number (optional)"
-                aria-describedby="waitlist-error"
-                autocomplete="tel"
-                inputmode="tel"
-                toolparamdescription="Mobile phone number for SMS ticket drops in this city (optional)"
-              />
-              <p
-                id="waitlist-error"
-                class="modal-error"
-                hidden
-                role="alert"
-              ></p>
-              <button type="submit" class="modal-submit">
-                Join the Waitlist
-              </button>
-            </form>
-          </div>
-          <div id="waitlist-success" class="modal-success" hidden>
-            <p>You're on the list! We'll let you know.</p>
-          </div>
-        </div>
-      </dialog>
-
-      {/* Email + phone signup. Renders in every state: for event cities it
-          captures repeat interest, for no-event cities it is the data
-          capture for future tickets that pairs with the follow buttons. */}
-      {
-        <div id="waitlist" class="city-notify">
-          <div class="city-notify__steps">
-            <div id="city-notify-step1">
-              <h3 class="city-notify__title">Stay in the Loop</h3>
-              <p class="city-notify__desc">
-                Get notified about future {city.displayName} shows, discount
-                codes, and free ticket drops.
-              </p>
-              <form
-                id="city-notify-email-form"
-                class="city-notify__form"
-                toolname="subscribe-to-city-show-alerts"
-                tooldescription="Subscribe to email notifications for upcoming Garam Masala Dating shows in this city, including discount codes and ticket drops."
-              >
-                <input
-                  type="email"
-                  id="city-notify-email"
-                  class="ph-mask"
-                  placeholder="Your email"
-                  required
-                  aria-label="Email address"
-                  aria-describedby="city-notify-email-error"
-                  toolparamdescription="Email address for show announcements, discount codes, and ticket drops in this city"
-                />
-                <p
-                  id="city-notify-email-error"
-                  class="city-notify__error"
-                  hidden
-                  role="alert"
-                />
-                <button type="submit">Get Notified</button>
-              </form>
-            </div>
-            <div id="city-notify-step2" hidden>
-              <p class="city-notify__desc">
-                Add your number for text-only discounts and free ticket drops.
-              </p>
-              <form
-                id="city-notify-phone-form"
-                class="city-notify__form"
-                toolname="add-phone-to-city-show-alerts"
-                tooldescription="Add a phone number for SMS notifications about upcoming Garam Masala Dating shows in this city (optional step after email signup)."
-              >
-                <input
-                  type="tel"
-                  id="city-notify-phone"
-                  class="ph-mask"
-                  placeholder="(555) 123-4567"
-                  aria-label="Phone number"
-                  aria-describedby="city-notify-phone-error"
-                  toolparamdescription="Mobile phone number for SMS-only ticket drops and show alerts in this city (optional)"
-                />
-                <p
-                  id="city-notify-phone-error"
-                  class="city-notify__error"
-                  hidden
-                  role="alert"
-                />
-                <button type="submit">Send Me Deals</button>
-              </form>
-              <button
-                type="button"
-                id="city-notify-skip"
-                class="city-notify__skip"
-              >
-                Maybe later
-              </button>
-            </div>
-            <div id="city-notify-success" hidden>
-              <p class="city-notify__done">You're on the list!</p>
-            </div>
-          </div>
-        </div>
-      }
+      {/* Cities with tickets keep the signup below the ticket buttons */}
+      {cityEvents.length > 0 && (
+        <CityNotify
+          source="city-page"
+          heading={CITY_NOTIFY.heading}
+          body={fill(CITY_NOTIFY.body)}
+          city={city.displayName}
+          citySlug={city.slug}
+        />
+      )}
 
       {/* FAQ section */}
       {faqItems && faqItems.length > 0 && (
@@ -731,55 +499,55 @@ function renderCityText(text: string, href: string): string {
       {/* Related journal articles */}
       {relatedPosts.length > 0 && (
         <div class="city-articles">
-          <h3 class="city-articles__title">From the Journal</h3>
-          <div class="city-articles__list">
+          <h3 class="city-articles__title">{CITY_PAGE.journalHeading}</h3>
+          <ul class="city-articles__list">
             {relatedPosts.map((post) => (
-              <a
-                href={`/journal/${post.slug}`}
-                class="city-articles__card"
-                data-ph-capture="cta_clicked"
-                data-ph-cta="city_related_journal"
-                data-ph-section="city_articles"
-                data-cta-position="city_related_journal"
-                data-cta-text={post.title}
-                data-destination-url={`/journal/${post.slug}`}
-                data-event-city={city.displayName}
-                data-city-slug={city.slug}
-              >
-                <span class="city-articles__card-title">{post.title}</span>
-                <span class="city-articles__card-arrow">&rarr;</span>
-              </a>
+              <li>
+                <a
+                  href={`/journal/${post.slug}`}
+                  class="city-articles__link"
+                  data-ph-capture="cta_clicked"
+                  data-ph-cta="city_related_journal"
+                  data-ph-section="city_articles"
+                  data-cta-position="city_related_journal"
+                  data-cta-text={post.title}
+                  data-destination-url={`/journal/${post.slug}`}
+                  data-event-city={city.displayName}
+                  data-city-slug={city.slug}
+                >
+                  {post.title}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 
-      {/* Nearby cities */}
-      {nearbyCities.length > 0 && (
-        <p class="city-nearby">
-          <span class="city-nearby__label">Also coming to: </span>
-          {nearbyCities.map((nc, i) => (
-            <>
-              <a
-                href={`/cities/${nc.slug}`}
-                class="city-nearby__link"
-                data-ph-capture="cta_clicked"
-                data-ph-cta="nearby_city"
-                data-ph-section="city_nearby"
-                data-cta-position="city_nearby"
-                data-cta-text={nc.displayName}
-                data-destination-url={`/cities/${nc.slug}`}
-                data-event-city={city.displayName}
-                data-city-slug={city.slug}
-              >
-                {nc.displayName}
-              </a>
-              {i < nearbyCities.length - 1 && (
-                <span class="city-nearby__sep">, </span>
-              )}
-            </>
-          ))}
-        </p>
+      {/* More cities */}
+      {moreCities.length > 0 && (
+        <nav class="city-nearby" aria-label={CITY_PAGE.moreCitiesHeading}>
+          <h3 class="city-articles__title">{CITY_PAGE.moreCitiesHeading}</h3>
+          <ul class="city-nearby__list">
+            {moreCities.map((nc) => (
+              <li>
+                <a
+                  href={`/cities/${nc.slug}`}
+                  class="city-nearby__link"
+                  data-ph-capture="cta_clicked"
+                  data-ph-cta="nearby_city"
+                  data-ph-section="city_nearby"
+                  data-cta-position="city_nearby"
+                  data-cta-text={nc.displayName}
+                  data-destination-url={`/cities/${nc.slug}`}
+                  data-event-city={city.displayName}
+                  data-city-slug={city.slug}
+                >
+                  {nc.displayName}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
 
       {/* Footer */}
@@ -792,230 +560,6 @@ function renderCityText(text: string, href: string): string {
     </div>
   </main>
 </BaseLayout>
-
-<script>
-  import { cleanPhone } from "@/lib/phone";
-  import { identifyLead, trackLeadEvent } from "@/lib/analytics";
-  import { buildLeadAttribution } from "@/lib/leadAttribution";
-  import {
-    captureLead,
-    updateLeadPhone,
-    type LeadCaptureResult,
-  } from "@/lib/leadSubmission";
-
-  const dialog = document.getElementById("waitlist-modal") as HTMLDialogElement;
-  const citySlug =
-    window.location.pathname.split("/").filter(Boolean).at(-1) ?? "";
-  if (dialog) {
-    document.querySelectorAll("[data-waitlist-trigger]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        trackLeadEvent("waitlist_modal_opened", {
-          source: "city-waitlist",
-          sourcePage: window.location.pathname,
-          sourceCitySlug: citySlug,
-          city:
-            document.querySelector(".city-eyebrow")?.textContent?.trim() ??
-            undefined,
-          event_city:
-            document.querySelector(".city-eyebrow")?.textContent?.trim() ??
-            undefined,
-        });
-        dialog.showModal();
-      });
-    });
-    dialog
-      .querySelector(".modal-close")
-      ?.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (e) => {
-      if (e.target === dialog) dialog.close();
-    });
-
-    document
-      .getElementById("waitlist-form")
-      ?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = (
-          document.getElementById("waitlist-email") as HTMLInputElement
-        ).value;
-        const phoneRaw = (
-          document.getElementById("waitlist-phone") as HTMLInputElement | null
-        )?.value.trim();
-        const phone = phoneRaw ? cleanPhone(phoneRaw) : "";
-        const city = document.querySelector(".city-eyebrow")?.textContent ?? "";
-        const submitBtn = (
-          e.target as HTMLFormElement
-        ).querySelector<HTMLButtonElement>('[type="submit"]');
-        const errorEl = document.getElementById("waitlist-error");
-        if (phoneRaw && !phone) {
-          if (errorEl) {
-            errorEl.textContent =
-              "Please enter a valid phone number or leave it blank.";
-            errorEl.removeAttribute("hidden");
-          }
-          return;
-        }
-        if (submitBtn) submitBtn.disabled = true;
-        try {
-          const attribution = await buildLeadAttribution({
-            source: "city-waitlist",
-            sourceCitySlug: citySlug,
-          });
-          await captureLead({
-            email,
-            city,
-            ...(phone ? { phone } : {}),
-            ...attribution,
-          });
-          identifyLead(email, { ...attribution, city });
-          trackLeadEvent("lead_email_submitted", { ...attribution, city });
-          trackLeadEvent("email_signup", { ...attribution, city });
-          trackLeadEvent("waitlist_submit", { ...attribution, city });
-          document
-            .getElementById("waitlist-form-view")
-            ?.setAttribute("hidden", "");
-          document
-            .getElementById("waitlist-success")
-            ?.removeAttribute("hidden");
-        } catch {
-          if (errorEl) {
-            errorEl.textContent = "Something went wrong. Please try again.";
-            errorEl.removeAttribute("hidden");
-          }
-        } finally {
-          if (submitBtn) submitBtn.disabled = false;
-        }
-      });
-  }
-
-  // City page email + phone signup
-  let cityNotifyEmail = "";
-  let cityNotifyDocId: LeadCaptureResult | null = null;
-  const cityName = document.querySelector(".city-eyebrow")?.textContent ?? "";
-
-  document
-    .getElementById("city-notify-email-form")
-    ?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      cityNotifyEmail = (
-        document.getElementById("city-notify-email") as HTMLInputElement
-      ).value;
-      const errorEl = document.getElementById("city-notify-email-error");
-      const submitBtn = (
-        e.target as HTMLFormElement
-      ).querySelector<HTMLButtonElement>('[type="submit"]');
-      if (submitBtn) submitBtn.disabled = true;
-      try {
-        const attribution = await buildLeadAttribution({
-          source: "city-page",
-          sourceCitySlug: citySlug,
-        });
-        const captured = await captureLead({
-          email: cityNotifyEmail,
-          city: cityName,
-          ...attribution,
-        });
-        cityNotifyDocId = captured.id ? captured : null;
-        identifyLead(cityNotifyEmail, { ...attribution, city: cityName });
-        trackLeadEvent("lead_email_submitted", {
-          ...attribution,
-          city: cityName,
-        });
-        trackLeadEvent("email_signup", {
-          ...attribution,
-          city: cityName,
-        });
-        if (errorEl) {
-          errorEl.textContent = "";
-          errorEl.setAttribute("hidden", "");
-        }
-        document
-          .getElementById("city-notify-step1")
-          ?.setAttribute("hidden", "");
-        document.getElementById("city-notify-step2")?.removeAttribute("hidden");
-      } catch (err) {
-        if (errorEl) {
-          errorEl.textContent = "Something went wrong. Please try again.";
-          errorEl.removeAttribute("hidden");
-        }
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    });
-
-  document
-    .getElementById("city-notify-phone-form")
-    ?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const raw = (
-        document.getElementById("city-notify-phone") as HTMLInputElement
-      ).value;
-      const cleaned = cleanPhone(raw);
-      const phoneErrorEl = document.getElementById("city-notify-phone-error");
-
-      if (!raw.trim()) {
-        document
-          .getElementById("city-notify-step2")
-          ?.setAttribute("hidden", "");
-        document
-          .getElementById("city-notify-success")
-          ?.removeAttribute("hidden");
-        return;
-      }
-
-      if (!cleaned) {
-        if (phoneErrorEl) {
-          phoneErrorEl.textContent = "Please enter a valid phone number.";
-          phoneErrorEl.removeAttribute("hidden");
-        }
-        return;
-      }
-
-      const submitBtn = (
-        e.target as HTMLFormElement
-      ).querySelector<HTMLButtonElement>('[type="submit"]');
-      if (submitBtn) submitBtn.disabled = true;
-      try {
-        if (cityNotifyDocId) {
-          await updateLeadPhone(cityNotifyDocId, cleaned);
-        } else {
-          const attribution = await buildLeadAttribution({
-            source: "city-page",
-            sourceCitySlug: citySlug,
-          });
-          await captureLead({
-            email: cityNotifyEmail,
-            phone: cleaned,
-            city: cityName,
-            ...attribution,
-          });
-        }
-        trackLeadEvent("lead_phone_submitted", {
-          source: "city-page",
-          sourcePage: window.location.pathname,
-          sourceCitySlug: citySlug,
-        });
-        document
-          .getElementById("city-notify-step2")
-          ?.setAttribute("hidden", "");
-        document
-          .getElementById("city-notify-success")
-          ?.removeAttribute("hidden");
-      } catch (err) {
-        if (phoneErrorEl) {
-          phoneErrorEl.textContent =
-            "Something went wrong. Please try again or skip.";
-          phoneErrorEl.removeAttribute("hidden");
-        }
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    });
-
-  document.getElementById("city-notify-skip")?.addEventListener("click", () => {
-    document.getElementById("city-notify-step2")?.setAttribute("hidden", "");
-    document.getElementById("city-notify-success")?.removeAttribute("hidden");
-  });
-</script>
 
 <style>
   @keyframes cityFadeIn {
@@ -1082,39 +626,22 @@ function renderCityText(text: string, href: string): string {
     margin-bottom: 20px;
   }
 
-  .city-status {
-    display: block;
-    margin: 0 0 28px;
-    padding: 16px 18px;
-    border: 1.5px solid rgba(var(--brand-red-rgb), 0.28);
-    border-radius: 10px;
-    background: rgba(var(--brand-red-rgb), 0.05);
-    text-decoration: none;
-    transition:
-      background 0.15s ease,
-      border-color 0.15s ease;
+  .city-announced {
+    margin: 0 0 24px;
   }
 
-  .city-status--demand:hover {
-    background: rgba(var(--brand-red-rgb), 0.09);
-    border-color: rgba(var(--brand-red-rgb), 0.4);
+  .city-announced__title {
+    margin: 0 0 4px;
+    font-family: var(--font-playfair), serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--charcoal);
   }
 
-  .city-status__label {
-    display: block;
-    font-family: var(--font-body), sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--brand-red);
-    margin-bottom: 6px;
-  }
-
-  .city-status__text {
+  .city-announced__text {
     margin: 0;
     font-family: var(--font-body), sans-serif;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.5;
     color: var(--charcoal);
   }
@@ -1195,19 +722,6 @@ function renderCityText(text: string, href: string): string {
   }
 
   /* set:html content bypasses Astro scoping — must use :global() */
-  :global(.city-inline-cta) {
-    background: none;
-    border: none;
-    font-family: var(--font-cormorant), serif;
-    font-style: italic;
-    font-size: inherit;
-    color: var(--brand-red);
-    text-decoration: underline;
-    cursor: pointer;
-    padding: 0;
-    display: inline;
-  }
-
   :global(.city-inline-link) {
     color: var(--brand-red);
     text-decoration: underline;
@@ -1249,34 +763,31 @@ function renderCityText(text: string, href: string): string {
     }
   }
 
-  .city-follow__btn--instagram {
-    border-color: rgba(var(--brand-red-rgb), 0.5);
-    background: transparent;
-    color: var(--brand-red);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .city-follow__btn--instagram:hover {
-      border-color: rgba(var(--brand-red-rgb), 0.7);
-      background: rgba(var(--brand-red-rgb), 0.08);
-    }
-  }
-
   .city-follow__icon {
     flex-shrink: 0;
   }
 
-  .city-follow__btn--nearby {
-    border-color: var(--charcoal);
-    background: transparent;
-    color: var(--charcoal);
-    margin-top: 4px;
+  .city-follow__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 24px;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .city-follow__btn--nearby:hover {
-      background: rgba(0, 0, 0, 0.04);
-    }
+  .city-follow__link,
+  .city-nearby__link,
+  .city-articles__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+    text-underline-offset: 3px;
+  }
+
+  .city-follow__link {
+    color: var(--brand-red);
+    text-decoration: underline;
   }
 
   .city-ctas {
@@ -1339,34 +850,32 @@ function renderCityText(text: string, href: string): string {
     flex-shrink: 0;
   }
 
-  /* ─── Nearby Cities ───────────────────────────────── */
+  /* ─── More Cities ─────────────────────────────────── */
 
   .city-nearby {
-    padding-top: 20px;
-    font-family: var(--font-body);
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.6;
+    margin-top: 28px;
+  }
+
+  .city-nearby__list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
     margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .city-nearby__label {
-    color: var(--muted);
+  .city-nearby__link,
+  .city-articles__link {
+    color: var(--charcoal);
+    text-decoration: underline;
   }
 
-  .city-nearby__link {
-    color: var(--text-secondary);
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-
-  .city-nearby__link:hover {
-    color: var(--brand-red);
-  }
-
-  .city-nearby__sep {
-    color: var(--muted);
+  @media (hover: hover) and (pointer: fine) {
+    .city-nearby__link:hover,
+    .city-articles__link:hover {
+      color: var(--brand-red);
+    }
   }
 
   .city-footer {
@@ -1380,240 +889,6 @@ function renderCityText(text: string, href: string): string {
     text-decoration: none;
   }
 
-  /* ─── City Notify Signup ──────────────────────────── */
-
-  .city-notify {
-    margin-top: 48px;
-    padding: 32px 24px;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    border-radius: 16px;
-    background: rgba(var(--brand-red-rgb), 0.02);
-    text-align: center;
-  }
-
-  /* Prevent CLS when switching between steps */
-  .city-notify__steps {
-    min-height: 220px;
-  }
-
-  .city-notify__error {
-    font-size: 13px;
-    color: var(--brand-red);
-    text-align: center;
-    margin: 0;
-    font-family: var(--font-body), sans-serif;
-  }
-
-  .city-notify__title {
-    font-family: var(--font-playfair), serif;
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--charcoal);
-    margin-bottom: 8px;
-  }
-
-  .city-notify__desc {
-    font-family: var(--font-cormorant), serif;
-    font-style: italic;
-    font-size: 16px;
-    color: var(--text-light);
-    line-height: 1.5;
-    margin-bottom: 20px;
-  }
-
-  .city-notify__form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 380px;
-    margin: 0 auto;
-  }
-
-  .city-notify__form input {
-    padding: 14px 20px;
-    border: 1.5px solid rgba(0, 0, 0, 0.1);
-    border-radius: 50px;
-    font-size: 16px;
-    font-family: var(--font-body), sans-serif;
-    outline: none;
-    transition: border-color 0.2s;
-    min-height: var(--touch-target);
-  }
-
-  .city-notify__form input:focus {
-    border-color: var(--brand-red);
-  }
-
-  .city-notify__form button {
-    background: var(--brand-red);
-    color: white;
-    border: none;
-    padding: 14px;
-    border-radius: 50px;
-    font-family: var(--font-body), sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: background 0.2s;
-    min-height: var(--touch-target);
-    white-space: nowrap;
-    cursor: pointer;
-  }
-
-  .city-notify__form button:hover {
-    background: var(--brand-red-dark);
-  }
-
-  .city-notify__skip {
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-size: 14px;
-    font-family: var(--font-body), sans-serif;
-    margin-top: 12px;
-    transition: color 0.2s;
-    padding: 12px 16px;
-    min-height: var(--touch-target);
-    display: inline-flex;
-    align-items: center;
-    cursor: pointer;
-  }
-
-  .city-notify__skip:hover {
-    color: var(--charcoal);
-  }
-
-  .city-notify__done {
-    font-family: var(--font-cormorant), serif;
-    font-size: 20px;
-    font-style: italic;
-    color: var(--charcoal);
-    padding: 12px 0;
-  }
-
-  /* Waitlist modal */
-  .modal-dialog {
-    border: none;
-    background: transparent;
-    padding: 24px;
-    max-width: 100%;
-    max-height: 100vh;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  .modal-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.5);
-  }
-  .modal-dialog[open] {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .modal-inner {
-    width: 100%;
-    max-width: 400px;
-    max-height: 80vh;
-    overflow-y: auto;
-    background: white;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 20px;
-    padding: 32px 24px;
-    position: relative;
-    animation: modalIn 0.25s ease-out both;
-    text-align: center;
-  }
-  @keyframes modalIn {
-    from {
-      opacity: 0;
-      transform: scale(0.95) translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-  }
-  .modal-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    background: none;
-    border: none;
-    color: var(--muted);
-    padding: 12px;
-    min-width: var(--touch-target);
-    min-height: var(--touch-target);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.2s;
-    cursor: pointer;
-  }
-  .modal-close:hover {
-    color: var(--charcoal);
-  }
-  .modal-title {
-    font-family: var(--font-playfair), serif;
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--charcoal);
-    margin-bottom: 8px;
-  }
-  .modal-subtitle {
-    font-size: 15px;
-    color: var(--text-light);
-    margin-bottom: 24px;
-    line-height: 1.5;
-  }
-  .modal-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .modal-form input {
-    padding: 14px 20px;
-    border: 1.5px solid rgba(0, 0, 0, 0.1);
-    border-radius: 50px;
-    font-size: 16px;
-    font-family: var(--font-body), sans-serif;
-    outline: none;
-    transition: border-color 0.2s;
-    min-height: var(--touch-target);
-  }
-  .modal-form input:focus {
-    border-color: var(--brand-red);
-  }
-  .modal-submit {
-    background: var(--brand-red);
-    color: white;
-    border: none;
-    padding: 14px;
-    border-radius: 50px;
-    font-family: var(--font-body), sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: background 0.2s;
-    min-height: var(--touch-target);
-    white-space: nowrap;
-    width: 100%;
-  }
-  .modal-submit:hover {
-    background: var(--brand-red-dark);
-  }
-  .modal-success {
-    text-align: center;
-    padding: 24px 0;
-  }
-  .modal-success p {
-    font-family: var(--font-cormorant), serif;
-    font-size: 18px;
-    font-style: italic;
-    color: var(--charcoal);
-  }
-
   /* ─── Waitlist Prompt (cities with events) ───────── */
 
   .city-waitlist-prompt {
@@ -1624,16 +899,11 @@ function renderCityText(text: string, href: string): string {
     text-align: center;
   }
 
-  .city-waitlist-prompt__btn {
-    background: none;
-    border: none;
+  .city-waitlist-prompt__link {
     font-family: var(--font-body);
     font-size: 14px;
     color: var(--brand-red);
     text-decoration: underline;
-    cursor: pointer;
-    padding: 0;
-    display: inline;
   }
 
   /* ─── Related Journal Articles ────────────────────── */
@@ -1653,43 +923,9 @@ function renderCityText(text: string, href: string): string {
   }
 
   .city-articles__list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .city-articles__card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 18px;
-    background: rgba(var(--brand-red-rgb), 0.04);
-    border: 1px solid rgba(var(--brand-red-rgb), 0.1);
-    border-radius: 8px;
-    text-decoration: none;
-    transition:
-      background 0.15s ease,
-      border-color 0.15s ease;
-  }
-
-  .city-articles__card:hover {
-    background: rgba(var(--brand-red-rgb), 0.08);
-    border-color: rgba(var(--brand-red-rgb), 0.2);
-  }
-
-  .city-articles__card-title {
-    font-family: var(--font-body);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--charcoal);
-    line-height: 1.35;
-  }
-
-  .city-articles__card-arrow {
-    color: var(--brand-red);
-    font-size: 16px;
-    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   /* ─── FAQ Section ─────────────────────────────────── */

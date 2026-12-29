@@ -1,0 +1,313 @@
+---
+import { CITY_NOTIFY } from "@/data/copy";
+
+interface Props {
+  /** Identifies this placement on the saved lead and in analytics. */
+  source: string;
+  heading: string;
+  body: string;
+  city: string;
+  citySlug: string;
+}
+
+const { source, heading, body, city, citySlug } = Astro.props;
+---
+
+<section
+  id="waitlist"
+  class="city-notify"
+  data-source={source}
+  data-city={city}
+  data-city-slug={citySlug}
+  data-ph-view={`email_${source}`}
+>
+  <h2 class="city-notify__title">{heading}</h2>
+  <div class="city-notify__steps">
+    <div data-step="email">
+      <p class="city-notify__desc">{body}</p>
+      <form
+        class="city-notify__form"
+        data-form="email"
+        toolname="subscribe-to-city-show-alerts"
+        tooldescription="Subscribe to email notifications for upcoming Garam Masala Dating shows in this city, including discount codes and ticket drops."
+      >
+        <input
+          type="email"
+          id="city-notify-email"
+          class="ph-mask"
+          placeholder={CITY_NOTIFY.emailPlaceholder}
+          required
+          autocomplete="email"
+          aria-label={CITY_NOTIFY.emailPlaceholder}
+          aria-describedby="city-notify-email-error"
+          toolparamdescription="Email address for show announcements, discount codes, and ticket drops in this city"
+        />
+        <p
+          id="city-notify-email-error"
+          class="city-notify__error"
+          role="alert"
+          hidden
+        ></p>
+        <button type="submit">{CITY_NOTIFY.emailButton}</button>
+      </form>
+    </div>
+    <div data-step="phone" hidden>
+      <p class="city-notify__desc">{CITY_NOTIFY.phoneBody}</p>
+      <form
+        class="city-notify__form"
+        data-form="phone"
+        toolname="add-phone-to-city-show-alerts"
+        tooldescription="Add a phone number for SMS notifications about upcoming Garam Masala Dating shows in this city (optional step after email signup)."
+      >
+        <input
+          type="tel"
+          id="city-notify-phone"
+          class="ph-mask"
+          placeholder={CITY_NOTIFY.phonePlaceholder}
+          autocomplete="tel"
+          aria-label="Phone number"
+          aria-describedby="city-notify-phone-error"
+          toolparamdescription="Mobile phone number for SMS-only ticket drops and show alerts in this city (optional)"
+        />
+        <p
+          id="city-notify-phone-error"
+          class="city-notify__error"
+          role="alert"
+          hidden
+        ></p>
+        <button type="submit">{CITY_NOTIFY.phoneButton}</button>
+      </form>
+      <button type="button" class="city-notify__skip">
+        {CITY_NOTIFY.skip}
+      </button>
+    </div>
+    <p data-step="done" class="city-notify__done" role="status" hidden>
+      {CITY_NOTIFY.done}
+    </p>
+  </div>
+</section>
+
+<script>
+  import { CITY_NOTIFY } from "@/data/copy";
+  import { trackError, trackLeadEvent } from "@/lib/analytics";
+  import { submitEmailSignup } from "@/lib/emailSignup";
+  import { reportFailure } from "@/lib/failureAlert";
+  import { buildLeadAttribution } from "@/lib/leadAttribution";
+  import {
+    captureLead,
+    updateLeadPhone,
+    type LeadCaptureResult,
+  } from "@/lib/leadSubmission";
+  import { cleanPhone } from "@/lib/phone";
+  import { safeLocalStorage } from "@/lib/safeStorage";
+
+  const root = document.querySelector<HTMLElement>(".city-notify");
+
+  if (root) {
+    const source = root.dataset.source ?? "city-page";
+    const city = root.dataset.city ?? "";
+    const sourceCitySlug = root.dataset.citySlug;
+    let email = "";
+    let saved: LeadCaptureResult | null = null;
+
+    const showStep = (name: "email" | "phone" | "done") => {
+      root.querySelectorAll<HTMLElement>("[data-step]").forEach((step) => {
+        step.hidden = step.dataset.step !== name;
+      });
+    };
+
+    /** Bind one form; `save` returns false when the input needs fixing. */
+    const bind = (
+      stage: "email" | "phone",
+      failure: string,
+      save: (value: string, fail: (m: string) => void) => Promise<boolean>,
+    ) => {
+      const form = root.querySelector(`[data-form="${stage}"]`);
+      const input = form?.querySelector("input");
+      const button = form?.querySelector("button");
+      const error = form?.querySelector<HTMLElement>(".city-notify__error");
+      if (!form || !input || !button || !error) return;
+      const fail = (message: string) => {
+        error.textContent = message;
+        error.hidden = false;
+      };
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        error.hidden = true;
+        try {
+          if (await save(input.value, fail)) {
+            showStep(stage === "email" ? "phone" : "done");
+          }
+        } catch (err) {
+          const message = err instanceof Error ? err.message : String(err);
+          fail(failure);
+          // A failed capture is a silently lost lead; page with the email so
+          // the person is recoverable.
+          reportFailure({
+            flow: "lead",
+            stage,
+            errorMessage: message,
+            contact: { email },
+          });
+          trackError({
+            error_message: message,
+            error_type: "api_error",
+            component: "CityNotify",
+            email,
+          });
+        } finally {
+          button.disabled = false;
+        }
+      });
+    };
+
+    bind("email", CITY_NOTIFY.emailError, async (value) => {
+      email = value;
+      const { captured } = await submitEmailSignup({
+        email,
+        source,
+        city,
+        sourceCitySlug,
+      });
+      saved = captured.id ? captured : null;
+      // Stops the site-wide popup asking someone who just signed up.
+      safeLocalStorage.setItem("gmd-popup-subscribed", "1");
+      return true;
+    });
+
+    bind("phone", CITY_NOTIFY.phoneError, async (value, fail) => {
+      if (!value.trim()) return true;
+      const phone = cleanPhone(value);
+      if (!phone) {
+        fail(CITY_NOTIFY.phoneInvalid);
+        return false;
+      }
+      const attribution = await buildLeadAttribution({
+        source,
+        sourceCitySlug,
+      });
+      if (saved) await updateLeadPhone(saved, phone);
+      else await captureLead({ email, phone, city, ...attribution });
+      trackLeadEvent("lead_phone_submitted", attribution);
+      return true;
+    });
+
+    root.querySelector(".city-notify__skip")?.addEventListener("click", () => {
+      showStep("done");
+    });
+  }
+</script>
+
+<style>
+  .city-notify {
+    margin: 24px 0 32px;
+    padding: 32px 24px;
+    border: 1px solid rgba(var(--brand-red-rgb), 0.18);
+    border-radius: 16px;
+    background: rgba(var(--brand-red-rgb), 0.02);
+    text-align: center;
+    scroll-margin-top: 96px;
+  }
+
+  /* Prevent CLS when switching between steps */
+  .city-notify__steps {
+    min-height: 200px;
+  }
+
+  .city-notify__error {
+    margin: 0;
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+    color: var(--brand-red);
+  }
+
+  .city-notify__title {
+    margin: 0 0 8px;
+    font-family: var(--font-playfair), serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--charcoal);
+    text-wrap: balance;
+  }
+
+  .city-notify__desc {
+    margin: 0 0 20px;
+    font-family: var(--font-cormorant), serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-light);
+  }
+
+  .city-notify__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .city-notify__form input {
+    min-height: var(--touch-target);
+    padding: 14px 20px;
+    border: 1.5px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50px;
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+  }
+
+  .city-notify__form button {
+    min-height: var(--touch-target);
+    padding: 14px;
+    border: none;
+    border-radius: 50px;
+    background: var(--brand-red);
+    color: var(--white);
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      transform 0.15s ease-out;
+  }
+
+  .city-notify__form button:hover {
+    background: var(--brand-red-dark);
+  }
+
+  .city-notify__form button:active {
+    transform: scale(0.97);
+  }
+
+  .city-notify__form input:focus-visible,
+  .city-notify__form button:focus-visible {
+    outline: 2px solid var(--brand-red);
+    outline-offset: 2px;
+  }
+
+  .city-notify__skip {
+    min-height: var(--touch-target);
+    margin-top: 12px;
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .city-notify__done {
+    margin: 0;
+    padding: 12px 0;
+    font-family: var(--font-cormorant), serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--charcoal);
+  }
+</style>

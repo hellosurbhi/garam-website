@@ -240,7 +240,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "Intercaste dating is legally protected and increasingly common in the diaspora. Here's the honest breakdown of the social reality, how to navigate family conversations and what couples who make it through have in common.",
     datePublished: "2026-08-25",
-    dateModified: "2026-11-25",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The short answer: morally, yes. The longer answer involves your parents, your community and the complicated history you're both navigating.",
@@ -269,15 +269,15 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "What intercaste dating looks like in 2026 in the diaspora",
+        text: "What intercaste dating looks like in the diaspora",
       },
       {
         type: "p",
-        text: "In the South Asian diaspora in the US, intercaste marriages have increased significantly over the last two decades. Second and third generation desis often do not know each other's caste going into relationships and sometimes do not find out until the family introduction. Diaspora communities have less infrastructure for caste sorting than communities in South Asia, which naturally produces more intercaste relationships.",
+        text: "In the South Asian diaspora in the US, there is little reliable data on how common intercaste relationships are. Second and third generation desis often do not know each other's caste going into relationships and sometimes do not find out until the family introduction. Diaspora communities have less infrastructure for caste sorting than communities in South Asia, which naturally produces more intercaste relationships.",
       },
       {
         type: "p",
-        text: "But family pressure around caste varies enormously by specific community. Brahmin families often have stronger caste preferences than non-Brahmin families. Regional communities vary. Generation matters: first-generation immigrant parents who grew up in highly caste-stratified environments may have much stronger reactions than second-generation parents who have been in the diaspora for decades.",
+        text: "But family pressure around caste varies enormously by specific community. Families from the same caste can hold very different views and regional communities vary. Generation matters: first-generation immigrant parents who grew up in highly caste-stratified environments may have much stronger reactions than second-generation parents who have been in the diaspora for decades.",
       },
       {
         type: "p",
@@ -314,8 +314,8 @@ export const searchAnswersPosts: JournalPost[] = [
     ],
     faqs: [
       {
-        q: "Is intercaste marriage accepted in 2026?",
-        a: "Legally, intercaste marriage has been protected in India since 1955. Socially, acceptance varies significantly by community, region and generation. In the South Asian diaspora, intercaste relationships are increasingly common, though family pressure around caste persists in many communities.",
+        q: "Is intercaste marriage accepted in 2027?",
+        a: "Legally, yes. India's Special Marriage Act of 1954 lets two people marry whatever their caste or religion. In the US, Seattle became the first city to ban caste discrimination in 2023. Socially, acceptance varies significantly by community, region and generation. In the South Asian diaspora, intercaste relationships are increasingly common, though family pressure around caste persists in many communities.",
       },
       {
         q: "How do I talk to my Indian parents about dating someone from a different caste?",
@@ -327,7 +327,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         q: "What is the government policy on intercaste marriage in India?",
-        a: "The Special Marriage Act of 1954 allows any two Indian nationals to marry regardless of caste or religion. The Prohibition of Child Marriage Act and various state-level protections also apply. However, honor-related violence related to intercaste and interreligious marriage remains a serious problem in some regions, particularly in North India.",
+        a: "The Special Marriage Act of 1954 allows a civil marriage regardless of caste or religion. It requires the couple to give the district Marriage Officer 30 days notice, during which objections can be raised. Honor-based violence against intercaste and interfaith couples remains a serious problem in some places, so couples who fear their families should get legal advice before filing.",
       },
     ],
     relatedSlugs: [
@@ -342,7 +342,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "Yes, South Asian parents vetting a potential partner's family background is very common. Here's why it happens, what they're actually looking for and how to manage the process.",
     datePublished: "2026-09-01",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Yes. This is completely normal. And here's everything you need to know about how to handle it.",
@@ -367,7 +367,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is not irrational. Research consistently shows that shared values and compatible social contexts predict relationship satisfaction. The South Asian family vetting system is a rough, informal, sometimes gossip-driven version of assessing that compatibility. It is imprecise. It sometimes surfaces irrelevant information. And it can be used to gatekeep on the basis of caste, class or regional prejudice. But the underlying logic, that family context matters, is not wrong.",
+        text: "This is not irrational. Shared values matter to most couples, even though research finds that similarity on paper is a weak guide to how happy two established partners are. The South Asian family vetting system is a rough, informal, sometimes gossip-driven version of assessing that compatibility. It is imprecise. It sometimes surfaces irrelevant information. And it can be used to gatekeep on the basis of caste, class or regional prejudice. But the underlying logic, that family context matters, is not wrong.",
       },
       {
         type: "p",
@@ -554,7 +554,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "In many South Asian families, mothers are the central relationship architects with decades of built-in influence. Here's what that means for your relationship and how to navigate it.",
     datePublished: "2026-09-15",
-    dateModified: "2026-12-15",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Because in South Asian family structure, the mother-child bond often predates and outweighs the spouse-child bond. Here's what that means for you.",
@@ -575,7 +575,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In the South Asian family system, mothers are the primary relationship managers. They are the ones who maintain the social fabric: who calls whom, who remembers birthdays, who manages relationships with extended family, who holds the emotional history of the family. This is not just a gender stereotype. It is a documented division of labor in South Asian family structures where the mother's role is specifically the maintenance of relational ties.",
+        text: "In the South Asian family system, mothers are the primary relationship managers. They are the ones who maintain the social fabric: who calls whom, who remembers birthdays, who manages relationships with extended family, who holds the emotional history of the family. This is not just a gender stereotype. In many South Asian families, keeping relationships going is treated as the mother's job.",
       },
       {
         type: "p",
@@ -640,7 +640,7 @@ export const searchAnswersPosts: JournalPost[] = [
         a: "South Asian mothers are typically the primary relationship managers in family systems, with decades of relational investment and social capital. Their influence reflects the actual role they have played in maintaining family relationships, not just parental authority for its own sake.",
       },
       {
-        q: "Why do South Asian men listen to their mothers about relationships?",
+        q: "Why does my partner listen to their mother about relationships?",
         a: "The mother-son bond in many South Asian family structures is the primary emotional bond of the household. Cultural norms position the mother's opinion about a son's partner as legitimate family input rather than parental overreach. This is a structural dynamic, not individual weakness.",
       },
       {
@@ -890,7 +890,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "In a culture where grandchildren are basically a retirement plan, the childfree conversation is going to be a thing. Here's how to have it honestly and early.",
     datePublished: "2026-10-07",
-    dateModified: "2026-10-07",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "In a culture where grandchildren are basically a retirement plan, this conversation is going to be a thing. Here's how to actually do it.",
@@ -975,7 +975,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "You are not alone. The childfree desi community is real and growing and increasingly visible. South Asian childfree people are finding each other online, in community spaces and at events like ours. The social infrastructure for being childfree in a South Asian context is better than it has ever been, even though it still does not get the family support that other life choices do. The conversation is shifting.",
+        text: "You are not alone. The childfree desi community is real and growing and increasingly visible. South Asian childfree people are finding each other online and in community spaces. It still may not get the family support that other life choices do, so it helps to have people around you who already understand.",
       },
     ],
     faqs: [
@@ -1009,7 +1009,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "Dating someone who is simultaneously in an arranged introduction process is common in the South Asian diaspora. Here's how to navigate it, what to ask and when it crosses a line.",
     datePublished: "2026-10-13",
-    dateModified: "2026-10-13",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "It's happening more than people admit. Here's how to actually navigate it.",
@@ -1107,7 +1107,7 @@ export const searchAnswersPosts: JournalPost[] = [
         a: "You can, but it requires an explicit conversation about what you each expect. If they are open to choosing you over the arranged track once they know you are serious, that is a viable path. If they are unwilling to pause the arranged process while dating you exclusively, that is a different situation.",
       },
       {
-        q: "Why do South Asian men run the arranged and app processes in parallel?",
+        q: "Why do people run the arranged and app processes in parallel?",
         a: "The parallel track hedges against two different risks: the risk that an app partner will not be accepted by the family, and the risk of going through the arranged process for years without finding someone. It is rational from a complex social context perspective, though not inherently fair to anyone involved.",
       },
     ],
@@ -1123,7 +1123,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "A desi ex who won't move on is often dealing with a relationship nobody in their life knows existed. Clarity and reduced contact are the only real path forward.",
     datePublished: "2026-10-18",
-    dateModified: "2026-10-18",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The breakup happened. The contact hasn't stopped. This is specific and it requires a specific approach.",
@@ -1212,7 +1212,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Then get back in the room. Literally. Go to events. Be around South Asian singles in real contexts. The fastest way to move on from a relationship, desi or otherwise, is genuine engagement with new connections. The mixer at Garam Masala Dating is full of people who have been exactly where you are. <a href='/tickets'>Come to a show.</a>",
+        text: "Then get back in the room. Literally. Go to events. Be around South Asian singles in real contexts. The fastest way to move on from a relationship, desi or otherwise, is genuine engagement with new connections. Every Garam Masala Dating show ends with a singles mixer, which is an easy place to start. <a href='/tickets'>Come to a show.</a>",
       },
     ],
     faqs: [

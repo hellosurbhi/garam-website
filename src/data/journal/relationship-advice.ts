@@ -9,7 +9,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "The green flags that actually matter in a desi partner are not on your parents’ list. Here’s what signals real compatibility in a South Asian relationship.",
     datePublished: "2026-08-09",
-    dateModified: "2026-11-09",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You know the list. Doctor or engineer. Good family. Homely but modern. That list tells you whether someone is a good candidate on paper. It tells you nothing about whether they’re a good partner.",
@@ -55,7 +55,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "After four years of watching desi singles date on stage at Garam Masala Dating, I can tell you: the couples who actually click are not the ones with matching checklists. They’re the ones who handle stress the same way. Who have compatible values about how you treat people, not just similar demographics on paper.",
+        text: "Watching desi singles date on stage at Garam Masala Dating, I keep noticing that the couples who click are often not the ones with matching checklists. They’re the ones who handle stress in similar ways and who share values about how you treat people, not just similar demographics on paper.",
       },
       {
         type: "h2",
@@ -71,7 +71,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "At Garam Masala Dating, we sometimes create mild friction on stage on purpose. Ask contestants to gently push back on each other. The people who handle it with humor and genuine curiosity? The room loves them immediately. The people who go stiff and defensive? The audience can feel it before they can.",
+        text: "When a date on stage at Garam Masala Dating hits an awkward moment, the people who handle it with humor and genuine curiosity tend to win the room. When someone goes stiff and defensive, the audience can feel it.",
       },
       {
         type: "h2",
@@ -127,11 +127,11 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "What the whiteboard reveal at Garam Masala Dating actually shows",
+        text: "What the audience vote at Garam Masala Dating actually shows",
       },
       {
         type: "p",
-        text: "At the end of every live date at Garam Masala Dating, both contestants rate each other on a whiteboard. They reveal at the same time. The room sees everything. And the number on that board is not about the job title or the family background. It’s about whether the person across from them made them feel something real.",
+        text: "At the end of every date at Garam Masala Dating, the audience votes. Then the daters decide whether there will be a second date. What moves a room is rarely a job title or a family background. It’s whether the two people in front of them seem present, honest and interested in each other.",
       },
       {
         type: "p",
@@ -187,7 +187,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "You’ve met the parents and talked about marriage. You have not talked about money. Here’s why desi couples avoid the financial conversation and how to actually have it.",
     datePublished: "2026-08-23",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You’ve talked about marriage. You’ve met the parents. You have not talked about money. And that’s going to be a problem.",
@@ -211,13 +211,13 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         q: "What happens when desi couples don’t have the money conversation?",
-        a: "The money fight happens anyway, just later and with higher stakes. Couples discover after marriage that one person has significant debt, sends a major portion of their income home or has been operating with completely different financial assumptions. These surprises become the leading source of conflict in desi marriages, usually in year two or three.",
+        a: "The money fight happens anyway, just later and with higher stakes. Couples discover after marriage that one person has significant debt, sends a major portion of their income home or has been operating with completely different financial assumptions. Those surprises are much harder to work through once your lives and accounts are already tied together.",
       },
     ],
     body: [
       {
         type: "p",
-        text: "You’ve talked about marriage. You’ve met the parents. You’ve had the “what do you want in five years” conversation. You have not talked about money. And in about eighteen months, that is going to be the conversation that defines everything.",
+        text: "You’ve talked about marriage. You’ve met the parents. You’ve had the “what do you want in five years” conversation. You have not talked about money. And sooner or later, that is going to be the conversation that defines everything.",
       },
       {
         type: "h2",
@@ -261,7 +261,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Remittances are a real line item for many South Asian households in America. Sending $500 to $2,000 a month to family abroad is not unusual and it fundamentally changes what a household’s finances look like. If one partner is doing this and the other discovers it after marriage, it feels like a hidden financial obligation because it is.",
+        text: "Remittances are a real line item for many South Asian households in America. Sending a set amount to family abroad every month is not unusual and it changes what a household’s finances look like. If one partner is doing this and the other discovers it after marriage, it feels like a hidden financial obligation because it is.",
       },
       {
         type: "p",
@@ -297,7 +297,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The most common version I’ve heard from people who come to Garam Masala Dating after a difficult relationship: they discovered their partner was sending significant money home to family, had debt they didn’t know about or had a completely different model of how a household’s money should be managed. None of this came up before the wedding. All of it came up after.",
+        text: "A common version of this story: they discovered their partner was sending significant money home to family, had debt they didn’t know about or had a completely different model of how a household’s money should be managed. None of this came up before the wedding. All of it came up after.",
       },
       {
         type: "p",
@@ -337,7 +337,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The money fight happens anyway, just later and with higher stakes. Couples discover after marriage that one person has significant debt, sends a major portion of their income home or has been operating with completely different financial assumptions. These surprises become the leading source of conflict in desi marriages, usually in year two or three.",
+        text: "The money fight happens anyway, just later and with higher stakes. Couples discover after marriage that one person has significant debt, sends a major portion of their income home or has been operating with completely different financial assumptions. Those surprises are much harder to work through once your lives and accounts are already tied together.",
       },
     ],
   },
@@ -1110,7 +1110,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "You said one thing and they heard something completely different. This is not a you problem. Here’s how high-context versus low-context communication creates gaps in desi relationships.",
     datePublished: "2026-10-30",
-    dateModified: "2026-10-30",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You said one thing. They heard something completely different. This is not a you problem. It’s a cultural communication gap that nobody explains.",
@@ -1148,7 +1148,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Communication styles exist on a spectrum. On one end is low-context communication: you say what you mean, directly and explicitly, and the meaning is in the words themselves. On the other end is high-context communication: meaning is carried by context, tone, what’s left unsaid, relationships and history. South Asian families are almost universally high-context. American culture trends low-context.",
+        text: "Communication styles exist on a spectrum. On one end is low-context communication: you say what you mean, directly and explicitly, and the meaning is in the words themselves. On the other end is high-context communication: meaning is carried by context, tone, what’s left unsaid, relationships and history. The anthropologist Edward T. Hall described this difference in his 1976 book Beyond Culture. South Asian families tend toward the high-context end, though every family differs, and American culture trends low-context.",
       },
       {
         type: "p",
@@ -1268,7 +1268,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "You’re not hiding. You’re being strategic. Here’s how to have a great first date in NYC without ending up in an aunty WhatsApp group screenshot.",
     datePublished: "2026-11-01",
-    dateModified: "2026-11-01",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You’re not hiding. You’re being strategic. There’s a difference. Here’s how to have a great first date without ending up in an aunty WhatsApp group screenshot.",
@@ -1280,7 +1280,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     faqs: [
       {
         q: "Where should desi singles go for a first date if family doesn’t know yet?",
-        a: "Anywhere that isn’t a known desi neighborhood haunt. The West Village, Tribeca, Lower East Side, Williamsburg and most of Brooklyn are reliable. Avoid Jackson Heights, Flushing, the Indian restaurant district on Lexington or any place your parents’ friends go for weekend dinners. A good comedy show at a venue like City Winery NYC in Chelsea is an excellent option: low community density, high entertainment value.",
+        a: "Anywhere that isn’t a known desi neighborhood haunt. The West Village, Tribeca, Lower East Side, Williamsburg and most of Brooklyn are reliable. Avoid Jackson Heights, Flushing, the Indian restaurant district on Lexington or any place your parents’ friends go for weekend dinners. A comedy show at a venue like City Winery NYC is an excellent option: low community density, high entertainment value.",
       },
       {
         q: "Is it wrong to hide a relationship from desi parents at the start?",
@@ -1306,7 +1306,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "NYC has a large, tightly networked South Asian community. If you live in Queens or northern New Jersey and your parents have any kind of social life, there is a genuine probability that you will run into someone who knows someone who will mention it. This is not hypothetical. It has happened to essentially everyone who has been desi and single in this city.",
+        text: "NYC has a large, tightly networked South Asian community. If you live in Queens or northern New Jersey and your parents have any kind of social life, there is a genuine probability that you will run into someone who knows someone who will mention it. This is not hypothetical. Plenty of desi singles in this city have a story like this.",
       },
       {
         type: "p",
@@ -1326,7 +1326,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Neighborhoods to avoid for a strategic first date: Jackson Heights, Flushing, Murray Hill above 28th Street, Edison if you’re visiting from NJ. The community concentration in these areas makes a chance encounter almost certain on any given weekend.",
+        text: "Neighborhoods to avoid for a strategic first date: Jackson Heights, Flushing, Curry Hill around Lexington Avenue, Edison if you’re visiting from NJ. The community concentration in these areas makes a chance encounter almost certain on any given weekend.",
       },
       {
         type: "h2",
@@ -1334,11 +1334,11 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "A cocktail bar in the West Village is the classic safe choice. Death & Co., Employees Only, The Happiest Hour. Excellent drinks, great atmosphere, zero probability of running into your parents’ friends. The conversation starts easily because the space is designed for it.",
+        text: "A cocktail bar is the classic safe choice: Employees Only in the West Village or Death & Co in the East Village, for example. Excellent drinks, great atmosphere and low odds of running into your parents’ friends. The conversation starts easily because the space is designed for it.",
       },
       {
         type: "p",
-        text: "A comedy show is genuinely one of the best first dates available in NYC and it solves the strategic problem as well. City Winery NYC in Chelsea is home to Garam Masala Dating. You’re in a comedy club audience for 90 minutes, which is not a venue most aunties frequent. And shared laughter is one of the fastest ways to create actual chemistry.",
+        text: "A comedy show is genuinely one of the best first dates available in NYC and it solves the strategic problem as well. City Winery NYC at 25 11th Avenue is home to Garam Masala Dating. You’re in a live show audience for 90 minutes, which is not where most aunties spend an evening. And shared laughter is one of the fastest ways to create actual chemistry.",
       },
       {
         type: "p",
@@ -1382,7 +1382,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you’re in <a href='/cities/los-angeles'>Los Angeles</a>, the neighborhood strategy applies: Silver Lake, Echo Park, Culver City and Venice work well. Artesia, not so much. In <a href='/cities/san-francisco'>San Francisco</a>, the Sunset and Richmond districts have higher community density than the Mission, SoMa or the Castro. In <a href='/cities/jersey-city'>Jersey City</a>, the Paulus Hook and Grove Street areas are generally lower density than the areas closer to the PATH train stops used by the NJ Indian community.",
+        text: "If you’re in <a href='/cities/los-angeles'>Los Angeles</a>, the neighborhood strategy applies: Silver Lake, Echo Park, Culver City and Venice work well. Artesia, home to Little India on Pioneer Boulevard, not so much. In <a href='/cities/san-francisco'>San Francisco</a>, pick a neighborhood away from where your family and their friends usually go. In <a href='/cities/jersey-city'>Jersey City</a>, India Square on Newark Avenue is the heart of the Indian community, so the Paulus Hook area is likely to feel more private.",
       },
       {
         type: "h2",

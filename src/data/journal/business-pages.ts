@@ -9,7 +9,7 @@ export const businessPagesPosts: JournalPost[] = [
     metaDescription:
       "Tired of the same corporate happy hour? These corporate event entertainment ideas actually build team culture. A live comedy dating show is the one event nobody forgets.",
     datePublished: "2026-08-09",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi Maheshwari",
     excerpt:
       "Here is the truth about corporate event planning: everyone hates it and nobody admits it. The rooftop bar, the escape room, the cooking class, the paint-and-sip: they all cost a budget and generate a calendar invite that half the team marks 'maybe' and then attends only because they feel like they have to.",
@@ -42,15 +42,15 @@ export const businessPagesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Here is what we have learned running private Garam Masala Dating shows for corporate groups: people who have never spoken outside of Slack suddenly have very loud opinions. The person who only communicates via thumbs-up emoji will start narrating the blind date like a sports commentator. The manager who is always composed and professional will audibly gasp when the whiteboard rating gets revealed. Something about watching two real people take a genuine social risk in public unlocks the humans in your team.",
+        text: "Here is what we have learned running private Garam Masala Dating shows for corporate groups: people who have never spoken outside of Slack suddenly have very loud opinions. The person who only communicates via thumbs-up emoji will start narrating the blind date like a sports commentator. The manager who is always composed and professional will audibly gasp when the daters announce whether they want a second date. Something about watching two real people take a genuine social risk in public unlocks the humans in your team.",
       },
       {
         type: "p",
-        text: "The format is built to generate reaction. Two real people meet on stage for the first time in front of your whole team. Hosts Surbhi and Wyatt run the show live. There is no script. There is no pre-planned arc. There is a whiteboard reveal at the end and nobody knows what the numbers are going to say, including the people holding the whiteboards. The crowd reacts to everything in real time. You cannot be disengaged when you are genuinely watching something unfold.",
+        text: "The format is built to generate reaction. Two real people meet on stage for the first time in front of your whole team. Hosts Surbhi and Wyatt run the show live. There is no script. There is no pre-planned arc. There is an audience vote and a second date decision at the end, and nobody knows how it will go, including the two people deciding. The crowd reacts to everything in real time. You cannot be disengaged when you are genuinely watching something unfold.",
       },
       {
         type: "p",
-        text: "The conversation does not end when the show does. Your team will be talking about this event for months. Not in a corporate-retreat way where the good vibes evaporate by Wednesday. In a 'remember when Priya's face at the whiteboard reveal broke the whole room' way. Real memories stick. Manufactured team building does not.",
+        text: "The conversation does not end when the show does. Your team will be talking about this event for months. Not in a corporate-retreat way where the good vibes evaporate by Wednesday. In a 'remember when Priya's face at the second date decision broke the whole room' way. Real memories stick. Manufactured team building does not.",
       },
       {
         type: "h2",
@@ -74,7 +74,7 @@ export const businessPagesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Private Garam Masala Dating shows run for groups of 50 to 250 guests. That range covers a department dinner and a company-wide entertainment block. The show is full production: Surbhi and Wyatt host live, contestants can come from your group if you want that, or from our existing applicant pool. The format is the same as the public show. Real blind dates on stage. Live crowd energy. Whiteboard reveal at the end.",
+        text: "Private Garam Masala Dating shows run for groups of 50 to 250 guests. That range covers a department dinner and a company-wide entertainment block. The show is full production: Surbhi and Wyatt host live, contestants can come from your group if you want that, or from our existing applicant pool. The format is the same as the public show. Real blind dates on stage. Live crowd energy. Audience vote at the end.",
       },
       {
         type: "p",

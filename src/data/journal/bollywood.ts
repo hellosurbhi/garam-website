@@ -7,7 +7,7 @@ export const bollywoodPosts: JournalPost[] = [
     metaDescription:
       "Darr, Raanjhanaa, Kabir Singh, Bollywood sold us obsession as love. Here's what those movies actually show about toxic relationships.",
     datePublished: "2026-06-14",
-    dateModified: "2026-08-21",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You watched Darr in 2003 and thought Shah Rukh Khan was misunderstood. You watched Kabir Singh in 2019 and called it a love story. Bollywood has been running a long con on us about what romance looks like.",
@@ -50,7 +50,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: 'The film made 379 crore. It won awards. Shahid Kapoor won a Filmfare for it. The audience rewarded a film that spent three hours telling them that controlling behavior equals love intensity, and that a woman\'s independent decision is a wound to the man who "owned" her first. If you want to understand why some desi men think possessiveness is romantic, watch this movie and then watch the reviews of it.',
+        text: 'The film made 379 crore. Its music won at Filmfare and Shahid Kapoor was nominated for Best Actor. The audience rewarded a film that spent three hours telling them that controlling behavior equals love intensity, and that a woman\'s independent decision is a wound to the man who "owned" her first. If you want to understand why some desi men think possessiveness is romantic, watch this movie and then watch the reviews of it.',
       },
       {
         type: "p",
@@ -88,7 +88,7 @@ export const bollywoodPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is Kabir Singh a toxic love story?",
-        a: "Yes. Kabir Singh portrays controlling, possessive behavior, including publicly claiming ownership of Preeti before they're in a relationship, dictating her choices, and spiraling destructively when she makes an independent decision, as evidence of deep love. Relationship experts have widely identified the film's central dynamic as emotionally abusive.",
+        a: "Yes. Kabir Singh portrays controlling, possessive behavior, including publicly claiming ownership of Preeti before they're in a relationship, dictating her choices and spiraling destructively when she makes an independent decision, as evidence of deep love. Many critics have described the film's central dynamic as emotionally abusive.",
       },
       {
         q: "Why did Bollywood romanticize stalking?",
@@ -212,11 +212,12 @@ export const bollywoodPosts: JournalPost[] = [
   },
   {
     slug: "heart-broken-bollywood-movies",
-    title: "Just Got Your Heart Broken? These Bollywood Movies Get It",
+    title: "Heart Broken Movies: 5 Bollywood Films That Get It",
+    seoTitle: "Heart Broken Movies in Bollywood: 5 to Watch",
     metaDescription:
-      "Ae Dil Hai Mushkil, Devdas, Jab We Met, the best Bollywood movies for heartbreak that actually understand what grief over a person feels like.",
+      "Heart broken? 5 Bollywood movies to watch: Ae Dil Hai Mushkil, Jab We Met, Devdas, Dil Dhadakne Do and Tamasha, and which one fits your stage of grief.",
     datePublished: "2026-06-16",
-    dateModified: "2026-08-25",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Heartbreak has a very specific texture and Bollywood, for all its faults, has spent decades getting that texture right. Here are the films to watch when you need someone to understand.",
@@ -235,7 +236,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Ali Zafar subplot with Alizeh is underrated. She loves someone unavailable. Ayan loves her. She\u2019s not oblivious to his feelings, she just can\u2019t return them. Watching Alia Bhatt play that with actual empathy rather than guilt is the thing that makes the film worth rewatching.",
+        text: "Alizeh\u2019s history with her ex, DJ Ali (Fawad Khan), is underrated. She loves someone complicated. Ayan loves her. She\u2019s not oblivious to his feelings, she just can\u2019t return them. Watching Anushka Sharma play that with actual empathy rather than guilt is the thing that makes the film worth rewatching.",
       },
       {
         type: "h2",
@@ -271,7 +272,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The film doesn\u2019t give her an easy resolution. She doesn\u2019t get saved by a new romance. She gets to save herself. That\u2019s rarer and more honest than most heartbreak narratives manage.",
+        text: "The film doesn\u2019t give her an easy resolution. Sunny, an old love, comes back into the picture, but the decision to leave her marriage is one she has to own herself. That\u2019s rarer and more honest than most heartbreak narratives manage.",
       },
       {
         type: "h2",
@@ -305,7 +306,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         q: "Which Bollywood movie shows unrequited love best?",
-        a: "Ae Dil Hai Mushkil (2016) is widely considered the most nuanced Bollywood treatment of unrequited love. The film avoids making the woman a villain and sits in the asymmetry of feeling without easy resolution.",
+        a: "Ae Dil Hai Mushkil (2016) is a strong pick for unrequited love. The film avoids making the woman a villain and sits in the asymmetry of feeling without easy resolution.",
       },
       {
         q: "Do Bollywood movies help with heartbreak?",
@@ -324,7 +325,7 @@ export const bollywoodPosts: JournalPost[] = [
     metaDescription:
       "Cocktail, Love Aaj Kal, Wake Up Sid, Bollywood has been making films about situationships for decades. Here's what they actually show.",
     datePublished: "2026-06-17",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Bollywood figured out the situationship long before we had a word for it. Here are the films that map the grey zone between dating and a real relationship, sometimes accidentally, sometimes on purpose.",
@@ -339,11 +340,11 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Cocktail is the most complete situationship film Bollywood has made, and it\u2019s barely discussed as such because the film itself doesn\u2019t realize what it\u2019s doing. Veronica (Deepika Padukone in the early going) is in a full situationship with Gautam for the entire first half of the film. He\u2019s living with her, sleeping with her, letting her take care of him, and not labeling any of it, because the label would mean giving up his optionality.",
+        text: "Cocktail is the most complete situationship film Bollywood has made, and it\u2019s barely discussed as such because the film itself doesn\u2019t realize what it\u2019s doing. Veronica (Deepika Padukone) starts a casual, no strings arrangement with Gautam (Saif Ali Khan) and wants more as it goes on. He\u2019s living with her, sleeping with her, letting her take care of him and not labeling any of it, because the label would mean giving up his optionality.",
       },
       {
         type: "p",
-        text: "When Meera (Diana Penty) arrives and Gautam immediately wants to marry her, the dynamic snaps into clarity. He\u2019d been breadcrumbing Veronica with just enough affection to maintain the situation while keeping his actual emotional investment elsewhere. The film doesn\u2019t interrogate this, it celebrates it, which makes it one of the most accidentally honest portrayals of situationship dynamics in Bollywood\u2019s catalog.",
+        text: "When Gautam lies to his mother that he\u2019s dating Veronica\u2019s friend Meera (Diana Penty) and the pretence turns into real love, the dynamic snaps into clarity. He\u2019d been breadcrumbing Veronica with just enough affection to maintain the situation while keeping his actual emotional investment elsewhere. The film doesn\u2019t interrogate this, it celebrates it, which makes it one of the most accidentally honest portrayals of situationship dynamics in Bollywood\u2019s catalog.",
       },
       {
         type: "h2",
@@ -420,7 +421,7 @@ export const bollywoodPosts: JournalPost[] = [
     metaDescription:
       "DDLJ, 2 States, Hum Dil De Chuke Sanam, the best Bollywood films about the arranged marriage tension and what they actually get right.",
     datePublished: "2026-06-18",
-    dateModified: "2026-08-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Bollywood has been wrestling with the arranged marriage question for 30 years. Some films romanticize it, some critique it, and a few actually capture the impossible tension of loving someone your family didn't choose.",
@@ -486,6 +487,18 @@ export const bollywoodPosts: JournalPost[] = [
         text: "Surinder marries Taani in an arranged match she agrees to out of obligation, and then spends the film trying to deserve her love. It\u2019s an unusual Bollywood setup because the marriage is the starting point, not the goal. The question isn\u2019t whether they\u2019ll end up together, they\u2019re already together, but whether genuine feeling can develop inside a structure that began without it. For many desi couples in arranged marriages, that is the actual question.",
       },
       {
+        type: "h2",
+        text: "Vivah (2006) and Namastey London (2007): the match the family made",
+      },
+      {
+        type: "p",
+        text: "Vivah is the most sincere defence of the arranged match on this list. Prem (Shahid Kapoor) and Poonam (Amrita Rao) meet through a family proposal and fall for each other during the engagement. When Poonam is badly burned in a fire just before the wedding, Prem marries her anyway. It is idealized, but it shows the version many parents have in mind when they say love can come after the introduction.",
+      },
+      {
+        type: "p",
+        text: "Namastey London shows the version where nobody asked properly. Jasmeet (Katrina Kaif), raised in London, is married in India to Arjun (Akshay Kumar) on her father\u2019s wishes, then refuses to accept the marriage once she is back in England. What it gets right is that a match made over someone\u2019s head doesn\u2019t settle anything.",
+      },
+      {
         type: "p",
         text: "If you\u2019re navigating the arranged vs. love marriage question right now, read about <a href='/journal/modern-arranged-marriage-2026'>what modern arranged marriage actually looks like in 2027</a>, because it\u2019s changed significantly from what any of these films show.",
       },
@@ -505,7 +518,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         q: "Which Bollywood films show intercommunity marriages?",
-        a: "2 States (Punjabi + Tamil Brahmin) is the most explicit. Ae Dil Hai Mushkil features North Indian and Pakistani characters. Namastey London shows an NRI/traditional Indian match. The tension between family community expectations and individual romantic choice runs through most mainstream Bollywood romance.",
+        a: "2 States (Punjabi and Tamil Brahmin) is the most explicit. Rocky Aur Rani Kii Prem Kahaani (2023) pairs a Punjabi family with a Bengali one. Namastey London shows a British Indian woman matched with a man from Punjab. The tension between family community expectations and individual romantic choice runs through most mainstream Bollywood romance.",
       },
       {
         q: "Is DDLJ about arranged marriage or love marriage?",
@@ -520,11 +533,12 @@ export const bollywoodPosts: JournalPost[] = [
   },
   {
     slug: "bollywood-breakup-movies",
-    title: "Bollywood\u2019s Best Breakup Movies for When You Need a Good Cry",
+    title: "Bollywood Breakup Movies for Every Stage of Getting Over It",
+    seoTitle: "Bollywood Breakup Movies to Watch After a Split",
     metaDescription:
-      "The best Bollywood breakup movies, from classic heartbreak films to modern endings that don't wrap up neatly. For when you need to feel it.",
+      "Just broke up? Bollywood breakup movies matched to your stage, from Ae Dil Hai Mushkil and Tamasha to Gehraiyaan, Rockstar and Jab We Met.",
     datePublished: "2026-06-19",
-    dateModified: "2026-08-31",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Bollywood has a complicated relationship with breakups, it mostly refuses to let them stick. But the films that do let people actually end things are some of the most emotionally honest in the catalog.",
@@ -601,7 +615,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         q: "Which Bollywood film shows a clean ending without a reunion?",
-        a: "Gehraiyaan (2022) is the closest recent example of a Bollywood film that doesn\u2019t resolve its broken relationships into reunions. The ending is consequences, not reconciliation. Tamasha (2015) also ends without a traditional happy-ending reunion as its emotional climax.",
+        a: "Gehraiyaan (2022) is a good recent example of a Bollywood film that doesn\u2019t resolve its broken relationships into reunions. The ending is consequences, not reconciliation. Tamasha (2015) is different: Tara and Ved do find their way back to each other, so save it for when a reunion won\u2019t sting.",
       },
       {
         q: "Is there a Bollywood movie about staying broken up?",
@@ -622,7 +636,7 @@ export const bollywoodPosts: JournalPost[] = [
     metaDescription:
       "From DDLJ's family approval to Gehraiyaan's moral ambiguity, how Bollywood's depiction of South Asian dating changed across three decades.",
     datePublished: "2026-06-20",
-    dateModified: "2026-09-02",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Bollywood dating films from the 90s and 2000s look almost nothing like the ones being made now. Here's what changed, what didn't, and what that tells us about how South Asian culture is actually shifting.",
@@ -641,7 +655,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The heroine in 90s Bollywood was almost always defined by her relationship to family. She was a good daughter first. She might have strong feelings, but those feelings were framed as burdens she carried quietly rather than preferences she pursued actively. Kajol\u2019s Anjali in KKHH, Aishwarya in HDDCS, Rani in DDLJ, all defined by loyalty and restraint.",
+        text: "The heroine in 90s Bollywood was almost always defined by her relationship to family. She was a good daughter first. She might have strong feelings, but those feelings were framed as burdens she carried quietly rather than preferences she pursued actively. Kajol\u2019s Anjali in KKHH, Aishwarya Rai\u2019s Nandini in HDDCS, Kajol\u2019s Simran in DDLJ, all defined by loyalty and restraint.",
       },
       {
         type: "h2",
@@ -653,7 +667,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The 2000s also started letting female characters have careers they cared about. Priyanka Chopra in Salaam Namaste is a doctor with her own ambitions. Rani Mukherjee in KANK has a life outside her marriage. These weren\u2019t fully realized independent women by today\u2019s standards, but the shift in framing was real.",
+        text: "The 2000s also started letting female characters have careers they cared about. Preity Zinta\u2019s Ambar in Salaam Namaste is a radio jockey in Melbourne who is training to be a surgeon. Rani Mukherjee in KANK has a life outside her marriage. These weren\u2019t fully realized independent women by today\u2019s standards, but the shift in framing was real.",
       },
       {
         type: "h2",
@@ -661,7 +675,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The 2010s are the Imtiaz Ali decade. Love Aaj Kal (2009), Rockstar (2011), Highway (2014), Tamasha (2015), Jab Harry Met Sejal (2017). His films gave desi protagonists permission to be emotionally complicated in ways that 90s and 2000s Bollywood rarely allowed. Characters who don\u2019t know what they want. Characters who love but resist. Characters who chase freedom and then have to reckon with what they actually need.",
+        text: "The 2010s are the Imtiaz Ali decade, starting a touch early with Love Aaj Kal (2009). Then came Rockstar (2011), Highway (2014), Tamasha (2015), Jab Harry Met Sejal (2017). His films gave desi protagonists permission to be emotionally complicated in ways that 90s and 2000s Bollywood rarely allowed. Characters who don\u2019t know what they want. Characters who love but resist. Characters who chase freedom and then have to reckon with what they actually need.",
       },
       {
         type: "p",
@@ -673,7 +687,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Gehraiyaan (2022) is the clearest marker of where Bollywood dating stories are now. Nobody is purely sympathetic. The affair is shown with full complexity. The film doesn\u2019t punish the women for their desire or reward the men for their restraint. It just shows people making bad decisions in complicated circumstances, which is what relationships actually look like.",
+        text: "Gehraiyaan (2022) is the clearest marker of where Bollywood dating stories are now. Nobody is purely sympathetic. The affair is shown with full complexity. The film doesn\u2019t hand anyone a tidy moral verdict. It just shows people making bad decisions in complicated circumstances, which is what relationships actually look like.",
       },
       {
         type: "p",
@@ -727,7 +741,7 @@ export const bollywoodPosts: JournalPost[] = [
     metaDescription:
       "Raanjhanaa, Kabir Singh, Darr, Dabangg, Bollywood heroes with serious red flags we've been calling romance for decades. Let's name them.",
     datePublished: "2026-06-21",
-    dateModified: "2026-09-04",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Running the #1 live desi dating show means I've seen a lot of men who learned what romance looks like from Bollywood. Some of those lessons were fine. Some of them were Kabir Singh. Here's the list.",
@@ -738,11 +752,11 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "Rahul from DDLJ: charming until he\u2019s not",
+        text: "Raj from DDLJ: charming until he\u2019s not",
       },
       {
         type: "p",
-        text: "Dilwale Dulhania Le Jayenge is the sacred cow and I\u2019m going to be gentle about it. Raj (Shah Rukh Khan) is genuinely charming for most of the film. But there\u2019s a pivotal scene on the train where he pretends to have kissed a drunk, sleeping Simran while she was unconscious, just to watch her reaction. He laughs when she\u2019s horrified. It\u2019s framed as a prank, ha ha, he didn\u2019t actually do it. But the prank requires her to believe, for a moment, that her unconscious body was violated. And the film uses her panic as comedy.",
+        text: "Dilwale Dulhania Le Jayenge is the sacred cow and I\u2019m going to be gentle about it. Raj (Shah Rukh Khan) is genuinely charming for most of the film. But there\u2019s a scene in Switzerland, the morning after Simran gets drunk, where he lets her believe they slept together, just to watch her reaction. She is horrified and he enjoys it before telling her nothing happened. It\u2019s framed as a prank. But the prank requires her to believe, for a moment, that she was violated while she was too drunk to know. And the film uses her panic as comedy.",
       },
       {
         type: "p",
@@ -758,7 +772,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The film made 379 crore rupees. Shahid Kapoor won awards. When film critics pointed out that the protagonist\u2019s behavior was abusive, the filmmakers argued it was love. That\u2019s not a defense, that\u2019s the problem restated.",
+        text: "The film made 379 crore rupees. Shahid Kapoor picked up a Filmfare nomination. When film critics pointed out that the protagonist\u2019s behavior was abusive, the filmmakers argued it was love. That\u2019s not a defense, that\u2019s the problem restated.",
       },
       {
         type: "h2",
@@ -778,7 +792,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Dabangg\u2019s Chulbul Pandey is a different category. He\u2019s openly corrupt, uses violence casually, and courts Rajjo by surveilling her and intimidating every man around her. The film frames his possessiveness as protectiveness. His violence is comic and heroic simultaneously. Rajjo\u2019s consent to his pursuit is partly manufactured by the fact that he\u2019s removed all her other options.",
+        text: "Dabangg\u2019s Chulbul Pandey is a different category. He\u2019s openly corrupt, uses violence casually and courts Rajjo by surveilling her and intimidating every man around her. The film frames his possessiveness as protectiveness. His violence is comic and heroic simultaneously. When Rajjo says no, the film treats his refusal to accept it as part of the charm.",
       },
       {
         type: "p",
@@ -816,7 +830,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         q: "Are there Bollywood films that critique toxic male behavior?",
-        a: "Yes. Pink (2016), Thappad (2020), and Dil Dhadakne Do (2015) are among the most direct. Gehraiyaan (2022) complicates male behavior without excusing it. The critique is more common in streaming originals than in theatrical releases.",
+        a: "Yes. Pink (2016), Thappad (2020) and Dil Dhadakne Do (2015) are among the most direct. Gehraiyaan (2022) complicates male behavior without excusing it.",
       },
     ],
     relatedSlugs: [
@@ -831,14 +845,14 @@ export const bollywoodPosts: JournalPost[] = [
     metaDescription:
       "Namastey London, Kal Ho Naa Ho, Ae Dil Hai Mushkil, Bollywood films that capture the particular grief and hope of loving someone far away.",
     datePublished: "2026-06-22",
-    dateModified: "2026-09-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Long-distance relationships have a very specific texture: the time zone math, the conversations that have to carry more than conversations should, the question of who's going to move. Some Bollywood films actually get this right.",
     body: [
       {
         type: "p",
-        text: "Long-distance relationships have a very specific texture. The time zone math. The conversations that have to carry more weight than a single conversation should. The question of who, eventually, is going to move, and what they\u2019ll be giving up when they do. Bollywood has been making films about NRI relationships for decades, which means it\u2019s been making films about distance without always knowing it. Here\u2019s the ones that get it right.",
+        text: "Long-distance relationships have a very specific texture. The time zone math. The conversations that have to carry more weight than a single conversation should. The question of who, eventually, is going to move, and what they\u2019ll be giving up when they do. Bollywood has been making films about NRI relationships for decades, which means it\u2019s been making films about distance without always knowing it. Here are the ones that get something true about it.",
       },
       {
         type: "h2",
@@ -870,7 +884,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Ayan and Alizeh meet in London, part ways when she goes back to Mumbai, reunite in Paris. The film is constantly moving them across geography because Imtiaz Ali understands that distance is one of the cleaner excuses people use for not having the harder conversation about whether the relationship is actually working. As long as there\u2019s distance, you can blame the distance.",
+        text: "Ayan and Alizeh meet in London, take off to Paris, drift apart when she goes back to her ex and meet again later in Vienna. The film keeps moving them across geography because Karan Johar understands that distance is one of the cleaner excuses people use for not having the harder conversation about whether the relationship is actually working. As long as there\u2019s distance, you can blame the distance.",
       },
       {
         type: "p",
@@ -936,7 +950,7 @@ export const bollywoodPosts: JournalPost[] = [
     metaDescription:
       "Piku, Queen, Dil Dhadakne Do, Bollywood films where characters choose love on their own terms, without family pressure or the usual scripts.",
     datePublished: "2026-06-23",
-    dateModified: "2026-09-08",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Most Bollywood romance is about love winning despite obstacles, family, distance, fate. A smaller, better category of films is about characters who figure out what they actually want and choose accordingly. Those are the ones worth watching.",
@@ -963,11 +977,11 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Piku is the best Bollywood film about a woman in her 30s navigating love because love is not the main event. Piku\u2019s main event is caring for her demanding father and living her own life. The Irfan Khan dynamic develops slowly and naturally alongside all of that, because both of them are too busy being real humans to perform a romance.",
+        text: "Piku is the best Bollywood film about a woman in her 30s navigating love because love is not the main event. Piku\u2019s main event is caring for her demanding father and living her own life. The Irrfan Khan dynamic develops slowly and naturally alongside all of that, because both of them are too busy being real humans to perform a romance.",
       },
       {
         type: "p",
-        text: "What Piku captures that most Bollywood romance misses is that love on your own terms looks like love alongside your actual life, not love instead of it. Piku doesn\u2019t stop being a career woman with a difficult family situation because Irfan shows up. He joins her life. That\u2019s the direction.",
+        text: "What Piku captures that most Bollywood romance misses is that love on your own terms looks like love alongside your actual life, not love instead of it. Piku doesn\u2019t stop being a career woman with a difficult family situation because Irrfan\u2019s Rana shows up. He joins her life. That\u2019s the direction.",
       },
       {
         type: "h2",
@@ -975,7 +989,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Ayesha\u2019s arc in Dil Dhadakne Do is the most complete portrait of a desi woman choosing her own terms. She\u2019s in a socially approved marriage that\u2019s stifling her career and her personhood. The film watches her decide, gradually, that she\u2019d rather rebuild her business and her life from scratch than continue performing a version of herself that isn\u2019t working.",
+        text: "Ayesha\u2019s arc in Dil Dhadakne Do is the most complete portrait of a desi woman choosing her own terms. She runs her own successful business and is stuck in a socially approved marriage that dismisses it. The film watches her decide, gradually, that she would rather ask for a divorce than keep performing a version of herself that isn\u2019t working.",
       },
       {
         type: "p",
@@ -987,7 +1001,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Kapoor & Sons isn\u2019t primarily a romance, but it\u2019s the best Bollywood film about what happens when the performance of a relationship ends and you have to decide if there\u2019s something real underneath. Both the Kapoor marriage and the Rahul/Tia relationship fall apart when the maintained version collapses. The film asks whether love can exist without the performance, which is the actual question for anyone who\u2019s been in a relationship long enough to stop impressing each other.",
+        text: "Kapoor & Sons isn\u2019t primarily a romance, but it\u2019s the best Bollywood film about what happens when the performance of a relationship ends and you have to decide if there\u2019s something real underneath. Both the parents\u2019 marriage and the bond between brothers Rahul and Arjun crack when the maintained version collapses. The film asks whether love can exist without the performance, which is the actual question for anyone who\u2019s been in a relationship long enough to stop impressing each other.",
       },
       {
         type: "h2",
@@ -1017,7 +1031,7 @@ export const bollywoodPosts: JournalPost[] = [
     faqs: [
       {
         q: "Which Bollywood movies show female independence in relationships?",
-        a: "Queen (2014), Piku (2015), and Dil Dhadakne Do (2015) are the strongest examples. Queen ends with its protagonist choosing herself over reconciliation. Piku features a career-forward woman whose relationship develops alongside her actual life rather than replacing it. Dil Dhadakne Do has Ayesha choose professional reinvention over a stifling approved marriage.",
+        a: "Queen (2014), Piku (2015) and Dil Dhadakne Do (2015) are the strongest examples. Queen ends with its protagonist choosing herself over reconciliation. Piku features a career-forward woman whose relationship develops alongside her actual life rather than replacing it. Dil Dhadakne Do has Ayesha choose to leave a stifling approved marriage.",
       },
       {
         q: "Is there a Bollywood film where the woman doesn\u2019t end up with the hero?",

@@ -8,7 +8,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
     metaDescription:
       "Three years of making the same choices with the same type of person. Therapy changed everything about how I date. Here's what it actually does and why the South Asian stigma around it is finally cracking.",
     datePublished: "2026-08-07",
-    dateModified: "2026-11-07",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "I spent three years wondering why I kept making the same choices with the same type of person. Turns out, I needed to stop blaming the apps.",
@@ -54,7 +54,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The result is a generation of South Asians who are managing real psychological complexity without the framework to name it or the permission to address it. The taboo is cracking, younger diaspora South Asians are going to therapy at rates that would have been unimaginable in their parents’ generation. But the shame around saying so publicly is still real enough that most people do not.",
+        text: "The result is a generation of South Asians who are managing real psychological complexity without the framework to name it or the permission to address it. The taboo is cracking, younger diaspora South Asians are going to therapy and talking about it in ways many of their parents never did. But the shame around saying so publicly is still real enough that most people do not.",
       },
       {
         type: "h2",
@@ -126,7 +126,11 @@ export const mentalHealthDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The shift is real. More South Asians in their 20s and 30s are in therapy than ever before. The conversation is more common in diaspora spaces. But the generational gap remains significant, many people are in therapy without their parents knowing, managing two parallel narratives about their mental health. The taboo has not broken. It has just moved.",
+        text: "The shift is real. More South Asians in their 20s and 30s are open to therapy. The conversation is more common in diaspora spaces. But the generational gap remains significant, many people are in therapy without their parents knowing, managing two parallel narratives about their mental health. The taboo has not broken. It has just moved.",
+      },
+      {
+        type: "p",
+        text: "If you want a therapist who understands this context, the <a href='https://samhin.org/'>South Asian Mental Health Initiative and Network</a> has a free directory of South Asian providers. If you are in crisis in the US, call or text 988 to reach the Suicide & Crisis Lifeline.",
       },
       {
         type: "p",
@@ -141,7 +145,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
     metaDescription:
       "Dating anxiety is universal. Dating anxiety under the microscope of family and community expectation is a specific flavor of hard. Here's what it actually looks like and what actually helps.",
     datePublished: "2026-08-14",
-    dateModified: "2026-11-14",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Anxiety about dating is universal. Anxiety about dating under a microscope of family and community expectation is a specific flavor of hell.",
@@ -264,6 +268,10 @@ export const mentalHealthDatingPosts: JournalPost[] = [
       {
         type: "p",
         text: "The path through is not comfortable but it is clear: understand where your specific dating anxiety comes from, separate what is genuinely yours from what is absorbed community pressure and build a dating practice that lets you actually encounter people rather than manage your performance in front of them. Come do that in a room full of people who understand. Tickets at <a href='/'>garammasaladating.com</a>.",
+      },
+      {
+        type: "p",
+        text: "If anxiety is disrupting your sleep, work or daily life, talk to a mental health professional. In the US, SAMHSA’s National Helpline at 1-800-662-4357 offers free treatment referrals, and you can call or text 988 if you are in crisis.",
       },
     ],
   },
@@ -389,11 +397,11 @@ export const mentalHealthDatingPosts: JournalPost[] = [
   },
   {
     slug: "healing-from-desi-breakup",
-    title: "Healing From a Desi Breakup: Why It Hits Differently",
+    title: "How to Get Over a Breakup When Family Was Involved",
     metaDescription:
-      "A desi breakup is not just grief over a person. It's grief over the version of your life where this was the one your family would have accepted. Here's how to actually get through it.",
+      "How to get over a desi breakup, whether your parents approved of the relationship or never knew: the layers of grief, what to tell people and what helps.",
     datePublished: "2026-08-28",
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You’re not just grieving a person. You’re grieving the version of your life where this was the one your family would have accepted.",
@@ -455,7 +463,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Beyond the standard grief stages, desi breakups often include a recalibration phase that is specific to this context. There is the recalculation of the approval math: was it worth risking family comfort for a relationship that did not last? There is the decision about what to tell various people, which requires managing multiple simultaneous conversations. There is the return to the dating pool, which may feel like a specific kind of defeat in a community where dating is supposed to be progressing toward something.",
+        text: "Beyond the usual grief, desi breakups often include a recalibration phase that is specific to this context. There is the recalculation of the approval math: was it worth risking family comfort for a relationship that did not last? There is the decision about what to tell various people, which requires managing multiple simultaneous conversations. There is the return to the dating pool, which may feel like a specific kind of defeat in a community where dating is supposed to be progressing toward something.",
       },
       {
         type: "p",
@@ -484,6 +492,10 @@ export const mentalHealthDatingPosts: JournalPost[] = [
       {
         type: "p",
         text: "Talking to people who actually understand the community context helps enormously. Not everyone can understand why ‘it is just a breakup’ fundamentally misses the point. Find the people who get it, friends who have been through something similar, a therapist who understands South Asian family dynamics, or spaces like a Garam Masala Dating community where these conversations happen without requiring full explanation.",
+      },
+      {
+        type: "p",
+        text: "If weeks pass and you still can’t sleep, eat or get through work, see a therapist. If you are thinking about harming yourself, call or text 988 in the US to reach the Suicide & Crisis Lifeline.",
       },
       {
         type: "h2",
@@ -862,7 +874,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
     metaDescription:
       "Your visa doesn't care about your love life. Your love life cares very much about your visa. Here's the honest picture of dating on an H1B and what actually helps.",
     datePublished: "2026-09-25",
-    dateModified: "2026-12-25",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Your visa doesn’t care about your love life. Your love life cares very much about your visa.",
@@ -911,6 +923,10 @@ export const mentalHealthDatingPosts: JournalPost[] = [
         text: "The practical question of when to share this information is one that H1B daters navigate differently. Disclosing your visa status very early means managing the conversation before there is enough relational context for the other person to evaluate it meaningfully. Disclosing it late means the other person may feel that significant information was withheld. There is no universally right answer, but the general principle is: before either person has made a significant emotional investment in a specific future.",
       },
       {
+        type: "p",
+        text: "It helps to know the basic rules. USCIS generally grants H-1B status for up to three years, extendable to a total of six, with further extensions possible in some green card cases. If the job ends, there is a grace period of up to 60 days or until the current validity period ends, whichever is shorter.",
+      },
+      {
         type: "h2",
         text: "The loneliness of not having your support network close",
       },
@@ -957,6 +973,10 @@ export const mentalHealthDatingPosts: JournalPost[] = [
       {
         type: "p",
         text: "This conversation is not inherently transactional and the fear of it seeming transactional often causes people to defer it too long. Having it honestly and directly, when the relationship is genuinely serious, is the respectful thing to do.",
+      },
+      {
+        type: "p",
+        text: "A spouse of a US citizen can generally apply for a green card from inside the US if they meet the requirements, and it is conditional if the marriage is less than two years old when it is granted. Marrying only to get immigration status is a federal crime. None of this is legal advice, so talk to an immigration attorney about your own case.",
       },
       {
         type: "h2",

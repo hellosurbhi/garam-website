@@ -8,7 +8,7 @@ export const crossCulturalPosts: JournalPost[] = [
     metaDescription:
       "Bringing your East Asian partner home to Indian parents? Practical advice on navigating expectations and the conversation no one prepares you for.",
     datePublished: "2026-06-24",
-    dateModified: "2026-09-10",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You\u2019ve found someone who makes you happy, and they happen to be East Asian. Now comes the part nobody warned you about: your Indian parents.",
@@ -32,7 +32,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         q: "Are there common cultural misunderstandings between Indian and East Asian families?",
-        a: "Yes. Food is the big one: Indian families express love through feeding people, and an East Asian partner who politely declines seconds can accidentally read as rude. Directness norms differ too: many Indian family conversations are indirect around sensitive topics while some East Asian communication styles vary widely by country and family. Brief your partner beforehand.",
+        a: "Yes. Food is the big one: Indian families express love through feeding people, and an East Asian partner who politely declines seconds can accidentally read as rude. Directness norms can differ too: many Indian families raise sensitive topics indirectly and East Asian communication styles vary widely by country and family. Compare notes with your partner and brief them beforehand.",
       },
     ],
     body: [
@@ -125,7 +125,7 @@ export const crossCulturalPosts: JournalPost[] = [
     metaDescription:
       "Introducing a Black partner to Indian parents is one of the harder conversations in cross-cultural dating. Here\u2019s honest advice that doesn\u2019t sugarcoat it.",
     datePublished: "2026-06-25",
-    dateModified: "2026-09-12",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "This is one of the most-asked questions I get from South Asian singles, and it\u2019s also the one people are most afraid to ask out loud. Let\u2019s talk about it honestly.",
@@ -149,7 +149,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         q: "Is dating a Black person accepted in Indian culture?",
-        a: "Indian culture is not monolithic. Attitudes vary enormously by family, generation, region of origin, and level of diaspora assimilation. Younger, US-born South Asians are generally far more open. First-generation immigrant parents vary widely. The honest answer is: some families yes, some no, and you know your family better than anyone.",
+        a: "Indian culture is not monolithic. Attitudes vary enormously by family, generation, region of origin and level of diaspora assimilation. Younger, US-born South Asians are often more open, though not always. First-generation immigrant parents vary widely. The honest answer is: some families yes, some no, and you know your family better than anyone.",
       },
     ],
     body: [
@@ -242,7 +242,7 @@ export const crossCulturalPosts: JournalPost[] = [
     metaDescription:
       "Bringing your Latino partner home to Indian parents? What to expect, how to prep both sides, and why this combo works better than your parents think.",
     datePublished: "2026-06-26",
-    dateModified: "2026-09-14",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Two of the most family-obsessed, food-obsessed, \u2018why aren\u2019t you married yet\u2019 cultures on earth, and somehow your parents still think this is a problem.",
@@ -266,7 +266,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         q: "Are there religious differences that matter when an Indian person dates a Latino person?",
-        a: "Potentially. Many Indian families practice Hinduism, Sikhism, Islam, or other traditions with specific marriage expectations. Many Latino families are Catholic with their own strong marriage traditions. Neither necessarily blocks compatibility, but it\u2019s a real conversation to have before the family introduction rather than after.",
+        a: "Potentially. Many Indian families practice Hinduism, Sikhism, Islam, or other traditions with specific marriage expectations. Many Latino families are Catholic with their own strong marriage rules, but do not assume: <a href='https://www.pewresearch.org/religion/2023/04/13/among-u-s-latinos-catholicism-continues-to-decline-but-is-still-the-largest-faith/'>Pew Research</a> found 43% of US Latino adults identified as Catholic and 30% as religiously unaffiliated in 2022. Neither necessarily blocks compatibility, but it\u2019s a real conversation to have before the family introduction rather than after.",
       },
     ],
     body: [
@@ -300,7 +300,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Religion is a real conversation if it\u2019s relevant in your family. Many Indian families (Hindu, Sikh, Muslim, or otherwise) have specific expectations about marriage ceremonies and the religious upbringing of children. Many Latino families are Catholic with equally strong traditions. Neither is necessarily a dealbreaker, but it\u2019s a much better conversation to have before the first family dinner than after.",
+        text: "Religion is a real conversation if it\u2019s relevant in your family. Many Indian families (Hindu, Sikh, Muslim, or otherwise) have specific expectations about marriage ceremonies and the religious upbringing of children. Many Latino families are Catholic with equally strong traditions, though plenty are not, so ask. Neither is necessarily a dealbreaker, but it\u2019s a much better conversation to have before the first family dinner than after.",
       },
       {
         type: "h2",
@@ -481,7 +481,7 @@ export const crossCulturalPosts: JournalPost[] = [
     metaDescription:
       "Punjabi parents are loud, warm, and have very strong opinions. Here\u2019s how to introduce your non-Indian partner to a Punjabi family and actually survive it.",
     datePublished: "2026-06-28",
-    dateModified: "2026-09-18",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Punjabi parents are not the same as \u2018Indian parents\u2019 in general. They are louder, more opinionated, more hospitable, and more emotionally expressive, and your non-Indian partner is going to experience all of that at once.",
@@ -501,7 +501,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         q: "Do Punjabi parents care about caste when it comes to a non-Indian partner?",
-        a: "Caste matters in many Punjabi families, particularly for arranged marriage expectations. For a non-Indian partner, caste ceases to be a direct axis of evaluation, but family background, profession, and perceived social standing take its place. More traditional Punjabi families may also have specific concerns about religion, particularly around Sikhism.",
+        a: "Caste matters in many Punjabi families, particularly for arranged marriage expectations. For a non-Indian partner, caste ceases to be a direct axis of evaluation, but family background, profession, and perceived social standing take its place. Religion may matter too. In Sikh families, note that the official Sikh code of conduct reserves the Anand Karaj wedding ceremony for two Sikhs.",
       },
       {
         q: "What values do Punjabi parents prioritize in a partner for their child?",
@@ -567,7 +567,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If your family is Sikh, religion is worth a direct conversation before the introduction. Sikhism has specific expectations around marriage ceremonies, the Anand Karaj requires both partners to be Sikh in some families, while others are more flexible about interfaith unions. Know where your family stands on this before the introduction because it will come up. If your partner is willing to learn about Sikhism with genuine respect, that helps enormously.",
+        text: "If your family is Sikh, religion is worth a direct conversation before the introduction. The <a href='https://www.sikhmissionarysociety.org/sms/smsarticles/advisorypanel/gurmukhsinghsewauk/mixedmarriagesinsikhism/'>Sikh Rehat Maryada</a>, the code of conduct issued by the SGPC, says people who profess other faiths cannot be married by the Anand Karaj. Practice varies between gurdwaras and families, and some couples marry civilly with an Ardas to celebrate. Know where your family and your gurdwara stand before the introduction because it will come up. If your partner is willing to learn about Sikhism with genuine respect, that helps enormously.",
       },
       {
         type: "h2",
@@ -591,7 +591,7 @@ export const crossCulturalPosts: JournalPost[] = [
     metaDescription:
       "Gujarati parents have tight community networks and strong marriage opinions. Here\u2019s how to introduce your non-Indian partner and make it work.",
     datePublished: "2026-06-29",
-    dateModified: "2026-09-20",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Gujarati parents are warm, community-connected, and operating with a mental model of your future that they started drafting at your naming ceremony. Your non-Indian partner is a variable they did not account for.",
@@ -633,7 +633,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Gujarati families have one of the tightest community networks of any Indian diaspora group. Temple communities, business associations, regional organizations, neighborhood circles, the social fabric is dense and it communicates quickly. When you introduce a non-Indian partner, you are not just introducing them to your parents. You are introducing them to a social context that extends far beyond your household.",
+        text: "Many Gujarati families have very tight community networks. Temple communities, business associations, regional organizations, neighborhood circles, the social fabric is dense and it communicates quickly. When you introduce a non-Indian partner, you are not just introducing them to your parents. You are introducing them to a social context that extends far beyond your household.",
       },
       {
         type: "p",
@@ -701,7 +701,7 @@ export const crossCulturalPosts: JournalPost[] = [
     metaDescription:
       "Tamil parents prize education and cultural continuity. Here\u2019s how to introduce your non-Indian partner to a Tamil family and what to actually expect.",
     datePublished: "2026-06-30",
-    dateModified: "2026-09-22",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Tamil parents are some of the most academically rigorous people you will ever meet, and they will absolutely ask your partner where they went to school within the first ten minutes.",
@@ -725,7 +725,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         q: "What is a Tamil Brahmin family\u2019s attitude toward marrying outside the community?",
-        a: "Tamil Brahmin families often have the strongest expectations around community marriage. The expectation of Iyengar-Iyengar or Iyer-Iyer matching in traditional families is real and deeply held. If your family has these expectations, the conversation requires more preparation and honesty than in less traditional households. There is no shortcut; this is a relationship conversation as much as a family strategy conversation.",
+        a: "Some Tamil Brahmin families have very firm expectations around community marriage. The expectation of Iyengar-Iyengar or Iyer-Iyer matching in traditional families is real and deeply held. If your family has these expectations, the conversation requires more preparation and honesty than in less traditional households. There is no shortcut; this is a relationship conversation as much as a family strategy conversation.",
       },
     ],
     body: [
@@ -767,7 +767,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Tamil is one of the few Indian languages that has deep emotional significance beyond communication: it\u2019s a point of pride, a marker of identity, and something that Tamil parents often want their grandchildren to know. If your partner learns even a word or two, vanakkam, sappida vango (come eat), the warmth it generates is disproportionate to the effort. Brief your partner on this.",
+        text: "Tamil carries deep emotional significance for many families beyond communication: it\u2019s a point of pride, a marker of identity and something that Tamil parents often want their grandchildren to know. If your partner learns even a word or two, vanakkam, sappida vango (come eat), the warmth it generates is disproportionate to the effort. Brief your partner on this.",
       },
       {
         type: "h2",
@@ -811,7 +811,7 @@ export const crossCulturalPosts: JournalPost[] = [
     metaDescription:
       "Bengali parents value intellect, adda, and cultural depth. Here\u2019s the survival guide for introducing your non-Indian partner to a Bengali family.",
     datePublished: "2026-07-01",
-    dateModified: "2026-09-24",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Bengali parents will discuss your relationship with the same analytical rigor they apply to Tagore\u2019s later poetry, thoroughly, passionately, and probably over a very long dinner.",
@@ -835,7 +835,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         q: "Are Bengali parents more or less open to non-Indian partners than other Indian regional families?",
-        a: "Bengali families (particularly those with roots in the intellectual tradition of Kolkata) often have a cosmopolitan self-image and a philosophical openness to new ideas. This can make the initial reception warmer than in some other communities. However, the emotional attachment to Bengali culture and language is also very strong, which means cultural curiosity from your partner matters even more.",
+        a: "It depends on the family far more than the region. Some Bengali families have a cosmopolitan self-image that can make the first reception warmer, but that is no guarantee. Also, the emotional attachment to Bengali culture and language is also very strong, which means cultural curiosity from your partner matters even more.",
       },
     ],
     body: [
@@ -853,7 +853,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bengali intellectual culture has roots in the Bengal Renaissance of the 19th and early 20th centuries, a period of enormous literary, artistic, and philosophical output. Tagore, Satyajit Ray, Amartya Sen. This heritage shapes how many Bengali families see themselves: cosmopolitan, intellectually curious, culturally sophisticated. This is both an asset and a specific challenge for the non-Indian partner introduction.",
+        text: "Bengali intellectual culture has roots in the Bengal Renaissance of the 19th and early 20th centuries, a period of enormous literary, artistic and philosophical output that shaped Tagore. Later figures such as Satyajit Ray and Amartya Sen are sources of pride too. This heritage shapes how many Bengali families see themselves: cosmopolitan, intellectually curious, culturally sophisticated. This is both an asset and a specific challenge for the non-Indian partner introduction.",
       },
       {
         type: "p",
@@ -885,7 +885,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bengali identity is deeply tied to language and literature. Bangla is not just a medium of communication (it is, for many Bengali families, a source of emotional and cultural meaning. Rabindra Sangeet, the poetry of Tagore, the films of Satyajit Ray) if your partner knows even a little about any of these things, or shows genuine interest in learning, it signals that they see Bengali culture as worth knowing. That lands very differently from polite indifference.",
+        text: "Bengali identity is deeply tied to language and literature. For many Bengali families Bangla is not just a medium of communication but a source of emotional and cultural meaning. If your partner knows even a little about Rabindra Sangeet, Tagore\u2019s poetry or Satyajit Ray\u2019s films, or wants to learn, it signals that they see Bengali culture as worth knowing. That lands very differently from polite indifference.",
       },
       {
         type: "p",
@@ -909,7 +909,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bengali parents who are initially cautious tend to move faster toward acceptance than in some other communities, particularly if your partner is genuinely engaging. The intellectual curiosity that defines Bengali culture also applies to people: a non-Indian partner who is interesting and genuine gives Bengali parents something to be intrigued by rather than just worried about.",
+        text: "Bengali parents who are initially cautious may warm quickly if your partner is genuinely engaging, though no community comes with a timeline. The intellectual curiosity that defines Bengali culture also applies to people: a non-Indian partner who is interesting and genuine gives Bengali parents something to be intrigued by rather than just worried about.",
       },
       {
         type: "p",
@@ -924,10 +924,10 @@ export const crossCulturalPosts: JournalPost[] = [
     metaDescription:
       "Dating another South Asian from a different culture? Here\u2019s what nobody tells you about intra-desi relationships, the food, families, and unspoken assumptions.",
     datePublished: "2026-07-02",
-    dateModified: "2026-09-26",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "You figured dating another South Asian would be straightforward. Then you realized \u2018South Asian\u2019 covers a billion people across dozens of cultures, and the Punjabi-Tamil match is its own kind of adventure.",
+      "You figured dating another South Asian would be straightforward. Then you realized \u2018South Asian\u2019 covers about two billion people across many cultures, and the Punjabi-Tamil match is its own kind of adventure.",
     relatedSlugs: [
       "interracial-relationship-family-expects-arranged",
       "introduce-non-indian-partner-punjabi-parents",
@@ -954,7 +954,7 @@ export const crossCulturalPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "You figured dating another South Asian would be the straightforward option. You\u2019d skip the explaining, the cultural translation, the \u2018no, not that kind of Indian\u2019 conversation. Then you started dating a Tamil guy as a Punjabi woman, or a Bengali as a Gujarati, and realized that \u2018South Asian\u2019 covers a billion people across dozens of languages, cuisines, caste systems, and family structures, and your families are going to have opinions.",
+        text: "You figured dating another South Asian would be the straightforward option. You\u2019d skip the explaining, the cultural translation, the \u2018no, not that kind of Indian\u2019 conversation. Then you started dating a Tamil guy as a Punjabi woman, or a Bengali as a Gujarati, and realized that \u2018South Asian\u2019 covers about two billion people across dozens of languages, cuisines, caste systems and family structures, and your families are going to have opinions.",
       },
       {
         type: "p",
@@ -990,7 +990,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hindi is not a universal Indian language. This is something many North Indian families don\u2019t fully register until they\u2019re in a room with a South Indian family for whom Tamil, Telugu, Kannada, or Malayalam is the language of home, and Hindi is literally a foreign language. Assuming Hindi will work as a bridge can feel dismissive to families for whom it\u2019s not a native tongue.",
+        text: "Hindi is not a universal Indian language. This is something many North Indian families don\u2019t fully register until they\u2019re in a room with a South Indian family for whom Tamil, Telugu, Kannada or Malayalam is the language of home, and Hindi may be a second language or one they do not speak at all. Assuming Hindi will work as a bridge can feel dismissive to families for whom it\u2019s not a native tongue.",
       },
       {
         type: "p",

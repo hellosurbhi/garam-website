@@ -78,7 +78,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating at City Winery NYC in Chelsea is the standout option if you want entertainment plus social energy. Real singles on blind dates, 250-person audience, whiteboard reveals and a singles mixer after every show. As a date venue it's genuinely good. <a href='/cities/manhattan'>Full show details and tickets here.</a>",
+        text: "Garam Masala Dating at City Winery NYC in Chelsea is the standout option if you want entertainment plus social energy. Real singles on blind dates, 250-person audience, audience voting and a singles mixer after every show. As a date venue it's genuinely good. <a href='/cities/manhattan'>Full show details and tickets here.</a>",
       },
       {
         type: "p",
@@ -110,7 +110,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "By the time a Garam Masala Dating show ends, you and your date have spent 90 minutes sharing emotions together. You've laughed at the same moments, felt the same secondhand awkwardness and reacted to the same whiteboard reveal. That's more emotional synchrony than a two-hour dinner usually produces.",
+        text: "By the time a Garam Masala Dating show ends, you and your date have spent 90 minutes sharing emotions together. You've laughed at the same moments, felt the same secondhand awkwardness and reacted to the same final decision. That's more emotional synchrony than a two-hour dinner usually produces.",
       },
       {
         type: "h2",
@@ -230,7 +230,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live dating shows are the most direct version of this. You watched two real people try to connect. You have feelings about both of them. You have opinions about whether they had chemistry. You want to talk to the person next to you about the whiteboard reveal. The social energy writes itself.",
+        text: "Live dating shows are the most direct version of this. You watched two real people try to connect. You have feelings about both of them. You have opinions about whether they had chemistry. You want to talk to the person next to you about whether they should see each other again. The social energy writes itself.",
       },
       {
         type: "h2",
@@ -238,11 +238,11 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "City Winery NYC in Chelsea runs Garam Masala Dating. It's the #1 desi comedy dating show in NYC: real singles on blind dates, 250 people in the room, whiteboard reveals and a mixer after every show. If you want to go to a show specifically to meet people, this is the most direct path in the city. <a href='/cities/manhattan'>Full show details and tickets here.</a>",
+        text: "City Winery NYC in Chelsea runs Garam Masala Dating. It's the #1 desi comedy dating show in NYC: real singles on blind dates, 250 people in the room, audience voting and a mixer after every show. If you want to go to a show specifically to meet people, this is the most direct path in the city. <a href='/cities/manhattan'>Full show details and tickets here.</a>",
       },
       {
         type: "p",
-        text: "The Comedy Cellar in the West Village draws big names and the crowd is often from all over the city. The energy after a strong show at Comedy Cellar is genuinely different from an average bar night. The outdoor seating area in good weather is where a lot of that post-show energy goes.",
+        text: "The Comedy Cellar in Greenwich Village draws big names and the crowd is often from all over the city. The energy after a strong show at Comedy Cellar is genuinely different from an average bar night. The outdoor seating area in good weather is where a lot of that post-show energy goes.",
       },
       {
         type: "p",
@@ -490,7 +490,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "Friday night in NYC and you're bored of the bar circuit. Here are the best things to do on a Friday night in NYC that actually make for a memorable evening.",
     datePublished: "2026-10-10",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Friday night in NYC. Everyone's trying to make it something. Here's how to actually make it something.",
@@ -580,11 +580,11 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Under $40 to start: Garam Masala Dating at City Winery NYC in Chelsea. The live desi comedy dating show plays select nights, so check the current listing. Real singles on blind dates. 250 people. Whiteboard reveals. The mixer after. This is consistently one of the best Friday night experiences in the city for the price. <a href='/cities/manhattan'>Tickets and show details here.</a>",
+        text: "Under $40 to start: Garam Masala Dating at City Winery NYC in Chelsea. The live desi comedy dating show plays select nights, so check the current listing. Real singles on blind dates. 250 people. Audience voting. The mixer after. This is consistently one of the best Friday night experiences in the city for the price. <a href='/cities/manhattan'>Tickets and show details here.</a>",
       },
       {
         type: "p",
-        text: "Over $40: Comedy Cellar in the West Village reliably books big names on Fridays and the energy of a full room with a great comedian at a venue that size is an experience that justifies the price. The bars around the club are an easy place to carry the night on after a show.",
+        text: "Over $40: Comedy Cellar in Greenwich Village reliably books big names on Fridays and the energy of a full room with a great comedian at a venue that size is an experience that justifies the price. The bars around the club are an easy place to carry the night on after a show.",
       },
       {
         type: "h2",
@@ -604,7 +604,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Friday shows at Garam Masala Dating are consistently the most energetic nights of the week. The room is full, the crowd is loose and the show benefits from the Friday energy in ways that weeknight shows sometimes don't. Two real singles meet on stage. 250 people watch. The whiteboard reveal. Then everyone stays.",
+        text: "The Friday shows at Garam Masala Dating are consistently the most energetic nights of the week. The room is full, the crowd is loose and the show benefits from the Friday energy in ways that weeknight shows sometimes don't. Two real singles meet on stage. 250 people watch. The audience vote. Then everyone stays.",
       },
       {
         type: "p",
@@ -655,7 +655,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "A comedy show is one of the best first dates in NYC. If you pick the right one. Here's what's actually worth your time and money for a comedy date in New York.",
     datePublished: "2026-10-15",
-    dateModified: "2026-10-15",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "A comedy show is one of the best first dates in existence. If you pick the right one.",
@@ -671,7 +671,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         q: "What are the best comedy shows in NYC for a date?",
-        a: "For a first date: Garam Masala Dating at City Winery NYC is the best option in the city. It's a live dating show with a mixer after, which means the date extends naturally into a social environment. For stand-up, Comedy Cellar in the West Village books big names in an intimate setting. For improv, Magnet Theater in the Flatiron area is excellent and interactive.",
+        a: "For a first date: Garam Masala Dating at City Winery NYC is the best option in the city. It's a live dating show with a mixer after, which means the date extends naturally into a social environment. For stand-up, Comedy Cellar in Greenwich Village books big names in an intimate setting. For improv, Magnet Theater in Chelsea is excellent and interactive.",
       },
       {
         q: "Is a live dating show a good idea for a first date?",
@@ -725,19 +725,19 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Comedy Cellar in the West Village is the gold standard for stand-up in NYC. The room is small enough that you're always close to the stage. The booking is consistently excellent. Friday and Saturday nights regularly feature nationally known names. The outdoor seating area after the show is genuinely social. For a first date where you want reliable quality, this is the safe choice.",
+        text: "Comedy Cellar, at 117 MacDougal Street in the Village, is the gold standard for stand-up in NYC. The room is small enough that you're always close to the stage and the booking is consistently excellent. Weekend lineups are posted late on Tuesday. There is a minimum of two items per person (food or drink, water included), so budget for it. For a first date where you want reliable quality, this is the safe choice.",
       },
       {
         type: "p",
-        text: "Gotham Comedy Club in Chelsea books strong headliners in a larger room than Comedy Cellar. Good for a slightly more formal comedy date experience with more seating options. The dinner option at Gotham can turn the evening into a full date format with food and show included.",
+        text: "Gotham Comedy Club in Chelsea books strong headliners in a larger room than Comedy Cellar. Good for a slightly more formal comedy date experience with more seating options. It is at 208 West 23rd Street and serves pub food with a full bar, so you can eat during the show.",
       },
       {
         type: "p",
-        text: "Magnet Theater in the Flatiron area is the best improv option for dates. The shows are audience-participatory in a way that both of you will remember. The ticket prices are lower than stand-up clubs and the experience is genuinely different from anything else on the comedy menu.",
+        text: "Magnet Theater, at 254 West 29th Street in Chelsea, is a great improv option for dates. Improv is built on audience suggestions, so both of you get to take part, and it is a genuinely different night from stand-up.",
       },
       {
         type: "p",
-        text: "City Winery NYC in Chelsea is home to Garam Masala Dating, the desi dating show that fills its comedy program with live blind dates. For a South Asian first date or any first date where you want something genuinely memorable, this is the best option in the city. <a href='/cities/manhattan'>Show details and tickets here.</a>",
+        text: "City Winery NYC, at Pier 57 (25 11th Avenue) in Chelsea, is home to Garam Masala Dating, the desi comedy dating show built around live blind dates. For a South Asian first date or any first date where you want something genuinely memorable, this is our pick. The next listed date is January 29, 2027. <a href='/cities/manhattan'>Show details and tickets here.</a>",
       },
       {
         type: "h2",
@@ -761,7 +761,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The whiteboard reveal at Garam Masala Dating, where both contestants show their numerical rating for the date simultaneously, is particularly useful for this. You both react to the same number. You discuss it. You reveal something about how you think about attraction and honesty in the process. All of this happens without either of you having to be the guinea pig.",
+        text: "The audience vote at Garam Masala Dating, where the room weighs in on whether the two should go on a second date, is particularly useful for this. You both watch the same moment land. You discuss it. You reveal something about your own standards and instincts in how you respond to it. It's a low-pressure way to learn something real about the person.",
       },
       {
         type: "h2",
@@ -773,7 +773,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "City Winery NYC in Manhattan is where the show lives. The audience is predominantly South Asian and in their 20s and 30s. The mixer after means your date isn't just the show. It's the show and the entire room that follows.",
+        text: "City Winery NYC in Manhattan is where the show lives. The mixer after means your date isn't just the show. It's the show and the entire room that follows.",
       },
       {
         type: "h2",
@@ -793,7 +793,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For a first date: Garam Masala Dating at City Winery NYC is the best option in the city. For stand-up, Comedy Cellar in the West Village books big names in an intimate setting. For improv, Magnet Theater in the Flatiron area is excellent and interactive.",
+        text: "For a first date: Garam Masala Dating at City Winery NYC is the best option in the city. For stand-up, Comedy Cellar in Greenwich Village books big names in an intimate setting. For improv, Magnet Theater in Chelsea is excellent and interactive.",
       },
       {
         type: "h3",
@@ -873,7 +873,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live comedy with a social component. Not just the show but a venue that creates space for the post-show moment. City Winery NYC in Chelsea has this. The bars around the Comedy Cellar in the West Village do the same job. You're buying a ticket to the show and getting the social environment after as part of the experience.",
+        text: "Live comedy with a social component. Not just the show but a venue that creates space for the post-show moment. City Winery NYC in Chelsea has this. The bars around the Comedy Cellar in Greenwich Village do the same job. You're buying a ticket to the show and getting the social environment after as part of the experience.",
       },
       {
         type: "p",
@@ -999,7 +999,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         q: "What is the best NYC nightlife option for South Asian professionals?",
-        a: "Garam Masala Dating at City Winery NYC in Manhattan. It's the #1 recurring live desi comedy dating show in the city. Real singles on blind dates on stage, 250-person audience, whiteboard reveals and a singles mixer after every show. The crowd is predominantly South Asian and in their 20s and 30s.",
+        a: "Garam Masala Dating at City Winery NYC in Manhattan. It's the #1 recurring live desi comedy dating show in the city. Real singles on blind dates on stage, 250-person audience, audience voting and a singles mixer after every show. The crowd is predominantly South Asian and in their 20s and 30s.",
       },
       {
         q: "Is the NYC nightlife scene changing in 2027?",
@@ -1077,7 +1077,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The show itself is the entertainment. The mixer is where the night actually happens. You're talking to people who all had the same experience you just had. The contestants come back into the room. People debate the whiteboard reveals. Audience members who noticed each other during the show finally talk. It's the most naturally social environment I've seen created in NYC nightlife and I built it.",
+        text: "The show itself is the entertainment. The mixer is where the night actually happens. You're talking to people who all had the same experience you just had. The contestants come back into the room. People debate the second date decisions. Audience members who noticed each other during the show finally talk. It's the most naturally social environment I've seen created in NYC nightlife and I built it.",
       },
       {
         type: "p",
@@ -1109,7 +1109,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating at City Winery NYC in Manhattan. It's the #1 recurring live desi comedy dating show in the city. Real singles on blind dates on stage, 250-person audience, whiteboard reveals and a singles mixer after every show. The crowd is predominantly South Asian and in their 20s and 30s.",
+        text: "Garam Masala Dating at City Winery NYC in Manhattan. It's the #1 recurring live desi comedy dating show in the city. Real singles on blind dates on stage, 250-person audience, audience voting and a singles mixer after every show. The crowd is predominantly South Asian and in their 20s and 30s.",
       },
       {
         type: "h3",

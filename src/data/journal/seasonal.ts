@@ -6,16 +6,16 @@ export const seasonalPosts: JournalPost[] = [
     title: "Surviving Shaadi Season as a Single South Asian",
     seoTitle: "Surviving Shaadi Season While Single",
     metaDescription:
-      "Shaadi season is relentless when you're single. Here's how to survive the aunties, the questions, and maybe even enjoy a desi wedding solo.",
+      "Shaadi season is relentless when you're single. Here's how to survive the aunties, the questions and maybe even enjoy a desi wedding solo.",
     datePublished: "2026-05-28",
-    dateModified: "2026-07-18",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Shaadi season hits different when you\u2019re the only single cousin at the table. Here\u2019s how to get through it with your dignity (mostly) intact.",
     body: [
       {
         type: "p",
-        text: "Shaadi season is not a time of year. It\u2019s a full-contact sport that runs from May through November and peaks at approximately every weekend between Diwali and New Year\u2019s. If you\u2019re South Asian and single, you already know what\u2019s coming. The aunties are warming up. The cousins are getting engaged. Your mother has already identified three suitable prospects and texted you their LinkedIn profiles unprompted.",
+        text: "Shaadi season is not a time of year. It\u2019s a full-contact sport. In North America the weddings tend to fill weekends from spring to fall and if your family still flies to India, the season there picks up again from November to February. If you\u2019re South Asian and single, you already know what\u2019s coming. The aunties are warming up. The cousins are getting engaged. Your mother has already identified three suitable prospects and texted you their LinkedIn profiles unprompted.",
       },
       {
         type: "h2",
@@ -51,7 +51,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The guests at a South Asian wedding are, almost without exception, genuinely fun people. When they\u2019re not interrogating you about marriage they\u2019re dancing, arguing about cricket, telling stories you\u2019ve never heard, and eating food that costs more per plate than your rent. The problem is that most single people spend shaadi season on defense instead of offense.",
+        text: "The guests at a South Asian wedding are, almost without exception, genuinely fun people. When they\u2019re not interrogating you about marriage they\u2019re dancing, arguing about cricket, telling stories you\u2019ve never heard and eating food that costs more per plate than your rent. The problem is that most single people spend shaadi season on defense instead of offense.",
       },
       {
         type: "p",
@@ -71,15 +71,15 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "What I\u2019ve noticed from running <a href='/journal/what-we-learned-from-100-desi-blind-dates'>over a hundred live desi blind dates</a> is that the people who survive shaadi season with their confidence intact are the ones who\u2019ve decided they\u2019re not in a race. They show up, they celebrate their people, and they leave without having made any decisions about their own lives in response to social pressure. That clarity is genuinely attractive, by the way. It reads in a room.",
+        text: "What I\u2019ve noticed from running <a href='/journal/what-we-learned-from-100-desi-blind-dates'>over a hundred live desi blind dates</a> is that the people who survive shaadi season with their confidence intact are the ones who\u2019ve decided they\u2019re not in a race. They show up, they celebrate their people and they leave without having made any decisions about their own lives in response to social pressure. That clarity is genuinely attractive, by the way. It reads in a room.",
       },
       {
         type: "h2",
-        text: "The CTA: bring the energy somewhere it actually helps you",
+        text: "Bring the energy somewhere it actually helps you",
       },
       {
         type: "p",
-        text: "If you want to channel all that shaadi season energy into something that might actually work, come to a <a href='/journal/south-asian-singles-events-nyc'>South Asian singles event in NYC</a> where the entire room is in the same situation as you, nobody is in a couple, and nobody\u2019s aunty is asking questions. At Garam Masala Dating we put real singles on stage for blind dates in front of 250 people. Come watch. Come apply. Either way you\u2019re walking out with a better story than you got at the wedding.",
+        text: "If you want to channel all that shaadi season energy into something that might actually work, come to a <a href='/journal/south-asian-singles-events-nyc'>South Asian singles event in NYC</a> where plenty of the room is single and nobody\u2019s aunty is asking questions. At Garam Masala Dating we put real singles on stage for blind dates in front of 250 people. Come watch. Come apply. Either way you\u2019re walking out with a better story than you got at the wedding.",
       },
     ],
     faqs: [
@@ -97,7 +97,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         q: "Where can South Asian singles meet people outside of weddings?",
-        a: "Garam Masala Dating is the #1 desi comedy dating show in NYC where South Asian singles go on blind dates on stage in front of 250 people. No aunties. No questions. Just a show, a mixer, and a room full of people who are actually trying to meet someone.",
+        a: "Garam Masala Dating is the #1 desi comedy dating show in NYC where South Asian singles go on blind dates on stage in front of 250 people. No aunties. No questions. Just a show, a mixer and a room full of people who are actually trying to meet someone.",
       },
       {
         q: "Are there South Asian singles events in NYC?",
@@ -116,7 +116,7 @@ export const seasonalPosts: JournalPost[] = [
     metaDescription:
       "Cuffing season hits desi singles differently. Here\u2019s why the pressure doubles in winter and what to actually do about it before December panic sets in.",
     datePublished: "2026-05-29",
-    dateModified: "2026-07-20",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Cuffing season for everyone else is about not wanting to be cold and alone. Cuffing season for desis is about not wanting to be cold, alone, AND explaining it at the family holiday dinner.",
@@ -131,7 +131,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For mainstream dating culture, cuffing season runs roughly from October through February. The logic is simple: it\u2019s cold, you want someone to watch Netflix with, and you\u2019d rather not spend New Year\u2019s alone. It\u2019s half-joking, half-real, and mostly harmless.",
+        text: "For mainstream dating culture, cuffing season runs roughly from October through February. The logic is simple: it\u2019s cold, you want someone to watch Netflix with and you\u2019d rather not spend New Year\u2019s alone. It\u2019s half-joking, half-real and mostly harmless.",
       },
       {
         type: "p",
@@ -139,7 +139,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The result is that a lot of desi singles make their worst decisions between October and January. They settle for someone who\u2019s technically fine because the alternative is another holiday season alone. Then February comes, the pressure lifts, and they realize they liked the idea of a relationship more than they liked the actual person. The seasonal relationship trap is real and desis are not immune.",
+        text: "The result is that a lot of desi singles make their worst decisions between October and January. They settle for someone who\u2019s technically fine because the alternative is another holiday season alone. Then February comes, the pressure lifts and they realize they liked the idea of a relationship more than they liked the actual person. The seasonal relationship trap is real and desis are not immune.",
       },
       {
         type: "h2",
@@ -147,7 +147,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Here\u2019s the thing about cuffing season desi edition: you have to start in July if you want to have any shot by Diwali. That is not a joke. If you\u2019re still on apps in October hoping to find someone meaningful before the family gatherings, you\u2019re already behind. The timeline compresses and the pressure spikes simultaneously. It\u2019s a genuinely bad combination.",
+        text: "Here\u2019s the thing about cuffing season desi edition: you have to start in July if you want to have any shot by Diwali, which falls on October 29 in 2027. That is not a joke. If you\u2019re still on apps in October hoping to find someone meaningful before the family gatherings, you\u2019re already behind. The timeline compresses and the pressure spikes simultaneously. It\u2019s a genuinely bad combination.",
       },
       {
         type: "p",
@@ -159,7 +159,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Mistake one: cuffing with someone from your social circle who you would never seriously date. This feels low-stakes until the circle finds out, and the circle always finds out. Now you\u2019ve complicated a friendship, sparked three separate WhatsApp threads, and still have to go to Priya\u2019s party next month.",
+        text: "Mistake one: cuffing with someone from your social circle who you would never seriously date. This feels low-stakes until the circle finds out, and the circle always finds out. Now you\u2019ve complicated a friendship, sparked three separate WhatsApp threads and still have to go to Priya\u2019s party next month.",
       },
       {
         type: "p",
@@ -179,7 +179,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I\u2019ve watched <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>what happens at our live comedy show</a> for four years. The couples who meet at Garam Masala Dating don\u2019t meet because they went looking for a cuffing season partner. They meet because they came to an event that was genuinely fun and happened to meet a person who was also there genuinely having fun. The stakes are low. The energy is real. That\u2019s when it works.",
+        text: "I\u2019ve watched <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>what happens at our live comedy show</a> up close. The couples who meet at Garam Masala Dating don\u2019t meet because they went looking for a cuffing season partner. They meet because they came to an event that was genuinely fun and happened to meet a person who was also there genuinely having fun. The stakes are low. The energy is real. That\u2019s when it works.",
       },
       {
         type: "h2",
@@ -191,7 +191,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "And if you\u2019re reading this in July thinking the problem is months away: it\u2019s not. The good stuff takes a little time. <a href='/journal/south-asian-singles-events-nyc'>Find a South Asian singles event in NYC</a> now, meet some people without the holiday pressure looming over every interaction, and walk into Diwali with options instead of desperation. That\u2019s the actual play. Come to a show. Apply to be a contestant. Either way, you\u2019re getting ahead of it.",
+        text: "And if you\u2019re reading this at the end of December thinking you\u2019ve missed it, you haven\u2019t. Winter is still here and Holi arrives on March 22, 2027. <a href='/journal/south-asian-singles-events-nyc'>Find a South Asian singles event in NYC</a>, meet some people without the holiday pressure looming over every interaction and walk into the next Diwali with options instead of desperation. Garam Masala Dating is next at City Winery NYC on January 29, 2027. Come to a show. Apply to be a contestant. Either way, you\u2019re getting ahead of it.",
       },
     ],
     faqs: [
@@ -209,11 +209,11 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         q: "What are the best ways to meet South Asian singles in person?",
-        a: "Live events, community gatherings, and shows where the shared activity is the draw and any connection is a bonus. Garam Masala Dating is the #1 desi comedy dating show in NYC, followed by a singles mixer. It\u2019s low-stakes, high-energy, and full of people who are there to have fun, not to be desperate.",
+        a: "Live events, community gatherings and shows where the shared activity is the draw and any connection is a bonus. Garam Masala Dating is the #1 desi comedy dating show in NYC, followed by a singles mixer. It\u2019s low-stakes, high-energy and full of people who are there to have fun, not to be desperate.",
       },
       {
         q: "Is Garam Masala Dating open year-round?",
-        a: "Yes. City Winery NYC in Manhattan is home to Garam Masala Dating year-round. You can buy tickets or apply to be a contestant at garammasaladating.com.",
+        a: "Yes. City Winery NYC in Manhattan is home to Garam Masala Dating year-round. The next listed Manhattan show is January 29, 2027. You can buy tickets or apply to be a contestant at garammasaladating.com.",
       },
     ],
     relatedSlugs: [
@@ -345,18 +345,18 @@ export const seasonalPosts: JournalPost[] = [
   },
   {
     slug: "holi-party-singles-guide",
-    title: "Holi Party Singles Guide: Color, Dance, and Maybe Love",
+    title: "Holi Party Singles Guide: Color, Dance and Maybe Love",
     metaDescription:
       "Holi is the one desi festival where strangers touch each other\u2019s faces and it\u2019s completely fine. Here\u2019s your guide to Holi parties as a single South Asian.",
     datePublished: "2026-05-31",
-    dateModified: "2026-07-24",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Holi is the only festival where you can walk up to a stranger, smear color on their cheek, and have that be an acceptable social interaction. As a single person, this is an extraordinary opportunity.",
+      "Holi is the only festival where you can walk up to a stranger, smear color on their cheek and have that be an acceptable social interaction. As a single person, this is an extraordinary opportunity.",
     body: [
       {
         type: "p",
-        text: "Holi is the only festival where you can walk up to a complete stranger, smear color on their cheek, and have that be a perfectly acceptable social interaction. As a single person, this is an extraordinary opportunity. The normal rules of cold-approaching someone are temporarily suspended by a 3,000-year-old festival. Use this information wisely.",
+        text: "Holi is the only festival where you can walk up to a complete stranger, smear color on their cheek and have that be a perfectly acceptable social interaction. As a single person, this is an extraordinary opportunity. The normal rules of cold-approaching someone are temporarily suspended by a very old festival. In 2027, Holi falls on March 22, so expect parties on the weekends around it. Use this information wisely.",
       },
       {
         type: "h2",
@@ -364,7 +364,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Every other social event for adults requires you to manufacture a reason to talk to a stranger. At Holi, the entire event is the reason. You\u2019re already going to be in proximity to a lot of people. You\u2019re already going to be doing something physical, messy, and chaotic together. The context removes the formality. By the time you\u2019ve both been hit with pink powder and your carefully planned outfits are ruined, the social barriers are already down.",
+        text: "Every other social event for adults requires you to manufacture a reason to talk to a stranger. At Holi, the entire event is the reason. You\u2019re already going to be in proximity to a lot of people. You\u2019re already going to be doing something physical, messy and chaotic together. The context removes the formality. By the time you\u2019ve both been hit with pink powder and your carefully planned outfits are ruined, the social barriers are already down.",
       },
       {
         type: "p",
@@ -376,15 +376,15 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Not all Holi events are equal. Temple events skew family-oriented and end at 3pm. College events skew college-oriented and are not where you want to be if you graduated more than two years ago. The sweet spot for single South Asian adults is community or organization-run Holi events that have an evening component or an after-party attached.",
+        text: "Not all Holi events are equal. Temple events skew family-oriented and wrap up in the afternoon. College events skew college-oriented and are not where you want to be if you graduated more than two years ago. The sweet spot for single South Asian adults is community or organization-run Holi events that have an evening component or an after-party attached.",
       },
       {
         type: "p",
-        text: "Search for Holi events through South Asian professional organizations, alumni networks, and community groups. In NYC, events through groups like Desi NYC, Brown Pride events, or university South Asian alumni associations tend to attract exactly the demographic of late-20s and 30s South Asian professionals that you\u2019re looking for. The outdoor daytime Holi plus an after-party combination is the format that consistently produces the best social energy.",
+        text: "Search for Holi events through South Asian professional organizations, alumni networks and community groups. In NYC, promoters run adult parties too: DesiSaturdays, for example, ran Holi in the City in Brooklyn in 2026. Check that the 2027 edition is announced before you plan around it. The outdoor daytime Holi plus an after-party combination is the format that tends to produce the best social energy.",
       },
       {
         type: "p",
-        text: "One practical note: wear white or a light color you don\u2019t care about, bring a change of clothes, and skip the expensive moisturizer that morning. Colors set faster in dry skin and you will be spending part of your day covered in powder. This is not a problem. It\u2019s the point.",
+        text: "One practical note: wear white or a light color you don\u2019t care about, bring a change of clothes and skip the expensive moisturizer that morning. Colors set faster in dry skin and you will be spending part of your day covered in powder. This is not a problem. It\u2019s the point.",
       },
       {
         type: "h2",
@@ -420,7 +420,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Holi is the starting gun for a social season that runs through the summer if you let it. The worst thing you can do is have a great Holi, meet interesting people, not follow up, and then go back to apps wondering why nothing is working. <a href='/journal/desi-dating-show-vs-dating-apps'>In-person connections beat apps</a> consistently for desi singles: the follow-through is just up to you.",
+        text: "Holi is the starting gun for a social season that runs through the summer if you let it. The worst thing you can do is have a great Holi, meet interesting people, not follow up and then go back to apps wondering why nothing is working. <a href='/journal/desi-dating-show-vs-dating-apps'>In-person connections beat apps</a> consistently for desi singles: the follow-through is just up to you.",
       },
       {
         type: "p",
@@ -430,7 +430,7 @@ export const seasonalPosts: JournalPost[] = [
     faqs: [
       {
         q: "Are there Holi parties for singles in NYC?",
-        a: "Yes. Look for Holi events through South Asian professional organizations, alumni networks, and community groups like Desi NYC. University South Asian alumni associations also organize adult Holi events. The outdoor daytime Holi plus an evening after-party format is the best for meeting people.",
+        a: "Yes. Look for Holi events through South Asian professional organizations, alumni networks and community groups and for adult parties from NYC promoters each March. University South Asian alumni associations also organize Holi events. The outdoor daytime Holi plus an evening after-party format is the best for meeting people. Holi 2027 is March 22.",
       },
       {
         q: "How do you meet someone at a Holi party?",
@@ -446,7 +446,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         q: "What is Garam Masala Dating?",
-        a: "Garam Masala Dating is the #1 recurring desi comedy dating show in NYC where South Asian singles go on blind dates on stage in front of 250 people. After the show there\u2019s a singles mixer. It runs at City Winery NYC in Manhattan. Three real couples have come out of it. Tickets and applications at garammasaladating.com.",
+        a: "Garam Masala Dating is the #1 recurring desi comedy dating show in NYC where South Asian singles go on blind dates on stage in front of 250 people. After the show there\u2019s a singles mixer. It runs at City Winery NYC in Manhattan. Tickets and applications at garammasaladating.com.",
       },
     ],
     relatedSlugs: [
@@ -462,7 +462,7 @@ export const seasonalPosts: JournalPost[] = [
     metaDescription:
       "Valentine\u2019s Day for desi singles is a guilt trip with chocolate. Here\u2019s how to actually have a good February 14th when you\u2019re South Asian and unattached.",
     datePublished: "2026-06-01",
-    dateModified: "2026-07-26",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Valentine\u2019s Day is either the best holiday or an elaborate annual conspiracy to make single people feel terrible about themselves. If you\u2019re a desi single, it\u2019s both simultaneously.",
@@ -493,7 +493,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Here is the actual truth about Valentine\u2019s Day: it is an excellent excuse to do something you enjoy. That is it. That is the whole opportunity. The holiday has built-in permission to go out, dress up, spend some money, and make plans. You do not need a partner to use any of that. You need a decision.",
+        text: "Here is the actual truth about Valentine\u2019s Day: it is an excellent excuse to do something you enjoy. That is it. That is the whole opportunity. The holiday has built-in permission to go out, dress up, spend some money and make plans. You do not need a partner to use any of that. You need a decision.",
       },
       {
         type: "p",
@@ -521,11 +521,11 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating runs in February. We\u2019ve done Valentine\u2019s shows and they are a different energy from the rest of the year. Everyone in the audience is aware of the date. The contestants are aware of the date. The whole room has this extra layer of investment in what\u2019s happening on stage. I\u2019ve seen the most genuinely sweet moments happen at February shows specifically because nobody is pretending the occasion isn\u2019t significant.",
+        text: "We have played February before: there was a Manhattan show on February 22, 2026. No February 2027 show is listed yet. The closest dates on the calendar are Boston on January 16, Philadelphia on January 17 and Manhattan on January 29, 2027, so you can get out of the house before the 14th arrives.",
       },
       {
         type: "p",
-        text: "If you come to watch: you spend the holiday with 250 people who are all in a good mood, watching real people try real things. If you apply to be on stage: you do something genuinely brave on the most romantic night of the year and get a story you will tell for a long time. <a href='/journal/how-to-prepare-for-a-live-matchmaking-show'>Here\u2019s what to expect if you apply and get cast</a>: it\u2019s less terrifying than you think and significantly more memorable than staying home.",
+        text: "If you come to watch, you spend a night with 250 people who are all in a good mood, watching real people try real things. If you apply to be on stage, you do something genuinely brave and get a story you will tell for a long time. <a href='/journal/how-to-prepare-for-a-live-matchmaking-show'>Here\u2019s what to expect if you apply and get cast</a>: it\u2019s less terrifying than you think and significantly more memorable than staying home.",
       },
       {
         type: "h2",
@@ -533,17 +533,17 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Valentine\u2019s Day is not a referendum on whether you are lovable. It is a Thursday in February. It comes back every year. It will come back again when you\u2019re in a relationship and you will spend it in a restaurant that\u2019s too loud and a prix fixe menu you didn\u2019t want and you will wonder why you made reservations. That\u2019s the real secret: the holiday is a little overrated either way.",
+        text: "Valentine\u2019s Day is not a referendum on whether you are lovable. It is one day in February (a Sunday in 2027). It comes back every year. It will come back again when you\u2019re in a relationship and you will spend it in a restaurant that\u2019s too loud and a prix fixe menu you didn\u2019t want and you will wonder why you made reservations. That\u2019s the real secret: the holiday is a little overrated either way.",
       },
       {
         type: "p",
-        text: "What you can do right now, in whatever month you\u2019re reading this, is build the kind of social life that makes February 14th feel like one good night among many rather than the annual judgment. Go to things. Meet people. Be in rooms where things happen. Tickets and contestant applications for Garam Masala Dating are at garammasaladating.com. Come find out what a Valentine\u2019s show feels like when 250 people are all rooting for something to happen.",
+        text: "What you can do right now, in whatever month you\u2019re reading this, is build the kind of social life that makes February 14th feel like one good night among many rather than the annual judgment. Go to things. Meet people. Be in rooms where things happen. Tickets and contestant applications for Garam Masala Dating are at garammasaladating.com. Come find out what it feels like when 250 people are all rooting for something to happen.",
       },
     ],
     faqs: [
       {
         q: "What should desi singles do on Valentine\u2019s Day?",
-        a: "Treat it like any other good night out: make actual plans, go somewhere you\u2019ll enjoy, be present. Singles events on Valentine\u2019s Day have a genuinely different energy because everyone in the room made an active choice to show up. Garam Masala Dating runs Valentine\u2019s shows in NYC at City Winery NYC in Manhattan.",
+        a: "Treat it like any other good night out: make actual plans, go somewhere you\u2019ll enjoy, be present. Singles events on Valentine\u2019s Day have a genuinely different energy because everyone in the room made an active choice to show up. In 2027, February 14 is a Sunday.",
       },
       {
         q: "Why is Valentine\u2019s Day hard for South Asian singles?",
@@ -551,7 +551,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         q: "Are there Valentine\u2019s Day singles events for South Asians in NYC?",
-        a: "Yes. Garam Masala Dating runs Valentine\u2019s shows at City Winery NYC in Manhattan. The February shows have a different energy: the whole room is invested. Watch real blind dates happen on stage, then stay for the mixer. Tickets at garammasaladating.com.",
+        a: "No Valentine\u2019s show is listed for February 2027 yet. The nearest Garam Masala Dating date in NYC is January 29, 2027 at City Winery NYC in Manhattan. Watch real blind dates happen on stage, then stay for the mixer. Tickets at garammasaladating.com.",
       },
       {
         q: "Is it okay to be single on Valentine\u2019s Day?",
@@ -559,7 +559,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         q: "How do I meet South Asian singles around Valentine\u2019s Day?",
-        a: "Come to a Garam Masala Dating show or apply to be a contestant. The February shows are some of the most memorable of the year. You can also look for Valentine\u2019s Day singles events on Eventbrite, filtering for South Asian or desi events in your city.",
+        a: "Come to a Garam Masala Dating show or apply to be a contestant. The next listed NYC show is January 29, 2027. You can also look for Valentine\u2019s Day singles events on Eventbrite, filtering for South Asian or desi events in your city.",
       },
     ],
     relatedSlugs: [

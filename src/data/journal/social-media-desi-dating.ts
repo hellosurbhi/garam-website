@@ -7,7 +7,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "Instagram created a new pre-dating ritual for South Asian singles. Here's how the platform changed desi dating culture and what it means before you've even said hello.",
     datePublished: "2026-11-18",
-    dateModified: "2026-11-18",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Before Instagram, you only knew what someone told you about themselves. Now you've seen six months of their life before you say hello. Dating is different.",
@@ -82,7 +82,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Going Instagram official as a South Asian couple is a bigger deal than the mainstream framing suggests. In most communities, going Instagram official means the aunty network will see it within 24 hours. Word will travel to parents through back channels before you've had a chance to tell them directly. Family members will form opinions before you've made any decisions about the relationship. For desi singles, Instagram official is not a private announcement. It's a community event.",
+        text: "Going Instagram official as a South Asian couple is a bigger deal than the mainstream framing suggests. In most communities, going Instagram official means the aunty network can see it fast. Word may travel to parents through back channels before you've had a chance to tell them directly. Setting tags to manual approval and sharing early photos only with your Close Friends list buys you some control. Family members will form opinions before you've made any decisions about the relationship. For desi singles, Instagram official is not a private announcement. It's a community event.",
       },
       {
         type: "p",
@@ -108,7 +108,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         q: "Why is Instagram official a bigger deal for South Asian couples?",
-        a: "Because the South Asian community network on Instagram means your family and their extended network will see it before you've had a chance to tell anyone directly. For desi couples, going Instagram official is a community announcement, not just a personal one. Many South Asian singles delay this significantly for that reason.",
+        a: "Because the South Asian community network on Instagram means your family and their extended network may see it before you've had a chance to tell anyone directly. For desi couples, going Instagram official is a community announcement, not just a personal one. Many South Asian singles delay this significantly for that reason.",
       },
       {
         q: "How does Instagram affect South Asian dating culture specifically?",
@@ -132,7 +132,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "TikTok has a thriving desi dating content category. Some of it is genuinely useful. Some of it is performed trauma. Here's how to tell the difference.",
     datePublished: "2026-11-24",
-    dateModified: "2026-11-24",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "TikTok has a thriving desi dating content category. Some of it is genuinely useful. Some of it is performing trauma for views. Here's how to tell the difference.",
@@ -171,7 +171,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The family timeline pressure, the community gossip, the unmarried-at-28 anxiety: desi dating TikTok shows South Asian singles that they are not uniquely failing. Millions of people are navigating the same thing. That normalization is genuinely useful, especially for people who grew up in small towns or non-desi environments where there was no one around who understood what they were dealing with.",
+        text: "The family timeline pressure, the community gossip, the unmarried-at-28 anxiety: desi dating TikTok shows South Asian singles that they are not uniquely failing. Plenty of people are navigating the same thing. That normalization is genuinely useful, especially for people who grew up in small towns or non-desi environments where there was no one around who understood what they were dealing with.",
       },
       {
         type: "h2",
@@ -183,7 +183,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "TikTok's algorithm rewards engagement and the most engaging content is the most emotionally intense content. The dating story that ended in catastrophe gets more views than the one that ended in a reasonably good second date. The red flag list that gets increasingly extreme gets more shares than the nuanced take on cultural difference. The result is a feed that overrepresents the worst-case scenarios and underrepresents the boring ordinary experiences that make up most of dating.",
+        text: "Feeds built on engagement tend to favor content that provokes strong emotion. The dating story that ended in catastrophe gets more views than the one that ended in a reasonably good second date. The red flag list that gets increasingly extreme gets more shares than the nuanced take on cultural difference. The result is a feed that overrepresents the worst-case scenarios and underrepresents the boring ordinary experiences that make up most of dating.",
       },
       {
         type: "h3",
@@ -245,7 +245,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         q: "Why is there so much desi trauma content on TikTok?",
-        a: "TikTok's algorithm rewards emotional intensity and the most emotionally intense desi dating content is the most traumatic. Creators who frame South Asian dating as inherently damaging get more engagement than creators who show nuanced complexity. The algorithm shapes what gets made, not just what gets seen.",
+        a: "Engagement-driven feeds tend to favor strong emotion, so videos that frame South Asian dating as inherently damaging can travel further than nuanced ones. What gets rewarded shapes what gets made, not just what gets seen.",
       },
       {
         q: "What desi dating TikTok content is worth watching?",
@@ -269,14 +269,14 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "You have their LinkedIn, their Instagram and their college graduation photos. How deep is too deep for pre-date research as a South Asian single?",
     datePublished: "2026-11-30",
-    dateModified: "2026-11-30",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You have their name. You have their LinkedIn. You have their Instagram back to 2019. You have not technically met them yet. Is this normal? Yes. Is there a limit? Also yes.",
     body: [
       {
         type: "p",
-        text: "You matched on Hinge three days ago. You've exchanged maybe ten messages. You have their first name and their job. And you have, somehow, looked at their LinkedIn work history going back to their internship in 2017, found their Instagram, found their sister's Instagram and Googled whether any news articles come up when you search their name. You are not unusual. You are a person in 2026. But there is a line.",
+        text: "You matched on Hinge three days ago. You've exchanged maybe ten messages. You have their first name and their job. And you have, somehow, looked at their LinkedIn work history going back to their internship in 2017, found their Instagram, found their sister's Instagram and Googled whether any news articles come up when you search their name. You are not unusual. You are a person in 2027. But there is a line.",
       },
       {
         type: "h2",
@@ -312,7 +312,11 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Old tweets are almost never useful and almost always damaging. People's 2015 Twitter is not who they are in 2026. Finding something cringeworthy or politically unfortunate in old social media is not information about who they are now. It's archaeology. The only exception: something recent and genuinely alarming. A racist screed from last year is relevant. A bad take from their first year of college is not.",
+        text: "Old tweets are almost never useful and almost always damaging. People's 2015 Twitter is not who they are in 2027. Finding something cringeworthy or politically unfortunate in old social media is not information about who they are now. It's archaeology. The only exception: something recent and genuinely alarming. A racist screed from last year is relevant. A bad take from their first year of college is not.",
+      },
+      {
+        type: "p",
+        text: "Some checking is about safety and is always worth doing. Reverse image search their photos, never send money or gifts to someone you have not met in person, meet the first time in a public place and tell a friend where you will be.",
       },
       {
         type: "p",
@@ -366,7 +370,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is it normal to Google someone before a first date?",
-        a: "Completely normal and nearly universal. The useful range is: LinkedIn for professional verification and public Instagram for a broad cultural read. Going beyond that into old tweets, family members' profiles or multi-platform investigation is where you've crossed into territory that is more likely to distort your impression than inform it.",
+        a: "Completely normal and very common. The useful range is: LinkedIn for professional verification and public Instagram for a broad cultural read. Going beyond that into old tweets, family members' profiles or multi-platform investigation is where you've crossed into territory that is more likely to distort your impression than inform it.",
       },
       {
         q: "What should South Asian singles look for when researching a date online?",
@@ -392,12 +396,12 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     title:
       "Reddit Desi Dating Communities: What They Reveal About Where South Asian Dating Is",
     metaDescription:
-      "r/ABCDesis, r/desifemmes and r/datingindia are candid in ways real life isn't. Here's what the conversations reveal about South Asian dating in 2026.",
+      "r/ABCDesis and r/TwoXIndia are candid in ways real life isn't. Here's what Reddit conversations reveal about South Asian dating going into 2027.",
     datePublished: "2026-12-06",
-    dateModified: "2026-12-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "r/ABCDesis. r/desifemmes. r/datingindia. These communities are very online and very honest. And the conversations happening there tell you something real about South Asian dating in 2026.",
+      "r/ABCDesis. r/TwoXIndia. These communities are very online and very honest. And the conversations happening there tell you something real about South Asian dating going into 2027.",
     body: [
       {
         type: "p",
@@ -413,23 +417,15 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The largest South Asian diaspora community on Reddit. ABCDesis stands for American-Born Confused Desi, though the community has expanded beyond that original framing to include anyone navigating South Asian identity in Western contexts. Dating and relationships are among the top recurring topics. The thread quality ranges from deeply thoughtful to deeply messy.",
+        text: "A long running South Asian diaspora community on Reddit. ABCDesis stands for American-Born Confused Desi, though the community has expanded beyond that original framing to include anyone navigating South Asian identity in Western contexts. Dating and relationships come up constantly and there is a weekly relationship thread. The thread quality ranges from deeply thoughtful to deeply messy.",
       },
       {
         type: "h3",
-        text: "r/desifemmes and related spaces",
+        text: "r/TwoXIndia",
       },
       {
         type: "p",
-        text: "Spaces specifically for South Asian women and femmes navigating dating, relationships and identity. More specific than r/ABCDesis and often more candid because of the shared gender experience. The conversations here about colorism, family pressure and the specific dynamics of being a South Asian woman in Western dating culture are some of the most honest you'll find anywhere online.",
-      },
-      {
-        type: "h3",
-        text: "r/datingindia",
-      },
-      {
-        type: "p",
-        text: "More India-focused than diaspora-focused but relevant for anyone dating Indian nationals in the US or dating while closely connected to families back home. The dynamics described here are different from ABCDesis: arranged marriage is more present, the family involvement is more formal and the cultural negotiation is more explicit.",
+        text: "A forum for and about Indian women where only women can post and comment. It is India-focused rather than diaspora-focused, which makes it useful if you are dating Indian nationals or staying closely connected to family back home. Check each community's current rules before you post.",
       },
       {
         type: "h2",
@@ -437,7 +433,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The arranged marriage debates are endless and generative. How much family involvement is appropriate? Where does suggestion become coercion? How do you honor parental desire to help without giving up agency? These threads run thousands of comments. They don't resolve but they show you the full range of how South Asian singles are thinking about family involvement in 2026.",
+        text: "The arranged marriage debates are endless and generative. How much family involvement is appropriate? Where does suggestion become coercion? How do you honor parental desire to help without giving up agency? These threads can run long. They don't resolve but they show you the full range of how South Asian singles are thinking about family involvement.",
       },
       {
         type: "p",
@@ -473,7 +469,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Reddit desi communities are where the colorism conversations that are too uncomfortable for real-life gatherings actually happen. People discussing skin tone preferences in potential partners, families asking about complexion and what it feels like to be systematically ranked on a feature you didn't choose. These conversations are painful and necessary and they are happening with more candor on Reddit than almost anywhere else.",
+        text: "Reddit desi communities are where the colorism conversations that are too uncomfortable for real-life gatherings actually happen. People discussing skin tone preferences in potential partners, families asking about complexion and what it feels like to be systematically ranked on a feature you didn't choose. These conversations are painful and necessary and they are happening with a candor that is hard to find offline.",
       },
       {
         type: "h2",
@@ -507,7 +503,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     faqs: [
       {
         q: "What are the best Reddit communities for South Asian singles?",
-        a: "r/ABCDesis for broad South Asian diaspora dating conversations, r/desifemmes for South Asian women's specific experiences and r/datingindia for closer connections to Indian family dynamics. Each has a different user base and different dominant concerns.",
+        a: "r/ABCDesis for broad South Asian diaspora dating conversations, including its weekly relationship thread, and r/TwoXIndia if you are a woman looking for an India-focused space. Each has different rules, a different user base and different dominant concerns.",
       },
       {
         q: "Is advice on desi Reddit accurate?",
@@ -534,14 +530,14 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "You watch their YouTube channel every week. You know their relationship better than most of your friends' relationships. This is actually a problem worth naming.",
     datePublished: "2026-12-12",
-    dateModified: "2026-12-12",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You watch them every week. You know their relationship better than you know most of your friends' relationships. This is actually a bit of a problem.",
     body: [
       {
         type: "p",
-        text: "There is a large and thriving category of South Asian couple YouTube channels. Desi couples documenting their relationship in vlogs, Q&As and day-in-the-life videos. Millions of subscribers. Millions of hours of watch time. And a specific risk that comes from watching someone else's relationship that closely for that long.",
+        text: "There is a large and thriving category of South Asian couple YouTube channels. Desi couples documenting their relationship in vlogs, Q&As and day-in-the-life videos. Big audiences. Long watch times. And a specific risk that comes from watching someone else's relationship that closely for that long.",
       },
       {
         type: "h2",
@@ -549,7 +545,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Desi couple YouTube took off for real around 2018 and has been growing since. The format: a South Asian couple, usually diaspora-based, documents their relationship across vlogs. Sometimes it's a love marriage. Sometimes it's an arranged marriage that evolved into a love story. Sometimes it's an intercultural relationship navigating South Asian family expectations. All of these formats have massive audiences.",
+        text: "Desi couple YouTube is now a genre of its own. The format: a South Asian couple, usually diaspora-based, documents their relationship across vlogs. Sometimes it's a love marriage. Sometimes it's an arranged marriage that evolved into a love story. Sometimes it's an intercultural relationship navigating South Asian family expectations. All of these formats have massive audiences.",
       },
       {
         type: "p",
@@ -565,7 +561,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "South Asian couples are almost entirely absent from mainstream Western romantic media. You don't see Bollywood-diaspora love stories on Netflix at the frequency you see everything else. Desi couple YouTube fills a real gap: it shows what a South Asian relationship actually looks like in 2026, in a Western context, with family dynamics that South Asian viewers immediately recognize. That representation is valuable and the hunger for it is real.",
+        text: "South Asian couples are still rare in mainstream Western romantic media. Desi couple YouTube fills a real gap: it shows what a South Asian relationship actually looks like in 2027, in a Western context, with family dynamics that South Asian viewers immediately recognize. That representation is valuable and the hunger for it is real.",
       },
       {
         type: "h3",
@@ -631,7 +627,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     faqs: [
       {
         q: "Why is desi couple YouTube so popular?",
-        a: "It fills a real representation gap: South Asian couples are nearly absent from mainstream Western media. Desi couple YouTube shows what a South Asian relationship looks like in a diaspora context, models that love marriages work and gives South Asian singles something to watch that reflects their world. The demand is real even if the content is curated.",
+        a: "It fills a real representation gap: South Asian couples are still rare in mainstream Western media. Desi couple YouTube shows what a South Asian relationship looks like in a diaspora context, models that love marriages work and gives South Asian singles something to watch that reflects their world. The demand is real even if the content is curated.",
       },
       {
         q: "Is watching desi couple YouTube bad for South Asian singles?",
@@ -779,16 +775,16 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "Going Instagram official as a South Asian couple is not just a photo post. It's a community event. Here's how to sequence it so no one finds out before they should.",
     datePublished: "2026-12-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Going Instagram official with a desi partner is not just a digital announcement. It's a community event. Plan accordingly.",
     keyTakeaway:
-      "For South Asian couples, going Instagram official means the aunty network will see it before you've had a chance to tell your parents directly. If you're moving toward Instagram official, tell your close family first. The digital announcement should never be the way parents find out.",
+      "For South Asian couples, going Instagram official means the aunty network can see it before you've had a chance to tell your parents directly. If you're moving toward Instagram official, tell your close family first. The digital announcement should never be the way parents find out.",
     body: [
       {
         type: "p",
-        text: "In mainstream dating culture, going Instagram official is a personal milestone. You post a photo with a caption, your friends heart it and you've made a public declaration that you're in a relationship. For South Asian couples, it's all of that plus a community broadcast that will reach your parents' social network before the notification sound has finished on your phone.",
+        text: "In mainstream dating culture, going Instagram official is a personal milestone. You post a photo with a caption, your friends heart it and you've made a public declaration that you're in a relationship. For South Asian couples, it's all of that plus a community broadcast that can reach your parents' social network very quickly.",
       },
       {
         type: "h2",
@@ -800,7 +796,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The screenshot reflex is real. Screenshots of relationship announcements move through WhatsApp family and community groups at a speed that will consistently surprise you. People who don't follow you on Instagram will have seen your post within 24 hours because someone in the community forwarded it. This is not paranoia. It's how the community network actually operates.",
+        text: "The screenshot reflex is real. Screenshots of relationship announcements move through WhatsApp family and community groups faster than you might expect. People who don't follow you on Instagram may see your post because someone forwarded it. Sharing with your Close Friends list first and approving tags by hand gives you more control. This is not paranoia. It's how the community network actually operates.",
       },
       {
         type: "h2",

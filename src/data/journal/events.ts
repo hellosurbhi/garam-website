@@ -118,7 +118,7 @@ export const eventsPosts: JournalPost[] = [
     metaDescription:
       "Going to Indian or desi speed dating? Here's exactly what happens, what to wear, what to say, and how to make it work for you.",
     datePublished: "2026-05-24",
-    dateModified: "2026-07-10",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Desi speed dating is not the awkward, fluorescent-lit disaster you're imagining. Here's what actually happens and how to not waste a perfectly good Saturday.",
@@ -141,7 +141,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         q: "How is Garam Masala Dating different from speed dating?",
-        a: "Speed dating is private, structured, and requires you to individually approach everyone. Garam Masala Dating is the hottest live comedy show where two singles go on a blind date in front of 250 people. The audience is part of the experience, the hosts run the date, and the mixer afterward has an energy that a standard speed dating event doesn't generate. Tickets at garammasaladating.com.",
+        a: "Speed dating is private, structured and requires you to individually approach everyone. Garam Masala Dating is a live comedy show where two singles go on a blind date in front of 250 people. The audience is part of the experience, the hosts run the date and the mixer afterward has an energy that a standard speed dating event doesn't generate. Tickets at garammasaladating.com.",
       },
     ],
     relatedSlugs: [
@@ -196,7 +196,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The crowd skews 25 to 40 at most desi speed dating events. Organizers usually segment by age range to keep the pool relevant. If an event doesn't specify, ask before you buy tickets. There's nothing worse than showing up at a 30-40 bracket and realizing you're five years outside it either way.",
+        text: "Speed dating events are often sold by age bracket, such as 20s and 30s or 30s and 40s, to keep the pool relevant. If an event doesn't specify, ask before you buy tickets. There's nothing worse than showing up at a 30 to 40 bracket and realizing you're five years outside it either way.",
       },
       {
         type: "p",
@@ -338,18 +338,18 @@ export const eventsPosts: JournalPost[] = [
     metaDescription:
       "Looking for Indian or desi singles in NYC? Here's where South Asians actually meet in person, from cultural events to live dating shows.",
     datePublished: "2026-05-26",
-    dateModified: "2026-07-14",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "NYC has the largest South Asian population outside of South Asia and no shortage of places to meet desi singles if you know where to look.",
+      "NYC has one of the biggest South Asian communities in the US and no shortage of places to meet desi singles if you know where to look.",
     faqs: [
       {
         q: "Where can I meet Indian singles in NYC?",
-        a: "The best places to meet Indian singles in NYC are South Asian cultural events, desi professional networks, community-specific singles mixers, Bollywood nights, and live shows designed for South Asian singles. Garam Masala Dating is the #1 desi comedy dating show at City Winery NYC in Manhattan, with a singles mixer included. Tickets at garammasaladating.com.",
+        a: "The best places to meet Indian singles in NYC are South Asian cultural events, desi professional networks, community-specific singles mixers, Bollywood nights and live desi shows. Garam Masala Dating is the #1 desi comedy dating show at City Winery NYC in Manhattan, with a singles mixer included. Tickets at garammasaladating.com.",
       },
       {
         q: "Are there desi singles events in NYC?",
-        a: "Yes. NYC has a robust South Asian singles event scene including Garam Masala Dating (#1 desi comedy dating show), desi speed dating events, South Asian professional networking mixers, and cultural organization social events. The scene has grown significantly since 2024.",
+        a: "Yes. NYC has a robust South Asian singles event scene including Garam Masala Dating (#1 desi comedy dating show), desi speed dating events, South Asian professional networking mixers, and cultural organization social events. Dates change often, so check each organizer's calendar before you go.",
       },
       {
         q: "What neighborhoods in NYC have the most Indian singles?",
@@ -357,7 +357,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         q: "Is Garam Masala Dating only for South Asians?",
-        a: "Garam Masala Dating features South Asian singles on stage and is designed for the South Asian community, but the audience is open to everyone. Many non-South Asian partners of desi people attend, as do friends and supporters. The show is South Asian-centered, not South Asian-exclusive.",
+        a: "No. The show is rooted in desi culture, but contestants and audience members come from all backgrounds. Many people who aren't desi attend, including partners and friends of desi people.",
       },
     ],
     relatedSlugs: [
@@ -368,7 +368,7 @@ export const eventsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "NYC has the largest South Asian population outside of South Asia. Somewhere in this city is a desi single who would be perfect for you, and they are almost certainly not on the dating app where you've been looking. They're at an event. They're in a room. They're somewhere in the city that isn't your phone screen.",
+        text: "The Asian American Federation counted about 257,000 Indians in New York City using 2023 Census survey data, before you even add Bangladeshi, Pakistani, Nepali and Sri Lankan New Yorkers. Somewhere in this city is a desi single who would be perfect for you, and they are almost certainly not on the dating app where you've been looking. They're at an event. They're in a room. They're somewhere in the city that isn't your phone screen.",
       },
       {
         type: "p",
@@ -388,7 +388,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The events worth prioritizing are ones with a younger demographic and a social component built in. Bollywood nights at clubs and bars in Manhattan and Queens. South Asian alumni events at NYU, Columbia, and Fordham. Young Professional chapters of South Asian organizations like SABA, SAPIA, and various cultural associations. These venues skew single in a way that a family Diwali dinner doesn't.",
+        text: "The events worth prioritizing are ones with a younger demographic and a social component built in. Bollywood nights at clubs and bars in Manhattan and Queens. South Asian student and alumni groups. Professional organizations such as NetIP (the Network of Indian Professionals) and various cultural associations. These venues skew single in a way that a family Diwali dinner doesn't.",
       },
       {
         type: "h2",
@@ -416,7 +416,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The South Asian Bar Association runs mixers. Technology, finance, and consulting networks have active South Asian chapters. Business school clubs at Columbia and NYU have large South Asian memberships. The professional framing removes the pressure of an explicitly romantic context while still putting you in contact with ambitious, educated South Asian professionals who are, statistically, likely to be single.",
+        text: "The South Asian Bar Association of New York holds networking events and panels for lawyers. Technology and finance have their own South Asian meetups, and business schools often have South Asian student clubs. The professional framing removes the pressure of an explicitly romantic context while still putting you in contact with ambitious, educated South Asian professionals who are, statistically, likely to be single.",
       },
       {
         type: "p",
@@ -424,15 +424,15 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "Live shows built specifically for South Asian singles",
+        text: "Live shows built around desi dating",
       },
       {
         type: "p",
-        text: "This is the category I know best because I built one. Garam Masala Dating is at City Winery NYC in Manhattan. It is not a professional network event, not a cultural organization mixer, not a garba night with eligible people in it. It is the #1 desi comedy dating show designed explicitly for South Asian singles, with a singles mixer built into every event.",
+        text: "This is the category I know best because I built one. Garam Masala Dating is at City Winery NYC in Manhattan. It is not a professional network event, not a cultural organization mixer, not a garba night with eligible people in it. It is the #1 desi comedy dating show, built around desi dating culture and open to everyone, with a singles mixer built into every event.",
       },
       {
         type: "p",
-        text: "Two South Asian singles go on a blind date on stage in front of 250 people. Surbhi and Wyatt host. The date unfolds in real time. The audience watches everything. Then the mixer starts, and the room is already warm. I've seen people meet at our show who met on stage. I've seen people meet at our show who were both in the audience. The format works because it removes the worst part of in-person singles events, the cold start, and replaces it with a shared experience that gives everyone something to talk about.",
+        text: "Two real singles go on a blind date on stage in front of 250 people. Surbhi and Wyatt host. The date unfolds in real time. The audience watches everything. Then the mixer starts, and the room is already warm. I've seen people meet at our show who met on stage. I've seen people meet at our show who were both in the audience. The format works because it removes the worst part of in-person singles events, the cold start, and replaces it with a shared experience that gives everyone something to talk about.",
       },
       {
         type: "p",

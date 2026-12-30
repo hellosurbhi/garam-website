@@ -457,24 +457,24 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Your first photo is doing more work than any bio you write. Here’s what actually works for South Asian singles on dating apps and what to stop doing immediately.",
     datePublished: "2026-12-05",
-    dateModified: "2026-12-05",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Your first photo is doing more work than any bio you write. Here’s what actually works for South Asian singles on the apps.",
     keyTakeaway:
-      "South Asian singles see higher match rates with photos that show personality in context: at an event, in a meaningful location, doing something specific. Avoid group photos as first photo, overly formal wedding-adjacent looks and heavily filtered shots. Natural light and genuine expression beat production quality every time.",
+      "For South Asian singles, photos that show personality in context (at an event, in a meaningful location, doing something specific) give people more to respond to. Avoid group photos as your first photo, overly formal wedding-adjacent looks and heavily filtered shots. Natural light and genuine expression beat production quality.",
     body: [
       {
         type: "p",
-        text: "Someone looks at your first photo for about two seconds before deciding whether to keep going. Two seconds. Everything you wrote in your prompts is irrelevant if the first photo doesn’t clear the bar. For South Asian singles there are specific, recurring photo mistakes that tank first impressions before anyone reads a word.",
+        text: "People decide very quickly, from your first photo, whether to keep going. Everything you wrote in your prompts hardly matters if that photo doesn’t clear the bar. For South Asian singles there are specific, recurring photo mistakes that tank first impressions before anyone reads a word.",
       },
       {
         type: "h2",
-        text: "What people actually evaluate in two seconds",
+        text: "What people actually evaluate at a glance",
       },
       {
         type: "p",
-        text: "In two seconds, someone is not reading your bio. They’re clocking: how you look, what the context of the photo is, whether you look like you’re having fun and whether they can picture themselves in a conversation with you. That last one is the underrated one. Photos where you look approachable and in the middle of real life outperform professional shots where you look polished but static.",
+        text: "At a glance, someone is not reading your bio. They’re clocking: how you look, what the context of the photo is, whether you look like you’re having fun and whether they can picture themselves in a conversation with you. That last one is the underrated one. Photos where you look approachable and in the middle of real life tend to work better than professional shots where you look polished but static.",
       },
       {
         type: "p",
@@ -518,7 +518,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Photos where you are clearly doing something you enjoy generate more messages than any other type. Cricket in the park. Cooking something complicated. At a comedy show. At a festival. The specific activity is less important than the fact that you’re visibly engaged in something. Engaged people look attractive. Posed people look like they’re waiting.",
+        text: "Photos where you are clearly doing something you enjoy give people the easiest reason to message you. Cricket in the park. Cooking something complicated. At a comedy show. At a festival. The specific activity is less important than the fact that you’re visibly engaged in something. Engaged people look attractive. Posed people look like they’re waiting.",
       },
       {
         type: "h3",
@@ -562,7 +562,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The best photos come from asking a friend with a good phone to take candids at the next event you both attend. Tell them you need five minutes and a handful of shots. Don’t pose. Move around, look away from the camera, laugh at something. Those candid shots will always outperform the ones where you’re looking directly at the lens.",
+        text: "The best photos come from asking a friend with a good phone to take candids at the next event you both attend. Tell them you need five minutes and a handful of shots. Don’t pose. Move around, look away from the camera, laugh at something. Those candid shots usually look better than the ones where you’re looking directly at the lens.",
       },
       {
         type: "h3",
@@ -570,7 +570,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Go outside an hour before sunset. The light at that time of day is diffused, warm and flattering on every skin tone. Stand with the light in front of you rather than behind you. Take thirty photos. You will have at least three that are genuinely good. This costs nothing and consistently outperforms photos taken at any indoor event.",
+        text: "Go outside an hour before sunset. The light at that time of day is diffused, warm and flattering on every skin tone. Stand with the light in front of you rather than behind you. Take thirty photos. You will have at least three that are genuinely good. This costs nothing and often beats anything taken at an indoor event.",
       },
       {
         type: "h2",
@@ -578,7 +578,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Selfies are not automatically bad but they have a ceiling. A well-composed selfie in good light beats a blurry candid. But the best performing photos are candids taken by someone else in a real moment. Selfies communicate that you don’t have people around to take your photo, which is not the message you want on a dating app. Use them sparingly and never as your first photo.",
+        text: "Selfies are not automatically bad but they have a ceiling. A well-composed selfie in good light beats a blurry candid. But the best photos are usually candids taken by someone else in a real moment. Selfies communicate that you don’t have people around to take your photo, which is not the message you want on a dating app. Use them sparingly and never as your first photo.",
       },
     ],
     faqs: [
@@ -592,11 +592,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "How many photos should I have on my Hinge or Bumble profile?",
-        a: "Use all available slots: six on Hinge. Profiles with more photos get more engagement. Each photo should communicate something different about you. Mix solo shots, social context and activity photos. Avoid using two photos from the same event.",
+        a: "Fill all six slots on Hinge if you can. Hinge requires 4 to 6 photos along with three prompts and you need at least one solo photo. Each photo should show something different about you: mix solo shots, social context and activity photos and avoid two from the same event.",
       },
       {
         q: "Do photo filters hurt South Asian singles on dating apps?",
-        a: "Yes. Filters that significantly alter your appearance create an expectation gap that becomes obvious in person and reads as dishonest. The beauty standard filters popular in South Asian social media culture are particularly risky on dating apps. Natural skin and real light consistently outperform filtered shots for match quality.",
+        a: "Yes. Filters that significantly alter your appearance create an expectation gap that becomes obvious in person and reads as dishonest. The beauty standard filters popular in South Asian social media culture are particularly risky on dating apps. Natural skin and real light set honest expectations.",
       },
     ],
     relatedSlugs: [
@@ -612,16 +612,16 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Hi! doesn’t work and neither does a compliment. Here’s how to write a first message on dating apps that actually gets a response from South Asian singles.",
     datePublished: "2026-12-11",
-    dateModified: "2026-12-11",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Hi! Hey! I love hiking too! You’re terrible at this. But most people are. Here’s how to actually write a first message that gets a response.",
     keyTakeaway:
-      "The most effective first messages on dating apps for South Asian singles reference something specific from their profile plus a genuine question or observation. Never open with a compliment about looks. Reference their prompts, their travel photos or their interests. Keep it under 50 words.",
+      "A strong first message on dating apps, for South Asian singles or anyone else, references something specific from their profile plus a genuine question or observation. Never open with a compliment about looks. Reference their prompts, their travel photos or their interests. Keep it under 50 words.",
     body: [
       {
         type: "p",
-        text: "The most common first message South Asian singles send on dating apps is “Hey!” or “Hi, how’s your week?” These messages have a response rate close to zero. Not because you’re unlikable but because you gave the other person nothing to work with. A great match can die on the first message if the first message is generic.",
+        text: "The most common first message South Asian singles send on dating apps is “Hey!” or “Hi, how’s your week?” These messages rarely get much back. Not because you’re unlikable but because you gave the other person nothing to work with. A great match can die on the first message if the first message is generic.",
       },
       {
         type: "h2",
@@ -641,7 +641,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The messages that consistently get responses have two things: a specific reference to something in their profile and a genuine question or observation that invites a reply. Not a yes-or-no question. Not a question they’ve been asked a hundred times. Something that shows you actually read them and has enough texture that they want to answer.",
+        text: "The messages that tend to get replies have two things: a specific reference to something in their profile and a genuine question or observation that invites a reply. Not a yes-or-no question. Not a question they’ve been asked a hundred times. Something that shows you actually read them and has enough texture that they want to answer.",
       },
       {
         type: "p",
@@ -681,7 +681,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Speed matters more than most people think. Matches who receive a message within the first 24 hours of connecting have significantly higher response rates than those who get a message three days later. The conversation is fresh and their interest is at its peak when the match is new. Don’t save your best openers for matches you’re nervous about. Send them now.",
+        text: "Don’t sit on a match. Interest is usually freshest right after you connect, so send your message while they still remember liking your profile. Don’t save your best openers for matches you’re nervous about. Send them now.",
       },
       {
         type: "p",

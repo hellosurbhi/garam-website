@@ -8,14 +8,14 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     metaDescription:
       "LA has one of the largest South Asian populations in the US. The dating scene doesn't always reflect that. Here's where to actually find your people, what the LA desi dating dynamic looks like and how it compares to NYC.",
     datePublished: "2026-08-13",
-    dateModified: "2026-11-13",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "LA has one of the largest South Asian populations in the US. The dating scene doesn't always reflect that. Here's where to actually find your people.",
     faqs: [
       {
         q: "Where do South Asian singles actually meet in Los Angeles?",
-        a: "The Artesia and Cerritos corridor is the traditional community hub, known as Little India of the West. Culver City and West LA have concentrations of South Asian entertainment industry professionals. Torrance and the South Bay have significant South Asian tech and healthcare communities. For events: Holi and Diwali celebrations in the LA area draw thousands, Navratri garba nights in the San Gabriel Valley and South Bay are major annual events, and South Asian singles events happen on Eventbrite throughout the year. Garam Masala Dating does periodic shows in <a href='/cities/los-angeles'>Los Angeles</a> that draw the desi singles community.",
+        a: "The Artesia and Cerritos corridor is the traditional community hub, centred on the Little India stretch of Pioneer Boulevard. Culver City and West LA have concentrations of South Asian entertainment industry professionals. Torrance and the South Bay have South Asian tech and healthcare communities. For events, look for Holi and Diwali celebrations, Navratri garba nights in the San Gabriel Valley and South Bay and South Asian singles events on Eventbrite. Garam Masala Dating does periodic shows in <a href='/cities/los-angeles'>Los Angeles</a> that draw the desi singles community.",
       },
       {
         q: "How is South Asian dating in LA different from NYC?",
@@ -23,7 +23,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         q: "What South Asian events are worth attending in LA for singles?",
-        a: "Navratri garba events in the San Gabriel Valley, particularly in cities like Artesia, Diamond Bar and Hacienda Heights, are some of the largest outside of Gujarat itself. Holi events in LA draw a younger, more mixed crowd and are good for broader South Asian social mixing. Diwali events at cultural centers and temple communities bring out the established family network. South Asian film screenings at venues like the Egyptian Theatre occasionally draw community crowds. And periodic South Asian singles mixers and live events announced on Eventbrite and through South Asian community Instagram accounts.",
+        a: "Navratri garba events in and around cities like Artesia, Diamond Bar and Hacienda Heights are a big part of the fall calendar. Holi events in LA draw a younger, more mixed crowd and are good for broader South Asian social mixing. Diwali events at cultural centers and temple communities bring out the established family network. The Indian Film Festival of Los Angeles, held each spring, is a good place to meet people who care about South Asian film. South Asian singles mixers and live events are also announced on Eventbrite and through community Instagram accounts. In 2027, Holi falls on March 22 and Navratri begins around September 30.",
       },
       {
         q: "Is the South Asian community in LA more traditional or more liberal than other cities?",
@@ -42,7 +42,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Los Angeles has over 500,000 South Asian residents. It has the largest Indian community in California by some measures. It has Little India right there in Artesia, a strip of sari shops and biryani restaurants that would feel at home in Hyderabad. And yet South Asian singles in LA regularly describe the dating scene as scattered, hard to navigate and oddly invisible given the sheer number of people who should be in it.",
+        text: "Los Angeles has a large South Asian population and it has Little India right there in Artesia, a strip of sari shops and biryani restaurants that would feel at home in Hyderabad. And yet South Asian singles in LA often describe the dating scene as scattered, hard to navigate and oddly invisible given the number of people who should be in it.",
       },
       {
         type: "p",
@@ -54,7 +54,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Artesia and Cerritos form the traditional South Asian hub of Southern California. Pioneer Boulevard in Artesia, the main commercial strip, is lined with Indian grocery stores, sari shops, gold jewelers, restaurants and sweet shops. The Gujarati and Punjabi communities are particularly dense here. This is the community where the aunty network is real, where the temple events function as matchmaking spaces and where family connections from the old country survive multiple generations.",
+        text: "Artesia and Cerritos form the traditional South Asian hub of Southern California. Pioneer Boulevard in Artesia, the main commercial strip, is lined with Indian grocery stores, sari shops, gold jewelers, restaurants and sweet shops. Gujarati and Punjabi families are a visible part of it. This is the community where the aunty network is real, where the temple events function as matchmaking spaces and where family connections from the old country survive multiple generations.",
       },
       {
         type: "p",
@@ -86,7 +86,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "LA has one of the most active Navratri garba circuits outside of Gujarat. Events in Artesia, Diamond Bar, Hacienda Heights and the San Gabriel Valley draw thousands of participants during the nine nights of Navratri. For Gujarati and Jain singles in LA, this is the peak social season. The scale of LA garba events means the matchmaking adjacency is enormous: thousands of dressed-up singles in the same space, dancing in circles, family-approved social interaction.",
+        text: "LA has a busy Navratri garba circuit. Events in and around Artesia, Diamond Bar, Hacienda Heights and the San Gabriel Valley fill up during the nine nights of Navratri. For many Gujarati and Jain singles in LA this is the biggest social season of the year. The matchmaking adjacency is real: dressed-up singles in the same space, dancing in circles, family-approved social interaction.",
       },
       {
         type: "p",
@@ -114,7 +114,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The entertainment industry presence in LA creates something that doesn't exist in the same form in other desi markets: a community of South Asian creative professionals who are navigating both the specific pressures of the entertainment world and the specific pressures of South Asian family dating expectations simultaneously. Writers, actors and producers who are visibly building careers in a field their parents didn't plan for while also fielding questions about when they're getting married. This demographic is large in LA and it has its own specific dating dynamics that are worth acknowledging.",
+        text: "The entertainment industry presence in LA creates something that doesn't exist in the same form in other desi markets: a community of South Asian creative professionals who are navigating both the specific pressures of the entertainment world and the specific pressures of South Asian family dating expectations simultaneously. Writers, actors and producers who are visibly building careers in a field their parents didn't plan for while also fielding questions about when they're getting married. This group has its own dating dynamics that are worth acknowledging.",
       },
       {
         type: "p",
@@ -245,16 +245,16 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     title: "Desi Dating in San Francisco: Tech Bro Culture and Beyond",
     seoTitle: "Desi Dating in San Francisco: The Full Guide",
     metaDescription:
-      "The Bay Area has the densest concentration of South Asian tech professionals in the world. That creates a very specific dating ecosystem. Here's what it actually looks like, why it can make dating harder and what exists beyond the tech bubble.",
+      "Nearly a quarter of Silicon Valley tech talent was born in India. Here is what that does to Bay Area desi dating, why it can make things harder and what exists beyond the tech bubble.",
     datePublished: "2026-08-27",
-    dateModified: "2026-11-27",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The Bay Area has the densest concentration of South Asian tech professionals in the world. That creates a very specific dating ecosystem.",
     faqs: [
       {
         q: "Why is the Bay Area South Asian dating scene so competitive?",
-        a: "A combination of factors: the concentration of highly credentialed South Asian professionals creates a social comparison culture that affects dating directly. Everyone is evaluating potential partners against a reference pool of people who went to IIT or Stanford, work at Google or a Series B startup, and are on a similar socioeconomic trajectory. This creates both option paralysis and a credential-first evaluation culture that can crowd out actual chemistry as a dating criterion. The Bay Area bubble is real and it makes dating harder in specific ways.",
+        a: "A combination of factors: the concentration of highly credentialed South Asian professionals creates a social comparison culture that affects dating directly. Everyone is evaluating potential partners against a reference pool of people who went to IIT or Stanford, work at Google or a Series B startup and are on a similar socioeconomic trajectory. This creates both option paralysis and a credential-first evaluation culture that can crowd out actual chemistry as a dating criterion. The Bay Area bubble is real and it makes dating harder in specific ways.",
       },
       {
         q: "What is the difference between the SF proper and South Bay desi dating scenes?",
@@ -262,7 +262,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         q: "What South Asian dating events exist in the Bay Area?",
-        a: "Navratri garba events in the South Bay are among the largest outside Gujarat. Temple communities across the South Bay host regular events. Desi singles mixers happen periodically and are announced on Eventbrite and South Asian community Instagram accounts. Garam Masala Dating periodically brings its show to the Bay Area, announced at /cities/san-francisco. The Bay Area Indian community also has active social networks through alumni groups, professional associations like TiE and cultural organizations that function as de facto social infrastructure.",
+        a: "Navratri garba events in the South Bay are a major fixture each fall. Temple communities across the South Bay host regular events. Desi singles mixers happen periodically and are announced on Eventbrite and South Asian community Instagram accounts. Garam Masala Dating periodically brings its show to the Bay Area, announced at /cities/san-francisco. The Bay Area Indian community also has active social networks through alumni groups, professional associations like TiE and cultural organizations that function as de facto social infrastructure.",
       },
       {
         q: "Do South Asian singles in the Bay Area prefer apps or in-person events?",
@@ -281,7 +281,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "South Asians are the largest minority group in Silicon Valley by some measures, and a significant chunk of Bay Area tech leadership at every level. The density of South Asian tech professionals in the Bay Area is unlike anything else in the world outside of Bangalore and Hyderabad. This creates a dating ecosystem that is simultaneously rich with potential matches and deeply complicated by its own specific pressures.",
+        text: "Asians are the largest group in Silicon Valley and the 2025 Silicon Valley Index found that 23% of the region's tech talent was born in India. That density creates a dating ecosystem that is rich with potential matches and also complicated by its own specific pressures.",
       },
       {
         type: "p",
@@ -293,7 +293,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The South Asian population in the Bay Area is estimated at over 600,000, concentrated in a corridor that runs from Fremont through Newark, Union City, Milpitas, San Jose, Santa Clara, Sunnyvale, Cupertino and Mountain View. These cities have South Asian populations ranging from 15 to 40 percent of the total. The community infrastructure that results is significant: dozens of Hindu temples, Sikh gurdwaras, Indian grocery chains, Indian restaurants on every block.",
+        text: "South Asian communities are concentrated in a corridor that runs from Fremont through Newark, Union City, Milpitas, San Jose, Santa Clara, Sunnyvale, Cupertino and Mountain View. The community infrastructure that results is significant: Hindu temples, Sikh gurdwaras, Indian grocery stores and Indian restaurants are a normal part of the landscape.",
       },
       {
         type: "p",
@@ -333,7 +333,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The H-1B visa concentration in Bay Area tech creates a specific dating consideration that no other city has at this scale. H-1B visa holders are tied to their sponsoring employer, which affects how they navigate relationships: changing jobs has visa implications, leaving the US has relationship implications, the timeline pressure around finding a partner is compressed by visa status in ways that American citizens do not face.",
+        text: "The H-1B visa concentration in Bay Area tech creates a specific dating consideration that few other places feel as strongly. H-1B visa holders are tied to their sponsoring employer, which affects how they navigate relationships: changing jobs has visa implications, leaving the US has relationship implications, the timeline pressure around finding a partner is compressed by visa status in ways that American citizens do not face.",
       },
       {
         type: "p",
@@ -357,7 +357,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating brings its show to the <a href='/cities/san-francisco'>San Francisco Bay Area</a> for special events. The home base is Manhattan, with shows in <a href='/cities/jersey-city'>Jersey City</a> too. Bay Area South Asian singles regularly travel to the NYC shows. Follow our channels for Bay Area date announcements. The live format gives you real information about chemistry that no profile can.",
+        text: "Garam Masala Dating brings its show to the <a href='/cities/san-francisco'>San Francisco Bay Area</a> for special events and the home base is Manhattan. Check the city page for Bay Area dates in 2027. The live format gives you real information about chemistry that no profile can.",
       },
     ],
   },
@@ -486,7 +486,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     metaDescription:
       "Philly has a real South Asian community and a dating scene that is genuinely underserved. Here's what's out there, how it compares to NYC and what makes Philly desi dating its own distinct thing.",
     datePublished: "2026-09-10",
-    dateModified: "2026-12-10",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Philly has a real South Asian community and a dating scene that is genuinely underserved. Here's what's out there.",
@@ -497,15 +497,15 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         q: "How does the Philly South Asian dating scene compare to NYC?",
-        a: "Smaller, more tight-knit and with easier geography. The community is small enough that in-community dating means navigating a smaller pool with less anonymity than NYC but more community connection. The proximity to NYC (about 90 minutes by train) means Philly desi singles regularly attend NYC events including Garam Masala Dating. The Philly community tends to be more established and family-oriented than the transient young professional population in NYC, which means more traditional expectations in some community pockets.",
+        a: "Smaller, more tight-knit and with easier geography. The community is small enough that in-community dating means navigating a smaller pool with less anonymity than NYC but more community connection. The proximity to NYC (about 90 minutes by train) means Philly desi singles can also get to NYC events. The Philly community tends to be more established and family-oriented than the transient young professional population in NYC, which means more traditional expectations in some community pockets.",
       },
       {
         q: "What South Asian dating events exist in Philadelphia?",
-        a: "South Asian singles events happen periodically and are announced on Eventbrite. Temple communities host cultural events throughout the year. Holi and Diwali celebrations are significant. The University of Pennsylvania and Drexel have active South Asian student organizations that create social events that sometimes include young alumni. Garam Masala Dating periodically runs events in Philadelphia and is accessible via the /cities/philadelphia page.",
+        a: "South Asian singles events happen periodically and are announced on Eventbrite. Temple communities host cultural events throughout the year. Holi and Diwali celebrations are significant. The University of Pennsylvania and Drexel have active South Asian student organizations that create social events that sometimes include young alumni. Garam Masala Dating returns to Next In Line Comedy in Philadelphia on January 17, 2027. See <a href='/cities/philadelphia'>the Philadelphia page</a> for details.",
       },
       {
         q: "What industries drive the South Asian community in Philadelphia?",
-        a: "Healthcare and pharmaceuticals are the biggest drivers: Philly is home to major hospital systems, Penn Medicine, Jefferson Health, Temple Health, and major pharmaceutical companies in the surrounding suburbs, which employ a large number of South Asian professionals. Higher education is significant, with Penn, Drexel, Temple and multiple other universities creating a large academic South Asian presence. Finance and tech have smaller but growing South Asian professional communities.",
+        a: "Healthcare and pharmaceuticals are the biggest drivers: Philly is home to major hospital systems, Penn Medicine, Jefferson Health, Temple Health and major pharmaceutical companies in the surrounding suburbs, which employ a large number of South Asian professionals. Higher education is significant, with Penn, Drexel, Temple and multiple other universities creating a large academic South Asian presence. Finance and tech have smaller but growing South Asian professional communities.",
       },
     ],
     relatedSlugs: [
@@ -568,11 +568,11 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Ninety minutes on the Amtrak or two hours on the road: Philadelphia's proximity to New York City is a genuine dating scene resource that Philly South Asian singles use regularly. NYC events, whether Garam Masala Dating, South Asian singles mixers or cultural events, are accessible in a way they're not from Boston or DC. Many Philly desi singles have a habit of making it up to New York for events that don't exist in Philly at the same scale.",
+        text: "Ninety minutes on the Amtrak or two hours on the road: Philadelphia's proximity to New York City is a genuine dating scene resource that Philly South Asian singles can use. NYC events, whether Garam Masala Dating, South Asian singles mixers or cultural events, are accessible in a way they're not from Boston or DC. A trip to New York opens up events that do not run in Philly at the same scale.",
       },
       {
         type: "p",
-        text: "This works in both directions. South Asian singles from NY and NJ occasionally make it to Philadelphia for events or visits, and the communities overlap enough that matches across the cities are common. The Philly-NJ-NYC triangle is a real dating geography for South Asian singles in the mid-Atlantic.",
+        text: "This works in both directions. South Asian singles from NY and NJ occasionally make it to Philadelphia for events or visits, and the communities overlap enough for matches across the cities to happen. The Philly-NJ-NYC triangle is a real dating geography for South Asian singles in the mid-Atlantic.",
       },
       {
         type: "h2",
@@ -580,7 +580,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "What exists: temple events, cultural celebrations, university social events and periodic South Asian singles mixers. What's underserved: a regular, high-quality live South Asian singles event that doesn't require commuting to New York. Philly has the community size to support it. The organized event infrastructure hasn't fully caught up.",
+        text: "What exists: temple events, cultural celebrations, university social events and periodic South Asian singles mixers. Live dating comedy is no longer only a New York trip either: Garam Masala Dating played Next In Line Comedy in Philadelphia in December 2026 and returns on January 17, 2027. What is still thin is a dependable, frequent calendar of South Asian singles events.",
       },
       {
         type: "p",
@@ -588,7 +588,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For South Asian singles in Philly who want to understand what they're missing by not having the NYC live event infrastructure, one trip to Garam Masala Dating will answer the question. The show format, live dating in front of 250 people followed by a singles mixer, is genuinely different from a speed dating event or a mixer. It is high-energy and human in ways that are hard to describe and easy to experience.",
+        text: "If you are a South Asian single in Philly who has never tried a live dating show, the format is worth one night. Two singles have a first date on stage, the audience weighs in and a singles mixer follows. It is high-energy and human in ways that are hard to describe and easy to experience.",
       },
       {
         type: "p",
@@ -596,7 +596,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating runs events in <a href='/cities/philadelphia'>Philadelphia</a> and is the closest thing to a live South Asian dating show in the region. The home base is <a href='/cities/manhattan'>Manhattan</a> at City Winery NYC, with shows in Jersey City too. Philadelphia desi singles regularly make the Amtrak trip for the NYC shows. Check the Philadelphia city page for upcoming local events.",
+        text: "Garam Masala Dating runs events in <a href='/cities/philadelphia'>Philadelphia</a>, with the next one at Next In Line Comedy (1025 Hamilton Street) on January 17, 2027. The home base is <a href='/cities/manhattan'>Manhattan</a> at City Winery NYC. Check the Philadelphia city page for tickets and later dates.",
       },
     ],
   },
@@ -849,18 +849,18 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     metaDescription:
       "Denver's South Asian community has quietly become one of the most interesting desi dating scenes in the US. Here's why: the tech and healthcare migration, Aurora's South Asian hub, the Colorado outdoor culture and what makes Denver different.",
     datePublished: "2026-10-09",
-    dateModified: "2026-10-09",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Denver's South Asian community has quietly become one of the most interesting desi dating scenes in the US. Here's why.",
     faqs: [
       {
         q: "Why are South Asians moving to Denver in significant numbers?",
-        a: "A combination of factors: the Colorado tech sector, particularly around the Denver-Boulder tech corridor, has grown significantly and draws South Asian tech professionals. Healthcare is a major employer, with SCL Health, UCHealth and Children's Hospital Colorado employing large numbers of South Asian physicians and researchers. The cost of living, significantly lower than the Bay Area or NYC, allows South Asian professionals to build wealth, purchase homes and live well on professional salaries. And the quality of life, mountains, outdoor culture, 300 days of sunshine, has an appeal that draws people who are done with coastal city costs.",
+        a: "A combination of factors: the Colorado tech sector, particularly around the Denver to Boulder corridor, draws South Asian tech professionals. Healthcare is a major employer, with Intermountain Health (which absorbed SCL Health in 2022), UCHealth and Children's Hospital Colorado among the large systems. Housing and daily costs are lower than in the Bay Area or NYC. And the mountains and outdoor culture appeal to people who are done with coastal city costs.",
       },
       {
         q: "Where does the South Asian community live in the Denver metro area?",
-        a: "Aurora has the largest and most established South Asian community in Colorado, with a particularly significant Pakistani and Muslim South Asian population alongside the Indian community. Highlands Ranch, Parker and other southern suburbs have growing Indian family communities. The Boulder-Denver corridor through Broomfield, Westminster and Arvada has South Asian professionals tied to the tech companies in that corridor. Denver proper has South Asian professionals in urban neighborhoods like Cherry Creek, Wash Park and Capitol Hill.",
+        a: "Aurora is one of the main South Asian hubs in Colorado, with a notable Pakistani and Muslim South Asian population alongside the Indian community. Highlands Ranch, Parker and other southern suburbs have growing Indian family communities. The Boulder-Denver corridor through Broomfield, Westminster and Arvada has South Asian professionals tied to the tech companies in that corridor. Denver proper has South Asian professionals in urban neighborhoods like Cherry Creek, Wash Park and Capitol Hill.",
       },
       {
         q: "What is the South Asian dating scene like in Denver?",
@@ -868,7 +868,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         q: "What South Asian events happen in Denver?",
-        a: "Diwali in Denver is a significant event that draws the broader metro area community. Holi celebrations happen annually. The Islamic Center of Colorado organizes events for the Muslim South Asian community. Hindu temple events in Aurora provide regular community contact. ISKON Denver draws the Vaishnava Hindu community. South Asian professional organizations and alumni networks host mixers. The scene is smaller than the coasts but it is active and growing as the community size increases.",
+        a: "Diwali in Denver is a significant event that draws the broader metro area community. Holi celebrations happen annually. Mosques including the Colorado Muslim Society (Masjid Abu Bakr) on Parker Road and the Colorado Islamic Center in Aurora anchor the Muslim South Asian community. The Hindu Temple and Cultural Center of the Rockies in Centennial and ISKCON Denver on Cherry Street provide regular Hindu community contact. South Asian professional organizations and alumni networks host mixers. The scene is smaller than on the coasts but it is active.",
       },
     ],
     relatedSlugs: [
@@ -883,7 +883,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Denver is having a moment. The tech sector's geographic diversification, the healthcare industry's growth, the exodus from expensive coastal cities and the quality of life that Colorado genuinely offers have combined to create one of the fastest-growing South Asian communities in the United States. And with that growth, a dating scene that is genuinely interesting and genuinely distinct from anything on the coasts.",
+        text: "Denver is having a moment. The tech sector's geographic diversification, the healthcare industry's growth, the exodus from expensive coastal cities and the quality of life that Colorado genuinely offers have combined to grow the South Asian community here. And with that growth, a dating scene that is genuinely interesting and genuinely distinct from anything on the coasts.",
       },
       {
         type: "p",
@@ -895,19 +895,19 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The math is compelling. A software engineer earning $150,000 in Denver lives better than the same engineer earning $180,000 in San Jose, after accounting for taxes, housing costs and cost of living. Colorado has no tax penalty on the Bay Area's level and houses that cost $600,000 in good Denver neighborhoods cost $1.5 million or more in comparable Bay Area locations. For South Asian professionals who are thinking about the wealth-building, homeownership and eventual family phase of life, Denver's economics are hard to argue with.",
+        text: "The math can be compelling. Housing in good Denver neighborhoods costs far less than in comparable Bay Area locations, so a slightly smaller salary can still stretch further. Run the numbers on taxes, rent or mortgage and daily costs for your own offer. For South Asian professionals thinking about wealth-building, homeownership and eventually family, Denver's economics are worth a serious look.",
       },
       {
         type: "p",
-        text: "Beyond economics: the mountains are real. The outdoor culture is real. 300 days of sunshine is real. South Asian professionals who moved to Denver describe a quality of life improvement that is not just financial. The ability to ski in the morning and be back for dinner, to hike fourteeners in summer, to have a physically active life that is also professionally serious, is genuinely appealing in ways that coastal city density cannot replicate.",
+        text: "Beyond economics: the mountains are real. The outdoor culture is real. The sunny winter days are a real draw. South Asian professionals who moved to Denver describe a quality of life improvement that is not just financial. The ability to ski in the morning and be back for dinner, to hike fourteeners in summer, to have a physically active life that is also professionally serious, is genuinely appealing in ways that coastal city density cannot replicate.",
       },
       {
         type: "h2",
-        text: "Aurora: the South Asian hub",
+        text: "Aurora and the South Asian community",
       },
       {
         type: "p",
-        text: "Aurora, a city east of Denver, has the most established South Asian community in Colorado. The Pakistani and Muslim South Asian community is particularly significant in Aurora, with the Islamic Center of Colorado and other mosque communities providing social infrastructure. The Indian community in Aurora spans multiple language communities. The commercial strips in Aurora include Indian grocery stores, restaurants and the other markers of a real community concentration.",
+        text: "Aurora, a city east of Denver, is one of the main centers of South Asian life in Colorado. The Pakistani and Muslim South Asian community is visible there, with the Colorado Islamic Center and other mosque communities providing social infrastructure. The Indian community spans multiple language groups, and Indian grocery stores and restaurants mark a real community concentration.",
       },
       {
         type: "p",
@@ -919,7 +919,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The stretch from Boulder through Westminster, Broomfield, Longmont and into Denver proper has a concentration of tech and aerospace companies that has drawn South Asian professionals in meaningful numbers. The University of Colorado's research programs, Lockheed Martin, Ball Aerospace, IBM, Google's Boulder office and dozens of startups create a tech community that has its own South Asian professional presence.",
+        text: "The stretch from Boulder through Westminster, Broomfield, Longmont and into Denver proper has a concentration of tech and aerospace companies that has drawn South Asian professionals in meaningful numbers. The University of Colorado's research programs, Lockheed Martin, BAE Systems (which bought Ball Aerospace in 2024), IBM, Google's Boulder office and dozens of startups create a tech community that has its own South Asian professional presence.",
       },
       {
         type: "p",
@@ -943,11 +943,11 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Diwali in Denver is the flagship South Asian community event, drawing the entire metro area community for what has become a significant annual celebration. Holi events, Navratri garba nights (smaller than Bay Area or Chicago but real) and Eid celebrations organized through Aurora's Muslim community organizations happen annually. The Hindu temple community in Aurora hosts regular events. South Asian professional and alumni associations host mixers.",
+        text: "Diwali in Denver is the flagship South Asian community event and draws people from across the metro area. Holi events, Navratri garba nights (smaller than in the Bay Area or Chicago but real) and Eid celebrations organized by Muslim community organizations happen annually. The Hindu Temple and Cultural Center of the Rockies in Centennial hosts regular events. South Asian professional and alumni associations host mixers. In 2027, Holi falls on March 22 and Navratri begins around September 30.",
       },
       {
         type: "p",
-        text: "What doesn't fully exist yet: the kind of dense, regular South Asian singles event infrastructure that exists in coastal cities. The community is growing fast enough that this will likely change in the next three to five years, but currently Denver South Asian singles describe having to travel to events or import event culture from coastal cities.",
+        text: "What doesn't fully exist yet: the kind of dense, regular South Asian singles event infrastructure that exists in coastal cities. The community is growing fast enough that this will likely change in the next three to five years, but for now you may find yourself traveling for events or importing event culture from the coasts.",
       },
       {
         type: "p",
@@ -955,7 +955,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "What Denver desi singles consistently describe as a competitive advantage of the city: the quality of the people who are choosing to be there. Moving to Denver in 2026 is a choice. You can make more money in San Francisco or New York. You can find a larger South Asian community in Edison or Fremont. People who are in Denver chose it specifically, which means the South Asian singles you meet there have typically thought carefully about what kind of life they want. That intentionality shows up in who they are as partners.",
+        text: "What Denver desi singles consistently describe as a competitive advantage of the city: the quality of the people who are choosing to be there. Moving to Denver in 2027 is a choice. You can make more money in San Francisco or New York. You can find a larger South Asian community in Edison or Fremont. People who are in Denver chose it specifically, which means the South Asian singles you meet there have typically thought carefully about what kind of life they want. That intentionality shows up in who they are as partners.",
       },
       {
         type: "p",

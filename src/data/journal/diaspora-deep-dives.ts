@@ -264,7 +264,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Sri Lankans are one of the most tight-knit South Asian communities in the diaspora and one of the least written about when it comes to dating. Here’s the real picture: Sinhalese versus Tamil dynamics, community networks, Buddhist and Hindu traditions and what makes Sri Lankan dating distinct.",
     datePublished: "2026-08-22",
-    dateModified: "2026-11-22",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Sri Lankans are one of the most tight-knit South Asian communities in the diaspora. And one of the least written about when it comes to dating.",
@@ -275,7 +275,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "How tight-knit is the Sri Lankan diaspora community in America?",
-        a: "Extremely tight-knit relative to its size. The Sri Lankan diaspora in America numbers around 50,000 to 60,000 people, concentrated in New Jersey, New York, California and pockets of the South. Because the community is small, degrees of separation are genuinely few. Families know each other through temple, church or Buddhist temple communities. Social events bring the same faces together repeatedly. This creates strong community bonds and also strong community surveillance of dating choices. The network is an asset and a constraint simultaneously.",
+        a: "Extremely tight-knit relative to its size. About 85,000 people in America identified as Sri Lankan in 2023, counting those of mixed background, according to Census Bureau estimates. California, New York and Texas have the largest numbers, followed by New Jersey and Maryland. Because the community is small, degrees of separation are genuinely few. Families know each other through Buddhist temple, Hindu kovil, church or mosque communities. Social events bring the same faces together repeatedly. This creates strong community bonds and also strong community surveillance of dating choices. The network is an asset and a constraint simultaneously.",
       },
       {
         q: "Do Sri Lankan families prefer in-community marriages?",
@@ -298,7 +298,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Let’s start with the most important thing to understand: Sri Lanka is not India. Sri Lankans are not Indian. The Sri Lankan diaspora in America, roughly 50,000 to 60,000 people concentrated in New Jersey, New York and California, has its own languages, its own religious traditions, its own cultural identity and its own very specific community dynamics. Being treated as generically South Asian is a frustration that Sri Lankan singles name frequently.",
+        text: "Let’s start with the most important thing to understand: Sri Lanka is not India. Sri Lankans are not Indian. The Sri Lankan diaspora in America, about 85,000 people by 2023 Census Bureau estimates with the biggest numbers in California, New York and Texas, has its own languages, its own religious traditions, its own cultural identity and its own very specific community dynamics. Being treated as generically South Asian misses all of that.",
       },
       {
         type: "h2",
@@ -306,7 +306,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Sri Lanka’s civil war, which lasted from 1983 to 2009, created one of the deepest internal divides in any diaspora community’s history. Sinhalese Sri Lankans are the majority Buddhist community that speaks Sinhala. Tamil Sri Lankans are the minority Hindu community that speaks Tamil and fled in significant numbers during the war years. In America, both communities exist, in different concentrations and with different immigration histories.",
+        text: "Sri Lanka’s civil war, which lasted from 1983 to 2009, created one of the deepest internal divides in any diaspora community’s history. Sinhalese Sri Lankans are the majority Buddhist community that speaks Sinhala. Tamil Sri Lankans are the minority Hindu community that speaks Tamil and fled in significant numbers during the war years. In America, both communities exist, with different immigration histories. Sri Lankan Muslims and Burghers are part of the picture too, so never assume which community someone comes from.",
       },
       {
         type: "p",
@@ -314,7 +314,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Tamil Sri Lankans also share linguistic and cultural ground with Tamil Indians, particularly Tamil Brahmin communities. A Tamil Sri Lankan dating a Tamil Indian navigates far less cultural distance than a Tamil Sri Lankan dating a Sinhalese Sri Lankan. This is counterintuitive from the outside. It makes complete sense from inside the community.",
+        text: "Tamil Sri Lankans also share linguistic and cultural ground with Tamil Indians, although their dialect, food and history are their own. For some families a match with a Tamil Indian can feel like a shorter distance than a match with a Sinhalese Sri Lankan. That surprises people outside the community.",
       },
       {
         type: "h2",
@@ -322,11 +322,11 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Sinhalese Sri Lankan families tend to be Theravada Buddhist, one of the oldest forms of Buddhism and the dominant religious tradition in Sri Lanka, Myanmar and Thailand. This shapes courtship in ways that are distinct from Hindu South Asian dating: the religious framework is different, the festival calendar is different and the cultural touchstones are different. The Sinhalese New Year in April is one of the most important cultural events in Sinhalese community life.",
+        text: "Sinhalese Sri Lankan families tend to be Theravada Buddhist, one of the oldest forms of Buddhism and the dominant religious tradition in Sri Lanka, Myanmar and Thailand. This shapes courtship in ways that are distinct from Hindu South Asian dating: the religious framework is different, the festival calendar is different and the cultural touchstones are different. The Sinhala and Tamil New Year in April is one of the most important cultural events of the year, and it is one that both communities celebrate.",
       },
       {
         type: "p",
-        text: "Buddhist Sinhalese families do not have the same kundali matching tradition that Hindu families use. The religious considerations in partner selection tend to be more about character and family reputation than astrological compatibility. Caste, however, does operate in Sinhalese communities: the Goigama, Karava, Salagama and other castes carry different social statuses and some families maintain preferences about in-caste marriage.",
+        text: "Horoscope matching is not only a Hindu practice here. Many Sinhalese Buddhist families check porondam, the Sinhala system for comparing two horoscopes, before a proposal goes forward, and Tamil families have their own version called porutham. Character and family reputation matter alongside it. Caste, however, does operate in Sinhalese communities: the Goigama, Karava, Salagama and other castes carry different social statuses and some families maintain preferences about in-caste marriage.",
       },
       {
         type: "p",
@@ -370,7 +370,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Sri Lankan singles who want to meet people in a South Asian context that understands community dynamics without requiring you to explain the civil war to your date, City Winery NYC in Manhattan is where Garam Masala Dating happens. The pan-South Asian crowd means the community context is understood even when the community-specific details are not.",
+        text: "For Sri Lankan singles who want to meet people in a South Asian context that understands community dynamics without requiring you to explain the civil war to your date, Garam Masala Dating plays City Winery NYC in Manhattan and tours to other cities, with dates on the <a href='/tickets'>tickets page</a>. The pan-South Asian crowd means the community context is understood even when the community-specific details are not.",
       },
     ],
   },
@@ -380,7 +380,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Nepali-Americans are often lumped in with the broader South Asian category but Nepali dating culture has its own texture: Hindu-Buddhist blend, jat expectations, caste dynamics specific to Nepal and a tight diaspora community navigating tradition and modernity.",
     datePublished: "2026-08-29",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Nepali-Americans are often lumped in with the broader South Asian category. But Nepali dating culture has its own texture and its own complications.",
@@ -391,15 +391,15 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "Is Nepali dating culture more influenced by Hinduism or Buddhism?",
-        a: "Both, depending on the family’s ethnic and religious background. The Nepali state religion was Hinduism until 2006, and Hindu traditions are significant in Brahmin, Chhetri and other hill communities. Buddhist influence is stronger in Tamang, Gurung, Sherpa and other communities from the mountainous regions. Many Nepali families practice a blend that doesn’t map cleanly onto either tradition. Newar communities of the Kathmandu valley have their own distinct religious synthesis that includes elements of both Hinduism and Buddhism. For dating, the religious background shapes festival participation, marriage rituals and to some degree family expectations.",
+        a: "Both, depending on the family’s ethnic and religious background. Nepal was officially a Hindu state until 2006, and Hindu traditions are significant in Brahmin, Chhetri and other hill communities. Buddhist influence is stronger in Tamang, Gurung, Sherpa and other hill and mountain communities. Many Nepali families practice a blend that doesn’t map cleanly onto either tradition. Newar communities of the Kathmandu valley have their own distinct religious synthesis that includes elements of both Hinduism and Buddhism. For dating, the religious background shapes festival participation, marriage rituals and to some degree family expectations.",
       },
       {
         q: "How do Nepali-Americans navigate intermarriage with other South Asian communities?",
-        a: "It depends heavily on the family. Younger Nepali-Americans in cities where the Nepali community is thin often date broadly across South Asian and non-South Asian communities. First-generation families tend to prefer Nepali partners and may have specific jat preferences within that. Intermarriage with Indian communities happens and is generally more accepted by Nepali families than by some other South Asian communities, partly because cultural overlap exists, particularly with Hindu traditions. Non-South Asian relationships are more varied in family acceptance.",
+        a: "It depends heavily on the family. Younger Nepali-Americans in cities where the Nepali community is thin often date broadly across South Asian and non-South Asian communities. First-generation families tend to prefer Nepali partners and may have specific jat preferences within that. Marriage into Indian communities happens too, and shared Hindu traditions can make that conversation easier for some families. Non-South Asian relationships are more varied in family acceptance.",
       },
       {
         q: "Where do Nepali singles meet people in the US?",
-        a: "The NYC area (particularly Queens and the Bronx), Dallas and the DC metro area have the largest Nepali communities. Community events through Nepali associations, dashain and tihar celebrations and Nepali new year events are the main social gathering contexts. Apps like Hinge and Bumble are used by younger Nepali-Americans. Matrimonial sites with South Asian sections are used by more traditional families. The Nepali community is small enough in most cities that in-community dating requires either knowing most of the eligible people already or finding events that bring the community together.",
+        a: "Pew Research Center figures for 2023 put the largest Nepali communities in the Dallas, New York and Washington DC metro areas. Community events through Nepali associations, Dashain and Tihar celebrations and Nepali new year events are the main social gathering contexts. Apps like Hinge and Bumble are used by younger Nepali-Americans. Matrimonial sites with South Asian sections are used by more traditional families. The Nepali community is small enough in most cities that in-community dating requires either knowing most of the eligible people already or finding events that bring the community together.",
       },
     ],
     relatedSlugs: [
@@ -422,11 +422,11 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Nepali-American population is estimated at around 200,000 to 250,000 people, concentrated in a few specific areas. New York City, particularly Queens and the Bronx, has the largest single concentration. Dallas has a significant and growing Nepali community. The DC metro area, particularly northern Virginia, has a substantial Nepali population connected to government, international organizations and healthcare. Boston, Chicago and parts of California also have Nepali communities, but the critical mass is thinner.",
+        text: "The 2020 Census counted about 205,000 people who identified as Nepalese alone, nearly four times the 2010 figure, and Pew Research Center put the number at about 225,000 in 2023. Dallas is the largest metro community, at about 22,000, followed by New York at about 18,000 and Washington DC at about 15,000. By state, Texas leads, followed by Ohio, California, New York and Pennsylvania.",
       },
       {
         type: "p",
-        text: "The geographic concentration matters for dating because the community’s small size means social networks are genuinely dense in the cities where it exists. In Queens or the Bronx, the Nepali community’s degrees of separation are very few. Your family knows the other family. The aunties have opinions. The information travels.",
+        text: "The geographic concentration matters for dating because the community’s small size means social networks are genuinely dense in the cities where it exists. In Dallas or Queens, the Nepali community’s degrees of separation are very few. Your family knows the other family. The aunties have opinions. The information travels.",
       },
       {
         type: "h2",
@@ -434,7 +434,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Nepal’s religious landscape is a synthesis that has no clean equivalent elsewhere. The country was a Hindu kingdom until 2006, but Buddhist influence is deep and widespread, particularly in hill and mountain communities. The Kathmandu valley’s Newar community practices a religion that blends Hindu and Buddhist elements so thoroughly that anthropologists have spent careers trying to categorize it.",
+        text: "Nepal’s religious landscape is a synthesis that has no clean equivalent elsewhere. The country was officially a Hindu kingdom until 2006, but Buddhist influence is deep and widespread, particularly in hill and mountain communities. The Kathmandu valley’s Newar community practices a religion that blends Hindu and Buddhist elements so thoroughly that anthropologists have spent careers trying to categorize it.",
       },
       {
         type: "p",
@@ -442,7 +442,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The festival calendar reflects this complexity. Dashain and Tihar are the two most important Nepali festivals and both have Hindu roots but are celebrated across the community regardless of individual religious practice. Lhosar, the Tibetan Buddhist New Year, is celebrated by Sherpa, Tamang and Gurung communities and is increasingly visible in diaspora cities with those populations.",
+        text: "The festival calendar reflects this complexity. Dashain and Tihar are the two most important Nepali festivals and both have Hindu roots but are celebrated across the community regardless of individual religious practice. Lhosar, the Tibetan Buddhist New Year, is celebrated by Sherpa, Tamang and Gurung communities, each on its own date, so ask which Lhosar someone means.",
       },
       {
         type: "h2",
@@ -458,7 +458,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Second-generation Nepali-Americans are largely done with jat considerations in their own partner selection but encounter it when family introductions happen. The family’s first question is often “what is their family”, which is code for community background. Understanding this as a real factor rather than an easily dismissed relic helps navigate family conversations more honestly.",
+        text: "Many second-generation Nepali-Americans set jat aside in their own partner choices but still encounter it when family introductions happen. The family’s first question is often “what is their family”, which is code for community background. Understanding this as a real factor rather than an easily dismissed relic helps navigate family conversations more honestly.",
       },
       {
         type: "h2",
@@ -486,7 +486,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is at City Winery NYC in Manhattan. Nepali singles are part of the South Asian community that shows up, and the pan-South Asian context means the community understanding is there without the community surveillance being quite as intense as at a specifically Nepali event.",
+        text: "Garam Masala Dating plays City Winery NYC in Manhattan and tours to other cities, with dates on the <a href='/tickets'>tickets page</a>. Nepali singles are part of the South Asian community that shows up, and the pan-South Asian context means the community understanding is there without the community surveillance being quite as intense as at a specifically Nepali event.",
       },
     ],
   },
@@ -614,14 +614,14 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Hyderabadi culture is a beautiful, complicated fusion of Telugu and Urdu traditions, Hindu and Muslim communities and a diaspora concentrated in Silicon Valley, NJ and Texas. Here’s what makes Hyderabadi dating distinct.",
     datePublished: "2026-09-12",
-    dateModified: "2026-12-12",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Hyderabadi culture is a beautiful, complicated fusion. The dating scene reflects all of that complexity.",
     faqs: [
       {
         q: "What makes Hyderabadi culture distinct from broader Telugu or Urdu culture?",
-        a: "Hyderabad was the seat of the Nizam of Hyderabad, a Muslim ruler who governed a predominantly Hindu population for over two centuries. This created a unique cultural synthesis: Urdu as the language of the court and Muslim elite, Telugu as the language of the majority Hindu population, a cuisine that blends both traditions (biriyani from the Mughal tradition, Telugu spice profiles, the specific Hyderabadi palate), and social norms that reflect centuries of Hindu-Muslim coexistence. The Hyderabadi self-image is distinct from both generic Telugu identity and generic Muslim identity.",
+        a: "Hyderabad was the seat of the Nizam of Hyderabad, a Muslim ruler who governed a predominantly Hindu population for over two centuries. This created a unique cultural synthesis: Persian and, from the 1880s, Urdu as the official language of the state, Telugu as a major language of the Hindu majority (the state also had many Marathi and Kannada speakers), a cuisine that blends both traditions (biriyani from the Mughal tradition, Telugu spice profiles, the specific Hyderabadi palate) and social norms that reflect centuries of Hindu-Muslim coexistence. The Hyderabadi self-image is distinct from both generic Telugu identity and generic Muslim identity.",
       },
       {
         q: "Is Hyderabadi Muslim dating similar to Pakistani Muslim dating?",
@@ -629,7 +629,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "Where is the Hyderabadi diaspora concentrated in the US?",
-        a: "Silicon Valley has one of the largest concentrations: the tech industry drew massive numbers of Telugu professionals, including many from Hyderabad. New Jersey (particularly Edison, Parsippany and the Middlesex County corridor) is the second major concentration. Texas, particularly Dallas and Houston, has significant Hyderabadi communities in both Hindu and Muslim segments. New York City has a smaller but notable presence. The Hyderabadi diaspora tends to overlap heavily with the broader Telugu diaspora for Hindu Hyderabadis.",
+        a: "No census counts Hyderabadis separately, so treat any ranking with caution. You will find them in places with large Telugu-speaking and South Asian Muslim communities, including the Bay Area, New Jersey, Texas and the Chicago area. The Hyderabadi diaspora tends to overlap heavily with the broader Telugu diaspora for Hindu Hyderabadis.",
       },
       {
         q: "What should someone know before dating a Hyderabadi person?",
@@ -644,7 +644,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Hyderabad is the city that the Mughal Empire’s successor built into something extraordinary: a place where Urdu poetry and Telugu song coexisted, where the Nizam’s court set the standard for elegance and where biriyani became a religious practice. The diaspora carries this. Hyderabadis in America are not generically Telugu or generically Muslim. They are specifically Hyderabadi, and the distinction matters.",
+        text: "Hyderabad was founded in 1591 by the Qutb Shahi dynasty, and under them and later the Nizams it became something extraordinary: a place where Urdu poetry and Telugu song coexisted, where the Nizam’s court set the standard for elegance and where biriyani became a religious practice. The diaspora carries this. Hyderabadis in America are not generically Telugu or generically Muslim. They are specifically Hyderabadi, and the distinction matters.",
       },
       {
         type: "p",
@@ -656,7 +656,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Nizam of Hyderabad governed the largest princely state in British India for over two centuries. The court was Muslim, the majority population was Hindu, and the cultural synthesis that resulted, Deccani Urdu, Hyderabadi cuisine, a specific kind of sophisticated pluralism, became the defining feature of Hyderabadi identity. Even after Indian independence and the state’s merger into India, the Hyderabadi self-image is shaped by this courtly legacy.",
+        text: "The Asaf Jahi Nizams ruled Hyderabad from 1724 to 1948, and under British rule theirs was the most populous princely state in India. The court was Muslim, the majority population was Hindu, and the cultural synthesis that resulted, Deccani Urdu, Hyderabadi cuisine, a specific kind of sophisticated pluralism, became the defining feature of Hyderabadi identity. Even after Indian independence and the state’s merger into India, the Hyderabadi self-image is shaped by this courtly legacy.",
       },
       {
         type: "p",
@@ -688,7 +688,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Islamic community infrastructure for Hyderabadi Muslims overlaps with South Asian Muslim networks more broadly, but there are specifically Hyderabadi mosques and cultural associations in cities with significant concentrations. The dating dynamics share features with the broader South Asian Muslim experience covered in <a href='/journal/muslim-dating-south-asian'>Muslim dating as a South Asian</a>, with the Hyderabadi cultural layer on top.",
+        text: "The Islamic community infrastructure for Hyderabadi Muslims overlaps with South Asian Muslim networks more broadly, with Hyderabadi cultural associations adding their own gatherings in some cities. The dating dynamics share features with the broader South Asian Muslim experience covered in <a href='/journal/muslim-dating-south-asian'>Muslim dating as a South Asian</a>, with the Hyderabadi cultural layer on top.",
       },
       {
         type: "h2",
@@ -708,7 +708,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Silicon Valley has a remarkable concentration of Hyderabadi professionals, both Hindu and Muslim. The tech industry’s hiring pipeline pulled heavily from Hyderabad’s engineering colleges in the H-1B visa era. The result is communities in Sunnyvale, Cupertino and Fremont where Hyderabadi social networks are genuinely dense.",
+        text: "Silicon Valley is home to many Hyderabadi professionals, both Hindu and Muslim, with Hyderabad’s engineering colleges and the H-1B visa route behind much of that movement. In towns like Sunnyvale, Cupertino and Fremont, Hyderabadi social circles can feel very close.",
       },
       {
         type: "p",
@@ -716,11 +716,11 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The specific community events worth knowing: TANA (Telugu Association of North America) events draw a strong Hyderabadi Hindu contingent. Hyderabadi Muslim cultural organizations and mosque communities in the Bay Area and NJ have their own event calendars. The India Association of Greater Houston serves the Hyderabadi community among others in Texas. Following these organizations on social media is the most reliable way to know what’s happening.",
+        text: "The specific community events worth knowing: TANA (Telugu Association of North America) events draw a strong Hyderabadi Hindu contingent. For Hyderabadi Muslims, mosque communities and local Deccani or Hyderabadi cultural groups are good places to start. Following these organizations on social media is an easy way to know what’s happening.",
       },
       {
         type: "p",
-        text: "For Hyderabadi singles across California, New Jersey and Texas, Garam Masala Dating offers a pan-South Asian space with the cultural context built in. Shows are at City Winery NYC in Manhattan. Come see what happens when you stop performing and start actually connecting.",
+        text: "For Hyderabadi singles across California, New Jersey and Texas, Garam Masala Dating offers a pan-South Asian space with the cultural context built in. Shows are at City Winery NYC in Manhattan and on tour, with dates on the <a href='/tickets'>tickets page</a>. Come see what happens when you stop performing and start actually connecting.",
       },
     ],
   },
@@ -728,16 +728,16 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     slug: "punjabi-speed-dating-guide",
     title: "Punjabi Speed Dating: Why It’s Having a Moment and What to Expect",
     metaDescription:
-      "Speed dating is having a revival and Punjabi singles are leading the charge. Here’s what to expect, what to wear, how to follow up and why in-person beats apps for Punjabi singles in 2027.",
+      "Speed dating is having a revival and Punjabi singles are part of it. Here’s what to expect, what to wear, how to follow up and why in-person beats apps for Punjabi singles in 2027.",
     datePublished: "2026-09-19",
-    dateModified: "2026-12-19",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Speed dating is having a revival. And Punjabi singles are leading the charge. Here’s everything you need to know before you walk in.",
+      "Speed dating is having a revival. And Punjabi singles are part of it. Here’s everything you need to know before you walk in.",
     faqs: [
       {
         q: "Where can I find Punjabi speed dating events in 2027?",
-        a: "Search Eventbrite, Facebook Events and Meetup with terms like “Punjabi speed dating NYC,” “South Asian singles Toronto” or “Punjabi singles events NJ.” Instagram is often where organizers announce events before listing them formally, so following South Asian event accounts in your city matters. Garam Masala Dating, at City Winery NYC in Manhattan, draws a strong Punjabi audience and includes a singles mixer after every show, giving you real conversation time beyond a three-minute rotation.",
+        a: "Search Eventbrite, Facebook Events and Meetup with terms like “Punjabi speed dating NYC,” “South Asian singles Toronto” or “Punjabi singles events NJ.” Instagram is often where organizers announce events before listing them formally, so following South Asian event accounts in your city matters. Garam Masala Dating, at City Winery NYC in Manhattan, draws a strong Punjabi audience and includes a singles mixer after every show, giving you real conversation time beyond a short rotation. It also comes to Toronto for the first time on April 3, 2027, at Comedy Bar on the Danforth.",
       },
       {
         q: "What is Punjabi speed dating actually like versus regular speed dating?",
@@ -760,7 +760,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Speed dating is back. Not in a “this-is-nostalgic-and-kind-of-ironic” way. In a “people-are-actually-showing-up-and-finding-each-other” way. And Punjabi singles are at the front of this revival, because the South Asian community figured out something the broader culture is now catching up to: you cannot actually evaluate chemistry through a phone screen.",
+        text: "Speed dating is back. Not in a “this-is-nostalgic-and-kind-of-ironic” way. In a “people-are-actually-showing-up-and-finding-each-other” way. Eventbrite reported that attendance at dating and singles events rose 42% from 2022 to 2023. Punjabi singles are part of that shift, for a simple reason: you cannot actually evaluate chemistry through a phone screen.",
       },
       {
         type: "p",
@@ -800,7 +800,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Show up like you’ve made a decision to be there. The biggest mistake at speed dating events is arriving with one foot still on the exit ramp, the “I’m just seeing what this is” energy that reads as disinterest. Commit to the three minutes. Be curious. Ask things you actually want to know, not the standard script.",
+        text: "Show up like you’ve made a decision to be there. The biggest mistake at speed dating events is arriving with one foot still on the exit ramp, the “I’m just seeing what this is” energy that reads as disinterest. Commit to every round, however short. Be curious. Ask things you actually want to know, not the standard script.",
       },
       {
         type: "p",
@@ -808,7 +808,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Listen more than you talk. This sounds obvious. In practice, nervous energy at speed dating events turns into people pitching themselves for three minutes rather than actually connecting. The ones who ask good questions and genuinely listen to the answers are the ones who get remembered.",
+        text: "Listen more than you talk. This sounds obvious. In practice, nervous energy at speed dating events turns into people pitching themselves for the whole round rather than actually connecting. The ones who ask good questions and genuinely listen to the answers are the ones who get remembered.",
       },
       {
         type: "h2",
@@ -820,7 +820,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For NYC and NJ, Garam Masala Dating is worth knowing about even if it’s not technically speed dating. It’s a live comedy dating show where real singles date on stage in front of 250 people, followed by a singles mixer where the whole audience gets to meet each other. The Punjabi audience is consistently strong. The format gives you real conversation time in a high-energy room rather than three-minute rotations. More on how the show works in the article on <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>what actually happens at a live comedy dating show</a>.",
+        text: "For NYC and NJ, Garam Masala Dating is worth knowing about even if it’s not technically speed dating. It’s a live comedy dating show where real singles date on stage in front of 250 people, followed by a singles mixer where the whole audience gets to meet each other. The Punjabi audience is consistently strong. The format gives you real conversation time in a high-energy room rather than timed rotations. More on how the show works in the article on <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>what actually happens at a live comedy dating show</a>.",
       },
       {
         type: "h2",
@@ -832,7 +832,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "When you do follow up, reference something specific from your conversation. “Great meeting you” is the minimum. “I thought more about what you said about [specific thing]” is the message that actually gets a reply. The person you connected with talked to eight other people that evening. A specific callback proves you were actually paying attention to them specifically.",
+        text: "When you do follow up, reference something specific from your conversation. “Great meeting you” is the minimum. “I thought more about what you said about [specific thing]” is the message that actually gets a reply. The person you connected with probably talked to a lot of people that evening. A specific callback proves you were actually paying attention to them specifically.",
       },
       {
         type: "p",
@@ -1078,7 +1078,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Marathi Manoos energy follows you to New Jersey. Here’s what Maharashtrian dating culture actually looks like in the diaspora: Mumbai identity, community dynamics, caste layers and what it means to date into a Marathi family.",
     datePublished: "2026-11-06",
-    dateModified: "2026-11-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Marathi Manoos energy follows you to New Jersey. Here’s what that means for your love life.",
@@ -1093,11 +1093,11 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "How does caste operate in Maharashtrian dating in America?",
-        a: "Caste remains a background factor in many Maharashtrian families, particularly Brahmin families (Deshasta and Kokanastha Brahmin subgroups each have their own social networks). CKP (Chandraseniya Kayastha Prabhu) families have distinct identity. Other communities including Mahar, Kunbi and Vanjari each have their own contexts. Many urban Maharashtrian families say caste doesn’t matter and mean it. Others say the same thing and discover it does matter when a specific match emerges. The safest assumption is that it is a factor worth discussing rather than assuming it doesn’t exist.",
+        a: "Caste remains a background factor in many Maharashtrian families, including Brahmin families (Deshastha and Kokanastha Brahmins each have their own social networks). CKP (Chandraseniya Kayastha Prabhu) families, a Kayastha community and not a Brahmin one, have a distinct identity. Other communities including Maratha, Kunbi, Mahar and Vanjari each have their own contexts, and many Mahar families became Buddhist following Ambedkar’s 1956 conversion. Many urban Maharashtrian families say caste doesn’t matter and mean it. Others say the same thing and discover it does matter when a specific match emerges. The safest assumption is that it is a factor worth discussing rather than assuming it doesn’t exist.",
       },
       {
         q: "What should a non-Marathi person know before dating into a Maharashtrian family?",
-        a: "Ganesh Chaturthi is not just a holiday. It is a ten-day season with specific food, specific rituals and specific family time that is central to Maharashtrian identity in the way Diwali is for some other communities but bigger and more specific. The cuisine matters and showing genuine enthusiasm for it, puran poli, modak, varan bhaat, thalipeeth, signals real cultural curiosity. The practical, stability-oriented value system means grand gestures are less impressive than consistent reliability. And the Mandal network is social infrastructure: understanding its role and engaging with it respectfully rather than dismissing it as old-fashioned earns significant credibility with Maharashtrian families.",
+        a: "Ganesh Chaturthi is not just a holiday. It can run for up to ten days (many households keep it for one and a half, five or seven), with specific food, specific rituals and specific family time that is central to Maharashtrian identity in the way Diwali is for some other communities but bigger and more specific. The cuisine matters and showing genuine enthusiasm for it, puran poli, modak, varan bhaat, thalipeeth, signals real cultural curiosity. The practical, stability-oriented value system means grand gestures are less impressive than consistent reliability. And the Mandal network is social infrastructure: understanding its role and engaging with it respectfully rather than dismissing it as old-fashioned earns significant credibility with Maharashtrian families.",
       },
     ],
     relatedSlugs: [
@@ -1112,7 +1112,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is not a recap of the piece on Marathi dating culture we’ve already published. That one covers the general courtship dynamics and practical values. This one focuses on what the Mumbai diaspora experience specifically looks like, the particular texture of Maharashtrian identity in America and what it means to date into a family that carries that identity with them.",
+        text: "This is not a recap of <a href='/journal/marathi-dating-practical-expectations'>the piece on Marathi dating culture</a> we’ve already published. That one covers the general courtship dynamics and practical values. This one focuses on what the Mumbai diaspora experience specifically looks like, the particular texture of Maharashtrian identity in America and what it means to date into a family that carries that identity with them.",
       },
       {
         type: "h2",
@@ -1120,7 +1120,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Maharashtrian diaspora in America is concentrated in a few specific places. New Jersey, particularly the Middlesex County corridor and parts of Bergen County, has significant Marathi communities. The Bay Area has a substantial Maharashtrian professional presence in tech. Chicago has a Marathi community organized around the Maharashtra Mandal there. New York City has Maharashtrian residents concentrated in particular neighborhoods in Queens and New Jersey suburbs.",
+        text: "The easiest map of Marathi America is its network of mandals. Brihan Maharashtra Mandal of North America, founded in Chicago in 1981, is an umbrella for nearly sixty local mandals across the US and Canada, from New Jersey and Chicago to the Bay Area, Dallas and Houston. If you are new to a city, the local mandal is the place to start.",
       },
       {
         type: "p",
@@ -1132,7 +1132,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Marathi Manoos is a Marathi phrase that means, roughly, “the Marathi person,” and it carries a specific cultural pride. It’s the identity of someone who takes Maharashtra’s cultural heritage seriously: the language, the food, the festivals, the historical figures, the specific flavor of a culture that survived colonial pressure and internal diversity by being fiercely itself.",
+        text: "Marathi Manoos is a Marathi phrase that means, roughly, “the Marathi person,” and it carries a specific cultural pride. It’s the identity of someone who takes Maharashtra’s cultural heritage seriously: the language, the food, the festivals, the historical figures, the specific flavor of a culture that survived colonial pressure and internal diversity by being fiercely itself. The phrase also has a political life in Mumbai, where the Shiv Sena built its platform on it, so read the room before using it.",
       },
       {
         type: "p",
@@ -1144,7 +1144,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Maharashtra Mandal organizations in diaspora cities are genuinely important. They are not just cultural preservation exercises. They are the primary community gathering infrastructure for Maharashtrian singles in cities where the community is not large enough to be constantly visible. Ganesh Chaturthi is the flagship event, ten days of celebration, puja and community gathering that brings out the full Maharashtrian social network in any given city.",
+        text: "Maharashtra Mandal organizations in diaspora cities are genuinely important. They are not just cultural preservation exercises. They are the primary community gathering infrastructure for Maharashtrian singles in cities where the community is not large enough to be constantly visible. Ganesh Chaturthi is the flagship event, days of celebration, puja and community gathering that brings out the full Maharashtrian social network in any given city.",
       },
       {
         type: "p",
@@ -1160,7 +1160,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Maharashtrian caste dynamics are real and worth understanding rather than flattening. The Brahmin community, particularly Deshasta and Kokanastha (CKP being its own distinct category) subgroups, has its own social networks, matrimonial associations and family expectations that may include in-caste preferences. Urban Maharashtrian Brahmin families are often explicitly liberal on caste in their stated values and more complicated in practice when specific matches arise.",
+        text: "Maharashtrian caste dynamics are real and worth understanding rather than flattening. The Deshastha and Kokanastha Brahmin communities have their own social networks, matrimonial associations and family expectations that may include in-caste preferences. Urban Maharashtrian Brahmin families are often explicitly liberal on caste in their stated values and more complicated in practice when specific matches arise.",
       },
       {
         type: "p",
@@ -1176,7 +1176,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Showing genuine curiosity about Maharashtrian food, wanting to learn rather than just tolerating it, is one of the most effective ways to connect with a Maharashtrian family from outside the community. And Ganesh Chaturthi specifically: if you are in a serious relationship with a Maharashtrian person, Ganesh Chaturthi will be in your life. It is not a single event. It is a ten-day season that involves the whole family, specific rituals, specific food and a household rhythm that centers around the festival. Learn what it means rather than experiencing it as a disruption.",
+        text: "Showing genuine curiosity about Maharashtrian food, wanting to learn rather than just tolerating it, is one of the most effective ways to connect with a Maharashtrian family from outside the community. And Ganesh Chaturthi specifically: if you are in a serious relationship with a Maharashtrian person, Ganesh Chaturthi will be in your life. It is not a single event. It is a season of up to ten days that involves the whole family, specific rituals, specific food and a household rhythm that centers around the festival. Learn what it means rather than experiencing it as a disruption.",
       },
       {
         type: "p",
@@ -1192,24 +1192,24 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     slug: "goan-dating-culture-west",
     title: "Goan Dating Culture: The South Asian Community Nobody Writes About",
     metaDescription:
-      "Goan-Americans are Catholic, coastal and often invisible in conversations about South Asian dating. Here’s what makes Goan identity distinct, how Goan dating culture actually works and why the community deserves its own honest examination.",
+      "Many Goan-Americans are Catholic, coastal and often invisible in conversations about South Asian dating. Here’s what makes Goan identity distinct, how Goan dating culture actually works and why the community deserves its own honest examination.",
     datePublished: "2026-11-09",
-    dateModified: "2026-11-09",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Goan-Americans are Catholic, coastal and often invisible in conversations about South Asian dating. Let’s fix that.",
+      "Many Goan-Americans are Catholic, coastal and often invisible in conversations about South Asian dating. Let’s fix that.",
     faqs: [
       {
         q: "What makes Goan identity distinct from broader Indian identity?",
-        a: "Goa was a Portuguese colony for 451 years, until 1961, making it the longest-colonized territory in India. This left a profound cultural mark: a significant Catholic majority, Portuguese architectural and culinary influence, a wine and seafood culture that is nothing like mainland India, family names that are often Portuguese (Fernandes, D’Souza, Pereira, Rodrigues) and a cultural identity that is genuinely distinct from any other Indian state. Goans are South Asian but their cultural context, their food, their religion, their music, their festivals, is shaped by this history in ways that make the “Indian” label feel incomplete to many Goans.",
+        a: "Goa was a Portuguese colony for 451 years, until 1961, making it the longest-colonized territory in India. This left a profound cultural mark: a large Catholic community (about a quarter of the state in India’s 2011 census, with Hindus about two thirds), Portuguese architectural and culinary influence, a wine and seafood culture that is nothing like mainland India, family names that are often Portuguese (Fernandes, D’Souza, Pereira, Rodrigues) and a cultural identity that is genuinely distinct from any other Indian state. Goans are South Asian but their cultural context, their food, their religion, their music, their festivals, is shaped by this history in ways that make the “Indian” label feel incomplete to many Goans.",
       },
       {
         q: "Do Goan Catholic families have different dating expectations than other South Asian families?",
-        a: "Yes, in meaningful ways. Catholic Goan families generally expect their children to marry Christians, which in practice often means other Goan Catholics or other Indian Christians. The church community is central social infrastructure. However, Goan Catholic culture is also more socially liberal in certain respects than many Hindu or Muslim South Asian communities: the tradition of social dancing (particularly the traditional Goan mando and dekni), a more open approach to social mixing between men and women and a wine and food culture that creates different social contexts than South Asian communities organized around temple or mosque. The conservatism that exists is more specifically Catholic in flavor than generically South Asian.",
+        a: "Yes, in meaningful ways. Catholic Goan families generally expect their children to marry Christians, which in practice often means other Goan Catholics or other Indian Christians. The church community is central social infrastructure. However, Goan Catholic culture is also more socially liberal in certain respects than many Hindu or Muslim South Asian communities: the tradition of social dancing (the Goan mando among them), a more open approach to social mixing between men and women and a wine and food culture that creates different social contexts than South Asian communities organized around temple or mosque. The conservatism that exists is more specifically Catholic in flavor than generically South Asian.",
       },
       {
         q: "Where is the Goan community concentrated in the US?",
-        a: "The US Goan diaspora is small, estimated at around 50,000 to 80,000 people. Significant concentrations exist in New Jersey (particularly Middlesex County), New York City, the San Francisco Bay Area and Los Angeles. The community tends to be connected through Catholic parishes, the Goan Overseas Association (GOA-USA) and regional organizations from specific Goan talukas (subregions). The community is small enough that events draw people from a wide geographic radius.",
+        a: "The US Goan community is small and there is no reliable count of it. It tends to be connected through Catholic parishes and local groups such as the Goan Association of New York, the Goan Association of New Jersey and G.O.A. Chicago. The community is small enough that events draw people from a wide geographic radius.",
       },
       {
         q: "What should someone know before dating a Goan person?",
@@ -1252,7 +1252,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "What makes Goan Catholic dating culture distinct from other conservative South Asian communities: the tradition of social dancing. The mando, Goa’s traditional courtly ballad form performed as a couple’s dance, and the dekni, a folk dance form, are part of a Goan Catholic social tradition that has always included mixed-gender social dancing at community events. This creates a different social context than communities where public social mixing between unmarried men and women is more restricted.",
+        text: "What makes Goan Catholic dating culture distinct from other conservative South Asian communities: the tradition of social dancing. The mando, Goa’s traditional courtly ballad form performed as a couple’s dance, is part of a Goan social tradition in which men and women dancing together at weddings and community events is ordinary. This creates a different social context than communities where public social mixing between unmarried men and women is more restricted.",
       },
       {
         type: "p",
@@ -1288,7 +1288,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Goan Overseas Association (GOA-USA) and regional taluka associations are the primary organized community infrastructure. The community is small enough that events draw people from wide geographic areas. Catholic feast days, particularly the feast of patron saints of specific Goan villages, function as community gathering events that bring out extended networks of families who may have come from the same village generations back.",
+        text: "Local Goan associations are the organized community infrastructure. The Goan Association of New York, for example, holds a yearly feast of St Francis Xavier in Queens and a summer picnic. The community is small enough that events draw people from wide geographic areas. Catholic feast days, particularly the feast of patron saints of specific Goan villages, function as community gathering events that bring out extended networks of families who may have come from the same village generations back.",
       },
       {
         type: "p",

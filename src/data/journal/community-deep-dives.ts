@@ -245,18 +245,18 @@ export const communityDeepDivesPosts: JournalPost[] = [
   {
     slug: "bengali-dating-culture",
     title:
-      "Bengali Dating Culture: Intellectuals, Foodies, and Fierce Independence",
+      "Bengali Dating Culture: Intellectuals, Foodies and Fierce Independence",
     metaDescription:
-      "Bengali dating culture explained, adda culture, food as love language, progressive norms, and why Bengali singles are some of the most interesting people to date.",
+      "Bengali dating culture explained, adda culture, food as love language, progressive norms and why Bengali singles are some of the most interesting people to date.",
     datePublished: "2026-07-30",
-    dateModified: "2026-11-21",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Bengali dating culture produced the concept of adda, long, rambling intellectual conversations that go nowhere and mean everything. If you can hang in a four-hour adda about Tagore, colonialism, and whether the fish was fresher in Kolkata or Dhaka, you've passed the first real test.",
+      "Bengali dating culture produced the concept of adda, long, rambling intellectual conversations that go nowhere and mean everything. If you can hang in a four-hour adda about Tagore, colonialism and whether the fish was fresher in Kolkata or Dhaka, you've passed the first real test.",
     faqs: [
       {
         q: "What is adda culture and how does it affect Bengali dating?",
-        a: "Adda is the Bengali tradition of long, unstructured conversation among friends, intellectual, gossip-filled, culturally wide-ranging, and often accompanied by tea and snacks. It's a cultural institution, not just a social habit. For Bengali dating, adda is how compatibility is actually tested. If you can sit with someone for three hours and the conversation never runs out, that's meaningful. Bengali partners often evaluate potential matches by whether they can hold their own in adda, intellectually curious, opinionated, comfortable with disagreement.",
+        a: "Adda is the Bengali tradition of long, unstructured conversation among friends, intellectual, gossip-filled, culturally wide-ranging and often accompanied by tea and snacks. It's a cultural institution, not just a social habit. For Bengali dating, adda is how compatibility is actually tested. If you can sit with someone for three hours and the conversation never runs out, that's meaningful. Bengali partners often evaluate potential matches by whether they can hold their own in adda, intellectually curious, opinionated, comfortable with disagreement.",
       },
       {
         q: "Is Bengali dating culture more progressive than other South Asian communities?",
@@ -272,7 +272,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "What is the difference between West Bengali and Bangladeshi dating culture?",
-        a: "West Bengali and Bangladeshi communities share language and many cultural touchstones but have distinct social and religious contexts. West Bengali Hindu families tend to have the progressive cultural inheritance described above. Bangladeshi Muslim families have their own dating norms shaped by Islamic values, community judgment, and diaspora experience, closer in some ways to the Pakistani Muslim dating experience. Both groups often feel misunderstood when labeled simply 'Bengali' without acknowledgment of this distinction.",
+        a: "West Bengali and Bangladeshi communities share language and many cultural touchstones but have distinct social and religious contexts. West Bengali Hindu families tend to have the progressive cultural inheritance described above. Bangladeshi Muslim families have their own dating norms shaped by Islamic values, community judgment and diaspora experience, closer in some ways to the Pakistani Muslim dating experience. Both groups often feel misunderstood when labeled simply 'Bengali' without acknowledgment of this distinction.",
       },
     ],
     relatedSlugs: [
@@ -283,11 +283,11 @@ export const communityDeepDivesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Bengali dating culture produced the concept of adda, long, rambling intellectual conversations that go nowhere and mean everything. If you can hang in a four-hour adda about Tagore, colonialism, and whether the fish was fresher in Kolkata or Dhaka, you've passed the first real test. If you look at your phone after twenty minutes, you haven't.",
+        text: "Bengali dating culture produced the concept of adda, long, rambling intellectual conversations that go nowhere and mean everything. If you can hang in a four-hour adda about Tagore, colonialism and whether the fish was fresher in Kolkata or Dhaka, you've passed the first real test. If you look at your phone after twenty minutes, you haven't.",
       },
       {
         type: "p",
-        text: "Bengali contestants at Garam Masala Dating show up with a particular energy: curious, opinionated, and genuinely interested in the conversation beyond the formalities. They'll ask questions that catch people off guard. They're often the ones who make the show interesting in ways I didn't plan for. That's the adda instinct. It doesn't turn off.",
+        text: "Bengali contestants at Garam Masala Dating show up with a particular energy: curious, opinionated and genuinely interested in the conversation beyond the formalities. They'll ask questions that catch people off guard. They're often the ones who make the show interesting in ways I didn't plan for. That's the adda instinct. It doesn't turn off.",
       },
       {
         type: "h2",
@@ -295,7 +295,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Adda is not small talk. It is the opposite of small talk. Adda is what happens when a group of Bengalis sit down without an agenda and let the conversation go wherever it wants to go, across literature, politics, food, nostalgia, absurdist tangents, and back again. It is a cultural institution with its own rules: nobody leaves early, nobody is too important to listen, everyone has opinions, and the best ideas win regardless of who had them.",
+        text: "Adda is not small talk. It is the opposite of small talk. Adda is what happens when a group of Bengalis sit down without an agenda and let the conversation go wherever it wants to go, across literature, politics, food, nostalgia, absurdist tangents and back again. It is a cultural institution with its own rules: nobody leaves early, nobody is too important to listen, everyone has opinions and the best ideas win regardless of who had them.",
       },
       {
         type: "p",
@@ -323,7 +323,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bengali culture, particularly the Calcutta intellectual tradition, shaped by Tagore, Rabindranath's open critique of social orthodoxy, Bengal's history of leftist political thought, has a genuine progressive inheritance. Bengali women have been in public life longer than in many other South Asian communities. Literature and art that challenged conservative norms around gender and relationships were not fringe in Bengal; they were mainstream and celebrated.",
+        text: "Bengali culture, particularly the Calcutta intellectual tradition, shaped by Rabindranath Tagore's open critique of social orthodoxy and Bengal's history of leftist political thought, has a genuine progressive inheritance. Bengali women have been in public life longer than in many other South Asian communities. Literature and art that challenged conservative norms around gender and relationships were not fringe in Bengal; they were mainstream and celebrated.",
       },
       {
         type: "p",
@@ -335,7 +335,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Here's something that matters enormously and often gets elided: Bengali culture has two major diaspora streams, Hindu Bengalis from West Bengal and Muslim Bengalis from Bangladesh. They share a language and many cultural touchstones. They have distinct religious traditions, distinct historical experiences (Partition, the 1971 Liberation War), and distinct social contexts in diaspora.",
+        text: "Here's something that matters enormously and often gets elided: Bengali culture has two major diaspora streams, Hindu Bengalis from West Bengal and Muslim Bengalis from Bangladesh. They share a language and many cultural touchstones. They have distinct religious traditions, distinct historical experiences (Partition, the 1971 Liberation War) and distinct social contexts in diaspora.",
       },
       {
         type: "p",
@@ -355,7 +355,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating has had some of the best conversations on stage when Bengali contestants are involved. Come watch what happens when smart, opinionated, food-obsessed people have to figure each other out in fifteen minutes in front of 250 people. Find upcoming shows on the tickets page.",
+        text: "Garam Masala Dating has had some of the best conversations on stage when Bengali contestants are involved. Come watch what happens when smart, opinionated, food-obsessed people have to figure each other out in front of a live audience. <a href='/tickets'>Find upcoming shows on the tickets page.</a>",
       },
     ],
   },
@@ -486,34 +486,34 @@ export const communityDeepDivesPosts: JournalPost[] = [
   {
     slug: "muslim-dating-south-asian",
     title:
-      "Muslim Dating as a South Asian: Navigating Faith, Family, and Feelings",
+      "Muslim Dating as a South Asian: Navigating Faith, Family and Feelings",
     metaDescription:
-      "Muslim dating as a South Asian explained, halal dating, Muzz and Salams apps, chaperoned meetings, interfaith relationships, and balancing deen with modern love.",
+      "Muslim dating as a South Asian explained, halal dating, Muzz and Salams apps, chaperoned meetings, interfaith relationships and balancing deen with modern love.",
     datePublished: "2026-08-01",
-    dateModified: "2026-11-25",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Muslim dating as a South Asian sits at a specific crossroads: Islamic values about courtship, South Asian cultural expectations about family involvement, and the practical reality of being a young person who wants to find a partner in America in 2025.",
+      "Muslim dating as a South Asian sits at a specific crossroads: Islamic values about courtship, South Asian cultural expectations about family involvement and the practical reality of being a young person who wants to find a partner in America in 2027.",
     faqs: [
       {
         q: "What is halal dating for South Asian Muslims?",
-        a: "Halal dating refers to a courtship process that aligns with Islamic principles: no physical intimacy before marriage, no seclusion (khalwa) with a non-mahram of the opposite gender, transparency with family, and intention toward marriage rather than casual dating. In practice, this looks different across families and individuals, for some it means all meetings include a chaperone (wali), for others it means disclosing the relationship to family early and keeping interactions in public spaces. Apps like Muzz and Salams are built around halal dating principles.",
+        a: "Halal dating refers to a courtship process that aligns with Islamic principles: no physical intimacy before marriage, no seclusion (khalwa) with a non-mahram of the opposite gender, transparency with family and intention toward marriage rather than casual dating. In practice, this looks different across families and individuals, for some it means all meetings include a chaperone (wali), for others it means disclosing the relationship to family early and keeping interactions in public spaces. Apps like Muzz and Salams are built around halal dating principles.",
       },
       {
         q: "What is the difference between Muzz and Salams for Muslim dating?",
-        a: "Both are Muslim-focused dating apps. Muzz (formerly Muzmatch) is the larger of the two with a global user base spanning South Asian, Arab, and other Muslim communities. Salams is positioned as more explicitly values-aligned and aims for a more modern, design-forward experience. Both allow users to indicate their level of religious practice, sect, and family involvement preferences. For South Asian Muslims specifically, Muzz tends to have a larger Pakistani and Bangladeshi user base than Salams.",
+        a: "Both are Muslim-focused dating apps. Muzz (formerly Muzmatch) serves a global user base spanning South Asian, Arab and other Muslim communities, with filters for sect and religious practice and the option to add a wali to a chat as a chaperone. Salams (formerly Minder) says it has more than 6 million Muslim users and is owned by Match Group, the company behind Hinge and Tinder. Which one has more South Asians near you varies by city, so it is worth trying both.",
       },
       {
         q: "Is interfaith dating accepted in South Asian Muslim families?",
-        a: "Generally no, at the family level, though individuals vary widely. Islamic jurisprudence permits Muslim men to marry Jewish or Christian women (Ahl al-Kitab) but does not permit Muslim women to marry non-Muslim men. In practice, most South Asian Muslim families, whether Pakistani, Bangladeshi, or Indian Muslim, expect in-community Muslim marriage regardless of gender. Interfaith relationships happen, but usually involve significant family difficulty and sometimes community pressure or estrangement.",
+        a: "Generally no, at the family level, though individuals vary widely. Islamic jurisprudence permits Muslim men to marry Jewish or Christian women (Ahl al-Kitab) but does not permit Muslim women to marry non-Muslim men. In practice, most South Asian Muslim families, whether Pakistani, Bangladeshi or Indian Muslim, expect in-community Muslim marriage regardless of gender. Interfaith relationships happen, but usually involve significant family difficulty and sometimes community pressure or estrangement.",
       },
       {
         q: "How do South Asian Muslim singles balance modern dating with Islamic values?",
-        a: "They navigate it differently depending on their own relationship with religion and their family's expectations. Some operate entirely within halal dating norms, apps, family-informed courtship, marriage-intention-first. Others date more conventionally in private while maintaining Islamic identity in public life. Many are somewhere in between: using apps, keeping meetings in public, disclosing to family when things become serious, and managing the question of physical boundaries individually. There's no single answer, which is itself part of the tension.",
+        a: "They navigate it differently depending on their own relationship with religion and their family's expectations. Some operate entirely within halal dating norms, apps, family-informed courtship, marriage-intention-first. Others date more conventionally in private while maintaining Islamic identity in public life. Many are somewhere in between: using apps, keeping meetings in public, disclosing to family when things become serious and managing the question of physical boundaries individually. There's no single answer, which is itself part of the tension.",
       },
       {
         q: "Do South Asian Muslim families use matrimonial websites or apps?",
-        a: "Yes. Shaadi.com has a large Muslim section. BharatMatrimony has Muslim-specific categories. Muzz and Salams are the app-native options. Some families use IslamicMarriage.com or regional matrimonial services. First-generation parents often prefer matrimonial sites and family networks; 1.5 and second-generation singles are more likely to use apps. Many navigate both simultaneously.",
+        a: "Yes. Shaadi.com has a large Muslim section. BharatMatrimony has Muslim-specific categories. Muzz and Salams are the app-native options. Some families also use regional matrimonial services or mosque networks. First-generation parents often prefer matrimonial sites and family networks; 1.5 and second-generation singles are more likely to use apps. Many navigate both simultaneously.",
       },
     ],
     relatedSlugs: [
@@ -524,11 +524,11 @@ export const communityDeepDivesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Muslim dating as a South Asian sits at a specific crossroads: Islamic values about courtship, South Asian cultural expectations about family involvement, and the practical reality of being a young person who wants to find a partner in America in 2025. None of these three systems are fully compatible with each other, and most South Asian Muslim singles are doing their best to honor all three simultaneously.",
+        text: "Muslim dating as a South Asian sits at a specific crossroads: Islamic values about courtship, South Asian cultural expectations about family involvement and the practical reality of being a young person who wants to find a partner in America in 2027. None of these three systems are fully compatible with each other, and most South Asian Muslim singles are doing their best to honor all three simultaneously.",
       },
       {
         type: "p",
-        text: "This is not a simple topic and I'm not going to flatten it. The South Asian Muslim experience spans Pakistani, Bangladeshi, Indian Muslim, and other communities, each with distinct histories and slightly different community norms. What they share is the navigation, the constant triangulation between what Islam teaches, what the family expects, and what the individual wants.",
+        text: "This is not a simple topic and I'm not going to flatten it. The South Asian Muslim experience spans Pakistani, Bangladeshi, Indian Muslim and other communities, each with distinct histories and slightly different community norms. What they share is the navigation, the constant triangulation between what Islam teaches, what the family expects and what the individual wants.",
       },
       {
         type: "h2",
@@ -536,11 +536,11 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Halal dating is not a fixed set of rules that everyone interprets the same way. At the conservative end, it means no private meetings with someone of the opposite gender who isn't family (no khalwa), family involvement from the beginning, a wali (guardian) accompanying meetings, and a clear intention toward marriage from the first conversation. At the more liberal end, it means keeping meetings in public, being honest with family when things become serious, and maintaining physical boundaries before marriage.",
+        text: "Halal dating is not a fixed set of rules that everyone interprets the same way. At the conservative end, it means no private meetings with someone of the opposite gender who isn't family (no khalwa), family involvement from the beginning, a wali (guardian) accompanying meetings and a clear intention toward marriage from the first conversation. At the more liberal end, it means keeping meetings in public, being honest with family when things become serious and maintaining physical boundaries before marriage.",
       },
       {
         type: "p",
-        text: "The apps Muzz and Salams were built around this spectrum. Both allow users to set their level of religious practice, indicate whether they want family involvement, and signal their sect. They're designed to move toward marriage rather than toward casual dating. Whether someone uses them in genuinely halal fashion or uses them more like secular apps while maintaining the label is, honestly, between them and Allah. The apps themselves can't enforce the spirit.",
+        text: "The apps Muzz and Salams were built around this spectrum. Both allow users to set their level of religious practice, indicate whether they want family involvement and signal their sect. They're designed to move toward marriage rather than toward casual dating. Whether someone uses them in genuinely halal fashion or uses them more like secular apps while maintaining the label is, honestly, between them and Allah. The apps themselves can't enforce the spirit.",
       },
       {
         type: "p",
@@ -552,11 +552,11 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Muzz is one of the largest Muslim dating apps, with members spanning a huge range of South Asian, Arab, Southeast Asian, and Western Muslim communities. For Pakistani and Bangladeshi singles in America, it's the primary app-native option that doesn't require explaining your values context to every match. The shared reference point, Islamic marriage intention, is built into the product.",
+        text: "Muzz is one of the largest Muslim dating apps, with members spanning a huge range of South Asian, Arab, Southeast Asian and Western Muslim communities. For Pakistani and Bangladeshi singles in America, it's one of the main app options that doesn't require explaining your values context to every match. The shared reference point, Islamic marriage intention, is built into the product.",
       },
       {
         type: "p",
-        text: "Salams takes a more polished, design-forward approach and skews slightly younger and more urban. It's popular among second-generation Muslim singles who want the marriage-intention framing without what they sometimes describe as the heavy matrimonial-site energy of older platforms. Neither app is perfect, both can replicate the same profile-screening dynamics as secular apps, just with different filters. You can still ghost someone on Muzz. The halal framing doesn't make the humans better.",
+        text: "Salams, owned by Match Group, is the other big name. It is popular with singles who want the marriage-intention framing without what some describe as the heavy matrimonial-site energy of older platforms. Neither app is perfect and both can replicate the same profile-screening dynamics as secular apps, just with different filters. You can still ghost someone on Muzz. The halal framing doesn't make the humans better.",
       },
       {
         type: "h2",
@@ -572,7 +572,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The family involvement question has parallels across South Asian communities regardless of religion. The piece on <a href='/journal/rishta-culture-decoded'>how rishta culture works</a> covers the family-network approach to partner vetting that operates across Muslim, Hindu, and Sikh South Asian families, often with more similarities than the communities acknowledge.",
+        text: "The family involvement question has parallels across South Asian communities regardless of religion. The piece on <a href='/journal/rishta-culture-decoded'>how rishta culture works</a> covers the family-network approach to partner vetting that operates across Muslim, Hindu and Sikh South Asian families, often with more similarities than the communities acknowledge.",
       },
       {
         type: "h2",
@@ -584,7 +584,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The person who is not Muslim in these relationships often underestimates the weight of this. 'It's just religion' is not an accurate frame. It's family, community, identity, and in some cases, particularly for women, the risk of estrangement from people they love. Anyone dating a South Asian Muslim should understand this dynamic, not to be deterred, but to be honest about what the relationship is actually navigating.",
+        text: "The person who is not Muslim in these relationships often underestimates the weight of this. 'It's just religion' is not an accurate frame. It's family, community, identity and in some cases, particularly for women, the risk of estrangement from people they love. Anyone dating a South Asian Muslim should understand this dynamic, not to be deterred, but to be honest about what the relationship is actually navigating.",
       },
       {
         type: "p",
@@ -604,17 +604,19 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is pan-South Asian and welcomes South Asian Muslim singles. Come be in a room full of people who understand the context without needing it explained. Find upcoming shows on the tickets page.",
+        text: "Garam Masala Dating is pan-South Asian and welcomes South Asian Muslim singles. Come be in a room full of people who understand the context without needing it explained. <a href='/tickets'>Find upcoming shows on the tickets page.</a>",
       },
     ],
   },
   {
     slug: "hindu-dating-expectations",
-    title: "Hindu Dating Expectations: When Religion Shapes Your Love Life",
+    title:
+      "Hindu Dating in America: Caste, Food, Kundali and Family Expectations",
+    seoTitle: "Hindu Dating in America: Caste, Food and Family",
     metaDescription:
-      "Hindu dating expectations decoded, caste dynamics, vegetarian preferences, festival culture as dating context, and how Hinduism shapes South Asian love lives in America.",
+      "Dating as a Hindu in America often means questions about caste, vegetarian kitchens, kundali matching and family timing. Here is what to expect and ask early.",
     datePublished: "2026-08-02",
-    dateModified: "2026-11-27",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Hindu dating expectations are not a single thing. Hinduism contains multitudes, regional traditions, caste structures, vegetarian and non-vegetarian communities, goddess-worshipping matrilineal traditions alongside strictly patrilineal ones. What they share is that religion doesn't stay outside the relationship.",
@@ -625,19 +627,19 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "Does being vegetarian matter for Hindu dating?",
-        a: "It depends on the family and community. Brahmin families, Jain-adjacent Hindu families, and many Gujarati Hindu families may treat vegetarianism as a near-requirement for a potential partner. Other Hindu communities, Punjabi Hindus, Bengali Hindus, coastal communities, are non-vegetarian and have no such expectation. The mistake is assuming that 'Hindu' means 'vegetarian.' What matters is which Hindu community specifically, and what that family's practice is. When vegetarianism is a requirement, it's a real one, 'I can eat vegetarian at your house' doesn't cut it for families who expect a household that is fully vegetarian.",
+        a: "It depends on the family and community. Brahmin families, Jain-adjacent Hindu families and many Gujarati Hindu families may treat vegetarianism as a near-requirement for a potential partner. Other Hindu communities, Punjabi Hindus, Bengali Hindus, coastal communities, are non-vegetarian and have no such expectation. The mistake is assuming that 'Hindu' means 'vegetarian.' What matters is which Hindu community specifically, and what that family's practice is. When vegetarianism is a requirement, it's a real one, 'I can eat vegetarian at your house' doesn't cut it for families who expect a household that is fully vegetarian.",
       },
       {
         q: "What role do Hindu festivals play in dating?",
-        a: "Hindu festivals function as some of the most important social contexts for meeting potential partners, without anyone officially calling them that. Diwali parties, Navratri garba events, Ganesh Chaturthi celebrations, Holi events, and temple festivals are all spaces where South Asian Hindus gather with community visibility and family presence in the background. This is why Gujarati garba nights in particular have become legendary as matchmaking spaces, the festival context makes social interaction completely natural and family-approved.",
+        a: "Hindu festivals function as some of the most important social contexts for meeting potential partners, without anyone officially calling them that. Diwali parties, Navratri garba events, Ganesh Chaturthi celebrations, Holi events and temple festivals are all spaces where South Asian Hindus gather with community visibility and family presence in the background. This is why Gujarati garba nights in particular have become legendary as matchmaking spaces, the festival context makes social interaction completely natural and family-approved.",
       },
       {
         q: "Do Hindu families use astrology and kundali matching for dating?",
-        a: "Many do, particularly in families with roots in South India, Gujarat, and traditional North Indian communities. Kundali matching is the practice of comparing birth charts to assess astrological compatibility for marriage. In some families it is a requirement before any further consideration of a potential match; in others it is consulted after a match seems promising, as a final check. Second-generation Hindu singles have highly variable relationships with kundali matching, some find it meaningful, many find it a useful conversation to understand family expectations even if they don't take it literally.",
+        a: "Many do, particularly in families with roots in South India, Gujarat and traditional North Indian communities. Kundali matching is the practice of comparing birth charts to assess astrological compatibility for marriage. In some families it is a requirement before any further consideration of a potential match; in others it is consulted after a match seems promising, as a final check. Second-generation Hindu singles have highly variable relationships with kundali matching, some find it meaningful, many find it a useful conversation to understand family expectations even if they don't take it literally.",
       },
       {
         q: "How do Hindu singles find partners in America?",
-        a: "Multiple channels simultaneously. Temple communities are still significant social infrastructure. Cultural events like Diwali parties, garba nights, and Holi events function as informal matchmaking spaces. Matrimonial sites like BharatMatrimony and Shaadi.com are widely used by Hindu families. Dating apps, Dil Mil specifically for South Asians, plus mainstream apps, are used by Hindu singles who are dating more independently. Events like Garam Masala Dating are newer additions to the ecosystem for Hindu singles who want real-life connection with South Asian cultural context.",
+        a: "Multiple channels simultaneously. Temple communities are still significant social infrastructure. Cultural events like Diwali parties, garba nights and Holi events function as informal matchmaking spaces. Matrimonial sites like BharatMatrimony and Shaadi.com are widely used by Hindu families. Dating apps, Dil Mil specifically for South Asians, plus mainstream apps, are used by Hindu singles who are dating more independently. Events like Garam Masala Dating are newer additions to the ecosystem for Hindu singles who want real-life connection with South Asian cultural context.",
       },
     ],
     relatedSlugs: [
@@ -648,11 +650,11 @@ export const communityDeepDivesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Hindu dating expectations are not a single thing. Hinduism contains multitudes, regional traditions, caste structures, vegetarian and non-vegetarian communities, goddess-worshipping matrilineal traditions alongside strictly patrilineal ones. What they share is that religion doesn't stay outside the relationship. It shapes the timeline, the family involvement, the astrological consultation, and the question of what food will be served at the wedding.",
+        text: "Hindu dating expectations are not a single thing. Hinduism contains multitudes, regional traditions, caste structures, vegetarian and non-vegetarian communities, goddess-worshipping matrilineal traditions alongside strictly patrilineal ones. What they share is that religion doesn't stay outside the relationship. It shapes the timeline, the family involvement, the astrological consultation and the question of what food will be served at the wedding.",
       },
       {
         type: "p",
-        text: "I say this as someone who has grown up adjacent to these expectations and who hosts a show full of Hindu South Asian singles every month. The religious dimension of Hindu dating is often invisible to people outside the community, they see culture, not theology. But for the people living it, the two are inseparable.",
+        text: "I say this as someone who has grown up adjacent to these expectations and who hosts a show full of Hindu South Asian singles. The religious dimension of Hindu dating is often invisible to people outside the community, they see culture, not theology. But for the people living it, the two are inseparable.",
       },
       {
         type: "h2",
@@ -664,7 +666,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Matrimonial sites make this visible in the architecture: BharatMatrimony, Shaadi.com, and others allow filtering by caste and subcaste. Millions of people use these filters. That's not because the sites imposed the preference, it's because the preference exists and the sites reflect it. For second-generation Hindu singles who genuinely don't filter by caste in their own choices, the caste question often arrives through their parents rather than themselves.",
+        text: "Matrimonial sites make this visible in the architecture: BharatMatrimony, Shaadi.com, and others allow filtering by caste and subcaste. People use these filters. That's not because the sites imposed the preference, it's because the preference exists and the sites reflect it. For second-generation Hindu singles who genuinely don't filter by caste in their own choices, the caste question often arrives through their parents rather than themselves.",
       },
       {
         type: "p",
@@ -684,7 +686,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "On the other side: Bengali Hindus, Punjabi Hindus, most South Indian Hindus except Brahmins, and coastal Hindu communities are non-vegetarian by tradition. The assumption that 'Hindu equals vegetarian' is wrong and it's useful to not make it. The vegetarianism question is community-specific, and it's worth asking rather than assuming. For a deeper dive into this dynamic, the piece on <a href='/journal/vegetarian-dating-desi'>vegetarian dating as a desi</a> goes into the specifics honestly.",
+        text: "On the other side: Bengali Hindus, Punjabi Hindus, many non-Brahmin South Indian Hindus and coastal Hindu communities are non-vegetarian by tradition. The assumption that 'Hindu equals vegetarian' is wrong and it's useful to not make it. The vegetarianism question is community-specific, and it's worth asking rather than assuming. For a deeper dive into this dynamic, the piece on <a href='/journal/vegetarian-dating-desi'>vegetarian dating as a desi</a> goes into the specifics honestly.",
       },
       {
         type: "h2",
@@ -704,7 +706,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "Kundali, astrology, and the family checklist",
+        text: "Kundali, astrology and the family checklist",
       },
       {
         type: "p",
@@ -720,7 +722,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Every Hindu community has at least one matchmaking aunty, and most temples have several. These are not professional matchmakers, they're community members with an expansive social network, strong opinions about compatibility, and an infectious enthusiasm for facilitating introductions. They operate entirely outside any formal system, and they are often remarkably effective.",
+        text: "Almost every Hindu community has a matchmaking aunty, and some temples have several. These are not professional matchmakers, they're community members with an expansive social network, strong opinions about compatibility and an infectious enthusiasm for facilitating introductions. They operate entirely outside any formal system, and they are often remarkably effective.",
       },
       {
         type: "p",
@@ -728,7 +730,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is not a temple, and I am not your matchmaking aunty. But we do operate in a South Asian community context that understands why the aunty exists, and we offer an alternative that doesn't require submitting your photos and horoscope to a WhatsApp group. Come to a show. Find upcoming dates on the tickets page.",
+        text: "Garam Masala Dating is not a temple, and I am not your matchmaking aunty. But we do operate in a South Asian community context that understands why the aunty exists, and we offer an alternative that doesn't require submitting your photos and horoscope to a WhatsApp group. Come to a show. <a href='/tickets'>Find upcoming dates on the tickets page.</a>",
       },
     ],
   },
@@ -737,12 +739,12 @@ export const communityDeepDivesPosts: JournalPost[] = [
     title:
       "Bangladeshi Dating in the Diaspora: Building Community One Connection at a Time",
     metaDescription:
-      "Bangladeshi dating in the diaspora, navigating a tight-knit community, distinct Bangladeshi identity, Islamic values, and finding love beyond the stereotype.",
+      "Bangladeshi dating in the diaspora, navigating a tight-knit community, distinct Bangladeshi identity, Islamic values and finding love beyond the stereotype.",
     datePublished: "2026-08-03",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Bangladeshi diaspora dating is shaped by a community that is small enough to know everyone, religious enough that it matters, and proud enough to insist on being seen as Bangladeshi rather than being folded into a generic 'South Asian' or 'Bengali' category.",
+      "Bangladeshi diaspora dating is shaped by a community that is small enough to know everyone, religious enough that it matters and proud enough to insist on being seen as Bangladeshi rather than being folded into a generic 'South Asian' or 'Bengali' category.",
     faqs: [
       {
         q: "What makes Bangladeshi dating culture distinct from other South Asian communities?",
@@ -750,7 +752,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "Is Bangladeshi dating culture similar to Pakistani dating culture?",
-        a: "There are overlaps, both communities are predominantly Muslim, both have South Asian arranged marriage traditions, both navigate family involvement in partner selection. But Bangladeshi and Pakistani cultures have distinct languages, histories, and social dynamics. The 1971 Bangladesh Liberation War, in which Pakistani forces committed atrocities, means Bangladeshi and Pakistani cultural identities are not interchangeable. Bangladeshi Bengali culture shares more with West Bengali culture in language and food, while Pakistani culture is Urdu-dominant with different regional traditions.",
+        a: "There are overlaps, both communities are predominantly Muslim, both have South Asian arranged marriage traditions, both navigate family involvement in partner selection. But Bangladeshi and Pakistani cultures have distinct languages, histories and social dynamics. The 1971 Bangladesh Liberation War, in which Pakistani forces committed atrocities, means Bangladeshi and Pakistani cultural identities are not interchangeable. Bangladeshi Bengali culture shares more with West Bengali culture in language and food, while Pakistani culture is Urdu-dominant with different regional traditions.",
       },
       {
         q: "How does Islam shape Bangladeshi dating in America?",
@@ -773,7 +775,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Bangladeshi diaspora dating is shaped by a community that is small enough to know everyone, religious enough that it matters, and proud enough to insist on being seen as Bangladeshi rather than being folded into a generic 'South Asian' or 'Bengali' category. These three things together create a specific dating context that doesn't fit cleanly into any of the more frequently discussed South Asian communities.",
+        text: "Bangladeshi diaspora dating is shaped by a community that is small enough to know everyone, religious enough that it matters and proud enough to insist on being seen as Bangladeshi rather than being folded into a generic 'South Asian' or 'Bengali' category. These three things together create a specific dating context that doesn't fit cleanly into any of the more frequently discussed South Asian communities.",
       },
       {
         type: "p",
@@ -785,11 +787,11 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Bangladeshi diaspora in America is significantly smaller than the Indian or Pakistani diaspora. There are roughly 200,000 Bangladeshi Americans, a real community, but one where the degrees of separation are genuinely small. In cities with significant Bangladeshi populations, Jackson Heights in Queens, Hamtramck in Michigan, Paterson in New Jersey, parts of the Bronx, the community knows itself. Your parents' friends know your friends' parents. Your aunt knows the other family.",
+        text: "The Bangladeshi diaspora in America is significantly smaller than the Indian or Pakistani diaspora. About 300,000 people in the United States identified as Bangladeshi in 2023, according to Pew Research Center. It is a real community, but one where the degrees of separation are genuinely small. In cities with significant Bangladeshi populations, Jackson Heights in Queens, Hamtramck in Michigan, Paterson in New Jersey, parts of the Bronx, the community knows itself. Your parents' friends know your friends' parents. Your aunt knows the other family.",
       },
       {
         type: "p",
-        text: "This creates the classic tight-community dynamic around dating: your dating choices have community visibility whether you want them to or not. Information about who you're seeing travels through mosque networks, extended family WhatsApp groups, and community event conversations. For Bangladeshi singles, this is not abstract paranoia, it's the texture of daily life in the community.",
+        text: "This creates the classic tight-community dynamic around dating: your dating choices have community visibility whether you want them to or not. Information about who you're seeing travels through mosque networks, extended family WhatsApp groups and community event conversations. For Bangladeshi singles, this is not abstract paranoia, it's the texture of daily life in the community.",
       },
       {
         type: "p",
@@ -817,11 +819,11 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bangladeshis and West Bengalis share a language, a food tradition, and a literary heritage. They do not share religion, history, or national identity. In dating contexts, this distinction matters. Bangladeshi Muslims and West Bengali Hindus who meet through South Asian dating channels may have significant cultural overlap but genuine religious and familial incompatibility.",
+        text: "Bangladeshis and West Bengalis share a language, a food tradition and a literary heritage. They do not share religion, history or national identity. In dating contexts, this distinction matters. Bangladeshi Muslims and West Bengali Hindus who meet through South Asian dating channels may have significant cultural overlap but genuine religious and familial incompatibility.",
       },
       {
         type: "p",
-        text: "Interfaith Bangladeshi-West Bengali relationships do happen, and they involve exactly the weight you'd expect: Islamic family expectations on one side, Hindu family expectations on the other, and a shared language and food culture that makes the relationship feel more intuitive than it statistically should. These relationships work when they work, and are hard when they're hard. No shortcuts.",
+        text: "Interfaith Bangladeshi-West Bengali relationships do happen, and they involve exactly the weight you'd expect: Islamic family expectations on one side, Hindu family expectations on the other and a shared language and food culture that makes the relationship feel more intuitive than it statistically should. These relationships work when they work, and are hard when they're hard. No shortcuts.",
       },
       {
         type: "p",
@@ -833,7 +835,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Mosque communities are the most central social infrastructure for Bangladeshi diaspora dating. Eid prayers bring the entire community together twice a year. Mosque events, youth groups, and Islamic education programs create regular community contact. Family introductions through mosque networks, the informal rishta channel, remain significant.",
+        text: "Mosque communities are the most central social infrastructure for Bangladeshi diaspora dating. Eid prayers bring the entire community together twice a year. Mosque events, youth groups and Islamic education programs create regular community contact. Family introductions through mosque networks, the informal rishta channel, remain significant.",
       },
       {
         type: "p",
@@ -849,7 +851,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is a pan-South Asian space, which means Bangladeshi singles are welcome and visible alongside Punjabi, Tamil, Gujarati, and other South Asian communities. Come be in a room where South Asian means all of it, including you. Upcoming show dates are on the tickets page.",
+        text: "Garam Masala Dating is a pan-South Asian space, which means Bangladeshi singles are welcome and visible alongside Punjabi, Tamil, Gujarati and other South Asian communities. Come be in a room where South Asian means all of it, including you. <a href='/tickets'>Upcoming show dates are on the tickets page.</a>",
       },
     ],
   },
@@ -858,9 +860,9 @@ export const communityDeepDivesPosts: JournalPost[] = [
     title:
       "Vegetarian Dating as a Desi: Finding Someone Who Gets the Paneer Obsession",
     metaDescription:
-      "Vegetarian dating as a desi explained, Jain and Hindu vegetarianism, the 'will they eat my mom's food' question, interfaith food dynamics, and finding vegetarian love.",
+      "Vegetarian dating as a desi explained, Jain and Hindu vegetarianism, the 'will they eat my mom's food' question, interfaith food dynamics and finding vegetarian love.",
     datePublished: "2026-08-04",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Vegetarian dating as a desi is a niche problem with outsized stakes. It's not just about what you eat, it's about whether your partner can show up at your mother's dinner table without creating a logistical crisis, whether they'll ever really understand why you ordered the paneer tikka again, and whether the kitchen you eventually share will make sense.",
@@ -871,7 +873,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "What is the difference between Jain vegetarianism and Hindu vegetarianism?",
-        a: "Jain vegetarianism is stricter. It excludes root vegetables (onions, garlic, potatoes, carrots) because harvesting them kills the plant, violating ahimsa more completely. Many Jains also avoid eating after sunset. The principle is non-violence taken to its logical extension. Hindu vegetarianism typically excludes meat, poultry, and seafood but does not restrict vegetables by type. For dating compatibility, this distinction is significant: a Hindu vegetarian and a Jain may not be able to cook in the same kitchen without the Jain partner making major compromises.",
+        a: "Jain vegetarianism is stricter. It excludes root vegetables (onions, garlic, potatoes, carrots) because harvesting them kills the plant, violating ahimsa more completely. Many Jains also avoid eating after sunset. The principle is non-violence taken to its logical extension. Hindu vegetarianism typically excludes meat, poultry and seafood but does not restrict vegetables by type. For dating compatibility, this distinction is significant: a Hindu vegetarian and a Jain may not be able to cook in the same kitchen without the Jain partner making major compromises.",
       },
       {
         q: "How do vegetarian desis navigate dating non-vegetarians?",
@@ -879,7 +881,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "What apps or communities are best for vegetarian desi singles?",
-        a: "Dil Mil allows filtering that helps vegetarian desis find compatible matches. Jain-specific matrimonial communities and apps exist and are used by observant Jains who need Jain-compatible matches. Hindu matrimonial sections on Shaadi.com and BharatMatrimony allow vegetarian preference filtering. Some Jain community organizations host events specifically for Jain singles. For broader South Asian dating with vegetarian-compatible social context, events like Garam Masala Dating bring together communities where vegetarianism is understood as a norm rather than a curiosity.",
+        a: "Start by saying it in your profile. Dil Mil lets you filter by community, career and education, but its app listing does not mention a diet filter. Matrimonial platforms such as Shaadi.com and BharatMatrimony ask about diet, and Jain matrimonial communities exist for observant Jains who need Jain-compatible matches. Some Jain community organizations host events. For broader South Asian social settings, Garam Masala Dating brings together communities where vegetarianism is understood rather than treated as a curiosity.",
       },
       {
         q: "Is it a problem if my non-desi partner is not vegetarian?",
@@ -898,7 +900,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I have hosted Garam Masala Dating for four years and the vegetarian question comes up constantly, both on stage and in the applications. It comes up more than height. It comes up more than where you live. For vegetarian desis, it is often a genuine first-order filter, and for people who don't understand why, it's because they haven't understood what vegetarianism actually means in this cultural context.",
+        text: "I host Garam Masala Dating and the vegetarian question comes up constantly, both on stage and in the applications. It comes up more than height. It comes up more than where you live. For vegetarian desis, it is often a genuine first-order filter, and for people who don't understand why, it's because they haven't understood what vegetarianism actually means in this cultural context.",
       },
       {
         type: "h2",
@@ -906,7 +908,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "There is vegetarianism as a dietary choice, you made a personal decision, you eat vegetarian, but it's not a deeply held value that structures your entire household. And there is vegetarianism as religious practice, it is connected to ahimsa, to purity, to the way your family has cooked for generations, and it is not negotiable in a shared home.",
+        text: "There is vegetarianism as a dietary choice, you made a personal decision, you eat vegetarian, but it's not a deeply held value that structures your entire household. And there is vegetarianism as religious practice, it is connected to ahimsa, to purity, to the way your family has cooked for generations and it is not negotiable in a shared home.",
       },
       {
         type: "p",
@@ -914,7 +916,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The communities where vegetarianism is most likely to be the second type: Jain families, Gujarati Hindu families (especially Brahmin), South Indian Brahmin families, and many North Indian Brahmin families. In these communities, the question is not 'do you prefer vegetarian food' but 'is your household vegetarian.' Those are not the same question.",
+        text: "The communities where vegetarianism is most likely to be the second type: Jain families, Gujarati Hindu families (especially Brahmin), South Indian Brahmin families and many North Indian Brahmin families. In these communities, the question is not 'do you prefer vegetarian food' but 'is your household vegetarian.' Those are not the same question.",
       },
       {
         type: "h2",
@@ -922,11 +924,11 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Jain vegetarianism is in a category by itself. The principle is ahimsa, non-violence toward all living beings, taken to its most rigorous logical conclusion. This means no meat, poultry, seafood, or eggs. It also means no root vegetables: no onions, no garlic, no potatoes, no carrots, no beets. Root vegetables require killing the plant, which violates ahimsa more completely than harvesting a fruit or a grain.",
+        text: "Jain vegetarianism is in a category by itself. The principle is ahimsa, non-violence toward all living beings, taken to its most rigorous logical conclusion. This means no meat, poultry, seafood or eggs. It also means no root vegetables: no onions, no garlic, no potatoes, no carrots, no beets. Root vegetables require killing the plant, which violates ahimsa more completely than harvesting a fruit or a grain.",
       },
       {
         type: "p",
-        text: "For dating, this matters enormously. A Jain person dating a Hindu vegetarian already has kitchen incompatibilities, the Hindu vegetarian's palak paneer has onion and garlic, which a Jain person cannot eat. The assumption that 'we're both vegetarian, so food is not an issue' is wrong. The jain-hindu vegetarian gap is real and worth understanding early.",
+        text: "For dating, this matters enormously. A Jain person dating a Hindu vegetarian already has kitchen incompatibilities, the Hindu vegetarian's palak paneer has onion and garlic, which a Jain person cannot eat. The assumption that 'we're both vegetarian, so food is not an issue' is wrong. The gap between Jain and Hindu vegetarianism is real and worth understanding early.",
       },
       {
         type: "p",
@@ -942,7 +944,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The 'will they eat my mom's food' question is the real compatibility test. Not can they eat vegetarian food generally, anyone can eat paneer once and survive. Can they eat it enthusiastically, repeatedly, and make your mother feel like her cooking is appreciated rather than tolerated? If a non-vegetarian partner picks at the dal and looks longingly at a cheeseburger, everyone at the table notices. Family meals are not the moment for dietary diplomacy.",
+        text: "The 'will they eat my mom's food' question is the real compatibility test. Not can they eat vegetarian food generally, anyone can eat paneer once and survive. Can they eat it enthusiastically, repeatedly and make your mother feel like her cooking is appreciated rather than tolerated? If a non-vegetarian partner picks at the dal and looks longingly at a cheeseburger, everyone at the table notices. Family meals are not the moment for dietary diplomacy.",
       },
       {
         type: "p",
@@ -970,11 +972,11 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Practically speaking, vegetarian desis have some useful tools. Dil Mil allows preference filtering that helps surface other vegetarian South Asians. Jain community events, organized through local Jain centers, youth organizations, and Jain matrimonial groups, are specifically designed for Jain singles who need Jain-compatible matches. Gujarati community events have the built-in assumption of vegetarianism that makes them low-friction social spaces.",
+        text: "Practically speaking, vegetarian desis have some useful tools. Matrimonial platforms let you state and screen for diet, and on dating apps such as Dil Mil the reliable move is to say it in your profile. Jain community events, organized through local Jain centers, youth organizations and Jain matrimonial groups, are the clearest route for Jain singles who need Jain-compatible matches. Gujarati community events often assume vegetarian food, which makes them low-friction social spaces.",
       },
       {
         type: "p",
-        text: "Garam Masala Dating has a significant Gujarati and Jain audience, which means vegetarian-compatible matches are genuinely available rather than a lucky coincidence. Come to a show where the paneer obsession is understood, not explained. Upcoming dates are on the tickets page.",
+        text: "Gujarati and Jain singles do come to Garam Masala Dating, so meeting someone vegetarian-compatible there is a real possibility. Come to a show where the paneer obsession is understood, not explained. <a href='/tickets'>Upcoming dates are on the tickets page.</a>",
       },
       {
         type: "p",

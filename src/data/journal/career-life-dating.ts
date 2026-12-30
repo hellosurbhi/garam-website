@@ -154,12 +154,12 @@ export const careerLifeDatingPosts: JournalPost[] = [
       "Desi Dating in Tech: The Bay Area Bubble, H-1B Anxiety and Why Everyone Knows Everyone",
     seoTitle: "Desi Dating in Tech: The Bay Area Bubble and H-1B Anxiety",
     metaDescription:
-      "Forty percent of Silicon Valley engineers are South Asian. You'd think that makes finding a partner easier. You would be wrong. The real picture of desi dating in tech.",
+      "About 23% of Silicon Valley's college educated tech workers were born in India. You'd think that makes finding a partner easier. The real picture of desi dating in tech.",
     datePublished: "2026-11-19",
-    dateModified: "2026-11-19",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Forty percent of Silicon Valley engineers are South Asian. You'd think that makes finding a partner easier. You would be wrong.",
+      "About 23% of Silicon Valley's college educated tech workers were born in India. You'd think that makes finding a partner easier. You would be wrong.",
     relatedSlugs: [
       "dating-on-h1b-visa",
       "desi-singles-san-francisco-tech",
@@ -186,7 +186,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Forty percent of Silicon Valley engineers are South Asian. That number should mean a lot of desi singles meeting desi singles, falling in love over whiteboard sessions and living happily ever after in a house that costs 2.4 million dollars. Instead what you get is a very large community of South Asian tech workers who are collectively baffled about why everyone knows everyone but nobody is actually dating anyone.",
+        text: "Joint Venture Silicon Valley's 2025 index found that 23% of the region's tech workers with at least a bachelor's degree were born in India. That number should mean a lot of desi singles meeting desi singles, falling in love between sprint meetings and living happily ever after in a house that costs 2.4 million dollars. Instead what you get is a very large community of South Asian tech workers who are collectively baffled about why everyone knows everyone but nobody is actually dating anyone.",
       },
       {
         type: "p",
@@ -222,7 +222,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Tech layoffs in the 2023 to 2025 period hit South Asian H-1B workers disproportionately hard because their visa status was directly tied to their employer. An H-1B worker who loses their job has 60 days to find a new sponsoring employer before losing legal status. This created a specific kind of relationship pressure that most people in stable employment have never had to navigate. Dating someone whose entire life situation can be upended in 60 days is genuinely different from dating someone with job security.",
+        text: "Recent rounds of tech layoffs were especially hard on H-1B workers because their status is tied to their employer. An H-1B worker who loses their job generally has up to 60 days to find a new sponsor, change status or leave. This created a specific kind of relationship pressure that most people in stable employment have never had to navigate. Dating someone whose entire life situation can be upended in 60 days is genuinely different from dating someone with job security.",
       },
       {
         type: "h2",
@@ -278,7 +278,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "At Garam Masala Dating in <a href='/cities/san-francisco'>San Francisco</a> and <a href='/cities/manhattan'>NYC</a>, the desi tech workers in our audience consistently report that the format works specifically because it breaks the optimization loop. You cannot A/B test a conversation happening in real time with a person who can see your face. The performance layer comes off and something more genuine takes its place. That is where connection lives. Tickets at <a href='/'>garammasaladating.com</a>.",
+        text: "At Garam Masala Dating in <a href='/cities/san-francisco'>San Francisco</a> and <a href='/cities/manhattan'>NYC</a>, the format is built to break the optimization loop. You cannot A/B test a conversation happening in real time with a person who can see your face. The performance layer comes off and something more genuine takes its place. That is where connection lives. Tickets at <a href='/'>garammasaladating.com</a>.",
       },
     ],
     ctaConfig: {
@@ -294,7 +294,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "Business school is a dating petri dish. You're isolated, motivated and on a two-year clock. Desi students add family pressure, community networks and the question of whether an MBA partner beats an arranged one.",
     datePublished: "2026-11-25",
-    dateModified: "2026-11-25",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Business school is a dating petri dish. You're isolated, social, motivated and on a two-year clock. Desi students add: family pressure, community network and the question of whether an MBA partner is better than an arranged one.",
@@ -408,7 +408,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The B-school relationships that survive are almost always the ones where both people made an explicit decision that the relationship was a priority over geographic optionality. This sounds obvious. In practice, it requires having a direct conversation about where you are both willing to live and whose career can accommodate whose geography, and having it before graduation rather than after. The couples who defer that conversation typically find that the transition dissolves what felt solid inside the program. At Garam Masala Dating shows in <a href='/cities/manhattan'>NYC</a> and <a href='/cities/jersey-city'>Jersey City</a>, we regularly see post-MBA desis trying to restart a dating life that B-school was supposed to have solved. It is very common. Tickets at <a href='/'>garammasaladating.com</a>.",
+        text: "The B-school relationships that survive are almost always the ones where both people made an explicit decision that the relationship was a priority over geographic optionality. This sounds obvious. In practice, it requires having a direct conversation about where you are both willing to live and whose career can accommodate whose geography, and having it before graduation rather than after. The couples who defer that conversation typically find that the transition dissolves what felt solid inside the program. At Garam Masala Dating shows in <a href='/cities/manhattan'>NYC</a> and <a href='/cities/jersey-city'>Jersey City</a>, post-MBA desis can restart a dating life that B-school was supposed to have solved. Tickets at <a href='/'>garammasaladating.com</a>.",
       },
     ],
     ctaConfig: {
@@ -550,7 +550,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "BigLaw associate. Investment banker. Management consultant. Your parents are thrilled. Your dating life is in shambles. The real story behind prestige careers and desi dating.",
     datePublished: "2026-12-07",
-    dateModified: "2026-12-07",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "BigLaw associate. Investment banker. Management consultant. Your parents are thrilled. Your dating life is in shambles. Here's why.",
@@ -566,7 +566,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
       },
       {
         q: "What do BigLaw, banking and consulting hours actually mean for your social life?",
-        a: "BigLaw associates in major markets routinely work 2,000 to 2,400 billable hours per year, which is 50 to 60 actual hours per week minimum. First-year investment banking analysts are routinely at 80 to 100 hours per week during deal season. Management consulting means being away from your home city three to four nights per week. Dating in these conditions is not impossible but it requires extraordinary efficiency and an extraordinarily understanding partner.",
+        a: "BigLaw associates in major markets routinely work 2,000 to 2,400 billable hours per year, which is 50 to 60 actual hours per week minimum. First-year investment banking analysts can work 80 to 100 hours per week on live deals, even though some banks, including JPMorgan since 2024, cap most junior weeks at 80. Management consulting means being away from your home city three to four nights per week. Dating in these conditions is not impossible but it requires extraordinary efficiency and an extraordinarily understanding partner.",
       },
       {
         q: "How do you actually meet people when you work these hours?",
@@ -592,7 +592,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The careers that most impress South Asian families are precisely the ones engineered to consume you. BigLaw is not a 9-to-6 with interesting work. It is a billable hour machine where associates regularly work 2,000 to 2,400 hours per year, which translates to 50 to 60 hours per week minimum, substantially more during deals or trials. Investment banking first-year analysts in major markets regularly work 80 to 100 hours per week during live deals. Management consulting means being in a client city three to four nights per week, every week.",
+        text: "The careers that most impress South Asian families are precisely the ones engineered to consume you. BigLaw is not a 9-to-6 with interesting work. It is a billable hour machine where associates regularly work 2,000 to 2,400 hours per year, which translates to 50 to 60 hours per week minimum, substantially more during deals or trials. Investment banking first-year analysts can work 80 to 100 hours per week during live deals. Some banks now cap most junior weeks at 80, with exceptions for those same deals. Management consulting means being in a client city three to four nights per week, every week.",
       },
       {
         type: "p",
@@ -674,12 +674,12 @@ export const careerLifeDatingPosts: JournalPost[] = [
       "Desi Dating in Grad School: The Stipend, the Timeline and the Dissertation",
     seoTitle: "Desi Dating in Grad School: The Stipend and the Dissertation",
     metaDescription:
-      "A $30k/year stipend. A 5-to-7-year program. Parents who don't fully understand why you need a PhD. Somehow you're supposed to find a partner in there. The honest guide to desi dating in grad school.",
+      "A student stipend. A 5-to-7-year program. Parents who don't fully understand why you need a PhD. Somehow you're supposed to find a partner in there. The honest guide to desi dating in grad school.",
     datePublished: "2026-12-13",
-    dateModified: "2026-12-13",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "A $30k/year stipend. A 5-to-7-year program. Parents who don't fully understand why you need a PhD. And somehow you're supposed to find a partner in there.",
+      "A student stipend. A 5-to-7-year program. Parents who don't fully understand why you need a PhD. And somehow you're supposed to find a partner in there.",
     relatedSlugs: [
       "nri-dating-challenges",
       "desi-dating-residency-medicine",
@@ -692,7 +692,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
       },
       {
         q: "Is the financial reality of grad school stipends a real dating obstacle?",
-        a: "Yes, practically and psychologically. Practically: stipend dating means $30k to $40k per year in expensive university cities, which limits what you can do and creates real asymmetry when dating people with professional salaries. Psychologically: many South Asian people absorb the message that financial status is central to romantic value. Being in the low-income phase of a prestigious intellectual path is genuinely dissonant with that framework.",
+        a: "Yes, practically and psychologically. Practically: stipend dating often means living on far less than your friends earn, sometimes in expensive university cities, which limits what you can do and creates real asymmetry when dating people with professional salaries. Psychologically: many South Asian people absorb the message that financial status is central to romantic value. Being in the low-income phase of a prestigious intellectual path is genuinely dissonant with that framework.",
       },
       {
         q: "What are the specific power dynamics to navigate when dating within your department?",
@@ -706,7 +706,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "You are five years into a PhD program. Your stipend is $32,000 a year in a city where a studio costs $1,800 per month. You have not had a real vacation since your undergrad spring break. Your parents support the decision in principle and slightly panic about it in practice because they cannot explain your research to their friends. And somewhere in this, you are supposed to be finding a life partner.",
+        text: "You are five years into a PhD program. Your stipend barely covers rent in an expensive city. You have not had a real vacation since your undergrad spring break. Your parents support the decision in principle and slightly panic about it in practice because they cannot explain your research to their friends. And somewhere in this, you are supposed to be finding a life partner.",
       },
       {
         type: "p",
@@ -738,7 +738,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Graduate stipends in the humanities and social sciences range from about $20,000 to $40,000 per year in American universities. In expensive cities like New York, Boston and San Francisco, this produces a financial situation that is genuinely constrained. Stipend dating is real: what you can do, where you can go and the asymmetry that emerges when you are dating someone with a professional salary require conscious navigation.",
+        text: "Graduate stipends vary widely by school and field. At the high end, Columbia lists about $50,000 for 12 months in 2026 to 2027, and many programs pay far less. In expensive cities like New York, Boston and San Francisco, this produces a financial situation that is genuinely constrained. Stipend dating is real: what you can do, where you can go and the asymmetry that emerges when you are dating someone with a professional salary require conscious navigation.",
       },
       {
         type: "p",

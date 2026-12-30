@@ -1,5 +1,14 @@
 # Changelog
 
+## fix(ci): PR screenshots list each change once (2026-12-29)
+
+- The description used to show every page that looked different, so one new footer link produced hundreds of pictures. It now lists each distinct change once with the number of pages it is on, one phone picture with BEFORE and AFTER side by side and the desktop view folded away. Limits are 12 items and 16 pictures. Replaying the Toronto show PR gives 12 items and 16 pictures instead of 334 images.
+- Each page is compared block by block (navigation, each section, footer), so content added higher up no longer marks everything below it as changed. A stylesheet change is checked even when text changed in the same PR, on a sample of pages, and the description says how many were opened.
+- The shader background and other canvas drawings are left out of the pictures because they draw differently on every load.
+- A picture or font file replaced under the same name is now noticed and pictured, including names with spaces or brackets. So is a border that got thicker, even by one pixel.
+- A page that will not load is listed as not pictured while the other pictures still publish.
+- Long sections are cropped to the change itself, restyled content gets the pink box too and FAQ answers are opened before each picture. If the pictures cannot be taken or published, the description says so instead of showing pictures from an older commit.
+
 ## content(journal): link the India dating app guide with related India articles (2026-12-30)
 
 - The Hinge in India and India dating culture articles link to `/journal/best-dating-apps-in-india`, and the guide lists both as related reading once they are published.

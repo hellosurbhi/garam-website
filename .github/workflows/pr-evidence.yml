@@ -1,8 +1,8 @@
 name: PR screenshots
 
-# Puts phone + desktop screenshots of the changed areas, and the Vercel preview
-# link when there is one, into the PR description for every PR that changes
-# something visible.
+# Lists each distinct visual change once in the PR description, with a BEFORE and
+# AFTER picture, the number of pages it is on and the Vercel preview link when
+# there is one. A footer edit on 300 pages is one item, not 600 pictures.
 #
 # WHY pull_request + polling instead of a deployment_status trigger: a
 # deployment_status workflow fires for every preview build of every PR and
@@ -44,6 +44,12 @@ on:
       - "astro.config.mjs"
       - "package.json"
       - "package-lock.json"
+      # A change to the tool itself must be tried on its own PR.
+      - "scripts/pr-evidence.mjs"
+      - "scripts/pr-evidence/**"
+      - ".github/workflows/pr-evidence.yml"
+      - "scripts/build-smoke-fixture.mjs"
+      - "tests/smoke/static-preview.mjs"
 
 permissions: {}
 
@@ -69,7 +75,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
           cache: npm
@@ -125,11 +131,12 @@ jobs:
           done
           BEFORE_URL=http://127.0.0.1:4331 AFTER_URL=http://127.0.0.1:4332 node scripts/pr-evidence.mjs shoot
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: pr-screenshots
           path: ${{ runner.temp }}/shots
-          retention-days: 1
+          # The description links to this run for the full per-page list.
+          retention-days: 14
           if-no-files-found: error
 
   publish:
@@ -160,10 +167,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: pr-screenshots
           path: ${{ github.workspace }}/shots
@@ -173,8 +180,12 @@ jobs:
           set -euo pipefail
           # WHY: the capture job runs PR code, so its output is untrusted data.
           # Only plain image and data file names are allowed through.
-          if find "$OUT_DIR" -type f | sed "s|^$OUT_DIR/||" | grep -vE '^[A-Za-z0-9._-]+\.(png|json|txt)$'; then
-            echo "Unexpected file in the capture output" >&2
+          # WHY a count and never the names: they are untrusted, and a printed
+          # name can be read as a workflow command.
+          names=$(find "$OUT_DIR" -type f) || { echo "Cannot list the capture output" >&2; exit 1; }
+          bad=$(printf '%s\n' "$names" | sed "s|^$OUT_DIR/||" | grep -cvE '^[A-Za-z0-9._-]+\.(png|json|txt|md)$' || true)
+          if [ "$bad" != "0" ]; then
+            echo "$bad unexpected file names in the capture output" >&2
             exit 1
           fi
           base=$(cat "$OUT_DIR/base-sha.txt")
@@ -183,7 +194,9 @@ jobs:
           # wrote is only trusted when it matches what GitHub says.
           expected=$(gh api "repos/$REPO/compare/$BASE_BRANCH_SHA...$SHA" --jq .merge_base_commit.sha)
           [ "$base" = "$expected" ] || { echo "Base commit in capture output does not match GitHub" >&2; exit 1; }
-          echo "BASE_SHA=$base" >> "$GITHUB_ENV"
+          # WHY before anything is pushed: only the pictures named by a report
+          # that passes the count and size limits are ever copied.
+          node scripts/pr-evidence.mjs validate > "$RUNNER_TEMP/images.txt"
 
       # WHY a long-lived pr-screenshots branch despite "main is the only
       # long-lived branch": the owner chose it explicitly (2026-12-14) as the
@@ -200,10 +213,13 @@ jobs:
           git remote add origin "https://github.com/$REPO.git"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # WHY sparse and blobless: the branch holds every PR's pictures, and
+          # downloading all of them would slow each run more than the last.
+          git sparse-checkout set "$dest"
           for attempt in 1 2 3; do
             if git -c "http.https://github.com/.extraheader=$auth" ls-remote --exit-code --heads origin pr-screenshots >/dev/null; then
-              git -c "http.https://github.com/.extraheader=$auth" fetch -q --depth 1 origin pr-screenshots
-              git checkout -q -B pr-screenshots FETCH_HEAD
+              git -c "http.https://github.com/.extraheader=$auth" fetch -q --depth 1 --filter=blob:none origin pr-screenshots
+              git -c "http.https://github.com/.extraheader=$auth" checkout -q -B pr-screenshots FETCH_HEAD
             elif git show-ref --verify --quiet refs/heads/pr-screenshots; then
               # WHY: a failed first push leaves the local branch behind, and a
               # second --orphan of the same name exits before the retry push.
@@ -211,14 +227,14 @@ jobs:
             else
               git checkout -q --orphan pr-screenshots
             fi
+            # No images and none from an earlier run of this commit: done.
+            if [ ! -s "$RUNNER_TEMP/images.txt" ] && [ -z "$(git ls-files "$dest")" ]; then exit 0; fi
+            # A rerun of this commit replaces its own pictures, so none are left
+            # behind that the description no longer shows.
+            git rm -q --ignore-unmatch "$dest/*.png"
             mkdir -p "$dest"
-            # WHY nullglob: a PR with no visible change produces no images, and a
-            # plain glob would pass the literal pattern to cp and fail the job.
-            shopt -s nullglob
-            files=("$OUT_DIR"/*.png)
-            if [ "${#files[@]}" -eq 0 ]; then exit 0; fi
-            cp "${files[@]}" "$dest/"
-            git add "$dest"
+            while read -r name; do cp "$OUT_DIR/$name" "$dest/"; done < "$RUNNER_TEMP/images.txt"
+            if [ -s "$RUNNER_TEMP/images.txt" ]; then git add "$dest"; fi
             # WHY the diff check: a rerun after a failed description update
             # copies identical PNGs, and a plain commit then exits 1 under set -e
             # so the rerun never reached the push or the body step. The push
@@ -248,7 +264,7 @@ jobs:
               case "$state" in
                 success)
                   url=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].environment_url' || true)
-                  [ -n "$url" ] && echo "PREVIEW_URL=$url" >> "$GITHUB_ENV"
+                  [[ "$url" =~ ^https://[A-Za-z0-9.-]+\.vercel\.app/?$ ]] && echo "PREVIEW_URL=$url" >> "$GITHUB_ENV"
                   exit 0
                   ;;
                 failure|error)
@@ -265,3 +281,31 @@ jobs:
         run: node scripts/pr-evidence.mjs body
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+  # WHY a separate job: when capture or publish fails, the description would keep
+  # the previous commit's pictures as if they were current.
+  report-failure:
+    name: PR screenshots (report failure)
+    needs: [capture, publish]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write # say in the description that the pictures are missing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: node scripts/pr-evidence.mjs failed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

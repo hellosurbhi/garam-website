@@ -9,6 +9,10 @@
 - A page that will not load is listed as not pictured while the other pictures still publish.
 - Long sections are cropped to the change itself, restyled content gets the pink box too and FAQ answers are opened before each picture. If the pictures cannot be taken or published, the description says so instead of showing pictures from an older commit.
 
+## content(journal): link the India dating app guide with related India articles (2026-12-30)
+
+- The Hinge in India and India dating culture articles link to `/journal/best-dating-apps-in-india`, and the guide lists both as related reading once they are published.
+
 ## content(journal): second claim correction pass on the 2027 refresh (2026-12-30)
 
 - Removed weekly show promises, unsupported app audience size comparisons, "largest" and "only" style show claims and dating show history firsts. The show is described as one blind date and about 90 minutes.

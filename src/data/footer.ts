@@ -2,7 +2,7 @@ import { SOCIAL_URLS } from "@/data/socials";
 import { cities } from "@/data/cities";
 import type { CityData } from "@/data/cities";
 import { allEvents, TBA_CITY_SLUGS, isDisplayable } from "@/data/events";
-import { getUpcomingDated } from "@/utils/eventFilters";
+import { getListedShows } from "@/utils/eventFilters";
 
 export interface FooterLink {
   label: string;
@@ -16,16 +16,11 @@ function cityLabel(c: CityData): string {
 }
 
 function buildFooterShowLinks(): FooterLink[] {
-  // Mirror the tickets page (src/pages/tickets.astro): confirmed upcoming cities
-  // first (soonest date first), then TBA cities. A prior version interleaved TBA
-  // and confirmed cities in raw array order, so a cancelled/TBA city (no active
-  // show) could outrank cities with real, ticketed upcoming shows. Partitioning
-  // confirmed-vs-TBA via the same getUpcomingDated() util the tickets page uses
-  // keeps the two pages consistent and guarantees confirmed shows always rank first.
+  // Match the tickets page before deduplicating cities and filling open slots.
   const seen = new Set<string>();
   const slugs: string[] = [];
 
-  for (const e of getUpcomingDated(allEvents)) {
+  for (const e of getListedShows(allEvents)) {
     if (!e.citySlug || seen.has(e.citySlug)) continue;
     seen.add(e.citySlug);
     slugs.push(e.citySlug);

@@ -35,8 +35,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form and tell us you're in Auckland. We read every application and get in touch if you're picked.",
       },
       {
-        q: "Is there Indian speed dating in Auckland?",
-        a: "Not from us. Garam Masala Dating is a live comedy show where two strangers go on a blind date on stage, then everyone stays for a singles mixer. Auckland isn't booked so far, so the waitlist is the way to hear about it.",
+        q: "Is this Indian speed dating in Auckland?",
+        a: "Not from us. Garam Masala Dating is a live comedy show where two strangers go on a blind date on stage, then everyone stays for a singles mixer. Auckland doesn't have a date yet, so the waitlist is the way to hear about it.",
       },
       {
         q: "Where do South Asian singles in Auckland meet?",
@@ -113,8 +113,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Apply through the casting form any time. We look for people who are actually single, fine with being the centre of attention and up for a night they can't predict.",
       },
       {
-        q: "Is there Indian speed dating in Wellington?",
-        a: "We don't run speed dating. Our show puts two real singles on a blind date on stage with comedians hosting, and the mixer afterwards is where the rest of the room gets to meet. Wellington isn't booked so far, so join the waitlist to hear when it is.",
+        q: "Is this Indian speed dating in Wellington?",
+        a: "We don't run speed dating. Our show puts two real singles on a blind date on stage with comedians hosting, and the mixer afterwards is where the rest of the room gets to meet. Wellington doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
         q: "Where do South Asian singles in Wellington meet?",
@@ -190,8 +190,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Send in the casting form and mention you're in Canterbury. If you'd rather decide on the night, the hosts ask the audience for volunteers at every show.",
       },
       {
-        q: "Is there Indian speed dating in Christchurch?",
-        a: "That's not what we do. Garam Masala Dating is a 90-minute comedy show built around a real blind date on stage, followed by a mixer for the audience. We haven't booked Christchurch so far, so the waitlist is where to start.",
+        q: "Is this Indian speed dating in Christchurch?",
+        a: "That's not what we do. Garam Masala Dating is a 90-minute comedy show built around a real blind date on stage, followed by a mixer for the audience. We haven't booked Christchurch yet, so the waitlist is where to start.",
       },
       {
         q: "Where do South Asian singles in Christchurch meet?",
@@ -267,8 +267,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form wherever you are in Fiji, Suva and Nadi included. We read every one.",
       },
       {
-        q: "Is there Indian speed dating in Fiji?",
-        a: "Not through us. Our show is a live blind date on stage with comedians hosting and the crowd voting on a second date, then a mixer. Fiji isn't on the calendar so far, so join the waitlist to hear when it is.",
+        q: "Is this Indian speed dating in Fiji?",
+        a: "Not through us. Our show is a live blind date on stage with comedians hosting and the crowd voting on a second date, then a mixer. Fiji doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
         q: "Where do Indo-Fijian singles meet?",
@@ -345,8 +345,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Apply through the casting form and tell us you're in Nadi or the west. We're looking for people who are single and happy to have a room full of people watching their first date.",
       },
       {
-        q: "Is there speed dating in Nadi?",
-        a: "We don't do speed dating. It's a comedy show where two singles meet for the first time on stage and the audience votes on a second date, with a mixer after. Nadi isn't booked so far, so the waitlist is how you'll hear.",
+        q: "Is this speed dating in Nadi?",
+        a: "We don't do speed dating. It's a comedy show where two singles meet for the first time on stage and the audience votes on a second date, with a mixer after. Nadi doesn't have a date yet, so the waitlist is how you'll hear.",
       },
       {
         q: "Where do Indo-Fijian singles in Nadi meet?",
@@ -421,8 +421,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. The casting form is open to anyone in Lautoka and western Viti Levu. Apply now and we'll reach out if you're selected.",
       },
       {
-        q: "Is there speed dating in Lautoka?",
-        a: "Not from us. We bring a live show where a real blind date happens on stage and the whole room stays for a mixer after. Lautoka isn't booked so far, so join the waitlist if you'd like it to be.",
+        q: "Is this speed dating in Lautoka?",
+        a: "Not from us. We bring a live show where a real blind date happens on stage and the whole room stays for a mixer after. Lautoka doesn't have a date yet, so join the waitlist if you'd like it to be.",
       },
       {
         q: "Where do Indo-Fijian singles in Lautoka meet?",
@@ -496,8 +496,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form and tell us you're in Nairobi, whether that's Parklands, Westlands or anywhere else. We read every application.",
       },
       {
-        q: "Is there Indian speed dating in Nairobi?",
-        a: "We don't run speed dating. Garam Masala Dating is a live comedy show with a real first date on stage and a singles mixer afterwards. Nairobi isn't booked so far, so join the waitlist to hear when it is.",
+        q: "Is this Indian speed dating in Nairobi?",
+        a: "We don't run speed dating. Garam Masala Dating is a live comedy show with a real first date on stage and a singles mixer afterwards. Nairobi doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
         q: "Where do desi singles in Nairobi meet?",
@@ -574,8 +574,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Apply through the casting form and say you're on the coast. We get in touch if you're selected, and the hosts also ask for volunteers from the audience on the night.",
       },
       {
-        q: "Is there Indian speed dating in Mombasa?",
-        a: "Not from us. Our night is a 90-minute comedy show where two strangers go on a first date on stage, then the audience gets its own mixer. Mombasa isn't booked so far, so the waitlist is the place to start.",
+        q: "Is this Indian speed dating in Mombasa?",
+        a: "Not from us. Our night is a 90-minute comedy show where two strangers go on a first date on stage, then the audience gets its own mixer. Mombasa doesn't have a date yet, so the waitlist is the place to start.",
       },
       {
         q: "Where do desi singles in Mombasa meet?",
@@ -651,8 +651,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. The casting form is open to anyone in Dar, from Upanga to Oyster Bay and beyond. Apply and we'll contact you if you're picked.",
       },
       {
-        q: "Is there Indian speed dating in Dar es Salaam?",
-        a: "We don't do speed dating. We do a live blind date on stage with comedians hosting, an audience vote and a mixer after. Dar isn't booked so far, so join the waitlist and we'll keep you posted.",
+        q: "Is this Indian speed dating in Dar es Salaam?",
+        a: "We don't do speed dating. We do a live blind date on stage with comedians hosting, an audience vote and a mixer after. Dar doesn't have a date yet, so join the waitlist and we'll keep you posted.",
       },
       {
         q: "Where do desi singles in Dar meet?",
@@ -729,8 +729,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form and tell us you're in Joburg. We want people who are single, comfortable in the spotlight and up for an unpredictable night.",
       },
       {
-        q: "Is there Indian speed dating in Johannesburg?",
-        a: "Not from us. Garam Masala Dating is a comedy show built around a real first date on stage, and the mixer afterwards is where the audience meets each other. Joburg isn't on the calendar so far, so join the waitlist.",
+        q: "Is this Indian speed dating in Johannesburg?",
+        a: "Not from us. Garam Masala Dating is a comedy show built around a real first date on stage, and the mixer afterwards is where the audience meets each other. Joburg doesn't have a date yet, so join the waitlist.",
       },
       {
         q: "Where do desi singles in Joburg meet?",
@@ -812,8 +812,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Apply through the casting form, whether you're in Chatsworth, Phoenix, Tongaat or anywhere else in Durban. We read every application.",
       },
       {
-        q: "Is there Indian speed dating in Durban?",
-        a: "We don't run speed dating. It's a live show where two singles meet on stage for a first date, the room votes on a second one and everybody mixes afterwards. Durban isn't booked so far, so join the waitlist to hear when it is.",
+        q: "Is this Indian speed dating in Durban?",
+        a: "We don't run speed dating. It's a live show where two singles meet on stage for a first date, the room votes on a second one and everybody mixes afterwards. Durban doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
         q: "Where do desi singles in Durban meet?",
@@ -895,8 +895,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form and mention Cape Town. Students, professionals and recent arrivals are all welcome to apply.",
       },
       {
-        q: "Is there Indian speed dating in Cape Town?",
-        a: "Not through us. We put on a live comedy dating show: a real blind date on stage, then a mixer where the audience meets. Cape Town isn't booked so far, so the waitlist is how you'll find out.",
+        q: "Is this Indian speed dating in Cape Town?",
+        a: "Not through us. We put on a live comedy dating show: a real blind date on stage, then a mixer where the audience meets. Cape Town doesn't have a date yet, so the waitlist is how you'll find out.",
       },
       {
         q: "Where do desi singles in Cape Town meet?",
@@ -972,8 +972,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. The casting form is open across the island. Fair warning: on an island where everyone knows everyone, people will hear about your date.",
       },
       {
-        q: "Is there speed dating in Mauritius?",
-        a: "We don't do speed dating. Our show is 90 minutes of comedy around a real first date on stage, with a singles mixer after. Mauritius isn't booked so far, so join the waitlist to hear when that changes.",
+        q: "Is this speed dating in Mauritius?",
+        a: "We don't do speed dating. Our show is 90 minutes of comedy around a real first date on stage, with a singles mixer after. Mauritius doesn't have a date yet, so join the waitlist to hear when that changes.",
       },
       {
         q: "Where do Mauritian singles meet?",
@@ -1058,8 +1058,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Apply through the casting form and tell us you're in Trinidad. We'll reach out if you're selected.",
       },
       {
-        q: "Is there Indian speed dating in Trinidad?",
-        a: "Not from us. Garam Masala Dating is a live show where two strangers go on a first date on stage and the audience votes on a second. Trinidad isn't booked so far, so join the waitlist to hear when it is.",
+        q: "Is this Indian speed dating in Trinidad?",
+        a: "Not from us. Garam Masala Dating is a live show where two strangers go on a first date on stage and the audience votes on a second. Trinidad doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
         q: "Where do Indo-Trinidadian singles meet?",
@@ -1141,8 +1141,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form and say you're from south Trinidad. We read every application.",
       },
       {
-        q: "Is there speed dating in San Fernando?",
-        a: "We don't run speed dating. We bring a comedy show with a real blind date on stage and a mixer for everyone after. Nothing is booked for San Fernando so far, so the waitlist is the way to hear.",
+        q: "Is this speed dating in San Fernando?",
+        a: "We don't run speed dating. We bring a comedy show with a real blind date on stage and a mixer for everyone after. There's no San Fernando date yet, so the waitlist is the way to hear.",
       },
       {
         q: "Where do Indo-Trinidadian singles in the south meet?",
@@ -1224,8 +1224,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. The casting form is open to anyone in Chaguanas and central. Apply now and we'll get in touch if you're picked.",
       },
       {
-        q: "Is there speed dating in Chaguanas?",
-        a: "Not through us. It's a live comedy dating show: a first date on stage, an audience vote and a singles mixer to finish. Chaguanas isn't booked so far, so join the waitlist.",
+        q: "Is this speed dating in Chaguanas?",
+        a: "Not through us. It's a live comedy dating show: a first date on stage, an audience vote and a singles mixer to finish. Chaguanas doesn't have a date yet, so join the waitlist.",
       },
       {
         q: "Where do Indo-Trinidadian singles in central meet?",
@@ -1307,8 +1307,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Apply through the casting form whether you live in Georgetown, on the Essequibo coast or abroad with plans to be home.",
       },
       {
-        q: "Is there speed dating in Georgetown?",
-        a: "We don't do speed dating. Two singles go on a first date on stage, comedians host, the crowd votes and then everyone mixes. Georgetown isn't booked so far, so join the waitlist to hear about it.",
+        q: "Is this speed dating in Georgetown?",
+        a: "We don't do speed dating. Two singles go on a first date on stage, comedians host, the crowd votes and then everyone mixes. Georgetown doesn't have a date yet, so join the waitlist to hear about it.",
       },
       {
         q: "Where do Indo-Guyanese singles meet?",
@@ -1390,8 +1390,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form and tell us you're in Berbice. We'll contact you if you're selected.",
       },
       {
-        q: "Is there speed dating in Berbice?",
-        a: "Not from us. We put on a live show with a real blind date on stage and a mixer afterwards, and it's a lot less awkward than it sounds. Berbice isn't booked so far, so join the waitlist to hear when it is.",
+        q: "Is this speed dating in Berbice?",
+        a: "Not from us. We put on a live show with a real blind date on stage and a mixer afterwards, and it's a lot less awkward than it sounds. Berbice doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
         q: "Where do Indo-Guyanese singles in Berbice meet?",
@@ -1465,15 +1465,15 @@ export const internationalOtherCities: Record<string, CityData> = {
       },
       {
         q: "Is there a show for Hindustani Surinamese in the Netherlands?",
-        a: "Nothing is booked in Suriname or the Netherlands so far. Join the waitlist and we'll email you when a date is set.",
+        a: "There's no Suriname or the Netherlands date yet. Join the waitlist and we'll email you when a date is set.",
       },
       {
         q: "Can I apply to be a dater on stage in Paramaribo?",
         a: "Yes. The casting form is open to anyone in Paramaribo. Apply and we'll reach out if you're picked.",
       },
       {
-        q: "Is there speed dating in Paramaribo?",
-        a: "We don't run speed dating. Our show is a blind date on stage, hosted by comedians, with a singles mixer when it ends. Paramaribo isn't booked so far, so the waitlist is where to sign up.",
+        q: "Is this speed dating in Paramaribo?",
+        a: "We don't run speed dating. Our show is a blind date on stage, hosted by comedians, with a singles mixer when it ends. Paramaribo doesn't have a date yet, so the waitlist is where to sign up.",
       },
       {
         q: "Where do Hindustani singles in Paramaribo meet?",
@@ -1555,8 +1555,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Apply through the casting form and tell us you're in Panama City. We read every application.",
       },
       {
-        q: "Is there Indian speed dating in Panama City?",
-        a: "Not from us. It's a live comedy show with a real first date on stage and a mixer for the audience after. Nothing is booked in Panama so far, so join the waitlist to hear when that changes.",
+        q: "Is this Indian speed dating in Panama City?",
+        a: "Not from us. It's a live comedy show with a real first date on stage and a mixer for the audience after. There's no Panama date yet, so join the waitlist to hear when that changes.",
       },
       {
         q: "Where do desi singles in Panama City meet?",
@@ -1638,8 +1638,8 @@ export const internationalOtherCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form and tell us you're on the island. Med students, doctors, remote workers and everyone else are welcome to apply.",
       },
       {
-        q: "Is there Indian speed dating in San Juan?",
-        a: "We don't do speed dating. We do a 90-minute comedy show where two strangers have their first date on stage, then a mixer for the whole room. San Juan isn't booked so far, so join the waitlist.",
+        q: "Is this Indian speed dating in San Juan?",
+        a: "We don't do speed dating. We do a 90-minute comedy show where two strangers have their first date on stage, then a mixer for the whole room. San Juan doesn't have a date yet, so join the waitlist.",
       },
       {
         q: "Where do desi singles in San Juan meet?",

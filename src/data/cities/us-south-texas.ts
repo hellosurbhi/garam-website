@@ -143,7 +143,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
       },
       {
         q: "Is there Indian speed dating in Houston?",
-        a: "Occasionally, alongside matrimonial events, and both run formal. Here two real singles date on stage, the crowd votes and the mixer does what speed dating promises without a timer.",
+        a: "Now and then, and it tends to be formal, like the matrimonial events. Here two real singles date on stage, the crowd votes and the mixer does what speed dating promises without a timer.",
       },
       {
         q: "Where do desi singles in Houston actually meet?",

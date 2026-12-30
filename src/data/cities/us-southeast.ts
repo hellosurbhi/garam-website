@@ -803,7 +803,7 @@ export const usSoutheastCities: Record<string, CityData> = {
       },
       {
         q: "Can't I just go to a DC show instead?",
-        a: "You could, but that's not the plan. Hopkins alone has enough of a desi community for Baltimore to have its own night, and every Baltimore signup on the waitlist helps make the case.",
+        a: "Once DC has a date, sure. But Hopkins alone has enough of a desi community for Baltimore to have its own night, and every Baltimore signup on the waitlist helps make the case.",
       },
     ],
     sections: [

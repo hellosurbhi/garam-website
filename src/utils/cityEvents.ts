@@ -16,6 +16,7 @@ import {
 } from "./eventDate";
 import { formatVenueAddress } from "./eventCity";
 import { showDay } from "./eventZone";
+import { vendorFromUrl } from "../lib/analyticsCapture";
 
 /** True when there is somewhere to buy. "" and "#" both mean no link yet. */
 export function hasTicketLink(e: EventEntry): boolean {
@@ -293,7 +294,7 @@ export function buildLiveCityCopy(
       ? "Tickets are not on sale yet."
       : soon
         ? `Tickets go on sale ${formatOnSaleDate(live.onSaleAt!, live.timezone)}.`
-        : `<a href="/api/go/${live.slug}" target="_blank" rel="noopener">Tickets are on sale now</a>.`;
+        : `<a href="/api/go/${live.slug}" target="_blank" rel="noopener" data-go-ticket data-event-slug="${live.slug}" data-event-vendor="${vendorFromUrl(live.url)}" data-event-city="${city.displayName}" data-event-date="${live.isoDate}" data-cta-position="city_faq" data-cta-text="Tickets are on sale now">Tickets are on sale now</a>.`;
   const where = venue
     ? [venue, live.venue?.streetAddress].filter(Boolean).join(", ")
     : `${city.displayName}`;

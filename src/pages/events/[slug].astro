@@ -56,7 +56,9 @@ export async function getStaticPaths() {
   return Promise.all(
     // Ended shows redirect to their city (astro.config.mjs) and get no page.
     allEvents
-      .filter((e) => !isEndedShow(e))
+      .filter(
+        (e) => !isEndedShow(e, new Date(import.meta.env.BUILD_STARTED_AT)),
+      )
       .map(async (event) => {
         const shouldFetch =
           event.ticketSource === "our-eventbrite" &&

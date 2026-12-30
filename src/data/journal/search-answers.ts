@@ -780,7 +780,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "Explicit dowry is illegal in India and largely rejected by diaspora families, but informal financial expectations around marriage persist. Here's the honest breakdown.",
     datePublished: "2026-09-30",
-    dateModified: "2026-12-30",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "The formal dowry system has mostly ended. The informal financial expectations around marriage have not. Here's the honest breakdown.",

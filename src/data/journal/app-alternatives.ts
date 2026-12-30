@@ -1206,7 +1206,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "How do I check a dating app before paying in Australia?",
-        a: "By ABS figures, India born residents added about 522,000 people between 2015 and 2025, more than any other overseas born group. Population growth does not show how many are on a given app, so check what you see near you before paying.",
+        a: "Set up a free profile first, apply your filters and look at who actually shows up near you. Pay only if the people you want to meet are there and a paid feature solves a problem you have noticed.",
       },
     ],
     relatedSlugs: [

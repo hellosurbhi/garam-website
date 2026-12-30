@@ -410,7 +410,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble’s paid features include SuperSwipes and extra Extends for the reply window. The SuperSwipe is less powerful than Hinge’s Rose in my experience. Bumble gives one free Extend a day, and paying for more helps if you keep letting the clock expire, but solving that problem at the profile and first-message level is more sustainable than paying to buy more time.",
+        text: "Bumble’s paid features include SuperSwipes and advanced filters. The SuperSwipe is less powerful than Hinge’s Rose in my experience. If matches keep expiring, fixing your profile and first message is more sustainable than paying.",
       },
       {
         type: "h2",
@@ -440,7 +440,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "Should I pay for Hinge or Bumble as a South Asian single?",
-        a: "Start free: Hinge includes one Rose a week and Bumble includes one Extend a day. If you still want to pay for one, I would pay for Hinge in a city with a large South Asian community.",
+        a: "Start free: Hinge includes one Rose a week. If you still want to pay for one, I would pay for Hinge in a city with a large South Asian community.",
       },
     ],
     relatedSlugs: [

@@ -514,7 +514,7 @@ export const corePosts: JournalPost[] = [
       { type: "h2", text: "The singles mixer: what it is and why it works" },
       {
         type: "p",
-        text: "After the live date ends, the venue stays open and the whole room becomes a mixer. No structured rotations. No name tags. No forced icebreakers. Just 250 people who spent the last 90 minutes watching a blind date together and now have plenty to talk about.",
+        text: "After the live date ends, the venue stays open and the whole room becomes a mixer. No structured rotations. No name tags. No forced icebreakers. Just 250 people who just spent the show watching a blind date together and now have plenty to talk about.",
       },
       {
         type: "p",

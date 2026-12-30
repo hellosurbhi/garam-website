@@ -210,7 +210,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Caste still operates as a background variable in many Marathi families, particularly among Brahmin families where subcaste matching may be expected. This is not universally true, many urban Marathi families are explicitly caste-neutral, but it's worth understanding as a possible factor rather than being caught off guard. For a fuller picture of how caste intersects with modern South Asian dating, the piece on <a href='/journal/caste-dating-2026'>caste in dating in 2026</a> goes into the dynamics honestly.",
+        text: "Caste still operates as a background variable in many Marathi families, particularly among Brahmin families where subcaste matching may be expected. This is not universally true, many urban Marathi families are explicitly caste-neutral, but it's worth understanding as a possible factor rather than being caught off guard. For a fuller picture of how caste intersects with modern South Asian dating, the piece on <a href='/journal/caste-dating-2026'>caste in dating in 2027</a> goes into the dynamics honestly.",
       },
       {
         type: "h2",
@@ -668,7 +668,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The most honest thing to say about caste in dating is that claiming 'we don't care about caste' and actually not caring about caste are different things. Families that say they don't care sometimes discover they do care when a real match emerges. Understanding this in advance, having the explicit conversation with your family before you're in the middle of it, is useful even if uncomfortable. The full picture of how caste functions in modern South Asian dating is worth examining directly; the piece on <a href='/journal/caste-dating-2026'>caste in dating in 2026</a> does that without softening it.",
+        text: "The most honest thing to say about caste in dating is that claiming 'we don't care about caste' and actually not caring about caste are different things. Families that say they don't care sometimes discover they do care when a real match emerges. Understanding this in advance, having the explicit conversation with your family before you're in the middle of it, is useful even if uncomfortable. The full picture of how caste functions in modern South Asian dating is worth examining directly; the piece on <a href='/journal/caste-dating-2026'>caste in dating in 2027</a> does that without softening it.",
       },
       {
         type: "h2",

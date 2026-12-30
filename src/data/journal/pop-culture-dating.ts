@@ -697,7 +697,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The limitation is that it is produced. The narrative shape is artificial. And for all its honesty about the process, it cannot actually help you find a partner. It can only show you how other people tried. Read the <a href='/journal/indian-matchmaking-what-show-gets-right-2026'>full breakdown of what Indian Matchmaking gets right in 2026</a>.",
+        text: "The limitation is that it is produced. The narrative shape is artificial. And for all its honesty about the process, it cannot actually help you find a partner. It can only show you how other people tried. Read the <a href='/journal/indian-matchmaking-what-show-gets-right-2026'>full breakdown of what Indian Matchmaking gets right in 2027</a>.",
       },
       {
         type: "h2",

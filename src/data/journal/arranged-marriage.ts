@@ -797,7 +797,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The fix is early honesty in the biodata and first conversations. Not defensively early, but clearly early. 'I have lived in the US for twelve years. My life is here. I am culturally South Asian in values but practically quite Western in daily habits. I am looking for someone who is comfortable in both worlds.' This screens for compatibility before anyone invests significant time or emotion. If this is your situation, the piece on <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2026</a> goes deeper into how the cultural orientation question is reshaping the entire process.",
+        text: "The fix is early honesty in the biodata and first conversations. Not defensively early, but clearly early. 'I have lived in the US for twelve years. My life is here. I am culturally South Asian in values but practically quite Western in daily habits. I am looking for someone who is comfortable in both worlds.' This screens for compatibility before anyone invests significant time or emotion. If this is your situation, the piece on <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2027</a> goes deeper into how the cultural orientation question is reshaping the entire process.",
       },
       {
         type: "h2",

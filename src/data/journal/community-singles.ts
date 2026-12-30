@@ -347,7 +347,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Hindu Punjabi families, the conversation often centers more on caste, professional background, and whether the other family is \u201Cour type of people\u201D (a phrase that is doing a lot of work and everyone in the room understands completely). As I explored in <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2026</a>, the shape of family involvement in South Asian dating has evolved but not disappeared. It\u2019s just more negotiated now.",
+        text: "For Hindu Punjabi families, the conversation often centers more on caste, professional background, and whether the other family is \u201Cour type of people\u201D (a phrase that is doing a lot of work and everyone in the room understands completely). As I explored in <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2027</a>, the shape of family involvement in South Asian dating has evolved but not disappeared. It\u2019s just more negotiated now.",
       },
       {
         type: "h2",

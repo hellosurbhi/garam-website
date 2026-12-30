@@ -309,7 +309,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "They are patient with a long arc. Family positions on intercaste relationships, like family positions on most things, tend to shift over time rather than in a single conversation. The couples who survive the early friction are usually the ones who have committed to the long arc without giving up on the family relationships in the process. Read <a href='/journal/caste-dating-2026'>more about caste and dating in 2026</a> and the specific dynamics of <a href='/journal/dating-across-castes'>dating across castes</a> for deeper context.",
+        text: "They are patient with a long arc. Family positions on intercaste relationships, like family positions on most things, tend to shift over time rather than in a single conversation. The couples who survive the early friction are usually the ones who have committed to the long arc without giving up on the family relationships in the process. Read <a href='/journal/caste-dating-2026'>more about caste and dating in 2027</a> and the specific dynamics of <a href='/journal/dating-across-castes'>dating across castes</a> for deeper context.",
       },
     ],
     faqs: [
@@ -1082,7 +1082,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For more context on how the modern arranged process works, read about <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2026</a>.",
+        text: "For more context on how the modern arranged process works, read about <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2027</a>.",
       },
       {
         type: "h2",

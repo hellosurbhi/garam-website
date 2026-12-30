@@ -487,7 +487,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you\u2019re navigating the arranged vs. love marriage question right now, read about <a href='/journal/modern-arranged-marriage-2026'>what modern arranged marriage actually looks like in 2026</a>, because it\u2019s changed significantly from what any of these films show.",
+        text: "If you\u2019re navigating the arranged vs. love marriage question right now, read about <a href='/journal/modern-arranged-marriage-2026'>what modern arranged marriage actually looks like in 2027</a>, because it\u2019s changed significantly from what any of these films show.",
       },
       {
         type: "p",

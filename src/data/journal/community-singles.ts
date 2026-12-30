@@ -215,7 +215,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In New York, Garam Masala Dating consistently draws a diverse South Asian crowd including a strong Gujarati contingent. It\u2019s not Gujarati-specific, but the format (the biggest live comedy dating show followed by a mixer) is genuinely fun rather than awkward, which changes the energy in the room completely. People arrive as an audience and stay to meet each other.",
+        text: "In New York, Garam Masala Dating consistently draws a diverse South Asian crowd including a strong Gujarati contingent. It\u2019s not Gujarati-specific, but the format (America's #1 live desi comedy dating show followed by a mixer) is genuinely fun rather than awkward, which changes the energy in the room completely. People arrive as an audience and stay to meet each other.",
       },
       {
         type: "p",
@@ -347,7 +347,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Hindu Punjabi families, the conversation often centers more on caste, professional background, and whether the other family is \u201Cour type of people\u201D (a phrase that is doing a lot of work and everyone in the room understands completely). As I explored in <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2027</a>, the shape of family involvement in South Asian dating has evolved but not disappeared. It\u2019s just more negotiated now.",
+        text: "For Hindu Punjabi families, the conversation often centers more on caste, professional background and whether the other family is \u201Cour type of people\u201D (a phrase that is doing a lot of work and everyone in the room understands completely). As I explored in <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2027</a>, the shape of family involvement in South Asian dating has evolved but not disappeared. It\u2019s just more negotiated now.",
       },
       {
         type: "h2",
@@ -359,7 +359,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Punjabi singles who want to meet people outside the family referral system, South Asian singles events have become a real option. Events like Garam Masala Dating in NYC draw a mixed South Asian crowd with a consistently strong Punjabi contingent. The format (the biggest live comedy dating show followed by a mixer) creates a social context that\u2019s genuinely fun rather than an awkward biodata exchange. More importantly, it puts you in a room with people who get the cultural context without needing it explained.",
+        text: "For Punjabi singles who want to meet people outside the family referral system, South Asian singles events have become a real option. Events like Garam Masala Dating in NYC draw a mixed South Asian crowd with a consistently strong Punjabi contingent. The format (America's #1 live desi comedy dating show followed by a mixer) creates a social context that\u2019s genuinely fun rather than an awkward biodata exchange. More importantly, it puts you in a room with people who get the cultural context without needing it explained.",
       },
       {
         type: "p",

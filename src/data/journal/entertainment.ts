@@ -26,7 +26,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The other thing worth knowing is that Indian comedy in NYC is not monolithic. You have traditional stand-up nights that happen to skew South Asian, roast formats, storytelling shows, and then Garam Masala Dating, which is the #1 desi comedy dating show where real South Asian singles go on blind dates on stage in front of 250 people. Different nights serve different moods. Figure out what you are actually looking for before you commit.",
+        text: "The other thing worth knowing is that Indian comedy in NYC is not monolithic. You have traditional stand-up nights that happen to skew South Asian, roast formats, storytelling shows and then Garam Masala Dating, which is the #1 desi comedy dating show where real South Asian singles go on blind dates on stage in front of 250 people. Different nights serve different moods. Figure out what you are actually looking for before you commit.",
       },
       {
         type: "h2",
@@ -430,7 +430,7 @@ export const entertainmentPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is Garam Masala Dating inspired by Indian Matchmaking?",
-        a: "The shows exist in the same cultural space but are structurally different. Indian Matchmaking is a produced Netflix series with a professional matchmaker. Garam Masala Dating is the biggest live, unscripted comedy dating show where two South Asian singles meet on stage in front of 250 people. No editors, no episode arcs, no professional matchmaker, just two hosts, two contestants, and a live audience.",
+        a: "The shows exist in the same cultural space but are structurally different. Indian Matchmaking is a produced Netflix series with a professional matchmaker. Garam Masala Dating is a live, unscripted comedy dating show where two South Asian singles meet on stage in front of 250 people. No editors, no episode arcs, no professional matchmaker, just two hosts, two contestants, and a live audience.",
       },
       {
         q: "Is there a live version of Indian Matchmaking?",

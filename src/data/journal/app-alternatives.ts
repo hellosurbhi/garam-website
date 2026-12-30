@@ -248,7 +248,7 @@ export const appAlternativesPosts: JournalPost[] = [
       pros: [
         "South Asian cultural context is built in, no explaining yourself",
         "4 million users worldwide by the company’s own count",
-        "Strong pools in major metros like NYC, Chicago, Houston and the Bay Area",
+        "Most useful in metros with large South Asian communities like NYC, Chicago, Houston and the Bay Area",
       ],
       cons: [
         "Match volume drops off sharply outside big South Asian metros",
@@ -388,7 +388,7 @@ export const appAlternativesPosts: JournalPost[] = [
     dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "Hinge is one of the biggest dating apps in America and Indians use it, but plenty of South Asian users find matches far easier to get than relationships. Here\u2019s why.",
+      "Hinge is a mainstream dating app in America and Indians use it, but plenty of South Asian users find matches far easier to get than relationships. Here\u2019s why.",
     keyTakeaway:
       "For South Asian singles in the US, Hinge can bring matches without much traction: cultural context takes work to surface, family expectations rarely show in prompts and desi representation can be low outside big metros. It works best paired with a South Asian app like Dil Mil, or with in-person events where chemistry is visible immediately.",
     body: [

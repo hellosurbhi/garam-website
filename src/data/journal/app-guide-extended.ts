@@ -274,7 +274,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Use Dil Mil when cultural compatibility is a non-negotiable for you and you’re in a city where the pool is large enough to be useful. Use Hinge or Bumble when you want volume, when you’re open to dating outside the South Asian community or when you’re in a smaller city where Dil Mil’s user base is thin. If you are serious about finding a partner, I would use both.",
+        text: "Use Dil Mil when cultural compatibility is a non-negotiable for you and you’re in a city where the pool is large enough to be useful. Use Hinge or Bumble when you want a general app, when you’re open to dating outside the South Asian community or when you’re in a smaller city where Dil Mil’s user base is thin. If you are serious about finding a partner, I would use both.",
       },
       {
         type: "h2",
@@ -406,7 +406,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge gives everyone one free Rose a week to send to a standout profile. Free users and HingeOne subscribers see incoming Likes one at a time, while Hinge+ and HingeX show everyone who Liked you at once. The Rose is genuinely useful because it signals strong interest above the normal Like. For South Asian singles who are selective, one intentional Rose a week does more than a pile of Likes to people you’re lukewarm about.",
+        text: "Hinge gives everyone one free Rose a week to send to a standout profile. Seeing everyone who Liked you at once takes Hinge+ or HingeX. The Rose is genuinely useful because it signals strong interest above the normal Like. For South Asian singles who are selective, one intentional Rose a week does more than a pile of Likes to people you’re lukewarm about.",
       },
       {
         type: "p",

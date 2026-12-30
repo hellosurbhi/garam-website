@@ -46,27 +46,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to San Jose?",
-        a: "No date confirmed yet. The South Bay is a priority given the size of the community. Join the waitlist to be notified first.",
+        a: "Not booked yet. The South Bay is high on our list because the community here is so big. Join the waitlist and we'll email you when there's a date.",
       },
       {
         q: "Will the show be in San Jose or Sunnyvale?",
-        a: "Venue TBD. We are evaluating spaces across the South Bay. Waitlist members will be first to know.",
+        a: "We haven't picked. We're looking at rooms across the South Bay, and the waitlist hears first.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. South Bay applicants will be prioritized when we confirm a date.",
+        a: "Yes, and there's no reason to wait. Applications stay active for 12 months, and we start with South Bay applicants when we cast a show here.",
       },
       {
         q: "Is there Indian speed dating in San Jose or the South Bay?",
-        a: "It exists, and by every account it feels like a sprint of coffee chats. The South Bay does not lack South Asian singles, it lacks an event with actual energy. A comedy show with a live blind date and a mixer is a different category of night.",
+        a: "Yes, and people tell us it feels like a run of coffee chats. Our show is a different kind of night: a comedy show with a live blind date, an audience vote and a mixer.",
       },
       {
         q: "Where do South Asian singles in the South Bay actually meet?",
-        a: "Company events, cultural organizations, cricket leagues and badminton clubs, all of which are 60% coupled at any given time. With the largest Indian American population of any US metro, the South Bay's missing piece has never been people. It is the room.",
+        a: "Company events, cultural organizations, cricket leagues and badminton clubs, where most people are already coupled up. The South Bay has plenty of single people and not many places for them to meet.",
       },
       {
         q: "How is this different from the SF show?",
-        a: "San Francisco already hosts Garam Masala Dating. The South Bay show would be its own stop with its own cast, because asking Sunnyvale to drive to the Mission on a weeknight is how you lose half the Valley. Waitlist numbers decide how fast that happens.",
+        a: "A South Bay show would be its own night with its own cast, so nobody in Sunnyvale has to drive up to the city on a weeknight. Waitlist numbers decide how soon that happens.",
       },
     ],
     sections: [
@@ -133,27 +133,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Sacramento?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. Sacramento's growing desi community makes it a strong candidate.",
+        a: "No date yet. Sacramento's desi community keeps growing, so it's on our list. Join the waitlist to hear when it's booked.",
       },
       {
         q: "Will this draw from Davis too?",
-        a: "Yes. Sacramento and Davis are close enough that shows here would pull from both communities, creating a bigger room with more new faces.",
+        a: "Yes, we expect it to. The two are close enough to share a show, which gives you a bigger room and more new faces.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Sacramento applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in an application whenever you like. It stays active for 12 months, and Sacramento applicants get the first look for a show here.",
       },
       {
         q: "Is there Indian speed dating in Sacramento?",
-        a: "Sacramento's desi singles inherit Bay Area expectations and a fraction of the Bay Area calendar. Speed dating barely exists here. A live show with a mixer gives the capital its own night instead of another 80 West errand.",
+        a: "Barely. Most people end up driving to the Bay Area for anything like it. Our show is a blind date on stage, an audience vote and a mixer, and we'd rather bring it to you than send you down I-80.",
       },
       {
         q: "Where do South Asian singles in Sacramento actually meet?",
-        a: "Folsom and Elk Grove community circuits, state worker networks, Sac State and UC Davis Health circles and Bay Area events two hours away. The population keeps growing. The calendar has not caught up. That is our cue.",
+        a: "Community events in Folsom and Elk Grove, state jobs, Sac State, UC Davis Health and Bay Area events two hours away.",
       },
       {
-        q: "Would Davis students come to a Sacramento show?",
-        a: "Twenty minutes on the causeway, so yes. A Sacramento room always ends up part capital, part campus, which makes the mixer better for everyone.",
+        q: "Is a Sacramento show mostly students or professionals?",
+        a: "A mix. Davis is about twenty minutes away over the causeway, so the room ends up part capital and part campus.",
       },
     ],
     sections: [
@@ -216,27 +216,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Davis?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. UC Davis's desi community makes it a candidate.",
+        a: "Not booked yet. UC Davis has a desi community big enough to put it on our list. Join the waitlist and we'll let you know.",
       },
       {
         q: "Will the show draw from Sacramento too?",
-        a: "Yes. Davis and Sacramento are close enough that shows here pull from both communities. More new faces in the room.",
+        a: "Yes. Sacramento is close enough that a Davis show pulls from both, so you see more than the usual campus faces.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Davis applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill out the application now and it stays good for 12 months. When we cast locally, Davis applicants come first.",
       },
       {
         q: "Is there Indian speed dating in Davis?",
-        a: "Davis has bike lanes, farmers markets and no desi singles events whatsoever. The campus orgs cover culture, not dating. One show covers the rest.",
+        a: "Davis has bike lanes, farmers markets and no desi singles events that we know of. Campus groups cover culture, not dating.",
       },
       {
         q: "Where do UC Davis desi students actually meet?",
-        a: "Lab groups, the ARC, the MU patio and the same downtown blocks everyone cycles through daily. Three square miles of proximity with zero romantic infrastructure.",
+        a: "Lab groups, the ARC, the MU patio and the same few downtown blocks everyone bikes through every day.",
       },
       {
         q: "Davis show or Sacramento show?",
-        a: "They feed each other: the causeway is twenty minutes and both waitlists count toward one regional room. Sign up wherever you are and we will put the venue where the numbers point.",
+        a: "Possibly one show for both. The causeway is about twenty minutes and both waitlists count toward the same room, so sign up wherever you live and we'll put the venue where most of you are.",
       },
     ],
     sections: [
@@ -302,27 +302,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Irvine?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. UCI and the OC desi community make Irvine a strong candidate.",
+        a: "No date yet. Between UCI and the OC desi community, Irvine is a city we want to play. Join the waitlist to hear when it's booked.",
       },
       {
         q: "Will people come from LA?",
-        a: "Possibly. The show is designed for the OC community specifically, but Southern California attendees are always welcome.",
+        a: "Some might, and they're welcome. The show is meant for Orange County first.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Irvine applicants will be prioritized when we confirm a date.",
+        a: "Yes. Applications are open and stay active for 12 months. If you're one of our Irvine applicants, you're near the front of the line for a show here.",
       },
       {
         q: "Is there Indian speed dating in Irvine or Orange County?",
-        a: "OC gets the occasional desi mixer up toward Anaheim's Little India district, but Irvine itself, one of the most South Asian cities in Southern California, has nothing built for singles. We find that backwards and intend to fix it.",
+        a: "OC gets the occasional desi mixer, but there's very little in Irvine itself. Our show is a blind date on stage, an audience vote and a mixer.",
       },
       {
         q: "Where do South Asian singles in Irvine actually meet?",
-        a: "UCI circles, the tech and biotech campuses around the Spectrum, Diamond Jamboree adjacent food runs and community events designed for families. The city was master planned for everything except this.",
+        a: "UCI circles, the tech and biotech campuses around the Spectrum, food runs near Diamond Jamboree and community events planned for families. Irvine was master planned for everything except dating.",
       },
       {
-        q: "Will LA people drive down?",
-        a: "Some will, the 405 permitting. But the point of an Irvine show is that OC's desi singles stop being a suburb of LA's scene and get their own room, their own cast and their own mixer.",
+        q: "Why not just go to a show in LA?",
+        a: "Because Orange County has enough desi singles for its own room, its own cast and its own mixer. You also get to skip the 405.",
       },
     ],
     sections: [
@@ -388,27 +388,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Seattle?",
-        a: "No date confirmed yet. Seattle is a priority market for fall 2026. Join the waitlist for presale access and casting priority.",
+        a: "Not booked yet. Seattle is high on our list. Join the waitlist and we'll email you as soon as there's a date.",
       },
       {
         q: "Will the show be in Seattle or the Eastside?",
-        a: "Venue TBD. We are evaluating spaces in both Seattle and the Eastside. Waitlist members will be first to know.",
+        a: "We haven't decided. We're looking at rooms on both sides, and the waitlist will hear the pick first.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Seattle applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and your application stays active for 12 months. Seattle applicants are who we look at first for a local show.",
       },
       {
         q: "Is there Indian speed dating in Seattle?",
-        a: "Sporadically, and it fights the Seattle Freeze the whole way. The live show format beats the freeze structurally: nobody has to break the ice because the show does it for the entire room, and the mixer starts with 200 people already laughing.",
+        a: "Now and then, and the Seattle Freeze doesn't help. At our show nobody has to break the ice, because the whole room has just watched the same blind date.",
       },
       {
         q: "Where do South Asian singles in Seattle actually meet?",
-        a: "Work, mostly, which is the problem. Beyond the tech campuses there are UW desi orgs, cultural events on the Eastside and hiking groups where everyone is somehow already married. A dedicated desi singles night is the missing piece.",
+        a: "Mostly at work, which is the problem. Past the tech campuses there are UW desi groups, cultural events on the Eastside and hiking groups where everyone somehow turns out to be married.",
       },
       {
-        q: "Seattle or Bellevue, which side wins the venue?",
-        a: "Whichever side the waitlist tips. The honest answer is the Eastside has the density and Capitol Hill has the venues, so we are watching signups by zip code before we commit.",
+        q: "Seattle or Bellevue, which side gets the venue?",
+        a: "Whichever side the waitlist favors. The Eastside has more of the community and Capitol Hill has more of the venues, so add your city when you sign up.",
       },
     ],
     sections: [
@@ -474,27 +474,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Portland?",
-        a: "No date confirmed yet. Portland is on our West Coast expansion radar. Join the waitlist to be notified first.",
+        a: "No date yet. Portland is on our West Coast list. Join the waitlist to hear when it's booked.",
       },
       {
         q: "Will the show be in Portland or Beaverton?",
-        a: "Venue TBD. We are evaluating spaces accessible to both the city and the Washington County desi community. Waitlist members will be first to know.",
+        a: "Not decided. We want a room that works for the city and for the desi community in Washington County, and the waitlist hears first.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Portland applicants will be prioritized when we confirm a date.",
+        a: "Yes, and there's no reason to wait. Applications stay active for 12 months, and we start with Portland applicants when we cast a show here.",
       },
       {
         q: "Is there Indian speed dating in Portland?",
-        a: "Portland has speed dating for climbers, for book lovers and for people who ferment things, but not for desi singles. The west side's Intel corridor alone could fill a room. We plan to prove it.",
+        a: "Portland has speed dating for climbers, book lovers and people who ferment things, but we haven't found one for desi singles. A live dating show with a mixer seems like a fair substitute.",
       },
       {
         q: "Where do South Asian singles in Portland actually meet?",
-        a: "Intel's Hillsboro campuses, Nike and the west side tech belt, PSU and OHSU circles and community events in Beaverton. The scene is west of the river and the nightlife is east, which is half the problem right there.",
+        a: "Intel in Hillsboro, Nike and the west side tech companies, PSU and OHSU circles and community events in Beaverton. Most of the community lives west of the river and most of the nightlife is east of it.",
       },
       {
         q: "East side or west side venue?",
-        a: "Central, most likely, so the Hillsboro crowd and the inner east side both make it without a bridge crisis. The waitlist zip codes referee, as always.",
+        a: "Probably central, so people from Hillsboro and the inner east side can both get there without too many bridges. Waitlist signups will settle it.",
       },
     ],
     sections: [
@@ -560,27 +560,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Phoenix?",
-        a: "No date confirmed yet. Phoenix is on our expansion radar given the East Valley's growing desi community. Join the waitlist to be notified first.",
+        a: "Not booked yet. The East Valley's desi community is growing, which is why Phoenix is on our list. Join the waitlist and we'll email you when there's a date.",
       },
       {
         q: "Where would the show be in the Phoenix metro?",
-        a: "Venue TBD. We are evaluating spaces in the East Valley accessible to the Chandler, Gilbert, and Tempe communities. Waitlist members will be first to know.",
+        a: "No venue yet. We're looking in the East Valley, somewhere easy from Chandler, Gilbert and Tempe. The waitlist hears first.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Phoenix applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in an application whenever you like. It stays active for 12 months, and Phoenix applicants get the first look for a show here.",
       },
       {
         q: "Is there Indian speed dating in Phoenix?",
-        a: "The East Valley's desi social calendar is temples, cricket and community festivals, with singles events near zero. For one of the fastest growing desi corridors in the Southwest, that gap is the whole opportunity.",
+        a: "Very little. The East Valley calendar is temples, cricket and community festivals. The show adds a night for singles, with a blind date on stage and a mixer after.",
       },
       {
         q: "Where do South Asian singles in Phoenix actually meet?",
-        a: "Intel and the Chandler tech corridor, ASU's massive campus orbit, Gilbert community events and air conditioned proximity everywhere else. It is a car city: organic run-ins do not happen. Engineered run-ins are literally our product.",
+        a: "Intel and the Chandler tech corridor, around ASU and at community events in Gilbert. It's a car city, so you rarely just bump into someone.",
       },
       {
         q: "Chandler, Tempe or Scottsdale for the venue?",
-        a: "Tempe splits the difference between ASU and the East Valley corridor and keeps Scottsdale in range. Waitlist zip codes make the final call, climate control guaranteed either way.",
+        a: "Tempe is the front-runner, since it sits between ASU and the East Valley and Scottsdale can still reach it. Waitlist signups make the final call. It will be air conditioned wherever it lands.",
       },
     ],
     sections: [
@@ -646,27 +646,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Tucson?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. U of A's desi community makes Tucson a candidate.",
+        a: "No date yet. The U of A's desi community has Tucson on our list, and the waitlist will be told first.",
       },
       {
         q: "Will people come from Phoenix?",
-        a: "Possibly. Tucson and Phoenix are close enough that a show here could draw from both metros.",
+        a: "Some might. The two cities are close enough that a Tucson show could draw from both.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Tucson applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill out the application now and it stays good for 12 months. When we cast locally, Tucson applicants come first.",
       },
       {
         q: "Is there Indian speed dating in Tucson?",
-        a: "Tucson's desi community is university-tight and event-poor. Nothing singles-first exists here, and Phoenix is a two hour round trip. One local show changes the entire calculus.",
+        a: "Not that we've found. The desi community here is close and mostly tied to the university, and Phoenix is a long round trip for a night out.",
       },
       {
         q: "Where do South Asian singles in Tucson actually meet?",
-        a: "U of A grad circles, Banner health system cohorts and the fourth avenue and university district loop. Small pool, total context, no occasions. Our favorite kind of fix.",
+        a: "U of A grad circles, Banner hospital cohorts and the loop between Fourth Avenue and the university.",
       },
       {
-        q: "Would Phoenix desis drive down?",
-        a: "Some always do, especially when the East Valley wants a night that is not its own backyard. But a Tucson show is built for Tucson: the desert pace, the tight community and the university heartbeat.",
+        q: "Is a Tucson show just a smaller Phoenix show?",
+        a: "No. The daters are cast from Tucson and the room is Tucson's: a close community with a lot of university people. Visitors from the East Valley are welcome to drive down.",
       },
     ],
     sections: [
@@ -732,27 +732,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Las Vegas?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. Vegas's growing desi community puts it on our radar.",
+        a: "Not booked yet. The desi community in Las Vegas is growing and it's on our list. Join the waitlist and we'll email you when there's a date.",
       },
       {
         q: "Will the show be on the Strip?",
-        a: "No. The show is for the local South Asian community, not tourists. We are looking at venues in the suburban valley where the community actually lives.",
+        a: "No, that's not the plan. This is a show for people who live here, so we're looking at venues out where the community actually lives. The waitlist will hear which one.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Las Vegas applicants will be prioritized when we confirm a date.",
+        a: "Yes. Applications are open and stay active for 12 months. If you're one of our Las Vegas applicants, you're near the front of the line for a show here.",
       },
       {
         q: "Is there Indian speed dating in Las Vegas?",
-        a: "For tourists, everything exists. For local desi singles, nothing does. Vegas locals famously avoid the Strip, which means the community's singles have a world of nightlife they never use and no night of their own. We fix exactly that.",
+        a: "For visitors, Las Vegas has everything. For desi singles who live here, we haven't found much. The show is a night for locals: a blind date on stage, a vote and a mixer.",
       },
       {
         q: "Where do South Asian singles in Las Vegas actually meet?",
-        a: "Henderson and Summerlin community events, UNLV circles, the hospital systems and hospitality management floors. The local desi scene is real, growing and completely overshadowed by the tourist economy around it.",
+        a: "Community events in Henderson and Summerlin, UNLV circles, the hospitals and hospitality management jobs.",
       },
       {
-        q: "Will the show be on the Strip?",
-        a: "Off Strip, for locals, on purpose. Think Henderson or a downtown venue where parking is real and nobody is charging resort fees for a comedy show.",
+        q: "Is this for tourists or for locals?",
+        a: "Locals. We cast daters who live in Las Vegas, and the aim is a room with easy parking and no resort fees.",
       },
     ],
     sections: [
@@ -811,27 +811,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Albuquerque?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. Sandia Labs and UNM make Albuquerque a candidate.",
+        a: "No date yet. Sandia Labs and UNM are why Albuquerque is on our list. Join the waitlist to hear when it's booked.",
       },
       {
         q: "Will people come from Santa Fe?",
-        a: "Possibly. Shows in smaller markets draw regionally. The waitlist helps us understand where the demand is concentrated.",
+        a: "Probably some. Shows in smaller cities tend to draw from the region, and Santa Fe is about an hour up I-25.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Albuquerque applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and your application stays active for 12 months. Albuquerque applicants are who we look at first for a local show.",
       },
       {
         q: "Is there Indian speed dating in Albuquerque?",
-        a: "New Mexico has never had a desi singles event. Between Sandia, UNM and the tech transplants, the audience is here, quietly, waiting for someone to build the night. Consider it built.",
+        a: "Not that we've found. Between Sandia, UNM and the people who moved here for tech, there are plenty of singles and nothing planned for them.",
       },
       {
         q: "Where do South Asian singles in Albuquerque actually meet?",
-        a: "Sandia Labs badge lines, UNM grad circles, the hospital systems and community potlucks where the median age is either 24 or 60 with nothing between. A show serves exactly the missing middle.",
+        a: "At Sandia Labs, in UNM grad circles, at the hospitals and at community potlucks where everyone is either 24 or 60.",
       },
       {
-        q: "Would Santa Fe folks come down?",
-        a: "An hour on I-25 for the only desi singles event in state history? Santa Fe, Los Alamos and Rio Rancho will all be in the room, and the Los Alamos crowd will overthink the audience vote beautifully.",
+        q: "Would Los Alamos and Rio Rancho people come too?",
+        a: "We hope so. Both are in range of Albuquerque, and we fully expect the Los Alamos crowd to overthink the audience vote.",
       },
     ],
     sections: [
@@ -893,27 +893,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Boise?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. Micron and HP's desi workforce makes Boise a candidate.",
+        a: "Not yet. Boise's desi community has grown with Micron and HP, so it's on our list. Join the waitlist to hear when there's a date.",
       },
       {
         q: "Is the community big enough for this?",
-        a: "The show works in communities of every size. Smaller rooms have more intimate energy. The waitlist helps us confirm the demand.",
+        a: "We think so. The show works in small rooms too, and in a smaller room you get to talk to more of it. The waitlist is how we check the numbers.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Boise applicants will be prioritized when we confirm a date.",
+        a: "Yes, and there's no reason to wait. Applications stay active for 12 months, and we start with Boise applicants when we cast a show here.",
       },
       {
         q: "Is there Indian speed dating in Boise?",
-        a: "Idaho has never seen a desi singles event. Micron's expansion is changing the math fast, and the first show in the Treasure Valley will draw from a community that is finally big enough to fill a room.",
+        a: "Not that we know of. The show is a different thing anyway: comedians host a real blind date on stage, the audience votes and then everyone mixes.",
       },
       {
         q: "Where do South Asian singles in Boise actually meet?",
-        a: "Micron's campuses, HP and the growing tech scene, Boise State circles and a community small enough that the group chat is the institution. Proximity is total, occasions are zero. Familiar equation, known solution.",
+        a: "At Micron and HP, around Boise State and in a community small enough that the group chat does most of the organizing.",
       },
       {
         q: "Is Boise really on the tour map?",
-        a: "Growth markets earn their way on. Micron's expansion is importing desi engineers by the hundreds, and waitlist velocity is how a frontier market jumps the queue. Boise controls its own destiny here.",
+        a: "It's on the list. Growing cities earn a date through the waitlist, so the faster Boise signs up, the sooner we come.",
       },
     ],
     sections: [
@@ -979,27 +979,27 @@ export const usWestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Honolulu?",
-        a: "No date confirmed yet. Honolulu is a unique tour stop candidate. Join the waitlist to be notified first.",
+        a: "No date yet, though we'd love the excuse. Join the waitlist and we'll email you when Honolulu is booked.",
       },
       {
         q: "Is the South Asian community in Hawaii big enough for this?",
-        a: "The show works in communities of every size. The island constraint actually makes the format more valuable: everyone who is looking ends up in one room.",
+        a: "Yes. The show works in communities of every size, and on an island everyone who is looking ends up in the same room.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Hawaii applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in an application whenever you like. It stays active for 12 months, and Hawaii applicants get the first look for a show here.",
       },
       {
         q: "Is there Indian speed dating in Honolulu?",
-        a: "Hawaii's desi community is too small for a speed dating circuit and exactly the right size for one great night. On an island, the first desi singles event is automatically the biggest in history. We accept the title in advance.",
+        a: "Not that we've found. The community is probably too small for a speed dating circuit and about the right size for one great night.",
       },
       {
         q: "Where do South Asian singles in Honolulu actually meet?",
-        a: "UH Manoa circles, the medical systems, the military bases and a community where everyone already knows everyone's auntie. The island radius problem is real: you cannot swipe your way to the next city over.",
+        a: "Around UH Manoa, in the hospitals, on the military bases and through a community where everyone knows everyone's auntie. You can't swipe your way to the next city over.",
       },
       {
         q: "Is this just an excuse to do a show in Hawaii?",
-        a: "It is a real market with a real gap AND an excellent excuse. Both things are true and we are at peace with that.",
+        a: "Partly, yes. There are also real singles here with nowhere to meet, so it's a good excuse.",
       },
     ],
     sections: [

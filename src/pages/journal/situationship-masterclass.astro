@@ -3,6 +3,12 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import AuthorBio from "@/components/AuthorBio.astro";
 import JournalCityLinks from "@/components/journal/JournalCityLinks.astro";
 import { masterclassPosts } from "@/data/masterclasses";
+import ArticleAsk from "@/components/journal/ArticleAsk.astro";
+import ArticleClip from "@/components/journal/ArticleClip.astro";
+import StickyCTA from "@/components/StickyCTA.astro";
+import { ARTICLE_ASKS } from "@/data/copy";
+import { SOCIAL_URLS } from "@/data/socials";
+import { YOUTUBE_VIDEO_ID } from "@/lib/constants";
 import { buildBreadcrumbJsonLd } from "@/utils/breadcrumbs";
 
 const post = masterclassPosts.find(
@@ -106,9 +112,13 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 
     <!-- COVER -->
     <section class="mc-section mc-cover bg-light" aria-label="Introduction">
-      <a href="/journal" class="mc-back">&larr; Journal</a>
+      <a href="/journal" class="mc-back">
+        &larr; Journal
+      </a>
       <div class="mc-content mc-cover-content">
-        <div class="mc-cover-emoji" aria-hidden="true">🫠🔥💀</div>
+        <div class="mc-cover-emoji" aria-hidden="true">
+          🫠🔥💀
+        </div>
         <p class="mc-eyebrow">
           Masterclass &middot; {formatDate(post.datePublished)}
         </p>
@@ -141,7 +151,7 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
         <div class="mc-bridge-actions">
           <a
             href="/tickets"
-            data-ph-capture="ticket_click"
+            data-ph-capture="tickets_page_click"
             data-ph-cta="situationship_top_tickets"
             data-ph-section="journal"
             data-cta-position="journal_top"
@@ -182,79 +192,80 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
           />
         </div>
       </div>
+      <div class="mc-ask">
+        <ArticleAsk slot="early" articleSlug={post.slug} />
+      </div>
     </section>
 
     <!-- STEPS -->
-    {
-      stepSlides.map((slide, stepIdx) => {
-        const bgClass = stepIdx % 2 === 0 ? "bg-light" : "bg-warm";
-        return (
-          <section
-            class={`mc-section mc-step ${slide.stepNumber ? "" : "mc-step--cont"} ${slide.stepNumber === "04" ? "mc-step--has-cta" : ""} ${bgClass}`}
-            aria-label={slide.stepLabel ?? slide.title}
-          >
-            <div class="mc-content">
-              {slide.stepNumber && (
-                <span class="step-ghost" aria-hidden="true">
-                  {slide.stepNumber}
-                </span>
-              )}
-              {slide.stepLabel && (
-                <p class="mc-step-label reveal" data-delay="0">
-                  {slide.stepLabel}
-                </p>
-              )}
-              <h2 class="mc-step-title reveal" data-delay="100">
-                {slide.title}
-              </h2>
-              <div
-                class="mc-step-body reveal"
-                data-delay="200"
-                set:html={slide.body}
-              />
-              {slide.hotTake && (
-                <p class="hot-take reveal" data-delay="320">
-                  {slide.hotTake}
-                </p>
-              )}
-            </div>
-            {slide.stepNumber === "04" && post.promoText && (
-              <aside class="mc-mid-cta" aria-label="Show promotion">
-                <p class="mc-mid-cta-text">
-                  {post.promoText}{" "}
-                  <a
-                    href="/tickets"
-                    data-ph-capture="ticket_click"
-                    data-ph-cta="situationship_mid_tickets"
-                    data-ph-section="journal"
-                    data-cta-position="journal_mid"
-                    data-cta-text="Get tickets"
-                    data-article-slug={post.slug}
-                    data-destination-url="/tickets"
-                  >
-                    Get tickets
-                  </a>{" "}
-                  or{" "}
-                  <a
-                    href="/apply"
-                    data-ph-capture="apply_click"
-                    data-ph-cta="situationship_mid_apply"
-                    data-ph-section="journal"
-                    data-cta-position="journal_mid"
-                    data-cta-text="apply to be on stage"
-                    data-article-slug={post.slug}
-                    data-destination-url="/apply"
-                  >
-                    apply to be on stage
-                  </a>
-                  .
-                </p>
-              </aside>
+    {stepSlides.map((slide, stepIdx) => {
+      const bgClass = stepIdx % 2 === 0 ? "bg-light" : "bg-warm";
+      return (
+        <section
+          class={`mc-section mc-step ${slide.stepNumber ? "" : "mc-step--cont"} ${slide.stepNumber === "04" ? "mc-step--has-cta" : ""} ${bgClass}`}
+          aria-label={slide.stepLabel ?? slide.title}
+        >
+          <div class="mc-content">
+            {slide.stepNumber && (
+              <span class="step-ghost" aria-hidden="true">
+                {slide.stepNumber}
+              </span>
             )}
-          </section>
-        );
-      })
-    }
+            {slide.stepLabel && (
+              <p class="mc-step-label reveal" data-delay="0">
+                {slide.stepLabel}
+              </p>
+            )}
+            <h2 class="mc-step-title reveal" data-delay="100">
+              {slide.title}
+            </h2>
+            <div
+              class="mc-step-body reveal"
+              data-delay="200"
+              set:html={slide.body}
+            />
+            {slide.hotTake && (
+              <p class="hot-take reveal" data-delay="320">
+                {slide.hotTake}
+              </p>
+            )}
+          </div>
+          {slide.stepNumber === "04" && post.promoText && (
+            <aside class="mc-mid-cta" aria-label="Show promotion">
+              <p class="mc-mid-cta-text">
+                {post.promoText}{" "}
+                <a
+                  href="/tickets"
+                  data-ph-capture="tickets_page_click"
+                  data-ph-cta="situationship_mid_tickets"
+                  data-ph-section="journal"
+                  data-cta-position="journal_mid"
+                  data-cta-text="Get tickets"
+                  data-article-slug={post.slug}
+                  data-destination-url="/tickets"
+                >
+                  Get tickets
+                </a>{" "}
+                or{" "}
+                <a
+                  href="/apply"
+                  data-ph-capture="apply_click"
+                  data-ph-cta="situationship_mid_apply"
+                  data-ph-section="journal"
+                  data-cta-position="journal_mid"
+                  data-cta-text="apply to be on stage"
+                  data-article-slug={post.slug}
+                  data-destination-url="/apply"
+                >
+                  apply to be on stage
+                </a>
+                .
+              </p>
+            </aside>
+          )}
+        </section>
+      );
+    })}
 
     <!-- SCIENCE -->
     <section
@@ -262,7 +273,9 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
       aria-label={scienceSlide.stepLabel}
     >
       <div class="mc-content">
-        <span class="step-ghost step-ghost-emoji" aria-hidden="true">🧠</span>
+        <span class="step-ghost step-ghost-emoji" aria-hidden="true">
+          🧠
+        </span>
         <p class="mc-step-label reveal" data-delay="0">
           {scienceSlide.stepLabel}
         </p>
@@ -274,22 +287,23 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
           data-delay="200"
           set:html={scienceSlide.body}
         />
-        {
-          scienceSlide.hotTake && (
-            <p class="hot-take reveal" data-delay="320">
-              {scienceSlide.hotTake}
-            </p>
-          )
-        }
+        {scienceSlide.hotTake && (
+          <p class="hot-take reveal" data-delay="320">
+            {scienceSlide.hotTake}
+          </p>
+        )}
+      </div>
+      <div class="mc-ask">
+        <ArticleClip videoId={YOUTUBE_VIDEO_ID} articleSlug={post.slug} />
       </div>
     </section>
 
     <!-- PLOT TWIST -->
     <section class="mc-section mc-twist bg-light" aria-label="Plot twist">
       <div class="mc-content mc-twist-content">
-        <span class="quote-mark reveal" data-delay="0" aria-hidden="true"
-          >&ldquo;</span
-        >
+        <span class="quote-mark reveal" data-delay="0" aria-hidden="true">
+          &ldquo;
+        </span>
         <h2 class="mc-step-title reveal" data-delay="100">
           {twistSlide.title}
         </h2>
@@ -307,7 +321,9 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
       aria-label={bonusSlide.stepLabel}
     >
       <div class="mc-content">
-        <span class="step-ghost step-ghost-emoji" aria-hidden="true">🌶️</span>
+        <span class="step-ghost step-ghost-emoji" aria-hidden="true">
+          🌶️
+        </span>
         <p class="mc-step-label reveal" data-delay="0">
           {bonusSlide.stepLabel}
         </p>
@@ -319,29 +335,30 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
           data-delay="200"
           set:html={bonusSlide.body}
         />
-        {
-          bonusSlide.hotTake && (
-            <p class="hot-take reveal" data-delay="320">
-              {bonusSlide.hotTake}
-            </p>
-          )
-        }
+        {bonusSlide.hotTake && (
+          <p class="hot-take reveal" data-delay="320">
+            {bonusSlide.hotTake}
+          </p>
+        )}
+      </div>
+      <div class="mc-ask">
+        <ArticleAsk slot="late" articleSlug={post.slug} />
       </div>
     </section>
 
     <!-- FAQs + AUTHOR BIO -->
     <section class="mc-faqs bg-light" aria-labelledby="faq-heading">
       <div class="mc-content mc-content--narrow">
-        <h2 class="mc-faqs-heading" id="faq-heading">{post.faqHeading}</h2>
+        <h2 class="mc-faqs-heading" id="faq-heading">
+          {post.faqHeading}
+        </h2>
         <dl class="faq-list">
-          {
-            post.faqs.map(({ q, a }) => (
-              <div class="faq-item">
-                <dt class="faq-q">{q}</dt>
-                <dd class="faq-a">{a}</dd>
-              </div>
-            ))
-          }
+          {post.faqs.map(({ q, a }) => (
+            <div class="faq-item">
+              <dt class="faq-q">{q}</dt>
+              <dd class="faq-a">{a}</dd>
+            </div>
+          ))}
         </dl>
         <AuthorBio />
         <JournalCityLinks
@@ -367,7 +384,9 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
         <p class="mc-cta-eyebrow reveal" data-delay="0">
           Tired of situationships?
         </p>
-        <h2 class="mc-cta-title reveal" data-delay="100">{ctaSlide.title}</h2>
+        <h2 class="mc-cta-title reveal" data-delay="100">
+          {ctaSlide.title}
+        </h2>
         <div
           class="mc-cta-body reveal"
           data-delay="200"
@@ -377,7 +396,7 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
           href="/tickets"
           class="mc-cta-btn reveal"
           data-delay="320"
-          data-ph-capture="ticket_click"
+          data-ph-capture="tickets_page_click"
           data-ph-cta="situationship_bottom_tickets"
           data-ph-section="journal"
           data-cta-position="journal_bottom"
@@ -387,13 +406,29 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
         >
           Get Tickets
         </a>
-        <p class="mc-cta-ig reveal" data-delay="420">@garammasaladating</p>
+        <p class="mc-cta-ig reveal" data-delay="420">
+          <a
+            href={SOCIAL_URLS.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ph-capture="instagram_click"
+            data-ph-cta="instagram"
+            data-ph-section="journal"
+            data-cta-position="journal_bottom"
+            data-cta-text="@garammasaladating"
+            data-article-slug={post.slug}
+          >
+            @garammasaladating
+          </a>
+        </p>
       </div>
     </section>
 
     <!-- PAGE FOOTER -->
     <div class="mc-footer bg-light">
-      <a href="/journal" class="mc-footer-back">&larr; All journal posts</a>
+      <a href="/journal" class="mc-footer-back">
+        &larr; All journal posts
+      </a>
       <a
         href="/apply"
         class="mc-footer-apply"
@@ -403,10 +438,19 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
         data-cta-position="journal_footer"
         data-cta-text="Apply to be on the show"
         data-article-slug={post.slug}
-        data-destination-url="/apply">Apply to be on the show &rarr;</a
+        data-destination-url="/apply"
       >
+        Apply to be on the show &rarr;
+      </a>
     </div>
   </main>
+
+  <div data-visitors="on_sale_near" hidden>
+    <StickyCTA
+      showText={ARTICLE_ASKS.stickyLabel}
+      triggerSelector=".mc-cover"
+    />
+  </div>
 </BaseLayout>
 
 <style>
@@ -423,6 +467,16 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     justify-content: center;
     position: relative;
     padding: 80px 0;
+  }
+
+  .mc-section:has(.mc-ask) {
+    flex-direction: column;
+  }
+
+  .mc-ask {
+    width: 100%;
+    max-width: 640px;
+    padding: 0 24px;
   }
 
   .mc-content {
@@ -1016,6 +1070,13 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     color: rgba(var(--white-rgb), 0.5);
     letter-spacing: 0.08em;
     margin: 0;
+  }
+
+  .mc-cta-ig a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    color: inherit;
   }
 
   /* ── Footer ──────────────────────────────────────────────── */

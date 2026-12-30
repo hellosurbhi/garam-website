@@ -1482,7 +1482,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "But the audience is about 40% non-South Asian. Friends of South Asian singles who came along for the night. People who found the show through the comedy scene. People who are dating someone South Asian and wanted to understand the cultural context better. Comedy fans who are not particular about the specific cultural framing. All of them are welcome and most of them have a great time.",
+        text: "But the audience is about 30% non-South Asian. Friends of South Asian singles who came along for the night. People who found the show through the comedy scene. People who are dating someone South Asian and wanted to understand the cultural context better. Comedy fans who are not particular about the specific cultural framing. All of them are welcome and most of them have a great time.",
       },
       {
         type: "p",
@@ -1552,7 +1552,7 @@ export const searchAnswersPosts: JournalPost[] = [
     faqs: [
       {
         q: "Do you have to be South Asian to attend Garam Masala Dating?",
-        a: "No. The show is centered on South Asian dating culture but is open to everyone. About 40% of the audience at any given show is non-South Asian. You do not need to be desi to attend, enjoy the show or meet people at the mixer.",
+        a: "No. The show is centered on South Asian dating culture but is open to everyone. About 30% of the audience at any given show is non-South Asian. You do not need to be desi to attend, enjoy the show or meet people at the mixer.",
       },
       {
         q: "What actually happens at Garam Masala Dating?",

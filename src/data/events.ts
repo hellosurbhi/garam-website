@@ -47,6 +47,7 @@ export interface EventEntry {
   city: string;
   state: string;
   stateAbbr: string;
+  country?: string; // ISO 3166 code, for cards with no venue to read it from
   citySlug?: string; // Stable slug matching src/data/cities key (e.g. "manhattan")
   /** Unique slug for this specific show's /events/[slug] landing page. */
   slug: string;
@@ -182,6 +183,24 @@ const VENUE_DC_COMEDY_LOFT: EventVenue = {
   addressLocality: "Washington",
   addressRegion: "DC",
   addressCountry: "US",
+};
+
+const VENUE_DALLAS_COMEDY_CLUB: EventVenue = {
+  name: "Dallas Comedy Club",
+  streetAddress: "3036 Elm St",
+  addressLocality: "Dallas",
+  addressRegion: "TX",
+  postalCode: "75226",
+  addressCountry: "US",
+};
+
+const VENUE_LITTLE_MOUNTAIN_GALLERY: EventVenue = {
+  name: "Little Mountain Gallery",
+  streetAddress: "110 Water Street",
+  addressLocality: "Vancouver",
+  addressRegion: "BC",
+  postalCode: "V6B 1B2",
+  addressCountry: "CA",
 };
 
 export const events: EventEntry[] = [
@@ -890,6 +909,45 @@ export const events: EventEntry[] = [
     price: "35.75",
     priceCurrency: "CAD",
     note: "Added Dec 24 2026 at Comedy Bar Danforth; ticket link is the venue's own show page",
+  },
+  {
+    date: "Apr 11",
+    city: "Dallas",
+    state: "Texas",
+    stateAbbr: "TX",
+    citySlug: "dallas",
+    slug: buildEventSlug("dallas", "2027-04-11"),
+    description:
+      "Garam Masala Dating comes to Dallas Comedy Club in Deep Ellum, with two real singles on a blind date in front of a live audience.",
+    lineup: DEFAULT_LINEUP,
+    ticketSource: "none",
+    url: "",
+    isoDate: "2027-04-11",
+    startTime: "17:00",
+    endTime: "19:00",
+    timezone: "America/Chicago",
+    venue: VENUE_DALLAS_COMEDY_CLUB,
+    note: "Added Dec 29 2026; ticket link to come",
+  },
+  {
+    date: "Apr 18",
+    city: "Vancouver",
+    state: "British Columbia",
+    stateAbbr: "BC",
+    citySlug: "vancouver",
+    slug: buildEventSlug("vancouver", "2027-04-18"),
+    description:
+      "Garam Masala Dating comes to Vancouver at Little Mountain Gallery in Gastown, with two real singles on a blind date in front of a live audience.",
+    lineup: DEFAULT_LINEUP,
+    ticketSource: "none",
+    url: "",
+    isoDate: "2027-04-18",
+    startTime: "20:00",
+    endTime: "22:00",
+    timezone: "America/Vancouver",
+    venue: VENUE_LITTLE_MOUNTAIN_GALLERY,
+    priceCurrency: "CAD",
+    note: "Added Dec 29 2026; ticket link to come",
   },
 ];
 

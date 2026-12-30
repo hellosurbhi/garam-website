@@ -1,38 +1,28 @@
-function isOpenCheckout(el: HTMLElement): boolean {
-  return (
-    el.matches("[data-go-ticket]") ||
-    el.querySelector("[data-go-ticket]") !== null
-  );
-}
+const scheduled = new WeakSet<HTMLElement>();
 
 /** Reveal checkout links when cached presale markup arrives after sales open. */
 export function revealPresales(root: ParentNode): void {
   root.querySelectorAll<HTMLElement>("[data-presale-notify]").forEach((btn) => {
     const onSaleAt = btn.dataset.presaleNotify!;
     const live = btn.nextElementSibling;
+    const wait = Date.parse(onSaleAt) - Date.now();
+    // A page left open over the on-sale time updates itself. Longer waits than
+    // setTimeout can hold are left to the next load.
+    if (wait > 0 && wait < 2 ** 31 && !scheduled.has(btn)) {
+      scheduled.add(btn);
+      setTimeout(() => {
+        // A clock set back leaves time to wait, so let the rescan schedule it.
+        scheduled.delete(btn);
+        revealPresales(root);
+      }, wait);
+    }
     if (
-      Date.now() >= Date.parse(onSaleAt) &&
+      wait <= 0 &&
       live instanceof HTMLElement &&
       live.hasAttribute("data-presale-live")
     ) {
       btn.hidden = true;
       live.removeAttribute("hidden");
-      // WHY: server order is open checkouts by date, then everything else.
-      // A presale that opens after the page was built must slot into the open
-      // group at its date, or the list is out of order until the next rebuild.
-      // The first card that is not an earlier-or-equal open checkout marks the
-      // spot; the hidden Notify Me button moves with it so the pair stays
-      // adjacent.
-      const myDate = btn.dataset.eventDate ?? "";
-      const spot = Array.from(live.parentElement?.children ?? []).find(
-        (el) =>
-          el instanceof HTMLElement &&
-          el !== btn &&
-          el !== live &&
-          !el.hidden &&
-          !(isOpenCheckout(el) && (el.dataset.eventDate ?? "") <= myDate),
-      );
-      if (spot) spot.before(btn, live);
     }
   });
 }

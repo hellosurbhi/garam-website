@@ -1,5 +1,6 @@
 ---
-import { EVENTS } from "@/data/copy";
+import { EVENTS, NO_LINK_CTA, NOTIFY_MODAL } from "@/data/copy";
+import { announcedNotifyAttrs, hasTicketLink } from "@/utils/cityEvents";
 import HomeShowCardContent from "./HomeShowCardContent.astro";
 import styles from "./HomeShowCards.module.css";
 import type { EventEntry } from "@/data/events";
@@ -20,7 +21,11 @@ const taglineMap = buildTaglineMap(events);
 {events.map((event) => {
   const isPresale =
     Boolean(event.onSaleAt) && new Date(event.onSaleAt!) > new Date();
-  const isLive = Boolean(event.url) && event.url !== "#";
+  const isLive = hasTicketLink(event);
+  const noLinkAttrs = announcedNotifyAttrs(event);
+  const noLinkLabel = noLinkAttrs["data-notify-date"]
+    ? NO_LINK_CTA.card
+    : NOTIFY_MODAL.default.button;
   const isSoldOut = event.soldOut ?? false;
   const waitlistTagline = event.isoDate
     ? EVENTS.waitlistDatedTagline
@@ -122,6 +127,7 @@ const taglineMap = buildTaglineMap(events);
       class={`${styles["show-card"]} show-card show-card--notify`}
       data-notify-city={cityLabel}
       data-notify-city-slug={event.citySlug}
+      {...noLinkAttrs}
       data-ph-capture="cta_clicked"
       data-ph-cta="notify_me"
       data-ph-section="shows"
@@ -152,7 +158,7 @@ const taglineMap = buildTaglineMap(events);
           styles[event.isoDate ? "ticket-label--soon" : "ticket-label--notify"],
         ].join(" ")}
       >
-        Notify Me
+        {noLinkLabel}
       </span>
     </button>
   );

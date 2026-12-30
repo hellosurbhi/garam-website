@@ -45,4 +45,29 @@ describe("formatEventLocation", () => {
       }),
     ).toBe("Washington, DC");
   });
+
+  it("shows the country instead of the province outside the US", () => {
+    expect(
+      formatEventLocation({
+        city: "Toronto",
+        stateAbbr: "ON",
+        venue: {
+          name: "Comedy Bar",
+          streetAddress: "2800 Danforth Ave",
+          addressLocality: "Toronto",
+          addressRegion: "ON",
+          postalCode: "M4C 1M1",
+          addressCountry: "CA",
+        },
+      }),
+    ).toBe("Toronto, Canada");
+
+    expect(
+      formatEventLocation({
+        city: "London",
+        stateAbbr: "England",
+        country: "GB",
+      }),
+    ).toBe("London, United Kingdom");
+  });
 });

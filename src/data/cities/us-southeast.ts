@@ -46,27 +46,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to DC?",
-        a: "No date confirmed yet. DC is a top priority for fall 2026. Join the waitlist to be first in line for presale and casting.",
+        a: "We don't have a DC date right now. DC is high on our list, so join the waitlist and we'll email you the moment one is booked.",
       },
       {
         q: "Will the show be in DC or Northern Virginia?",
-        a: "TBD. We are looking at venues that serve both the DC and NoVA communities. Waitlist members will get venue details first.",
+        a: "Not decided. We want a room that works for both DC and NoVA, and the waitlist gets the venue news first.",
       },
       {
-        q: "Can I apply to be a contestant before a DC date is announced?",
-        a: "Yes. Apply now. Applications stay active for 12 months. DC area applicants will be prioritized when we confirm a date.",
+        q: "Can I apply before a DC show is booked?",
+        a: "Yes. Apply any time and your application stays active for 12 months. DC area applicants are who we look at first for a local show.",
       },
       {
         q: "Is there Indian speed dating in DC?",
-        a: "The DMV gets desi speed dating and professional mixers now and then, usually with a networking-event soul. This is the opposite energy: a comedy show first, a live blind date on stage, audience voting and then a mixer that starts loose because the room spent 90 minutes laughing together.",
+        a: "Now and then, along with professional mixers that feel a lot like networking. Our show is comedy first: a live blind date on stage, an audience vote and a mixer with a room that has been laughing together for 90 minutes.",
       },
       {
         q: "Where do South Asian singles in the DMV actually meet?",
-        a: "South Asian professional associations, embassy row cultural events, Diwali galas and the happy hour circuit from Clarendon to Dupont. The DMV has the most credentialed desi singles in America and the most transactional ways of meeting them. We are bringing the fun version.",
+        a: "Professional associations, embassy cultural events, Diwali galas and happy hours from Clarendon to Dupont. Most of it feels like networking, which is why a comedy show makes a nice change.",
       },
       {
         q: "Which side of the river will the show be on?",
-        a: "Wherever the metro serves best. NoVA has the density, the District has the venues and Maryland has been asking too. Waitlist geography genuinely influences the pick, so sign up from wherever you are.",
+        a: "Whichever is easiest to reach by Metro. NoVA has the numbers and the District has the venues, so tell us your city when you join the waitlist.",
       },
     ],
     sections: [
@@ -131,27 +131,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Atlanta?",
-        a: "No date confirmed yet. Atlanta is a priority for fall 2026. Join the waitlist for presale access and casting priority.",
+        a: "Not booked yet. Atlanta is one of the cities we most want to get to. Join the waitlist and you'll hear as soon as there's a date.",
       },
       {
         q: "Where in Atlanta will the show be held?",
-        a: "Venue TBD. We are aware of the spread across Alpharetta, Johns Creek, Midtown, and Decatur and are looking at central venues accessible to the whole metro. Waitlist members will be first to know.",
+        a: "We haven't picked a venue. People are spread across Alpharetta, Johns Creek, Midtown and Decatur, so we're looking for somewhere central. The waitlist hears first.",
       },
       {
-        q: "Can I apply to be a contestant before an Atlanta date is announced?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Atlanta applicants will be prioritized when we confirm a date.",
+        q: "Can I apply before an Atlanta show is booked?",
+        a: "Yes, and there's no reason to wait. Applications stay active for 12 months, and we start with Atlanta applicants when we cast a show here.",
       },
       {
         q: "Is there Indian speed dating in Atlanta?",
-        a: "Occasionally, usually tied to a festival weekend, and it disappears as fast as it appears. Atlanta's desi singles deserve something recurring. A live comedy dating show plus mixer is that, and the waitlist is how the city gets it.",
+        a: "Once in a while, usually around a festival weekend, and then it's gone again. The show is a different night: comedians host a real blind date on stage, the crowd votes and everyone stays for the mixer.",
       },
       {
         q: "Where do South Asian singles in Atlanta actually meet?",
-        a: "Garba nights in the northern suburbs, Diwali events, Georgia Tech and Emory desi orgs and the occasional Bollywood night in Midtown. The scene is young and growing fast, but nothing on that list is built for singles. That is the opening.",
+        a: "Garba nights in the northern suburbs, Diwali events, desi student groups at Georgia Tech and Emory and the occasional Bollywood night in Midtown. All fun, and none of it set up for singles.",
       },
       {
         q: "Will the show be inside the perimeter or OTP?",
-        a: "The eternal Atlanta question. Venue selection will balance the Alpharetta and Johns Creek density with Midtown accessibility, and waitlist zip codes are real input into that call.",
+        a: "We don't know yet. It's between the Alpharetta and Johns Creek crowd and a Midtown room that's easier for everyone else. Add your city on the waitlist form so we can count you.",
       },
     ],
     sections: [
@@ -216,27 +216,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Charlotte?",
-        a: "No date confirmed yet. Charlotte's growth makes it a strong candidate for a Southeast tour stop. Join the waitlist to be notified first.",
+        a: "No date yet. Charlotte keeps growing and we'd like to make it a Southeast stop. Join the waitlist to hear when it's booked.",
       },
       {
         q: "Where would the show be in Charlotte?",
-        a: "Venue TBD. We are looking at spaces accessible to both South End and the suburban communities. Waitlist members will be first to know.",
+        a: "No venue yet. We're looking for a room that's easy from both South End and the suburbs, and the waitlist will know first.",
       },
       {
-        q: "Can I apply to be a contestant before a Charlotte date is announced?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Charlotte applicants will be prioritized when we confirm a date.",
+        q: "Can I apply before a Charlotte show is booked?",
+        a: "Yes. Send in an application whenever you like. It stays active for 12 months, and Charlotte applicants get the first look for a show here.",
       },
       {
         q: "Is there Indian speed dating in Charlotte?",
-        a: "Charlotte's desi singles get bank happy hours and community festivals, not dating events. A live comedy dating show with a mixer would be the city's first real desi singles night, which tracks for a city that builds everything else fast.",
+        a: "Not much. Charlotte's desi singles mostly get bank happy hours and community festivals. This is an actual singles night: a blind date on stage, a crowd vote and a mixer.",
       },
       {
         q: "Where do South Asian singles in Charlotte actually meet?",
-        a: "Uptown banking floors, Ballantyne and University City community events and apps that keep serving the same two hundred profiles. The population doubled, the social infrastructure did not. That is the gap we fill.",
+        a: "At work in the Uptown banks, at community events in Ballantyne and University City and on apps that keep showing the same profiles.",
       },
       {
-        q: "Would the show pull from the whole metro?",
-        a: "Yes. Ballantyne, Matthews, Huntersville and the University area are all within a reasonable drive of an Uptown or South End venue, and waitlist zip codes shape the final pick.",
+        q: "Is it worth driving in from Ballantyne or Huntersville?",
+        a: "Yes. We're looking at Uptown and South End, which are a reasonable drive from Ballantyne, Matthews, Huntersville and the University area. The waitlist will hear the final pick.",
       },
     ],
     sections: [
@@ -301,27 +301,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to the Triangle?",
-        a: "No date confirmed yet. The Triangle is a priority given the size of the desi community in Cary and Morrisville. Join the waitlist to be notified first.",
+        a: "Not booked yet. The desi community in Cary and Morrisville has the Triangle near the top of our list. Join the waitlist and we'll email you when there's a date.",
       },
       {
-        q: "Will the show be in Raleigh, Durham, or Cary?",
-        a: "Venue TBD. We want a location accessible to the whole Triangle. Waitlist members will be first to know.",
+        q: "Will the show be in Raleigh, Durham or Cary?",
+        a: "We haven't chosen. Cary and Morrisville have the desi crowd, Durham and Raleigh have the venues. Add your city when you join the waitlist and it counts as a vote.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Triangle area applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill out the application now and it stays good for 12 months. When we cast locally, Triangle applicants come first.",
       },
       {
         q: "Is there Indian speed dating in Raleigh or the Triangle?",
-        a: "The Triangle gets occasional community mixers in Cary and Morrisville, mostly family-adjacent. A live comedy dating show is singles-first by design: real blind dates on stage, audience voting and a mixer that starts warm.",
+        a: "There are occasional community mixers in Cary and Morrisville, and they lean family friendly. This show is for singles: real blind dates on stage, audience voting and a mixer after.",
       },
       {
         q: "Where do South Asian singles in the Triangle actually meet?",
-        a: "RTP campuses, Duke, UNC and NC State circles and the Cary grocery run where everyone sees everyone and nobody says hello. The density is among the best in the South. The occasions are not. Yet.",
+        a: "RTP offices, Duke, UNC and NC State circles and the Cary grocery run, where everyone sees everyone and nobody says hello.",
       },
       {
-        q: "Would the show be in Raleigh, Durham or Cary?",
-        a: "The eternal Triangle question. Cary and Morrisville have the desi density, Durham and Raleigh have the venues. Waitlist zip codes are real input, so sign up from wherever you are and vote with your email address.",
+        q: "Is it one show for the whole Triangle?",
+        a: "Yes. The plan is one room that Raleigh, Durham, Cary and Morrisville can all reach, so you meet people from outside your own town.",
       },
     ],
     sections: [
@@ -377,27 +377,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Tampa?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. Tampa Bay is on our Southeast expansion radar.",
+        a: "No date yet. Tampa Bay is on our Southeast list, and the waitlist is how we'll tell you when it's booked.",
       },
       {
         q: "Will people come from St. Pete and Clearwater?",
-        a: "Yes. The show draws from the entire Tampa Bay metro. Expect attendees from across the region.",
+        a: "Yes, we expect the whole bay. It's one show for Tampa, St. Pete and Clearwater.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Tampa area applicants will be prioritized when we confirm a date.",
+        a: "Yes. Applications are open and stay active for 12 months. If you're one of our Tampa area applicants, you're near the front of the line for a show here.",
       },
       {
         q: "Is there Indian speed dating in Tampa?",
-        a: "Tampa Bay's desi singles events are rare and quiet. This is the opposite: a live comedy dating show where the whole room reacts to real blind dates, then a mixer that starts loose because everyone has been laughing for 90 minutes.",
+        a: "Rarely, and it tends to be quiet. This is louder: a comedy show where the whole room reacts to a real blind date, then a mixer.",
       },
       {
         q: "Where do South Asian singles in Tampa actually meet?",
-        a: "USF circles, the hospital systems, Westchase and New Tampa community events and whatever Orlando is doing that weekend. The bay area's desi crowd is bigger than its calendar. We fix calendars.",
+        a: "USF circles, the hospital systems, community events in Westchase and New Tampa and whatever is happening in Orlando that weekend.",
       },
       {
-        q: "Would the show serve St Pete and Clearwater too?",
-        a: "Yes. A central Tampa venue keeps the whole bay in range, and honestly the St Pete crowd has been disproportionately loud on the waitlist. We notice these things.",
+        q: "Where in Tampa Bay would the show be?",
+        a: "Most likely somewhere central in Tampa, so St. Pete and Clearwater can get there too. Nothing is booked, and the waitlist will hear the venue first.",
       },
     ],
     sections: [
@@ -456,27 +456,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Orlando?",
-        a: "No date confirmed yet. Orlando is on our radar for the Southeast expansion. Join the waitlist to be notified first.",
+        a: "Not booked yet. Orlando is on our Southeast list. Join the waitlist and you'll get an email when there's a date.",
       },
       {
-        q: "Will the show draw from the UCF campus community?",
-        a: "Yes. The show attracts both students and working professionals. The crowd typically skews mid 20s to mid 30s.",
+        q: "Is the show for UCF students or working professionals?",
+        a: "Both. Students and people with jobs come to the show, and most of the crowd is mid 20s to mid 30s.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Orlando applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and your application stays active for 12 months. Orlando applicants are who we look at first for a local show.",
       },
       {
         q: "Is there Indian speed dating in Orlando?",
-        a: "Not meaningfully. Central Florida's desi singles get student org events at UCF and family functions everywhere else. A live dating show with a mixer would be the region's first singles-first night, and Orlando knows how to show up for a show.",
+        a: "Not much. Desi singles in Central Florida get student group events at UCF and family functions everywhere else. This is a night for singles, with a blind date on stage and a mixer after.",
       },
       {
         q: "Where do South Asian singles in Orlando actually meet?",
-        a: "UCF's massive desi student orbit, the hospitality and healthcare workforces and the Hunters Creek and Lake Nona community circuits. Everyone is adjacent to everyone and nobody has a room. Classic case, known cure.",
+        a: "Around UCF, through hospitality and healthcare jobs and at community events in Hunters Creek and Lake Nona.",
       },
       {
         q: "Is this a tourist thing or a local thing?",
-        a: "Local, completely. The show casts Orlando daters, draws an Orlando crowd and runs nowhere near a theme park unless the venue math gets very funny.",
+        a: "Local. The daters are cast from Orlando, and the show has nothing to do with the theme parks.",
       },
     ],
     sections: [
@@ -532,27 +532,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Miami?",
-        a: "No date confirmed yet. Miami is on our Southeast tour radar for fall 2026. Join the waitlist for presale access and casting priority.",
+        a: "No date yet. Miami is on our Southeast list. Join the waitlist and we'll email you when it's booked.",
       },
       {
         q: "Where in Miami will the show be held?",
-        a: "TBD. We are evaluating venues accessible from Weston, Plantation, and the broader South Florida desi community. Waitlist members will be first to know.",
+        a: "We haven't picked a venue. We're looking for one people can reach from Weston, Plantation and the rest of South Florida, and the waitlist hears first.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Miami applicants will be prioritized when we confirm a date.",
+        a: "Yes, and there's no reason to wait. Applications stay active for 12 months, and we start with Miami applicants when we cast a show here.",
       },
       {
         q: "Is there Indian speed dating in Miami?",
-        a: "Miami has speed dating for every demographic except this one. The desi scene here is small, social and scattered across a very long county, which is exactly the profile where one live show becomes the event.",
+        a: "Miami has speed dating for nearly everyone else, but very little for desi singles. The community is small and spread down a long county, so one big night makes more sense than a string of small ones.",
       },
       {
         q: "Where do South Asian singles in Miami actually meet?",
-        a: "Brickell happy hours, UM circles, Broward community events and each other's Instagram stories. Miami desis are the most likely in the country to date outside the community, not from preference but from lack of a room. Here is the room.",
+        a: "Brickell happy hours, UM circles, community events in Broward and each other's Instagram stories.",
       },
       {
         q: "Will the show have Miami energy or NYC energy?",
-        a: "The format is ours, the energy is always local. Expect the loudest audience votes on the tour, a mixer that ignores its scheduled end time and at least one date conducted partially in Spanish.",
+        a: "Miami's. The format is the same everywhere, but the daters and the crowd are local, so the night sounds like Miami.",
       },
     ],
     sections: [
@@ -611,27 +611,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Jacksonville?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. Jacksonville's growth makes it a candidate for a Florida tour stop.",
+        a: "Not yet. We're watching the waitlist to see how much interest there is in Jacksonville, and that's where we'll share a date first.",
       },
       {
         q: "Will the show draw from the whole Jacksonville metro?",
-        a: "Yes. Given the city's sprawl, we would choose a central venue. Expect attendees from Southside, St. Johns County, and beyond.",
+        a: "That's the plan. The city is spread out, so we'd pick somewhere central that works for Southside and St. Johns County. The waitlist will hear where.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Jacksonville applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in an application whenever you like. It stays active for 12 months, and Jacksonville applicants get the first look for a show here.",
       },
       {
         q: "Is there Indian speed dating in Jacksonville?",
-        a: "No, and the nearest alternatives are hours away in Orlando or Atlanta. For a metro this size that is a real gap, and gaps are how cities get on our tour map.",
+        a: "Not that we've found, and the nearest options are hours away in Orlando or Atlanta. Our show isn't speed dating either: it's a blind date on stage, an audience vote and a mixer.",
       },
       {
         q: "Where do South Asian singles in Jacksonville actually meet?",
-        a: "The Mayo Clinic and Baptist Health systems, UNF circles, the Southside community events and long drives to other cities' scenes. Jax desis are used to distance. One local room changes the math completely.",
+        a: "Through the Mayo Clinic and Baptist Health, UNF, community events on the Southside and long drives to other cities.",
       },
       {
         q: "Is Jacksonville really big enough for this show?",
-        a: "The metro holds more desi professionals than its reputation suggests, especially in medicine and logistics. Mid-size rooms are also our favorite rooms: everyone actually meets everyone at the mixer.",
+        a: "We think so. There are more desi professionals here than people assume, especially in medicine and logistics, and in a mid-size room you actually get to talk to everyone at the mixer.",
       },
     ],
     sections: [
@@ -697,27 +697,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Nashville?",
-        a: "No date confirmed yet. Nashville is on our radar for the Southeast expansion. Join the waitlist to be notified first.",
+        a: "Not booked yet. Nashville is on our Southeast list. Join the waitlist and you'll hear when we have a date.",
       },
       {
         q: "Where would the show be held in Nashville?",
-        a: "Venue TBD. We are looking at comedy clubs and event spaces in the Nashville metro. Waitlist members will be first to know.",
+        a: "No venue yet. We're looking at comedy clubs and event spaces around Nashville, and the waitlist gets the answer first.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Nashville applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill out the application now and it stays good for 12 months. When we cast locally, Nashville applicants come first.",
       },
       {
         q: "Is there Indian speed dating in Nashville?",
-        a: "Music City runs singles events for every scene except this one. The desi crowd here is healthcare-heavy, transplant-heavy and event-starved, which is the exact profile where a live comedy dating show lands hardest.",
+        a: "Nashville has singles events for plenty of scenes, but not really this one. The show is a comedy night built around a real blind date, with a mixer after.",
       },
       {
         q: "Where do South Asian singles in Nashville actually meet?",
-        a: "Vanderbilt and the hospital systems, the healthcare company campuses out in Franklin and Brentwood and group outings to Broadway that never quite convert. Everyone moved here from somewhere else, nobody brought their aunty network. That is an opening.",
+        a: "At Vanderbilt and the hospitals, at the healthcare companies in Franklin and Brentwood and on group outings to Broadway. Almost everyone moved here from somewhere else and left their aunty network behind.",
       },
       {
         q: "Will the show feel like a honky tonk night?",
-        a: "No line dancing, we promise. Expect the standard format with Nashville's live-show literacy: this city knows how to be an audience better than almost anywhere, which makes the votes and the mixer absolutely sing.",
+        a: "No line dancing, we promise. It's the same show we do everywhere, in a city that already knows how to be a good live audience.",
       },
     ],
     sections: [
@@ -783,27 +783,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Baltimore?",
-        a: "No date confirmed yet. Baltimore is on our radar given the Hopkins community. Join the waitlist to be notified first.",
+        a: "No date yet. The Hopkins community put Baltimore on our list. Join the waitlist and we'll email you when it's booked.",
       },
       {
         q: "Is this separate from the DC show?",
-        a: "Yes. Baltimore has its own community and deserves its own event. We are evaluating venues in the Baltimore metro specifically.",
+        a: "Yes. Baltimore is its own city with its own community, and we're looking at venues in Baltimore itself. The waitlist will hear when one is booked.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Baltimore applicants will be prioritized when we confirm a date.",
+        a: "Yes. Applications are open and stay active for 12 months. If you're one of our Baltimore applicants, you're near the front of the line for a show here.",
       },
       {
         q: "Is there Indian speed dating in Baltimore?",
-        a: "Baltimore's desi singles usually get told to go to DC events, which is its own kind of insult. A Charm City show means the Hopkins and UMB crowds finally get a night that does not involve the BW Parkway.",
+        a: "Not much. Baltimore singles usually get told to go to DC for it. The show is a live blind date with an audience vote and a mixer, and we'd like to do it without anyone touching the BW Parkway.",
       },
       {
         q: "Where do South Asian singles in Baltimore actually meet?",
-        a: "Hopkins labs and hospitals, UMB's professional schools, Columbia and Ellicott City community events and DC events an hour away. The scene is credentialed, busy and starved for local occasions.",
+        a: "In Hopkins labs and hospitals, at UMB's professional schools, at community events in Columbia and Ellicott City and at DC events an hour away.",
       },
       {
-        q: "Is this separate from a DC show?",
-        a: "Yes, deliberately. Baltimore has its own gravity: Hopkins alone sustains a desi community that deserves better than being a DC suburb in our routing. Waitlist numbers keep the case strong.",
+        q: "Can't I just go to a DC show instead?",
+        a: "Once DC has a date, sure. But Hopkins alone has enough of a desi community for Baltimore to have its own night, and every Baltimore signup on the waitlist helps make the case.",
       },
     ],
     sections: [
@@ -868,27 +868,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Richmond?",
-        a: "No date confirmed yet. We are watching Richmond's growth and gauging interest through the waitlist.",
+        a: "Not yet. Richmond is growing and we're watching the waitlist to see when it makes sense to book a date.",
       },
       {
         q: "Is Richmond's desi community big enough for this?",
-        a: "The show also draws from the broader region. Expect attendees from across central Virginia. The waitlist helps us confirm the demand.",
+        a: "Together with the rest of central Virginia, we think so. Joining the waitlist is how you help us find out.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Richmond applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and your application stays active for 12 months. Richmond applicants are who we look at first for a local show.",
       },
       {
         q: "Is there Indian speed dating in Richmond?",
-        a: "No. RVA's desi singles have community festivals, VCU circles and a drive to DC when they are feeling ambitious. One live show would be the city's first desi singles event, full stop.",
+        a: "Not that we know of. Desi singles here have community festivals, VCU circles and the drive to DC. A live dating show with a mixer is something new for Richmond.",
       },
       {
         q: "Where do South Asian singles in Richmond actually meet?",
-        a: "VCU and the medical campus, the West End and Short Pump community orbit and each other's weddings, which is a fine system until it is your turn to be the wedding. We offer an alternative pipeline.",
+        a: "At VCU and the medical campus, around the West End and Short Pump and at each other's weddings.",
       },
       {
-        q: "Is Richmond big enough for a show?",
-        a: "It is early, honestly, which is why the waitlist matters more here than anywhere. Strong signups pull mid-size markets onto the tour years before the spreadsheet says so.",
+        q: "What would get a show to Richmond sooner?",
+        a: "Waitlist signups. Richmond is an early one for us, and a strong list is what moves a mid-size city up the tour.",
       },
     ],
     sections: [
@@ -953,27 +953,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Charlottesville?",
-        a: "No date confirmed yet. We are exploring Charlottesville as a tour stop given UVA's strong South Asian community.",
+        a: "No date yet. UVA's South Asian community is why we're looking at Charlottesville, and the waitlist will hear first when it's booked.",
       },
       {
         q: "Will people come from Richmond or DC?",
-        a: "Yes. College town shows draw from the broader region. That is part of the value: new people in the room who you haven't already met.",
+        a: "We expect some to. College town shows draw from the wider region, which means people you haven't already met.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Charlottesville applicants will be prioritized when we confirm a date.",
+        a: "Yes, and there's no reason to wait. Applications stay active for 12 months, and we start with Charlottesville applicants when we cast a show here.",
       },
       {
         q: "Is there Indian speed dating in Charlottesville?",
-        a: "UVA's desi orgs run cultural events, not dating events. In a town this compact, a live comedy dating show becomes the social event of the semester by the second week of ticket sales.",
+        a: "Not really. UVA's desi groups run cultural events, not dating events. This is a live show with a real blind date on stage and a mixer after.",
       },
       {
         q: "Where do South Asian singles in Charlottesville actually meet?",
-        a: "Grounds, the Corner, department circles and the health system. It is a small pond with surprisingly good fish, and everyone is waiting for an excuse to actually talk to each other. We are the excuse.",
+        a: "On Grounds, on the Corner, in department circles and at the health system. It's a small pond, and people are mostly waiting for an excuse to talk to each other.",
       },
       {
-        q: "Will the show pull from beyond UVA?",
-        a: "Yes. The health system staff, the town's professional class and desi families from as far as Harrisonburg and Waynesboro make the drive when something real happens here. Small market, wide radius.",
+        q: "Is the show just for UVA students?",
+        a: "No. We expect health system staff, people who work in town and desi families from as far as Harrisonburg and Waynesboro.",
       },
     ],
     sections: [
@@ -1038,27 +1038,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Blacksburg?",
-        a: "No date confirmed yet. We are evaluating college town tour stops. Join the waitlist to be notified first.",
+        a: "Not booked yet. We're looking at a few college towns and Blacksburg is one of them. Join the waitlist to hear when there's a date.",
       },
       {
         q: "Is this just for Virginia Tech students?",
-        a: "No. The show draws working professionals and students alike. Anyone who is single and interested is welcome. The crowd in New York skews mid 20s to mid 30s.",
+        a: "No. Students and working professionals both come, and most of the crowd at our shows is mid 20s to mid 30s.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Blacksburg applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in an application whenever you like. It stays active for 12 months, and Blacksburg applicants get the first look for a show here.",
       },
       {
         q: "Is there Indian speed dating in Blacksburg?",
-        a: "The New River Valley has graduate mixers and ISA events, which everyone attends and nobody meets anyone at. A live show with real blind dates is a different gravity entirely, especially in a town with one social calendar.",
+        a: "Not really. There are grad mixers and ISA events, which everyone goes to and nobody meets anyone at. A blind date on stage with the whole room watching is harder to ignore.",
       },
       {
         q: "Where do Indian students at Virginia Tech actually meet?",
-        a: "Department clusters, apartment complexes off Prices Fork and the same three spots downtown. Tech's Indian grad population is one of the largest in the country and the town gives it exactly nowhere designed for dating.",
+        a: "In their departments, in the apartment complexes off Prices Fork and at the same three spots downtown.",
       },
       {
         q: "Would people really drive in from Roanoke?",
-        a: "For the New River Valley's first live dating show? Roanoke, Christiansburg and Radford will all be represented, and the 81 corridor carpools will be their own matchmaking layer.",
+        a: "We think so. Roanoke, Christiansburg and Radford are all close, and a carpool up I-81 is a decent way to meet someone before you even arrive.",
       },
     ],
     sections: [
@@ -1123,27 +1123,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Knoxville?",
-        a: "No date confirmed yet. We are considering Knoxville as part of our Southeast expansion. Join the waitlist to be notified first.",
+        a: "No date yet. Knoxville is one of the Southeast cities we're considering. Join the waitlist and we'll email you when it's booked.",
       },
       {
         q: "Will people come from Nashville or Chattanooga?",
-        a: "Possibly. Southeast tour stops often draw regionally. The waitlist helps us understand where the demand is concentrated.",
+        a: "Maybe. Shows in the Southeast often draw from the wider region, and the waitlist tells us where people would come from.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Knoxville applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill out the application now and it stays good for 12 months. When we cast locally, Knoxville applicants come first.",
       },
       {
         q: "Is there Indian speed dating in Knoxville?",
-        a: "East Tennessee has never had a desi singles event of any kind, which makes the first one automatically historic. We are comfortable with that responsibility.",
+        a: "Not that we've heard of in East Tennessee. The show is a comedy night with a real blind date on stage and a mixer after.",
       },
       {
         q: "Where do South Asian singles in Knoxville actually meet?",
-        a: "UT engineering circles, Oak Ridge lab carpools, Farragut community events and trips to Atlanta when the isolation peaks. The scene is smart, kind and completely without occasions. We bring the occasion.",
+        a: "UT engineering circles, Oak Ridge carpools, community events in Farragut and a trip to Atlanta when it all feels too small.",
       },
       {
         q: "Would Oak Ridge folks come?",
-        a: "The lab crowd is half the reason Knoxville is on this list. National lab scientists are exactly the demographic that overthinks apps and thrives at a live show with structured chaos.",
+        a: "We hope so. The lab crowd is half the reason Knoxville is on our list, and people who overthink dating apps tend to love a live show.",
       },
     ],
     sections: [
@@ -1208,27 +1208,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Greenville?",
-        a: "No date confirmed yet. We are watching the Upstate as part of our Southeast expansion. Join the waitlist to be notified first.",
+        a: "Not yet. We're watching the Upstate as part of our Southeast plans. Join the waitlist to hear when a date is booked.",
       },
       {
-        q: "Will the show draw from Clemson and Spartanburg?",
-        a: "Yes. Upstate shows would draw from the broader region including Clemson, Spartanburg, and potentially Anderson.",
+        q: "Will people come from Clemson and Spartanburg?",
+        a: "We expect so, and maybe from Anderson too. The Upstate works like one long corridor.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Greenville area applicants will be prioritized when we confirm a date.",
+        a: "Yes. Applications are open and stay active for 12 months. If you're one of our Greenville area applicants, you're near the front of the line for a show here.",
       },
       {
         q: "Is there Indian speed dating in Greenville?",
-        a: "The Upstate has no desi singles events at all. Between the engineering employers and Clemson up the road, the single South Asians exist in real numbers. The occasion does not. We specialize in occasions.",
+        a: "None that we've found. Between the engineering employers and Clemson up the road there are plenty of single South Asians here, with nothing planned for them.",
       },
       {
         q: "Where do South Asian singles in the Upstate actually meet?",
-        a: "The manufacturing and engineering campuses along 85, Clemson circles and community gatherings that skew family. Most Upstate desi singles date through Charlotte or Atlanta events, both a real drive away.",
+        a: "At the manufacturing and engineering campuses along I-85, around Clemson and at community gatherings that skew family. A lot of people end up driving to Charlotte or Atlanta.",
       },
       {
-        q: "Would a Greenville show pull from Clemson and Spartanburg?",
-        a: "Yes. The Upstate functions as one corridor and downtown Greenville is its agreed-upon center. One room serves the whole 85 stretch.",
+        q: "Where in the Upstate would the show be?",
+        a: "Most likely downtown Greenville, since the whole I-85 stretch already treats it as the center. Nothing is booked, and the waitlist will hear first.",
       },
     ],
     sections: [
@@ -1294,27 +1294,27 @@ export const usSoutheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Savannah?",
-        a: "No date confirmed yet. Savannah is a unique tour stop candidate. Join the waitlist to be notified first.",
+        a: "No date yet. Savannah is an unusual stop for us and we'd love to do it. Join the waitlist to hear when it's booked.",
       },
       {
         q: "Will people drive from Jacksonville or Charleston?",
-        a: "Yes. That is part of the strategy. Savannah sits between multiple cities, making it a natural hub for a regional event.",
+        a: "We're counting on it. Savannah sits between several cities, which makes it a natural meeting point.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Savannah area applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and your application stays active for 12 months. Savannah area applicants are who we look at first for a local show.",
       },
       {
         q: "Is there Indian speed dating in Savannah?",
-        a: "Savannah has ghost tours, art crawls and zero desi singles events. We find that combination artistically unacceptable and intend to fix it.",
+        a: "Savannah has ghost tours, art crawls and, as far as we can tell, no desi singles events. We'd like to add one.",
       },
       {
         q: "Where do South Asian singles in Savannah actually meet?",
-        a: "SCAD studios, the hospital systems, the hospitality industry and Gulfstream's engineering floors. The crowd is creative and small, which makes one good room worth a season of scattered efforts.",
+        a: "SCAD studios, the hospital systems, hospitality jobs and Gulfstream's engineering floors. It's a small, creative crowd.",
       },
       {
-        q: "Why would the tour stop in a market this size?",
-        a: "Because culture plays beat density plays sometimes. A live dating show in a city built on storytelling and historic squares is a night people will drive from Charleston and Jacksonville for. The waitlist gets to prove us right.",
+        q: "Why would the tour stop in a city this size?",
+        a: "Because a dating show in a city of storytellers and old squares sounds like a great night, and people will drive in from Charleston and Jacksonville for one. The waitlist tells us if we're right.",
       },
     ],
     sections: [

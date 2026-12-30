@@ -71,6 +71,8 @@ export interface JournalPost {
    */
   keyTakeaway?: string;
   body: PostBlock[];
+  /** YouTube id of a clip matching this article; the highlight reel if unset. */
+  clipId?: string;
   faqs?: JournalFaq[];
   /** 2-3 slugs of related articles for cross-linking */
   relatedSlugs: string[];

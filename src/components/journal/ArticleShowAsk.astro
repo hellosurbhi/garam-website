@@ -1,0 +1,87 @@
+---
+import { ARTICLE_ASKS } from "@/data/copy";
+
+interface Props {
+  /** "ticket" points at the visitor's own show, "find" at the dates page. */
+  kind: "ticket" | "find";
+  articleSlug: string;
+}
+
+const { kind, articleSlug } = Astro.props;
+const ticket = kind === "ticket";
+---
+
+<aside class="show-ask">
+  <h2
+    class="show-ask__heading"
+    data-show-text={ticket ? ARTICLE_ASKS.ticketHeading : undefined}
+  >
+    {ticket ? "" : ARTICLE_ASKS.findHeading}
+  </h2>
+  <p
+    class="show-ask__body"
+    data-show-text={ticket ? ARTICLE_ASKS.ticketBody : undefined}
+  >
+    {ticket ? "" : ARTICLE_ASKS.findBody}
+  </p>
+  <a
+    href="/tickets"
+    class="show-ask__button"
+    data-show-link={ticket ? "" : undefined}
+    data-ph-capture="tickets_page_click"
+    data-ph-cta="tickets"
+    data-ph-section="journal"
+    data-cta-position="journal_show_ask"
+    data-cta-text={ticket ? ARTICLE_ASKS.ticketButton : ARTICLE_ASKS.findButton}
+    data-article-slug={articleSlug}
+  >
+    {ticket ? ARTICLE_ASKS.ticketButton : ARTICLE_ASKS.findButton}
+  </a>
+</aside>
+
+<style>
+  .show-ask {
+    background: rgba(var(--brand-red-rgb), 0.055);
+    border: 1px solid rgba(var(--brand-red-rgb), 0.18);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 28px 0;
+    text-align: center;
+  }
+
+  .show-ask__heading {
+    margin: 0 0 8px;
+    font-family: var(--font-playfair), serif;
+    font-size: 22px;
+    color: var(--charcoal);
+    text-wrap: balance;
+  }
+
+  .show-ask__body {
+    margin: 0 0 16px;
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+    color: var(--charcoal);
+  }
+
+  .show-ask__button {
+    display: block;
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 6px;
+    background: var(--brand-red);
+    color: var(--white);
+    font-family: var(--font-body), sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .show-ask__button:hover {
+    background: var(--brand-red-dark);
+  }
+
+  .show-ask__button:active {
+    transform: scale(0.97);
+  }
+</style>

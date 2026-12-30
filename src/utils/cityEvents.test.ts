@@ -1,6 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
 import {
+  announcedDetails,
+  announcedNotifyAttrs,
   buildLiveCityCopy,
+  getAnnouncedEventForCity,
+  getAnnouncedEventsForCity,
   isAnnouncedEvent,
   isCityLive,
   isPastEvent,
@@ -180,6 +184,39 @@ describe("Toronto goes live from events.ts alone, then reverts", () => {
   });
 });
 
+describe("a confirmed show with no ticket link", () => {
+  const linkless = makeEvent({
+    city: "New York",
+    citySlug: "manhattan",
+    url: "",
+    isoDate: "2027-01-29",
+    venue: NYC_VENUE,
+  });
+
+  it("is announced for its city until the day passes", () => {
+    expect(
+      getAnnouncedEventsForCity("manhattan", "2027-01-01", [linkless]),
+    ).toEqual([linkless]);
+    expect(
+      getAnnouncedEventsForCity("manhattan", "2027-01-30", [linkless]),
+    ).toEqual([]);
+  });
+
+  it("lists soonest first", () => {
+    const later = { ...linkless, isoDate: "2027-03-01" };
+    expect(
+      getAnnouncedEventsForCity("manhattan", "2027-01-01", [later, linkless]),
+    ).toEqual([linkless, later]);
+  });
+
+  it("states the date without claiming tickets are on sale", () => {
+    const copy = buildLiveCityCopy(cities.manhattan, "2027-01-01", [linkless])!;
+    const text = copy.faqItems.map((f) => `${f.q} ${f.a}`).join("\n");
+    expect(text).toMatch(/January 29, 2027\. Tickets are not on sale yet\./);
+    expect(copy.metaDescription).not.toMatch(/get tickets/i);
+  });
+});
+
 describe("resolveCityBadge never claims tickets that do not exist", () => {
   it("Manhattan's stored 'Tickets Live' becomes Announced when only a ticket-less show exists", () => {
     const e = makeEvent({
@@ -324,5 +361,74 @@ describe("the upcoming cutoff uses the show's own time zone", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe("booked show with no ticket link yet", () => {
+  const booked = makeEvent({
+    citySlug: "dallas",
+    city: "Dallas",
+    isoDate: "2027-04-11",
+    url: "",
+    venue: {
+      name: "Dallas Comedy Club",
+      streetAddress: "3036 Elm St",
+      addressLocality: "Dallas",
+      addressRegion: "TX",
+      postalCode: "75226",
+      addressCountry: "US",
+    },
+  });
+
+  it("announces the date and venue and drops the stale waitlist copy", () => {
+    const copy = buildLiveCityCopy(cities.dallas, "2027-01-01", [booked])!;
+    expect(copy.metaDescription).toBe(
+      "Garam Masala Dating comes to Dallas on April 11, 2027 at Dallas Comedy Club. Sign up to hear when tickets open.",
+    );
+    expect(copy.faqItems[0].a).toBe(
+      "April 11, 2027. Tickets are not on sale yet.",
+    );
+    expect(copy.faqItems.map((i) => i.a).join(" ")).not.toMatch(
+      /no date|waitlist/i,
+    );
+    expect(resolveCityBadge(cities.dallas, "2027-01-01", [booked])).toBe(
+      "Announced",
+    );
+  });
+
+  it("switches to buying once a link is added", () => {
+    const linked = { ...booked, url: "https://example.com/tickets" };
+    expect(
+      getAnnouncedEventForCity("dallas", "2027-01-01", [linked]),
+    ).toBeUndefined();
+    expect(announcedNotifyAttrs(linked)).toEqual({});
+    expect(resolveCityBadge(cities.dallas, "2027-01-01", [linked])).toBe(
+      "Tickets Available",
+    );
+  });
+
+  it("lists the date, time, venue and address, never the price", () => {
+    const timed = { ...booked, startTime: "17:00", price: "15" };
+    expect(announcedDetails(timed)).toEqual([
+      "Sunday, April 11, 2027",
+      "5 PM",
+      "Dallas Comedy Club",
+      "3036 Elm St, Dallas, TX, 75226",
+    ]);
+    expect(announcedDetails({ ...timed, endTime: "19:00" })[1]).toBe(
+      "5 PM to 7 PM",
+    );
+    expect(
+      announcedDetails({ ...booked, startTime: undefined, venue: undefined }),
+    ).toEqual(["Sunday, April 11, 2027"]);
+  });
+
+  it("gives the popup the date, city and details", () => {
+    expect(announcedNotifyAttrs(booked)).toEqual({
+      "data-notify-date": "April 11",
+      "data-notify-city-name": "Dallas",
+      "data-notify-details": announcedDetails(booked).join("\n"),
+    });
+    expect(announcedNotifyAttrs({ ...booked, isoDate: undefined })).toEqual({});
   });
 });

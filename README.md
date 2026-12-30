@@ -115,7 +115,7 @@ Edit `src/data/events.ts` only. Every page, badge and summary file derives from 
 
 ### Ticket-page city waitlists
 
-Purchasable upcoming shows appear first on the homepage and tickets page. The five markets with the most unique emails appear below them, with dated waitlists before undated waitlists. A date alone does not make a show purchasable: presales and sold-out shows do not qualify. Chicago December 4 and San Diego December 24 are withdrawn, but both markets remain eligible for Notify Me.
+The homepage and tickets page list every dated show in date order, whether or not it has a ticket link yet. A booked show without a link reads as announced until a link is added to `events.ts`. The five markets with the most unique emails appear below them, with dated waitlists before undated waitlists. A date alone does not make a show purchasable: presales and sold-out shows do not qualify. Chicago December 4 and San Diego December 24 are withdrawn, but both markets remain eligible for Notify Me.
 
 Demand includes leads from any signup source and contestant applications with explicit city interest or entered location. Email addresses are normalized and deduplicated within each market across both collections. Known test submissions, reserved synthetic identities, deleted records, invalid emails and inferred geolocation are excluded. Selected city interest takes precedence over entered location. Popup and Spice List records count only when they have an explicit market slug because their legacy city fields could be IP-prefilled. Editing either city input sends a request-only `cityInputSource: "entered"` marker; the capture API resolves the city into the existing `sourceCitySlug` field. Unchanged prefills and unknown markets are not promoted to explicit interest. No Firestore schema change is required. Metro aliases live in `src/data/waitlistMarkets.ts`; Edison counts under New York. Ambiguous locations are excluded. Markets with purchasable upcoming shows are excluded before selecting five, and equal counts sort alphabetically.
 
@@ -126,6 +126,8 @@ Browser critical-flow smoke tests mock lead capture and updates and block unmock
 ### Rescheduled show links
 
 Keep each show's `slug` unchanged when rescheduling. Set `previousDate` on the first move and retain additional former dates in `previousDates` on later moves. Never discard recorded dates. Update `isoDate` and the display date as usual. `src/utils/eventRedirects.ts` automatically generates permanent redirects for both event pages and ticket routes from current and historical date URLs to the canonical slug. No per-show redirect configuration is needed. Conflicting aliases fail the build instead of pointing at another show. Redirect aliases are excluded from the sitemap.
+
+Past and canceled shows are the exception: their `/events/` page, and every old date URL for it, redirects temporarily (307) to the city page, or to `/tickets` when there is no city page. Unit tests cover those; the check below only covers the permanent aliases.
 
 After a production deployment containing the current build, run `npm run test:redirects`. It checks each generated event alias for HTTP 308, the expected canonical path and preserved `utm_source`, `utm_campaign` and `eid`. It does not follow ticket destinations or submit forms. All aliases are checked with at most four simultaneous requests before reporting failures together. A missing alias or stripped query fails the check.
 

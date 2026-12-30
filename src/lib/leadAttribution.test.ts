@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
+  getVisitor,
+  watchVisitor,
   bootstrapLeadAttribution,
   buildLeadAttribution,
   getGeoCity,
@@ -314,28 +316,28 @@ describe("buildLeadAttribution", () => {
   /* ── Geo data in build ──────────────────────────────── */
 
   it("includes geoCity when present in sessionStorage", async () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     sessionStorage.setItem("gmd-geo-city", "New York");
     const result = await buildLeadAttribution({ source: "apply" });
     expect(result.geoCity).toBe("New York");
   });
 
   it("includes geoRegion when present in sessionStorage", async () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     sessionStorage.setItem("gmd-geo-region", "NY");
     const result = await buildLeadAttribution({ source: "apply" });
     expect(result.geoRegion).toBe("NY");
   });
 
   it("includes geoCountry when present in sessionStorage", async () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     sessionStorage.setItem("gmd-geo-country", "US");
     const result = await buildLeadAttribution({ source: "apply" });
     expect(result.geoCountry).toBe("US");
   });
 
   it("includes geoTimezone when present in sessionStorage", async () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     sessionStorage.setItem("gmd-geo-timezone", "America/New_York");
     const result = await buildLeadAttribution({ source: "apply" });
     expect(result.geoTimezone).toBe("America/New_York");
@@ -350,7 +352,7 @@ describe("buildLeadAttribution", () => {
   });
 
   it("includes all geo fields when all present", async () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     sessionStorage.setItem("gmd-geo-city", "Boston");
     sessionStorage.setItem("gmd-geo-region", "MA");
     sessionStorage.setItem("gmd-geo-country", "US");
@@ -510,6 +512,19 @@ describe("bootstrapLeadAttribution — geo data", () => {
     vi.restoreAllMocks();
   });
 
+  it("keeps a version 2 location when the refresh fails", async () => {
+    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-city", "Chicago");
+    const fetchMock = vi.fn().mockRejectedValue(new Error("offline"));
+    vi.stubGlobal("fetch", fetchMock);
+
+    bootstrapLeadAttribution();
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+    await Promise.resolve();
+
+    expect(getGeoCity()).toBe("Chicago");
+  });
+
   it("fetches geo data from /api/geo on first bootstrap", () => {
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
@@ -519,7 +534,7 @@ describe("bootstrapLeadAttribution — geo data", () => {
   });
 
   it("does not fetch geo data on second bootstrap", () => {
-    sessionStorage.setItem("gmd-geo-fetched", "2");
+    sessionStorage.setItem("gmd-geo-fetched", "3");
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
       .mockResolvedValue(new Response("{}", { status: 200 }));
@@ -552,8 +567,8 @@ describe("bootstrapLeadAttribution — geo data", () => {
       expect(result.geoRegion).toBe("NY");
       expect(result.geoCountry).toBe("US");
       expect(result.geoTimezone).toBe("America/New_York");
-      expect(sessionStorage.getItem("gmd-geo-fetched")).toBe("2");
-      expect(fetchSpy).not.toHaveBeenCalled();
+      expect(sessionStorage.getItem("gmd-geo-fetched")).toBe("3");
+      expect(fetchSpy).toHaveBeenCalledOnce();
     },
   );
 
@@ -565,7 +580,7 @@ describe("bootstrapLeadAttribution — geo data", () => {
       .mockRejectedValue(new Error("offline"));
     const result = await buildLeadAttribution({ source: "test" });
     expect(result.geoCity).toBe("New York City");
-    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(fetchSpy).toHaveBeenCalledOnce();
   });
 
   it("keeps a failed lookup distinct from a completed cache without retrying", async () => {
@@ -679,7 +694,7 @@ describe("bootstrapLeadAttribution — geo data", () => {
     );
     bootstrapLeadAttribution();
     await new Promise((r) => setTimeout(r, 50));
-    expect(sessionStorage.getItem("gmd-geo-fetched")).toBe("2");
+    expect(sessionStorage.getItem("gmd-geo-fetched")).toBe("3");
   });
 
   it("stores only region when response has only region field", async () => {
@@ -792,5 +807,151 @@ describe("bootstrapLeadAttribution — geo data", () => {
     await vi.runAllTimersAsync();
     expect(getGeoCity()).toBe("Boston");
     vi.useRealTimers();
+  });
+});
+
+describe("getVisitor", () => {
+  beforeEach(() => sessionStorage.clear());
+
+  it("returns the stored situation and show", async () => {
+    sessionStorage.setItem("gmd-geo-fetched", "3");
+    sessionStorage.setItem("gmd-visitor-situation", "on_sale_near");
+    const show = { slug: "new-york", city: "New York, NY", date: "Jan 29" };
+    sessionStorage.setItem("gmd-visitor-show", JSON.stringify(show));
+    await expect(getVisitor()).resolves.toEqual({
+      situation: "on_sale_near",
+      show,
+    });
+  });
+
+  it("is unknown when a nearby show was not stored", async () => {
+    sessionStorage.setItem("gmd-geo-fetched", "3");
+    sessionStorage.setItem("gmd-visitor-situation", "announced_near");
+    await expect(getVisitor()).resolves.toEqual({ situation: "unknown" });
+  });
+
+  it("asks again once sales have opened", async () => {
+    sessionStorage.setItem("gmd-geo-fetched", "3");
+    sessionStorage.setItem("gmd-visitor-situation", "announced_near");
+    sessionStorage.setItem(
+      "gmd-visitor-show",
+      JSON.stringify({ slug: "new-york", onSaleAt: "2000-01-01T00:00:00Z" }),
+    );
+    const visitor = {
+      situation: "on_sale_near",
+      show: { slug: "new-york" },
+    };
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ visitor }), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(getVisitor()).resolves.toEqual(visitor);
+    expect(fetchMock).toHaveBeenCalledOnce();
+    vi.unstubAllGlobals();
+  });
+});
+
+describe("geo cache age", () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    sessionStorage.setItem("gmd-geo-fetched", "3");
+  });
+
+  afterEach(() => {
+    sessionStorage.clear();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  const stubFetch = () => {
+    const fetchMock = vi.fn().mockRejectedValue(new Error("offline"));
+    vi.stubGlobal("fetch", fetchMock);
+    return fetchMock;
+  };
+
+  it("keeps a recent visitor classification", async () => {
+    sessionStorage.setItem("gmd-geo-fetched-at", String(Date.now()));
+    const fetchMock = stubFetch();
+    await buildLeadAttribution({ source: "test" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("asks again once the classification is over 30 minutes old", async () => {
+    sessionStorage.setItem(
+      "gmd-geo-fetched-at",
+      String(Date.now() - 31 * 60 * 1000),
+    );
+    const fetchMock = stubFetch();
+    await buildLeadAttribution({ source: "test" });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("ages out a snapshot saved without a timestamp", async () => {
+    const fetchMock = stubFetch();
+    await buildLeadAttribution({ source: "test" });
+    expect(fetchMock).not.toHaveBeenCalled();
+    vi.setSystemTime(Date.now() + 31 * 60 * 1000);
+    await buildLeadAttribution({ source: "test" });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the last good snapshot when a refresh fails, then waits to retry", async () => {
+    sessionStorage.setItem("gmd-geo-city", "Austin");
+    sessionStorage.setItem(
+      "gmd-geo-fetched-at",
+      String(Date.now() - 31 * 60 * 1000),
+    );
+    const fetchMock = stubFetch();
+    await buildLeadAttribution({ source: "test" });
+    const second = await buildLeadAttribution({ source: "test" });
+    expect(second.geoCity).toBe("Austin");
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("waits to retry a failed refresh even after sales open", async () => {
+    sessionStorage.setItem("gmd-geo-fetched-at", String(Date.now()));
+    sessionStorage.setItem(
+      "gmd-visitor-show",
+      JSON.stringify({ slug: "new-york", onSaleAt: "2000-01-01T00:00:00Z" }),
+    );
+    const fetchMock = stubFetch();
+    await buildLeadAttribution({ source: "test" });
+    await buildLeadAttribution({ source: "test" });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+});
+
+describe("watchVisitor", () => {
+  afterEach(() => {
+    sessionStorage.clear();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("applies a lookup that lands after the first answer gave up", async () => {
+    sessionStorage.clear();
+    vi.useFakeTimers();
+    let land!: (response: Response) => void;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise<Response>((resolve) => (land = resolve))),
+    );
+    const apply = vi.fn();
+    const done = watchVisitor(apply);
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(apply).toHaveBeenLastCalledWith({ situation: "unknown" });
+
+    land(
+      new Response(JSON.stringify({ visitor: { situation: "far" } }), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    await done;
+    expect(apply).toHaveBeenLastCalledWith({
+      situation: "far",
+      show: undefined,
+    });
   });
 });

@@ -1,3 +1,4 @@
+import { foreignCountryName } from "@/utils/eventCity";
 import type { APIRoute } from "astro";
 import {
   SITE,
@@ -30,6 +31,7 @@ import {
   SPONSOR_TIERS,
   MEDIA_KIT_STATS,
   TARGET_CATEGORIES,
+  SPONSORSHIP_COPY,
 } from "@/data/sponsorship";
 
 /** Convert a PostBlock[] body to readable plain text. */
@@ -79,7 +81,15 @@ export const GET: APIRoute = () => {
             const lines = [`### ${e.date}: ${e.city}`];
             if (e.venue)
               lines.push(
-                `Venue: ${e.venue.name}${e.venue.streetAddress ? `, ${e.venue.streetAddress}` : ""}, ${e.venue.addressLocality}, ${e.venue.addressRegion}`,
+                `Venue: ${[
+                  e.venue.name,
+                  e.venue.streetAddress,
+                  e.venue.addressLocality,
+                  e.venue.addressRegion,
+                  foreignCountryName(e.venue.addressCountry),
+                ]
+                  .filter(Boolean)
+                  .join(", ")}`,
               );
             if (e.startTime)
               lines.push(
@@ -273,7 +283,7 @@ ${CORPORATE_FAQS.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n")}
 Garam Masala Dating offers sponsorship packages for brands seeking to reach NYC's South Asian professional audience.
 
 **URL:** https://garammasaladating.com/sponsorship
-**Contact:** ${CORPORATE_COPY.bookingEmail}
+**Contact:** ${SPONSORSHIP_COPY.contactEmail}
 
 ### Audience Statistics
 
@@ -283,7 +293,7 @@ Audience demographic: 70%+ South Asian, 22 to 40 age range, NYC metro, high disp
 
 ### Sponsorship Tiers
 
-${SPONSOR_TIERS.map((t) => `**${t.name}: ${t.priceRange}**\n${t.tagline}\nPerks:\n${t.perks.map((p) => `- ${p}`).join("\n")}`).join("\n\n")}
+${SPONSOR_TIERS.map((t) => `**${t.name}**\n${t.tagline}\nPerks:\n${t.perks.map((p) => `- ${p}`).join("\n")}`).join("\n\n")}
 
 ### Target Partner Categories
 

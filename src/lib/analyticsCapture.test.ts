@@ -1,5 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
+  capture,
   normalizeDomain,
   domainFromUrl,
   isTicketVendorUrl,
@@ -75,5 +76,17 @@ describe("vendorFromUrl", () => {
 
   it("returns an empty string for an invalid URL", () => {
     expect(vendorFromUrl("not a url")).toBe("");
+  });
+});
+
+describe("Meta conversions", () => {
+  it("reports one Lead for one email signup", () => {
+    const fbq = vi.fn();
+    window.fbq = fbq;
+    capture("lead_email_submitted");
+    capture("email_signup");
+    capture("waitlist_submit");
+    expect(fbq.mock.calls.filter((call) => call[1] === "Lead")).toHaveLength(1);
+    delete window.fbq;
   });
 });

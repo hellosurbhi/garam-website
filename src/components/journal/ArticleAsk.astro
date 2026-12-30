@@ -1,0 +1,77 @@
+---
+/** One in-article slot: what it asks depends on who is reading. */
+import { ARTICLE_ASKS } from "@/data/copy";
+import InlineEmailSignup from "@/components/email/InlineEmailSignup.astro";
+import ArticleShowAsk from "@/components/journal/ArticleShowAsk.astro";
+import JournalCtaSocial from "@/components/journal/JournalCtaSocial.astro";
+
+interface Props {
+  slot: "early" | "late";
+  articleSlug: string;
+}
+
+const { slot, articleSlug } = Astro.props;
+---
+
+{slot === "early" ? (
+  <>
+    <div data-visitors="on_sale_near" data-ph-view="article_ticket" hidden>
+      <ArticleShowAsk kind="ticket" articleSlug={articleSlug} />
+    </div>
+    <div
+      data-visitors="announced_near"
+      data-show-signup={ARTICLE_ASKS.soonHeading}
+      hidden
+    >
+      <InlineEmailSignup
+        source="article_presale"
+        heading={ARTICLE_ASKS.emailHeading}
+        body={ARTICLE_ASKS.soonBody}
+      />
+    </div>
+    <div data-visitors="touring_country" hidden>
+      <InlineEmailSignup
+        source="article_city"
+        heading={ARTICLE_ASKS.cityHeading}
+        body={ARTICLE_ASKS.cityBody}
+        askCity
+      />
+    </div>
+    <div data-visitors="outside_tour" data-ph-view="article_social" hidden>
+      <JournalCtaSocial articleSlug={articleSlug} />
+    </div>
+    <div data-visitors="unknown" data-ph-view="article_find_show">
+      <ArticleShowAsk kind="find" articleSlug={articleSlug} />
+    </div>
+  </>
+) : (
+  <>
+    <div data-visitors="on_sale_near outside_tour unknown">
+      <InlineEmailSignup
+        source="article_email"
+        heading={ARTICLE_ASKS.emailHeading}
+        body={ARTICLE_ASKS.emailBody}
+      />
+    </div>
+    <div
+      data-visitors="announced_near touring_country"
+      data-ph-view="article_social"
+      hidden
+    >
+      <JournalCtaSocial articleSlug={articleSlug} />
+    </div>
+  </>
+)}
+
+<script>
+  import { watchVisitor } from "@/lib/leadAttribution";
+  import { wireTicketCtaTracking } from "@/lib/ticketCtaTracking";
+  import { applyVisitor } from "@/lib/visitorBlocks";
+
+  // Document-wide: also fills the page's end block and phone bar.
+  void watchVisitor((visitor) => {
+    applyVisitor(document, visitor);
+    // The show link only exists once the visitor is known.
+    wireTicketCtaTracking();
+  });
+</script>

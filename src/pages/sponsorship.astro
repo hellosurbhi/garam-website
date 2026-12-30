@@ -11,8 +11,7 @@ import {
 } from "@/data/sponsorship";
 
 const TITLE = "Sponsorship";
-const DESC =
-  "Reach NYC's most engaged South Asian audience. Presenting ($3K to $5K), Gold ($1.5K to $2.5K), Silver ($500 to $1K), and In-Kind packages. 40+ shows, 10M+ views, 70%+ South Asian professionals. Email caleb@garammasaladating.com.";
+const DESC = `Reach NYC's most engaged South Asian audience. Presenting, Gold, Silver and In-Kind sponsor packages. 40+ shows, 10M+ views, 70%+ South Asian professionals. Email ${SPONSORSHIP_COPY.contactEmail}.`;
 
 const SITE_URL = "https://garammasaladating.com";
 
@@ -41,8 +40,6 @@ const serviceJsonLd = JSON.stringify({
       "@type": "Offer",
       name: tier.name,
       description: tier.tagline,
-      price: tier.priceRange,
-      priceCurrency: "USD",
     })),
   },
 });
@@ -84,11 +81,7 @@ const speakableJsonLd = JSON.stringify({
         <h1 id="sp-heading">{SPONSORSHIP_COPY.heroHeadline}</h1>
         <p class="sp-hero-sub">{SPONSORSHIP_COPY.heroSub}</p>
         <div class="sp-email-block">
-          <p class="sp-email-label">
-            Email our {SPONSORSHIP_COPY.contactTitle}, {
-              SPONSORSHIP_COPY.contactName
-            }:
-          </p>
+          <p class="sp-email-label">{SPONSORSHIP_COPY.emailLabel}</p>
           <a
             href={`mailto:${SPONSORSHIP_COPY.contactEmail}?subject=Sponsorship%20Inquiry`}
             class="sp-email-link"
@@ -99,9 +92,10 @@ const speakableJsonLd = JSON.stringify({
             data-cta-text={SPONSORSHIP_COPY.contactEmail}
             data-destination-url={`mailto:${SPONSORSHIP_COPY.contactEmail}?subject=Sponsorship%20Inquiry`}
             toolname="email-sponsorship-inquiry"
-            tooldescription="Email Caleb, the manager at Garam Masala Dating, to inquire about sponsoring America's #1 live desi comedy dating show."
-            >{SPONSORSHIP_COPY.contactEmail}</a
+            tooldescription="Email Garam Masala Dating to inquire about sponsoring America's #1 live desi comedy dating show."
           >
+            {SPONSORSHIP_COPY.contactEmail}
+          </a>
         </div>
       </div>
     </section>
@@ -123,15 +117,13 @@ const speakableJsonLd = JSON.stringify({
         <p class="sp-eyebrow">By the Numbers</p>
         <h2 id="sp-stats-heading">Why brands choose Garam Masala Dating</h2>
         <div class="sp-stats-grid">
-          {
-            MEDIA_KIT_STATS.map((stat) => (
-              <div class="sp-stat">
-                <div class="sp-stat-num">{stat.num}</div>
-                <div class="sp-stat-label">{stat.label}</div>
-                <div class="sp-stat-sub">{stat.sub}</div>
-              </div>
-            ))
-          }
+          {MEDIA_KIT_STATS.map((stat) => (
+            <div class="sp-stat">
+              <div class="sp-stat-num">{stat.num}</div>
+              <div class="sp-stat-label">{stat.label}</div>
+              <div class="sp-stat-sub">{stat.sub}</div>
+            </div>
+          ))}
         </div>
         <p class="sp-demo">{SPONSORSHIP_COPY.demoBlurb}</p>
       </div>
@@ -157,25 +149,22 @@ const speakableJsonLd = JSON.stringify({
           All packages per show. Multi-show discounts available.
         </p>
         <div class="sp-tier-list">
-          {
-            SPONSOR_TIERS.map((tier) => (
-              <div
-                class={`sp-tier${tier.highlight ? " sp-tier--top" : ""}`}
-                aria-label={`${tier.name} tier`}
-              >
-                <div class="sp-tier-head">
-                  <div class="sp-tier-name">{tier.name}</div>
-                  <div class="sp-tier-price">{tier.priceRange}</div>
-                </div>
-                <p class="sp-tier-tag">{tier.tagline}</p>
-                <ul class="sp-tier-perks">
-                  {tier.perks.map((perk) => (
-                    <li>{perk}</li>
-                  ))}
-                </ul>
+          {SPONSOR_TIERS.map((tier) => (
+            <div
+              class={`sp-tier${tier.highlight ? " sp-tier--top" : ""}`}
+              aria-label={`${tier.name} tier`}
+            >
+              <div class="sp-tier-head">
+                <div class="sp-tier-name">{tier.name}</div>
               </div>
-            ))
-          }
+              <p class="sp-tier-tag">{tier.tagline}</p>
+              <ul class="sp-tier-perks">
+                {tier.perks.map((perk) => (
+                  <li>{perk}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -197,15 +186,13 @@ const speakableJsonLd = JSON.stringify({
         <p class="sp-eyebrow">Who We Partner With</p>
         <h2 id="sp-brands-heading">Brands that want to be in the room.</h2>
         <div class="sp-categories">
-          {
-            TARGET_CATEGORIES.map((cat) => (
-              <div class="sp-cat">
-                <div class="sp-cat-name">{cat.category}</div>
-                <div class="sp-cat-brands">{cat.brands}</div>
-                <p class="sp-cat-why">{cat.why}</p>
-              </div>
-            ))
-          }
+          {TARGET_CATEGORIES.map((cat) => (
+            <div class="sp-cat">
+              <div class="sp-cat-name">{cat.category}</div>
+              <div class="sp-cat-brands">{cat.brands}</div>
+              <p class="sp-cat-why">{cat.why}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -249,9 +236,10 @@ const speakableJsonLd = JSON.stringify({
           data-cta-text={SPONSORSHIP_COPY.contactEmail}
           data-destination-url={`mailto:${SPONSORSHIP_COPY.contactEmail}?subject=Sponsorship%20Inquiry`}
           toolname="email-sponsorship-inquiry"
-          tooldescription="Email Caleb, the manager at Garam Masala Dating, to inquire about sponsoring America's #1 live desi comedy dating show."
-          >{SPONSORSHIP_COPY.contactEmail}</a
+          tooldescription="Email Garam Masala Dating to inquire about sponsoring America's #1 live desi comedy dating show."
         >
+          {SPONSORSHIP_COPY.contactEmail}
+        </a>
         <nav class="sp-cta-links" aria-label="Related pages">
           <a href="/hosts">Meet the Hosts</a>
           <a href="/tickets">Upcoming Shows</a>
@@ -460,15 +448,6 @@ const speakableJsonLd = JSON.stringify({
   }
   .sp-tier--top .sp-tier-name {
     color: white;
-  }
-  .sp-tier-price {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--brand-red);
-    white-space: nowrap;
-  }
-  .sp-tier--top .sp-tier-price {
-    color: rgba(255, 255, 255, 0.8);
   }
   .sp-tier-tag {
     font-size: 14px;

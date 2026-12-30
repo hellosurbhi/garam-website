@@ -193,10 +193,7 @@ describe("adminSelectStyles", () => {
   });
 
   it("multiValueLabel preserves base via spread", () => {
-    const result = adminStyles.multiValueLabel!(
-      BASE_WITH_EXTRA,
-      {} as never,
-    );
+    const result = adminStyles.multiValueLabel!(BASE_WITH_EXTRA, {} as never);
     expect(result.margin).toBe("10px");
   });
 
@@ -465,10 +462,7 @@ describe("formSelectStyles", () => {
   });
 
   it("dropdownIndicator preserves base via spread", () => {
-    const result = formStyles.dropdownIndicator!(
-      BASE_WITH_EXTRA,
-      {} as never,
-    );
+    const result = formStyles.dropdownIndicator!(BASE_WITH_EXTRA, {} as never);
     expect(result.margin).toBe("10px");
   });
 

@@ -1,4 +1,6 @@
 import { safeSessionStorage } from "./safeStorage";
+import { VISITOR_SHOW_KEY, VISITOR_SITUATION_KEY } from "./visitorMarket";
+import type { NearbyShow, Visitor, VisitorSituation } from "./visitorMarket";
 
 /** Attribution data collected from the visitor's session and stored on each lead submission. */
 export interface LeadAttribution {
@@ -34,7 +36,13 @@ const GEO_REGION_KEY = "gmd-geo-region";
 const GEO_COUNTRY_KEY = "gmd-geo-country";
 const GEO_TIMEZONE_KEY = "gmd-geo-timezone";
 const GEO_FETCHED_KEY = "gmd-geo-fetched";
-const GEO_CACHE_VERSION = "2";
+const GEO_CACHE_VERSION = "3";
+const GEO_FETCHED_AT_KEY = "gmd-geo-fetched-at";
+const GEO_RETRY_AT_KEY = "gmd-geo-retry-at";
+// The cache includes whether tickets are on sale nearby, which changes while a
+// tab stays open.
+const GEO_MAX_AGE_MS = 30 * 60 * 1000;
+const GEO_RETRY_MS = 5 * 60 * 1000;
 const FBCLID_KEY = "gmd-fbclid";
 const GCLID_KEY = "gmd-gclid";
 
@@ -78,6 +86,7 @@ interface GeoResponse {
   region?: string;
   country?: string;
   timezone?: string;
+  visitor?: Visitor;
 }
 
 async function readGeoResponse(res: Response): Promise<GeoResponse | null> {
@@ -95,7 +104,8 @@ async function readGeoResponse(res: Response): Promise<GeoResponse | null> {
 
 /** Migrate completed legacy sessions before exposing a consistent geo snapshot. */
 function getCachedGeo(): GeoResponse {
-  if (safeSessionStorage.getItem(GEO_FETCHED_KEY) === "1") {
+  const version = safeSessionStorage.getItem(GEO_FETCHED_KEY);
+  if (version === "1") {
     const city = safeSessionStorage.getItem(GEO_CITY_KEY);
     if (city) {
       try {
@@ -105,6 +115,11 @@ function getCachedGeo(): GeoResponse {
         safeSessionStorage.removeItem(GEO_CITY_KEY);
       }
     }
+  }
+  // Older versions have no nearby-show answer. Keep their location, marked old
+  // so the next bootstrap asks for one and a failed request loses nothing.
+  if (version === "1" || version === "2") {
+    safeSessionStorage.setItem(GEO_FETCHED_AT_KEY, "0");
     safeSessionStorage.setItem(GEO_FETCHED_KEY, GEO_CACHE_VERSION);
   }
   if (safeSessionStorage.getItem(GEO_FETCHED_KEY) !== GEO_CACHE_VERSION)
@@ -122,45 +137,126 @@ export function getGeoCity(): string | null {
   return getCachedGeo().city || null;
 }
 
-/** Fetch once per session when no completed cache exists, clearing partial fields before storing a coherent response. */
+/** The visitor's place relative to the tour; "unknown" when geo never lands. */
+export async function getVisitor(): Promise<Visitor> {
+  bootstrapLeadAttribution();
+  await settleGeo();
+  const situation = safeSessionStorage.getItem(
+    VISITOR_SITUATION_KEY,
+  ) as VisitorSituation | null;
+  if (!situation) return { situation: "unknown" };
+  const show = getCachedShow();
+  // A nearby-show block with no show would render an empty heading.
+  const needsShow =
+    situation === "on_sale_near" || situation === "announced_near";
+  if (needsShow && !show) return { situation: "unknown" };
+  return { situation, show };
+}
+
+/** Apply the visitor now, and again if a slow lookup lands after that. */
+export async function watchVisitor(
+  apply: (visitor: Visitor) => void,
+): Promise<void> {
+  apply(await getVisitor());
+  if (!geoFetchPromise) return;
+  await geoFetchPromise;
+  apply(await getVisitor());
+}
+
+function getCachedShow(): NearbyShow | undefined {
+  const show = safeSessionStorage.getItem(VISITOR_SHOW_KEY);
+  return show ? (JSON.parse(show) as NearbyShow) : undefined;
+}
+
+/** True once sales have opened for a show cached as not yet on sale. */
+function hasSaleOpened(): boolean {
+  const onSaleAt = getCachedShow()?.onSaleAt;
+  return !!onSaleAt && Date.now() >= Date.parse(onSaleAt);
+}
+
+/** Wait for the in-flight geo fetch, capped so callers are never stuck. */
+async function settleGeo(): Promise<void> {
+  if (!geoFetchPromise) return;
+  await Promise.race([
+    geoFetchPromise,
+    new Promise<void>((resolve) => setTimeout(resolve, 1500)),
+  ]);
+}
+
+/** Fetch when there is no completed cache or it has aged out. A failed refresh keeps the last good snapshot. */
 function bootstrapGeoData(): void {
   getCachedGeo();
   const cacheState = safeSessionStorage.getItem(GEO_FETCHED_KEY);
-  if (cacheState === GEO_CACHE_VERSION || cacheState === "failed") return;
+  if (cacheState === "failed") return;
+  const hasSnapshot = cacheState === GEO_CACHE_VERSION;
+  // Start the clock for snapshots saved without one, so they still age out.
+  if (hasSnapshot) setIfMissing(GEO_FETCHED_AT_KEY, String(Date.now()));
+  const age =
+    Date.now() - Number(safeSessionStorage.getItem(GEO_FETCHED_AT_KEY));
+  if (hasSnapshot && age <= GEO_MAX_AGE_MS && !hasSaleOpened()) return;
+  // Holds even once sales open, or every caller would retry a failing lookup.
+  if (Date.now() < Number(safeSessionStorage.getItem(GEO_RETRY_AT_KEY))) return;
   if (geoFetchPromise) return; // already in-flight on this page
 
   // Discard incomplete records so a partial response cannot mix two locations.
+  if (!hasSnapshot) clearGeoSnapshot();
+  const onFailure = () => {
+    if (!hasSnapshot) {
+      safeSessionStorage.setItem(GEO_FETCHED_KEY, "failed"); // prevent retry storm
+      return;
+    }
+    safeSessionStorage.setItem(
+      GEO_RETRY_AT_KEY,
+      String(Date.now() + GEO_RETRY_MS),
+    );
+  };
+  geoFetchPromise = fetch("/api/geo", { cache: "no-store" })
+    .then(readGeoResponse)
+    .then((geo) => {
+      if (!geo) {
+        onFailure();
+        return;
+      }
+      clearGeoSnapshot();
+      storeGeoSnapshot(geo);
+    })
+    .catch(onFailure)
+    .finally(() => {
+      geoFetchPromise = null; // release so test isolation and retry work correctly
+    });
+}
+
+function clearGeoSnapshot(): void {
   for (const key of [
+    GEO_FETCHED_KEY,
     GEO_CITY_KEY,
     GEO_REGION_KEY,
     GEO_COUNTRY_KEY,
     GEO_TIMEZONE_KEY,
+    VISITOR_SITUATION_KEY,
+    VISITOR_SHOW_KEY,
+    GEO_RETRY_AT_KEY,
   ]) {
     safeSessionStorage.removeItem(key);
   }
-  geoFetchPromise = fetch("/api/geo", { cache: "no-store" })
-    .then(readGeoResponse)
-    .then((geo) => {
-      if (geo) {
-        if (geo.city) safeSessionStorage.setItem(GEO_CITY_KEY, geo.city);
-        if (geo.region) safeSessionStorage.setItem(GEO_REGION_KEY, geo.region);
-        if (geo.country)
-          safeSessionStorage.setItem(GEO_COUNTRY_KEY, geo.country);
-        if (geo.timezone)
-          safeSessionStorage.setItem(GEO_TIMEZONE_KEY, geo.timezone);
-        // lat/lon intentionally omitted (clear-text storage of precise location — CodeQL)
-      }
+}
+
+// lat/lon intentionally omitted (clear-text storage of precise location — CodeQL)
+function storeGeoSnapshot(geo: GeoResponse): void {
+  if (geo.city) safeSessionStorage.setItem(GEO_CITY_KEY, geo.city);
+  if (geo.region) safeSessionStorage.setItem(GEO_REGION_KEY, geo.region);
+  if (geo.country) safeSessionStorage.setItem(GEO_COUNTRY_KEY, geo.country);
+  if (geo.timezone) safeSessionStorage.setItem(GEO_TIMEZONE_KEY, geo.timezone);
+  if (geo.visitor) {
+    safeSessionStorage.setItem(VISITOR_SITUATION_KEY, geo.visitor.situation);
+    if (geo.visitor.show)
       safeSessionStorage.setItem(
-        GEO_FETCHED_KEY,
-        geo ? GEO_CACHE_VERSION : "failed",
+        VISITOR_SHOW_KEY,
+        JSON.stringify(geo.visitor.show),
       );
-    })
-    .catch(() => {
-      safeSessionStorage.setItem(GEO_FETCHED_KEY, "failed"); // prevent retry storm
-    })
-    .finally(() => {
-      geoFetchPromise = null; // release so test isolation and retry work correctly
-    });
+  }
+  safeSessionStorage.setItem(GEO_FETCHED_AT_KEY, String(Date.now()));
+  safeSessionStorage.setItem(GEO_FETCHED_KEY, GEO_CACHE_VERSION);
 }
 
 /**
@@ -233,14 +329,9 @@ export async function buildLeadAttribution(params: {
 }): Promise<LeadAttribution> {
   bootstrapLeadAttribution();
 
-  // Wait for the in-flight geo fetch, capped at 1500ms. Prevents submitting
-  // attribution before geo data lands when the user acts within ~100ms of page load.
-  if (geoFetchPromise) {
-    await Promise.race([
-      geoFetchPromise,
-      new Promise<void>((resolve) => setTimeout(resolve, 1500)),
-    ]);
-  }
+  // Prevents submitting attribution before geo data lands when the user acts
+  // within ~100ms of page load.
+  await settleGeo();
 
   const posthogDistinctId = window.posthog?.get_distinct_id?.();
   const attribution: LeadAttribution = {

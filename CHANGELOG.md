@@ -1,5 +1,124 @@
 # Changelog
 
+## content: couples matched and audience split now agree (2026-12-30)
+
+- The home page and banner say 40+ couples matched, not 13.
+- Every page puts the non South Asian share of the audience at about 30%, matching the sponsorship page.
+
+## content: all city and site FAQs rewritten (2026-12-30)
+
+- Every question and answer on the city pages, home, FAQ, desi events, sponsorship, celebrate, corporate and mixer pages is rewritten in plain short English.
+- Claims nothing backs up are gone ("first ever" boasts, promised venues, past gigs, presale promises). Manhattan no longer asks about old venues.
+
+## fix: past and canceled shows are no longer shown (2026-12-30)
+
+- The page for a past or canceled show now sends visitors to that city's page. Nothing on the site says a show was canceled. The record stays in events.ts.
+- "Tickets are on sale now" in city questions is now a link to the tickets.
+
+## content(cities): no venue promises outside New York (2026-12-30)
+
+- Los Angeles, San Francisco, Philadelphia and New Jersey pages no longer name a venue, since it can change between shows. A confirmed date still shows its venue.
+- New Jersey no longer says tickets are on sale for a show that is over.
+
+## fix: popup heading, coverage gate and local browser tests (2026-12-30)
+
+- The close button on the home page popup no longer covers its heading on phones.
+- The coverage check no longer counts type declarations and re-export lists as untested code.
+- The local browser tests for the home and tickets pages no longer fail on a part only the live site can load.
+
+## feat(cities): a calmer city page with no jumping (2026-12-29)
+
+- Each city page has one signup box, the video, the article and about half as many links.
+- No button or link scrolls the reader somewhere else on the page.
+- A show with a date and no ticket link shows its time and venue in the box.
+- The email button stays off for an address with no ending, and the box asks about "these dates" when more than one show is on sale.
+
+- Every city still gets three links from other city pages.
+- Signup buttons stay off until the email or number is valid.
+- Presale, sold out and can't make it signups are now counted apart.
+- A sold out show with a later booked date names that date.
+- A page left open over the on sale time now shows the ticket button by itself.
+- Ticket cards say "Show" next to the time, which was wrongly labeled "Doors".
+- Dates stay in calendar order, signups report their city again and screen
+  readers get the city headline on phones.
+
+## fix(review): sold-early button, article boxes and saved location (2026-12-29)
+
+- The "notify me" button on city pages now hides once ticket sales open.
+- Long articles with headings bunched at the top keep all three blocks.
+- A block counts as seen only when at least half of it was on screen, once.
+- A saved location from the previous format survives a failed refresh.
+- A booking without times no longer risks breaking the site build.
+
+## fix(screenshots): finish on changes that reach hundreds of pages (2026-12-29)
+
+- The capture job hit its 30 minute limit because city pages that differ only by city name were each photographed. The same layout edit on 8 or more pages of one kind is now sampled: 165 pages for this change instead of 628. Pages with a different picture, a repeated block or reordered content are still photographed separately.
+
+## fix(leads): review findings on the new signup boxes (2026-12-29)
+
+- A city filled in from location on the tickets and article signup boxes no longer counts as demand for that city unless the visitor types it.
+- One email signup now reports one Meta Lead instead of two or three.
+- A nearby show lookup older than 30 minutes is asked for again the next time a page needs it.
+
+## fix(cities): remove past show details from the Boston page (2026-12-29)
+
+- The body text and FAQs no longer name the August 13 show or Elephant and Castle. Dates and venues come from the show listing on the page.
+
+## fix(cities): one signup box on city pages without tickets (2026-12-29)
+
+- A city page with no tickets on sale says its status once, in one box with one email field: booked cities show the date, time, venue and address, others say "Tell me when {city} has a date". The red waitlist box, the lower button, the repeated signup box and the "no dates are live" paragraph are gone. That box asks for email, then offers an optional phone number.
+- People already on the list still see a booked show's details. Cities with tickets on sale do not change.
+
+## fix(popup,sponsorship,footer): show details for booked shows, no sponsor prices (2026-12-29)
+
+- The signup popup for a booked show with no ticket link lists the date, time, venue and address.
+- Sponsorship packages show no prices anywhere (page, search data, `llms-full.txt`). The contact is the shared contact@ address.
+- "Links" is gone from the footer. The `/links` page stays.
+- The live `/sponsorship` URL is still redirected by a Vercel Firewall rule, which has to be turned off after this deploys.
+
+## fix(shows): shows outside the US name the country, not the province (2026-12-29)
+
+- Toronto and Vancouver shows read "Toronto, Canada" and "Vancouver, Canada" everywhere a show is labelled. Waitlist cards abroad do the same. US labels are unchanged, and street addresses keep the province with the country added. Signups that send the new label still count toward the right city.
+
+## fix(shows): booked shows without a ticket link read as booked (2026-12-29)
+
+- A show with a date and venue but no ticket link is now "announced". The popup names the city, date and venue, cards say "Get the Link", the event page says "Send Me the Ticket Link" and the city page headline, button, signup box and badge all announce the date. Adding a ticket link to `events.ts` switches every one of these to buying.
+- These shows now publish Google Event data, without a ticket offer or price.
+- Popup and city signup wording moved into `src/data/copy.ts`.
+- The `pr-screenshots` branch now carries a `vercel.json` that turns deployments off, so it stops showing up as failed Vercel builds.
+- Nothing emails the list when a ticket link is added. That send is still manual.
+
+## feat(events): Dallas Apr 11 and Vancouver Apr 18, shows listed in date order (2026-12-29)
+
+- Added Dallas Comedy Club (Sun, Apr 11 2027, 5 PM) and Little Mountain Gallery in Vancouver (Sun, Apr 18 2027, 8 PM). Neither has a ticket link yet, so both show Notify Me.
+- The home and tickets pages list every dated show by date. Shows without a ticket link, sold out or not yet on sale are no longer moved below the others.
+
+## fix: review findings on signup and ticket blocks (2026-12-29)
+
+- The Notify Me button on a city ticket card now hides once tickets open.
+- Article and tickets page signups no longer count an autofilled city as demand.
+- A signup no longer shows an error when only analytics fails.
+- Article asks update when sales open, never render without a show and skip sold-out shows.
+- A block counts as viewed only when half of it is on screen.
+
+## feat(cities): one ask per city page and better linking (2026-12-29)
+
+- A city with a confirmed date and no ticket link now shows the date and venue with "tickets are not on sale yet". Adding the link switches it to ticket buttons.
+- City pages have one signup box (email then phone). The waitlist popup, status card, second email box and footer signup are gone there, and "join the waitlist" words scroll to the box. Instagram and All Shows are text links.
+- Journal cards on city pages are a short list, and "More cities" adds cities with shows on sale.
+- Every city page and published article is linked from at least 3 others, worked out at build time.
+
+## feat(conversion): make each page ask for the right next thing (2026-12-29)
+
+- Checkout, social and "block seen" events are counted once and only when true, and visitors are tagged by whether a show is near them.
+- Shows are never offered for sale before their on-sale time on /links or city pages.
+- An email field sits in the page on /links, /tickets, articles and city pages with no date.
+- Articles place a show or email ask, a clip and a second email ask about 20%, 40% and 60% of the way through the words, with a named show in the phone bar. The waitlist popup button they replaced is gone.
+- Ticket cards show venue and time. /links leads with tickets and Full Episodes. The home hero buttons say "Buy Tickets" and "Apply to Be on Stage".
+- The home hero shows the minutes of a show's start time (a 7:30 show read as 7 PM).
+- Unused PostHog preconnects removed: analytics goes through /ingest.
+- Pull request screenshots sample a page type when the whole template changes, so the job finishes inside its time limit.
+
 ## fix(ci): PR screenshots list each change once (2026-12-29)
 
 - The description used to show every page that looked different, so one new footer link produced hundreds of pictures. It now lists each distinct change once with the number of pages it is on, one phone picture with BEFORE and AFTER side by side and the desktop view folded away. Limits are 12 items and 16 pictures. Replaying the Toronto show PR gives 12 items and 16 pictures instead of 334 images.

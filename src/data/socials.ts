@@ -13,3 +13,9 @@ export const CREATOR_URLS = {
   wyatt: "https://www.instagram.com/wyattfeegrado/",
   venue: "https://topsecretcomedyclub.com/",
 } as const;
+
+/** Still image YouTube serves for a video, used as a click-to-play cover. */
+export const youtubeThumbnail = (
+  videoId: string,
+  quality: "hqdefault" | "maxresdefault" = "hqdefault",
+): string => `https://i.ytimg.com/vi/${videoId}/${quality}.jpg`;

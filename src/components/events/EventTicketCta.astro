@@ -1,7 +1,7 @@
 ---
 /**
  * The one "get me to checkout" CTA for a /events/[slug] page. Renders exactly
- * one of six states depending on the event's actual data, never a dead
+ * one of four states depending on the event's actual data, never a dead
  * button. Every live/presale anchor below carries `data-go-ticket`; the
  * click/tracking behavior itself lives in the shared
  * src/lib/ticketCtaTracking.ts module (wireTicketCtaTracking()), which every
@@ -11,8 +11,10 @@
  */
 import type { EventEntry } from "@/data/events";
 import { formatEventLocation } from "@/utils/eventCity";
-import { formatOnSaleDate, isEventDatePast } from "@/utils/eventDate";
+import { formatOnSaleDate } from "@/utils/eventDate";
 import { vendorFromUrl } from "@/lib/analyticsCapture";
+import { announcedNotifyAttrs, hasTicketLink } from "@/utils/cityEvents";
+import { NO_LINK_CTA } from "@/data/copy";
 
 interface Props {
   event: EventEntry;
@@ -24,19 +26,10 @@ const { event, position } = Astro.props;
 
 const cityLabel = formatEventLocation(event);
 const eventTitle = `Garam Masala Dating - ${cityLabel} - ${event.date}`;
-// WHY: this page is permanent/statically generated, so a future rebuild
-// must not reclassify an old show as upcoming (see isEventDatePast's doc
-// comment for why event.date alone can't be trusted for that).
-const isPast = isEventDatePast(event);
-// WHY canceled outranks every other state, including isPast: a canceled
-// show keeps its permanent landing page (never-delete events rule) and its
-// url field still points at the dead Eventbrite listing, so any branch that
-// renders a checkout anchor would send visitors to a listing that cannot
-// sell them anything. /api/go/[slug].ts applies the same guard server-side
-// for old shared links that bypass this page.
-const isCanceled = event.status === "canceled";
 const isSoldOut = event.soldOut ?? false;
-const isLive = Boolean(event.url) && event.url !== "#";
+const isLive = hasTicketLink(event);
+const noLinkAttrs = announcedNotifyAttrs(event);
+const isAnnounced = Boolean(noLinkAttrs["data-notify-date"]);
 const isPresale =
   Boolean(event.onSaleAt) && new Date(event.onSaleAt!) > new Date();
 const onSaleLabel = event.onSaleAt
@@ -67,25 +60,7 @@ const sharedTrackingAttrs = {
 };
 ---
 
-{isCanceled && (
-  <div class="event-cta event-cta--past">
-    <p class="event-cta__note">This show was canceled.</p>
-    <a href="/tickets" class="event-cta__button event-cta__button--outline">
-      See Upcoming Shows
-    </a>
-  </div>
-)}
-
-{!isCanceled && isPast && (
-  <div class="event-cta event-cta--past">
-    <p class="event-cta__note">This show has already happened.</p>
-    <a href="/tickets" class="event-cta__button event-cta__button--outline">
-      See Upcoming Shows
-    </a>
-  </div>
-)}
-
-{!isCanceled && !isPast && isSoldOut && (
+{isSoldOut && (
   <button
     type="button"
     class="event-cta__button event-cta__button--notify"
@@ -100,7 +75,7 @@ const sharedTrackingAttrs = {
   </button>
 )}
 
-{!isCanceled && !isPast && !isSoldOut && isPresale && (
+{!isSoldOut && isPresale && (
   <>
     <button
       type="button"
@@ -135,22 +110,26 @@ const sharedTrackingAttrs = {
   </>
 )}
 
-{!isCanceled && !isPast && !isSoldOut && !isPresale && !isLive && (
-  <button
-    type="button"
-    class="event-cta__button event-cta__button--notify"
-    data-notify-city={cityLabel}
-    data-notify-city-slug={event.citySlug}
-    data-ph-capture="cta_clicked"
-    data-ph-cta="notify_me"
-    data-cta-text="Notify Me"
-    {...sharedTrackingAttrs}
-  >
-    Notify Me When Tickets Drop
-  </button>
+{!isSoldOut && !isPresale && !isLive && (
+  <>
+    {isAnnounced && <p class="event-cta__note">{NO_LINK_CTA.eventNote}</p>}
+    <button
+      type="button"
+      class="event-cta__button event-cta__button--notify"
+      data-notify-city={cityLabel}
+      data-notify-city-slug={event.citySlug}
+      {...noLinkAttrs}
+      data-ph-capture="cta_clicked"
+      data-ph-cta="notify_me"
+      data-cta-text={isAnnounced ? NO_LINK_CTA.eventButton : "Notify Me"}
+      {...sharedTrackingAttrs}
+    >
+      {isAnnounced ? NO_LINK_CTA.eventButton : "Notify Me When Tickets Drop"}
+    </button>
+  </>
 )}
 
-{!isCanceled && !isPast && !isSoldOut && !isPresale && isLive && (
+{!isSoldOut && !isPresale && isLive && (
   <a
     href={goHref}
     class="event-cta__button event-cta__button--primary"

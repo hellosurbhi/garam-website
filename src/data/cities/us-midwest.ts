@@ -45,31 +45,31 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Chicago?",
-        a: "No date is confirmed yet. Chicago is a top priority for fall 2026. Join the waitlist and you will hear from us as soon as a venue and date are locked.",
+        a: "Chicago doesn't have a date on the calendar right now. Join the waitlist and we'll email you as soon as one is booked.",
       },
       {
-        q: "Will the show be in the city or the suburbs?",
-        a: "We are evaluating venues accessible to both the city and suburban desi communities. Waitlist members will be first to know.",
+        q: "Will the Chicago show be in the city or the suburbs?",
+        a: "That isn't settled. We want somewhere both city and suburban folks can get to, and the waitlist hears the location before anyone else.",
       },
       {
-        q: "Can I apply to be on the show before a Chicago date is announced?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Chicago applicants will be prioritized when we confirm a Chicago date.",
+        q: "Can I apply to be a dater in Chicago?",
+        a: "Yes. Apply now and your application stays active for 12 months. Chicago applicants get looked at first for Chicago dates.",
       },
       {
-        q: "How many people attend a Garam Masala Dating show?",
-        a: "Our NYC shows sell out at 250 people. Touring shows typically run 100 to 200 depending on the venue.",
+        q: "How many people come to a Garam Masala Dating show?",
+        a: "Our New York shows draw about 250 people. Rooms on tour depend on the venue, usually somewhere between 100 and 200.",
       },
       {
-        q: "Is there Indian speed dating in Chicago?",
-        a: "Chicago gets desi speed dating nights a few times a year, mostly downtown, mostly quiet. The live show format works differently: 90 minutes of comedy and a real blind date on stage first, so by the time the mixer starts the room already feels like a party, not a waiting room.",
+        q: "Is this Indian speed dating in Chicago?",
+        a: "Ours isn't speed dating. You get 90 minutes of comedy and a real blind date on stage, so by the time the mixer starts the room already feels like a party.",
       },
       {
-        q: "Where do South Asian singles in Chicago actually meet?",
-        a: "Devon Avenue for food and family errands, garba and Diwali events on the calendar, downtown desi club nights a few times a year and the campus orgs at Northwestern, UChicago and UIC. Community everywhere, singles events almost nowhere. That is the gap we fill.",
+        q: "Where do South Asian singles in Chicago meet?",
+        a: "Devon Avenue, garba and Diwali events, desi nights downtown and campus groups at Northwestern, UChicago and UIC. There's plenty of community and not much built for singles.",
       },
       {
-        q: "Will the show draw from the suburbs too?",
-        a: "Yes. Naperville, Schaumburg and the northwest suburban desi corridor are half the reason Chicago is on the shortlist. The venue will be transit and parking friendly so the suburbs show up.",
+        q: "Can I come from Naperville or Schaumburg?",
+        a: "Yes, please do. A big part of Chicago's desi community lives in the suburbs, and the show is for all of it.",
       },
     ],
     sections: [
@@ -134,27 +134,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Champaign?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. UIUC's massive desi community makes Champaign a strong candidate.",
+        a: "No Champaign date yet. Join the waitlist and we'll email you when one is booked.",
       },
       {
-        q: "Is this for students or working professionals?",
-        a: "Both. UIUC draws grad students, undergrads, and the professionals who stayed in Champaign after graduating. The show is built for anyone in their 20s and 30s who is single and tired of the same three bars on Green Street.",
+        q: "Is the show for students or working professionals?",
+        a: "Both. Undergrads, grad students and people who stayed in Champaign after graduating are all welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Champaign applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Champaign?",
+        a: "Yes. Apply now and your application stays active for 12 months. Champaign applicants get looked at first for any Champaign date.",
       },
       {
-        q: "Is there Indian speed dating in Champaign-Urbana?",
-        a: "ISA and grad org mixers exist, dating events do not. On a campus with one of the largest Indian student bodies in America, a live dating show sells itself. Literally, we barely have to advertise in college towns.",
+        q: "Is this Indian speed dating in Champaign-Urbana?",
+        a: "We don't run speed dating. Our show is a real blind date on stage with comedians hosting, then a mixer where everyone else gets to meet. Champaign doesn't have a date yet, so join the waitlist to hear about it.",
       },
       {
-        q: "Where do UIUC desi students actually meet?",
-        a: "Grainger library floors, Green Street food runs and department clusters that never cross. The engineering quad alone holds more single desis than most cities, all waiting for an occasion.",
+        q: "Where do desi students at UIUC meet?",
+        a: "Grainger, food runs on Green Street and whatever department you're in. Engineers mostly meet engineers, and the groups don't mix much.",
       },
       {
-        q: "Will the show survive semester turnover?",
-        a: "College town shows are built for turnover: the audience refreshes every year, which keeps the format permanently new. Alumni within driving distance count double, Chambana.",
+        q: "I graduated from UIUC. Can I come back for the show?",
+        a: "Yes. Alumni are welcome, and so is anyone within driving distance. Join the waitlist so you hear the date in time.",
       },
     ],
     sections: [
@@ -220,27 +220,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Detroit?",
-        a: "No date confirmed yet. Metro Detroit is a strong candidate given the size of the Troy and Canton communities. Join the waitlist to be notified first.",
+        a: "We don't have a Detroit date yet. Join the waitlist and you'll hear as soon as we do.",
       },
       {
-        q: "Where would the show be in the Detroit metro?",
-        a: "Venue TBD. We are looking at spaces accessible to both the Troy and downtown Detroit communities. Waitlist members will be first to know.",
+        q: "Where in metro Detroit would the show be?",
+        a: "We haven't chosen a location. We're looking for somewhere both the Troy side and downtown can reach, and waitlist members get the details before anyone else.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Detroit area applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Detroit?",
+        a: "Yes. Apply now. Applications stay active for 12 months, and metro Detroit applicants get first look for a Detroit date.",
       },
       {
-        q: "Is there Indian speed dating in Detroit or Troy?",
-        a: "Metro Detroit's desi events are community-run and family-flavored. A live comedy dating show with a mixer is the singles-first night Troy, Novi and Canton have never had, and the waitlist says they want it.",
+        q: "Is this Indian speed dating in Detroit or Troy?",
+        a: "Not from us. It's a live comedy dating show: two singles on a blind date on stage, then a mixer for the whole audience. Metro Detroit doesn't have a date yet, so join the waitlist to find out when it is.",
       },
       {
-        q: "Where do South Asian singles in metro Detroit actually meet?",
-        a: "Automotive campuses, the hospital systems, Troy and Novi community events and each other's family weddings. The suburbs built everything except a room for the single ones. That is our department.",
+        q: "Where do South Asian singles in metro Detroit meet?",
+        a: "At the auto companies, the hospital systems, community events in Troy and Novi and each other's family weddings.",
       },
       {
-        q: "Troy or downtown for the venue?",
-        a: "Somewhere on the Woodward corridor that both can reach, realistically. The suburbs have the density, downtown has the rooms and the waitlist zip codes referee the final call.",
+        q: "I live in Canton or Novi. Is this for me?",
+        a: "Yes. Troy, Canton, Novi, Farmington Hills and downtown are all one crowd as far as we're concerned.",
       },
     ],
     sections: [
@@ -306,27 +306,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Ann Arbor?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. UMich's South Asian community makes Ann Arbor a strong candidate.",
+        a: "Ann Arbor doesn't have a date yet. Join the waitlist and we'll email you when one is booked.",
       },
       {
         q: "Will people come from Detroit?",
-        a: "Yes. College town shows draw from the broader region. Expect attendees from across southeast Michigan.",
+        a: "Probably, and they're welcome. Tickets are open to anyone in southeast Michigan who wants to make the drive.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Ann Arbor applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Ann Arbor?",
+        a: "Yes. Fill out the casting form now. It stays active for 12 months and Ann Arbor applicants are considered first for an Ann Arbor show.",
       },
       {
-        q: "Is there Indian speed dating in Ann Arbor?",
-        a: "Ann Arbor has every kind of event except this one. The UMich desi community socializes through orgs and departments, which produces friendships and thesis committees, not dates. We handle the missing category.",
+        q: "Is this Indian speed dating in Ann Arbor?",
+        a: "We don't do speed dating. We do a comedy show where two strangers go on a first date on stage and the audience votes on a second. Ann Arbor doesn't have a date yet, so join the waitlist.",
       },
       {
-        q: "Where do South Asian singles in Ann Arbor actually meet?",
-        a: "Ross study rooms, the med campus, North Campus engineering labs and the same four coffee shops on State Street. The fishbowl is real: everyone recognizes everyone and nobody makes the first move. A live show makes it for you.",
+        q: "Where do South Asian singles in Ann Arbor meet?",
+        a: "Ross study rooms, the med campus, engineering labs on North Campus and the same few coffee shops on State Street. Everyone recognizes everyone and nobody makes the first move.",
       },
       {
-        q: "Will Detroit metro people come to an Ann Arbor show?",
-        a: "The drive is 40 minutes and the crowds want to mix anyway. An Ann Arbor room always ends up part campus, part Canton and part Troy, which is exactly the fresh-faces effect a fishbowl town needs.",
+        q: "Is the show only for UMich students?",
+        a: "No. Students, alumni, people working in town and anyone from Canton or Troy can come. A mixed room is better for a town where everybody already knows each other.",
       },
     ],
     sections: [
@@ -392,27 +392,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Columbus?",
-        a: "No date confirmed yet. Columbus is a priority given its growing South Asian community. Join the waitlist to be notified first.",
+        a: "No Columbus date yet. Join the waitlist and we'll tell you the moment one is booked.",
       },
       {
-        q: "Where would the show be?",
-        a: "Venue TBD. We are looking at spaces accessible to both the suburban communities in Dublin and Powell and the Ohio State area. Waitlist members will be first to know.",
+        q: "Where in Columbus would the show be?",
+        a: "Not decided. We want it to work for Dublin and Powell as well as the Ohio State area, and the waitlist gets the location before anyone else.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Columbus applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Columbus?",
+        a: "Yes. Apply now and you're on file for 12 months. For a Columbus date, Columbus applicants are the first people we look at.",
       },
       {
-        q: "Is there Indian speed dating in Columbus?",
-        a: "Columbus desi life runs through Dublin community events and OSU circles, with no singles events between them. One live show fills the gap for the fastest growing desi metro in the Midwest.",
+        q: "Is this Indian speed dating in Columbus?",
+        a: "Not through us. Garam Masala Dating is a live show with a real blind date on stage and a singles mixer after it. Columbus doesn't have a date yet, so the waitlist is how you'll hear.",
       },
       {
-        q: "Where do South Asian singles in Columbus actually meet?",
-        a: "Dublin and Powell community circuits, OSU's campus orbit, the Short North on weekends and yes, the Sawmill Patel Brothers parking lot. Everyone jokes about it because it is true. We offer an upgrade.",
+        q: "Where do South Asian singles in Columbus meet?",
+        a: "Community events in Dublin and Powell, Ohio State circles, the Short North on weekends and, yes, the Patel Brothers on Sawmill. Everyone jokes about it because it's true.",
       },
       {
-        q: "Is Columbus really a priority market?",
-        a: "The growth numbers say yes: tech investment, an expanding desi suburb belt and a big university pipeline. Mid-size metros on a growth curve are exactly where a recurring show becomes an institution.",
+        q: "Is Columbus actually on your list?",
+        a: "Yes. The community is growing fast and we'd like to bring the show. Joining the waitlist is the best way to tell us Columbus wants it.",
       },
     ],
     sections: [
@@ -477,27 +477,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Cincinnati?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. The Mason and West Chester desi community makes Cincinnati a strong candidate.",
+        a: "Cincinnati isn't booked yet. Join the waitlist and we'll email you when we have a date.",
       },
       {
-        q: "Where would the show be?",
-        a: "Venue TBD. We are evaluating spaces accessible to the northern suburbs where the South Asian community is concentrated. Waitlist members will be first to know.",
+        q: "Where would the Cincinnati show be?",
+        a: "We haven't picked a location. A lot of the community lives in the northern suburbs, so that matters to us. Waitlist members will get the details before anyone else.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Cincinnati applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Cincinnati?",
+        a: "Yes. Apply any time. Your application stays active for 12 months and Cincinnati applicants get priority for a Cincinnati show.",
       },
       {
-        q: "Is there Indian speed dating in Cincinnati?",
-        a: "The Cincinnati desi calendar is temple events, cultural programs and corporate affinity groups. Zero singles nights. One show would instantly be the biggest desi singles event in southwest Ohio history, a bar we intend to set properly.",
+        q: "Is this Indian speed dating in Cincinnati?",
+        a: "We don't run speed dating. It's 90 minutes of comedy around a real first date on stage, and then the audience gets a mixer. Cincinnati doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
-        q: "Where do South Asian singles in Cincinnati actually meet?",
-        a: "P&G and Kroger corporate floors, UC and Children's Hospital circles and the Mason and West Chester suburb circuit. The community is prosperous, concentrated and completely without occasions built for singles.",
+        q: "Where do South Asian singles in Cincinnati meet?",
+        a: "Work at P&G and Kroger, UC and Children's Hospital circles and community events in Mason and West Chester.",
       },
       {
-        q: "Would the show be up in Mason or downtown?",
-        a: "Downtown and OTR have the venues, Mason has the density. The waitlist zip codes make the call, and either way the drive is twenty minutes because this is Cincinnati.",
+        q: "Would the show be in Mason or downtown?",
+        a: "We don't know yet. Mason has the community and downtown has more options. The waitlist will help us decide.",
       },
     ],
     sections: [
@@ -563,27 +563,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Cleveland?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. The Cleveland Clinic and CWRU communities make Cleveland a candidate.",
+        a: "We haven't booked Cleveland yet. Join the waitlist and you'll get an email when we do.",
       },
       {
-        q: "Will people come from Akron or Canton?",
-        a: "Possibly. Northeast Ohio shows would draw from the broader region. The waitlist helps us understand where the demand is concentrated.",
+        q: "Can people from Akron or Canton come?",
+        a: "Yes. Tickets aren't limited to Cleveland, so bring the Akron and Canton group chat.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Cleveland applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Cleveland?",
+        a: "Yes. Apply now. We keep applications active for 12 months and look at Cleveland applicants first for a Cleveland date.",
       },
       {
-        q: "Is there Indian speed dating in Cleveland?",
-        a: "Northeast Ohio's desi singles have community events and the Clinic cafeteria, and that is the whole list. A live comedy dating show would be the region's first real singles night and the Clinic residents alone could fill half the room.",
+        q: "Is this Indian speed dating in Cleveland?",
+        a: "Not from us. We bring a live comedy show where a blind date happens on stage, followed by a mixer. Cleveland doesn't have a date yet, so join the waitlist and we'll keep you posted.",
       },
       {
-        q: "Where do South Asian singles in Cleveland actually meet?",
-        a: "Cleveland Clinic and University Hospitals cohorts, CWRU circles and the Solon and Westlake community events. The medical grind means everyone is brilliant, exhausted and dating nobody. Sound familiar? We built a show for you.",
+        q: "Where do South Asian singles in Cleveland meet?",
+        a: "Cleveland Clinic and University Hospitals cohorts, CWRU circles and community events in Solon and Westlake. A lot of people are too busy with residency to date at all.",
       },
       {
-        q: "Is the Cleveland desi scene big enough?",
-        a: "Tight beats big for this format. A room where half the crowd shares an employer produces the most invested audience votes on tour, and the Clinic is functionally a small desi city.",
+        q: "Is Cleveland's desi community big enough for a show?",
+        a: "Yes. The show doesn't need a huge community, and a room where half the crowd works at the same hospital makes for a very invested audience vote.",
       },
     ],
     sections: [
@@ -649,27 +649,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Minneapolis?",
-        a: "No date confirmed yet. The Twin Cities are on our Midwest expansion radar. Join the waitlist to be notified first.",
+        a: "No Minneapolis date yet. Join the waitlist and we'll email you when the Twin Cities are booked.",
       },
       {
         q: "Will the show be in Minneapolis or the suburbs?",
-        a: "Venue TBD. We are looking at spaces accessible to both the city and the suburban communities in Maple Grove and Plymouth. Waitlist members will be first to know.",
+        a: "We haven't picked a location. We want people from the city and from Maple Grove and Plymouth to be able to get there, and the waitlist gets the details before anyone else.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Minneapolis applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Minneapolis?",
+        a: "Yes. Fill out the casting form now. It's good for 12 months and Twin Cities applicants are considered first for a Minneapolis show.",
       },
       {
-        q: "Is there Indian speed dating in Minneapolis?",
-        a: "The Twin Cities have corporate desi affinity groups and community festivals, but singles events are basically absent. Minnesota Nice will chat with you at the co-op forever and never ask for your number. Our format forces the issue, pleasantly.",
+        q: "Is this Indian speed dating in Minneapolis?",
+        a: "We don't do speed dating. Our show opens with a real blind date on stage, which gives everyone something to talk about at the mixer. That helps in a place where nobody asks for your number. Minneapolis doesn't have a date yet, so join the waitlist.",
       },
       {
-        q: "Where do South Asian singles in the Twin Cities actually meet?",
-        a: "Target, UnitedHealth and Medtronic campuses, UMN circles and Eden Prairie community events. Work is the whole social scene, which is precisely the problem a third-party room solves.",
+        q: "Where do South Asian singles in the Twin Cities meet?",
+        a: "Target, UnitedHealth and Medtronic offices, University of Minnesota circles and community events in Eden Prairie. For a lot of people, work is the whole social scene.",
       },
       {
-        q: "Minneapolis or St Paul?",
-        a: "Minneapolis has the venues and the after-mixer options, but the room will be full of both cities plus the 494 suburb belt. Nobody is checking which side of the river you sleep on.",
+        q: "I live in St. Paul. Can I come?",
+        a: "Of course. Nobody checks which side of the river you live on, and the suburbs are welcome too.",
       },
     ],
     sections: [
@@ -735,27 +735,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Indianapolis?",
-        a: "No date confirmed yet. Indy is on our Midwest expansion radar given the Carmel and Fishers communities. Join the waitlist to be notified first.",
+        a: "Indianapolis doesn't have a date yet. Join the waitlist and we'll let you know when it does.",
       },
       {
-        q: "Where would the show be?",
-        a: "Venue TBD. We are looking at spaces accessible to the Hamilton County desi community. Waitlist members will be first to know.",
+        q: "Where in Indianapolis would the show be?",
+        a: "That's not decided. Much of the community lives in Hamilton County, so we want it to be easy from Carmel and Fishers. Waitlist members will get the location before anyone else.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Indianapolis applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Indianapolis?",
+        a: "Yes. Apply now and you stay in the pool for 12 months. Indy applicants come first for an Indy show.",
       },
       {
-        q: "Is there Indian speed dating in Indianapolis?",
-        a: "Indy's desi social calendar is Carmel community events, cricket leagues and corporate mixers at Lilly. Singles events do not exist here yet, which is exactly the kind of blank map we like drawing on first.",
+        q: "Is this Indian speed dating in Indianapolis?",
+        a: "Not through us. It's a live show: a first date on stage, comedians hosting and a singles mixer afterwards. Indianapolis doesn't have a date yet, so join the waitlist to hear about it.",
       },
       {
-        q: "Where do South Asian singles in Indy actually meet?",
-        a: "Lilly and Salesforce floors, IU Health systems, Carmel and Fishers community circuits and Purdue alumni networks. Hamilton County has the density of a coastal desi suburb with none of the singles infrastructure.",
+        q: "Where do South Asian singles in Indy meet?",
+        a: "Work at Lilly and Salesforce, the IU Health system, community events in Carmel and Fishers, cricket leagues and Purdue alumni circles.",
       },
       {
-        q: "Carmel or downtown Indy for the show?",
-        a: "Broad Ripple and downtown have the rooms, Carmel has the crowd. Waitlist zip codes make the call. Either way it is a 25 minute drive because Indy traffic is a rumor.",
+        q: "Is the show just for the Carmel and Fishers crowd?",
+        a: "No. Downtown, Broad Ripple, Westfield and everywhere else in the metro are welcome. You don't have to be South Asian to come either.",
       },
     ],
     sections: [
@@ -820,27 +820,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to West Lafayette?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. Purdue's desi community makes this a strong candidate.",
+        a: "No West Lafayette date yet. Join the waitlist and we'll email you when Purdue gets one.",
       },
       {
-        q: "Is this for grad students or everyone?",
-        a: "Everyone. The show attracts singles in their 20s and 30s. Undergrads, grad students, postdocs, and local professionals are all welcome.",
+        q: "Is the show only for grad students?",
+        a: "No. Undergrads, grad students, postdocs and people working in town are all welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. West Lafayette applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in West Lafayette?",
+        a: "Yes. Apply now. Your application is active for 12 months, and West Lafayette applicants get first consideration for a show there.",
       },
       {
-        q: "Is there Indian speed dating at Purdue?",
-        a: "Grad org mixers, yes. Dating events, no. For one of the largest Indian graduate populations in America, that is a remarkable oversight and a very easy one for us to correct.",
+        q: "Is this Indian speed dating at Purdue?",
+        a: "We don't run speed dating. Two singles go on a blind date on stage, the audience votes on whether they get a second one and then there's a mixer. Purdue doesn't have a date yet, so join the waitlist.",
       },
       {
-        q: "Where do Purdue desi students actually meet?",
-        a: "Neil Armstrong Hall, the co-rec, Chauncey Hill food runs and apartment complexes that are functionally Indian graduate housing. Proximity without occasions, the classic college town equation.",
+        q: "Where do desi students at Purdue meet?",
+        a: "Armstrong Hall, food runs on Chauncey Hill and apartment complexes where half the building is Indian grad students.",
       },
       {
-        q: "Would Indianapolis people drive up?",
-        a: "The 65 corridor works both ways: Indy desis drive up for Purdue events and Boilermaker alumni drive back for nostalgia. A West Lafayette show pulls both directions.",
+        q: "Can people from Indianapolis come?",
+        a: "Yes. Anyone can buy a ticket, and Purdue alumni are always welcome back.",
       },
     ],
     sections: [
@@ -905,27 +905,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Bloomington?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. IU's desi community makes Bloomington a candidate.",
+        a: "Bloomington isn't on the calendar yet. Join the waitlist and we'll email you when it is.",
       },
       {
-        q: "Will people come from Indianapolis?",
-        a: "Possibly. College town shows often draw from the broader region. The waitlist helps us confirm the demand.",
+        q: "Can people from Indianapolis come to a Bloomington show?",
+        a: "Yes. Anyone can buy a ticket, IU student or not.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Bloomington applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Bloomington?",
+        a: "Yes. Send in the casting form now. It stays active for 12 months and Bloomington applicants are first in line for a Bloomington date.",
       },
       {
-        q: "Is there Indian speed dating in Bloomington?",
-        a: "IU's desi scene runs on cultural shows and org events, not dating events. In a town built around one campus, the first real singles night becomes the story of the semester, and we are happy to be the story.",
+        q: "Is this Indian speed dating in Bloomington?",
+        a: "Not from us. We do a comedy show with a real first date on stage, and the mixer after is where the audience meets. There's no Bloomington date yet, so the waitlist is how you'll know.",
       },
       {
-        q: "Where do IU desi students actually meet?",
-        a: "Kelley team rooms, Luddy labs, the Sample Gates coffee circuit and Kirkwood on weekends. Small circles, endless mutuals and no format for turning familiarity into a date. That is our entire niche.",
+        q: "Where do desi students at IU meet?",
+        a: "Kelley team rooms, Luddy labs, coffee near the Sample Gates and Kirkwood on weekends. Small circles and a lot of mutual friends.",
       },
       {
-        q: "Is Bloomington too small for this?",
-        a: "College towns are our best rooms precisely because they are small: everyone hears about it, everyone comes and the mixer is the whole desi scene in one bar. Small is the strategy.",
+        q: "Is Bloomington too small for a show like this?",
+        a: "No. Small towns suit it: word gets around, people show up together and the mixer feels like the whole desi scene in one room.",
       },
     ],
     sections: [
@@ -990,27 +990,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Milwaukee?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. Milwaukee's proximity to Chicago makes it a natural expansion candidate.",
+        a: "We don't have a Milwaukee date yet. Join the waitlist and we'll email you when that changes.",
       },
       {
-        q: "Will people drive from Chicago?",
-        a: "Possibly in both directions. The show is designed for Milwaukee's own community, but regional attendees are always welcome.",
+        q: "Can people from Chicago come to a Milwaukee show?",
+        a: "Yes, anyone is welcome. But a Milwaukee show is meant for Milwaukee.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Milwaukee applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Milwaukee?",
+        a: "Yes. Apply now and we'll keep your application for 12 months. Milwaukee applicants get first look for a Milwaukee show.",
       },
       {
-        q: "Is there Indian speed dating in Milwaukee?",
-        a: "MKE's desi singles get community events in Brookfield and a 90 minute drive to Chicago for everything else. A local show ends the commute era, and Milwaukee crowds are famously better anyway.",
+        q: "Is this Indian speed dating in Milwaukee?",
+        a: "We don't do speed dating. It's a live comedy dating show with a blind date on stage and a mixer when it wraps. Milwaukee doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
-        q: "Where do South Asian singles in Milwaukee actually meet?",
-        a: "The Medical College and hospital systems, GE HealthCare and the engineering employers, Marquette and UWM circles and Brookfield community events. Tight community, zero singles occasions. Familiar math, known fix.",
+        q: "Where do South Asian singles in Milwaukee meet?",
+        a: "The Medical College and the hospital systems, GE HealthCare and other engineering employers, Marquette and UWM circles and community events in Brookfield.",
       },
       {
-        q: "Would Chicago desis come up for an MKE show?",
-        a: "Some will, the train makes it easy. But this show is built for Milwaukee's own scene, which has been driving south for years and deserves a night where the last call is in its own city.",
+        q: "Do I have to leave Milwaukee to see the show?",
+        a: "For now, yes. Milwaukee isn't booked, so seeing the show means a trip. Join the waitlist and we'll email you if one lands closer to home.",
       },
     ],
     sections: [
@@ -1077,27 +1077,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Madison?",
-        a: "No date confirmed yet. Madison's unique Epic Systems pipeline makes it a strong candidate. Join the waitlist to be notified first.",
+        a: "No Madison date yet. Join the waitlist and you'll get an email as soon as one is booked.",
       },
       {
-        q: "Is this mainly for Epic employees?",
-        a: "No. The show is for everyone. UW students, healthcare workers, and anyone in the Dane County area who is single and interested.",
+        q: "Is the show mainly for Epic employees?",
+        a: "No. It's for anyone in the Madison area: UW students, hospital staff, Epic folks and everybody else.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Madison applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Madison?",
+        a: "Yes. Fill out the casting form now. Applications are active for 12 months and Madison applicants are considered first for a Madison date.",
       },
       {
-        q: "Is there Indian speed dating in Madison?",
-        a: "Madison has trivia nights, farmers markets and zero desi singles events. For a city with Epic's desi workforce plus UW's student body, the absence is almost comic. We do comedy.",
+        q: "Is this Indian speed dating in Madison?",
+        a: "Not through us. Our night is 90 minutes of comedy and a real blind date on stage, then a mixer. Madison doesn't have a date yet, so join the waitlist.",
       },
       {
-        q: "Where do South Asian singles in Madison actually meet?",
-        a: "Epic's Verona campus, UW labs, State Street and the Capitol Square loop. The Epic crowd famously lives in a company bubble twenty minutes out of town, which makes a neutral downtown room the entire value proposition.",
+        q: "Where do South Asian singles in Madison meet?",
+        a: "Epic's campus in Verona, UW labs, State Street and the loop around Capitol Square. The Epic crowd and the campus crowd don't cross paths much.",
       },
       {
-        q: "Is this an Epic employees event?",
-        a: "No, it is a Madison event that Epic employees will heavily attend, which is different and healthier. UW students, hospital staff and the Verona commuters all get the same room and the same mixer.",
+        q: "I don't work at Epic. Will I feel out of place?",
+        a: "Not at all. Expect plenty of Epic people, but students, hospital staff and everyone else share the same room and the same mixer.",
       },
     ],
     sections: [
@@ -1163,27 +1163,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Kansas City?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. KC's split metro makes it an interesting candidate.",
+        a: "Kansas City isn't booked yet. Join the waitlist and we'll email you once it is.",
       },
       {
-        q: "Will the show be on the Missouri or Kansas side?",
-        a: "TBD. We are evaluating venues accessible to both sides of the metro. Waitlist members will be first to know.",
+        q: "Will the show be on the Missouri side or the Kansas side?",
+        a: "We haven't decided. We're looking for somewhere both sides can get to, and waitlist members will hear before anyone else.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Kansas City applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Kansas City?",
+        a: "Yes. Apply now. Applications last 12 months and Kansas City applicants come first for a KC show.",
       },
       {
-        q: "Is there Indian speed dating in Kansas City?",
-        a: "KC's desi singles have community events split across two states and no singles night in either. One central show unifies the metro for a night, which is more than the state line has ever managed.",
+        q: "Is this Indian speed dating in Kansas City?",
+        a: "We don't run speed dating. We put two singles on a blind date on stage with comedians hosting, then open up a mixer for everyone. KC doesn't have a date yet, so join the waitlist to hear about it.",
       },
       {
-        q: "Where do South Asian singles in KC actually meet?",
-        a: "Overland Park community circuits, Cerner-legacy health tech floors, KU Med and UMKC circles and the occasional drive to Chicago or Dallas. The metro's desi professionals are spread across forty suburbs waiting for a center of gravity.",
+        q: "Where do South Asian singles in KC meet?",
+        a: "Community events in Overland Park, health tech offices, KU Med and UMKC circles and the occasional road trip to Chicago or Dallas.",
       },
       {
-        q: "Missouri side or Kansas side for the venue?",
-        a: "Crossroads or Westport most likely, central enough that both sides can claim it. The waitlist zip codes will settle the border dispute like adults.",
+        q: "Is the show for the Missouri side or the Kansas side?",
+        a: "Both. One room, one night and nobody asks which side of the state line you live on.",
       },
     ],
     sections: [
@@ -1249,27 +1249,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to St. Louis?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. The Chesterfield and WashU communities make STL a candidate.",
+        a: "We haven't set a St. Louis date yet. Join the waitlist and we'll email you when we do.",
       },
       {
-        q: "Where would the show be?",
-        a: "Venue TBD. We are evaluating spaces in the west county area where the South Asian community is concentrated. Waitlist members will be first to know.",
+        q: "Where in St. Louis would the show be?",
+        a: "No location so far. Much of the community lives in west county, so we're keeping that in mind, and the waitlist will hear before anyone else.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. St. Louis applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in St. Louis?",
+        a: "Yes. Apply now and stay on file for 12 months. St. Louis applicants get priority for a St. Louis date.",
       },
       {
-        q: "Is there Indian speed dating in St. Louis?",
-        a: "STL's desi calendar is temple events, cultural programs and the same hundred faces. No singles events, no live formats, nothing new since forever. That staleness is exactly what a live show detonates.",
+        q: "Is this Indian speed dating in St. Louis?",
+        a: "Not from us. It's a comedy show where a real first date happens on stage, and a mixer follows so the audience can meet too. St. Louis doesn't have a date yet, so join the waitlist.",
       },
       {
-        q: "Where do South Asian singles in St. Louis actually meet?",
-        a: "WashU and SLU circles, the BJC medical systems, Chesterfield and Creve Coeur community events and each other's LinkedIn notifications. Everyone knows the pool feels small. It is not small. It is unmixed.",
+        q: "Where do South Asian singles in St. Louis meet?",
+        a: "WashU and SLU circles, the BJC hospitals, community events in Chesterfield and Creve Coeur and, a little too often, LinkedIn. The pool feels small mostly because the groups never mix.",
       },
       {
-        q: "Would the show pull from Illinois side too?",
-        a: "Metro East counts, obviously. A Central West End or Clayton venue keeps everyone within twenty five minutes, which by STL standards is basically next door.",
+        q: "Can people from the Illinois side come?",
+        a: "Yes. Metro East counts, and so does anyone else who wants to make the trip.",
       },
     ],
     sections: [
@@ -1329,27 +1329,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Iowa City?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. UIowa's desi community makes Iowa City a candidate.",
+        a: "Iowa City has no date yet. Join the waitlist and you'll hear from us when one is booked.",
       },
       {
-        q: "Will people come from other Iowa cities?",
-        a: "Possibly. College town shows draw from the broader region. The waitlist helps us understand where the demand is concentrated.",
+        q: "Can people from other Iowa cities come?",
+        a: "Yes. Tickets are open to everyone, so bring friends from wherever in Iowa they live.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Iowa City applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Iowa City?",
+        a: "Yes. Fill out the casting form now. We keep it active for 12 months and look at Iowa City applicants first for an Iowa City show.",
       },
       {
-        q: "Is there Indian speed dating in Iowa City?",
-        a: "There is nothing of the kind within two hours, which is the entire pitch. The first desi singles event in eastern Iowa history gets a motivated crowd by definition.",
+        q: "Is this Indian speed dating in Iowa City?",
+        a: "We don't do speed dating. The show is a blind date on stage with an audience vote at the end, then a singles mixer. Iowa City doesn't have a date yet, so the waitlist is where to start.",
       },
       {
-        q: "Where do South Asian singles in Iowa City actually meet?",
-        a: "The university hospital systems, engineering and grad school circles and the downtown ped mall on weekends. Small, sharp community with a completely blank social calendar for singles.",
+        q: "Where do South Asian singles in Iowa City meet?",
+        a: "The university hospitals, engineering and grad school circles and the ped mall downtown on weekends.",
       },
       {
-        q: "Would Cedar Rapids people come?",
-        a: "The corridor is twenty five minutes and Cedar Rapids' desi engineers have even fewer options. An Iowa City show is a corridor show, and the corridor knows it.",
+        q: "Can I come from Cedar Rapids?",
+        a: "Yes. It's a short drive down the corridor and you're welcome.",
       },
     ],
     sections: [
@@ -1411,27 +1411,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Ames?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. ISU's desi community makes Ames a candidate.",
+        a: "Ames doesn't have a date yet. Join the waitlist and we'll let you know when one is booked.",
       },
       {
-        q: "Will people come from Des Moines or Iowa City?",
-        a: "Possibly. When shows come to small college towns, they draw from the broader region. That is part of the value.",
+        q: "Can people from Des Moines or Iowa City come?",
+        a: "Yes. Anyone can come, whether you're at Iowa State or driving in.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Ames applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Ames?",
+        a: "Yes. Apply now. Your application stays active for 12 months and Ames applicants get first consideration for an Ames show.",
       },
       {
-        q: "Is there Indian speed dating in Ames?",
-        a: "Ames has never had a desi singles event. Iowa State's Indian grad community socializes through department potlucks and cricket, which build friendships and precisely zero dates. We supply the missing format.",
+        q: "Is this Indian speed dating in Ames?",
+        a: "Not through us. We bring a live show with a real blind date on stage and a mixer after, which beats another department potluck. There's no Ames date yet, so join the waitlist.",
       },
       {
-        q: "Where do Iowa State desi students actually meet?",
-        a: "Howe Hall, Parks Library, the same two apartment complexes and Welch Ave on brave nights. The pool is real and the visibility is zero, the classic isolated campus equation.",
+        q: "Where do desi students at Iowa State meet?",
+        a: "Howe Hall, Parks Library, the same two apartment complexes, cricket and Welch Ave on brave nights.",
       },
       {
-        q: "Would Des Moines desis drive up?",
-        a: "Thirty five minutes for the only desi singles night in Iowa? Des Moines' young professionals will be in the front row, and honestly they have been the louder half of the waitlist.",
+        q: "I work in Des Moines. Is this show for me too?",
+        a: "Yes. It isn't only for students, and Des Moines is a short drive from Ames.",
       },
     ],
     sections: [
@@ -1487,27 +1487,27 @@ export const usMidwestCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Omaha?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. Omaha's growing desi community puts it on our radar.",
+        a: "We don't have an Omaha date yet. Join the waitlist and we'll email you as soon as Nebraska is booked.",
       },
       {
-        q: "Will the show draw from Lincoln too?",
-        a: "Yes. An Omaha show would draw from the broader Nebraska South Asian community including Lincoln and the UNL crowd.",
+        q: "Can people from Lincoln come?",
+        a: "Yes. Lincoln and the UNL crowd are welcome, along with anyone else in Nebraska.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Nebraska applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a dater in Omaha?",
+        a: "Yes. Apply now and you're in the pool for 12 months. Nebraska applicants come first for an Omaha show.",
       },
       {
-        q: "Is there Indian speed dating in Omaha?",
-        a: "Nebraska has no desi singles events at all, which means the first one is automatically statewide news in the community. We are comfortable being news.",
+        q: "Is this Indian speed dating in Omaha?",
+        a: "We don't run speed dating. It's a comedy show with a first date on stage, an audience vote on a second and a mixer for everyone afterwards. Omaha doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
-        q: "Where do South Asian singles in Nebraska actually meet?",
-        a: "UNMC and the hospital systems, UNL's grad circles in Lincoln, the insurance and banking floors downtown and community events where the median attendee is a family of four. The singles have no room of their own between the two cities.",
+        q: "Where do South Asian singles in Nebraska meet?",
+        a: "UNMC and the hospitals, grad circles at UNL in Lincoln, insurance and banking offices downtown and community events that are mostly families.",
       },
       {
-        q: "Omaha or Lincoln for the show?",
-        a: "Omaha most likely, with Lincoln fifty minutes down I-80 and heavily represented. One Nebraska room covers both scenes, and the carpools are half the fun.",
+        q: "Would the show be in Omaha or Lincoln?",
+        a: "We haven't decided, though Omaha is the bigger city. They're a short drive apart on I-80, and the waitlist will tell us where the interest is.",
       },
     ],
     sections: [

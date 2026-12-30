@@ -53,6 +53,15 @@ describe("buildEventSchemas", () => {
     expect(() => JSON.parse(schemas[0])).not.toThrow();
   });
 
+  it("skips a booking announced before its times are", () => {
+    const booking = makeEvent({
+      url: "",
+      startTime: undefined,
+      endTime: undefined,
+    });
+    expect(buildEventSchemas([booking])).toEqual([]);
+  });
+
   it("returns empty array for empty event list", () => {
     expect(buildEventSchemas([])).toEqual([]);
   });

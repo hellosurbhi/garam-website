@@ -43,27 +43,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Toronto?",
-        a: "No date confirmed yet. Toronto is at the top of our international tour list for fall 2026. Join the waitlist to be notified first.",
+        a: "We don't have a Toronto date to share yet. Join the waitlist and we'll email you the day one is booked.",
       },
       {
-        q: "Will the show be downtown or in Brampton?",
-        a: "Venue TBD. We want to serve the whole GTA. Venue will be announced to waitlist members first.",
+        q: "Will the Toronto show be downtown or in Brampton?",
+        a: "We haven't picked a room yet. We want somewhere the whole GTA can get to, and the waitlist hears where first.",
       },
       {
-        q: "Is the show open to non-South Asian attendees?",
-        a: "Yes. The audience is open to everyone. Our NYC shows draw South Asian professionals, diaspora, and anyone who shows up curious.",
+        q: "Can I come if I'm not South Asian?",
+        a: "Yes, everyone's welcome. The jokes are desi, but watching two strangers survive a first date is funny to anybody.",
       },
       {
         q: "Is there Indian speed dating in Toronto?",
-        a: "Generic speed dating companies run occasional desi nights in Toronto, but they tend to be quiet rooms with name tags. A live comedy dating show warms up the entire crowd for 90 minutes before anyone has to introduce themselves, which is why our mixers work where speed dating stalls.",
+        a: "There are desi speed dating nights around the GTA now and then. This is a different kind of night: two singles go on a first date on stage, comedians host and everyone hangs out at the mixer after.",
       },
       {
         q: "Where can I meet South Asian singles in Toronto?",
-        a: "Beyond the apps, the GTA scene runs through Bollywood club nights downtown, cultural festivals, university South Asian associations and community fundraisers. The catch is that none of them are built for singles. Garam Masala Dating is, and the waitlist is how Toronto gets its first show.",
+        a: "Bollywood nights downtown, garba season, campus associations and a lot of weddings. If you'd rather meet people at something made for singles, come to the show and stay for the mixer.",
       },
       {
-        q: "How much will Toronto tickets cost?",
-        a: "Ticket prices vary by venue and market, and touring shows are priced for the local audience. Waitlist members get presale pricing before tickets go public.",
+        q: "How much are Toronto tickets?",
+        a: "We can't quote a price until tickets are on sale, because it changes with the city and the room. Join the waitlist and we'll send you the link when they open.",
       },
     ],
     sections: [
@@ -98,7 +98,7 @@ export const canadaCities: Record<string, CityData> = {
       "The format from New York: singles go on dates on stage, comedians host, and the full room mingles before and after. In Vancouver, that means bringing together the Surrey Punjabi crowd, the UBC international students, the SFU commuters, and the downtown tech workers for one night that cuts through the infamous Vancouver freeze.",
       "Vancouver’s dating scene has a reputation for being cold and cliquey. The “Vancouver freeze” is real and it hits harder when your parents are asking why you haven’t found someone yet. UBC and SFU pump out thousands of South Asian grads every year who end up in Burnaby or New West or back in Surrey, swiping through the same twenty profiles. This show breaks that loop.",
       "The Bollywood film market in Vancouver is one of the biggest in Canada. Desi culture isn’t niche here, it’s mainstream. A live dating show that speaks to that audience is overdue.",
-      "We’re building the waitlist now. Drop your email to get first access when we announce, or apply to be a contestant so you’re ready when we arrive.",
+      "Drop your email to get Vancouver ticket news first, or apply to be a contestant so you’re ready when we arrive.",
     ],
     ctas: [
       { label: "Join the Vancouver Waitlist", href: "#waitlist" },
@@ -120,27 +120,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Vancouver?",
-        a: "No date confirmed yet. Vancouver is a top priority for our Canada tour in fall 2026. Join the waitlist for presale access and casting priority.",
+        a: "There's no Vancouver date to share yet. Get on the waitlist and you'll hear before anyone else.",
       },
       {
-        q: "Will the show be in downtown Vancouver or Surrey?",
-        a: "Venue TBD. We are evaluating locations accessible to both the city and the Lower Mainland suburbs. Waitlist members will be first to know.",
+        q: "Will the show be in Vancouver or Surrey?",
+        a: "We haven't chosen a spot yet. The plan is somewhere people can reach from both the city and the Lower Mainland suburbs, and the waitlist will hear first.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early so you are already in the system when we confirm Vancouver dates.",
+        q: "Can I apply to be a contestant in Vancouver?",
+        a: "Yes, applications are open. Fill out the casting form and we'll reach out if you're picked for a Vancouver show.",
       },
       {
         q: "Is there Punjabi or desi speed dating in Vancouver?",
-        a: "Occasionally, and it is usually a quiet room in a Surrey banquet hall. A live comedy dating show is the opposite: 90 minutes of shared laughter first, then a mixer where the whole room already has something to talk about.",
+        a: "It pops up occasionally, mostly out in Surrey. Our night works differently: you laugh through 90 minutes of a live first date, then meet people at the mixer with plenty to talk about.",
       },
       {
         q: "Where do South Asian singles meet in Vancouver?",
-        a: "Vaisakhi and Diwali events, Punjabi Market on Main Street, UBC and SFU cultural associations and the Surrey banquet circuit. All community, none of it singles-first. That gap is exactly why Vancouver is on our tour map.",
+        a: "Vaisakhi and Diwali events, Punjabi Market on Main Street, UBC and SFU clubs and the Surrey banquet halls. Great for community, harder for meeting someone without an auntie watching. That's what the show and mixer are for.",
       },
       {
         q: "Will the show be Punjabi-friendly?",
-        a: "The show runs in English with the desi cultural references fully intact, and Punjabi jokes tend to land hardest. If your grandparents came from Punjab, you will feel extremely seen.",
+        a: "Very. The show is in English, but the humour is desi through and through and the Punjabi jokes usually get the biggest laughs.",
       },
     ],
     sections: [
@@ -155,7 +155,7 @@ export const canadaCities: Record<string, CityData> = {
         heading: "What a Garam Masala night in Vancouver will look like",
         paragraphs: [
           "One room, both sides of the river. Surrey Punjabi kids, downtown tech workers, Richmond and Burnaby professionals, all watching two real singles go on a blind date on stage with comedians steering. The audience votes, the mixer follows and the freeze thaws fast when everyone has just spent 90 minutes laughing at the same jokes.",
-          "Vancouver is high on the Canadian list and waitlist volume decides the order. Join the waitlist for first tickets, or apply to be a contestant if you want the blind date to be yours.",
+          "Vancouver is high on the Canadian list, and a packed local list is how we keep coming back. Join the waitlist for first tickets, or apply to be a contestant if you want the blind date to be yours.",
         ],
       },
     ],
@@ -197,27 +197,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Calgary?",
-        a: "No confirmed date yet. Calgary is part of our Western Canada expansion for 2026. Join the waitlist for first access.",
+        a: "Calgary doesn't have a date yet. Join the waitlist and we'll email you when that changes.",
       },
       {
-        q: "Will the show be in NE Calgary or downtown?",
-        a: "Venue TBD. We are looking at locations accessible to both the northeast community and downtown professionals.",
+        q: "Will the Calgary show be in the NE or downtown?",
+        a: "Not decided. We're looking for a spot that works for both the northeast and the downtown crowd, and the waitlist will hear as soon as we have one.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the system when Calgary dates are confirmed.",
+        q: "Can I apply to be a contestant in Calgary?",
+        a: "Yes. Apply now and you'll already be on our list when we start casting Calgary.",
       },
       {
         q: "Is there Indian speed dating in Calgary?",
-        a: "Calgary's desi calendar is gurdwara langars, community banquets and Stampede week, none of which are singles events. A live comedy dating show gives NE Calgary and the downtown crowd their first night built for meeting someone.",
+        a: "Not a regular one that we've found. Ours is a comedy show where two singles go on a first date on stage, followed by a mixer for everyone in the room.",
       },
       {
-        q: "Where do South Asian singles in Calgary actually meet?",
-        a: "Oil and gas towers downtown, the growing tech scene, U of C circles and the NE community network where every introduction comes with a family reference attached. One neutral room changes everything.",
+        q: "Where do South Asian singles meet in Calgary?",
+        a: "Mostly through work downtown, U of C circles and the NE community, where every introduction comes with a family reference. The show is a room full of singles and no family references.",
       },
       {
-        q: "NE Calgary or downtown for the venue?",
-        a: "Central with parking is the honest answer: the NE has the community, downtown and the Beltline have the rooms. The waitlist postal codes call it.",
+        q: "Can I come to the show alone?",
+        a: "Yes. The mixer afterwards makes it easy, since everyone has just spent 90 minutes laughing at the same first date.",
       },
     ],
     sections: [
@@ -274,27 +274,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Edmonton?",
-        a: "No confirmed date yet. Edmonton is part of our Alberta expansion for 2026. Join the waitlist for first access when dates are announced.",
+        a: "We haven't booked Edmonton yet. Sign up for the waitlist and you'll get the date as soon as we have it.",
       },
       {
         q: "Will the show be near Mill Woods or downtown?",
-        a: "Venue TBD. We want to serve both Mill Woods and the broader Edmonton community. Waitlist members will hear first.",
+        a: "We don't know yet. We want Mill Woods and the rest of the city to both be able to make it, and the waitlist hears first.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early so you are in the system when Edmonton dates go live.",
+        q: "Can I apply to be a contestant in Edmonton?",
+        a: "Yes, applications are open. Tell us about yourself on the casting form and we'll be in touch if you're a fit for Edmonton.",
       },
       {
         q: "Is there Indian speed dating in Edmonton?",
-        a: "Mill Woods has every desi institution except a singles night. Community events assume families, the apps assume Toronto density and Edmonton's singles get neither. The show is the missing piece.",
+        a: "We haven't come across one. The show is a livelier night anyway: a real first date on stage, two comedians and a mixer where the whole room has something to talk about.",
       },
       {
-        q: "Where do South Asian singles in Edmonton actually meet?",
-        a: "U of A circles, the health sciences campus, downtown offices and Mill Woods community life where everyone's parents know each other. Warm community, zero romantic infrastructure.",
+        q: "Where do South Asian singles meet in Edmonton?",
+        a: "U of A, the hospitals, downtown offices and Mill Woods, where everybody's parents already know each other. The show is a way to meet people your mom hasn't vetted yet.",
       },
       {
-        q: "Will the show be in Mill Woods or downtown?",
-        a: "Likely central, Whyte Ave or downtown, so the U of A crowd and Mill Woods both make it. Either way it is a 20 minute drive because Edmonton is merciful that way.",
+        q: "Is the show for students or working professionals?",
+        a: "Both. Anyone up for a laugh is welcome, whether you're coming from a U of A lecture or a downtown office.",
       },
     ],
     sections: [
@@ -357,27 +357,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Ottawa?",
-        a: "No confirmed date yet. Ottawa is part of our Ontario expansion for 2026. Join the waitlist for presale access.",
+        a: "No Ottawa date yet. Join the waitlist and we'll let you know the moment there is one.",
       },
       {
-        q: "Will the show draw from both Kanata and downtown?",
-        a: "Yes. We want to bring together the tech corridor crowd and the downtown government workers. Venue will be accessible to both.",
+        q: "Will the show be in Kanata or downtown Ottawa?",
+        a: "Not picked yet. We want the Kanata tech crowd and downtown government workers in the same room, so we'll look for somewhere both can reach. The waitlist hears first.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to get priority when Ottawa dates are confirmed.",
+        q: "Can I apply to be a contestant in Ottawa?",
+        a: "Yes. Apply any time and we'll have your application ready when Ottawa is cast.",
       },
       {
         q: "Is there Indian speed dating in Ottawa?",
-        a: "Ottawa has networking events for everything except romance. The desi scene splits between government and Kanata tech, both full of single professionals with security clearances and no social openings. We are the social opening.",
+        a: "Not regularly, as far as we can tell. Our show takes the pressure off: you watch someone else go on the first date, then meet people at the mixer.",
       },
       {
-        q: "Where do South Asian singles in Ottawa actually meet?",
-        a: "Public service floors, Kanata tech campuses, Carleton and uOttawa circles and community events in Barrhaven. Everyone is polite, cautious and dating nobody. The format exists to break exactly this pattern.",
+        q: "Where do South Asian singles meet in Ottawa?",
+        a: "At work in government or Kanata tech, on campus at Carleton and uOttawa and at community events in Barrhaven. The show adds one more option, with comedians and a mixer.",
       },
       {
-        q: "Will Gatineau folks come across the river?",
-        a: "A downtown venue keeps both sides of the Ottawa River in range, and yes, the 819 has been on the waitlist too. Bilingual chaos is welcome chaos.",
+        q: "Can I come over from Gatineau?",
+        a: "Of course. Everyone's welcome, the show is in English and nobody at the mixer checks which side of the river you live on.",
       },
     ],
     sections: [
@@ -440,27 +440,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Montreal?",
-        a: "No confirmed date yet. Montreal is on our Canada expansion list for 2026. Join the waitlist for presale access.",
+        a: "Montreal isn't booked yet. Join the waitlist and we'll email you when we have a date.",
       },
       {
         q: "Is the show in English or French?",
-        a: "The show runs in English. Our NYC format is English language, and the Montreal audience we are building skews bilingual and English comfortable.",
+        a: "English. The hosts and daters do the whole show in English, the same way it runs in New York.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when we confirm Montreal dates.",
+        q: "Can I apply to be a contestant in Montreal?",
+        a: "Yes, applications are open. Send yours in now and we'll contact you if you're chosen for Montreal.",
       },
       {
         q: "Is there Indian speed dating in Montreal?",
-        a: "Montreal has speed dating in two languages and desi singles events in zero. Parc-Ex has the community, McGill and Concordia have the students and nobody has built the night. Consider it under construction.",
+        a: "Montreal has speed dating in two languages, but we haven't found a regular desi one. Our show puts one brave pair on a first date on stage and sends everyone else to the mixer after.",
       },
       {
-        q: "Where do South Asian singles in Montreal actually meet?",
-        a: "Parc-Extension and the Jean-Talon corridor, McGill and Concordia circles, the Plateau's shared apartments and Mile End cafes. The scene is young, international and scattered across two solitudes plus a third one nobody names.",
+        q: "Where do South Asian singles meet in Montreal?",
+        a: "Around Parc-Ex and Jean-Talon, at McGill and Concordia or in whichever Plateau apartment is hosting this weekend. The show gets all of those crowds into one room.",
       },
       {
-        q: "Will the show be in English or French?",
-        a: "The show runs in English with whatever the daters bring: our formats have survived Hinglish, Punjabi asides and now presumably some franglais. Montreal will make it its own, that is the whole point.",
+        q: "Do I need to speak Hindi to follow the show?",
+        a: "No. It's all in English. Daters sometimes slip in a line of Hindi or Punjabi, and you'll get it from how the room reacts.",
       },
     ],
     sections: [
@@ -518,27 +518,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Winnipeg?",
-        a: "No confirmed date yet. Winnipeg is part of our prairie tour plans for 2026. Join the waitlist for first access.",
+        a: "It isn't scheduled yet. Add yourself to the Winnipeg waitlist and we'll send the date when it's set.",
       },
       {
-        q: "Is the show designed for Winnipeg’s winter season?",
-        a: "We are looking at winter timing specifically. A live social event during the coldest months is exactly when Winnipeg’s singles need it most.",
+        q: "Will you come to Winnipeg in winter?",
+        a: "We don't know yet, because there's no date. Join the waitlist and you'll find out as soon as we do.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early so you are in the system when Winnipeg dates go live.",
+        q: "Can I apply to be a contestant in Winnipeg?",
+        a: "Yes. Apply now so we already know you when Winnipeg casting starts.",
       },
       {
         q: "Is there Indian speed dating in Winnipeg?",
-        a: "Winnipeg's desi singles have community events, long winters and each other's group chats. No singles nights exist between the Diwali calendar and April. We schedule accordingly and heat the room.",
+        a: "None that we know of. Our way of meeting people is easier on the nerves: watch a live first date, laugh a lot, then say hi to someone at the mixer.",
       },
       {
-        q: "Where do South Asian singles in Winnipeg actually meet?",
-        a: "U of M circles, the health sciences campus, downtown offices and a community tight enough that word of a good event travels the whole city in a weekend. That last part works entirely in our favor.",
+        q: "Where do South Asian singles meet in Winnipeg?",
+        a: "U of M, the hospitals, downtown offices and a community small enough that news crosses the city in a weekend. The show gives everyone a new place to run into each other.",
       },
       {
-        q: "Will a Winnipeg show happen in winter?",
-        a: "We aim for the survivable months, but honestly a packed warm room in February is the strongest value proposition in Manitoba. Coat check guaranteed.",
+        q: "Is the show indoors?",
+        a: "Yes. You sit and watch the show, and the mixer happens afterwards in the same venue, so your coat only goes back on once.",
       },
     ],
     sections: [
@@ -595,27 +595,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Waterloo?",
-        a: "No confirmed date yet. Waterloo is part of our Southern Ontario expansion for 2026. Join the waitlist for first access.",
+        a: "We don't have a KW date yet. Join the waitlist and we'll tell you as soon as one is locked in.",
       },
       {
-        q: "Will students and working professionals both attend?",
-        a: "Yes. The show draws both. UW and Laurier students plus tech corridor professionals create the kind of mix that makes the room interesting.",
+        q: "Is the show for students or people who work in tech?",
+        a: "Both. UW and Laurier students and people working in tech are all welcome, and the room is more fun with a mix.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early so you are in the casting pool when KW dates are confirmed.",
+        q: "Can I apply to be a contestant in KW?",
+        a: "Yes, applications are open. Apply now and we'll get in touch if you're picked for a KW show.",
       },
       {
         q: "Is there Indian speed dating in Waterloo or Kitchener?",
-        a: "KW has hackathons with better matchmaking than its dating scene. For a tech corridor with one of the heaviest Indian student and engineer concentrations in Canada, zero singles events is a bug we are patching.",
+        a: "We haven't seen a regular one. The show is a first date on stage with comedians hosting, and the mixer afterwards is where you get to meet people yourself.",
       },
       {
-        q: "Where do South Asian singles in KW actually meet?",
-        a: "UW and Laurier campuses, the tech offices around the tannery district and co-op terms that reshuffle everyone's social graph every four months. Density without occasions, the purest case in Canada.",
+        q: "Where do South Asian singles meet in KW?",
+        a: "On campus at UW and Laurier, at the tech offices and in group chats that reshuffle every co-op term. The show is one night where all of those circles overlap.",
       },
       {
-        q: "Does the co-op cycle hurt a KW show?",
-        a: "It helps: every term brings a new crowd back to campus and the show becomes the thing you catch when your stream is in town. Recurring formats love a population that rotates.",
+        q: "I'm on co-op and only in town for a term. Should I still sign up?",
+        a: "Yes. Join the waitlist anyway and we'll email you the date, and you can decide then whether you're around.",
       },
     ],
     sections: [
@@ -678,27 +678,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Hamilton?",
-        a: "No confirmed date yet. Hamilton is part of our Southern Ontario expansion for 2026. Join the waitlist for first access.",
+        a: "Hamilton doesn't have a date yet. Join the waitlist and you'll be the first to hear.",
       },
       {
-        q: "Will McMaster students and professionals both attend?",
-        a: "Yes. The show draws a mix of grad students, medical residents, and working professionals from across the Hammer and the GTA spillover crowd.",
+        q: "Is the show for McMaster students or for working people too?",
+        a: "Both. Grad students, medical residents and people with regular jobs are all welcome, and so is anyone driving in from the GTA.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Hamilton dates are confirmed.",
+        q: "Can I apply to be a contestant in Hamilton?",
+        a: "Yes. Fill out the application now and you'll be in the pool when we cast Hamilton.",
       },
       {
         q: "Is there Indian speed dating in Hamilton?",
-        a: "The Hammer's desi singles either drive to Toronto events or stay home. A local show ends the QEW tax and gives McMaster's massive desi cohort a night in its own city.",
+        a: "Not that we've found. Most people end up driving to Toronto for that kind of thing. Our show is a live first date with comedians and a mixer after.",
       },
       {
-        q: "Where do South Asian singles in Hamilton actually meet?",
-        a: "McMaster's campus and med school orbit, the hospital systems, Stoney Creek and the Mountain's community events. GTA spillover keeps growing the scene faster than anyone builds for it.",
+        q: "Where do South Asian singles meet in Hamilton?",
+        a: "Around McMaster, at the hospitals and at community events in Stoney Creek and on the Mountain. A Hamilton show means meeting all of them without the QEW.",
       },
       {
-        q: "Would Burlington and the GTA edge come?",
-        a: "A Hamilton show pulls Burlington, Grimsby and the Brantford corridor by default. West GTA desis have been asking for something closer than downtown Toronto for years.",
+        q: "Can I come from Burlington or Brantford?",
+        a: "Yes, please do. Everyone's welcome wherever you're driving in from.",
       },
     ],
     sections: [
@@ -764,28 +764,28 @@ export const canadaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to London ON?",
-        a: "No confirmed date yet. London is part of our Ontario expansion for 2026. Join the waitlist for first access when dates are announced.",
+        q: "When is Garam Masala Dating coming to London, Ontario?",
+        a: "No date yet for London. Join the waitlist and we'll email you once it's booked.",
       },
       {
-        q: "Will the show draw Western students and working professionals?",
-        a: "Yes. The format brings together students, recent grads, and young professionals from across London. That mix is what makes it work.",
+        q: "Is the show just for Western and Fanshawe students?",
+        a: "No. Students, recent grads and people who've worked in London for years are all welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the system when London ON dates go live.",
+        q: "Can I apply to be a contestant in London?",
+        a: "Yes, applications are open. Apply now and we'll reach out if we cast you for London.",
       },
       {
-        q: "Is there Indian speed dating in London Ontario?",
-        a: "London ON has a booming Indian student population and a social calendar that never noticed. No desi singles events exist here, which makes the first one an institution by default.",
+        q: "Is there Indian speed dating in London, Ontario?",
+        a: "We haven't found one. What we do is a comedy show built around a real first date, with a mixer afterwards so you can meet the rest of the audience.",
       },
       {
-        q: "Where do South Asian singles in London ON actually meet?",
-        a: "Western's campus, Fanshawe's programs, the hospital systems and Richmond Row on weekends. The pool is bigger every year and the occasions have not moved since 2015.",
+        q: "Where do South Asian singles meet in London, Ontario?",
+        a: "Western, Fanshawe, the hospitals and Richmond Row on a weekend. The show gives you a reason to talk to the people you keep seeing there.",
       },
       {
-        q: "Is this a student event or an everyone event?",
-        a: "Everyone. Western and Fanshawe supply the volume, but London's settled desi professionals and the health sciences crowd round out exactly the mixed-age room this format loves.",
+        q: "Can I come if I'm not single?",
+        a: "Yes. Most of the audience comes to watch and laugh, so bring your partner or your friends.",
       },
     ],
     sections: [
@@ -842,27 +842,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Halifax?",
-        a: "No confirmed date yet. Halifax is part of our Atlantic Canada expansion for 2026. Join the waitlist for first access.",
+        a: "We haven't set a Halifax date yet. Join the waitlist and you'll hear as soon as we do.",
       },
       {
-        q: "Will the show bring together students and professionals?",
-        a: "Yes. Dalhousie and SMU students plus healthcare, tech, and public sector professionals create a diverse room. That is the point.",
+        q: "Is the show for students or professionals?",
+        a: "Both. Dal and SMU students are welcome and so is anyone working in healthcare, tech or government.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early so you are in the casting pool when Halifax dates are confirmed.",
+        q: "Can I apply to be a contestant in Halifax?",
+        a: "Yes. Send in an application now and we'll have it when Halifax casting opens.",
       },
       {
         q: "Is there Indian speed dating in Halifax?",
-        a: "Atlantic Canada has no desi singles events at all. Halifax's Indian community tripled in a decade and the social calendar is still Diwali plus whatever Dal's student societies organize. The first show fills a genuinely empty market.",
+        a: "None that we know of. The show is an easier way in: you watch two strangers on a first date, laugh with the room and meet people at the mixer.",
       },
       {
-        q: "Where do South Asian singles in Halifax actually meet?",
-        a: "Dalhousie and SMU circles, the hospital systems, Clayton Park's growing community and the downtown bar scene where the desi crowd finds itself by accident. Intentional beats accidental. We sell intentional.",
+        q: "Where do South Asian singles meet in Halifax?",
+        a: "Through Dal and SMU, at the hospitals, around Clayton Park and by accident at bars downtown. The show makes it happen on purpose.",
       },
       {
-        q: "Would people come from elsewhere in the Maritimes?",
-        a: "Moncton is two and a half hours, Charlottetown three with a bridge. For the first desi singles night in Atlantic Canadian history, the caravans will form. Maritimers understand events.",
+        q: "Can I come from Moncton or PEI?",
+        a: "Yes, everyone's welcome. It's a long drive, so join the waitlist to get the date as early as possible.",
       },
     ],
     sections: [
@@ -919,27 +919,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Saskatoon?",
-        a: "No confirmed date yet. Saskatoon is part of our prairie tour plans for 2026. Join the waitlist for first access.",
+        a: "Saskatoon isn't on the calendar yet. Join the waitlist and we'll write when it is.",
       },
       {
-        q: "Is the show part of a prairie tour with other cities?",
-        a: "Yes. We are planning a prairie swing that includes Saskatoon, Regina, and Winnipeg. Waitlist members will hear about routing first.",
+        q: "Will you do Regina and Winnipeg on the same trip?",
+        a: "We'd like to, but nothing is booked. The waitlist will get the plan as soon as there is one.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Saskatoon dates are confirmed.",
+        q: "Can I apply to be a contestant in Saskatoon?",
+        a: "Yes, applications are open. Apply now and we'll contact you if you're chosen for Saskatoon.",
       },
       {
         q: "Is there Indian speed dating in Saskatoon?",
-        a: "Saskatchewan has never had a desi singles event. The nominee program built the community, U of S keeps feeding it and the first show becomes the province's desi social landmark by default.",
+        a: "Not one we've come across. Our show is a first date on stage, a lot of laughing and a mixer where you can meet everyone else who came.",
       },
       {
-        q: "Where do South Asian singles in Saskatoon actually meet?",
-        a: "U of S circles, the health region, downtown offices and community gatherings where the guest list is the same forty families. New context is the scarce resource. We import it.",
+        q: "Where do South Asian singles meet in Saskatoon?",
+        a: "U of S, the hospitals, downtown offices and community gatherings with the same familiar families. The show is a room with some new faces in it.",
       },
       {
-        q: "One prairie show or separate Saskatoon and Regina nights?",
-        a: "The dream is a prairie run: Winnipeg, Regina, Saskatoon in one sweep. Waitlist volume across the three cities decides whether it is one central room or three local ones.",
+        q: "Will Saskatoon and Regina each get a show?",
+        a: "We haven't decided. It depends on how many people sign up in each city, so the waitlist is your vote.",
       },
     ],
     sections: [
@@ -996,27 +996,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Regina?",
-        a: "No confirmed date yet. Regina is part of our prairie tour plans alongside Saskatoon and Winnipeg for 2026. Join the waitlist.",
+        a: "No Regina date so far. Put your name on the waitlist and we'll send it over when we have one.",
       },
       {
-        q: "Is the community big enough for a live dating show?",
-        a: "Yes. The format scales to smaller cities. Intimate rooms create stronger connections, and Regina’s tight knit desi community is exactly the audience this show was built for.",
+        q: "Is Regina big enough for a live dating show?",
+        a: "We think so. It only takes two brave singles, two comedians and a room that likes to laugh.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early so you are in the system when Regina dates go live.",
+        q: "Can I apply to be a contestant in Regina?",
+        a: "Yes. Apply now and you'll be on our list when we cast Regina.",
       },
       {
         q: "Is there Indian speed dating in Regina?",
-        a: "Regina's desi community is small enough that speed dating would be a family reunion. A live show works differently: the entertainment carries the night and the mixer makes the introductions the community is too polite to engineer.",
+        a: "Not that we've seen, and in a community this size it would be a family reunion anyway. The show keeps things light: comedy first, then a mixer.",
       },
       {
-        q: "Where do South Asian singles in Regina actually meet?",
-        a: "U of R circles, government offices, the health region and community events where everyone's attendance is reported to at least two mothers. A neutral, singles-first room is the missing ingredient.",
+        q: "Where do South Asian singles meet in Regina?",
+        a: "U of R, government offices, the hospitals and community events where your attendance gets reported to at least two mothers. The show is a night out with no reporting.",
       },
       {
         q: "Would Regina and Saskatoon share a show?",
-        a: "Possibly, the drive is two and a half hours. But Regina's waitlist has been arguing for its own night, and small proud cities that argue usually win with us.",
+        a: "Maybe. Nothing is planned yet, and the waitlist numbers in each city will help us decide.",
       },
     ],
     sections: [
@@ -1073,27 +1073,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Victoria?",
-        a: "No confirmed date yet. Victoria is part of our BC tour plans alongside Vancouver for 2026. Join the waitlist for first access.",
+        a: "Victoria doesn't have a date yet. Join the waitlist and we'll email you when one is set.",
       },
       {
-        q: "Will the show draw from all of Vancouver Island?",
-        a: "Yes. Victoria, Langford, Sidney, and Nanaimo all feed into the catchment. The island’s desi community is spread out but a single event pulls them together.",
+        q: "Can I come from Nanaimo or elsewhere on the Island?",
+        a: "Yes. Everyone's welcome, whether you're in Langford, Sidney or coming down from Nanaimo.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Victoria dates are confirmed.",
+        q: "Can I apply to be a contestant in Victoria?",
+        a: "Yes, applications are open. Fill out the form now and we'll be in touch if you're picked for Victoria.",
       },
       {
         q: "Is there Indian speed dating in Victoria?",
-        a: "Victoria's desi scene is too small for a circuit and perfectly sized for one great night. Island singles exhaust the apps in a week; a live show resets the whole board at once.",
+        a: "We haven't found one. The show is another way to meet people: a live first date on stage, then a mixer for the whole audience.",
       },
       {
-        q: "Where do South Asian singles in Victoria actually meet?",
-        a: "UVic circles, the provincial government, the tech scene downtown and the ferry to Vancouver when all else fails. The island radius problem is real and structural. We work around structures.",
+        q: "Where do South Asian singles meet in Victoria?",
+        a: "UVic, government offices, the downtown tech scene and sometimes the ferry to Vancouver. A show in Victoria saves you the ferry.",
       },
       {
-        q: "Would a Victoria show pair with Vancouver?",
-        a: "A BC run is the natural shape: Vancouver, Surrey, then the ferry over. Island waitlist numbers decide whether Victoria gets its own night or a dedicated ferry contingent.",
+        q: "Will Victoria get its own show or should I go to Vancouver?",
+        a: "We haven't decided on a Victoria night yet. Join the waitlist so we can count you, and we'll tell you either way.",
       },
     ],
     sections: [
@@ -1156,27 +1156,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Windsor?",
-        a: "No confirmed date yet. Windsor is part of our Ontario expansion for 2026. Join the waitlist for first access.",
+        a: "Not yet. Windsor has no date so far, and the waitlist will hear the moment it does.",
       },
       {
-        q: "Can people from Detroit attend the Windsor show?",
-        a: "Yes. The cross border location is a feature. We expect the room to draw from both Windsor and the greater Detroit metro area.",
+        q: "Can I come to the Windsor show from Detroit?",
+        a: "Yes. Everyone's welcome from both sides of the border, so bring your passport.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now from both sides of the border. Apply early to be in the casting pool when dates are confirmed.",
+        q: "Can I apply to be a contestant in Windsor?",
+        a: "Yes. Applications are open on both sides of the border, and we'll reach out if you're selected.",
       },
       {
         q: "Is there Indian speed dating in Windsor?",
-        a: "Windsor's desi singles have UWindsor circles and Detroit across the bridge, with nothing built locally. A border-town show doubles the pool overnight, which no app on either side manages.",
+        a: "Not that we know of. The show is a live first date with two comedians hosting and a mixer after, which beats shouting your job title across a table.",
       },
       {
-        q: "Where do South Asian singles in Windsor actually meet?",
-        a: "UWindsor and St. Clair campuses, the auto sector engineering floors and community events where the median attendee owns a minivan. The young singles deserve their own night, ideally without a customs declaration.",
+        q: "Where do South Asian singles meet in Windsor?",
+        a: "UWindsor and St. Clair, the auto industry offices and community events where most people arrive in a minivan. The show is for the people who came in a Civic.",
       },
       {
-        q: "Can Detroit metro desis actually attend?",
-        a: "The tunnel and bridge make it a 20 minute trip with a passport, and metro Detroit's desi singles have made longer drives for worse events. A Windsor show is quietly an international show, which delights us.",
+        q: "How do I get there from Detroit?",
+        a: "Through the tunnel or over the bridge, same as any trip to Windsor. We'll send the exact location to the waitlist once it's booked.",
       },
     ],
     sections: [
@@ -1239,27 +1239,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Brampton?",
-        a: "No confirmed date yet. Brampton is part of our GTA expansion for 2026. Join the waitlist for first access to tickets.",
+        a: "Brampton doesn't have a date yet. Join the waitlist and we'll email you when it does.",
       },
       {
         q: "Will the show be in Brampton or downtown Toronto?",
-        a: "We are planning a Brampton specific event. The community here is large enough to fill its own room without defaulting to downtown.",
+        a: "We'd like to do one in Brampton itself, but nothing is booked. The waitlist will hear when that changes.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early so you are in the casting pool when Brampton dates are confirmed.",
+        q: "Can I apply to be a contestant in Brampton?",
+        a: "Yes, applications are open. Apply now and we'll have you on file for a Brampton show.",
       },
       {
         q: "Is there Indian speed dating in Brampton?",
-        a: "Brampton has every desi institution on earth except a singles night. Speed dating here means your parents inviting a family over for chai. The show is the alternative the city has been requesting loudly.",
+        a: "In Brampton, speed dating usually means your parents inviting another family over for chai. The show is more fun: a first date on stage, two comedians and a mixer afterwards.",
       },
       {
-        q: "Where do Brampton desi singles actually meet?",
-        a: "Sheridan and nearby campuses, Toronto commutes, banquet hall weddings and a community where anonymity was abolished decades ago. Half the city dates downtown specifically to avoid being seen. We are building the night worth being seen at.",
+        q: "Where do desi singles meet in Brampton?",
+        a: "Sheridan, the commute to Toronto and every banquet hall wedding. The hard part is meeting someone without the whole city finding out, and a comedy show is decent cover.",
       },
       {
-        q: "Why does the most desi city in Canada need this show?",
-        a: "Because majority-desi and singles-friendly are different things. Brampton's social fabric is built entirely around families, which is beautiful and useless if you are 27 and single. One night flips the script.",
+        q: "Brampton is already so desi. Why would I need a dating show?",
+        a: "Because most of what's here is built for families. This is a night for single people, with comedians, a real first date on stage and a mixer after.",
       },
     ],
     sections: [
@@ -1322,27 +1322,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Mississauga?",
-        a: "No confirmed date yet. Mississauga is part of our GTA expansion for 2026. Join the waitlist for first access to tickets.",
+        a: "No Mississauga date yet. Join the waitlist and you'll get it as soon as it's booked.",
       },
       {
-        q: "Will the show be at Square One or somewhere else in Sauga?",
-        a: "Venue TBD. We want a central location accessible to the Hurontario corridor crowd and the broader Sauga community.",
+        q: "Where in Mississauga will the show be?",
+        a: "We haven't chosen a place. We're hoping for somewhere central and easy to reach along Hurontario, and the waitlist will hear first.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Mississauga dates are confirmed.",
+        q: "Can I apply to be a contestant in Mississauga?",
+        a: "Yes. Apply now and we'll contact you if you're picked when Mississauga is cast.",
       },
       {
         q: "Is there Indian speed dating in Mississauga?",
-        a: "Sauga's desi singles borrow Toronto's calendar and Brampton's family network and own neither. A Mississauga show gives the Hurontario corridor its own night instead of a commute in either direction.",
+        a: "Not a regular one that we've found. The show gives you something better to do than swap resumes: watch a live first date, then meet people at the mixer.",
       },
       {
-        q: "Where do South Asian singles in Mississauga actually meet?",
-        a: "UTM and Sheridan circles, Square One's orbit, corporate campuses along the 403 and Port Credit patios in summer. The density rivals anywhere in North America. The occasions do not exist. Yet.",
+        q: "Where do South Asian singles meet in Mississauga?",
+        a: "UTM and Sheridan, the offices along the 403, Square One and Port Credit patios in the summer. The show puts all of them in one room for a night.",
       },
       {
-        q: "How is a Sauga show different from a Brampton or Toronto one?",
-        a: "Different crowd entirely: Sauga skews young professional, condo-dwelling and slightly more mixed than Brampton, with less downtown scene fatigue than Toronto. Each GTA show gets its own cast and its own energy.",
+        q: "How would a Mississauga show be different from a Toronto one?",
+        a: "The format is the same. The two singles on stage are different at every show, so no two nights go the same way.",
       },
     ],
     sections: [
@@ -1399,27 +1399,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Surrey?",
-        a: "No confirmed date yet. Surrey is part of our BC expansion for 2026. Join the waitlist for first access to tickets.",
+        a: "We don't have a Surrey date yet. Join the waitlist and we'll let you know when we do.",
       },
       {
-        q: "Will the show be separate from the Vancouver show?",
-        a: "Yes. Surrey’s community is large enough for its own dedicated event. We are planning separate shows for Surrey and downtown Vancouver.",
+        q: "Will Surrey get its own show, separate from Vancouver?",
+        a: "That's what we'd like, but nothing is booked yet. The waitlist will be the first to hear.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Surrey dates are confirmed.",
+        q: "Can I apply to be a contestant in Surrey?",
+        a: "Yes, applications are open. Send yours in and we'll reach out if you're a fit for Surrey.",
       },
       {
         q: "Is there Punjabi speed dating in Surrey?",
-        a: "Surrey's introductions run through families, gurdwara networks and wedding season reconnaissance. Formal speed dating never took root. A live comedy dating show fits the community's love of a big night out far better, and it comes with a mixer.",
+        a: "Not really. Introductions here mostly come through family, the gurdwara or wedding season. The show is a big night out with a first date on stage and a mixer after.",
       },
       {
-        q: "Where do Surrey's Punjabi singles actually meet?",
-        a: "Newton and Fleetwood community life, SFU Surrey's campus, banquet halls during wedding season and Vancouver's scene when they want anonymity. A Surrey-side show removes the bridge toll on your dating life.",
+        q: "Where do Punjabi singles meet in Surrey?",
+        a: "Newton and Fleetwood, SFU Surrey, banquet halls in wedding season and Vancouver when they don't want to be recognised. The show is somewhere you can be seen on purpose.",
       },
       {
-        q: "How is this different from the Vancouver show?",
-        a: "Surrey gets its own night, its own cast and a venue on the right side of the Fraser. The Punjabi capital of Western Canada should not have to commute to date, and the waitlist agrees loudly.",
+        q: "How would a Surrey show be different from the Vancouver one?",
+        a: "It's the same format. The daters are new every time, so every night plays out differently.",
       },
     ],
     sections: [
@@ -1476,27 +1476,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Abbotsford?",
-        a: "No confirmed date yet. Abbotsford is part of our BC expansion for 2026. Join the waitlist for first access.",
+        a: "Abbotsford isn't booked yet. Join the waitlist and we'll send you the date when there is one.",
       },
       {
-        q: "Will the show draw from Chilliwack, Mission, and Langley too?",
-        a: "Yes. The Fraser Valley catchment includes all those cities. A show in Abbotsford serves the entire Valley without the drive to Vancouver.",
+        q: "Can I come from Chilliwack, Mission or Langley?",
+        a: "Yes. Everyone in the Valley is welcome, and so is anyone else who wants to make the drive.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Abbotsford dates are confirmed.",
+        q: "Can I apply to be a contestant in Abbotsford?",
+        a: "Yes. Apply now and we'll have your application when Abbotsford is cast.",
       },
       {
         q: "Is there Punjabi speed dating in Abbotsford?",
-        a: "The Fraser Valley's introductions run through families that have known each other for three generations. Nothing singles-first exists between Surrey and Chilliwack, which is exactly the gap a valley show fills.",
+        a: "We haven't found any. Out here most introductions come through families who've known each other for generations. The show is a comedy night with a real first date on stage and a mixer after.",
       },
       {
-        q: "Where do Fraser Valley desi singles actually meet?",
-        a: "UFV circles, the farming and trucking family networks and Vancouver trips that cost an evening in traffic each way. The valley's singles are the most underserved in BC and they know it.",
+        q: "Where do desi singles meet in the Fraser Valley?",
+        a: "UFV, family networks and the long drive into Vancouver. The show is a night out where meeting someone doesn't take an introduction from your uncle.",
       },
       {
-        q: "Abbotsford show or just drive to Surrey?",
-        a: "The valley deserves better than being Surrey's suburb in our routing. If Abbotsford's waitlist keeps pace, the show comes up the highway. History says the valley shows up for its own.",
+        q: "Should I wait for an Abbotsford show or drive to Surrey?",
+        a: "Neither is booked yet, so join the waitlist for both. We'll email you whichever date comes up.",
       },
     ],
     sections: [
@@ -1554,27 +1554,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Kelowna?",
-        a: "No confirmed date yet. Kelowna is part of our BC interior plans for 2026. Join the waitlist for first access.",
+        a: "No date for Kelowna yet. Join the waitlist and you'll hear as soon as there is.",
       },
       {
-        q: "Is the Okanagan desi community large enough for this?",
-        a: "Yes. The format scales. Smaller rooms create more personal energy, and UBC Okanagan has built a concentrated community that is ready for this.",
+        q: "Is the Okanagan desi community big enough for a show?",
+        a: "We think so. The show works in a small room, and you don't have to be desi to come.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Kelowna dates are confirmed.",
+        q: "Can I apply to be a contestant in Kelowna?",
+        a: "Yes, applications are open. Apply now and we'll reach out if you're chosen for Kelowna.",
       },
       {
         q: "Is there Indian speed dating in Kelowna?",
-        a: "The Okanagan has wine tours, ski hills and zero desi singles events. Kelowna's growing South Asian community dates through two apps and luck. A live show resets a market this size in one night.",
+        a: "Not that we've seen. Kelowna has wine tours and ski hills covered, so the show sticks to what's missing: a first date on stage and a mixer after.",
       },
       {
-        q: "Where do South Asian singles in Kelowna actually meet?",
-        a: "UBC Okanagan circles, the hospital, the tourism and wine industries and whatever Vancouver event justifies a four hour drive. Thin pool, gorgeous setting, no occasions. Two of those three are fixable.",
+        q: "Where do South Asian singles meet in Kelowna?",
+        a: "UBC Okanagan, the hospital, winery and tourism jobs and the occasional four hour drive to Vancouver. A Kelowna show is a much shorter trip.",
       },
       {
-        q: "Would the valley's tourism crowd fit the show?",
-        a: "Perfectly. Kelowna's service and wine industry professionals are extroverts by trade, and a live dating show plus mixer is exactly their kind of night. Expect the loudest small room in BC.",
+        q: "Do I have to go on stage?",
+        a: "No. Nobody gets pulled up without agreeing. Most people just watch, laugh and vote on whether the pair should get a second date.",
       },
     ],
     sections: [
@@ -1639,28 +1639,28 @@ export const canadaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to St. John’s?",
-        a: "No confirmed date yet. St. John’s is part of our Atlantic Canada expansion for 2026. Join the waitlist for first access.",
+        q: "When is Garam Masala Dating coming to St. John's?",
+        a: "St. John's doesn't have a date yet. Join the waitlist and we'll email you when it does.",
       },
       {
-        q: "Is the show feasible on an island with a smaller desi community?",
-        a: "Yes. The format scales to smaller cities. St. John’s tight knit community and MUN’s student population create enough density for a strong room.",
+        q: "Is the St. John's desi community big enough for a show?",
+        a: "We think so. The show works in a small room, and MUN alone could fill a few rows.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when St. John’s dates are confirmed.",
+        q: "Can I apply to be a contestant in St. John's?",
+        a: "Yes. Apply now and you'll be in the pool when we cast St. John's.",
       },
       {
         q: "Is there Indian speed dating in St. John's?",
-        a: "Newfoundland has never had a desi singles event, and the MUN Indian community has grown large enough that the absence is now conspicuous. The first show on the Rock will be the easternmost desi dating night in North America, a title we intend to hold.",
+        a: "None that we've heard of. The show is a comedy night built around a real first date, with a mixer after for everyone in the audience.",
       },
       {
-        q: "Where do South Asian singles in St. John's actually meet?",
-        a: "MUN's campus, the health sciences centre and George Street, where the desi crowd finds itself by accident on weekends. The island's warmth is real. The occasions are not. One of those is our job.",
+        q: "Where do South Asian singles meet in St. John's?",
+        a: "MUN, the Health Sciences Centre and George Street on a weekend, usually by accident. The mixer after the show is the same idea with less shouting over the band.",
       },
       {
-        q: "Does the isolation actually help the show?",
-        a: "Enormously. When the nearest alternative scene is a flight away, the whole community shows up to the one night that exists. Isolated markets produce the most committed rooms on the tour.",
+        q: "Will you really come all the way to Newfoundland?",
+        a: "We'd love to, and the waitlist is how we know people want it. Sign up and get a few friends to do the same.",
       },
     ],
     sections: [
@@ -1723,27 +1723,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Moncton?",
-        a: "No confirmed date yet. Moncton is part of our Atlantic Canada expansion for 2026. Join the waitlist for first access.",
+        a: "Not yet. Moncton has no date so far, so join the waitlist and we'll email you when it's set.",
       },
       {
-        q: "Is the community new enough to support a dating show?",
-        a: "Yes. New communities need social infrastructure even more. The Atlantic Immigration Program arrivals are young, single, and actively looking for ways to connect.",
+        q: "I just moved to Moncton. Is this a good way to meet people?",
+        a: "Yes. You get a comedy show to break the ice and a mixer afterwards where talking to strangers is the whole idea.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the system when Moncton dates go live.",
+        q: "Can I apply to be a contestant in Moncton?",
+        a: "Yes, applications are open. Fill out the form and we'll get in touch if you're picked for Moncton.",
       },
       {
         q: "Is there Indian speed dating in Moncton?",
-        a: "New Brunswick's desi singles have community potlucks and a two hour drive to Halifax. Nothing singles-first exists in the province, which makes Moncton's first show a provincial event by default.",
+        a: "Not that we've found. The show does the awkward part for you: two singles go on the first date on stage and you meet people at the mixer after.",
       },
       {
-        q: "Where do South Asian singles in Moncton actually meet?",
-        a: "The universities, the growing IT and customer operations employers and community gatherings where the guest list is every desi family in the tri-community. New context is the scarce resource here.",
+        q: "Where do South Asian singles meet in Moncton?",
+        a: "At the universities, at work and at community gatherings where every desi family in the tri-community shows up. The show is a night with fewer families and more singles.",
       },
       {
-        q: "Would a Moncton show cover all of New Brunswick?",
-        a: "Realistically yes: Fredericton is under two hours, Saint John about the same. One central New Brunswick room pulls all three cities, and the waitlists get counted together.",
+        q: "Can I come from Fredericton or Saint John?",
+        a: "Yes, everyone's welcome. Both are an easy enough drive for a night out.",
       },
     ],
     sections: [
@@ -1800,27 +1800,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Charlottetown?",
-        a: "No confirmed date yet. Charlottetown is part of our Atlantic Canada expansion for 2026. Join the waitlist for first access.",
+        a: "Charlottetown isn't booked yet. Join the waitlist and we'll tell you when it is.",
       },
       {
-        q: "Is PEI’s desi community large enough for a live show?",
-        a: "Yes. The format works in intimate settings. UPEI’s student population plus PNP arrivals create enough critical mass, and smaller rooms produce stronger connections.",
+        q: "Is PEI's desi community big enough for a live show?",
+        a: "We think so. It works in a small room, and anyone on the Island can come, desi or not.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Charlottetown dates are confirmed.",
+        q: "Can I apply to be a contestant in Charlottetown?",
+        a: "Yes. Apply now and we'll have you on our list when Charlottetown is cast.",
       },
       {
         q: "Is there Indian speed dating in Charlottetown?",
-        a: "PEI's desi community tripled and its singles infrastructure stayed at zero. On an island this size, the first desi singles event becomes a provincial holiday informally. We accept the responsibility.",
+        a: "We haven't found any. The show is a comedy night with a real first date on stage, and the mixer afterwards is your turn.",
       },
       {
-        q: "Where do South Asian singles in PEI actually meet?",
-        a: "UPEI circles, the hospitality industry, the provincial nominee newcomer networks and community dinners where everyone has met everyone twice. Fresh context does not exist on the island. We import it by the showload.",
+        q: "Where do South Asian singles meet in PEI?",
+        a: "UPEI, restaurant and hotel jobs and community dinners where everyone has met everyone twice. The show is a new reason to be in the same room.",
       },
       {
-        q: "Is PEI seriously on the tour map?",
-        a: "The island's waitlist per capita beats cities twenty times its size, and small proud markets that show up get rewarded. Also we have been told about the lobster rolls. The routing math includes lobster rolls.",
+        q: "Is PEI seriously on your list?",
+        a: "Yes. There's no date yet, so join the waitlist to push PEI up the list. We've heard about the lobster rolls.",
       },
     ],
     sections: [
@@ -1883,27 +1883,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Fredericton?",
-        a: "No confirmed date yet. Fredericton is part of our New Brunswick expansion alongside Moncton for 2026. Join the waitlist.",
+        a: "No Fredericton date yet. Join the waitlist and we'll send it as soon as one is booked.",
       },
       {
-        q: "Will the show draw UNB students and government professionals?",
-        a: "Yes. The mix of students, grads who stayed, and provincial government workers is exactly what makes the room interesting.",
+        q: "Is the show for UNB students or people working in government?",
+        a: "Both. Students, grads who stayed and people in government jobs are all welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Fredericton dates are confirmed.",
+        q: "Can I apply to be a contestant in Fredericton?",
+        a: "Yes, applications are open. Apply now and we'll reach out if you're chosen for a New Brunswick show.",
       },
       {
         q: "Is there Indian speed dating in Fredericton?",
-        a: "Fredericton's desi scene is UNB campus life plus government-town quiet. No singles events exist here or anywhere in New Brunswick, which makes the province's first one a genuine occasion.",
+        a: "Not that we know of. Our show is livelier than a row of tables: a first date on stage, two comedians and a mixer.",
       },
       {
-        q: "Where do South Asian singles in Fredericton actually meet?",
-        a: "UNB and STU circles, the provincial government offices and the cybersecurity cluster's growing employers. Small pool, high retention, no occasions: the exact profile the show is built for.",
+        q: "Where do South Asian singles meet in Fredericton?",
+        a: "UNB and STU, government offices and the cybersecurity companies. The show and mixer give all three a place to meet.",
       },
       {
-        q: "Fredericton or Moncton for the New Brunswick show?",
-        a: "The two waitlists get read together and the drive between them is under two hours. Whichever city signs up harder hosts, and the other one carpools. Provincial rivalry welcome.",
+        q: "Will the New Brunswick show be in Fredericton or Moncton?",
+        a: "We haven't decided. Join the waitlist for the city you'd rather go to, because sign-ups help us choose.",
       },
     ],
     sections: [
@@ -1961,27 +1961,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Thunder Bay?",
-        a: "No confirmed date yet. Thunder Bay is part of our Northern Ontario plans for 2026. Join the waitlist for first access.",
+        a: "Thunder Bay doesn't have a date yet. Join the waitlist and you'll hear as soon as it does.",
       },
       {
-        q: "Is the community large enough given Thunder Bay’s isolation?",
-        a: "Yes. Isolation is exactly why this works. When there are no other options, the whole community shows up. Lakehead students plus settled professionals create enough density.",
+        q: "Is Thunder Bay big enough for a show like this?",
+        a: "Yes. The show works in a small room and anyone can come, from Lakehead students to people who've lived here for decades.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Thunder Bay dates are confirmed.",
+        q: "Can I apply to be a contestant in Thunder Bay?",
+        a: "Yes. Apply now and we'll have your application when Thunder Bay is cast.",
       },
       {
         q: "Is there Indian speed dating in Thunder Bay?",
-        a: "Northwestern Ontario has no desi singles events within six hours in any direction. That kind of isolation makes the first show less an event and more a regional summit. We are comfortable hosting summits.",
+        a: "None that we've found. The show is a comedy night where two singles go on a first date on stage, and everyone meets at the mixer after.",
       },
       {
-        q: "Where do South Asian singles in Thunder Bay actually meet?",
-        a: "Lakehead University circles, the regional health sciences centre and a community whose entire social calendar fits on one fridge door. Everyone will hear about the show within a week of announcement. That is not marketing, that is Thunder Bay.",
+        q: "Where do South Asian singles meet in Thunder Bay?",
+        a: "Lakehead, the hospital and a community whose whole social calendar fits on one fridge door. The show is one more thing for the fridge.",
       },
       {
-        q: "Will people really come from out of town?",
-        a: "When the alternative is a six hour drive to Winnipeg, yes. The Lakehead crowd plus the regional health workers plus every desi single within 200 kilometers is exactly a full room.",
+        q: "Will people come from out of town?",
+        a: "We hope so. Everyone's welcome, and for a lot of the region Thunder Bay is the closest city by hours.",
       },
     ],
     sections: [
@@ -2044,27 +2044,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Guelph?",
-        a: "No confirmed date yet. Guelph is part of our Southern Ontario expansion for 2026. Join the waitlist for first access.",
+        a: "Guelph isn't scheduled yet. Join the waitlist and we'll email you the date when we have it.",
       },
       {
-        q: "Will the show draw from Waterloo and Hamilton too?",
-        a: "Primarily Guelph, but the golden triangle location means students and professionals from KW and Hamilton are welcome and expected.",
+        q: "Can I come from Waterloo or Hamilton?",
+        a: "Yes. Everyone's welcome, and Guelph is a short drive from both.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Guelph dates are confirmed.",
+        q: "Can I apply to be a contestant in Guelph?",
+        a: "Yes, applications are open. Send one in now and we'll contact you if you're picked for Guelph.",
       },
       {
         q: "Is there Indian speed dating in Guelph?",
-        a: "Guelph's desi students borrow Waterloo's events and Toronto's apps and own neither. A Royal City show gives the ag and vet school crowd a night that does not require the 401.",
+        a: "Not that we've found. Most people borrow Waterloo's events or Toronto's apps. The show is a live first date with comedians and a mixer afterwards.",
       },
       {
-        q: "Where do South Asian singles in Guelph actually meet?",
-        a: "U of G's campus, the vet and ag science buildings, downtown's compact bar scene and the constant gravitational pull of Toronto weekends. The golden triangle position means options everywhere except home.",
+        q: "Where do South Asian singles meet in Guelph?",
+        a: "U of G, downtown bars and a lot of weekends in Toronto. A show in Guelph means a night out without the 401.",
       },
       {
-        q: "Would KW and Guelph share a show?",
-        a: "The cities are 30 minutes apart, so possibly, but Guelph's crowd has its own flavor: more life sciences, less software, equally single. Waitlist volume decides whether the Royal City hosts or carpools.",
+        q: "Will Guelph get its own show or share one with KW?",
+        a: "Not decided yet. The two are half an hour apart, so it could go either way. Join the waitlist and we'll tell you where it lands.",
       },
     ],
     sections: [
@@ -2127,27 +2127,27 @@ export const canadaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Kingston?",
-        a: "No confirmed date yet. Kingston is part of our Eastern Ontario expansion alongside Ottawa for 2026. Join the waitlist.",
+        a: "No date for Kingston yet. Join the waitlist and we'll let you know when one is booked.",
       },
       {
-        q: "Will Queen’s students and military professionals both attend?",
-        a: "Yes. Queen’s students, medical residents, CFB Kingston professionals, and St. Lawrence College grads all create a diverse room. That is the point.",
+        q: "Is the show only for Queen's students?",
+        a: "No. Queen's and St. Lawrence students, medical residents, people posted at the base and everyone else are welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Applications are open now. Apply early to be in the casting pool when Kingston dates are confirmed.",
+        q: "Can I apply to be a contestant in Kingston?",
+        a: "Yes. Apply now and you'll be on our list when we cast Kingston.",
       },
       {
         q: "Is there Indian speed dating in Kingston?",
-        a: "Kingston's desi scene is Queen's circles and Princess Street repetition. No singles events exist between Toronto and Ottawa on the 401, which makes Kingston the natural midpoint stop.",
+        a: "We haven't seen any. The show is a comedy night with a real first date on stage and a mixer after, which beats another lap of Princess Street.",
       },
       {
-        q: "Where do South Asian singles in Kingston actually meet?",
-        a: "Queen's campus and its professional schools, KGH's residents, CFB Kingston's rotations and the same three Princess Street bars everyone rotates through. Familiar faces, no fresh format. We are the fresh format.",
+        q: "Where do South Asian singles meet in Kingston?",
+        a: "Queen's, KGH, the base and the same three bars on Princess Street. The show adds a fourth option.",
       },
       {
-        q: "Would Kingston pull from along the 401?",
-        a: "Belleville, Brockville and even Ottawa's impatient contingent are all within reach. The midpoint position that makes Kingston sleepy also makes it the perfect regional host.",
+        q: "Can I come from Belleville, Brockville or Ottawa?",
+        a: "Yes, everyone's welcome. Kingston sits on the 401 between Toronto and Ottawa, so it's an easy one to drive to.",
       },
     ],
     sections: [

@@ -143,27 +143,27 @@ export interface DesiFaq {
 
 export const DESI_FAQS: DesiFaq[] = [
   {
-    q: "Is this appropriate for a family event with elders?",
-    a: "Yes. The show is fun and irreverent but not explicit. The comedy works because it's warm and relatable, not because it's edgy. We've had grandparents in the front row who ended up being the loudest people in the room.",
+    q: "Is the show okay for a family event with elders?",
+    a: "Yes. It's cheeky but never explicit, and the jokes are warm and relatable. We've had grandparents in the front row who turned out to be the loudest people in the room.",
   },
   {
     q: "Can we do this at a sangeet if we already have performers?",
-    a: "Absolutely. The show works great as a standalone segment before or after performers. Most sangeets run the dating show for 60 to 75 minutes as the main entertainment event, then transition to dancing.",
+    a: "Yes. The show slots in before or after your performers. Most sangeets run it for 60 to 75 minutes as the main entertainment, then move on to dancing.",
   },
   {
-    q: "Is it really completely private with no recording?",
-    a: "Completely. We do not bring cameras or recording equipment. We do not post content from private shows. Nothing ends up on YouTube, Instagram or anywhere else. That's a commitment, not a policy.",
+    q: "Is it really private, with no recording?",
+    a: "Yes. We don't bring cameras and we don't post anything from private shows. Nothing ends up on YouTube, Instagram or anywhere else.",
   },
   {
     q: "How far in advance do we need to book?",
-    a: "Four to six weeks is ideal. We've done it in two. Email contact@garammasaladating.com with your date and we'll check availability right away.",
+    a: "Four to six weeks is ideal, though we've pulled it off in two. Email contact@garammasaladating.com with your date and we'll check right away.",
   },
   {
-    q: "Can the show be in Hindi or mix languages?",
-    a: "Surbhi speaks Hindi and can mix languages throughout the show for the right audience. Let us know your crowd when you email and we'll make sure the show fits.",
+    q: "Can the show be in Hindi or a mix of languages?",
+    a: "Yes. Surbhi speaks Hindi and can switch between languages through the show. Tell us about your crowd when you email and we'll make it fit.",
   },
   {
     q: "What does the flat fee include?",
-    a: "Everything: Surbhi, Wyatt, the full show, the post-show mixer, cultural customization for your occasion, and travel within the NYC metro area. No per-head charges. Email us for a specific quote.",
+    a: "Everything: Surbhi, Wyatt, the full show, the mixer afterward, customization for your occasion and travel within the NYC metro area. There are no per-head charges. Email us for a quote.",
   },
 ];

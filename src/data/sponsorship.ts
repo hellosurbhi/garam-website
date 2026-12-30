@@ -1,12 +1,18 @@
 /**
  * All content for the /sponsorship brand partnerships page.
  * Never hardcode any of this in the component.
+ *
+ * WHY no prices: the owner took package prices off the site (2026-12). Rates
+ * are quoted by email, so do not add them back here, in the page or in llms.
  */
 
+import { SOCIAL_URLS } from "@/data/socials";
+
+const CONTACT_EMAIL = SOCIAL_URLS.email.replace("mailto:", "");
+
 export const SPONSORSHIP_COPY = {
-  contactEmail: "caleb@garammasaladating.com",
-  contactName: "Caleb",
-  contactTitle: "Manager",
+  contactEmail: CONTACT_EMAIL,
+  emailLabel: "Email us:",
   heroHeadline: "Reach NYC's Most Engaged South Asian Audience",
   heroSub:
     "250 people in a room every show. 70%+ South Asian professionals, 22 to 40, high income. 10M+ social views. They're not scrolling past your brand. They're watching a live show.",
@@ -14,12 +20,11 @@ export const SPONSORSHIP_COPY = {
     "South Asian, desi diaspora, and culturally engaged non-South Asian guests in NYC metro. They share the clips, tag the brands, and come back for the next one.",
   ctaHeadline: "Ready to be in the room?",
   ctaBody:
-    "Email Caleb, our manager, with your brand, goal, and budget. He'll respond within 48 hours.",
+    "Email us with your brand, goal and budget. We'll respond within 48 hours.",
 } as const;
 
 export interface SponsorTier {
   name: string;
-  priceRange: string;
   tagline: string;
   perks: string[];
   highlight?: boolean;
@@ -28,7 +33,6 @@ export interface SponsorTier {
 export const SPONSOR_TIERS: SponsorTier[] = [
   {
     name: "Presenting Sponsor",
-    priceRange: "$3,000 to $5,000 / show",
     tagline: "Your brand owns the night.",
     highlight: true,
     perks: [
@@ -42,7 +46,6 @@ export const SPONSOR_TIERS: SponsorTier[] = [
   },
   {
     name: "Gold Sponsor",
-    priceRange: "$1,500 to $2,500 / show",
     tagline: "Strong presence without the full commitment.",
     perks: [
       "Logo on digital show collateral and event page",
@@ -53,7 +56,6 @@ export const SPONSOR_TIERS: SponsorTier[] = [
   },
   {
     name: "Silver Sponsor",
-    priceRange: "$500 to $1,000 / show",
     tagline: "Real visibility at an accessible entry point.",
     perks: [
       "Logo on digital collateral and event page",
@@ -63,7 +65,6 @@ export const SPONSOR_TIERS: SponsorTier[] = [
   },
   {
     name: "In-Kind Sponsor",
-    priceRange: "Equivalent trade value",
     tagline: "Your product in the audience's hands.",
     perks: [
       "Instagram story thanking your brand",
@@ -147,23 +148,23 @@ export interface SponsorFaq {
 
 export const SPONSORSHIP_FAQS: SponsorFaq[] = [
   {
-    q: "What's the audience demographic?",
-    a: "70%+ South Asian professionals, 22 to 40, NYC metro. Tech, finance, consulting, medicine, law. Highly active on social media. The other 30% came for the comedy and keep coming back.",
+    q: "Who is in the audience?",
+    a: "More than 70% are South Asian professionals aged 22 to 40 in the NYC metro, working in tech, finance, consulting, medicine and law, and they're very active on social media. The other 30% came for the comedy and keep coming back.",
   },
   {
-    q: "Can I sponsor multiple shows?",
-    a: "Yes. Multi-show discounts available. Email caleb@garammasaladating.com for a season proposal.",
+    q: "Can I sponsor more than one show?",
+    a: `Yes, and there are discounts for sponsoring several. Email ${CONTACT_EMAIL} and we'll put together a season proposal.`,
   },
   {
     q: "What does category exclusivity mean?",
-    a: "One brand per category per show. If you're a dating app, no other dating app is there. Your category is yours for the night.",
+    a: "One brand per category per show. If you're a dating app, you're the only dating app in the room that night.",
   },
   {
     q: "What social media content do sponsors get?",
-    a: "Presenting gets the full package across Instagram, TikTok, and YouTube. Gold gets a post-show feature. Silver gets a mention. Organic reach is typically 100K to 500K+ per show.",
+    a: "It depends on the tier. Presenting sponsors get the full package across Instagram, TikTok and YouTube, Gold gets a feature after the show and Silver gets a mention. Organic reach usually runs 100K to 500K or more per show.",
   },
   {
     q: "How do I get started?",
-    a: "Email caleb@garammasaladating.com with your brand, goal, and budget. Caleb, our manager, responds within 48 hours.",
+    a: `Email ${CONTACT_EMAIL} with your brand, your goal and your budget. We reply within 48 hours.`,
   },
 ];

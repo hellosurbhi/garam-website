@@ -9,6 +9,7 @@
  * enrichment, safe-navigation, and dataLayer forwarding are always applied.
  */
 
+import { VISITOR_SITUATION_KEY } from "./visitorMarket";
 import { safeSessionStorage } from "./safeStorage";
 
 export type CaptureProps = Record<string, unknown>;
@@ -31,9 +32,10 @@ export const SOCIAL_DOMAINS = [
 ] as const;
 
 const META_EVENT_MAP: Record<string, string> = {
+  // WHY: every email signup also fires email_signup and sometimes
+  // waitlist_submit. Mapping those too would report one person as several Meta
+  // conversions, since the pixel calls carry no id to deduplicate on.
   lead_email_submitted: "Lead",
-  email_signup: "Lead",
-  waitlist_submit: "Lead",
   apply_submitted: "CompleteRegistration",
   checkout_opened: "InitiateCheckout",
   // Purchase is not in this map on purpose: it fires exclusively server-side
@@ -88,6 +90,17 @@ export function isSocialUrl(url: string): boolean {
   }
 }
 
+/** Named event for a click through to our two priority social channels. */
+export function socialEventName(
+  url: string,
+): "youtube_click" | "instagram_click" | null {
+  const domain = domainFromUrl(url);
+  if (matchesDomain(domain, ["youtube.com", "youtu.be"]))
+    return "youtube_click";
+  if (matchesDomain(domain, ["instagram.com"])) return "instagram_click";
+  return null;
+}
+
 export function vendorFromUrl(url: string): string {
   const domain = domainFromUrl(url);
   if (!domain) return "";
@@ -128,7 +141,10 @@ export function enrichEvent(properties: CaptureProps = {}): CaptureProps {
     return stored || null;
   }
 
+  const visitorMarket = safeSessionStorage.getItem(VISITOR_SITUATION_KEY);
+
   return {
+    ...(visitorMarket ? { visitor_market: visitorMarket } : {}),
     current_url: url,
     pathname,
     source_page: pathname,

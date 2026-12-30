@@ -37,27 +37,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Amsterdam?",
-        a: "No date confirmed yet. Amsterdam is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have an Amsterdam date yet. Join the waitlist and we'll email you as soon as one is booked.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Amsterdam is comfortable in English.",
+        a: "Yes, all of it. You won't need Dutch, Hindi or Sarnami to follow along.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Amsterdam applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form any time. We keep applications for 12 months, so yours will be waiting when we cast an Amsterdam show.",
       },
       {
-        q: "Is there Indian speed dating in Amsterdam?",
-        a: "Amsterdam's expat events are constant and generic. Nothing serves the city's two desi worlds, the Surinamese Hindustani community and the new Indian tech wave, and nothing has ever put them in one room. We will.",
+        q: "Is this Indian speed dating in Amsterdam?",
+        a: "Not from us. We do a live comedy show instead: two singles go on a blind date on stage, the audience votes on a second date and everyone stays for the mixer.",
       },
       {
         q: "Where do desi singles in Amsterdam actually meet?",
-        a: "Zuidas and the tech offices, the Hindustani community networks out toward Bijlmer, expat borrels and apps with churning pools. Two scenes, zero overlap, one obvious fix.",
+        a: "Mostly at work and through family. Indian expats meet around Zuidas and the tech offices. The Surinamese Hindustani crowd meets through community networks near Bijlmer. Both end up on the apps, and the two groups don't cross paths much.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes, which in Amsterdam excludes nobody. The Dutch-Hindustani crowd and the Indian expats share English as the neutral lane, and the mixer will run in five languages anyway.",
+        q: "Is the show for the Surinamese Hindustani crowd or the Indian expats?",
+        a: "Both, and anyone else who fancies a fun night out. Everyone is welcome at the show and the mixer, whatever your background.",
       },
     ],
     sections: [
@@ -114,27 +114,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to The Hague?",
-        a: "No date confirmed yet. The Hague is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. There's no date for The Hague, so the waitlist is how you'll hear first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in The Hague is comfortable in English.",
+        a: "Yes. The hosts run the whole show in English, so nobody needs Dutch or Sarnami to keep up.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. The Hague applicants will be prioritized when we confirm a date.",
+        a: "Yes, and you can apply today. We read every application and hold it for 12 months.",
       },
       {
-        q: "Is there Hindustani speed dating in The Hague?",
-        a: "The Hague holds Europe's largest Surinamese Hindustani community and its singles have never had a dedicated event. The community's own institutions cover everything except this, which is the exact gap we tour for.",
+        q: "Is this Hindustani speed dating in The Hague?",
+        a: "We don't run speed dating. Our show puts two singles on a blind date on stage with a full room cheering them on, then opens the floor for a mixer. The Hague's Hindustani community is exactly who we'd love in that room.",
       },
       {
         q: "Where do Hindustani singles in The Hague actually meet?",
-        a: "Transvaal and Schilderswijk's community life, the mandirs and mosques, family networks with Paramaribo extensions and Amsterdam nights out. Deep roots, no singles calendar.",
+        a: "Through family, mostly. There's community life in Transvaal and Schilderswijk, the mandirs and mosques, relatives who know someone and nights out in Amsterdam. It works, but it comes with a lot of aunties.",
       },
       {
         q: "Will the Suriname connection show up?",
-        a: "Inevitably and delightfully: half the room will have cousins in Paramaribo, and our Suriname tour stop makes this a two-continent circuit. The baithak gana request line opens early.",
+        a: "We hope so. If half the room has cousins in Paramaribo, the hosts will find out fast and have fun with it.",
       },
     ],
     sections: [
@@ -191,27 +191,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Rotterdam?",
-        a: "No date confirmed yet. Rotterdam is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Rotterdam date so far. Put your email on the waitlist and we'll send the ticket link when there is one.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Rotterdam is comfortable in English.",
+        a: "Yes, start to finish. No Dutch required.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Rotterdam applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply whenever you like and we'll keep your application for 12 months. You do have to be single and at least 18.",
       },
       {
-        q: "Is there Indian speed dating in Rotterdam?",
-        a: "Rotterdam's borrel culture networks everyone and matches no one. The city's Hindustani community plus Erasmus' international cohort deserve one night where the mingling has a stated purpose.",
+        q: "Is this Indian speed dating in Rotterdam?",
+        a: "No speed dating from us. It's a 90 minute comedy show where two strangers have their first date on stage, followed by a mixer for everyone in the audience.",
       },
       {
         q: "Where do desi singles in Rotterdam actually meet?",
-        a: "Erasmus University's campus, the port and consulting employers, the Hindustani community networks in the south and Witte de Withstraat weekends. The scenes coexist without ever combining.",
+        a: "Usually on campus at Erasmus, at work around the port and the consulting firms, through Hindustani family networks in the south of the city or out on Witte de Withstraat at the weekend. Those circles rarely overlap.",
       },
       {
         q: "Rotterdam or The Hague for the Dutch show?",
-        a: "The cities are 25 minutes apart and the Randstad functions as one scene. Whichever waitlist wins hosts first, and the intercity carries the rest.",
+        a: "We haven't chosen. The two are a short train ride apart, so we'll look at which waitlist is longer and the other city can hop over.",
       },
     ],
     sections: [
@@ -268,27 +268,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Berlin?",
-        a: "No date confirmed yet. Berlin is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Nothing is booked in Berlin yet. People on the waitlist get the email first when that changes.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Berlin is comfortable in English.",
+        a: "Yes. The whole show is in English, so your German can stay at Anmeldung level.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Berlin applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in the casting form now. Applications stay on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Berlin?",
-        a: "Berlin has events for every subculture except its exploding desi tech population. The Indian engineers who moved for the startups got techno and bureaucracy and no way to meet each other. We complete the relocation package.",
+        q: "Is this Indian speed dating in Berlin?",
+        a: "Not ours. We put two singles on a blind date in front of a live audience, comedians host it and the crowd votes on whether they get a second date. Then there's a mixer, which is where you come in.",
       },
       {
         q: "Where do desi singles in Berlin actually meet?",
-        a: "Startup offices from Mitte to Kreuzberg, the university circles, Anmeldung queues, genuinely, and apps whose Berlin pools churn with every visa cycle. Huge scene, no gravity.",
+        a: "At startup offices from Mitte to Kreuzberg, in university circles and on apps where people come and go with every visa cycle. A few friendships have started in the Anmeldung queue too.",
       },
       {
         q: "Will the show feel Berlin enough?",
-        a: "A raw live format with audience participation in a repurposed venue? The city will accuse us of being too Berlin. The mixer will outlast some clubs' opening sets.",
+        a: "It's a live show with a loud crowd and plenty of audience participation, so we think so. You don't have to join in though. Most people just watch, laugh and vote.",
       },
     ],
     sections: [
@@ -345,27 +345,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Munich?",
-        a: "No date confirmed yet. Munich is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a Munich date. Join the waitlist and we'll write to you as soon as we have one.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Munich is comfortable in English.",
+        a: "Yes, entirely. No German needed, and no Bavarian either.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Munich applicants will be prioritized when we confirm a date.",
+        a: "Yes. The casting form is open now and we keep every application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Munich?",
-        a: "Munich's desi engineers have biergarten invitations from colleagues and no desi events of any kind. The automotive and tech corridor imported thousands of Indian professionals and left the social integration to chance.",
+        q: "Is this Indian speed dating in Munich?",
+        a: "We don't do speed dating. Think of it as a first date you get to watch: two real singles on stage, comedian hosts and an audience vote at the end. The mixer afterward is your turn.",
       },
       {
         q: "Where do desi singles in Munich actually meet?",
-        a: "BMW, Siemens and the tech campuses, TU Munich's cohorts and company Stammtisch tables where everyone is married. The city is prosperous, orderly and romantically silent for its desi crowd.",
+        a: "Mostly through work. BMW, Siemens, the tech campuses and TU Munich are where people know each other from, and the office Stammtisch is usually full of married colleagues.",
       },
       {
         q: "Will the show fit Munich's polish?",
-        a: "The venue will be proper, the staging will be punctual and the chaos will be strictly on stage. Munich's desi crowd gets a night that meets Bavarian production standards.",
+        a: "The chaos stays on stage, where two strangers are on a first date in front of everyone. All you have to do is sit back, laugh and vote.",
       },
     ],
     sections: [
@@ -423,27 +423,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Frankfurt?",
-        a: "No date confirmed yet. Frankfurt is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Frankfurt date yet. The waitlist is the quickest way to find out when there is.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Frankfurt is comfortable in English.",
+        a: "Yes. It's all in English, so it works whether you moved here last month or grew up in Hesse.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Frankfurt applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time. We read every application and keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Frankfurt?",
-        a: "Frankfurt's desi bankers and consultants have Thursday after-work drinks with colleagues and nothing else. The financial capital's Indian professional class is large, liquid and completely unmatched, in the wrong sense.",
+        q: "Is this Indian speed dating in Frankfurt?",
+        a: "No, ours is a live show. Two singles meet for the first time on stage, the hosts keep it funny and the audience decides if there should be a second date. Everyone mingles at the mixer after.",
       },
       {
         q: "Where do desi singles in Frankfurt actually meet?",
-        a: "The banking towers, the consultancies, the airport's aviation employers and Sachsenhausen's apfelwein taverns with the same five colleagues. High density, zero formats.",
+        a: "At the banks and consultancies, around the airport employers and over apfelwein in Sachsenhausen with the same five colleagues. Work is the common thread.",
       },
       {
-        q: "Will the Rhine-Main region come?",
-        a: "Darmstadt's TU crowd, Mainz, Wiesbaden and the SAP corridor down to Heidelberg all commute here daily anyway. A Frankfurt show is a Rhine-Main show with an S-Bahn map for a catchment area.",
+        q: "Is it worth coming in from Darmstadt, Mainz or Wiesbaden?",
+        a: "We think so. It's a full night out: a 90 minute show, then a mixer that's included in your ticket.",
       },
     ],
     sections: [
@@ -501,27 +501,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Hamburg?",
-        a: "No date confirmed yet. Hamburg is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. We don't have a Hamburg date, and the waitlist will hear before anyone else.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Hamburg is comfortable in English.",
+        a: "Yes, top to bottom. You won't need German to get the jokes.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Hamburg applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form and you're in the pool for 12 months. You can also put your hand up on the night, because the hosts ask the audience for volunteers.",
       },
       {
-        q: "Is there Indian speed dating in Hamburg?",
-        a: "Hamburg's desi crowd is smaller than Berlin's and equally unserved. The port city's media, logistics and Airbus engineers have no desi events between them and the occasional Diwali gathering.",
+        q: "Is this Indian speed dating in Hamburg?",
+        a: "Not from us. We run a comedy show with a real blind date at the centre of it, plus a mixer once the show ends. It's less awkward than three minutes per stranger.",
       },
       {
         q: "Where do desi singles in Hamburg actually meet?",
-        a: "Airbus and the logistics employers, the media houses, university circles and Sternschanze weekends. The scene is scattered across a very horizontal city with no gathering point.",
+        a: "Through work at Airbus, the logistics firms and the media houses, in university circles or out in Sternschanze at the weekend. Hamburg is spread out, so people don't bump into each other much.",
       },
       {
         q: "Will the show match Hanseatic reserve?",
-        a: "Hamburg warms up slower and stays warm longer, which suits a 90 minute format perfectly. By the mixer, the reserve is fully dissolved and the harbour does the rest.",
+        a: "Reserved is fine. Nobody is pulled on stage without agreeing, and you can enjoy the whole thing from your seat.",
       },
     ],
     sections: [
@@ -584,27 +584,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Dublin?",
-        a: "No date confirmed yet. Dublin is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Dublin date yet. Join the waitlist and you'll be among the first to get the ticket link.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Dublin is comfortable in English.",
+        q: "Is the show in English or Hindi?",
+        a: "English, the whole way through. You don't need Hindi, Urdu or anything else to follow it.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Dublin applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply through the casting form whenever you're ready. Applications last 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Dublin?",
-        a: "Dublin's Indian population became Ireland's largest immigrant tech community in a decade and got zero events for it. The docklands towers are full of desi engineers whose social life is work drinks in Temple Bar. We upgrade that.",
+        q: "Is this Indian speed dating in Dublin?",
+        a: "We don't do speed dating. We do a live comedy dating show: one blind date on stage, a room full of people watching and a vote on whether the two should see each other again.",
       },
       {
         q: "Where do desi singles in Dublin actually meet?",
-        a: "The Google, Meta and Microsoft campuses, Trinity and UCD circles, the docklands apartment blocks and each other's leaving parties as visa cycles turn. Big scene, no anchor.",
+        a: "Around the Google, Meta and Microsoft offices, through Trinity and UCD, in the docklands apartment blocks and at each other's leaving parties. People move on a lot, so the circle keeps changing.",
       },
       {
-        q: "Will the Irish crowd come too?",
-        a: "The show is desi-hearted and open door, and Dublin's famous sociability means the non-desi plus-ones will be the loudest voters in the room. The craic is a universal language.",
+        q: "Can non-desi friends come too?",
+        a: "Yes, bring them. The show has a desi flavour but everyone is welcome, and all anyone has to do is vote.",
       },
     ],
     sections: [
@@ -661,27 +661,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Paris?",
-        a: "No date confirmed yet. Paris is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No date for Paris yet. Sign up to the waitlist and we'll email you when one is confirmed.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Paris is comfortable in English.",
+        a: "Yes. The show is in English, so you don't need French to follow it.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Paris applicants will be prioritized when we confirm a date.",
+        a: "Yes. The casting form is open now and your application stays live for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Paris?",
-        a: "Paris has soirées for everything and nothing for its layered desi scene: La Chapelle's Tamil and Sri Lankan community, the Pondicherry-French families and the new tech and consulting expats. One night, all layers.",
+        q: "Is this Indian speed dating in Paris?",
+        a: "Not ours. It's a 90 minute comedy show where two singles go on a blind date in front of an audience, then everyone heads to the mixer. Tamil, Pondicherry French or new in town for work, you're welcome.",
       },
       {
         q: "Where do desi singles in Paris actually meet?",
-        a: "La Chapelle and Gare du Nord's community strips, La Défense's consulting towers, the grande école alumni networks and expat apéros. The layers never mix and each one is too small alone.",
+        a: "It depends which Paris you live in. Around La Chapelle and Gare du Nord it's community and family. At La Défense it's colleagues. For students it's the grande école networks and expat apéros.",
       },
       {
-        q: "English or French for the show?",
-        a: "English scaffolding with French and Tamil flying freely. Paris audiences follow wit in any language, and the daters will code-switch like the city taught them.",
+        q: "Will there be any French or Tamil in the show?",
+        a: "The hosts stick to English. The daters and the crowd can say what they like, so don't be surprised if a bit of French or Tamil slips in.",
       },
     ],
     sections: [
@@ -738,27 +738,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Antwerp?",
-        a: "No date confirmed yet. Antwerp is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't booked Antwerp yet. Join the waitlist and we'll tell you the day we do.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Antwerp is comfortable in English.",
+        a: "Yes. It's in English, so you won't need Dutch, French or Gujarati.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Antwerp applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now and we'll keep your application for 12 months. You need to be single and at least 18.",
       },
       {
-        q: "Is there Indian speed dating in Antwerp?",
-        a: "Antwerp's Indian community is the diamond district's Gujarati and Jain families, generations deep, plus a port economy professional layer. Introductions run through the bourse's networks. A public singles night is genuinely novel here.",
+        q: "Is this Indian speed dating in Antwerp?",
+        a: "No speed dating here. Two singles have a first date on stage, comedians host and the audience votes on a second date. If your introductions usually come through family, it's a very different way to do it.",
       },
       {
         q: "Where do desi singles in Antwerp actually meet?",
-        a: "The diamond district's family and community circuits, the Jain temple's calendar and Brussels or Amsterdam trips for anonymity. The community is prosperous, tight and eventless.",
+        a: "Mostly through family and community. The diamond district's networks and the Jain temple calendar do a lot of the introducing, and some people head to Brussels or Amsterdam when they'd like more privacy.",
       },
       {
         q: "Will the diamond families actually attend?",
-        a: "The community that evaluates stones professionally will absolutely attend an event where chemistry gets appraised live. The audience votes here may be the most discerning on the tour.",
+        a: "We'd love that. Buying a ticket doesn't put you on stage, so you can come, watch and judge the chemistry from your seat.",
       },
     ],
     sections: [
@@ -815,27 +815,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Brussels?",
-        a: "No date confirmed yet. Brussels is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Nothing confirmed for Brussels yet. Join the waitlist and we'll let you know as soon as there's a date.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Brussels is comfortable in English.",
+        a: "Yes, English only. No French, Dutch or EU jargon required.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Brussels applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send us the casting form any time. We read every application and hold it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Brussels?",
-        a: "Brussels has a networking reception every night of the year and no desi singles events ever. The EU quarter's South Asian policy professionals deserve one evening that is not on the record.",
+        q: "Is this Indian speed dating in Brussels?",
+        a: "Not from us, and it isn't a networking reception either. It's a comedy show built around one live blind date, with a mixer afterward where you can meet people without swapping business cards.",
       },
       {
         q: "Where do desi singles in Brussels actually meet?",
-        a: "The EU institutions and lobbying firms, the international schools' alumni orbit, Ixelles' expat circuit and Place Lux Thursdays, where everyone networks and nobody commits. Familiar problem, new jurisdiction.",
+        a: "At the EU institutions and lobbying firms, on the Ixelles expat circuit and at Place Lux on Thursdays. Everyone there is good at networking, which isn't the same as dating.",
       },
       {
         q: "Will the show survive a crowd of negotiators?",
-        a: "The audience vote is the one majority decision in Brussels with immediate effect and no trilogue. The policy crowd will find it therapeutic.",
+        a: "Yes. The only thing up for negotiation is whether the couple gets a second date, and the room settles that with one vote.",
       },
     ],
     sections: [
@@ -892,27 +892,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Zurich?",
-        a: "No date confirmed yet. Zurich is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Zurich date yet. Get on the waitlist and we'll email you when we do.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Zurich is comfortable in English.",
+        a: "Yes. The whole show is in English. No German or Swiss German needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Zurich applicants will be prioritized when we confirm a date.",
+        a: "Yes. You can apply today, and the application is good for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Zurich?",
-        a: "Zurich's desi professionals earn Europe's best salaries in its most reserved social culture. ETH's researchers and the banking crowd have no desi events between them and the lake. One night changes the equilibrium.",
+        q: "Is this Indian speed dating in Zurich?",
+        a: "We don't run speed dating. Our format is one blind date, live on stage, with comedians hosting and the audience voting at the end. After that the mixer is open to everyone with a ticket.",
       },
       {
         q: "Where do desi singles in Zurich actually meet?",
-        a: "ETH and UZH labs, the banks and insurance towers, Google's Hürlimann campus and lake swims where nobody speaks. Switzerland's precision extends to social distance.",
+        a: "In the labs at ETH and UZH, at the banks and insurers, around the Google offices and on the apps. People are friendly but keep to themselves, so meeting someone new takes effort.",
       },
       {
-        q: "Will Basel and Geneva crowds come?",
-        a: "Swiss trains make the whole country one catchment. Basel's pharma desis and Geneva's UN crowd will be in the room, on time, with connections booked.",
+        q: "Is it worth travelling from Basel or Geneva?",
+        a: "If you like a night out, yes. You get a 90 minute show and a mixer on one ticket, and Swiss trains make the trip easy.",
       },
     ],
     sections: [
@@ -969,27 +969,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Geneva?",
-        a: "No date confirmed yet. Geneva is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. Geneva doesn't have a date, so join the waitlist and we'll tell you when it does.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Geneva is comfortable in English.",
+        a: "Yes. It's in English, so French isn't needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Geneva applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form whenever suits you. We keep it on file for 12 months, which helps in a city where people are often between postings.",
       },
       {
-        q: "Is there Indian speed dating in Geneva?",
-        a: "Geneva has multilateral negotiations on everything except its desi singles scene, which does not exist. The UN system's South Asian professionals deserve one plenary with actual outcomes.",
+        q: "Is this Indian speed dating in Geneva?",
+        a: "No. It's a live comedy show with a real first date in the middle of it. Two singles meet on stage, the audience votes and the mixer starts when the show ends.",
       },
       {
         q: "Where do desi singles in Geneva actually meet?",
-        a: "The UN agencies and NGOs, CERN's physics corridor, the private banks and expat apéros where everyone is between postings. Transient city, permanent loneliness, fixable format.",
+        a: "Through the UN agencies and NGOs, at CERN, at the private banks and at expat apéros. A lot of people are only here for one posting, so friend groups keep resetting.",
       },
       {
         q: "Will CERN people come?",
-        a: "Physicists who spend careers hunting for elusive particles will appreciate a format that detects chemistry in ninety minutes flat. The collider jokes write themselves and we apologise for none of them.",
+        a: "We hope so. You don't need a physics degree to vote on whether two people have chemistry, but it can't hurt.",
       },
     ],
     sections: [
@@ -1047,27 +1047,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Vienna?",
-        a: "No date confirmed yet. Vienna is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Vienna date yet. Join the waitlist and we'll send word when one is booked.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Vienna is comfortable in English.",
+        a: "Yes. The show runs in English and you won't need any German.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Vienna applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now. We review every application and keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Vienna?",
-        a: "Vienna perfected the coffeehouse, the waltz and the international posting, and never built anything for its desi singles. TU Wien's engineers and the UN crowd deserve a format of their own.",
+        q: "Is this Indian speed dating in Vienna?",
+        a: "Not ours. We do a live show: a blind date on stage, two comedian hosts and an audience vote. The mixer afterward is the part where you get to meet people.",
       },
       {
         q: "Where do desi singles in Vienna actually meet?",
-        a: "TU Wien and the university circuits, the UN's Vienna International Centre, the hospital system and coffeehouses where sitting alone for hours is the point. Elegant city, silent scene.",
+        a: "At TU Wien and the other universities, at the UN offices, in the hospitals and in coffeehouses. Vienna makes it easy to sit alone for hours, which is lovely until you want to meet someone.",
       },
       {
         q: "Will the show fit Vienna's formality?",
-        a: "A city that queues for standing room at the opera understands live formats deeply. The show is the operetta Vienna's desi crowd never got: comic, romantic and resolved by the finale.",
+        a: "It's more comedy club than opera house. You sit, you laugh, you vote and nobody makes you do anything else.",
       },
     ],
     sections: [
@@ -1125,27 +1125,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Stockholm?",
-        a: "No date confirmed yet. Stockholm is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Stockholm date so far. The waitlist gets the email first when we have one.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Stockholm is comfortable in English.",
+        a: "Yes. All in English, no Swedish needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Stockholm applicants will be prioritized when we confirm a date.",
+        a: "Yes. The casting form is open, and we hold applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Stockholm?",
-        a: "Stockholm's tech scene recruited a generation of Indian engineers into a culture where talking to strangers is a misdemeanor. No desi events exist. The gap between need and supply here is Nordic-sized.",
+        q: "Is this Indian speed dating in Stockholm?",
+        a: "No, and that's on purpose. Instead of quick chats with a row of strangers, you watch two singles on a real first date on stage, then meet people yourself at the mixer.",
       },
       {
         q: "Where do desi singles in Stockholm actually meet?",
-        a: "Spotify, Klarna and the KTH orbit, Kista's tech campuses and fika breaks with the same team forever. Swedish social culture runs on pre-existing bonds, which transplants by definition lack.",
+        a: "At work, mostly. Spotify, Klarna, KTH and the Kista tech campuses are where people's circles come from, and fika is usually with the same team every time.",
       },
       {
-        q: "Will Swedes come to watch?",
-        a: "Curious plus-ones are welcome and Stockholm's English is flawless. The audience vote will be the most orderly on tour and the mixer the most surprisingly unhinged, because that is the Swedish party arc.",
+        q: "Can I bring Swedish friends?",
+        a: "Please do. Everyone is welcome, the show is in English and all they need to do is vote.",
       },
     ],
     sections: [
@@ -1202,27 +1202,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Copenhagen?",
-        a: "No date confirmed yet. Copenhagen is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a Copenhagen date. Join the waitlist and you'll hear the minute we do.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Copenhagen is comfortable in English.",
+        a: "Yes, it's all in English. No Danish required.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Copenhagen applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and you'll stay in the pool for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Copenhagen?",
-        a: "Copenhagen's pharma and tech employers imported a desi professional class into hygge culture, which is cosy for insiders and impenetrable for arrivals. No desi events exist. We are the crowbar, affectionately.",
+        q: "Is this Indian speed dating in Copenhagen?",
+        a: "We don't do speed dating. It's a comedy show where two strangers go on a first date in front of a crowd, and the crowd decides if they deserve a second one. Everyone mixes afterward.",
       },
       {
         q: "Where do desi singles in Copenhagen actually meet?",
-        a: "Novo Nordisk and the pharma corridor, DTU's campus, Ørestad's apartment blocks and cycling past each other on Nørrebrogade daily. The proximity is total and the introductions are zero.",
+        a: "Around Novo Nordisk and the pharma companies, at DTU, in the Ørestad apartment blocks and on the bike lanes of Nørrebrogade. Lots of people live close together and still never get introduced.",
       },
       {
-        q: "Will Malmö people cross the bridge?",
-        a: "Twenty minutes over the Øresund and southern Sweden's desi crowd has even less at home. A Copenhagen show is a two-country show with a famous bridge in the middle.",
+        q: "Can I come over from Malmö?",
+        a: "Of course. Copenhagen is a short trip over the bridge, and one ticket covers the show and the mixer.",
       },
     ],
     sections: [
@@ -1279,27 +1279,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Helsinki?",
-        a: "No date confirmed yet. Helsinki is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. We have no Helsinki date, and the waitlist will be the first to know when we do.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Helsinki is comfortable in English.",
+        a: "Yes. The show is in English, so no Finnish needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Helsinki applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form whenever you like. It stays active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Helsinki?",
-        a: "Finland's tech sector recruited desi engineers into the world's most comfortable silence. No desi events exist and Finnish small talk is constitutionally banned. The format does all the talking infrastructure for everyone.",
+        q: "Is this Indian speed dating in Helsinki?",
+        a: "Not from us. We run a live show with one blind date on stage and a mixer afterward. If small talk isn't your thing, the show gives you something to talk about.",
       },
       {
         q: "Where do desi singles in Helsinki actually meet?",
-        a: "Aalto's campus, the Nokia-legacy tech employers, Maria 01's startup floors and saunas, where conversation is optional and usually declined. The scene needs a format with mandatory words.",
+        a: "At Aalto, at the tech companies, around the Maria 01 startup campus and sometimes in the sauna, where talking is optional. Most circles start at work or university.",
       },
       {
         q: "Is a live show too loud for Finland?",
-        a: "Finnish audiences save their volume and spend it precisely. The reactions will be fewer and land harder, and the mixer will confirm what Vappu proves annually: Finland can absolutely party when the calendar permits.",
+        a: "We don't think so. You can enjoy it quietly from your seat, and nobody is brought on stage unless they volunteer.",
       },
     ],
     sections: [
@@ -1357,27 +1357,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Oslo?",
-        a: "No date confirmed yet. Oslo is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have an Oslo date yet. Join the waitlist and we'll email you once it's set.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Oslo is comfortable in English.",
+        a: "Yes. It's in English from the first joke to the last, with no Norwegian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Oslo applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now, and we'll keep your application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Oslo?",
-        a: "Oslo's desi scene has two generations, the established Pakistani-Norwegian community and the new Indian tech and energy arrivals, and zero events serving either's singles. First show, both generations.",
+        q: "Is this Indian speed dating in Oslo?",
+        a: "No speed dating, just one very public first date. Two singles meet on stage, the audience votes and then everyone gets to mingle at the mixer.",
       },
       {
         q: "Where do desi singles in Oslo actually meet?",
-        a: "Grønland's community life, the energy and tech employers, UiO circles and hytte trips where everyone is already coupled. Norway's outdoors culture is spectacular and romantically useless for newcomers.",
+        a: "Around Grønland, at the energy and tech companies, through UiO and on the apps. Cabin weekends are great, but most people on them are already in couples.",
       },
       {
         q: "Will the Pakistani-Norwegian and Indian crowds mix?",
-        a: "They share Grønland's groceries and almost nothing else, which is precisely the argument for one room. The mixer does what two generations of parallel existence never scheduled.",
+        a: "That's the hope. The show is for everyone, and the mixer afterward puts the whole audience in one room with plenty to talk about.",
       },
     ],
     sections: [
@@ -1435,27 +1435,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Lisbon?",
-        a: "No date confirmed yet. Lisbon is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Nothing booked for Lisbon yet. Join the waitlist and you'll get the news first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Lisbon is comfortable in English.",
+        a: "Yes. The show is in English, so you don't need Portuguese.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Lisbon applicants will be prioritized when we confirm a date.",
+        a: "Yes. The casting form is open now. We keep applications for 12 months, so apply even if you're not sure how long you're staying.",
       },
       {
-        q: "Is there Indian speed dating in Lisbon?",
-        a: "Lisbon has nomad meetups nightly and nothing for its layered desi scene: the Goan-Portuguese families, the established Gujarati community and the new startup wave. One night, all three layers.",
+        q: "Is this Indian speed dating in Lisbon?",
+        a: "Not ours. It's a comedy show built around a live blind date, with a mixer for the audience afterward. Goan families, the Gujarati community and people who moved here for a startup are all welcome.",
       },
       {
         q: "Where do desi singles in Lisbon actually meet?",
-        a: "The startup hubs and coworking floors, the Goan community's institutions, Martim Moniz's South Asian commerce and Bairro Alto nights where everyone is transiting. The layers coexist and never combine.",
+        a: "At the startup hubs and coworking spaces, through Goan and Gujarati community groups, around Martim Moniz and on nights out in Bairro Alto. A lot of people are passing through, so it can be hard to build a circle.",
       },
       {
         q: "Will the Goan-Portuguese history matter?",
-        a: "It is the coolest desi story in Europe: families with five centuries of shared history and Portuguese passports from birth. The show honours it by finally putting all of Lisbon's desi worlds in one room.",
+        a: "To us, yes. Lisbon has Goan families with centuries of history here alongside people who landed last year, and we'd love all of them in the audience.",
       },
     ],
     sections: [
@@ -1513,27 +1513,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Barcelona?",
-        a: "No date confirmed yet. Barcelona is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't picked a Barcelona date. Get on the waitlist and we'll write when we have.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Barcelona is comfortable in English.",
+        a: "Yes. It's in English, so no Spanish or Catalan needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Barcelona applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply whenever you like. We read every application and keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Barcelona?",
-        a: "Barcelona has language exchanges functioning as accidental dating events and nothing intentional for its desi scene: Raval's established community plus the tech and nomad wave. Intention is our product.",
+        q: "Is this Indian speed dating in Barcelona?",
+        a: "We don't do speed dating. We do a live show where two singles have a first date on stage and the audience votes on a second. It beats hoping a language exchange turns into a date.",
       },
       {
         q: "Where do desi singles in Barcelona actually meet?",
-        a: "Raval's South Asian streets, the 22@ tech district, university circles and beach volleyball games with unspoken agendas. The community layer and the expat layer never share a calendar.",
+        a: "In El Raval, around the 22@ tech district, at the universities and at language exchanges that double as dating events. The long-settled community and the newer expats don't mix much.",
       },
       {
         q: "Will the show run on Spanish time?",
-        a: "Doors when the city is ready, mixer until the city stops, which in Barcelona is a scheduling philosophy rather than an hour. We adapt to local physics.",
+        a: "We can't tell you the start time because there's no date yet. Join the waitlist and you'll get the full details as soon as there are any.",
       },
     ],
     sections: [
@@ -1590,27 +1590,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Madrid?",
-        a: "No date confirmed yet. Madrid is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Madrid date yet. Join the waitlist and we'll send you the ticket link when one is set.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Madrid is comfortable in English.",
+        a: "Yes. The whole thing is in English. No Spanish needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Madrid applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form any time, and it stays live for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Madrid?",
-        a: "Madrid's social life is the best in Europe and none of it is desi-specific. Lavapiés' community and the consulting-banking expat crowd both date through generic channels in a city built for nights out.",
+        q: "Is this Indian speed dating in Madrid?",
+        a: "No, it's a live comedy show. Two singles go on a blind date on stage, the hosts keep things moving and the crowd votes at the end. Then the mixer starts.",
       },
       {
         q: "Where do desi singles in Madrid actually meet?",
-        a: "Lavapiés' South Asian streets, the Castellana's consulting towers, IE's campus orbit and terrazas where the desi crowd dissolves into the general Madrid night. Visibility is the whole problem.",
+        a: "In Lavapiés, at the consulting firms along the Castellana, around IE and on terrazas all over the city. Madrid is great for going out, but it's hard to spot other desi singles in the crowd.",
       },
       {
         q: "Will the show match Madrid's energy?",
-        a: "Madrid treats every night as a potential festival and the show hands it a reason. Expect the mixer to relocate twice and end at a churrería, as all Madrid stories do.",
+        a: "We'll do our part: 90 minutes of comedy, a live date and a mixer straight after. Where the night goes from there is up to you.",
       },
     ],
     sections: [
@@ -1668,27 +1668,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Milan?",
-        a: "No date confirmed yet. Milan is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Milan date yet. The waitlist hears first when that changes.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Milan is comfortable in English.",
+        a: "Yes. It's in English and you won't need Italian.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Milan applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now and you'll be on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Milan?",
-        a: "Milan has aperitivo culture, fashion week and Italy's largest Indian professional community, and the three have never intersected. One show fixes the intersection with proper staging.",
+        q: "Is this Indian speed dating in Milan?",
+        a: "Not from us. Our show is one blind date on stage, with two comedian hosts and an audience that votes on whether there should be a second date. After that there's a mixer for everyone.",
       },
       {
         q: "Where do desi singles in Milan actually meet?",
-        a: "Politecnico and Bocconi's campuses, the fashion and finance employers, Porta Venezia's South Asian commerce and aperitivo hours where the desi crowd blends in and stays unfound. Visibility, again, is the gap.",
+        a: "At Politecnico and Bocconi, through fashion and finance jobs, around Porta Venezia and at aperitivo. It's easy to blend into the crowd and never notice each other.",
       },
       {
-        q: "Will the dress code be a problem?",
-        a: "In Milan the audience will out-dress the daters and we have made peace with it. The best-styled crowd on the Europe leg, guaranteed and photographed.",
+        q: "Is there a dress code?",
+        a: "We haven't set one, and this is Milan, so we're not worried. Join the waitlist and you'll get all the details once there's a date.",
       },
     ],
     sections: [
@@ -1745,27 +1745,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Rome?",
-        a: "No date confirmed yet. Rome is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. Rome doesn't have a date, so join the waitlist and we'll tell you when it does.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Rome is comfortable in English.",
+        a: "Yes. The show is in English, no Italian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Rome applicants will be prioritized when we confirm a date.",
+        a: "Yes. The casting form is open, and applications stay active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Rome?",
-        a: "The eternal city has hosted every spectacle in human history except a desi dating show. Esquilino's community and the university crowd deserve the format's Roman debut.",
+        q: "Is this Indian speed dating in Rome?",
+        a: "We don't run speed dating. It's a 90 minute live show where two strangers go on a first date in front of an audience, and everyone gets to mingle afterward.",
       },
       {
         q: "Where do desi singles in Rome actually meet?",
-        a: "Esquilino's South Asian quarter, Sapienza's sprawl, the FAO and UN agencies' international staff and piazza evenings where the desi crowd is present and unconnected. Ancient city, new problem.",
+        a: "Around Esquilino, at Sapienza, through the FAO and other UN agencies and out in the piazzas in the evening. Plenty of people are around, but not many get introduced.",
       },
       {
-        q: "Will the show compete with Rome's distractions?",
-        a: "We accept that the Colosseum has a head start. But no monument offers a mixer, and the after-show walk through floodlit ruins is the best second act on any tour.",
+        q: "Is it worth a night in a city with this much to do?",
+        a: "We think so. The Colosseum is lovely, but it doesn't come with a live blind date or a mixer.",
       },
     ],
     sections: [
@@ -1822,27 +1822,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Prague?",
-        a: "No date confirmed yet. Prague is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Prague date yet. Join the waitlist to hear as soon as we do.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Prague is comfortable in English.",
+        a: "Yes, all in English. No Czech required.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Prague applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time. Applications are kept for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Prague?",
-        a: "Prague's desi tech workers and students have expat pub quizzes and nothing of their own. Central Europe's most beautiful city deserves the region's first desi singles night.",
+        q: "Is this Indian speed dating in Prague?",
+        a: "No. We do a live comedy dating show: two singles, one first date and a whole audience watching and voting. If you've done every expat pub quiz in town, it's something new.",
       },
       {
         q: "Where do desi singles in Prague actually meet?",
-        a: "The tech employers' offices, Charles University and CTU circles, Vinohrady's expat cafes and beer gardens where the desi crowd sits in adjacent groups forever. Adjacency without introduction, solved by format.",
+        a: "At the tech companies, at Charles University and CTU, in the Vinohrady cafes and in beer gardens. Groups tend to sit next to each other all evening without ever saying hello.",
       },
       {
-        q: "Will Brno people come up?",
-        a: "Two and a half hours by train for the region's only desi event, yes. The Czech desi scene is small enough that one Prague room covers the country.",
+        q: "Can I come up from Brno for it?",
+        a: "Yes, anyone can come. It's a full evening with the show and the mixer on one ticket, so it's worth the train.",
       },
     ],
     sections: [
@@ -1900,27 +1900,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Warsaw?",
-        a: "No date confirmed yet. Warsaw is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Warsaw date so far. The waitlist is where we'll share it first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Warsaw is comfortable in English.",
+        a: "Yes. The show is in English, so no Polish needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Warsaw applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in the casting form now and it stays on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Warsaw?",
-        a: "Poland's tech boom is importing Indian engineers by the quarter and Warsaw's desi social scene is still one restaurant recommendation thread. First event, entire market.",
+        q: "Is this Indian speed dating in Warsaw?",
+        a: "Not ours. We bring a live show: a blind date on stage, comedians hosting and a mixer for the audience once it wraps.",
       },
       {
         q: "Where do desi singles in Warsaw actually meet?",
-        a: "The shared-services and IT campuses, university circles and expat meetups where the desi crowd is a minority within a minority. The community is at exactly the assembly-required stage.",
+        a: "At the IT and shared services offices, through the universities and at expat meetups, where you may be one of a handful of desi people in the room.",
       },
       {
         q: "Is the Warsaw desi scene big enough?",
-        a: "Growing at the fastest rate in Central Europe and completely unserved. First shows in growth markets become founding institutions, which is the entire play.",
+        a: "We'll find out from the waitlist. If enough people in Warsaw sign up, that tells us there's a room to fill.",
       },
     ],
     sections: [
@@ -1977,27 +1977,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Tallinn?",
-        a: "No date confirmed yet. Tallinn is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't booked Tallinn yet. Join the waitlist and we'll email you when we do.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Tallinn is comfortable in English.",
+        a: "Yes. It's all in English. No Estonian or Russian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Tallinn applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now. We keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Tallinn?",
-        a: "Tallinn digitised everything except introductions. The e-residency capital's desi engineers can start a company in fifteen minutes and cannot meet a partner in three years. We patch the gap.",
+        q: "Is this Indian speed dating in Tallinn?",
+        a: "We don't do speed dating. It's a comedy show with a real first date at the centre, and a mixer afterward where the audience gets to meet.",
       },
       {
         q: "Where do desi singles in Tallinn actually meet?",
-        a: "The fintech and startup offices, TalTech's campus and Telliskivi's creative quarter, where the desi crowd is small enough to fit in one cafe and never has. One room covers the country.",
+        a: "At the fintech and startup offices, at TalTech and around Telliskivi. The community is small, so you'd think everyone knows each other. They mostly don't.",
       },
       {
-        q: "Is Estonia's desi scene really viable?",
-        a: "Small and mighty: the startup visa pipeline keeps it growing and the Baltic has zero competing events. A Tallinn show serves Estonia, Latvia's students and half of Helsinki via ferry.",
+        q: "Is Tallinn big enough for a show?",
+        a: "That's what the waitlist is for. Sign up, tell your friends and we'll know whether there's a crowd.",
       },
     ],
     sections: [
@@ -2054,27 +2054,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Eindhoven?",
-        a: "No date confirmed yet. Eindhoven is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Nothing booked in Eindhoven yet. People on the waitlist will hear first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Eindhoven is comfortable in English.",
+        a: "Yes, English all the way. No Dutch needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Eindhoven applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form and we'll hold on to it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Eindhoven?",
-        a: "ASML and TU/e assembled one of Europe's densest Indian engineering populations in a town with one nightlife street. The supply-demand chart here looks like a lithography diagram and we intend to expose it.",
+        q: "Is this Indian speed dating in Eindhoven?",
+        a: "No, something more fun to watch. Two singles go on a blind date on stage, the audience votes on a second date and then there's a mixer for everyone.",
       },
       {
         q: "Where do desi singles in Eindhoven actually meet?",
-        a: "ASML's campus and the High Tech Campus, TU/e's labs, Stratumseind on Saturdays and expat borrels where the same forty people rotate. Extreme density, zero formats.",
+        a: "At ASML and the High Tech Campus, in the TU/e labs, on Stratumseind on a Saturday and at expat borrels with the same faces every time.",
       },
       {
-        q: "Will ASML shifts allow attendance?",
-        a: "We schedule around the fab calendar like everyone in Brabant does. The one night that matters will clear, because the alternative is another quarter of the same borrel.",
+        q: "Will it clash with my shifts?",
+        a: "We can't say until there's a date. Join the waitlist and you'll hear as soon as it's set, so you can plan around work.",
       },
     ],
     sections: [
@@ -2137,27 +2137,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Delft?",
-        a: "No date confirmed yet. Delft is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No date for Delft yet. Join the waitlist and we'll let you know when one is set.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Delft is comfortable in English.",
+        a: "Yes. The show is in English, so international students can follow every word.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Delft applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time during your degree. We keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Delft?",
-        a: "TU Delft's Indian masters cohort is one of Europe's largest and its social calendar is borrels and thesis stress. A dating show is the event the aerospace faculty never modelled.",
+        q: "Is this Indian speed dating in Delft?",
+        a: "Not from us. We do a live show with one blind date on stage and a mixer afterward. It makes a better story than another borrel.",
       },
       {
-        q: "Where do TU Delft desi students actually meet?",
-        a: "The library's silent floors, faculty clusters, the same three student houses' parties and Rotterdam or The Hague trains for anything else. Two year masters, zero introduction infrastructure.",
+        q: "Where do TU Delft desi students in Delft actually meet?",
+        a: "In the library, within their own faculty, at the same few house parties and on the train to Rotterdam or The Hague. A two year masters goes quickly when that's the whole circuit.",
       },
       {
-        q: "Will the show fit a canal town this small?",
-        a: "Delft's size is the feature: the entire desi student population hears about anything within a day and fits in one venue. Total market coverage, one booking.",
+        q: "Is Delft too small for a show?",
+        a: "Small is fine as long as people want it. Join the waitlist so we can see how many of you there are.",
       },
     ],
     sections: [
@@ -2214,27 +2214,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Groningen?",
-        a: "No date confirmed yet. Groningen is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Groningen date yet. The waitlist gets told first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Groningen is comfortable in English.",
+        a: "Yes. It's in English, no Dutch needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Groningen applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now and your application is good for 12 months. You just need to be single and up for it.",
       },
       {
-        q: "Is there Indian speed dating in Groningen?",
-        a: "The north's student capital has a party street, a huge international cohort and zero desi events. Groningen's isolation from the Randstad makes a local show the only realistic option, so we are it.",
+        q: "Is this Indian speed dating in Groningen?",
+        a: "We don't run speed dating. We run a comedy show where two singles have a first date in front of an audience, with a mixer after for everyone watching.",
       },
       {
         q: "Where do desi students in Groningen actually meet?",
-        a: "The university's faculties, the Vismarkt and Grote Markt circuits and student houses where the international crowd clusters. The Randstad is two hours away, the scene is here or nowhere.",
+        a: "Through their faculty, around the Vismarkt and Grote Markt and at student houses where the international crowd hangs out. The Randstad is a long way off, so most of social life happens here.",
       },
       {
-        q: "Will the show survive a student-heavy crowd?",
-        a: "Groningen's students have Europe's best nightlife stamina and no closing hour, literally, the bars have no mandated closing time. The mixer's only risk is sunrise.",
+        q: "Is the show good for students?",
+        a: "Yes. It's a comedy night, a live date and a mixer in one, and you can just watch if you'd prefer not to take part.",
       },
     ],
     sections: [
@@ -2291,27 +2291,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Leiden?",
-        a: "No date confirmed yet. Leiden is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. There's no Leiden date, so join the waitlist and we'll email you when there is.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Leiden is comfortable in English.",
+        a: "Yes, all of it is in English. No Dutch needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Leiden applicants will be prioritized when we confirm a date.",
+        a: "Yes. The casting form is open and we keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Leiden?",
-        a: "The Netherlands' oldest university town has hosted four centuries of scholarship and zero desi singles events. The bio science park's researchers and the university's cohorts deserve a format with outcomes.",
+        q: "Is this Indian speed dating in Leiden?",
+        a: "No. It's a live show: one blind date on stage, comedians hosting and the audience voting. The mixer afterward is where researchers and students get to meet each other.",
       },
       {
         q: "Where do desi singles in Leiden actually meet?",
-        a: "The Bio Science Park's pharma labs, the university's faculties, the LUMC and canal-side terraces where everyone reads alone attractively. Scholarly city, silent scene.",
+        a: "At the Bio Science Park, in the university faculties, at the LUMC and on the terraces by the canals. It's a studious town, and a lot of people are reading alone.",
       },
       {
         q: "Leiden or the bigger Dutch cities first?",
-        a: "The Randstad's train grid makes every Dutch show a national show. Leiden's case is charm density: no venue in the Netherlands stages romance better than a canal town that invented half of Dutch history.",
+        a: "We haven't decided where in the Netherlands to go. The waitlist shows us where people want a show, so sign up if you'd like it close to home.",
       },
     ],
     sections: [
@@ -2369,27 +2369,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Aachen?",
-        a: "No date confirmed yet. Aachen is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Aachen date yet. Join the waitlist and we'll write as soon as one is booked.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Aachen is comfortable in English.",
+        a: "Yes. The whole show is in English, so no German needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Aachen applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and we'll keep it on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Aachen?",
-        a: "RWTH's Indian graduate corridor is one of Germany's largest and its social outlet is the mensa and a student bar or two. A dating show is the extracurricular the engineering faculty forgot to accredit.",
+        q: "Is this Indian speed dating in Aachen?",
+        a: "Not ours. We do a comedy dating show where two singles go on a blind date on stage and the room votes on what happens next. There's a mixer afterward.",
       },
       {
-        q: "Where do RWTH desi students actually meet?",
-        a: "The engineering buildings, Pontstrasse's student mile, research institute clusters and weekend trains to Cologne or Brussels, both under an hour. The tri-border position is wasted on study schedules.",
+        q: "Where do RWTH desi students in Aachen actually meet?",
+        a: "In the engineering buildings, along Pontstrasse, at the research institutes and on weekend trains to Cologne or Brussels.",
       },
       {
-        q: "Would Dutch and Belgian crowds attend?",
-        a: "Maastricht is thirty minutes and Liège forty five. An Aachen show is quietly a three-country event, and the tri-border desi students all have the same empty calendar.",
+        q: "Can I come from Maastricht or Liège?",
+        a: "Yes. Anyone can buy a ticket, and both cities are a short trip from Aachen.",
       },
     ],
     sections: [
@@ -2446,27 +2446,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Stuttgart?",
-        a: "No date confirmed yet. Stuttgart is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a date for Stuttgart. Get on the waitlist and you'll hear first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Stuttgart is comfortable in English.",
+        a: "Yes. It's in English, so neither German nor Swabian is required.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Stuttgart applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form now. Applications stay active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Stuttgart?",
-        a: "Stuttgart's automotive giants recruited a small city's worth of Indian engineers and Swabian social culture kept them politely at arm's length. No desi events exist between Bosch's campuses and the Kessel's wine hills.",
+        q: "Is this Indian speed dating in Stuttgart?",
+        a: "We don't do speed dating. Our show is a single first date, live on stage, hosted by comedians and judged by the audience. Then everyone gets a mixer.",
       },
       {
         q: "Where do desi singles in Stuttgart actually meet?",
-        a: "Bosch, Mercedes and Porsche's campuses, the university's engineering cohorts and colleague-only Feierabend beers. The Kessel holds thousands of desi engineers who have never been in one room.",
+        a: "At Bosch, Mercedes and Porsche, in the university's engineering departments and over after-work beers with colleagues. Work friends are easy to find here. New people are harder.",
       },
       {
         q: "Will the Swabian work ethic permit a night off?",
-        a: "Swabians respect efficiency and this format is the most efficient social technology available. One evening, measurable outcomes, no wasted motion. Approved.",
+        a: "It should. It's one evening: a 90 minute show, then a mixer that's included in the ticket.",
       },
     ],
     sections: [
@@ -2523,27 +2523,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Nuremberg?",
-        a: "No date confirmed yet. Nuremberg is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Nothing confirmed for Nuremberg yet. Join the waitlist and we'll tell you when there is.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Nuremberg is comfortable in English.",
+        a: "Yes. The show is in English from start to finish.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Nuremberg applicants will be prioritized when we confirm a date.",
+        a: "Yes. Nuremberg and Fürth singles are both welcome to apply, and we keep forms for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Nuremberg?",
-        a: "Franconia's desi engineers orbit Siemens and FAU with no social layer of their own. Munich's events are two hours away and generic. A Nuremberg show is the region's first and only.",
+        q: "Is this Indian speed dating in Nuremberg?",
+        a: "No, ours is a live comedy show. Two strangers go on a first date on stage, the audience votes and the mixer starts when the show ends.",
       },
       {
         q: "Where do desi singles in Nuremberg actually meet?",
-        a: "Siemens' Erlangen campuses, FAU's faculties and the old town's beer gardens where colleague groups stay colleague groups. The corridor between Nuremberg and Erlangen holds the whole scene.",
+        a: "Around Siemens in Erlangen, at FAU and in the old town beer gardens, usually with the same colleagues. Most of the community lives somewhere between Nuremberg and Erlangen.",
       },
       {
         q: "Nuremberg or Erlangen for the venue?",
-        a: "Nuremberg's old town has the rooms and Erlangen has half the audience, so somewhere on the S-Bahn line that respects both. Franconian pragmatism will approve.",
+        a: "We haven't chosen a venue. If you're on the waitlist, you'll get the location along with the date.",
       },
     ],
     sections: [
@@ -2600,27 +2600,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Darmstadt?",
-        a: "No date confirmed yet. Darmstadt is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Darmstadt date yet. Join the waitlist and we'll email you the moment we do.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Darmstadt is comfortable in English.",
+        a: "Yes. It's in English, so you can follow it even if your German is still at A1.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Darmstadt applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in the casting form whenever you like. It stays active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Darmstadt?",
-        a: "TU Darmstadt's Indian cohort is large, technical and mensa-bound. Frankfurt's scene is twenty minutes away and generic. A Darmstadt show serves the campus that fills half of Hesse's engineering jobs.",
+        q: "Is this Indian speed dating in Darmstadt?",
+        a: "Not from us. We run a comedy show with a live blind date in it, plus a mixer for the audience. A room full of TU students voting on a first date sounds like a good night to us.",
       },
       {
-        q: "Where do TU Darmstadt desi students actually meet?",
-        a: "The Lichtwiese and city campuses, ESA and the research institutes, the Herrngarten in summer and Frankfurt's S-Bahn for ambition. The scene is a campus and knows it.",
+        q: "Where do TU Darmstadt desi students in Darmstadt actually meet?",
+        a: "On the Lichtwiese and city campuses, at ESA and the research institutes, in the Herrngarten in summer and on the S-Bahn to Frankfurt.",
       },
       {
         q: "Why Darmstadt when Frankfurt is next door?",
-        a: "Because campus crowds deserve home fixtures, and because a room full of TU engineers reacting to live dates is comedy infrastructure Frankfurt cannot replicate. The S-Bahn runs both ways anyway.",
+        a: "Nothing is decided yet. We look at the waitlist to see where people want a show, so if you'd like one in Darmstadt, sign up.",
       },
     ],
     sections: [
@@ -2677,27 +2677,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Dresden?",
-        a: "No date confirmed yet. Dresden is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Dresden date so far. The waitlist will be the first to hear.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Dresden is comfortable in English.",
+        a: "Yes. All in English, no German needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Dresden applicants will be prioritized when we confirm a date.",
+        a: "Yes, go for it. We keep Dresden applications for 12 months and read all of them.",
       },
       {
-        q: "Is there Indian speed dating in Dresden?",
-        a: "Silicon Saxony's fabs are importing Indian chip engineers on a schedule and the city's desi social scene has not taped out. First event, growing market, obvious booking.",
+        q: "Is this Indian speed dating in Dresden?",
+        a: "We don't run speed dating. It's a 90 minute comedy show: two singles, one blind date on stage and an audience vote. Everyone can stay for the mixer.",
       },
       {
         q: "Where do desi singles in Dresden actually meet?",
-        a: "The semiconductor campuses in the north, TU Dresden's faculties and Neustadt's bar quarter where the desi crowd is present and unassembled. The fab expansion doubles the audience yearly.",
+        a: "At the chip companies in the north of the city, at TU Dresden and in the bars of the Neustadt.",
       },
       {
         q: "Is Dresden's desi scene big enough yet?",
-        a: "The chip investments say it will be, on a published timeline. Booking the first show now means owning the scene's founding memory, which is how we like to enter markets.",
+        a: "Tell us. Every waitlist signup from Dresden helps us judge whether there's a crowd for a show.",
       },
     ],
     sections: [
@@ -2754,27 +2754,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Cologne?",
-        a: "No date confirmed yet. Cologne is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. We don't have a Cologne date, so the waitlist is the best way to hear.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Cologne is comfortable in English.",
+        a: "Yes. The show is in English. No German or Kölsch dialect needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Cologne applicants will be prioritized when we confirm a date.",
+        a: "Yes. The casting form is open now and applications last 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Cologne?",
-        a: "Germany's friendliest city has a Kölsch for every stranger and no desi events for its growing community. The Rhineland's sociability plus this format is the easiest cultural fit in the country.",
+        q: "Is this Indian speed dating in Cologne?",
+        a: "No. We do a live comedy show where two singles have their first date on stage and the audience votes on a second. The mixer afterward is open to everyone in the room.",
       },
       {
         q: "Where do desi singles in Cologne actually meet?",
-        a: "The media and insurance employers, the university's cohorts, Ehrenfeld's multicultural streets and Karneval, which introduces everyone to everyone and nobody remembers. A sober-adjacent repeat is overdue.",
+        a: "At the media and insurance companies, at the university, around Ehrenfeld and during Karneval, when everyone meets everyone and nobody remembers a name.",
       },
       {
         q: "Will the show survive comparison to Karneval?",
-        a: "We are not competing with Karneval, we are its off-season methadone: costumes optional, chaos structured and the numbers you collect actually saved.",
+        a: "Nothing competes with Karneval. Ours is one evening with no costume needed, and you'll remember who you met.",
       },
     ],
     sections: [
@@ -2831,27 +2831,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Dusseldorf?",
-        a: "No date confirmed yet. Dusseldorf is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't booked Dusseldorf yet. Join the waitlist and we'll email you once we have.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Dusseldorf is comfortable in English.",
+        a: "Yes, it's all in English. No German needed, whatever your office speaks.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Dusseldorf applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now and you'll stay in the pool for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Dusseldorf?",
-        a: "Düsseldorf hosts Germany's business elite, Japan's largest European community and a growing Indian consulting and trade crowd, with events for the first two and nothing for the third. We complete the set.",
+        q: "Is this Indian speed dating in Dusseldorf?",
+        a: "Not ours. It's a live show with a blind date on stage, two comedian hosts and a mixer afterward.",
       },
       {
         q: "Where do desi singles in Düsseldorf actually meet?",
-        a: "The consulting and corporate towers, the trade fair circuit, the Kö's after-work scene and the Altstadt's longest bar in the world, where the desi crowd dissolves nightly. Presence without assembly.",
+        a: "At the consulting and corporate offices, at trade fairs, around the Kö after work and in the Altstadt.",
       },
       {
-        q: "Will the Rhine business crowd fit the format?",
-        a: "A city that negotiates for a living will treat the audience vote as a shareholder meeting with better outcomes. The Altstadt mixer handles the rest.",
+        q: "Is it a good night out with colleagues?",
+        a: "Yes. Come as a group, watch the date, argue about the vote and stay for the mixer.",
       },
     ],
     sections: [
@@ -2909,27 +2909,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Leuven?",
-        a: "No date confirmed yet. Leuven is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Leuven date yet. Join the waitlist and we'll send the details when there is one.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Leuven is comfortable in English.",
+        a: "Yes. The show is in English, so no Dutch needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Leuven applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form any time. We keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Leuven?",
-        a: "KU Leuven and imec fill Belgium's smartest square kilometre with desi researchers who have never had an event. The Oude Markt is called the longest bar in Europe and has hosted everything except this.",
+        q: "Is this Indian speed dating in Leuven?",
+        a: "We don't do speed dating. We do a comedy show where two singles go on a first date in front of a live audience, and then the audience gets its own mixer.",
       },
       {
         q: "Where do desi students in Leuven actually meet?",
-        a: "Imec's cleanrooms, KU Leuven's faculties, the Oude Markt's terraces and Brussels trains for variety. Research town, research pace, no romance protocol.",
+        a: "At imec, in the KU Leuven faculties, on the terraces of the Oude Markt and on the train to Brussels.",
       },
       {
-        q: "Will imec's schedule allow it?",
-        a: "Even tape-out schedules have Saturdays. One night off for the chip crowd, with a mixer that runs at consumer clock speeds.",
+        q: "Will it fit around lab hours?",
+        a: "We can't promise until a date is set. Join the waitlist and you'll know as soon as we do.",
       },
     ],
     sections: [
@@ -2986,27 +2986,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Ghent?",
-        a: "No date confirmed yet. Ghent is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Ghent date yet. People on the waitlist hear first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Ghent is comfortable in English.",
+        a: "Yes, the whole show is in English.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Ghent applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply whenever you're ready. Applications are kept for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Ghent?",
-        a: "Ghent's biotech and university cohorts include a growing desi crowd whose social calendar is the Overpoort and hope. Belgium's coolest city deserves its first desi night before Brussels claims it.",
+        q: "Is this Indian speed dating in Ghent?",
+        a: "No, it's a live show. One blind date on stage, comedians hosting, the crowd voting on a second date and a mixer to finish.",
       },
       {
         q: "Where do desi students in Ghent actually meet?",
-        a: "The university's biotech and engineering faculties, the VIB research institutes, the Overpoort's student strip and Graslei evenings where everyone photographs the same view alone.",
+        a: "In the university's biotech and engineering faculties, at the VIB institutes, on the Overpoort and along the Graslei in the evening.",
       },
       {
         q: "Ghent or Leuven for the Flemish show?",
-        a: "The eternal Flemish student question. Both waitlists count, the train between them is 40 minutes and the rivalry will fill whichever room books first.",
+        a: "Undecided. The two are a short train ride apart, and the waitlist will tell us which city wants it more.",
       },
     ],
     sections: [
@@ -3063,27 +3063,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Lausanne?",
-        a: "No date confirmed yet. Lausanne is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Lausanne date yet. Join the waitlist and we'll let you know.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Lausanne is comfortable in English.",
+        a: "Yes. It's in English, so French isn't required.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Lausanne applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now. Your application stays on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Lausanne?",
-        a: "EPFL's desi researchers have lake views, Nobel-adjacent labs and no events. The Léman arc's Indian scientific community deserves one evening where the hypothesis is personal.",
+        q: "Is this Indian speed dating in Lausanne?",
+        a: "Not from us. We run a live comedy show with a real blind date on stage, and everyone in the audience is invited to the mixer afterward.",
       },
       {
         q: "Where do desi singles in Lausanne actually meet?",
-        a: "EPFL and UNIL's campuses, the biotech and med-tech employers along the arc, Flon's nightlife pocket and lakefront runs where everyone wears headphones. Beautiful setting, silent scene.",
+        a: "On the EPFL and UNIL campuses, at the biotech and medtech companies, in the Flon and along the lake, usually with headphones in.",
       },
       {
-        q: "Will Geneva's crowd come along the lake?",
-        a: "Forty minutes by train with lake views the whole way. The Léman arc functions as one scene for anything worth attending, and this qualifies.",
+        q: "Can I come from Geneva?",
+        a: "Yes. Anyone can buy a ticket, and the train along the lake is a nice way to start a night out.",
       },
     ],
     sections: [
@@ -3140,27 +3140,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Basel?",
-        a: "No date confirmed yet. Basel is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Nothing booked for Basel yet. The waitlist gets the first email when there is.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Basel is comfortable in English.",
+        a: "Yes. The show is in English, so it doesn't matter whether you live on the Swiss, French or German side.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Basel applicants will be prioritized when we confirm a date.",
+        a: "Yes. The casting form is open and we hold applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Basel?",
-        a: "Novartis and Roche recruited a desi scientific community into a three-country corner with zero desi events in any of them. Basel's singles cross borders daily and meet no one in three jurisdictions.",
+        q: "Is this Indian speed dating in Basel?",
+        a: "We don't do speed dating. It's a 90 minute show where two singles have a first date on stage and the audience votes on it. A mixer follows.",
       },
       {
         q: "Where do desi singles in Basel actually meet?",
-        a: "The pharma campuses, the university's life science cohorts and Rhine swims in summer, which are refreshing and silent. The scene needs one warm room in any of its three countries.",
+        a: "At the Novartis and Roche campuses, through the university's life science departments and at the Rhine in summer. A lot of people commute across a border, which makes after-work plans harder.",
       },
       {
-        q: "Will the French and German border crowds come?",
-        a: "The tri-border desi pharma community commutes across three countries before lunch. One Basel room is automatically international, which suits both the format and the tax residency jokes.",
+        q: "Can I come if I live across the border?",
+        a: "Yes. You only need a ticket, whichever of the three countries you sleep in.",
       },
     ],
     sections: [
@@ -3217,27 +3217,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Cork?",
-        a: "No date confirmed yet. Cork is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Cork date yet. Join the waitlist and we'll email you when we book one.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Cork is comfortable in English.",
+        q: "Is the show in English or Hindi?",
+        a: "English. You won't need Hindi or any other language to follow the jokes.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Cork applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and we'll keep your application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Cork?",
-        a: "Cork's pharma corridor and UCC built a real desi community in Ireland's second city and Dublin's events are three hours away. The rebel county deserves its own night, obviously, ask anyone from Cork.",
+        q: "Is this Indian speed dating in Cork?",
+        a: "Not ours. We do a live comedy dating show, where two singles go on a blind date on stage and the audience has a say in what happens next. Then there's a mixer.",
       },
       {
         q: "Where do desi singles in Cork actually meet?",
-        a: "The pharma plants around the harbour, Apple's Hollyhill campus, UCC and MTU circles and pubs where the craic is mighty and the introductions are accidental. The pieces are all here.",
+        a: "At the pharma plants around the harbour, at Apple in Hollyhill, through UCC and MTU and down the pub.",
       },
       {
         q: "Cork or Dublin first for Ireland?",
-        a: "Dublin has the numbers and Cork has the certainty that it deserves everything first. Both are on the map, and the Cork room will be louder per capita, as Cork will happily explain.",
+        a: "We haven't decided. If you'd like it to be Cork, the waitlist is how you tell us.",
       },
     ],
     sections: [
@@ -3294,27 +3294,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Galway?",
-        a: "No date confirmed yet. Galway is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a Galway date. Get on the waitlist and you'll hear as soon as we do.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Galway is comfortable in English.",
+        q: "Is the show in English or Hindi?",
+        a: "It's in English from start to finish. No Hindi needed, and no Irish either.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Galway applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form now. It stays active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Galway?",
-        a: "Galway has festivals for everything and a medtech corridor full of desi engineers with nothing on the calendar. The arts capital's first desi night writes itself.",
+        q: "Is this Indian speed dating in Galway?",
+        a: "No. It's a comedy show with a live first date at the heart of it, and a mixer afterward where the audience can meet.",
       },
       {
         q: "Where do desi singles in Galway actually meet?",
-        a: "The medtech plants at Parkmore, University of Galway's cohorts and the Latin Quarter's trad session pubs where everyone sways together and leaves separately. Atmosphere without introductions.",
+        a: "At the medtech companies in Parkmore, at the University of Galway and in the Latin Quarter pubs, where a trad session gets everyone swaying and nobody introduced.",
       },
       {
         q: "Will the show feel like a Galway festival?",
-        a: "The city treats every event as a festival by reflex, and we will not resist. Expect the mixer to acquire a busker and possibly a parade permit.",
+        a: "It's smaller than a festival and a lot more personal. One couple, one first date and a room full of people rooting for them.",
       },
     ],
     sections: [
@@ -3372,27 +3372,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Porto?",
-        a: "No date confirmed yet. Porto is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. Porto has no date, and the waitlist is how you'll find out when it does.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Porto is comfortable in English.",
+        a: "Yes. The show is in English, no Portuguese needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Porto applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now. We keep every application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Porto?",
-        a: "Porto's tech scene and universities are building a young desi community in Lisbon's shadow. The north's first desi night means Porto stops commuting south for its social life, which suits Porto's self-image perfectly.",
+        q: "Is this Indian speed dating in Porto?",
+        a: "We don't run speed dating. We bring a live show with one blind date on stage, comedian hosts and a mixer for the audience.",
       },
       {
         q: "Where do desi singles in Porto actually meet?",
-        a: "The tech hubs and outsourcing floors, U.Porto's faculties and Ribeira evenings where the view outperforms the conversation. Small scene, strong setting, no format.",
+        a: "At the tech hubs and outsourcing offices, at U.Porto and down by the Ribeira in the evening. It's a young community and still finding its feet.",
       },
       {
         q: "Porto or Lisbon first for Portugal?",
-        a: "Lisbon has the layers, Porto has the pride. The waitlists decide the order and the loser hosts second within the season, because Portugal deserves both.",
+        a: "We haven't picked. The waitlist shows us where the demand is, so sign up if you'd like Porto to go first.",
       },
     ],
     sections: [
@@ -3449,27 +3449,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Braga?",
-        a: "No date confirmed yet. Braga is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Braga date so far. Join the waitlist and we'll write when there's news.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Braga is comfortable in English.",
+        a: "Yes. It's all in English, so no Portuguese needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Braga applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in the casting form any time and it stays on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Braga?",
-        a: "Minho's student capital has one of Portugal's youngest populations and zero desi events. Braga's compact scale means the first show reaches the whole scene in one booking.",
+        q: "Is this Indian speed dating in Braga?",
+        a: "Not from us. Our night is a comedy show, a blind date and a mixer, all on one ticket.",
       },
       {
         q: "Where do desi students in Braga actually meet?",
-        a: "University of Minho's campuses, the INL nanotech lab's international cohort and the old town's student cafes. Ancient city, young crowd, empty calendar.",
+        a: "On the University of Minho campuses, at the INL lab and in the student cafes of the old town.",
       },
       {
-        q: "Would Porto people drive up?",
-        a: "Forty minutes, and the Minho-Porto student circuit already flows both ways. Whichever northern city hosts first, the other supplies a convoy.",
+        q: "Can I come up from Porto?",
+        a: "Yes, anyone can come. It's a short drive, and you get a show and a mixer for the trip.",
       },
     ],
     sections: [
@@ -3526,27 +3526,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Valencia?",
-        a: "No date confirmed yet. Valencia is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Valencia date yet. Join the waitlist and you'll be told first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Valencia is comfortable in English.",
+        a: "Yes. It's all in English, so no Spanish or Valencian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Valencia applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply whenever you like. Applications last 12 months, which is handy if you come and go.",
       },
       {
-        q: "Is there Indian speed dating in Valencia?",
-        a: "Valencia's nomad boom brought a floating desi population that networks constantly and dates by accident. The city has events for every skill except this one, and the beach mixer potential is criminal to waste.",
+        q: "Is this Indian speed dating in Valencia?",
+        a: "No. It's a live comedy show where two singles go on a blind date on stage. The audience votes, then everyone heads to the mixer.",
       },
       {
         q: "Where do desi singles in Valencia actually meet?",
-        a: "The coworking hubs of Ruzafa, the universities, nomad meetups where everyone leaves in three months and the Turia gardens' running lanes. Sunshine, community and zero formats.",
+        a: "At the coworking spaces in Ruzafa, at the universities, at nomad meetups and on the running paths in the Turia gardens. Half the people you meet are leaving in three months.",
       },
       {
         q: "Nomads or locals, who is this for?",
-        a: "Both by design: Valencia's floating desi crowd plus the settling layer that keeps choosing to stay. The mixer's whole value is putting the two on one calendar.",
+        a: "Both. Anyone can buy a ticket, whether you've lived here for years or just arrived with a laptop.",
       },
     ],
     sections: [
@@ -3603,27 +3603,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Seville?",
-        a: "No date confirmed yet. Seville is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Seville date yet. The waitlist will hear before anyone else.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Seville is comfortable in English.",
+        a: "Yes. The show is in English, no Spanish needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Seville applicants will be prioritized when we confirm a date.",
+        a: "Yes. The casting form is open now and we keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Seville?",
-        a: "Seville socialises harder than any city in Europe and its small desi community has no lane in it. Andalusia's first desi night borrows the city's own energy and points it somewhere new.",
+        q: "Is this Indian speed dating in Seville?",
+        a: "Not ours. We do a 90 minute live show built around one first date, with the audience voting at the end and a mixer afterward.",
       },
       {
         q: "Where do desi singles in Seville actually meet?",
-        a: "The university's international cohorts, the aerospace corridor's engineers and Alameda evenings where the whole city is out and nobody is introduced. Seville's warmth needs a format, not more warmth.",
+        a: "Through the university, at the aerospace companies and around the Alameda in the evening, when the whole city seems to be out.",
       },
       {
         q: "Will the show have flamenco energy?",
-        a: "The audience votes in Seville will have palmas by the second date, this is a certainty rather than a plan. The city cannot watch anything without participating rhythmically.",
+        a: "That depends on the audience. If the room wants to clap along to the vote, the hosts won't stop you.",
       },
     ],
     sections: [
@@ -3681,27 +3681,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Bologna?",
-        a: "No date confirmed yet. Bologna is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No date for Bologna yet. Join the waitlist and we'll email you when there is.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Bologna is comfortable in English.",
+        a: "Yes. It's in English, so you don't need Italian.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Bologna applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time. We read every application and hold it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Bologna?",
-        a: "The oldest university in Europe has been introducing minds since 1088 and never introduced its desi singles. Nine centuries of academic tradition, one missing format.",
+        q: "Is this Indian speed dating in Bologna?",
+        a: "We don't do speed dating. Two singles go on a blind date on stage, comedians host and the audience votes. The mixer afterward is for everyone.",
       },
       {
         q: "Where do desi students in Bologna actually meet?",
-        a: "The university's scattered departments, the porticoes' cafe circuit, Via Zamboni's student nights and the packaging and motor valley employers that keep graduates local. Learned city, unlearned scene.",
+        a: "In their university department, in the cafes under the porticoes and on Via Zamboni at night. Graduates who stay often work in the packaging and motor industries nearby.",
       },
       {
-        q: "Will the show respect la dotta's standards?",
-        a: "Bologna is la dotta, la grassa and la rossa: learned, fat and red. The show brings wit for the first, a mixer menu for the second and enough passion for the third. Full compliance.",
+        q: "Is it a smart night out or a silly one?",
+        a: "A bit of both. The hosts are quick, the daters are real and the audience gets the final say.",
       },
     ],
     sections: [
@@ -3758,27 +3758,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Turin?",
-        a: "No date confirmed yet. Turin is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't booked Turin yet. Join the waitlist and we'll let you know when we do.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Turin is comfortable in English.",
+        a: "Yes. The whole show is in English, so no Italian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Turin applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form now and you're on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Turin?",
-        a: "Turin holds Italy's most visible Sikh community and the Politecnico's desi engineering cohort, and neither has ever had a singles event. Piedmont's first is overdue by a generation.",
+        q: "Is this Indian speed dating in Turin?",
+        a: "No. It's a live comedy show with a real blind date on stage and a mixer for the audience. Politecnico students and the Sikh community are equally welcome.",
       },
       {
         q: "Where do desi singles in Turin actually meet?",
-        a: "Politecnico's campuses, the automotive engineering employers, Porta Palazzo's market world and the gurdwaras of the agro belt. Two desi Piedmonts, city and countryside, one missing room.",
+        a: "At the Politecnico, at the car and engineering companies, around the Porta Palazzo market and through the gurdwaras outside the city.",
       },
       {
         q: "Will the Punjabi agro community and the Politecnico crowd mix?",
-        a: "They share festivals and nothing else, which is exactly the argument. One aperitivo-fuelled mixer does what a decade of parallel existence never scheduled.",
+        a: "We'd like them to. Everyone watches the same date, votes together and shares one mixer, which is a decent start.",
       },
     ],
     sections: [
@@ -3836,27 +3836,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Padua?",
-        a: "No date confirmed yet. Padua is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. There's no Padua date, so the waitlist is where to be.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Padua is comfortable in English.",
+        a: "Yes. The show is in English and you won't need Italian.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Padua applicants will be prioritized when we confirm a date.",
+        a: "Yes, students and locals alike. A Padua application stays with us for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Padua?",
-        a: "Galileo taught here and even he never solved the desi introduction problem. Padua's university cohorts and the Veneto's Sikh agricultural community both wait on the same missing format.",
+        q: "Is this Indian speed dating in Padua?",
+        a: "Not from us. We put on a live show where two singles go on a first date in front of an audience, then everyone gets together at the mixer.",
       },
       {
         q: "Where do desi singles in Padua actually meet?",
-        a: "The university's ancient courtyards, Prato della Valle's evening loops and spritz hours where the desi crowd blends into student life. Venice is 25 minutes away and irrelevant to the problem.",
+        a: "In the university courtyards, on evening walks around Prato della Valle and over a spritz.",
       },
       {
-        q: "Would Venice come over for the show?",
-        a: "Venetians will cross for anything that does not involve tourists, and a Padua desi night qualifies perfectly. The 25 minute train beats every water taxi.",
+        q: "Can I come from Venice?",
+        a: "Yes. It's a short train ride, and anyone with a ticket is welcome.",
       },
     ],
     sections: [
@@ -3913,27 +3913,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Naples?",
-        a: "No date confirmed yet. Naples is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Naples date yet. Join the waitlist and we'll send word once it's booked.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Naples is comfortable in English.",
+        a: "Yes. It's in English, no Italian or Neapolitan needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Naples applicants will be prioritized when we confirm a date.",
+        a: "Yes. Tell us about yourself now and your Naples application stays on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Naples?",
-        a: "Naples has drama, volume and a small desi community with no events. A live dating show in the most theatrical city in Europe is less an import than a repatriation.",
+        q: "Is this Indian speed dating in Naples?",
+        a: "We don't run speed dating. Ours is a comedy show with one blind date, live on stage, and a mixer afterward.",
       },
       {
         q: "Where do desi singles in Naples actually meet?",
-        a: "Federico II's campuses, the Sri Lankan community's networks, one of Italy's largest, and street life that includes everyone and introduces no one formally. The city's warmth needs a channel.",
+        a: "At the Federico II campuses, through the Sri Lankan community's networks and out on the street, where everyone talks to everyone.",
       },
       {
-        q: "Will the audience behave?",
-        a: "Absolutely not, and that is the entire appeal. Neapolitan audience participation will rewrite our crowd work standards and we accept this with gratitude.",
+        q: "Does the audience get involved?",
+        a: "Yes. You vote on whether the couple gets a second date, and the hosts love a loud room. Going on stage is always your choice.",
       },
     ],
     sections: [
@@ -3991,27 +3991,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Florence?",
-        a: "No date confirmed yet. Florence is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Florence date yet. Join the waitlist and you'll hear first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Florence is comfortable in English.",
+        a: "Yes, all in English. Your Italian can stay at ordering coffee.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Florence applicants will be prioritized when we confirm a date.",
+        a: "Yes. The casting form is open. We keep it on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Florence?",
-        a: "Florence hosts three million tourists' romances a year and none for its own desi residents. The Renaissance city's small desi scene deserves one night where the beauty serves the locals.",
+        q: "Is this Indian speed dating in Florence?",
+        a: "No. It's a live show: two singles, one blind date on stage, comedians hosting and a mixer once it's over.",
       },
       {
         q: "Where do desi singles in Florence actually meet?",
-        a: "The university and design school cohorts, the leather and fashion trade's workshops and Oltrarno evenings where the postcard crowds thin out. Small scene, magnificent setting, no format.",
+        a: "At the university and the design schools, in the leather and fashion workshops and in the Oltrarno in the evening, once the tourists thin out.",
       },
       {
-        q: "Will the show compete with the Uffizi?",
-        a: "The Uffizi closes at seven and does not run a mixer. We schedule accordingly and consider the David an opening act.",
+        q: "Is it worth it when Florence already has so much to see?",
+        a: "The Uffizi has better paintings. We have a live first date and a mixer, which you won't find in a museum.",
       },
     ],
     sections: [
@@ -4068,27 +4068,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Gothenburg?",
-        a: "No date confirmed yet. Gothenburg is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Nothing confirmed for Gothenburg yet. Join the waitlist to hear the date first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Gothenburg is comfortable in English.",
+        a: "Yes. It's in English, no Swedish needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Gothenburg applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now and you'll stay on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Gothenburg?",
-        a: "Sweden's second city recruited desi engineers for Volvo and the west coast tech scene and offered them fika with colleagues as the entire social programme. No desi events exist west of Stockholm.",
+        q: "Is this Indian speed dating in Gothenburg?",
+        a: "Not ours. We do a comedy dating show where two strangers go on a first date on stage and the audience votes. A mixer follows for everyone.",
       },
       {
         q: "Where do desi singles in Gothenburg actually meet?",
-        a: "Volvo and Ericsson's campuses, Chalmers' engineering cohorts and Avenyn weekends where Swedish social circles stay factory-sealed. The scene needs one night with the seal broken.",
+        a: "At Volvo and Ericsson, at Chalmers and on Avenyn at the weekend. Fika with colleagues covers most of the rest.",
       },
       {
         q: "Gothenburg or Stockholm first for Sweden?",
-        a: "Stockholm has the volume, Gothenburg has the warmth, by Swedish standards a landslide. The waitlists decide and the X2000 train carries the loser's crowd either way.",
+        a: "We don't know yet. The waitlist tells us where people want a show, so a signup counts as a vote for Gothenburg.",
       },
     ],
     sections: [
@@ -4145,27 +4145,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Uppsala?",
-        a: "No date confirmed yet. Uppsala is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Uppsala date so far. The waitlist gets the email first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Uppsala is comfortable in English.",
+        a: "Yes. The show is in English, so no Swedish needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Uppsala applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply whenever you like and we'll keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Uppsala?",
-        a: "Scandinavia's oldest university has nations for every social need except this one. Uppsala's desi researchers and masters students get gasques and no introductions. We supply the missing nation.",
+        q: "Is this Indian speed dating in Uppsala?",
+        a: "We don't do speed dating. It's a 90 minute comedy show with a live blind date, then a mixer where the audience can meet.",
       },
       {
         q: "Where do desi students in Uppsala actually meet?",
-        a: "The biomedical centre's labs, the nations' events where internationals spectate, and Stockholm trains for anything with stakes. Forty minutes each way is a tax on every attempt.",
+        a: "In the labs at the Biomedical Centre, at nation events and on the train to Stockholm when they want something bigger.",
       },
       {
-        q: "Will the nations system tolerate a competitor?",
-        a: "We are not competing, we are completing: one night the nations never programmed, open to all thirteen memberships simultaneously. Uppsala's first pan-nation desi event.",
+        q: "Do I need to be in a student nation to come?",
+        a: "No. You just need a ticket. It doesn't matter which nation you belong to, or whether you belong to one at all.",
       },
     ],
     sections: [
@@ -4228,27 +4228,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Lund?",
-        a: "No date confirmed yet. Lund is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a Lund date. Join the waitlist and we'll email you when we do.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Lund is comfortable in English.",
+        a: "Yes, it's all in English.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Lund applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in the casting form now. It stays active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Lund?",
-        a: "Lund's desi masters cohort is one of Scandinavia's largest and its social life is nation queues and lab groups. The first desi night in Skåne serves Lund, Malmö and the Copenhagen bridge crowd at once.",
+        q: "Is this Indian speed dating in Lund?",
+        a: "No, ours is a live show. One first date on stage, an audience that votes and a mixer afterward.",
       },
       {
         q: "Where do desi students in Lund actually meet?",
-        a: "The engineering faculty's corridors, Ideon's research park, nation events with Swedish-speed inclusion and Malmö trains for variety. Density without formats, the Nordic standard.",
+        a: "In the engineering faculty, at the Ideon science park, at nation events and on the train to Malmö.",
       },
       {
         q: "Lund or Copenhagen for the Öresund show?",
-        a: "The bridge makes them one market. Whichever side books first, the other commutes 40 minutes, and the Öresund desi scene finally acts like the single region it geographically is.",
+        a: "Not decided. The two are a short trip apart over the bridge, and the waitlist will show us which side wants it more.",
       },
     ],
     sections: [
@@ -4305,27 +4305,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Tampere?",
-        a: "No date confirmed yet. Tampere is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. Tampere has no date, and the waitlist will know first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Tampere is comfortable in English.",
+        a: "Yes. The show is in English. No Finnish needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Tampere applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time. We keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Tampere?",
-        a: "Finland's second city has the Nokia legacy's desi engineers, two universities and a sauna per capita record, with zero desi events. Helsinki is two hours away, which in Finnish terms is another country.",
+        q: "Is this Indian speed dating in Tampere?",
+        a: "Not from us. We run a live comedy show with a blind date on stage and a mixer after it.",
       },
       {
         q: "Where do desi singles in Tampere actually meet?",
-        a: "The tech employers' campuses, Tampere University's cohorts and Pyynikki's ridge trails, silently. The industrial city's desi crowd needs one loud room.",
+        a: "At the tech companies, at Tampere University and on the trails around Pyynikki, quietly.",
       },
       {
         q: "Sauna before or after the mixer?",
-        a: "After, optional and legendary. Tampere's public saunas are the city's real social network and the mixer's unofficial second venue. We plan for it.",
+        a: "That one's up to you. The mixer happens right after the show in the same venue, so the sauna will have to wait until later.",
       },
     ],
     sections: [
@@ -4382,27 +4382,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Oulu?",
-        a: "No date confirmed yet. Oulu is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have an Oulu date yet. Join the waitlist and we'll tell you the day one is booked.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Oulu is comfortable in English.",
+        a: "Yes. It's in English from start to finish.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Oulu applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form now and it's good for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Oulu?",
-        a: "Oulu would be the northernmost desi dating show on the planet, a record we intend to hold permanently. The 5G research crowd deserves a night that no other tour will ever offer them.",
+        q: "Is this Indian speed dating in Oulu?",
+        a: "We don't run speed dating. We do a live show where two singles go on a first date on stage, the crowd votes and everyone stays for the mixer.",
       },
       {
         q: "Where do desi singles in Oulu actually meet?",
-        a: "The university's wireless research labs, the tech employers' campuses and nowhere else, in the most literal sense on our entire map. Polar isolation, total addressable audience.",
+        a: "In the university's wireless research labs and at the tech companies. There aren't many other places, which is why a night out together appeals.",
       },
       {
         q: "Will anyone really come in winter?",
-        a: "A warm room with 200 people during an Oulu January is not an event, it is a humanitarian intervention. Attendance will be absolute.",
+        a: "We hope so. A warm room, a comedy show and a mixer sounds pretty good on a dark Oulu evening.",
       },
     ],
     sections: [
@@ -4460,27 +4460,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Trondheim?",
-        a: "No date confirmed yet. Trondheim is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Trondheim date yet. Join the waitlist and we'll let you know when one is set.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Trondheim is comfortable in English.",
+        a: "Yes. The show is in English, so no Norwegian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Trondheim applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now. Applications stay on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Trondheim?",
-        a: "NTNU's desi engineers have cabin trips they are politely included in and no events of their own. Mid-Norway's first desi night beats a hytte weekend for outcomes, guaranteed.",
+        q: "Is this Indian speed dating in Trondheim?",
+        a: "No. It's a comedy show with a real first date on stage and a mixer afterward for the whole audience.",
       },
       {
         q: "Where do desi students in Trondheim actually meet?",
-        a: "NTNU's Gløshaugen campus, SINTEF's research floors and Bakklandet's cafes where Norwegian friend groups arrive pre-formed. The desi cohort orbits and waits.",
+        a: "On the Gløshaugen campus at NTNU, at SINTEF and in the cafes of Bakklandet. Norwegian friend groups tend to arrive already formed.",
       },
       {
-        q: "Will the show work above the polar circle of shyness?",
-        a: "Norwegian reserve dissolves completely at organised events, as any russ season proves. Give Trondheim a format and the room will out-participate Oslo.",
+        q: "Is it okay if I'm shy?",
+        a: "Yes. Most people just watch from their seat, and nobody goes on stage unless they put their hand up.",
       },
     ],
     sections: [
@@ -4537,27 +4537,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Krakow?",
-        a: "No date confirmed yet. Krakow is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't booked Krakow yet. The waitlist will get the news first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Krakow is comfortable in English.",
+        a: "Yes. All in English, no Polish needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Krakow applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and you'll be in the pool for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Krakow?",
-        a: "Krakow's IT and shared-services boom built Poland's second desi tech community in its most beautiful city, and the social calendar never followed. Kazimierz has a bar for everything except this.",
+        q: "Is this Indian speed dating in Krakow?",
+        a: "Not ours. We do a live comedy dating show: a blind date on stage, an audience vote and a mixer to end the night.",
       },
       {
         q: "Where do desi singles in Krakow actually meet?",
-        a: "The business services campuses, AGH and Jagiellonian's cohorts and Kazimierz's bar cellars where the desi crowd sits in adjacent booths indefinitely. Poland's prettiest adjacency problem.",
+        a: "At the business services offices, at AGH and the Jagiellonian and in the cellar bars of Kazimierz.",
       },
       {
         q: "Krakow or Warsaw first for Poland?",
-        a: "Warsaw has the growth curve, Krakow has the setting and the student mass. The waitlists race and the intercity train guarantees both crowds attend whichever wins.",
+        a: "We haven't chosen. Signing up to the Krakow waitlist is the best way to make the case.",
       },
     ],
     sections: [
@@ -4615,27 +4615,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Wroclaw?",
-        a: "No date confirmed yet. Wroclaw is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No date for Wroclaw yet. Join the waitlist and we'll write when there is one.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Wroclaw is comfortable in English.",
+        a: "Yes. Hosts and daters speak English, so your Wrocław friends will follow along fine.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Wroclaw applicants will be prioritized when we confirm a date.",
+        a: "Yes. The casting form is open, and we keep every application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Wroclaw?",
-        a: "Wroclaw's IT growth built a desi engineering pocket in Poland's most cheerful city and gave it nothing to attend. The dwarf statues have a better social calendar than the desi crowd.",
+        q: "Is this Indian speed dating in Wroclaw?",
+        a: "We don't do speed dating. Two singles have a first date on stage, comedians host and the audience decides if they get a second. Then comes the mixer.",
       },
       {
         q: "Where do desi singles in Wroclaw actually meet?",
-        a: "The IT campuses, Wroclaw Tech's cohorts and the Rynek's terraces where the scene is visible and unconnected. One room fixes the whole city's map.",
+        a: "At the IT companies, at Wroclaw Tech and on the terraces around the Rynek.",
       },
       {
         q: "Is Wroclaw big enough versus Krakow and Warsaw?",
-        a: "Poland's desi tech triangle is three cities and three waitlists. Wroclaw's pitch is intimacy: the scene fits one venue, which means the first show achieves total coverage.",
+        a: "It could be. The waitlist tells us where people want a show, so the size of the city matters less than how many of you sign up.",
       },
     ],
     sections: [
@@ -4692,27 +4692,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Brno?",
-        a: "No date confirmed yet. Brno is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Nothing booked in Brno yet. Join the waitlist and we'll email you when that changes.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Brno is comfortable in English.",
+        a: "Yes. It's in English, no Czech needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Brno applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now. Your application lasts 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Brno?",
-        a: "Brno's universities and tech hubs host South Moravia's small desi cohort with zero events. The Czech Republic's student capital has a night for everything else already.",
+        q: "Is this Indian speed dating in Brno?",
+        a: "No, it's a live show. Two singles who've never met go on a date on stage, and the audience gets a mixer afterward.",
       },
       {
         q: "Where do desi students in Brno actually meet?",
-        a: "Masaryk and VUT's faculties, the tech employers' floors and the bar streets around Jakubské náměstí where students self-sort by language. The desi crowd needs one deliberate room.",
+        a: "In the faculties at Masaryk and VUT, at the tech companies and in the bars around Jakubské náměstí.",
       },
       {
         q: "Brno or Prague for the Czech show?",
-        a: "Prague has the professionals, Brno has the student mass and cheaper venues. The two-and-a-half-hour train means whichever books first gets both crowds.",
+        a: "Undecided. We'll look at both waitlists, and the train between the two cities makes either one doable.",
       },
     ],
     sections: [
@@ -4769,27 +4769,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Budapest?",
-        a: "No date confirmed yet. Budapest is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Budapest date yet. Join the waitlist and we'll send you the details first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Budapest is comfortable in English.",
+        a: "Yes. The whole show is in English. No Hungarian needed, which is lucky.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Budapest applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time, even mid-semester. We keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Budapest?",
-        a: "Budapest's desi med students and BME engineers have ruin bars, thermal baths and no events of their own. A ruin bar dating show is the most obviously correct venue-format pairing on the Europe leg.",
+        q: "Is this Indian speed dating in Budapest?",
+        a: "Not from us. It's a comedy show with one live blind date on stage, and a mixer after it for everyone who came.",
       },
       {
         q: "Where do desi students in Budapest actually meet?",
-        a: "Semmelweis' anatomy halls, BME's engineering floors, the 8th and 9th district flatshares and Szimpla's courtyard on weekends. Hungary's desi scene is students all the way down and completely unassembled.",
+        a: "At Semmelweis and BME, in shared flats in the 8th and 9th districts and in the ruin bars at the weekend. Most of the community is students.",
       },
       {
         q: "Will the show actually be in a ruin bar?",
-        a: "The ambition is public: a live dating show in a Kazimierz-grade ruin courtyard with fairy lights doing the production design. Budapest venues were built for exactly this chaos.",
+        a: "We haven't chosen a venue yet. Join the waitlist and you'll hear where it is as soon as we know.",
       },
     ],
     sections: [
@@ -4847,27 +4847,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Bucharest?",
-        a: "No date confirmed yet. Bucharest is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Bucharest date so far. Join the waitlist and we'll email you when one is booked.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Bucharest is comfortable in English.",
+        a: "Yes. It's in English, no Romanian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Bucharest applicants will be prioritized when we confirm a date.",
+        a: "Yes. Bucharest singles can fill in the casting form today and it lasts 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Bucharest?",
-        a: "Romania's IT boom and medical universities are building a desi community with no calendar. Bucharest's old town has nightlife for a city three times its size and zero desi lanes in it.",
+        q: "Is this Indian speed dating in Bucharest?",
+        a: "We don't run speed dating. We run a live show where two singles go on a blind date on stage and the audience votes on a second date. A mixer follows.",
       },
       {
         q: "Where do desi singles in Bucharest actually meet?",
-        a: "The IT delivery centres, Carol Davila's medical cohorts and Lipscani weekends where the desi crowd disperses into the general roar. Growing scene, no gathering point.",
+        a: "At the IT companies, at Carol Davila medical university and in Lipscani at the weekend.",
       },
       {
         q: "Is Bucharest's desi scene established enough?",
-        a: "It is at the founding stage, which is our favourite entry point: the first event defines the scene and the growth curve fills every subsequent room.",
+        a: "We think there's a crowd, and the waitlist will tell us for sure. The more people sign up from Bucharest, the easier that decision gets.",
       },
     ],
     sections: [
@@ -4924,27 +4924,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Cluj-Napoca?",
-        a: "No date confirmed yet. Cluj-Napoca is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. Cluj-Napoca doesn't have a date, so join the waitlist to hear when it does.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Cluj-Napoca is comfortable in English.",
+        a: "Yes. The show is in English, so no Romanian or Hungarian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Cluj-Napoca applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now and we'll hold your application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Cluj?",
-        a: "Transylvania's tech capital has festivals that draw all of Europe and a desi engineering pocket with nothing local. Cluj knows how to stage events better than cities five times its size.",
+        q: "Is this Indian speed dating in Cluj?",
+        a: "Not ours. It's a 90 minute live comedy show with a blind date in the middle and a mixer at the end.",
       },
       {
         q: "Where do desi singles in Cluj actually meet?",
-        a: "The IT hubs, UBB and UMF's cohorts and the old town's terraces between festivals. The city's event literacy is elite and the desi crowd has never been on the bill.",
+        a: "At the IT companies, at UBB and UMF and on the old town terraces.",
       },
       {
         q: "Cluj or Bucharest for Romania?",
-        a: "Bucharest has the volume, Cluj has the festival machine and the student mass. Both waitlists count and the winning city hosts a room trained by Untold to react properly.",
+        a: "No decision yet. The waitlist is how we see where people want us, so sign up if your answer is Cluj.",
       },
     ],
     sections: [
@@ -5007,27 +5007,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Sofia?",
-        a: "No date confirmed yet. Sofia is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a Sofia date. Join the waitlist and you'll be the first to know.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Sofia is comfortable in English.",
+        a: "Yes. It's all in English, no Bulgarian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Sofia applicants will be prioritized when we confirm a date.",
+        a: "Yes, the form is open to Sofia singles and we hold on to it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Sofia?",
-        a: "Sofia's Medical University cohorts and IT arrivals form Bulgaria's whole desi scene, and it has never once gathered. One Vitosha-adjacent room achieves national coverage.",
+        q: "Is this Indian speed dating in Sofia?",
+        a: "No. We do a live show with one first date on stage, two comedian hosts and a mixer for the audience.",
       },
       {
         q: "Where do desi students in Sofia actually meet?",
-        a: "The Medical University's halls, the IT employers' offices and Vitosha Boulevard's cafe strip with the mountain watching. Small scene, complete anonymity within it.",
+        a: "At the Medical University, at the IT companies and in the cafes along Vitosha Boulevard.",
       },
       {
         q: "Is Bulgaria's desi scene big enough?",
-        a: "Small markets are total-coverage markets: the entire community attends the only event, and the medical cohorts alone fill the room. First and only beats big and crowded.",
+        a: "We don't know yet, and that's what the waitlist is for. If enough people in Sofia sign up, we have our answer.",
       },
     ],
     sections: [
@@ -5084,27 +5084,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Vilnius?",
-        a: "No date confirmed yet. Vilnius is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Vilnius date yet. Join the waitlist and we'll email you as soon as there is.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Vilnius is comfortable in English.",
+        a: "Yes. The show is in English, so no Lithuanian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Vilnius applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in the casting form now. We keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Vilnius?",
-        a: "Vilnius' fintech licensing boom built a small desi professional pocket in a baroque old town with no desi anything. The Baltic circuit's second stop after Tallinn, and the rivalry is accepted.",
+        q: "Is this Indian speed dating in Vilnius?",
+        a: "We don't do speed dating. It's a comedy show built around one blind date on stage, with a mixer afterward.",
       },
       {
         q: "Where do desi singles in Vilnius actually meet?",
-        a: "The fintech offices, Vilnius University's courtyards and Užupis' cafe republic, where the desi crowd is small enough to name and has never been introduced.",
+        a: "At the fintech offices, at Vilnius University and in the cafes of Užupis. It's a small community where people still haven't all met.",
       },
       {
         q: "Vilnius or Tallinn for the Baltic show?",
-        a: "The Baltic desi scenes are small, sharp and mutually reachable. Both cities are on the map, the waitlists sort the order and the loser's crowd rides the bus with grievances and enthusiasm.",
+        a: "We haven't picked a Baltic city. A signup on the Vilnius waitlist is a vote for Vilnius.",
       },
     ],
     sections: [
@@ -5161,27 +5161,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Riga?",
-        a: "No date confirmed yet. Riga is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Riga date yet. The waitlist will hear first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Riga is comfortable in English.",
+        a: "Yes. The hosting and the date both happen in English.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Riga applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply whenever you have a break from studying. Applications stay active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Riga?",
-        a: "RSU's Indian medical cohort is Latvia's entire desi scene and its social life is the anatomy lab. The Baltic's middle stop deserves its own night between Tallinn and Vilnius.",
+        q: "Is this Indian speed dating in Riga?",
+        a: "Not from us. We run a live show where two singles go on a first date on stage and the audience votes. Everyone gets a mixer afterward.",
       },
       {
         q: "Where do desi students in Riga actually meet?",
-        a: "RSU's lecture halls, the old town's tourist gauntlet and Miera iela's cafe strip. Six-year medical degrees, zero organised social outlets.",
+        a: "In lecture halls at RSU, in the old town and in the cafes on Miera iela. Medical degrees are long and don't leave much time to meet people.",
       },
       {
         q: "Will it just be medical students?",
-        a: "Mostly, and that is a feature: a room full of future doctors voting on bedside manner is the most qualified audience the format will ever have.",
+        a: "No, anyone can buy a ticket. If the room does end up full of future doctors, the hosts will have plenty to work with.",
       },
     ],
     sections: [
@@ -5238,27 +5238,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Ljubljana?",
-        a: "No date confirmed yet. Ljubljana is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Ljubljana date yet. Join the waitlist and we'll let you know when we do.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Ljubljana is comfortable in English.",
+        a: "Yes. The show is in English, no Slovenian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Ljubljana applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now. It stays on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Ljubljana?",
-        a: "Slovenia's capital is small, green and completely without desi events. The university's internationals and the pharma corridor's researchers fit in one riverside room, which is the whole plan.",
+        q: "Is this Indian speed dating in Ljubljana?",
+        a: "No. It's a live comedy show where two singles have their first date on stage, with a mixer for the audience afterward.",
       },
       {
         q: "Where do desi singles in Ljubljana actually meet?",
-        a: "The university's faculties, the pharma employers up the road and the riverside cafes where the whole city promenades nightly. Tiny scene, total walkability, no format.",
+        a: "At the university, at the pharma companies and in the cafes along the river, where most of the city ends up in the evening.",
       },
       {
-        q: "Would Zagreb or Trieste crowds come?",
-        a: "Both are under two hours and neither has anything comparable. A Ljubljana show is quietly a three-country Alpine-Adriatic event with dragon bridges included.",
+        q: "Can I come from Zagreb or Trieste?",
+        a: "Yes. Anyone with a ticket is welcome, wherever you're travelling from.",
       },
     ],
     sections: [
@@ -5315,27 +5315,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Zagreb?",
-        a: "No date confirmed yet. Zagreb is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Zagreb date so far. Join the waitlist and we'll write when one is confirmed.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Zagreb is comfortable in English.",
+        a: "Yes. All in English, no Croatian needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Zagreb applicants will be prioritized when we confirm a date.",
+        a: "Yes. Zagreb singles can apply whenever they like and we keep the form for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Zagreb?",
-        a: "Zagreb's café culture is a national sport and its small desi community sits in it unintroduced. Croatia's first desi night converts špica people-watching into actual meetings.",
+        q: "Is this Indian speed dating in Zagreb?",
+        a: "We don't run speed dating. Our show is one blind date on stage, hosted by comedians and voted on by the audience. A mixer follows.",
       },
       {
         q: "Where do desi singles in Zagreb actually meet?",
-        a: "The university's faculties, the IT employers and Tkalčićeva's café mile where the Saturday špica ritual displays everyone and connects no one. The format is the missing verb.",
+        a: "At the university, at the IT companies and over coffee on Tkalčićeva, where Saturday people-watching is a ritual.",
       },
       {
-        q: "Would the coast crowd come inland?",
-        a: "For the country's only desi event, Split's seasonal workers and Rijeka's students will make the trip. Croatian distances bend for good events, especially off tourist season.",
+        q: "Can I come up from the coast?",
+        a: "Yes. If you can get to Zagreb, you can get a ticket, and the mixer is included.",
       },
     ],
     sections: [
@@ -5392,27 +5392,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Athens?",
-        a: "No date confirmed yet. Athens is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. There's no Athens date, so join the waitlist and we'll tell you when there is.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Athens is comfortable in English.",
+        a: "Yes. The show is in English, no Greek needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Athens applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply from anywhere in Athens or Piraeus and we'll keep your form for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Athens?",
-        a: "Athens' South Asian community is bigger and older than visitors assume, and its singles have never had an event. The city that invented theatre deserves the format's Greek premiere.",
+        q: "Is this Indian speed dating in Athens?",
+        a: "Not ours. We do a live comedy show where two singles go on a blind date on stage, the audience votes and the night ends with a mixer.",
       },
       {
         q: "Where do desi singles in Athens actually meet?",
-        a: "The community networks around Omonia and Kypseli, the university cohorts and Exarchia's late cafes. Established community, new professional layer, no shared calendar.",
+        a: "Through community networks around Omonia and Kypseli, at the universities and in the late cafes of Exarchia.",
       },
       {
-        q: "Will the show suit Greek hours?",
-        a: "Doors at Greek dinner time, mixer until the bouzoukia open, which is to say indefinitely. We schedule to the local clock and the local clock is generous.",
+        q: "What time will the show start?",
+        a: "We don't know yet, because there's no date. Join the waitlist and you'll get the timing with everything else.",
       },
     ],
     sections: [
@@ -5469,27 +5469,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Thessaloniki?",
-        a: "No date confirmed yet. Thessaloniki is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't booked Thessaloniki yet. The waitlist gets the email first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Thessaloniki is comfortable in English.",
+        a: "Yes. It's in English, so you won't need Greek.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Thessaloniki applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill in the casting form now. It's good for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Thessaloniki?",
-        a: "Greece's student capital has Aristotle University's cohorts, a waterfront built for evening walks and no desi events. The northern premiere follows the Athens one by popular demand, or precedes it by waitlist coup.",
+        q: "Is this Indian speed dating in Thessaloniki?",
+        a: "No, we do a live show. Two singles meet for the first time on stage, the audience votes on a second date and everyone is invited to the mixer.",
       },
       {
         q: "Where do desi students in Thessaloniki actually meet?",
-        a: "Aristotle University's sprawling campus, Valaoritou's bar streets and the waterfront promenade at sunset. Student city rhythms, no desi lane.",
+        a: "On the Aristotle University campus, in the bars around Valaoritou and on the waterfront at sunset.",
       },
       {
         q: "Athens or Thessaloniki first for Greece?",
-        a: "Athens has the community depth, Thessaloniki has the student mass and the better waterfront mixer, a claim the north makes loudly. Waitlists decide, both happen.",
+        a: "We haven't decided. The waitlist shows us where people want a show, so sign up if you're on team Thessaloniki.",
       },
     ],
     sections: [
@@ -5546,27 +5546,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Nicosia?",
-        a: "No date confirmed yet. Nicosia is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "No Nicosia date yet. Join the waitlist and we'll email you when one is set.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Nicosia is comfortable in English.",
+        a: "Yes. The whole show is in English.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Nicosia applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now, and it stays active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Nicosia?",
-        a: "Cyprus' universities recruited a large desi student cohort into Europe's last divided capital and gave it kebab runs as the social ceiling. The island's first desi night starts in the capital.",
+        q: "Is this Indian speed dating in Nicosia?",
+        a: "We don't do speed dating. We do a comedy show with a real first date on stage, and a mixer after it.",
       },
       {
         q: "Where do desi students in Nicosia actually meet?",
-        a: "The university campuses, the old town's cafe pockets inside the walls and each other's shared flats. The cohort is large, young and completely unprogrammed.",
+        a: "On campus, in the cafes inside the old town walls and in each other's shared flats.",
       },
       {
         q: "Nicosia or Limassol for the Cyprus show?",
-        a: "Nicosia has the students, Limassol has the professionals and the sea. Both are on the island map and the highway between them is 45 minutes of waitlist rivalry.",
+        a: "Not decided yet. Both cities have a waitlist, and whichever fills up faster makes the stronger case.",
       },
     ],
     sections: [
@@ -5624,27 +5624,27 @@ export const europeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Limassol?",
-        a: "No date confirmed yet. Limassol is on our Europe expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Limassol date yet. Join the waitlist to hear first.",
       },
       {
         q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which works because the South Asian professional and student community in Limassol is comfortable in English.",
+        a: "Yes. It's in English, no Greek needed.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Limassol applicants will be prioritized when we confirm a date.",
+        a: "Yes. Limassol applications are welcome now and stay active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Limassol?",
-        a: "Limassol's fintech and shipping boom brought desi professionals to a beach city with expat events for every passport except theirs. The seafront mixer potential alone justified the routing.",
+        q: "Is this Indian speed dating in Limassol?",
+        a: "Not from us. It's a 90 minute live comedy show with a blind date on stage and a mixer for the audience.",
       },
       {
         q: "Where do desi singles in Limassol actually meet?",
-        a: "The fintech and forex offices, the shipping firms, the marina's evening circuit and beach volleyball with colleagues. Sunny prosperity, social sparseness.",
+        a: "At the fintech and forex offices, at the shipping firms, around the marina in the evening and at beach volleyball with colleagues.",
       },
       {
         q: "Will the mixer be on the beach?",
-        a: "In Limassol, refusing a seafront mixer would be professional negligence. The Mediterranean closes the show and we thank it in the credits.",
+        a: "We haven't picked a venue. The mixer happens in the same place as the show, so join the waitlist and you'll find out where that is.",
       },
     ],
     sections: [

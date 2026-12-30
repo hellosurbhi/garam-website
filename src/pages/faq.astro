@@ -4,7 +4,7 @@ import { buildBreadcrumbJsonLd } from "@/utils/breadcrumbs";
 
 const FAQ_TITLE = "FAQ: Desi Dating Show NYC";
 const FAQ_DESC =
-  "Everything you need to know about Garam Masala Dating \u2014 tickets, how the show works, who can apply, what to expect, and how to get on stage.";
+  "Everything you need to know about Garam Masala Dating: tickets, how the show works, who can apply, what to expect and how to get on stage.";
 
 function stripHtml(str: string): string {
   return str.replace(/<[^>]*>/g, "");
@@ -13,55 +13,55 @@ function stripHtml(str: string): string {
 const FAQS = [
   {
     q: "What is Garam Masala Dating?",
-    a: "Garam Masala Dating is America's #1 live desi comedy dating show and singles mixer, based in NYC. Every week, real singles go on blind dates on stage in front of a 250-person audience. It\u2019s part comedy show, part actual matchmaking, and it\u2019s more fun than any app you\u2019ve ever been on.",
+    a: "Garam Masala Dating is America's #1 live desi comedy dating show, based in NYC. Real singles go on blind dates on stage in front of a 250-person audience, and there\u2019s a singles mixer too. It\u2019s a comedy show with real matchmaking, and it beats another night on the apps.",
   },
   {
     q: "Do I have to be South Asian to come?",
-    a: "No. The show is open to everyone. Our audience and contestants are a mix of South Asian, desi diaspora, and anyone who loves a good night out. If you like comedy, dating culture, and meeting new people, you\u2019ll fit right in.",
+    a: "No. Everyone is welcome. The audience and contestants are a mix of South Asians, the wider desi diaspora and people who just like a good night out.",
   },
   {
     q: "How do I get tickets?",
-    a: 'Tickets are available on Eventbrite. Search \u2018Garam Masala Dating\u2019 or visit <a href="/tickets">garammasaladating.com/tickets</a>. General admission includes entry to the show and the singles mixer before and after.',
+    a: 'Pick a show on our <a href="/tickets">tickets page</a> and buy from the link there. General admission covers the show and the singles mixer before and after.',
   },
   {
     q: "How do I apply to be a contestant?",
-    a: 'Fill out the <a href="/apply">application on our website</a>. We cast contestants based on personality, chemistry potential, and your answers \u2014 not looks. Being genuinely funny, honest, or a little chaotic helps.',
+    a: 'Fill out the <a href="/apply">application</a>. We cast on personality, chemistry potential and your answers, not looks. It helps to be funny, honest or a little chaotic.',
   },
   {
     q: "What actually happens at the show?",
-    a: "Contestants are introduced to the audience, then paired for a live blind date on stage. The hosts ask questions, the audience reacts, and the dates decide how it ends. After the show, everyone mixes at the venue. It\u2019s a real night out, not a cringe exercise.",
+    a: "Contestants are introduced to the audience, then paired up for a live blind date on stage. The hosts ask questions, the audience reacts and the daters decide how it ends. Afterward everyone mingles at the venue.",
   },
   {
     q: "Is it scripted or staged?",
-    a: "Nothing is scripted. The dates are real, the reactions are real, and the awkwardness is definitely real. We only coach contestants on timing and mic basics.",
+    a: "No. The dates are real, the reactions are real and so is the awkwardness. The only coaching contestants get is on timing and how to hold a mic.",
   },
   {
     q: "What should I wear?",
-    a: "Dress like you\u2019re going on a real date. Bold colors, fun fits, something you feel good in. This is not a night for business casual.",
+    a: "Dress like you\u2019re going on a real date: bold colors, a fun outfit, something you feel good in. Leave the business casual at home.",
   },
   {
     q: "Can I come solo?",
-    a: "Yes \u2014 most people do. The mixer format means you\u2019ll meet people before the show even starts.",
+    a: "Yes, most people do. There\u2019s a mixer before the show, so you\u2019ll have met people by the time it starts.",
   },
   {
     q: "How often does the show run?",
-    a: 'City Winery NYC in Manhattan is home to Garam Masala Dating. Visit <a href="/tickets">garammasaladating.com</a> for upcoming dates.',
+    a: 'Our home is City Winery NYC in Manhattan, where we play most often. Upcoming dates are on the <a href="/tickets">tickets page</a>.',
   },
   {
     q: "Is Garam Masala Dating like Indian Matchmaking?",
-    a: "Garam Masala Dating is a live comedy show, not a TV production. Unlike Indian Matchmaking, it happens in real time in front of a live audience of 250 people in NYC. There are no producers, no editing, and no second takes \u2014 just two real singles on a real date on stage.",
+    a: "Not really. Indian Matchmaking is a TV show, and this is a live comedy show in front of 250 people in NYC. There are no producers, no editing and no second takes, just two real singles on a real date on stage.",
   },
   {
     q: "What cities is Garam Masala Dating in?",
-    a: 'Garam Masala Dating is currently at City Winery NYC in Manhattan and has toured to Jersey City. We are expanding to Los Angeles, San Francisco, and San Diego. Check the <a href="/cities">full cities list</a> to find shows near you or join a waitlist for your city.',
+    a: 'New York is home, at City Winery NYC in Manhattan. We also tour, and the <a href="/cities">cities list</a> shows where we\u2019re headed and lets you join the waitlist for your city.',
   },
   {
     q: "Is Garam Masala Dating free?",
-    a: 'No. Tickets are purchased on Eventbrite. Prices vary by show \u2014 check <a href="/tickets">garammasaladating.com</a> for current pricing and upcoming dates.',
+    a: 'No, it\u2019s a ticketed show. Prices vary by show, and the <a href="/tickets">tickets page</a> has current prices and dates.',
   },
   {
-    q: "I want to collaborate, sponsor, or book the show for a private event. Who do I contact?",
-    a: 'Email <a href="mailto:press@garammasaladating.com">press@garammasaladating.com</a>. We do private events, brand partnerships, and media features.',
+    q: "Who do I contact about sponsoring, collaborating or booking a private show?",
+    a: 'Email <a href="mailto:press@garammasaladating.com">press@garammasaladating.com</a>. We do private events, brand partnerships and media features.',
   },
 ];
 
@@ -120,14 +120,12 @@ const speakableJsonLd = JSON.stringify({
 
       <!-- FAQ items -->
       <div class="faq-list">
-        {
-          FAQS.map((item) => (
-            <div class="faq-item">
-              <h2 class="faq-question">{item.q}</h2>
-              <p class="faq-answer-text" set:html={item.a} />
-            </div>
-          ))
-        }
+        {FAQS.map((item) => (
+          <div class="faq-item">
+            <h2 class="faq-question">{item.q}</h2>
+            <p class="faq-answer-text" set:html={item.a} />
+          </div>
+        ))}
       </div>
 
       <!-- Footer -->

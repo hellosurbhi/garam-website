@@ -1,4 +1,5 @@
 ---
+import { youtubeThumbnail } from "@/data/socials";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HomeNav from "@/components/home/HomeNav.astro";
 import HomeHero from "@/components/home/HomeHero.astro";
@@ -18,12 +19,12 @@ import { PAGES } from "@/data/copy";
 import { buildOrganizationJsonLd } from "@/utils/organizationSchema";
 import { YOUTUBE_VIDEO_ID, VIDEO_METADATA } from "@/lib/constants";
 import { events, allEvents } from "@/data/events";
-import { getListedShows, getPurchasableUpcoming } from "@/utils/eventFilters";
+import { getUpcomingDated, getPurchasableUpcoming } from "@/utils/eventFilters";
 import { buildEventSchemas } from "@/utils/eventSchema";
 
 const now = new Date();
 // WHY: same rule as tickets.astro, every dated show is listed regardless of link.
-const upcomingEvents = getListedShows(allEvents, now);
+const upcomingEvents = getUpcomingDated(allEvents, now);
 const firstTicketUrl = "/tickets";
 const heroEvents = getPurchasableUpcoming(events, now).slice(0, 5);
 
@@ -47,7 +48,7 @@ const videoJsonLd = JSON.stringify({
   "@type": "VideoObject",
   name: VIDEO_METADATA.title,
   description: VIDEO_METADATA.description,
-  thumbnailUrl: `https://i.ytimg.com/vi/${YOUTUBE_VIDEO_ID}/maxresdefault.jpg`,
+  thumbnailUrl: youtubeThumbnail(YOUTUBE_VIDEO_ID, "maxresdefault"),
   contentUrl: `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`,
   embedUrl: `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}`,
   uploadDate: VIDEO_METADATA.uploadDate,
@@ -612,6 +613,10 @@ const speakableJsonLd = JSON.stringify({
     font-weight: 700;
     color: var(--charcoal);
     margin-bottom: 8px;
+    /* WHY both sides: the close button sits over the right one, and matching
+       the left keeps the heading centred. */
+    padding-inline: 40px;
+    text-wrap: balance;
   }
   .popup-subtitle {
     font-size: 15px;

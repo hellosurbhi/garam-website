@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { allEvents, type EventEntry } from "../data/events";
-import { buildEventRedirects, isEventRedirectUrl } from "./eventRedirects";
+import {
+  buildEndedShowRedirects,
+  buildEventRedirects,
+  isEventRedirectUrl,
+} from "./eventRedirects";
 
 const show: EventEntry = {
   city: "Philadelphia",
@@ -113,5 +117,33 @@ describe("sitemap alias exclusion", () => {
     expect(
       isEventRedirectUrl(`https://garammasaladating.com${path}`, redirects),
     ).toBe(false);
+  });
+});
+
+describe("ended shows", () => {
+  const ended = { ...show, isoDate: "2020-01-01", slug: "philadelphia-old" };
+  const city = new Set(["philadelphia"]);
+
+  it("sends a past or canceled show to its city, or tickets without one", () => {
+    const canceled = {
+      ...show,
+      isoDate: "2999-01-01",
+      status: "canceled" as const,
+    };
+    expect(buildEndedShowRedirects([ended], city)).toEqual({
+      "/events/philadelphia-old": {
+        destination: "/cities/philadelphia",
+        status: 307,
+      },
+    });
+    expect(buildEndedShowRedirects([canceled], new Set())).toEqual({
+      [`/events/${canceled.slug}`]: { destination: "/tickets", status: 307 },
+    });
+  });
+
+  it("leaves a show that can still happen on its own page", () => {
+    expect(
+      buildEndedShowRedirects([{ ...show, isoDate: "2999-01-01" }], city),
+    ).toEqual({});
   });
 });

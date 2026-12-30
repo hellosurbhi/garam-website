@@ -37,14 +37,19 @@ describe("buildEventSchemas", () => {
     expect(buildEventSchemas([hidden])).toHaveLength(0);
   });
 
-  it("returns an empty array when url is empty", () => {
-    const noUrl: EventEntry = { ...VALID_EVENT, url: "" };
-    expect(buildEventSchemas([noUrl])).toHaveLength(0);
-  });
+  it.each(["", "#"])(
+    "lists a booked show without an offer or price when url is '%s'",
+    (url) => {
+      const noLink: EventEntry = { ...VALID_EVENT, url, price: undefined };
+      const [schema] = buildEventSchemas([noLink]).map((x) => JSON.parse(x));
+      expect(schema.startDate).toContain("2026-07-26");
+      expect(schema).not.toHaveProperty("offers");
+    },
+  );
 
-  it("returns an empty array when url is '#'", () => {
-    const hashUrl: EventEntry = { ...VALID_EVENT, url: "#" };
-    expect(buildEventSchemas([hashUrl])).toHaveLength(0);
+  it("adds the offer back once a ticket link exists", () => {
+    const [schema] = buildEventSchemas([VALID_EVENT]).map((x) => JSON.parse(x));
+    expect(schema.offers.price).toBe("25");
   });
 
   it("returns an empty array when venue is missing", () => {
@@ -148,7 +153,7 @@ describe("buildEventSchemas", () => {
       VALID_EVENT,
       { ...VALID_EVENT, isoDate: undefined },
       { ...VALID_EVENT, hidden: true },
-      { ...VALID_EVENT, url: "" },
+      { ...VALID_EVENT, venue: undefined },
     ];
     expect(buildEventSchemas(events)).toHaveLength(1);
   });

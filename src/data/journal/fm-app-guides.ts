@@ -79,7 +79,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "When Hinge is the wrong tool" },
       {
         type: "p",
-        text: "If you want families involved from the start, a matrimony site will match that goal better. Our comparison of <a href='/journal/bharatmatrimony-vs-shaadi-vs-jeevansathi'>BharatMatrimony, Shaadi.com and Jeevansathi</a> is the place to start. If you have tried the app for a while and feel worn down, the case in <a href='/journal/why-hinge-doesnt-work-for-indians'>why Hinge does not work for many Indians</a> may sound familiar. I would give it a few honest weeks with a clear profile before deciding either way.",
+        text: "If you want families involved from the start, a matrimony site will match that goal better. Our comparison of <a href='/journal/bharatmatrimony-vs-shaadi-vs-jeevansathi'>BharatMatrimony, Shaadi.com and Jeevansathi</a> is the place to start. If you have tried the app for a while and feel worn down, the case in <a href='/journal/why-hinge-doesnt-work-for-indians'>why Hinge does not work for many Indians</a> may sound familiar. To weigh it against other apps, read our ranking of the <a href='/journal/best-dating-apps-in-india'>best dating apps in India</a>. I would give it a few honest weeks with a clear profile before deciding either way.",
       },
       {
         type: "p",

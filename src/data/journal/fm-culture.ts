@@ -58,7 +58,7 @@ export const fmCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In cities, dating apps and matrimony platforms sit side by side, and people often use both for different purposes. College, coaching classes and the workplace are also common places to meet, though workplaces carry their own risks. Apps offer privacy that family introductions cannot, but they also bring fake profiles and money requests. Never send money to someone you have not met, and if you suspect fraud, stop replying. In India, if money has gone, call 1930 at once and file a complaint at cybercrime.gov.in. If someone has only tried, you can report their number or profile through Report Suspect on the same site. Our guide to <a href='/journal/indian-dating-app-scams'>dating and matrimony scams</a> goes deeper.",
+        text: "In cities, dating apps and matrimony platforms sit side by side, and people often use both for different purposes. Our guide to the <a href='/journal/best-dating-apps-in-india'>best dating apps in India</a> compares six of the apps. College, coaching classes and the workplace are also common places to meet, though workplaces carry their own risks. Apps offer privacy that family introductions cannot, but they also bring fake profiles and money requests. Never send money to someone you have not met, and if you suspect fraud, stop replying. In India, if money has gone, call 1930 at once and file a complaint at cybercrime.gov.in. If someone has only tried, you can report their number or profile through Report Suspect on the same site. Our guide to <a href='/journal/indian-dating-app-scams'>dating and matrimony scams</a> goes deeper.",
       },
       {
         type: "h2",

@@ -18,11 +18,13 @@ export const SITE = {
   ogImageAlt: "Garam Masala Dating: America's #1 live desi comedy dating show",
 } as const;
 
+export const COUPLES_MATCHED = "40+";
+
 export const STATS = [
   { num: "40+", label: "Shows" },
   { num: "2K+", label: "Audience" },
   { num: "100%", label: "One Night Stand Rate" },
-  { num: "13", label: "Couples Matched" },
+  { num: COUPLES_MATCHED, label: "Couples Matched" },
   { num: "10M+", label: "Views" },
 ] as const;
 
@@ -76,7 +78,7 @@ export const HOME_FAQS: FaqItem[] = [
     q: "Do I have to be South Asian to come?",
     short:
       "No. Everyone is welcome. The show has a desi flavor, but you don\u2019t need to be desi to laugh at a first date, and we\u2019ve matched people of every background.",
-    long: "A lot of our crowd comes from New York\u2019s South Asian diaspora, and about 40% of the audience at every show isn\u2019t desi at all. Our daters have come from India, Pakistan, Sri Lanka, Bangladesh, the US, the UK and beyond.",
+    long: "A lot of our crowd comes from New York\u2019s South Asian diaspora, and about 30% of the audience at every show isn\u2019t desi at all. Our daters have come from India, Pakistan, Sri Lanka, Bangladesh, the US, the UK and beyond.",
   },
   {
     q: "Do I have to participate if I buy a ticket?",
@@ -95,7 +97,7 @@ export const MARQUEE_ITEMS = [
   "America's #1 Live Desi Comedy Dating Show",
   "40+ Sold-Out Shows",
   "10M+ Views on Social",
-  "13 Couples Matched",
+  `${COUPLES_MATCHED} Couples Matched`,
   "250-Person Live Audience",
   "Free Singles Mixer After Every Show",
 ];

@@ -422,7 +422,7 @@ export const internationalOtherCities: Record<string, CityData> = {
       },
       {
         q: "Is this speed dating in Lautoka?",
-        a: "Not from us. We bring a live show where a real blind date happens on stage and the whole room stays for a mixer after. Lautoka doesn't have a date yet, so join the waitlist if you'd like it to be.",
+        a: "Not from us. We bring a live show where a real blind date happens on stage and the whole room stays for a mixer after. Lautoka doesn't have a date yet, so join the waitlist if you'd like a show in Lautoka.",
       },
       {
         q: "Where do Indo-Fijian singles in Lautoka meet?",

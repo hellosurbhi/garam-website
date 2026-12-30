@@ -27,7 +27,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "What is the difference between UpDating and Garam Masala Dating?",
-        a: "Both put real singles on stage in front of an audience. UpDating has daters wear blindfolds so the first impression is personality only. Garam Masala Dating runs an unblindfolded first date with comedian hosts, audience voting and a singles mixer after every show, with a desi flavor and a crowd that is roughly 40% non South Asian. UpDating is a great night of voyeuristic fun. Garam Masala is built so the audience gets to date too.",
+        a: "Both put real singles on stage in front of an audience. UpDating has daters wear blindfolds so the first impression is personality only. Garam Masala Dating runs an unblindfolded first date with comedian hosts, audience voting and a singles mixer after every show, with a desi flavor and a crowd that is roughly 30% non South Asian. UpDating is a great night of voyeuristic fun. Garam Masala is built so the audience gets to date too.",
       },
       {
         q: "How much do live dating show tickets cost in NYC?",
@@ -78,7 +78,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The show has a South Asian heart. The jokes, the aunty references and the arranged marriage material all come from desi dating culture. The audience does not need to. Roughly 40% of any given crowd is non desi, and the mixer after the show is the most efficient way to meet actual singles in New York that I know of. We have matched 13 couples and counting. If your goal is to leave with a number and a story, this is the show built for that.",
+        text: "The show has a South Asian heart. The jokes, the aunty references and the arranged marriage material all come from desi dating culture. The audience does not need to. Roughly 30% of any given crowd is non desi, and the mixer after the show is the most efficient way to meet actual singles in New York that I know of. We have matched 13 couples and counting. If your goal is to leave with a number and a story, this is the show built for that.",
       },
       {
         type: "h2",
@@ -911,7 +911,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "Is a desi dating show only for South Asian people?",
-        a: "No. Desi dating shows have a South Asian cultural flavor but are open to everyone. At Garam Masala Dating roughly 40% of the audience is non-desi. Love and comedy are universal, and the show welcomes anyone who wants a great night out.",
+        a: "No. Desi dating shows have a South Asian cultural flavor but are open to everyone. At Garam Masala Dating roughly 30% of the audience is non-desi. Love and comedy are universal, and the show welcomes anyone who wants a great night out.",
       },
       {
         q: "How is a desi dating show different from Indian Matchmaking?",

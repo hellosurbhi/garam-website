@@ -5,7 +5,7 @@
 - Each city page has one signup box, the video, the article and about half as many links.
 - No button or link scrolls the reader somewhere else on the page.
 - A show with a date and no ticket link shows its time and venue in the box.
-- The email button stays off for an address with no ending, and the box names several dates when more than one show is on sale.
+- The email button stays off for an address with no ending, and the box asks about "these dates" when more than one show is on sale.
 
 - Every city still gets three links from other city pages.
 - Signup buttons stay off until the email or number is valid.

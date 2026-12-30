@@ -8,7 +8,7 @@ export const appAlternativesPosts: JournalPost[] = [
     metaDescription:
       "Tired of dating apps and endless swiping? Here\u2019s why more desi singles are ditching Hinge and Dil Mil for IRL events, and what to do instead.",
     datePublished: "2026-04-17",
-    dateModified: "2026-07-01",
+    dateModified: "2026-07-08",
     author: "Surbhi",
     excerpt:
       "Dating app fatigue is real, and South Asian singles are feeling it harder than most. Here\u2019s why the swipe-and-hope model was never built for us, and what\u2019s actually working.",
@@ -117,7 +117,7 @@ export const appAlternativesPosts: JournalPost[] = [
     metaDescription:
       "Dil Mil not delivering? The best Dil Mil alternatives for South Asian singles in 2026, ranked by real results, plus the IRL option no app can touch.",
     datePublished: "2026-04-18",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Dil Mil is the best-known South Asian dating app, but it\u2019s not the only option, and for a lot of people it\u2019s not even the best one. Here\u2019s what else is out there.",
@@ -158,7 +158,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you\u2019re Muslim, Muzz is worth serious consideration. It has 15 million users globally and is genuinely built for Muslim dating with features like chaperon mode and halal-oriented matching. The South Asian Muslim population on Muzz is significant. The app has grown fast and the user quality is generally high because people join with real intent.",
+        text: "If you\u2019re Muslim, Muzz is worth serious consideration. It is genuinely built for Muslim dating with features like chaperon mode and halal-oriented matching. The South Asian Muslim population on Muzz is significant. The app has grown fast and the user quality is generally high because people join with real intent.",
       },
       {
         type: "h3",
@@ -505,7 +505,7 @@ export const appAlternativesPosts: JournalPost[] = [
     metaDescription:
       "I ranked all 7 Indian dating apps by what actually gets desis real dates in 2026: Dil Mil, Hinge, Aisle, Muzz, Salams, Ishq and Yuzu. One clear winner.",
     datePublished: "2026-04-21",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "I\u2019ve run the #1 live South Asian dating show for four years and talked to hundreds of contestants about what\u2019s working. Here\u2019s the honest ranking of Indian dating apps in 2026.",
@@ -554,7 +554,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Muslim South Asians, Muzz is in a category of its own. 15 million users globally, real features for halal dating, and a community that understands the specific constraints and expectations of Muslim dating. The chaperon mode is genuinely thoughtful. If you\u2019re Muslim and South Asian, Muzz should be your primary app before everything else.",
+        text: "For Muslim South Asians, Muzz is in a category of its own. It has real features for halal dating and a community that understands the specific constraints and expectations of Muslim dating. The chaperon mode is genuinely thoughtful. If you\u2019re Muslim and South Asian, Muzz should be your primary app before everything else.",
       },
       {
         type: "h2",
@@ -604,7 +604,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "Which Indian dating app has the most users?",
-        a: "Shaadi.com has over 35 million registered users globally but functions more like a matrimonial platform than a dating app. Among true dating apps, Dil Mil has approximately 1 million users in the diaspora. Muzz has 15 million users globally for Muslim singles.",
+        a: "Shaadi.com has over 35 million registered users globally but functions more like a matrimonial platform than a dating app. Among true dating apps, Dil Mil has approximately 1 million users in the diaspora. Muzz is built specifically for Muslim singles.",
       },
       {
         q: "What happened to Mirchi dating app?",
@@ -661,14 +661,14 @@ export const appAlternativesPosts: JournalPost[] = [
     metaDescription:
       "Looking for a Muzz alternative for South Asian Muslim singles? Here are the best options in 2026, from Salams to IRL community events that actually work.",
     datePublished: "2026-04-22",
-    dateModified: "2026-05-07",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Muzz is the biggest Muslim dating app in the world, but it\u2019s not the right fit for everyone. Here\u2019s what South Asian Muslim singles are using instead, and why IRL is making a comeback.",
     body: [
       {
         type: "p",
-        text: "Muzz is impressive on paper. 15 million users globally, a genuine commitment to halal dating, real features that account for Muslim values around courtship. It\u2019s the biggest Muslim dating app in the world by a significant margin. And yet I talk to Muslim South Asian singles regularly who have tried Muzz and are still looking. Here\u2019s what\u2019s going on and what the alternatives actually look like.",
+        text: "Muzz is impressive on paper. It has a genuine commitment to halal dating, real features that account for Muslim values around courtship. It\u2019s the biggest Muslim dating app in the world by a significant margin. And yet I talk to Muslim South Asian singles regularly who have tried Muzz and are still looking. Here\u2019s what\u2019s going on and what the alternatives actually look like.",
       },
       {
         type: "h2",
@@ -753,8 +753,8 @@ export const appAlternativesPosts: JournalPost[] = [
         a: "Yes, Muzz is designed specifically for Muslim singles. It has features like chaperon mode that are oriented toward halal dating norms. Non-Muslim South Asian singles should look at Dil Mil, Hinge, or Aisle instead.",
       },
       {
-        q: "How many users does Muzz have?",
-        a: "Muzz has approximately 15 million users globally, making it the largest Muslim dating app in the world. The South Asian user base is significant but the app serves Muslim communities globally, so cultural specificity within South Asian culture requires filtering.",
+        q: "Is Muzz a large app?",
+        a: "Yes. Muzz describes itself as the largest Muslim dating app in the world. The South Asian user base is significant but the app serves Muslim communities globally, so cultural specificity within South Asian culture requires filtering.",
       },
       {
         q: "Is there a South Asian Muslim dating app?",
@@ -773,7 +773,7 @@ export const appAlternativesPosts: JournalPost[] = [
     metaDescription:
       "Dating apps for brown people: what\u2019s worth your time in 2026? Honest breakdown of every major app and why IRL events are winning back South Asian singles.",
     datePublished: "2026-04-23",
-    dateModified: "2026-05-09",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Brown people on dating apps deal with problems the apps weren\u2019t designed to solve. Here\u2019s an honest guide to what actually works in 2026, from someone who has watched this play out live.",
@@ -828,7 +828,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you\u2019re Muslim, Muzz is your starting point. 15 million users, actual halal features, real intent. Salams is the alternative with more volume but a steep gender imbalance. I covered the Muzz landscape in depth in <a href='/journal/muzz-alternative-south-asian-love'>my piece on Muzz alternatives</a>: use both and supplement with IRL community events.",
+        text: "If you\u2019re Muslim, Muzz is your starting point. It has actual halal features and real intent. Salams is the alternative with more volume but a steep gender imbalance. I covered the Muzz landscape in depth in <a href='/journal/muzz-alternative-south-asian-love'>my piece on Muzz alternatives</a>: use both and supplement with IRL community events.",
       },
       {
         type: "h2",
@@ -1031,7 +1031,7 @@ export const appAlternativesPosts: JournalPost[] = [
     metaDescription:
       "The best South Asian dating apps for Canada in 2026: Dil Mil, Hinge, Muzz, Shaadi and the IRL scene in the GTA and Vancouver. Which actually works here.",
     datePublished: "2026-07-06",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Canada has one of the densest South Asian populations outside South Asia, so you'd expect the apps to work here. Density is not the same as a dating scene, and Canadian desis know the difference.",
@@ -1087,7 +1087,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Muslim South Asians in Canada, Muzz is the primary app before anything else. Fifteen million users globally, real halal dating features and a community that understands the specific expectations. The Canadian pools in the GTA and Vancouver are strong.",
+        text: "For Muslim South Asians in Canada, Muzz is the primary app before anything else. A large global user base, real halal dating features and a community that understands the specific expectations. The Canadian pools in the GTA and Vancouver are strong.",
       },
       {
         type: "h2",

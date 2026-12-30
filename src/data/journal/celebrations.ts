@@ -22,7 +22,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Milestone birthdays, 30s, 40s and 50s, deserve better than a prix fixe menu and a table full of friends who have already exhausted their \"remember when\" stories. The question is what better actually looks like when you're an adult and most novelty experiences feel like glorified team building.",
+        text: 'Milestone birthdays, 30s, 40s and 50s, deserve better than a prix fixe menu and a table full of friends who have already exhausted their "remember when" stories. The question is what better actually looks like when you\'re an adult and most novelty experiences feel like glorified team building.',
       },
       {
         type: "h2",
@@ -42,7 +42,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Axe throwing is the most popular \"but we did something\" birthday activity of the past five years. It is fine. You throw axes, take pictures and have the same conversation you would have had at dinner. Bar crawl: same problem but louder and more expensive. Escape rooms are genuinely fun but max out at eight people and require someone to book multiple rooms for a real-sized birthday crew.",
+        text: 'Axe throwing is the most popular "but we did something" birthday activity of the past five years. It is fine. You throw axes, take pictures and have the same conversation you would have had at dinner. Bar crawl: same problem but louder and more expensive. Escape rooms are genuinely fun but max out at eight people and require someone to book multiple rooms for a real-sized birthday crew.',
       },
       {
         type: "p",
@@ -94,7 +94,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is also the reason people say yes when the birthday person asks them to be a contestant. The ask is \"come on stage in front of our friend group for 20 minutes\" not \"let me put you on the internet.\" That distinction makes all the difference. Your single friends will actually do this. And they will thank the birthday person afterward.",
+        text: 'This is also the reason people say yes when the birthday person asks them to be a contestant. The ask is "come on stage in front of our friend group for 20 minutes" not "let me put you on the internet." That distinction makes all the difference. Your single friends will actually do this. And they will thank the birthday person afterward.',
       },
       {
         type: "h2",
@@ -240,7 +240,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The most delightful part of the format for a birthday: the birthday person gets to choose who goes on stage. This means they spend the weeks before the party thinking about which single cousin has been complaining about apps, which single friend would be perfect with which other single friend and who in the family has been \"available\" for suspiciously long. They walk into their own birthday party with a plan. That is an entirely new birthday experience.",
+        text: 'The most delightful part of the format for a birthday: the birthday person gets to choose who goes on stage. This means they spend the weeks before the party thinking about which single cousin has been complaining about apps, which single friend would be perfect with which other single friend and who in the family has been "available" for suspiciously long. They walk into their own birthday party with a plan. That is an entirely new birthday experience.',
       },
       {
         type: "p",
@@ -531,7 +531,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "And if the date goes well? If the two people on stage actually seem to like each other? The retiree goes into the post-retirement chapter of their life as the person who made that happen. That is a story that gets told at every family gathering for years. \"Nanu set them up at his retirement party.\" That is a legacy that outlasts the party by decades.",
+        text: 'And if the date goes well? If the two people on stage actually seem to like each other? The retiree goes into the post-retirement chapter of their life as the person who made that happen. That is a story that gets told at every family gathering for years. "Nanu set them up at his retirement party." That is a legacy that outlasts the party by decades.',
       },
       {
         type: "h2",
@@ -1004,7 +1004,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The couple who books a live dating show at their reception is the couple whose guests talk about the wedding for years. Not just \"it was beautiful\" but \"do you remember when they put those two people on stage and then the whiteboard reveal happened?\" That is what a reception entertainment investment should buy. <a href='/journal/sangeet-entertainment-ideas'>See how the same format works for sangeet entertainment at your pre-wedding events.</a>",
+        text: 'The couple who books a live dating show at their reception is the couple whose guests talk about the wedding for years. Not just "it was beautiful" but "do you remember when they put those two people on stage and then the whiteboard reveal happened?" That is what a reception entertainment investment should buy. <a href=\'/journal/sangeet-entertainment-ideas\'>See how the same format works for sangeet entertainment at your pre-wedding events.</a>',
       },
       {
         type: "h2",
@@ -1154,7 +1154,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is the guarantee that makes contestants willing to say yes when the couple asks them. The ask becomes \"come on stage at our reception for 20 minutes\" not \"let me put you on the internet forever.\" That distinction is what makes the show possible. And when the contestants relax into it, the show becomes something genuinely great.",
+        text: 'This is the guarantee that makes contestants willing to say yes when the couple asks them. The ask becomes "come on stage at our reception for 20 minutes" not "let me put you on the internet forever." That distinction is what makes the show possible. And when the contestants relax into it, the show becomes something genuinely great.',
       },
       {
         type: "h2",

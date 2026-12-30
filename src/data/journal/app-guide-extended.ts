@@ -8,7 +8,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "South Asian singles are blending into the Hinge background with generic prompts. Here’s how to actually stand out with profile tips built for desi daters.",
     datePublished: "2026-11-17",
-    dateModified: "2027-02-17",
+    dateModified: "2026-11-17",
     author: "Surbhi",
     excerpt:
       "Your profile says you “love to travel” and “are close with your family.” So does everyone else on the app. Here’s how to actually stand out.",
@@ -164,7 +164,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "The complete Dil Mil guide for 2026. How the app works, whether premium is worth it and how to use it alongside Hinge for the best results as a desi single.",
     datePublished: "2026-11-23",
-    dateModified: "2027-02-23",
+    dateModified: "2026-11-23",
     author: "Surbhi",
     excerpt:
       "Dil Mil is the biggest app specifically for South Asian singles. Here’s the honest, complete picture: what works, what doesn’t and how to use it well.",
@@ -320,14 +320,14 @@ export const appGuideExtendedPosts: JournalPost[] = [
       "Bumble vs. Hinge for Desi Singles: Which One Actually Works Better?",
     seoTitle: "Bumble vs Hinge for South Asian Singles: The Verdict",
     metaDescription:
-      "Bumble or Hinge? For South Asian singles the experience on each is genuinely different. Here’s the honest comparison of pool size, match quality and which app to prioritize.",
+      "Bumble or Hinge for South Asian singles? Either person can now message first on Bumble. How it compares with Hinge prompts, pool and paid features.",
     datePublished: "2026-11-29",
-    dateModified: "2027-02-28",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "Both apps have millions of users. One makes women message first. One shows you prompts. For desi singles, the experience on each is genuinely different.",
+      "Both apps have millions of users. One lets either match send an opener. One builds the conversation around prompts. For desi singles, the experience on each is different.",
     keyTakeaway:
-      "For South Asian singles, Hinge generally outperforms Bumble for serious relationship intent because prompts allow more cultural personality to show through. Bumble is better for higher-volume matching in dense cities. Use Hinge as your primary and Bumble as secondary.",
+      "For South Asian singles, Hinge generally outperforms Bumble for serious relationship intent because conversations start from a specific prompt or photo, which lets more cultural personality show. Bumble is better for higher-volume matching in dense cities. Use Hinge as your primary and Bumble as secondary.",
     body: [
       {
         type: "p",
@@ -339,11 +339,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble is a swipe app where women have to send the first message after a match. Men cannot message until the woman initiates. On same-gender matches, either person can go first. The idea was to reduce the unsolicited opener problem. Hinge is a prompt-based app where you Like or comment on specific elements of someone’s profile: a photo, an answer to a prompt, a voice note. The conversation starts around something specific rather than out of thin air.",
+        text: "Bumble is a swipe app where either person in a match can send the first message, a change announced in August 2026 that ended the women message first rule. The other person has 72 hours to reply and the chat opens when they do. Hinge is a prompt based app where you Like or comment on specific elements of someone’s profile: a photo, an answer to a prompt, a voice note. The conversation starts around something specific rather than out of thin air.",
       },
       {
         type: "p",
-        text: "That structural difference matters a lot for how desi singles experience each app. Hinge prompts give you a hook. Bumble gives you a blank text box and a 24-hour clock.",
+        text: "That structural difference matters a lot for how desi singles experience each app. Hinge puts the hook in front of you. Bumble has prompts too, but an opener often has to find its own hook, and the reply window is 72 hours.",
       },
       {
         type: "h2",
@@ -367,15 +367,15 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "The women-message-first dynamic in desi dating culture",
+        text: "Who messages first in desi dating",
       },
       {
         type: "p",
-        text: "Bumble’s women-message-first rule has mixed results in desi dating specifically. On one hand, it removes a dynamic where men can send volume messages without investment. On the other hand, a lot of South Asian women find the rule uncomfortable, not because they can’t initiate but because the artificial pressure of the 24-hour window creates anxiety that the app was supposed to reduce.",
+        text: "Since either person can open, nobody has to wait to be written to. That helps women who disliked starting every chat and asks more of men who were used to waiting. In desi dating, where people can be unsure who is meant to make the first move, the honest answer on Bumble is now whoever has something to say.",
       },
       {
         type: "p",
-        text: "I’ve heard from dozens of contestants who match on Bumble and then let the 24 hours expire because they can’t figure out what to say to a complete stranger with no prompt to respond to. Hinge gives you a reason to start the conversation. Bumble hands you a blank page.",
+        text: "A longer window does not write the message for you. Pick one detail from their profile and ask about it. Hinge makes that easier because you reply to a specific prompt or photo from the start.",
       },
       {
         type: "h2",
@@ -383,11 +383,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is the real reason Hinge outperforms Bumble for South Asian singles who want something serious. A well-written Hinge prompt can communicate cultural context, family values, humor and intent all in one sentence. “The one thing my family will never agree on” is a Hinge prompt that a desi single can answer in a way that immediately signals their whole world. You cannot do that in a Bumble bio.",
+        text: "This is the real reason Hinge outperforms Bumble for South Asian singles who want something serious. A well-written Hinge prompt can communicate cultural context, family values, humor and intent all in one sentence. “The one thing my family will never agree on” is a Hinge prompt that a desi single can answer in a way that immediately signals their whole world. Bumble has prompts as well, though Hinge puts them at the center of the profile.",
       },
       {
         type: "p",
-        text: "Bumble gives you a bio field and six photos. The bio skews short because nobody reads long bios on swipe apps. You get maybe three sentences to make an impression before someone swipes. Hinge’s conversation-starting format means the profile has more texture and conversations start with more specificity.",
+        text: "Bumble gives you photos, a bio and profile prompts, and you can send a note about a photo or prompt. Fill the prompts in, because a bare bio says little before someone swipes. Hinge’s conversation-starting format means the profile has more texture and conversations start with more specificity.",
       },
       {
         type: "h2",
@@ -395,7 +395,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble tends to attract people who want agency and a modern dating dynamic. The women-message-first rule self-selects for women who are comfortable being direct, which is a positive. But Bumble also has a reputation, fairly or not, for more casual intent than Hinge. In desi dating specifically where intent is a frequent topic of conversation, that reputation matters.",
+        text: "Bumble tends to attract people who want agency and a modern dating dynamic. Either match can make the first move, which suits people who like being direct. But Bumble also has a reputation, fairly or not, for more casual intent than Hinge. In desi dating specifically where intent is a frequent topic of conversation, that reputation matters.",
       },
       {
         type: "p",
@@ -407,11 +407,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge’s paid tier gives you a Rose to send to one standout match per week, Standout suggestions and the ability to see who Liked you before you Like them back. The Rose is genuinely useful because it signals strong interest above the normal Like. For South Asian singles who are selective, one intentional Rose per week is a better investment than unlimited Likes to people you’re lukewarm about.",
+        text: "Every Hinge member gets one free Rose a week, and extra Roses cost money. Paid subscriptions add things such as unlimited likes, seeing all your incoming likes at once and extra filters. The Rose is useful because it signals stronger interest than a normal Like, and you do not need to pay to send your weekly one.",
       },
       {
         type: "p",
-        text: "Bumble’s paid features include a SuperSwipe and the ability to extend the 24-hour messaging window. The SuperSwipe is less powerful than Hinge’s Rose in my experience. The extension feature is useful if you keep letting the clock expire, but solving that problem at the profile and first-message level is more sustainable than paying to buy more time.",
+        text: "Bumble’s paid features include SuperSwipes and advanced filters. Fix your profile and your first message before you pay for anything.",
       },
       {
         type: "h2",
@@ -419,7 +419,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The dual-app strategy that works: Hinge as your primary where you invest real time in prompts and photos. Bumble as a secondary where you swipe a few times a week and message matches the same day you make them. Don’t maintain both apps at full intensity. That’s a part-time job and the mental overhead will make you worse at both.",
+        text: "The dual-app strategy that works: Hinge as your primary where you invest real time in prompts and photos. Bumble as a secondary where you swipe a few times a week and send or answer openers while the match is fresh. Don’t maintain both apps at full intensity. That’s a part-time job and the mental overhead will make you worse at both.",
       },
       {
         type: "p",
@@ -429,11 +429,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is Bumble or Hinge better for South Asian singles?",
-        a: "Hinge generally outperforms Bumble for South Asian singles looking for serious relationships. The prompt format lets cultural personality come through in ways a standard bio can’t. Bumble has a larger raw user base but more noise and the women-message-first rule can create friction in desi dating contexts.",
+        a: "Hinge generally outperforms Bumble for South Asian singles looking for serious relationships. The prompt format lets cultural personality come through more than a short bio can. Bumble has a larger raw user base but more noise. Either person can now send the first message there.",
       },
       {
-        q: "Why do South Asian women find Bumble harder to use?",
-        a: "The 24-hour window to message after a match creates pressure that often results in the match expiring rather than initiating a conversation. Hinge gives both people a specific prompt or photo to respond to, which makes starting a conversation much easier. The blank-page dynamic on Bumble is harder for everyone but especially pronounced in desi dating.",
+        q: "Do women still have to message first on Bumble?",
+        a: "No. Since August 2026 either person in a match can send the first message. The other person has 72 hours to reply, and the chat opens when they do.",
       },
       {
         q: "Which cities have the best Hinge pool for South Asian singles?",
@@ -441,7 +441,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "Should I pay for Hinge or Bumble as a South Asian single?",
-        a: "In dense markets, Hinge’s Rose feature is worth paying for: one intentional strong-interest signal per week is more effective than unlimited generic Likes. Bumble’s paid features are less impactful. If you’re going to pay for one, pay for Hinge in a city with a strong South Asian pool.",
+        a: "Start free. Every Hinge member gets one free Rose a week, so there is no need to pay for that. Pay only when you can name the limit that is stopping you, on the app where your best conversations happen.",
       },
     ],
     relatedSlugs: [
@@ -458,7 +458,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Your first photo is doing more work than any bio you write. Here’s what actually works for South Asian singles on dating apps and what to stop doing immediately.",
     datePublished: "2026-12-05",
-    dateModified: "2027-03-05",
+    dateModified: "2026-12-05",
     author: "Surbhi",
     excerpt:
       "Your first photo is doing more work than any bio you write. Here’s what actually works for South Asian singles on the apps.",
@@ -613,7 +613,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Hi! doesn’t work and neither does a compliment. Here’s how to write a first message on dating apps that actually gets a response from South Asian singles.",
     datePublished: "2026-12-11",
-    dateModified: "2027-03-11",
+    dateModified: "2026-12-11",
     author: "Surbhi",
     excerpt:
       "Hi! Hey! I love hiking too! You’re terrible at this. But most people are. Here’s how to actually write a first message that gets a response.",
@@ -744,7 +744,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Two weeks of texting and still no date? Here’s when to stop and just ask, and how to do it in a way that signals confidence and actually gets a yes.",
     datePublished: "2026-12-17",
-    dateModified: "2027-03-17",
+    dateModified: "2026-12-17",
     author: "Surbhi",
     excerpt:
       "You’ve been texting for two weeks. It’s going great. You haven’t asked them out yet. The longer you wait, the more the chemistry evaporates.",
@@ -878,7 +878,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Three years on Hinge with nothing to show for it? Here’s the real recovery guide for desi singles who are burned out on dating apps and what to do instead.",
     datePublished: "2026-12-23",
-    dateModified: "2027-03-23",
+    dateModified: "2026-12-23",
     author: "Surbhi",
     excerpt:
       "You’ve been on Hinge for three years. You recognize your own match queue. You want to quit but you feel like you’ll miss something. You need a break protocol.",
@@ -1015,7 +1015,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "The video pre-date is back as a screening call before you meet in person. Here’s how to set one up, what to ask and how to turn 30 minutes into a real first date.",
     datePublished: "2026-12-29",
-    dateModified: "2027-03-29",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "The video call is back. Not just for pandemic safety but as a screening call before you meet in person. Here’s how to not be terrible at it.",

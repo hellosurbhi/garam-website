@@ -8,7 +8,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "Alcohol in desi dating is more loaded than people admit. Here's how to navigate drinking differences, religious observance and the 'my family doesn't know I drink' situation.",
     datePublished: "2026-11-16",
-    dateModified: "2027-02-16",
+    dateModified: "2026-11-16",
     author: "Surbhi",
     excerpt:
       "You drink. They don't. Or they drink and their family doesn't know. Or they're Muslim and it's more than just a preference. This comes up more than people admit.",
@@ -153,7 +153,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "How fitness culture and South Asian beauty standards intersect in desi dating. Body image pressure, aunty comments and what actually matters in a partner.",
     datePublished: "2026-11-22",
-    dateModified: "2027-02-22",
+    dateModified: "2026-11-22",
     author: "Surbhi",
     excerpt:
       "The desi dating conversation about body and fitness is complicated by family beauty standards, colorism and the specific pressure on South Asian bodies. Let's be honest about all of it.",
@@ -290,7 +290,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "Travel compatibility in desi relationships: why PTO allocation between family visits and personal travel creates real conflict and how to negotiate it.",
     datePublished: "2026-11-28",
-    dateModified: "2027-02-28",
+    dateModified: "2026-11-28",
     author: "Surbhi",
     excerpt:
       "You want to do Southeast Asia for three weeks. They want to spend vacation time visiting family in India. This is a real conflict. It comes up every year.",
@@ -431,7 +431,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "Pets in desi dating: why dogs are a dealbreaker in some South Asian families, how to assess compatibility early and what to do when you're pet-attached.",
     datePublished: "2026-12-04",
-    dateModified: "2027-03-04",
+    dateModified: "2026-12-04",
     author: "Surbhi",
     excerpt:
       "You love your dog more than you love most people. Your date's mother has never had an animal in the house and the idea makes her physically uncomfortable. Welcome.",
@@ -563,7 +563,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "Dating a desi who lives with their parents? Here's what it actually means, what to watch for and how to navigate it without making assumptions.",
     datePublished: "2026-12-10",
-    dateModified: "2027-03-10",
+    dateModified: "2026-12-10",
     author: "Surbhi",
     excerpt:
       "They're 28, they have a good job and they live at home. In desi culture, this is completely normal. Here's how to navigate dating someone in that situation.",
@@ -694,7 +694,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "Going Instagram official as a desi couple carries different stakes. Here's the difference between being private and being a secret, and how to navigate it.",
     datePublished: "2026-12-16",
-    dateModified: "2027-03-16",
+    dateModified: "2026-12-16",
     author: "Surbhi",
     excerpt:
       "You've been dating for four months. You're not on each other's Instagram. You're not sure if this is intentional. It's definitely awkward.",
@@ -835,7 +835,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "Introvert and extrovert dynamics in desi relationships: why the energy gap becomes a family obligation conflict and how couples who work navigate it.",
     datePublished: "2026-12-22",
-    dateModified: "2027-03-22",
+    dateModified: "2026-12-22",
     author: "Surbhi",
     excerpt:
       "You want to leave the party at 10pm. They want to stay until 1am and then go somewhere else. This is a personality conflict. In desi culture it's also a family conflict.",
@@ -972,7 +972,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "The desi lifestyle compatibility checklist: daily rhythm, social bandwidth, food, travel, fitness, finances, family and social media. The questions to ask before it matters.",
     datePublished: "2026-12-28",
-    dateModified: "2027-03-28",
+    dateModified: "2026-12-28",
     author: "Surbhi",
     excerpt:
       "You've talked about values. You haven't talked about whether you're a morning person, how much social obligation you can handle or what a perfect Saturday looks like.",

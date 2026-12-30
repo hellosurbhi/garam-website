@@ -22,8 +22,8 @@ import { deriveSeoTitle } from "@/utils/meta";
 import { Picture } from "astro:assets";
 import { HF_IMAGES_ASSETS } from "@/assets/backgrounds";
 import { slugToImageIndex } from "@/data/images";
-import { gitDates } from "virtual:git-dates";
-import { ARTICLE_ASKS, VERDICT_BOX } from "@/data/copy";
+import { ARTICLE_ASKS, JOURNAL_FAQ_HEADING, VERDICT_BOX } from "@/data/copy";
+import { resolveFaqs } from "@/utils/journalFaqs";
 
 export function getStaticPaths() {
   const relatedLinks = withMinimumLinks(
@@ -58,15 +58,13 @@ function formatDate(iso: string): string {
 }
 
 const postUrl = `https://garammasaladating.com/journal/${post.slug}`;
-const gitDate = gitDates[post.slug];
-const dateModified =
-  gitDate && gitDate > post.dateModified ? gitDate : post.dateModified;
+const { dateModified } = post;
 const articleJsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
   headline: post.title,
   datePublished: post.datePublished,
-  dateModified,
+  dateModified: post.dateModified,
   author: {
     "@type": "Person",
     name: "Surbhi",
@@ -88,11 +86,12 @@ const articleJsonLd = JSON.stringify({
   },
 });
 
-const faqJsonLd = post.faqs?.length
+const faqs = resolveFaqs(post);
+const faqJsonLd = faqs.all.length
   ? JSON.stringify({
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: post.faqs.map(({ q, a }: JournalFaq) => ({
+      mainEntity: faqs.all.map(({ q, a }: JournalFaq) => ({
         "@type": "Question",
         name: q,
         acceptedAnswer: { "@type": "Answer", text: a },
@@ -256,6 +255,21 @@ const [earlySlot, clipSlot, lateSlot] = articleSlots(post.body);
           </>
         ))}
       </article>
+
+      {/* WHY: FAQPage JSON-LD above is only allowed for questions a reader can
+          see. Removing this section leaves markup with no visible content.
+          Answers use set:html because some carry inline links. */}
+      {faqs.extra.length ? (
+        <section class="post-faq">
+          <h2 class="post-h2">{JOURNAL_FAQ_HEADING}</h2>
+          {faqs.extra.map(({ q, a }: JournalFaq) => (
+            <>
+              <h3 class="post-h3">{q}</h3>
+              <p class="post-p" set:html={a} />
+            </>
+          ))}
+        </section>
+      ) : null}
 
       {/* WHY: the verdict box and the recap below render at the END of the
           article on purpose. Both started life above the body (the recap as a
@@ -494,6 +508,13 @@ const [earlySlot, clipSlot, lateSlot] = articleSlots(post.body);
     line-height: 1.6;
     color: var(--charcoal);
     margin: 0;
+  }
+
+  .post-faq {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 36px;
   }
 
   .post-body {

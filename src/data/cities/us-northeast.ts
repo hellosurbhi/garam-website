@@ -150,7 +150,7 @@ export const usNortheastCities: Record<string, CityData> = {
       },
       {
         q: "Will people I know from the community be there?",
-        a: "Probably. Someone in the room will know your cousin, but they came for the same reason you did, so nobody has anything on anybody.",
+        a: "Probably. Someone in the room will know your cousin, but they came for the same reason you did.",
       },
     ],
     sections: [
@@ -220,7 +220,7 @@ export const usNortheastCities: Record<string, CityData> = {
       },
       {
         q: "Will the show be in Cambridge or downtown Boston?",
-        a: "It can change from show to show, so check each date's venue before you plan your ride. Either way the crowd comes from all over: Cambridge, Somerville, Brookline, Back Bay and out along Route 128.",
+        a: "Check the venue listed with each date before you plan your ride. Either way the crowd comes from all over: Cambridge, Somerville, Brookline, Back Bay and out along Route 128.",
       },
       {
         q: "Can I apply to be on the Boston show?",
@@ -812,7 +812,7 @@ export const usNortheastCities: Record<string, CityData> = {
       },
       {
         q: "Where do South Asian singles in Syracuse actually meet?",
-        a: "Around SU and ESF, in the hospital systems and at whatever Rochester or Albany event seems worth the drive that month. The singles are spread across three cities about an hour apart.",
+        a: "Around SU and ESF, in the hospital systems and at whatever Rochester or Albany event seems worth the drive that month. The singles are spread across three cities an hour or more apart.",
       },
       {
         q: "Could one show serve Syracuse, Rochester and Albany together?",

@@ -3,7 +3,7 @@ import type { EventEntry } from "@/data/events";
 import NotifyModal from "@/components/NotifyModal.astro";
 import HomeShowCards from "./HomeShowCards.astro";
 import WaitlistCities from "@/components/tickets/WaitlistCities.astro";
-import { PAGES } from "@/data/copy";
+import { COUPLES_MATCHED, PAGES } from "@/data/copy";
 interface Props {
   events: EventEntry[];
 }
@@ -15,7 +15,8 @@ const { events } = Astro.props;
     <h2 id="shows-heading">Grab Your Seat</h2>
     <p>Tickets always sell out. You've been warned.</p>
     <p class="shows-proof">
-      40+ shows sold out · 2,000+ audience members · 13 couples matched
+      40+ shows sold out · 2,000+ audience members · {COUPLES_MATCHED} couples
+      matched
     </p>
   </div>
   <div class="shows-list" data-reveal-stagger>

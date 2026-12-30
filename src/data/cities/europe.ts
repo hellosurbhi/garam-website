@@ -48,7 +48,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form any time. We keep applications for 12 months, so yours will be waiting when we cast an Amsterdam show.",
       },
       {
-        q: "Is there Indian speed dating in Amsterdam?",
+        q: "Is this Indian speed dating in Amsterdam?",
         a: "Not from us. We do a live comedy show instead: two singles go on a blind date on stage, the audience votes on a second date and everyone stays for the mixer.",
       },
       {
@@ -125,7 +125,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes, and you can apply today. We read every application and hold it for 12 months.",
       },
       {
-        q: "Is there Hindustani speed dating in The Hague?",
+        q: "Is this Hindustani speed dating in The Hague?",
         a: "We don't run speed dating. Our show puts two singles on a blind date on stage with a full room cheering them on, then opens the floor for a mixer. The Hague's Hindustani community is exactly who we'd love in that room.",
       },
       {
@@ -202,7 +202,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply whenever you like and we'll keep your application for 12 months. You do have to be single and at least 18.",
       },
       {
-        q: "Is there Indian speed dating in Rotterdam?",
+        q: "Is this Indian speed dating in Rotterdam?",
         a: "No speed dating from us. It's a 90 minute comedy show where two strangers have their first date on stage, followed by a mixer for everyone in the audience.",
       },
       {
@@ -279,7 +279,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Send in the casting form now. Applications stay on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Berlin?",
+        q: "Is this Indian speed dating in Berlin?",
         a: "Not ours. We put two singles on a blind date in front of a live audience, comedians host it and the crowd votes on whether they get a second date. Then there's a mixer, which is where you come in.",
       },
       {
@@ -356,7 +356,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. The casting form is open now and we keep every application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Munich?",
+        q: "Is this Indian speed dating in Munich?",
         a: "We don't do speed dating. Think of it as a first date you get to watch: two real singles on stage, comedian hosts and an audience vote at the end. The mixer afterward is your turn.",
       },
       {
@@ -434,7 +434,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply any time. We read every application and keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Frankfurt?",
+        q: "Is this Indian speed dating in Frankfurt?",
         a: "No, ours is a live show. Two singles meet for the first time on stage, the hosts keep it funny and the audience decides if there should be a second date. Everyone mingles at the mixer after.",
       },
       {
@@ -512,7 +512,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form and you're in the pool for 12 months. You can also put your hand up on the night, because the hosts ask the audience for volunteers.",
       },
       {
-        q: "Is there Indian speed dating in Hamburg?",
+        q: "Is this Indian speed dating in Hamburg?",
         a: "Not from us. We run a comedy show with a real blind date at the centre of it, plus a mixer once the show ends. It's less awkward than three minutes per stranger.",
       },
       {
@@ -595,7 +595,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply through the casting form whenever you're ready. Applications last 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Dublin?",
+        q: "Is this Indian speed dating in Dublin?",
         a: "We don't do speed dating. We do a live comedy dating show: one blind date on stage, a room full of people watching and a vote on whether the two should see each other again.",
       },
       {
@@ -672,7 +672,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. The casting form is open now and your application stays live for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Paris?",
+        q: "Is this Indian speed dating in Paris?",
         a: "Not ours. It's a 90 minute comedy show where two singles go on a blind date in front of an audience, then everyone heads to the mixer. Tamil, Pondicherry French or new in town for work, you're welcome.",
       },
       {
@@ -749,7 +749,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now and we'll keep your application for 12 months. You need to be single and at least 18.",
       },
       {
-        q: "Is there Indian speed dating in Antwerp?",
+        q: "Is this Indian speed dating in Antwerp?",
         a: "No speed dating here. Two singles have a first date on stage, comedians host and the audience votes on a second date. If your introductions usually come through family, it's a very different way to do it.",
       },
       {
@@ -826,7 +826,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Send us the casting form any time. We read every application and hold it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Brussels?",
+        q: "Is this Indian speed dating in Brussels?",
         a: "Not from us, and it isn't a networking reception either. It's a comedy show built around one live blind date, with a mixer afterward where you can meet people without swapping business cards.",
       },
       {
@@ -903,7 +903,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. You can apply today, and the application is good for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Zurich?",
+        q: "Is this Indian speed dating in Zurich?",
         a: "We don't run speed dating. Our format is one blind date, live on stage, with comedians hosting and the audience voting at the end. After that the mixer is open to everyone with a ticket.",
       },
       {
@@ -980,7 +980,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form whenever suits you. We keep it on file for 12 months, which helps in a city where people are often between postings.",
       },
       {
-        q: "Is there Indian speed dating in Geneva?",
+        q: "Is this Indian speed dating in Geneva?",
         a: "No. It's a live comedy show with a real first date in the middle of it. Two singles meet on stage, the audience votes and the mixer starts when the show ends.",
       },
       {
@@ -1058,7 +1058,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now. We review every application and keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Vienna?",
+        q: "Is this Indian speed dating in Vienna?",
         a: "Not ours. We do a live show: a blind date on stage, two comedian hosts and an audience vote. The mixer afterward is the part where you get to meet people.",
       },
       {
@@ -1136,7 +1136,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. The casting form is open, and we hold applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Stockholm?",
+        q: "Is this Indian speed dating in Stockholm?",
         a: "No, and that's on purpose. Instead of quick chats with a row of strangers, you watch two singles on a real first date on stage, then meet people yourself at the mixer.",
       },
       {
@@ -1213,7 +1213,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply any time and you'll stay in the pool for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Copenhagen?",
+        q: "Is this Indian speed dating in Copenhagen?",
         a: "We don't do speed dating. It's a comedy show where two strangers go on a first date in front of a crowd, and the crowd decides if they deserve a second one. Everyone mixes afterward.",
       },
       {
@@ -1290,7 +1290,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form whenever you like. It stays active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Helsinki?",
+        q: "Is this Indian speed dating in Helsinki?",
         a: "Not from us. We run a live show with one blind date on stage and a mixer afterward. If small talk isn't your thing, the show gives you something to talk about.",
       },
       {
@@ -1368,7 +1368,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now, and we'll keep your application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Oslo?",
+        q: "Is this Indian speed dating in Oslo?",
         a: "No speed dating, just one very public first date. Two singles meet on stage, the audience votes and then everyone gets to mingle at the mixer.",
       },
       {
@@ -1446,7 +1446,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. The casting form is open now. We keep applications for 12 months, so apply even if you're not sure how long you're staying.",
       },
       {
-        q: "Is there Indian speed dating in Lisbon?",
+        q: "Is this Indian speed dating in Lisbon?",
         a: "Not ours. It's a comedy show built around a live blind date, with a mixer for the audience afterward. Goan families, the Gujarati community and people who moved here for a startup are all welcome.",
       },
       {
@@ -1524,7 +1524,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply whenever you like. We read every application and keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Barcelona?",
+        q: "Is this Indian speed dating in Barcelona?",
         a: "We don't do speed dating. We do a live show where two singles have a first date on stage and the audience votes on a second. It beats hoping a language exchange turns into a date.",
       },
       {
@@ -1601,7 +1601,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form any time, and it stays live for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Madrid?",
+        q: "Is this Indian speed dating in Madrid?",
         a: "No, it's a live comedy show. Two singles go on a blind date on stage, the hosts keep things moving and the crowd votes at the end. Then the mixer starts.",
       },
       {
@@ -1679,7 +1679,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now and you'll be on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Milan?",
+        q: "Is this Indian speed dating in Milan?",
         a: "Not from us. Our show is one blind date on stage, with two comedian hosts and an audience that votes on whether there should be a second date. After that there's a mixer for everyone.",
       },
       {
@@ -1756,7 +1756,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. The casting form is open, and applications stay active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Rome?",
+        q: "Is this Indian speed dating in Rome?",
         a: "We don't run speed dating. It's a 90 minute live show where two strangers go on a first date in front of an audience, and everyone gets to mingle afterward.",
       },
       {
@@ -1833,7 +1833,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply any time. Applications are kept for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Prague?",
+        q: "Is this Indian speed dating in Prague?",
         a: "No. We do a live comedy dating show: two singles, one first date and a whole audience watching and voting. If you've done every expat pub quiz in town, it's something new.",
       },
       {
@@ -1911,7 +1911,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Send in the casting form now and it stays on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Warsaw?",
+        q: "Is this Indian speed dating in Warsaw?",
         a: "Not ours. We bring a live show: a blind date on stage, comedians hosting and a mixer for the audience once it wraps.",
       },
       {
@@ -1988,7 +1988,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now. We keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Tallinn?",
+        q: "Is this Indian speed dating in Tallinn?",
         a: "We don't do speed dating. It's a comedy show with a real first date at the centre, and a mixer afterward where the audience gets to meet.",
       },
       {
@@ -2065,7 +2065,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form and we'll hold on to it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Eindhoven?",
+        q: "Is this Indian speed dating in Eindhoven?",
         a: "No, something more fun to watch. Two singles go on a blind date on stage, the audience votes on a second date and then there's a mixer for everyone.",
       },
       {
@@ -2148,7 +2148,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply any time during your degree. We keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Delft?",
+        q: "Is this Indian speed dating in Delft?",
         a: "Not from us. We do a live show with one blind date on stage and a mixer afterward. It makes a better story than another borrel.",
       },
       {
@@ -2225,7 +2225,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now and your application is good for 12 months. You just need to be single and up for it.",
       },
       {
-        q: "Is there Indian speed dating in Groningen?",
+        q: "Is this Indian speed dating in Groningen?",
         a: "We don't run speed dating. We run a comedy show where two singles have a first date in front of an audience, with a mixer after for everyone watching.",
       },
       {
@@ -2302,7 +2302,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. The casting form is open and we keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Leiden?",
+        q: "Is this Indian speed dating in Leiden?",
         a: "No. It's a live show: one blind date on stage, comedians hosting and the audience voting. The mixer afterward is where researchers and students get to meet each other.",
       },
       {
@@ -2380,7 +2380,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply any time and we'll keep it on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Aachen?",
+        q: "Is this Indian speed dating in Aachen?",
         a: "Not ours. We do a comedy dating show where two singles go on a blind date on stage and the room votes on what happens next. There's a mixer afterward.",
       },
       {
@@ -2457,7 +2457,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form now. Applications stay active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Stuttgart?",
+        q: "Is this Indian speed dating in Stuttgart?",
         a: "We don't do speed dating. Our show is a single first date, live on stage, hosted by comedians and judged by the audience. Then everyone gets a mixer.",
       },
       {
@@ -2534,7 +2534,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Nuremberg and Fürth singles are both welcome to apply, and we keep forms for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Nuremberg?",
+        q: "Is this Indian speed dating in Nuremberg?",
         a: "No, ours is a live comedy show. Two strangers go on a first date on stage, the audience votes and the mixer starts when the show ends.",
       },
       {
@@ -2611,7 +2611,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Send in the casting form whenever you like. It stays active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Darmstadt?",
+        q: "Is this Indian speed dating in Darmstadt?",
         a: "Not from us. We run a comedy show with a live blind date in it, plus a mixer for the audience. A room full of TU students voting on a first date sounds like a good night to us.",
       },
       {
@@ -2688,7 +2688,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes, go for it. We keep Dresden applications for 12 months and read all of them.",
       },
       {
-        q: "Is there Indian speed dating in Dresden?",
+        q: "Is this Indian speed dating in Dresden?",
         a: "We don't run speed dating. It's a 90 minute comedy show: two singles, one blind date on stage and an audience vote. Everyone can stay for the mixer.",
       },
       {
@@ -2765,7 +2765,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. The casting form is open now and applications last 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Cologne?",
+        q: "Is this Indian speed dating in Cologne?",
         a: "No. We do a live comedy show where two singles have their first date on stage and the audience votes on a second. The mixer afterward is open to everyone in the room.",
       },
       {
@@ -2842,7 +2842,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now and you'll stay in the pool for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Dusseldorf?",
+        q: "Is this Indian speed dating in Dusseldorf?",
         a: "Not ours. It's a live show with a blind date on stage, two comedian hosts and a mixer afterward.",
       },
       {
@@ -2920,7 +2920,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form any time. We keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Leuven?",
+        q: "Is this Indian speed dating in Leuven?",
         a: "We don't do speed dating. We do a comedy show where two singles go on a first date in front of a live audience, and then the audience gets its own mixer.",
       },
       {
@@ -2997,7 +2997,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply whenever you're ready. Applications are kept for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Ghent?",
+        q: "Is this Indian speed dating in Ghent?",
         a: "No, it's a live show. One blind date on stage, comedians hosting, the crowd voting on a second date and a mixer to finish.",
       },
       {
@@ -3074,7 +3074,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now. Your application stays on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Lausanne?",
+        q: "Is this Indian speed dating in Lausanne?",
         a: "Not from us. We run a live comedy show with a real blind date on stage, and everyone in the audience is invited to the mixer afterward.",
       },
       {
@@ -3151,7 +3151,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. The casting form is open and we hold applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Basel?",
+        q: "Is this Indian speed dating in Basel?",
         a: "We don't do speed dating. It's a 90 minute show where two singles have a first date on stage and the audience votes on it. A mixer follows.",
       },
       {
@@ -3228,7 +3228,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply any time and we'll keep your application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Cork?",
+        q: "Is this Indian speed dating in Cork?",
         a: "Not ours. We do a live comedy dating show, where two singles go on a blind date on stage and the audience has a say in what happens next. Then there's a mixer.",
       },
       {
@@ -3305,7 +3305,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form now. It stays active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Galway?",
+        q: "Is this Indian speed dating in Galway?",
         a: "No. It's a comedy show with a live first date at the heart of it, and a mixer afterward where the audience can meet.",
       },
       {
@@ -3383,7 +3383,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now. We keep every application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Porto?",
+        q: "Is this Indian speed dating in Porto?",
         a: "We don't run speed dating. We bring a live show with one blind date on stage, comedian hosts and a mixer for the audience.",
       },
       {
@@ -3460,7 +3460,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Send in the casting form any time and it stays on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Braga?",
+        q: "Is this Indian speed dating in Braga?",
         a: "Not from us. Our night is a comedy show, a blind date and a mixer, all on one ticket.",
       },
       {
@@ -3537,7 +3537,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply whenever you like. Applications last 12 months, which is handy if you come and go.",
       },
       {
-        q: "Is there Indian speed dating in Valencia?",
+        q: "Is this Indian speed dating in Valencia?",
         a: "No. It's a live comedy show where two singles go on a blind date on stage. The audience votes, then everyone heads to the mixer.",
       },
       {
@@ -3614,7 +3614,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. The casting form is open now and we keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Seville?",
+        q: "Is this Indian speed dating in Seville?",
         a: "Not ours. We do a 90 minute live show built around one first date, with the audience voting at the end and a mixer afterward.",
       },
       {
@@ -3692,7 +3692,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply any time. We read every application and hold it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Bologna?",
+        q: "Is this Indian speed dating in Bologna?",
         a: "We don't do speed dating. Two singles go on a blind date on stage, comedians host and the audience votes. The mixer afterward is for everyone.",
       },
       {
@@ -3769,7 +3769,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form now and you're on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Turin?",
+        q: "Is this Indian speed dating in Turin?",
         a: "No. It's a live comedy show with a real blind date on stage and a mixer for the audience. Politecnico students and the Sikh community are equally welcome.",
       },
       {
@@ -3847,7 +3847,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes, students and locals alike. A Padua application stays with us for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Padua?",
+        q: "Is this Indian speed dating in Padua?",
         a: "Not from us. We put on a live show where two singles go on a first date in front of an audience, then everyone gets together at the mixer.",
       },
       {
@@ -3924,7 +3924,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Tell us about yourself now and your Naples application stays on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Naples?",
+        q: "Is this Indian speed dating in Naples?",
         a: "We don't run speed dating. Ours is a comedy show with one blind date, live on stage, and a mixer afterward.",
       },
       {
@@ -4002,7 +4002,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. The casting form is open. We keep it on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Florence?",
+        q: "Is this Indian speed dating in Florence?",
         a: "No. It's a live show: two singles, one blind date on stage, comedians hosting and a mixer once it's over.",
       },
       {
@@ -4079,7 +4079,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now and you'll stay on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Gothenburg?",
+        q: "Is this Indian speed dating in Gothenburg?",
         a: "Not ours. We do a comedy dating show where two strangers go on a first date on stage and the audience votes. A mixer follows for everyone.",
       },
       {
@@ -4156,7 +4156,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply whenever you like and we'll keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Uppsala?",
+        q: "Is this Indian speed dating in Uppsala?",
         a: "We don't do speed dating. It's a 90 minute comedy show with a live blind date, then a mixer where the audience can meet.",
       },
       {
@@ -4239,7 +4239,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Send in the casting form now. It stays active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Lund?",
+        q: "Is this Indian speed dating in Lund?",
         a: "No, ours is a live show. One first date on stage, an audience that votes and a mixer afterward.",
       },
       {
@@ -4316,7 +4316,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply any time. We keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Tampere?",
+        q: "Is this Indian speed dating in Tampere?",
         a: "Not from us. We run a live comedy show with a blind date on stage and a mixer after it.",
       },
       {
@@ -4393,7 +4393,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form now and it's good for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Oulu?",
+        q: "Is this Indian speed dating in Oulu?",
         a: "We don't run speed dating. We do a live show where two singles go on a first date on stage, the crowd votes and everyone stays for the mixer.",
       },
       {
@@ -4471,7 +4471,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now. Applications stay on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Trondheim?",
+        q: "Is this Indian speed dating in Trondheim?",
         a: "No. It's a comedy show with a real first date on stage and a mixer afterward for the whole audience.",
       },
       {
@@ -4548,7 +4548,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply any time and you'll be in the pool for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Krakow?",
+        q: "Is this Indian speed dating in Krakow?",
         a: "Not ours. We do a live comedy dating show: a blind date on stage, an audience vote and a mixer to end the night.",
       },
       {
@@ -4626,7 +4626,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. The casting form is open, and we keep every application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Wroclaw?",
+        q: "Is this Indian speed dating in Wroclaw?",
         a: "We don't do speed dating. Two singles have a first date on stage, comedians host and the audience decides if they get a second. Then comes the mixer.",
       },
       {
@@ -4703,7 +4703,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now. Your application lasts 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Brno?",
+        q: "Is this Indian speed dating in Brno?",
         a: "No, it's a live show. Two singles who've never met go on a date on stage, and the audience gets a mixer afterward.",
       },
       {
@@ -4780,7 +4780,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply any time, even mid-semester. We keep applications for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Budapest?",
+        q: "Is this Indian speed dating in Budapest?",
         a: "Not from us. It's a comedy show with one live blind date on stage, and a mixer after it for everyone who came.",
       },
       {
@@ -4858,7 +4858,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Bucharest singles can fill in the casting form today and it lasts 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Bucharest?",
+        q: "Is this Indian speed dating in Bucharest?",
         a: "We don't run speed dating. We run a live show where two singles go on a blind date on stage and the audience votes on a second date. A mixer follows.",
       },
       {
@@ -4935,7 +4935,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now and we'll hold your application for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Cluj?",
+        q: "Is this Indian speed dating in Cluj?",
         a: "Not ours. It's a 90 minute live comedy show with a blind date in the middle and a mixer at the end.",
       },
       {
@@ -5018,7 +5018,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes, the form is open to Sofia singles and we hold on to it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Sofia?",
+        q: "Is this Indian speed dating in Sofia?",
         a: "No. We do a live show with one first date on stage, two comedian hosts and a mixer for the audience.",
       },
       {
@@ -5095,7 +5095,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Send in the casting form now. We keep it for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Vilnius?",
+        q: "Is this Indian speed dating in Vilnius?",
         a: "We don't do speed dating. It's a comedy show built around one blind date on stage, with a mixer afterward.",
       },
       {
@@ -5172,7 +5172,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply whenever you have a break from studying. Applications stay active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Riga?",
+        q: "Is this Indian speed dating in Riga?",
         a: "Not from us. We run a live show where two singles go on a first date on stage and the audience votes. Everyone gets a mixer afterward.",
       },
       {
@@ -5249,7 +5249,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now. It stays on file for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Ljubljana?",
+        q: "Is this Indian speed dating in Ljubljana?",
         a: "No. It's a live comedy show where two singles have their first date on stage, with a mixer for the audience afterward.",
       },
       {
@@ -5326,7 +5326,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Zagreb singles can apply whenever they like and we keep the form for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Zagreb?",
+        q: "Is this Indian speed dating in Zagreb?",
         a: "We don't run speed dating. Our show is one blind date on stage, hosted by comedians and voted on by the audience. A mixer follows.",
       },
       {
@@ -5403,7 +5403,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply from anywhere in Athens or Piraeus and we'll keep your form for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Athens?",
+        q: "Is this Indian speed dating in Athens?",
         a: "Not ours. We do a live comedy show where two singles go on a blind date on stage, the audience votes and the night ends with a mixer.",
       },
       {
@@ -5480,7 +5480,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Fill in the casting form now. It's good for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Thessaloniki?",
+        q: "Is this Indian speed dating in Thessaloniki?",
         a: "No, we do a live show. Two singles meet for the first time on stage, the audience votes on a second date and everyone is invited to the mixer.",
       },
       {
@@ -5557,7 +5557,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Apply now, and it stays active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Nicosia?",
+        q: "Is this Indian speed dating in Nicosia?",
         a: "We don't do speed dating. We do a comedy show with a real first date on stage, and a mixer after it.",
       },
       {
@@ -5635,7 +5635,7 @@ export const europeCities: Record<string, CityData> = {
         a: "Yes. Limassol applications are welcome now and stay active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Limassol?",
+        q: "Is this Indian speed dating in Limassol?",
         a: "Not from us. It's a 90 minute live comedy show with a blind date on stage and a mixer for the audience.",
       },
       {

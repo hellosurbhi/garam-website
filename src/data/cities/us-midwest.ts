@@ -60,7 +60,7 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Our New York shows draw about 250 people. Rooms on tour depend on the venue, usually somewhere between 100 and 200.",
       },
       {
-        q: "Is there Indian speed dating in Chicago?",
+        q: "Is this Indian speed dating in Chicago?",
         a: "Ours isn't speed dating. You get 90 minutes of comedy and a real blind date on stage, so by the time the mixer starts the room already feels like a party.",
       },
       {
@@ -145,8 +145,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply now and your application stays active for 12 months. Champaign applicants get looked at first for any Champaign date.",
       },
       {
-        q: "Is there Indian speed dating in Champaign-Urbana?",
-        a: "We don't run speed dating. Our show is a real blind date on stage with comedians hosting, then a mixer where everyone else gets to meet. Champaign isn't booked so far, so join the waitlist to hear about it.",
+        q: "Is this Indian speed dating in Champaign-Urbana?",
+        a: "We don't run speed dating. Our show is a real blind date on stage with comedians hosting, then a mixer where everyone else gets to meet. Champaign doesn't have a date yet, so join the waitlist to hear about it.",
       },
       {
         q: "Where do desi students at UIUC meet?",
@@ -231,8 +231,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply now. Applications stay active for 12 months, and metro Detroit applicants get first look for a Detroit date.",
       },
       {
-        q: "Is there Indian speed dating in Detroit or Troy?",
-        a: "Not from us. It's a live comedy dating show: two singles on a blind date on stage, then a mixer for the whole audience. Metro Detroit isn't booked so far, so join the waitlist to find out when it is.",
+        q: "Is this Indian speed dating in Detroit or Troy?",
+        a: "Not from us. It's a live comedy dating show: two singles on a blind date on stage, then a mixer for the whole audience. Metro Detroit doesn't have a date yet, so join the waitlist to find out when it is.",
       },
       {
         q: "Where do South Asian singles in metro Detroit meet?",
@@ -317,8 +317,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form now. It stays active for 12 months and Ann Arbor applicants are considered first for an Ann Arbor show.",
       },
       {
-        q: "Is there Indian speed dating in Ann Arbor?",
-        a: "We don't do speed dating. We do a comedy show where two strangers go on a first date on stage and the audience votes on a second. Ann Arbor isn't booked so far, so join the waitlist.",
+        q: "Is this Indian speed dating in Ann Arbor?",
+        a: "We don't do speed dating. We do a comedy show where two strangers go on a first date on stage and the audience votes on a second. Ann Arbor doesn't have a date yet, so join the waitlist.",
       },
       {
         q: "Where do South Asian singles in Ann Arbor meet?",
@@ -403,8 +403,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply now and you're on file for 12 months. For a Columbus date, Columbus applicants are the first people we look at.",
       },
       {
-        q: "Is there Indian speed dating in Columbus?",
-        a: "Not through us. Garam Masala Dating is a live show with a real blind date on stage and a singles mixer after it. Columbus isn't on the calendar so far, so the waitlist is how you'll hear.",
+        q: "Is this Indian speed dating in Columbus?",
+        a: "Not through us. Garam Masala Dating is a live show with a real blind date on stage and a singles mixer after it. Columbus doesn't have a date yet, so the waitlist is how you'll hear.",
       },
       {
         q: "Where do South Asian singles in Columbus meet?",
@@ -488,8 +488,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply any time. Your application stays active for 12 months and Cincinnati applicants get priority for a Cincinnati show.",
       },
       {
-        q: "Is there Indian speed dating in Cincinnati?",
-        a: "We don't run speed dating. It's 90 minutes of comedy around a real first date on stage, and then the audience gets a mixer. Cincinnati isn't booked so far, so join the waitlist to hear when it is.",
+        q: "Is this Indian speed dating in Cincinnati?",
+        a: "We don't run speed dating. It's 90 minutes of comedy around a real first date on stage, and then the audience gets a mixer. Cincinnati doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
         q: "Where do South Asian singles in Cincinnati meet?",
@@ -574,8 +574,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply now. We keep applications active for 12 months and look at Cleveland applicants first for a Cleveland date.",
       },
       {
-        q: "Is there Indian speed dating in Cleveland?",
-        a: "Not from us. We bring a live comedy show where a blind date happens on stage, followed by a mixer. Cleveland isn't booked so far, so join the waitlist and we'll keep you posted.",
+        q: "Is this Indian speed dating in Cleveland?",
+        a: "Not from us. We bring a live comedy show where a blind date happens on stage, followed by a mixer. Cleveland doesn't have a date yet, so join the waitlist and we'll keep you posted.",
       },
       {
         q: "Where do South Asian singles in Cleveland meet?",
@@ -660,8 +660,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form now. It's good for 12 months and Twin Cities applicants are considered first for a Minneapolis show.",
       },
       {
-        q: "Is there Indian speed dating in Minneapolis?",
-        a: "We don't do speed dating. Our show opens with a real blind date on stage, which gives everyone something to talk about at the mixer. That helps in a place where nobody asks for your number. Minneapolis isn't booked so far, so join the waitlist.",
+        q: "Is this Indian speed dating in Minneapolis?",
+        a: "We don't do speed dating. Our show opens with a real blind date on stage, which gives everyone something to talk about at the mixer. That helps in a place where nobody asks for your number. Minneapolis doesn't have a date yet, so join the waitlist.",
       },
       {
         q: "Where do South Asian singles in the Twin Cities meet?",
@@ -746,8 +746,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply now and you stay in the pool for 12 months. Indy applicants come first for an Indy show.",
       },
       {
-        q: "Is there Indian speed dating in Indianapolis?",
-        a: "Not through us. It's a live show: a first date on stage, comedians hosting and a singles mixer afterwards. Indianapolis isn't booked so far, so join the waitlist to hear about it.",
+        q: "Is this Indian speed dating in Indianapolis?",
+        a: "Not through us. It's a live show: a first date on stage, comedians hosting and a singles mixer afterwards. Indianapolis doesn't have a date yet, so join the waitlist to hear about it.",
       },
       {
         q: "Where do South Asian singles in Indy meet?",
@@ -831,8 +831,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply now. Your application is active for 12 months, and West Lafayette applicants get first consideration for a show there.",
       },
       {
-        q: "Is there Indian speed dating at Purdue?",
-        a: "We don't run speed dating. Two singles go on a blind date on stage, the audience votes on whether they get a second one and then there's a mixer. Purdue isn't booked so far, so join the waitlist.",
+        q: "Is this Indian speed dating at Purdue?",
+        a: "We don't run speed dating. Two singles go on a blind date on stage, the audience votes on whether they get a second one and then there's a mixer. Purdue doesn't have a date yet, so join the waitlist.",
       },
       {
         q: "Where do desi students at Purdue meet?",
@@ -916,8 +916,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Send in the casting form now. It stays active for 12 months and Bloomington applicants are first in line for a Bloomington date.",
       },
       {
-        q: "Is there Indian speed dating in Bloomington?",
-        a: "Not from us. We do a comedy show with a real first date on stage, and the mixer after is where the audience meets. Nothing is booked for Bloomington so far, so the waitlist is how you'll know.",
+        q: "Is this Indian speed dating in Bloomington?",
+        a: "Not from us. We do a comedy show with a real first date on stage, and the mixer after is where the audience meets. There's no Bloomington date yet, so the waitlist is how you'll know.",
       },
       {
         q: "Where do desi students at IU meet?",
@@ -1001,8 +1001,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply now and we'll keep your application for 12 months. Milwaukee applicants get first look for a Milwaukee show.",
       },
       {
-        q: "Is there Indian speed dating in Milwaukee?",
-        a: "We don't do speed dating. It's a live comedy dating show with a blind date on stage and a mixer when it wraps. Milwaukee isn't booked so far, so join the waitlist to hear when it is.",
+        q: "Is this Indian speed dating in Milwaukee?",
+        a: "We don't do speed dating. It's a live comedy dating show with a blind date on stage and a mixer when it wraps. Milwaukee doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
         q: "Where do South Asian singles in Milwaukee meet?",
@@ -1088,8 +1088,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form now. Applications are active for 12 months and Madison applicants are considered first for a Madison date.",
       },
       {
-        q: "Is there Indian speed dating in Madison?",
-        a: "Not through us. Our night is 90 minutes of comedy and a real blind date on stage, then a mixer. Madison isn't booked so far, so join the waitlist.",
+        q: "Is this Indian speed dating in Madison?",
+        a: "Not through us. Our night is 90 minutes of comedy and a real blind date on stage, then a mixer. Madison doesn't have a date yet, so join the waitlist.",
       },
       {
         q: "Where do South Asian singles in Madison meet?",
@@ -1174,8 +1174,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply now. Applications last 12 months and Kansas City applicants come first for a KC show.",
       },
       {
-        q: "Is there Indian speed dating in Kansas City?",
-        a: "We don't run speed dating. We put two singles on a blind date on stage with comedians hosting, then open up a mixer for everyone. KC isn't booked so far, so join the waitlist to hear about it.",
+        q: "Is this Indian speed dating in Kansas City?",
+        a: "We don't run speed dating. We put two singles on a blind date on stage with comedians hosting, then open up a mixer for everyone. KC doesn't have a date yet, so join the waitlist to hear about it.",
       },
       {
         q: "Where do South Asian singles in KC meet?",
@@ -1260,8 +1260,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply now and stay on file for 12 months. St. Louis applicants get priority for a St. Louis date.",
       },
       {
-        q: "Is there Indian speed dating in St. Louis?",
-        a: "Not from us. It's a comedy show where a real first date happens on stage, and a mixer follows so the audience can meet too. St. Louis isn't booked so far, so join the waitlist.",
+        q: "Is this Indian speed dating in St. Louis?",
+        a: "Not from us. It's a comedy show where a real first date happens on stage, and a mixer follows so the audience can meet too. St. Louis doesn't have a date yet, so join the waitlist.",
       },
       {
         q: "Where do South Asian singles in St. Louis meet?",
@@ -1340,8 +1340,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Fill out the casting form now. We keep it active for 12 months and look at Iowa City applicants first for an Iowa City show.",
       },
       {
-        q: "Is there Indian speed dating in Iowa City?",
-        a: "We don't do speed dating. The show is a blind date on stage with an audience vote at the end, then a singles mixer. Iowa City isn't booked so far, so the waitlist is where to start.",
+        q: "Is this Indian speed dating in Iowa City?",
+        a: "We don't do speed dating. The show is a blind date on stage with an audience vote at the end, then a singles mixer. Iowa City doesn't have a date yet, so the waitlist is where to start.",
       },
       {
         q: "Where do South Asian singles in Iowa City meet?",
@@ -1422,8 +1422,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply now. Your application stays active for 12 months and Ames applicants get first consideration for an Ames show.",
       },
       {
-        q: "Is there Indian speed dating in Ames?",
-        a: "Not through us. We bring a live show with a real blind date on stage and a mixer after, which beats another department potluck. Nothing is booked for Ames so far, so join the waitlist.",
+        q: "Is this Indian speed dating in Ames?",
+        a: "Not through us. We bring a live show with a real blind date on stage and a mixer after, which beats another department potluck. There's no Ames date yet, so join the waitlist.",
       },
       {
         q: "Where do desi students at Iowa State meet?",
@@ -1498,8 +1498,8 @@ export const usMidwestCities: Record<string, CityData> = {
         a: "Yes. Apply now and you're in the pool for 12 months. Nebraska applicants come first for an Omaha show.",
       },
       {
-        q: "Is there Indian speed dating in Omaha?",
-        a: "We don't run speed dating. It's a comedy show with a first date on stage, an audience vote on a second and a mixer for everyone afterwards. Omaha isn't booked so far, so join the waitlist to hear when it is.",
+        q: "Is this Indian speed dating in Omaha?",
+        a: "We don't run speed dating. It's a comedy show with a first date on stage, an audience vote on a second and a mixer for everyone afterwards. Omaha doesn't have a date yet, so join the waitlist to hear when it is.",
       },
       {
         q: "Where do South Asian singles in Nebraska meet?",

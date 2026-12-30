@@ -11,6 +11,11 @@
 - "Date to be announced" pages go to their city page, and a film title or a state
   name is no longer linked as a city.
 
+## content: couples matched and audience split now agree (2026-12-30)
+
+- The home page and banner say 40+ couples matched, not 13.
+- Every page puts the non South Asian share of the audience at about 30%, matching the sponsorship page.
+
 ## content: all city and site FAQs rewritten (2026-12-30)
 
 - Every question and answer on the city pages, home, FAQ, desi events, sponsorship, celebrate, corporate and mixer pages is rewritten in plain short English.

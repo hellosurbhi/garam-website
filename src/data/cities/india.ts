@@ -2697,7 +2697,7 @@ export const indiaCities: Record<string, CityData> = {
       },
       {
         q: "Will there be live music at the show?",
-        a: "We can't promise that. The mixer after the show does have music, and in Shillong we know that part has to be good.",
+        a: "We can't promise that. We do know that in Shillong the music at the mixer has to be good.",
       },
     ],
     sections: [
@@ -3095,7 +3095,7 @@ export const indiaCities: Record<string, CityData> = {
       },
       {
         q: "Is the show for Warangal, or for people driving in from Hyderabad?",
-        a: "It's for Warangal first, with local daters and a local crowd doing the voting. Hyderabad is welcome too, and it's about two hours by road.",
+        a: "It's for Warangal first, with local daters and a local crowd doing the voting. Hyderabad is welcome too, if you don't mind the drive.",
       },
     ],
     sections: [

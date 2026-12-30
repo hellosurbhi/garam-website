@@ -113,7 +113,7 @@ export const SINGLES_MIXERS = {
     },
     {
       q: "What happens after I sign up?",
-      a: "You go straight to the event page, which has the exact time and address. We email you the details too.",
+      a: "We email you the details, including the exact time and address.",
     },
   ] satisfies MixerFaq[],
 };

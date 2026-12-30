@@ -67,7 +67,7 @@ export const activeCities: Record<string, CityData> = {
       },
       {
         q: "Is this better than Indian speed dating in NYC?",
-        a: "We think so. Speed dating is eight awkward mini interviews with a timer. Here you watch real blind dates for 90 minutes, laugh with a room full of people and then mingle with a room that's already warmed up.",
+        a: "We think so. Speed dating is eight awkward mini interviews with a timer. Here you watch real blind dates for 90 minutes, laugh with a full house and then mingle with a room that's already warmed up.",
       },
       {
         q: "Is the show a good date night if I'm not single?",
@@ -148,7 +148,7 @@ export const activeCities: Record<string, CityData> = {
       },
       {
         q: "Where is the Jersey City show?",
-        a: "In Jersey City, an easy trip from Hoboken, Newport, Weehawken and the rest of Hudson County. The venue is posted with each show date on our tickets page.",
+        a: "In Jersey City, an easy trip from Hoboken, Newport, Weehawken and the rest of Hudson County. The venue is listed with each date on our tickets page.",
       },
       {
         q: "Can I apply to be a contestant for the JC show?",
@@ -408,7 +408,7 @@ export const activeCities: Record<string, CityData> = {
       },
       {
         q: "Where is the San Francisco show held?",
-        a: "It changes. Each San Francisco date gets its own venue, and the waitlist hears where as soon as it's booked.",
+        a: "We book the venue along with each date, and the waitlist hears where as soon as it's set.",
       },
       {
         q: "I work in tech. Can I apply to be on the show?",

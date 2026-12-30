@@ -1,11 +1,12 @@
 import type { EventEntry } from "../data/events";
 import { isEventDatePast } from "./eventDate";
+import type { DayClock } from "./eventZone";
 
 type EventRedirect = { destination: string; status: 307 | 308 };
 
 /** A show nobody can attend any more: its date has gone or it was called off. */
-export function isEndedShow(event: EventEntry): boolean {
-  return event.status === "canceled" || isEventDatePast(event);
+export function isEndedShow(event: EventEntry, clock?: DayClock): boolean {
+  return event.status === "canceled" || isEventDatePast(event, clock);
 }
 
 // WHY: visitors are never shown a past or canceled show, so its page sends them
@@ -14,18 +15,21 @@ export function isEndedShow(event: EventEntry): boolean {
 export function buildEndedShowRedirects(
   events: readonly EventEntry[],
   citySlugs: ReadonlySet<string>,
+  clock?: DayClock,
 ): Record<string, EventRedirect> {
   return Object.fromEntries(
-    events.filter(isEndedShow).map((event) => [
-      `/events/${event.slug}`,
-      {
-        destination:
-          event.citySlug && citySlugs.has(event.citySlug)
-            ? `/cities/${event.citySlug}`
-            : "/tickets",
-        status: 307,
-      },
-    ]),
+    events
+      .filter((e) => isEndedShow(e, clock))
+      .map((event) => [
+        `/events/${event.slug}`,
+        {
+          destination:
+            event.citySlug && citySlugs.has(event.citySlug)
+              ? `/cities/${event.citySlug}`
+              : "/tickets",
+          status: 307,
+        },
+      ]),
   );
 }
 

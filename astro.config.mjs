@@ -16,9 +16,13 @@ import {
 } from "./src/utils/eventRedirects.ts";
 
 const aliasRedirects = buildEventRedirects(allEvents);
+// WHY one clock: the redirects here and the pages built later must agree on
+// which shows are over, or a build running past midnight leaves a 404.
+const buildStartedAt = new Date();
 const endedRedirects = buildEndedShowRedirects(
   allEvents,
   new Set(Object.keys(cities)),
+  buildStartedAt,
 );
 // An old date of a show that is over goes straight to the city, in one hop.
 const eventRedirects = {
@@ -261,6 +265,9 @@ export default defineConfig({
   ],
   vite: {
     define: {
+      "import.meta.env.BUILD_STARTED_AT": JSON.stringify(
+        buildStartedAt.toISOString(),
+      ),
       "import.meta.env.BUILD_COMMIT_SHA": JSON.stringify(
         process.env.VERCEL_GIT_COMMIT_SHA ||
           execSync("git rev-parse HEAD", { encoding: "utf8" }).trim(),

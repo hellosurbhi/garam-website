@@ -1,4 +1,5 @@
 ---
+import { sitemapLastmod } from "@/utils/sitemap";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import AuthorBio from "@/components/AuthorBio.astro";
 import JournalCtaSocial from "@/components/journal/JournalCtaSocial.astro";
@@ -15,8 +16,10 @@ import {
   getPostBySlug,
   type JournalPost,
   type JournalFaq,
+  journalTopics,
 } from "@/data/journal";
 import { withMinimumLinks } from "@/utils/internalLinks";
+import { linkCityMentions } from "@/utils/cityMentions";
 import { buildBreadcrumbJsonLd } from "@/utils/breadcrumbs";
 import { deriveSeoTitle } from "@/utils/meta";
 import { Picture } from "astro:assets";
@@ -27,7 +30,11 @@ import { resolveFaqs } from "@/utils/journalFaqs";
 
 export function getStaticPaths() {
   const relatedLinks = withMinimumLinks(
-    journalPostsPublished.map((p) => ({ id: p.slug, links: p.relatedSlugs })),
+    journalPostsPublished.map((p) => ({
+      id: p.slug,
+      links: p.relatedSlugs,
+      group: journalTopics.get(p.slug),
+    })),
   );
   return journalPostsPublished.map((post) => ({
     params: { slug: post.slug },
@@ -58,13 +65,17 @@ function formatDate(iso: string): string {
 }
 
 const postUrl = `https://garammasaladating.com/journal/${post.slug}`;
-const { dateModified } = post;
+// WHY: the sitemap rule. Some published articles carry a later dateModified,
+// and the page must not claim a change that has not happened.
+const dateModified = sitemapLastmod(post.dateModified, new Date())
+  ? post.dateModified
+  : post.datePublished;
 const articleJsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
   headline: post.title,
   datePublished: post.datePublished,
-  dateModified: post.dateModified,
+  dateModified,
   author: {
     "@type": "Person",
     name: "Surbhi",
@@ -231,7 +242,7 @@ const [earlySlot, clipSlot, lateSlot] = articleSlots(post.body);
 
       <!-- Article body -->
       <article class="post-body">
-        {post.body.map((block, i) => (
+        {linkCityMentions(post.body).map((block, i) => (
           <>
             {i === earlySlot && (
               <ArticleAsk slot="early" articleSlug={post.slug} />

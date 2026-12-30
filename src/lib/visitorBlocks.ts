@@ -34,6 +34,7 @@ export function applyVisitor(root: ParentNode, visitor: Visitor): void {
         const query = link.hasAttribute("data-go-ticket") ? link.search : "";
         link.href = `/api/go/${show.slug}${query}`;
         link.setAttribute("data-go-ticket", "");
+        link.relList.add("nofollow");
         Object.assign(link.dataset, {
           phCapture: "ticket_click",
           phCta: "ticket_vendor",

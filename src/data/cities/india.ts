@@ -21,7 +21,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Mumbai Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Mumbai" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Mumbai" },
     ],
     areaServed: "Mumbai, Maharashtra",
     addressLocality: "Mumbai",
@@ -99,7 +99,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Delhi Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Delhi" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Delhi" },
     ],
     areaServed: "Delhi NCR, India",
     addressLocality: "New Delhi",
@@ -176,7 +176,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Gurgaon Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Gurgaon" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Gurgaon" },
     ],
     areaServed: "Gurgaon, Haryana",
     addressLocality: "Gurgaon",
@@ -253,7 +253,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Noida Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Noida" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Noida" },
     ],
     areaServed: "Noida, Uttar Pradesh",
     addressLocality: "Noida",
@@ -330,7 +330,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Bangalore Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Bangalore" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Bangalore" },
     ],
     areaServed: "Bangalore, Karnataka",
     addressLocality: "Bangalore",
@@ -407,7 +407,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Hyderabad Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Hyderabad" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Hyderabad" },
     ],
     areaServed: "Hyderabad, Telangana",
     addressLocality: "Hyderabad",
@@ -484,7 +484,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Chennai Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Chennai" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Chennai" },
     ],
     areaServed: "Chennai, Tamil Nadu",
     addressLocality: "Chennai",
@@ -567,7 +567,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Pune Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Pune" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Pune" },
     ],
     areaServed: "Pune, Maharashtra",
     addressLocality: "Pune",
@@ -644,7 +644,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Kolkata Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Kolkata" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Kolkata" },
     ],
     areaServed: "Kolkata, West Bengal",
     addressLocality: "Kolkata",
@@ -723,7 +723,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Ahmedabad Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Ahmedabad" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Ahmedabad" },
     ],
     areaServed: "Ahmedabad, Gujarat",
     addressLocality: "Ahmedabad",
@@ -800,7 +800,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Chandigarh Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Chandigarh" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Chandigarh" },
     ],
     areaServed: "Chandigarh, India",
     addressLocality: "Chandigarh",
@@ -877,7 +877,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Jaipur Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Jaipur" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Jaipur" },
     ],
     areaServed: "Jaipur, Rajasthan",
     addressLocality: "Jaipur",
@@ -954,7 +954,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Lucknow Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Lucknow" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Lucknow" },
     ],
     areaServed: "Lucknow, Uttar Pradesh",
     addressLocality: "Lucknow",
@@ -1031,7 +1031,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Kochi Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Kochi" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Kochi" },
     ],
     areaServed: "Kochi, Kerala",
     addressLocality: "Kochi",
@@ -1115,7 +1115,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Goa Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Goa" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Goa" },
     ],
     areaServed: "Goa, India",
     addressLocality: "Goa",
@@ -1193,7 +1193,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Indore Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Indore" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Indore" },
     ],
     areaServed: "Indore, Madhya Pradesh",
     addressLocality: "Indore",
@@ -1272,7 +1272,7 @@ export const indiaCities: Record<string, CityData> = {
       { label: "Join the Trivandrum Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Thiruvananthapuram",
+        href: "/apply#city=Thiruvananthapuram",
       },
     ],
     areaServed: "Thiruvananthapuram, Kerala",
@@ -1350,7 +1350,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Coimbatore Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Coimbatore" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Coimbatore" },
     ],
     areaServed: "Coimbatore, Tamil Nadu",
     addressLocality: "Coimbatore",
@@ -1427,7 +1427,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Nagpur Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Nagpur" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Nagpur" },
     ],
     areaServed: "Nagpur, Maharashtra",
     addressLocality: "Nagpur",
@@ -1504,7 +1504,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Vadodara Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Vadodara" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Vadodara" },
     ],
     areaServed: "Vadodara, Gujarat",
     addressLocality: "Vadodara",
@@ -1581,7 +1581,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Surat Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Surat" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Surat" },
     ],
     areaServed: "Surat, Gujarat",
     addressLocality: "Surat",
@@ -1659,7 +1659,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Vizag Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Visakhapatnam" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Visakhapatnam" },
     ],
     areaServed: "Visakhapatnam, Andhra Pradesh",
     addressLocality: "Visakhapatnam",
@@ -1742,7 +1742,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Bhopal Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Bhopal" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Bhopal" },
     ],
     areaServed: "Bhopal, Madhya Pradesh",
     addressLocality: "Bhopal",
@@ -1820,7 +1820,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Mysore Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Mysore" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Mysore" },
     ],
     areaServed: "Mysore, Karnataka",
     addressLocality: "Mysore",
@@ -1896,7 +1896,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Dehradun Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Dehradun" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Dehradun" },
     ],
     areaServed: "Dehradun, Uttarakhand",
     addressLocality: "Dehradun",
@@ -1973,7 +1973,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Mangalore Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Mangalore" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Mangalore" },
     ],
     areaServed: "Mangalore, Karnataka",
     addressLocality: "Mangalore",
@@ -2049,7 +2049,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Manipal Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Manipal" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Manipal" },
     ],
     areaServed: "Manipal, Karnataka",
     addressLocality: "Manipal",
@@ -2125,7 +2125,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Amritsar Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Amritsar" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Amritsar" },
     ],
     areaServed: "Amritsar, Punjab",
     addressLocality: "Amritsar",
@@ -2201,7 +2201,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Ludhiana Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Ludhiana" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Ludhiana" },
     ],
     areaServed: "Ludhiana, Punjab",
     addressLocality: "Ludhiana",
@@ -2278,7 +2278,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Patna Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Patna" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Patna" },
     ],
     areaServed: "Patna, Bihar",
     addressLocality: "Patna",
@@ -2354,7 +2354,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Ranchi Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Ranchi" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Ranchi" },
     ],
     areaServed: "Ranchi, Jharkhand",
     addressLocality: "Ranchi",
@@ -2431,7 +2431,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Bhubaneswar Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Bhubaneswar" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Bhubaneswar" },
     ],
     areaServed: "Bhubaneswar, Odisha",
     addressLocality: "Bhubaneswar",
@@ -2507,7 +2507,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Raipur Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Raipur" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Raipur" },
     ],
     areaServed: "Raipur, Chhattisgarh",
     addressLocality: "Raipur",
@@ -2583,7 +2583,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Guwahati Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Guwahati" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Guwahati" },
     ],
     areaServed: "Guwahati, Assam",
     addressLocality: "Guwahati",
@@ -2659,7 +2659,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Shillong Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Shillong" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Shillong" },
     ],
     areaServed: "Shillong, Meghalaya",
     addressLocality: "Shillong",
@@ -2735,7 +2735,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Pondicherry Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Pondicherry" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Pondicherry" },
     ],
     areaServed: "Pondicherry, India",
     addressLocality: "Pondicherry",
@@ -2811,7 +2811,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Jamshedpur Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Jamshedpur" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Jamshedpur" },
     ],
     areaServed: "Jamshedpur, Jharkhand",
     addressLocality: "Jamshedpur",
@@ -2887,7 +2887,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Trichy Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Trichy" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Trichy" },
     ],
     areaServed: "Trichy, Tamil Nadu",
     addressLocality: "Tiruchirappalli",
@@ -2969,7 +2969,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Vellore Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Vellore" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Vellore" },
     ],
     areaServed: "Vellore, Tamil Nadu",
     addressLocality: "Vellore",
@@ -3051,7 +3051,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Warangal Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Warangal" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Warangal" },
     ],
     areaServed: "Warangal, Telangana",
     addressLocality: "Warangal",
@@ -3133,7 +3133,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Kanpur Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Kanpur" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Kanpur" },
     ],
     areaServed: "Kanpur, Uttar Pradesh",
     addressLocality: "Kanpur",
@@ -3209,7 +3209,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Allahabad Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Allahabad" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Allahabad" },
     ],
     areaServed: "Allahabad, Uttar Pradesh",
     addressLocality: "Prayagraj",
@@ -3285,7 +3285,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Varanasi Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Varanasi" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Varanasi" },
     ],
     areaServed: "Varanasi, Uttar Pradesh",
     addressLocality: "Varanasi",
@@ -3361,7 +3361,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Jodhpur Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Jodhpur" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Jodhpur" },
     ],
     areaServed: "Jodhpur, Rajasthan",
     addressLocality: "Jodhpur",
@@ -3437,7 +3437,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Udaipur Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Udaipur" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Udaipur" },
     ],
     areaServed: "Udaipur, Rajasthan",
     addressLocality: "Udaipur",
@@ -3513,7 +3513,7 @@ export const indiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Kota Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Kota" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Kota" },
     ],
     areaServed: "Kota, Rajasthan",
     addressLocality: "Kota",

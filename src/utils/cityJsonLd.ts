@@ -1,11 +1,15 @@
 import type { CityData } from "@/data/cities";
 
+/** `city` carries the live-show wording when the page has a booked show. */
 export function buildCityJsonLd(city: CityData): string {
   const cityPageUrl = `https://garammasaladating.com/cities/${city.slug}`;
 
   const graph: Record<string, unknown>[] = [
+    // WHY not LocalBusiness: that type needs a street address, and there is
+    // no premises in these cities. The id is the homepage's entity.
     {
-      "@type": "LocalBusiness",
+      "@type": "Organization",
+      "@id": "https://garammasaladating.com/#organization",
       name: "Garam Masala Dating",
       url: "https://garammasaladating.com",
       areaServed: city.areaServed,
@@ -37,5 +41,3 @@ export function buildCityJsonLd(city: CityData): string {
 
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
 }
-
-export { buildEventSchemas } from "@/utils/eventSchema";

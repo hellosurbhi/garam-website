@@ -19,7 +19,7 @@ export const eastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Tokyo Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Tokyo" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Tokyo" },
     ],
     areaServed: "Tokyo, Japan",
     addressLocality: "Tokyo",
@@ -96,7 +96,7 @@ export const eastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Osaka Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Osaka" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Osaka" },
     ],
     areaServed: "Osaka, Japan",
     addressLocality: "Osaka",
@@ -173,7 +173,7 @@ export const eastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Nagoya Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Nagoya" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Nagoya" },
     ],
     areaServed: "Nagoya, Japan",
     addressLocality: "Nagoya",
@@ -251,7 +251,7 @@ export const eastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Seoul Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Seoul" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Seoul" },
     ],
     areaServed: "Seoul, South Korea",
     addressLocality: "Seoul",
@@ -328,7 +328,7 @@ export const eastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Taipei Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Taipei" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Taipei" },
     ],
     areaServed: "Taipei, Taiwan",
     addressLocality: "Taipei",
@@ -405,7 +405,7 @@ export const eastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Hsinchu Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Hsinchu" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Hsinchu" },
     ],
     areaServed: "Hsinchu, Taiwan",
     addressLocality: "Hsinchu",
@@ -482,7 +482,7 @@ export const eastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Hong Kong Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Hong+Kong" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Hong+Kong" },
     ],
     areaServed: "Hong Kong",
     addressLocality: "Hong Kong",

@@ -19,7 +19,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Amsterdam Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Amsterdam" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Amsterdam" },
     ],
     areaServed: "Amsterdam, Netherlands",
     addressLocality: "Amsterdam",
@@ -96,7 +96,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join The Hague Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=The+Hague" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=The+Hague" },
     ],
     areaServed: "The Hague, Netherlands",
     addressLocality: "The Hague",
@@ -173,7 +173,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Rotterdam Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Rotterdam" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Rotterdam" },
     ],
     areaServed: "Rotterdam, Netherlands",
     addressLocality: "Rotterdam",
@@ -250,7 +250,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Berlin Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Berlin" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Berlin" },
     ],
     areaServed: "Berlin, Germany",
     addressLocality: "Berlin",
@@ -327,7 +327,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Munich Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Munich" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Munich" },
     ],
     areaServed: "Munich, Germany",
     addressLocality: "Munich",
@@ -405,7 +405,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Frankfurt Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Frankfurt" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Frankfurt" },
     ],
     areaServed: "Frankfurt, Germany",
     addressLocality: "Frankfurt",
@@ -483,7 +483,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Hamburg Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Hamburg" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Hamburg" },
     ],
     areaServed: "Hamburg, Germany",
     addressLocality: "Hamburg",
@@ -560,7 +560,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Dublin Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Dublin" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Dublin" },
     ],
     areaServed: "Dublin, Ireland",
     addressLocality: "Dublin",
@@ -643,7 +643,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Paris Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Paris" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Paris" },
     ],
     areaServed: "Paris, France",
     addressLocality: "Paris",
@@ -720,7 +720,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Antwerp Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Antwerp" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Antwerp" },
     ],
     areaServed: "Antwerp, Belgium",
     addressLocality: "Antwerp",
@@ -797,7 +797,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Brussels Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Brussels" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Brussels" },
     ],
     areaServed: "Brussels, Belgium",
     addressLocality: "Brussels",
@@ -874,7 +874,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Zurich Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Zurich" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Zurich" },
     ],
     areaServed: "Zurich, Switzerland",
     addressLocality: "Zurich",
@@ -951,7 +951,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Geneva Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Geneva" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Geneva" },
     ],
     areaServed: "Geneva, Switzerland",
     addressLocality: "Geneva",
@@ -1029,7 +1029,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Vienna Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Vienna" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Vienna" },
     ],
     areaServed: "Vienna, Austria",
     addressLocality: "Vienna",
@@ -1107,7 +1107,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Stockholm Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Stockholm" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Stockholm" },
     ],
     areaServed: "Stockholm, Sweden",
     addressLocality: "Stockholm",
@@ -1184,7 +1184,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Copenhagen Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Copenhagen" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Copenhagen" },
     ],
     areaServed: "Copenhagen, Denmark",
     addressLocality: "Copenhagen",
@@ -1261,7 +1261,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Helsinki Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Helsinki" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Helsinki" },
     ],
     areaServed: "Helsinki, Finland",
     addressLocality: "Helsinki",
@@ -1339,7 +1339,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Oslo Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Oslo" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Oslo" },
     ],
     areaServed: "Oslo, Norway",
     addressLocality: "Oslo",
@@ -1417,7 +1417,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Lisbon Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Lisbon" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Lisbon" },
     ],
     areaServed: "Lisbon, Portugal",
     addressLocality: "Lisbon",
@@ -1495,7 +1495,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Barcelona Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Barcelona" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Barcelona" },
     ],
     areaServed: "Barcelona, Spain",
     addressLocality: "Barcelona",
@@ -1572,7 +1572,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Madrid Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Madrid" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Madrid" },
     ],
     areaServed: "Madrid, Spain",
     addressLocality: "Madrid",
@@ -1650,7 +1650,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Milan Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Milan" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Milan" },
     ],
     areaServed: "Milan, Italy",
     addressLocality: "Milan",
@@ -1727,7 +1727,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Rome Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Rome" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Rome" },
     ],
     areaServed: "Rome, Italy",
     addressLocality: "Rome",
@@ -1804,7 +1804,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Prague Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Prague" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Prague" },
     ],
     areaServed: "Prague, Czech Republic",
     addressLocality: "Prague",
@@ -1882,7 +1882,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Warsaw Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Warsaw" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Warsaw" },
     ],
     areaServed: "Warsaw, Poland",
     addressLocality: "Warsaw",
@@ -1959,7 +1959,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Tallinn Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Tallinn" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Tallinn" },
     ],
     areaServed: "Tallinn, Estonia",
     addressLocality: "Tallinn",
@@ -2036,7 +2036,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Eindhoven Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Eindhoven" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Eindhoven" },
     ],
     areaServed: "Eindhoven, Netherlands",
     addressLocality: "Eindhoven",
@@ -2113,7 +2113,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Delft Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Delft" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Delft" },
     ],
     areaServed: "Delft, Netherlands",
     addressLocality: "Delft",
@@ -2196,7 +2196,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Groningen Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Groningen" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Groningen" },
     ],
     areaServed: "Groningen, Netherlands",
     addressLocality: "Groningen",
@@ -2273,7 +2273,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Leiden Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Leiden" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Leiden" },
     ],
     areaServed: "Leiden, Netherlands",
     addressLocality: "Leiden",
@@ -2351,7 +2351,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Aachen Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Aachen" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Aachen" },
     ],
     areaServed: "Aachen, Germany",
     addressLocality: "Aachen",
@@ -2428,7 +2428,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Stuttgart Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Stuttgart" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Stuttgart" },
     ],
     areaServed: "Stuttgart, Germany",
     addressLocality: "Stuttgart",
@@ -2505,7 +2505,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Nuremberg Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Nuremberg" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Nuremberg" },
     ],
     areaServed: "Nuremberg, Germany",
     addressLocality: "Nuremberg",
@@ -2582,7 +2582,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Darmstadt Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Darmstadt" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Darmstadt" },
     ],
     areaServed: "Darmstadt, Germany",
     addressLocality: "Darmstadt",
@@ -2659,7 +2659,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Dresden Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Dresden" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Dresden" },
     ],
     areaServed: "Dresden, Germany",
     addressLocality: "Dresden",
@@ -2736,7 +2736,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Cologne Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Cologne" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Cologne" },
     ],
     areaServed: "Cologne, Germany",
     addressLocality: "Cologne",
@@ -2813,7 +2813,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Dusseldorf Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Dusseldorf" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Dusseldorf" },
     ],
     areaServed: "Dusseldorf, Germany",
     addressLocality: "Dusseldorf",
@@ -2891,7 +2891,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Leuven Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Leuven" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Leuven" },
     ],
     areaServed: "Leuven, Belgium",
     addressLocality: "Leuven",
@@ -2968,7 +2968,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Ghent Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Ghent" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Ghent" },
     ],
     areaServed: "Ghent, Belgium",
     addressLocality: "Ghent",
@@ -3045,7 +3045,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Lausanne Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Lausanne" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Lausanne" },
     ],
     areaServed: "Lausanne, Switzerland",
     addressLocality: "Lausanne",
@@ -3122,7 +3122,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Basel Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Basel" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Basel" },
     ],
     areaServed: "Basel, Switzerland",
     addressLocality: "Basel",
@@ -3199,7 +3199,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Cork Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Cork" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Cork" },
     ],
     areaServed: "Cork, Ireland",
     addressLocality: "Cork",
@@ -3276,7 +3276,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Galway Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Galway" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Galway" },
     ],
     areaServed: "Galway, Ireland",
     addressLocality: "Galway",
@@ -3354,7 +3354,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Porto Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Porto" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Porto" },
     ],
     areaServed: "Porto, Portugal",
     addressLocality: "Porto",
@@ -3431,7 +3431,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Braga Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Braga" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Braga" },
     ],
     areaServed: "Braga, Portugal",
     addressLocality: "Braga",
@@ -3508,7 +3508,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Valencia Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Valencia" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Valencia" },
     ],
     areaServed: "Valencia, Spain",
     addressLocality: "Valencia",
@@ -3585,7 +3585,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Seville Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Seville" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Seville" },
     ],
     areaServed: "Seville, Spain",
     addressLocality: "Seville",
@@ -3663,7 +3663,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Bologna Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Bologna" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Bologna" },
     ],
     areaServed: "Bologna, Italy",
     addressLocality: "Bologna",
@@ -3740,7 +3740,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Turin Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Turin" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Turin" },
     ],
     areaServed: "Turin, Italy",
     addressLocality: "Turin",
@@ -3818,7 +3818,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Padua Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Padua" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Padua" },
     ],
     areaServed: "Padua, Italy",
     addressLocality: "Padua",
@@ -3895,7 +3895,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Naples Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Naples" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Naples" },
     ],
     areaServed: "Naples, Italy",
     addressLocality: "Naples",
@@ -3973,7 +3973,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Florence Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Florence" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Florence" },
     ],
     areaServed: "Florence, Italy",
     addressLocality: "Florence",
@@ -4050,7 +4050,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Gothenburg Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Gothenburg" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Gothenburg" },
     ],
     areaServed: "Gothenburg, Sweden",
     addressLocality: "Gothenburg",
@@ -4127,7 +4127,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Uppsala Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Uppsala" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Uppsala" },
     ],
     areaServed: "Uppsala, Sweden",
     addressLocality: "Uppsala",
@@ -4204,7 +4204,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Lund Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Lund" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Lund" },
     ],
     areaServed: "Lund, Sweden",
     addressLocality: "Lund",
@@ -4287,7 +4287,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Tampere Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Tampere" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Tampere" },
     ],
     areaServed: "Tampere, Finland",
     addressLocality: "Tampere",
@@ -4364,7 +4364,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Oulu Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Oulu" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Oulu" },
     ],
     areaServed: "Oulu, Finland",
     addressLocality: "Oulu",
@@ -4442,7 +4442,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Trondheim Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Trondheim" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Trondheim" },
     ],
     areaServed: "Trondheim, Norway",
     addressLocality: "Trondheim",
@@ -4519,7 +4519,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Krakow Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Krakow" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Krakow" },
     ],
     areaServed: "Krakow, Poland",
     addressLocality: "Krakow",
@@ -4597,7 +4597,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Wroclaw Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Wroclaw" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Wroclaw" },
     ],
     areaServed: "Wroclaw, Poland",
     addressLocality: "Wroclaw",
@@ -4674,7 +4674,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Brno Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Brno" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Brno" },
     ],
     areaServed: "Brno, Czech Republic",
     addressLocality: "Brno",
@@ -4751,7 +4751,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Budapest Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Budapest" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Budapest" },
     ],
     areaServed: "Budapest, Hungary",
     addressLocality: "Budapest",
@@ -4829,7 +4829,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Bucharest Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Bucharest" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Bucharest" },
     ],
     areaServed: "Bucharest, Romania",
     addressLocality: "Bucharest",
@@ -4906,7 +4906,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Cluj-Napoca Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Cluj-Napoca" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Cluj-Napoca" },
     ],
     areaServed: "Cluj-Napoca, Romania",
     addressLocality: "Cluj-Napoca",
@@ -4983,7 +4983,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Sofia Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Sofia" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Sofia" },
     ],
     areaServed: "Sofia, Bulgaria",
     addressLocality: "Sofia",
@@ -5066,7 +5066,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Vilnius Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Vilnius" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Vilnius" },
     ],
     areaServed: "Vilnius, Lithuania",
     addressLocality: "Vilnius",
@@ -5143,7 +5143,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Riga Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Riga" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Riga" },
     ],
     areaServed: "Riga, Latvia",
     addressLocality: "Riga",
@@ -5220,7 +5220,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Ljubljana Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Ljubljana" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Ljubljana" },
     ],
     areaServed: "Ljubljana, Slovenia",
     addressLocality: "Ljubljana",
@@ -5297,7 +5297,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Zagreb Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Zagreb" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Zagreb" },
     ],
     areaServed: "Zagreb, Croatia",
     addressLocality: "Zagreb",
@@ -5374,7 +5374,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Athens Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Athens" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Athens" },
     ],
     areaServed: "Athens, Greece",
     addressLocality: "Athens",
@@ -5451,7 +5451,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Thessaloniki Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Thessaloniki" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Thessaloniki" },
     ],
     areaServed: "Thessaloniki, Greece",
     addressLocality: "Thessaloniki",
@@ -5528,7 +5528,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Nicosia Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Nicosia" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Nicosia" },
     ],
     areaServed: "Nicosia, Cyprus",
     addressLocality: "Nicosia",
@@ -5606,7 +5606,7 @@ export const europeCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Limassol Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Limassol" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Limassol" },
     ],
     areaServed: "Limassol, Cyprus",
     addressLocality: "Limassol",

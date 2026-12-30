@@ -30,6 +30,7 @@ describe("resolveCityBox", () => {
     const box = resolveCityBox("Dallas", state([], [booked]));
     expect(box.heading).toBe("Next Dallas show: Sunday, April 11");
     expect(box.button).toBe("Email Me the Link");
+    expect(box.showHref).toBe(`/events/${booked.slug}`);
     expect(box.details?.length).toBeGreaterThan(0);
   });
 

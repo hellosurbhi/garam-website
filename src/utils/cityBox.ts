@@ -12,8 +12,10 @@ export interface CityBox {
   done: string;
   /** Time, venue and address of a booked show with no ticket link. */
   details?: string[];
+  /** Page of the booked show the heading names. */
+  showHref?: string;
   /** What a presale box says once its sales open. */
-  opened?: Omit<CityBox, "details" | "opened"> & { at: string };
+  opened?: Omit<CityBox, "details" | "opened" | "showHref"> & { at: string };
 }
 
 /** Ticketed shows a visitor can buy right now. */
@@ -24,7 +26,7 @@ export function getOnSaleEvents(
   return ticketed.filter((e) => !e.soldOut && !isAwaitingOnSale(e, now));
 }
 
-type Words = Omit<CityBox, "source" | "details" | "heading"> & {
+type Words = Omit<CityBox, "source" | "details" | "showHref" | "heading"> & {
   heading: string;
 };
 
@@ -52,13 +54,15 @@ export function resolveCityBox(
   };
 
   const [next, ...later] = unlinked;
-  const announced = (details?: string[]) =>
-    box(
+  const announced = (details?: string[]) => ({
+    ...box(
       CITY_BOX.announced,
       "city_announced",
       `${weekdayName(next.isoDate!)}, ${monthDay(next.isoDate!)}`,
       details,
-    );
+    ),
+    showHref: `/events/${next.slug}`,
+  });
   if (!ticketed.length) {
     if (!next?.isoDate) return box(CITY_BOX.noDate, "city_no_date");
     return announced([

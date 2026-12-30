@@ -20,7 +20,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the Edison Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Edison&state=NJ",
+        href: "/apply#city=Edison&state=NJ",
       },
     ],
     areaServed: "Edison, New Jersey",
@@ -105,7 +105,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the Parsippany Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Parsippany&state=NJ",
+        href: "/apply#city=Parsippany&state=NJ",
       },
     ],
     areaServed: "Parsippany, New Jersey",
@@ -191,7 +191,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Get Boston Tickets", href: "/tickets" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Boston&state=MA",
+        href: "/apply#city=Boston&state=MA",
       },
     ],
     areaServed: "Boston, Massachusetts",
@@ -276,7 +276,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the CT Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Stamford&state=CT",
+        href: "/apply#city=Stamford&state=CT",
       },
     ],
     areaServed: "Stamford, Connecticut",
@@ -362,7 +362,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the New Haven Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=New+Haven&state=CT",
+        href: "/apply#city=New+Haven&state=CT",
       },
     ],
     areaServed: "New Haven, Connecticut",
@@ -441,7 +441,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the Providence Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Providence&state=RI",
+        href: "/apply#city=Providence&state=RI",
       },
     ],
     areaServed: "Providence, Rhode Island",
@@ -521,7 +521,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the Pittsburgh Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Pittsburgh&state=PA",
+        href: "/apply#city=Pittsburgh&state=PA",
       },
     ],
     areaServed: "Pittsburgh, Pennsylvania",
@@ -607,7 +607,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the State College Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=State+College&state=PA",
+        href: "/apply#city=State+College&state=PA",
       },
     ],
     areaServed: "State College, Pennsylvania",
@@ -692,7 +692,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the Buffalo Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Buffalo&state=NY",
+        href: "/apply#city=Buffalo&state=NY",
       },
     ],
     areaServed: "Buffalo, New York",
@@ -777,7 +777,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the Syracuse Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Syracuse&state=NY",
+        href: "/apply#city=Syracuse&state=NY",
       },
     ],
     areaServed: "Syracuse, New York",
@@ -856,7 +856,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the Ithaca Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Ithaca&state=NY",
+        href: "/apply#city=Ithaca&state=NY",
       },
     ],
     areaServed: "Ithaca, New York",
@@ -942,7 +942,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the Rochester Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Rochester&state=NY",
+        href: "/apply#city=Rochester&state=NY",
       },
     ],
     areaServed: "Rochester, New York",
@@ -1021,7 +1021,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the Albany Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Albany&state=NY",
+        href: "/apply#city=Albany&state=NY",
       },
     ],
     areaServed: "Albany, New York",
@@ -1101,7 +1101,7 @@ export const usNortheastCities: Record<string, CityData> = {
       { label: "Join the Stony Brook Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Stony+Brook&state=NY",
+        href: "/apply#city=Stony+Brook&state=NY",
       },
     ],
     areaServed: "Stony Brook, New York",

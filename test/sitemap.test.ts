@@ -1,81 +1,53 @@
 import { describe, it, expect } from "vitest";
-import { cities } from "../src/data/cities";
+import { isSitemapPage, sitemapLastmod } from "../src/utils/sitemap";
 
 const SITE = "https://garammasaladating.com";
-
-function sitemapFilter(page: string): boolean {
-  if (page.includes("?")) return false;
-  if (
-    page.includes("/admin") ||
-    page.includes("/contestant-prep") ||
-    page.includes("/waiver") ||
-    page.includes("/cuffing-season")
-  )
-    return false;
-  return true;
-}
-
-describe("sitemap filter", () => {
-  it("excludes /admin", () => {
-    expect(sitemapFilter(`${SITE}/admin`)).toBe(false);
+const article = `${SITE}/journal/cuffing-season-desi-edition`;
+const included = (path: string) =>
+  isSitemapPage(`${SITE}${path}`, {
+    redirects: { "/events/old-date": {} },
+    withdrawnUrls: new Set([`${SITE}/events/canceled-show`]),
+    articleUrls: new Set([article]),
   });
 
-  it("excludes /contestant-prep", () => {
-    expect(sitemapFilter(`${SITE}/contestant-prep`)).toBe(false);
+describe("isSitemapPage", () => {
+  it.each([
+    "/admin",
+    "/consent",
+    "/contestant-portal",
+    "/contestant-prep",
+    "/cuffing-season",
+    "/stage-waiver",
+    "/thank-you",
+    "/waiver",
+    "/tickets?ref=email",
+    "/events/old-date",
+    "/events/canceled-show",
+    "/journal/not-published-yet",
+  ])("leaves out %s", (path) => {
+    expect(included(path)).toBe(false);
   });
 
-  it("excludes /waiver", () => {
-    expect(sitemapFilter(`${SITE}/waiver`)).toBe(false);
-  });
-
-  it("excludes /cuffing-season (gated share link, not meant to rank)", () => {
-    expect(sitemapFilter(`${SITE}/cuffing-season`)).toBe(false);
-  });
-
-  it("includes /singles-mixers (evergreen SEO landing page)", () => {
-    expect(sitemapFilter(`${SITE}/singles-mixers`)).toBe(true);
-  });
-
-  it("excludes URLs with query params", () => {
-    expect(sitemapFilter(`${SITE}/tickets?ref=email`)).toBe(false);
-  });
-
-  it("includes canonical pages", () => {
-    expect(sitemapFilter(`${SITE}/`)).toBe(true);
-    expect(sitemapFilter(`${SITE}/tickets`)).toBe(true);
-    expect(sitemapFilter(`${SITE}/apply`)).toBe(true);
-    expect(sitemapFilter(`${SITE}/faq`)).toBe(true);
+  it.each([
+    "/",
+    "/apply",
+    "/links",
+    "/cities/manhattan",
+    "/events/manhattan-2027-01-29",
+    "/journal",
+    "/journal/cuffing-season-desi-edition",
+    "/journal/situationship-masterclass",
+    "/singles-mixers",
+  ])("lists %s", (path) => {
+    expect(included(path)).toBe(true);
   });
 });
 
-describe("city pages in sitemap", () => {
-  const citySlugs = Object.keys(cities);
+describe("sitemapLastmod", () => {
+  const now = new Date("2026-12-29T12:00:00Z");
 
-  it("has at least one city", () => {
-    expect(citySlugs.length).toBeGreaterThan(0);
-  });
-
-  it("all city URLs pass the sitemap filter", () => {
-    for (const slug of citySlugs) {
-      const url = `${SITE}/cities/${slug}`;
-      expect(sitemapFilter(url)).toBe(true);
-    }
-  });
-
-  it("no city URL contains www or http://", () => {
-    for (const slug of citySlugs) {
-      const url = `${SITE}/cities/${slug}`;
-      expect(url).not.toContain("www.");
-      expect(url).not.toContain("http://");
-    }
-  });
-
-  it("all city URLs start with the canonical HTTPS origin", () => {
-    for (const slug of citySlugs) {
-      const url = `${SITE}/cities/${slug}`;
-      const parsed = new URL(url);
-      expect(parsed.protocol).toBe("https:");
-      expect(parsed.hostname).toBe("garammasaladating.com");
-    }
+  it("keeps the authored date and never reports a future one", () => {
+    expect(sitemapLastmod("2026-10-07", now)).toEqual(new Date("2026-10-07"));
+    expect(sitemapLastmod("2027-01-07", now)).toBeUndefined();
   });
 });

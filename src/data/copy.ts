@@ -150,6 +150,8 @@ export const PAGES = {
     waitlistLoading: "Loading waitlist cities…",
     waitlistEmpty: "Want a show near you? Request your city below.",
     soonBadge: "Tickets soon",
+    buyLabel: "Grab My Spot",
+    soldOutLabel: "Sold Out",
     intro:
       "Two real singles. One blind date on stage. 250 people watching. Pick your show below.",
   },

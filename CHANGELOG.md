@@ -1,5 +1,16 @@
 # Changelog
 
+## feat(seo): get every page that belongs in Google into Google (2026-12-29)
+
+- Show pages for upcoming shows are linked from ticket cards and city pages.
+- The first mention of a city in an article links to its page.
+- Automatic related articles stay within the same topic.
+- City apply links, ticket tracking links and the sitemap no longer waste
+  Google's visits or leave pages out.
+- The sitemap sends no date for an article whose update date is still in the future.
+- "Date to be announced" pages go to their city page, and a film title or a state
+  name is no longer linked as a city.
+
 ## content: couples matched and audience split now agree (2026-12-30)
 
 - The home page and banner say 40+ couples matched, not 13.

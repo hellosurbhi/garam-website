@@ -35,9 +35,37 @@ function wireBfcacheRestore(): void {
 }
 
 /**
- * Wires `[data-go-ticket]` anchors now and when server islands insert them: stamps a
- * stable event_id, forwards UTMs onto the `/api/go/[slug]` href, and on
- * click fires `checkout_opened` (-> InitiateCheckout) before navigating to
+ * Adds the event id and UTMs to the checkout href.
+ * WHY on press, not on page load: search engines run the page, then followed
+ * every stamped address and listed each as its own page (a new id per load).
+ */
+function stampAttribution(anchor: HTMLAnchorElement): void {
+  try {
+    const url = new URL(anchor.href, window.location.origin);
+    url.searchParams.set("eid", anchor.dataset.eventId ?? "");
+    const stored = getStoredUtms();
+    const params = new URLSearchParams(window.location.search);
+    const forwarded: Record<string, string | undefined> = {
+      utm_source: stored.utmSource ?? params.get("utm_source") ?? undefined,
+      utm_medium: stored.utmMedium ?? params.get("utm_medium") ?? undefined,
+      utm_campaign:
+        stored.utmCampaign ?? params.get("utm_campaign") ?? undefined,
+      utm_content: stored.utmContent ?? params.get("utm_content") ?? undefined,
+      utm_term: stored.utmTerm ?? params.get("utm_term") ?? undefined,
+    };
+    for (const [key, value] of Object.entries(forwarded)) {
+      if (value) url.searchParams.set(key, value);
+    }
+    anchor.href = url.toString();
+  } catch {
+    /* keep the plain /api/go/[slug] href if URL construction fails */
+  }
+}
+
+/**
+ * Wires `[data-go-ticket]` anchors now and when server islands insert them: gives each a
+ * stable event_id, adds it and the UTMs to the `/api/go/[slug]` href when the
+ * link is pressed, and on click fires `checkout_opened` (-> InitiateCheckout) before navigating to
  * checkout.
  *
  * Extracted out of EventTicketCta.astro (the /events/[slug] page's CTA) so
@@ -89,29 +117,19 @@ export function wireTicketCtaTracking(): void {
       const eid = crypto.randomUUID();
       anchor.dataset.eventId = eid;
 
-      try {
-        const url = new URL(anchor.href, window.location.origin);
-        url.searchParams.set("eid", eid);
-        const stored = getStoredUtms();
-        const params = new URLSearchParams(window.location.search);
-        const forwarded: Record<string, string | undefined> = {
-          utm_source: stored.utmSource ?? params.get("utm_source") ?? undefined,
-          utm_medium: stored.utmMedium ?? params.get("utm_medium") ?? undefined,
-          utm_campaign:
-            stored.utmCampaign ?? params.get("utm_campaign") ?? undefined,
-          utm_content:
-            stored.utmContent ?? params.get("utm_content") ?? undefined,
-          utm_term: stored.utmTerm ?? params.get("utm_term") ?? undefined,
-        };
-        for (const [key, value] of Object.entries(forwarded)) {
-          if (value) url.searchParams.set(key, value);
-        }
-        anchor.href = url.toString();
-      } catch {
-        /* keep the plain /api/go/[slug] href if URL construction fails */
+      // Every way of opening a link starts with one of these, before the
+      // browser reads the href.
+      for (const type of [
+        "pointerdown",
+        "keydown",
+        "contextmenu",
+        "auxclick",
+      ]) {
+        anchor.addEventListener(type, () => stampAttribution(anchor));
       }
 
       anchor.addEventListener("click", (e) => {
+        stampAttribution(anchor);
         // Click-guard: a second click/tap/Enter during the loading window
         // (CSS also sets pointer-events: none on [aria-busy], but that
         // doesn't stop keyboard activation) must not re-fire capture() below

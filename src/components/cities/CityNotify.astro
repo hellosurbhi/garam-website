@@ -13,6 +13,7 @@ interface Props {
   citySlug: string;
   /** Time, venue and address of a booked show. */
   details?: string[];
+  showHref?: string;
   opened?: CityBox["opened"];
 }
 
@@ -25,6 +26,7 @@ const {
   city,
   citySlug,
   details = [],
+  showHref,
   opened,
 } = Astro.props;
 ---
@@ -37,7 +39,15 @@ const {
   data-opened={opened && JSON.stringify(opened)}
   data-ph-view={`email_${source}`}
 >
-  <h2 class="city-notify__title">{heading}</h2>
+  <h2 class="city-notify__title">
+    {showHref ? (
+      <a href={showHref} class="city-notify__show">
+        {heading}
+      </a>
+    ) : (
+      heading
+    )}
+  </h2>
   {details.map((line) => (
     <p class="city-notify__detail">{line}</p>
   ))}
@@ -147,6 +157,16 @@ const {
     font-weight: 600;
     color: var(--charcoal);
     text-wrap: balance;
+  }
+
+  /* Padding widens the tap area without moving the text. */
+  .city-notify__show {
+    display: inline-block;
+    color: inherit;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    padding-block: 10px;
+    margin-block: -10px;
   }
 
   .city-notify__detail {

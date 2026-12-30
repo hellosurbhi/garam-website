@@ -71,7 +71,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Auckland Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Auckland" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Auckland" },
     ],
     areaServed: "Auckland, New Zealand",
     addressLocality: "Auckland",
@@ -148,7 +148,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Wellington Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Wellington" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Wellington" },
     ],
     areaServed: "Wellington, New Zealand",
     addressLocality: "Wellington",
@@ -225,7 +225,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Christchurch Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Christchurch" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Christchurch" },
     ],
     areaServed: "Christchurch, New Zealand",
     addressLocality: "Christchurch",
@@ -303,7 +303,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Fiji Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Fiji" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Fiji" },
     ],
     areaServed: "Fiji",
     addressLocality: "Suva",
@@ -379,7 +379,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Nadi Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Nadi" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Nadi" },
     ],
     areaServed: "Nadi, Fiji",
     addressLocality: "Nadi",
@@ -452,7 +452,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     relatedArticleSlugs: ["nri-dating-challenges", "irl-dating-revival"],
     ctas: [
       { label: "Join the Lautoka Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Lautoka" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Lautoka" },
     ],
     areaServed: "Lautoka, Fiji",
     addressLocality: "Lautoka",
@@ -532,7 +532,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Nairobi Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Nairobi" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Nairobi" },
     ],
     areaServed: "Nairobi, Kenya",
     addressLocality: "Nairobi",
@@ -609,7 +609,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Mombasa Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Mombasa" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Mombasa" },
     ],
     areaServed: "Mombasa, Kenya",
     addressLocality: "Mombasa",
@@ -687,7 +687,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Dar es Salaam Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Dar+es+Salaam" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Dar+es+Salaam" },
     ],
     areaServed: "Dar es Salaam, Tanzania",
     addressLocality: "Dar es Salaam",
@@ -764,7 +764,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Johannesburg Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Johannesburg" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Johannesburg" },
     ],
     areaServed: "Johannesburg, South Africa",
     addressLocality: "Johannesburg",
@@ -847,7 +847,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Durban Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Durban" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Durban" },
     ],
     areaServed: "Durban, South Africa",
     addressLocality: "Durban",
@@ -930,7 +930,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Cape Town Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Cape+Town" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Cape+Town" },
     ],
     areaServed: "Cape Town, South Africa",
     addressLocality: "Cape Town",
@@ -1008,7 +1008,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Mauritius Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Mauritius" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Mauritius" },
     ],
     areaServed: "Mauritius",
     addressLocality: "Port Louis",
@@ -1093,7 +1093,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Port of Spain Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Port+of+Spain" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Port+of+Spain" },
     ],
     areaServed: "Port of Spain, Trinidad and Tobago",
     addressLocality: "Port of Spain",
@@ -1176,7 +1176,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the San Fernando Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=San+Fernando" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=San+Fernando" },
     ],
     areaServed: "San Fernando, Trinidad and Tobago",
     addressLocality: "San Fernando",
@@ -1259,7 +1259,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Chaguanas Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Chaguanas" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Chaguanas" },
     ],
     areaServed: "Chaguanas, Trinidad and Tobago",
     addressLocality: "Chaguanas",
@@ -1342,7 +1342,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Georgetown Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Georgetown" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Georgetown" },
     ],
     areaServed: "Georgetown, Guyana",
     addressLocality: "Georgetown",
@@ -1424,7 +1424,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the New Amsterdam Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=New+Amsterdam" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=New+Amsterdam" },
     ],
     areaServed: "New Amsterdam, Guyana",
     addressLocality: "New Amsterdam",
@@ -1507,7 +1507,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Paramaribo Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Paramaribo" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Paramaribo" },
     ],
     areaServed: "Paramaribo, Suriname",
     addressLocality: "Paramaribo",
@@ -1590,7 +1590,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Panama City Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Panama+City" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Panama+City" },
     ],
     areaServed: "Panama City, Panama",
     addressLocality: "Panama City",
@@ -1673,7 +1673,7 @@ export const internationalOtherCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the San Juan Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=San+Juan" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=San+Juan" },
     ],
     areaServed: "San Juan, Puerto Rico",
     addressLocality: "San Juan",

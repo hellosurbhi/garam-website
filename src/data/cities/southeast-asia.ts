@@ -19,7 +19,7 @@ export const southeastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Bangkok Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Bangkok" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Bangkok" },
     ],
     areaServed: "Bangkok, Thailand",
     addressLocality: "Bangkok",
@@ -96,7 +96,7 @@ export const southeastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Chiang Mai Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Chiang+Mai" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Chiang+Mai" },
     ],
     areaServed: "Chiang Mai, Thailand",
     addressLocality: "Chiang Mai",
@@ -176,7 +176,7 @@ export const southeastAsiaCities: Record<string, CityData> = {
       { label: "Join the Saigon Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Ho+Chi+Minh+City",
+        href: "/apply#city=Ho+Chi+Minh+City",
       },
     ],
     areaServed: "Ho Chi Minh City, Vietnam",
@@ -255,7 +255,7 @@ export const southeastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Manila Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Manila" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Manila" },
     ],
     areaServed: "Manila, Philippines",
     addressLocality: "Manila",
@@ -332,7 +332,7 @@ export const southeastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Colombo Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Colombo" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Colombo" },
     ],
     areaServed: "Colombo, Sri Lanka",
     addressLocality: "Colombo",
@@ -410,7 +410,7 @@ export const southeastAsiaCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Kandy Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Kandy" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Kandy" },
     ],
     areaServed: "Kandy, Sri Lanka",
     addressLocality: "Kandy",

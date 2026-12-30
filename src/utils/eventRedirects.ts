@@ -33,9 +33,14 @@ export function buildEndedShowRedirects(
   );
 }
 
-/** Generate direct redirects without renaming a show's permanent slug. */
+/**
+ * Generate direct redirects without renaming a show's permanent slug.
+ * `suppressed` are "date to be announced" entries with no page right now
+ * because their city has a show booked.
+ */
 export function buildEventRedirects(
   events: readonly EventEntry[],
+  suppressed: readonly EventEntry[] = [],
 ): Record<string, EventRedirect> {
   const owners = new Map<string, EventEntry>();
   for (const event of events) {
@@ -69,6 +74,15 @@ export function buildEventRedirects(
         };
       }
     }
+  }
+  // WHY: a "date to be announced" page says less than its city page, and no
+  // page links to it. Temporary, because the address may earn a show later.
+  for (const { slug, citySlug } of suppressed) {
+    if (!citySlug) continue;
+    redirects[`/events/${slug}`] = {
+      destination: `/cities/${citySlug}`,
+      status: 307,
+    };
   }
   return redirects;
 }

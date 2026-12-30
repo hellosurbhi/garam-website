@@ -21,7 +21,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Chicago Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Chicago&state=IL",
+        href: "/apply#city=Chicago&state=IL",
       },
     ],
     areaServed: "Chicago, Illinois",
@@ -109,7 +109,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Champaign Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Champaign&state=IL",
+        href: "/apply#city=Champaign&state=IL",
       },
     ],
     areaServed: "Champaign, Illinois",
@@ -195,7 +195,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Detroit Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Detroit&state=MI",
+        href: "/apply#city=Detroit&state=MI",
       },
     ],
     areaServed: "Detroit, Michigan",
@@ -281,7 +281,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Ann Arbor Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Ann+Arbor&state=MI",
+        href: "/apply#city=Ann+Arbor&state=MI",
       },
     ],
     areaServed: "Ann Arbor, Michigan",
@@ -367,7 +367,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Columbus Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Columbus&state=OH",
+        href: "/apply#city=Columbus&state=OH",
       },
     ],
     areaServed: "Columbus, Ohio",
@@ -452,7 +452,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Cincinnati Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Cincinnati&state=OH",
+        href: "/apply#city=Cincinnati&state=OH",
       },
     ],
     areaServed: "Cincinnati, Ohio",
@@ -538,7 +538,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Cleveland Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Cleveland&state=OH",
+        href: "/apply#city=Cleveland&state=OH",
       },
     ],
     areaServed: "Cleveland, Ohio",
@@ -624,7 +624,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Minneapolis Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Minneapolis&state=MN",
+        href: "/apply#city=Minneapolis&state=MN",
       },
     ],
     areaServed: "Minneapolis, Minnesota",
@@ -710,7 +710,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Indianapolis Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Indianapolis&state=IN",
+        href: "/apply#city=Indianapolis&state=IN",
       },
     ],
     areaServed: "Indianapolis, Indiana",
@@ -795,7 +795,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the West Lafayette Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=West+Lafayette&state=IN",
+        href: "/apply#city=West+Lafayette&state=IN",
       },
     ],
     areaServed: "West Lafayette, Indiana",
@@ -880,7 +880,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Bloomington Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Bloomington&state=IN",
+        href: "/apply#city=Bloomington&state=IN",
       },
     ],
     areaServed: "Bloomington, Indiana",
@@ -965,7 +965,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Milwaukee Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Milwaukee&state=WI",
+        href: "/apply#city=Milwaukee&state=WI",
       },
     ],
     areaServed: "Milwaukee, Wisconsin",
@@ -1052,7 +1052,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Madison Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Madison&state=WI",
+        href: "/apply#city=Madison&state=WI",
       },
     ],
     areaServed: "Madison, Wisconsin",
@@ -1138,7 +1138,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Kansas City Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Kansas+City&state=MO",
+        href: "/apply#city=Kansas+City&state=MO",
       },
     ],
     areaServed: "Kansas City, Missouri",
@@ -1224,7 +1224,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the St. Louis Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=St.+Louis&state=MO",
+        href: "/apply#city=St.+Louis&state=MO",
       },
     ],
     areaServed: "St. Louis, Missouri",
@@ -1310,7 +1310,7 @@ export const usMidwestCities: Record<string, CityData> = {
       { label: "Join the Iowa City Waitlist", href: "#waitlist" },
       {
         label: "Apply to Be a Contestant",
-        href: "/apply?city=Iowa+City&state=IA",
+        href: "/apply#city=Iowa+City&state=IA",
       },
     ],
     areaServed: "Iowa City, Iowa",
@@ -1387,7 +1387,7 @@ export const usMidwestCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Ames Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Ames&state=IA" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Ames&state=IA" },
     ],
     areaServed: "Ames, Iowa",
     addressLocality: "Ames",
@@ -1469,7 +1469,7 @@ export const usMidwestCities: Record<string, CityData> = {
     ],
     ctas: [
       { label: "Join the Omaha Waitlist", href: "#waitlist" },
-      { label: "Apply to Be a Contestant", href: "/apply?city=Omaha&state=NE" },
+      { label: "Apply to Be a Contestant", href: "/apply#city=Omaha&state=NE" },
     ],
     areaServed: "Omaha, Nebraska",
     addressLocality: "Omaha",

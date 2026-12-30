@@ -18,6 +18,10 @@ function buildAnchor(
   return anchor;
 }
 
+function press(anchor: HTMLAnchorElement, type = "pointerdown") {
+  anchor.dispatchEvent(new Event(type, { bubbles: true }));
+}
+
 function click(anchor: HTMLAnchorElement, init: MouseEventInit = {}) {
   anchor.dispatchEvent(
     new MouseEvent("click", { bubbles: true, cancelable: true, ...init }),
@@ -46,6 +50,7 @@ describe("wireTicketCtaTracking", () => {
     const anchor = island.querySelector<HTMLAnchorElement>("a")!;
     const eventId = anchor.dataset.eventId;
     expect(eventId).toBeTruthy();
+    press(anchor);
     expect(new URL(anchor.href).searchParams.get("eid")).toBe(eventId);
     expect(new URL(anchor.href).searchParams.get("utm_source")).toBe(
       "instagram",
@@ -84,10 +89,29 @@ describe("wireTicketCtaTracking", () => {
     });
     const anchor = buildAnchor();
     wireTicketCtaTracking();
+    press(anchor);
     const url = new URL(anchor.href);
     expect(url.searchParams.get("utm_source")).toBe("instagram");
     expect(url.searchParams.get("utm_medium")).toBe("paid");
   });
+
+  it("leaves the address plain until the link is pressed", () => {
+    const anchor = buildAnchor();
+    wireTicketCtaTracking();
+    expect(anchor.getAttribute("href")).toBe("/api/go/manhattan-2099-12-31");
+  });
+
+  it.each(["pointerdown", "keydown", "contextmenu", "auxclick", "click"])(
+    "adds the event id to the address on %s",
+    (type) => {
+      const anchor = buildAnchor({ target: "_blank" });
+      wireTicketCtaTracking();
+      press(anchor, type);
+      expect(new URL(anchor.href).searchParams.get("eid")).toBe(
+        anchor.dataset.eventId,
+      );
+    },
+  );
 
   it("fires checkout_opened on click", () => {
     // target="_blank" isolates this assertion to capture() alone: the

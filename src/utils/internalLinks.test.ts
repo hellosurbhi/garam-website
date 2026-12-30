@@ -3,7 +3,7 @@ import { evenLinks, withMinimumLinks } from "./internalLinks";
 import { CITY_LINKS_PER_PAGE, cityLinkGraph } from "./cityLinks";
 import type { LinkNode } from "./internalLinks";
 import { cities } from "../data/cities";
-import { journalPostsPublished } from "../data/journal";
+import { journalPostsPublished, journalTopics } from "../data/journal";
 
 function inboundCounts(graph: Map<string, string[]>): number[] {
   const counts = new Map([...graph.keys()].map((k) => [k, 0]));
@@ -43,11 +43,20 @@ describe("withMinimumLinks", () => {
     expect(graph.get("other")).not.toContain("orphan");
   });
 
+  it("uses an unrelated page only when no related page is left", () => {
+    const orphans = ["a", "b", "c", "d", "e"].map((id) => node(id, [], "x"));
+    const graph = withMinimumLinks([...orphans, node("other", [], "z")], 4);
+    for (const { id } of orphans) {
+      expect(graph.get("other")).not.toContain(id);
+    }
+  });
+
   it("gives every published article at least 3 inbound links", () => {
     const graph = withMinimumLinks(
       journalPostsPublished.map((p) => ({
         id: p.slug,
         links: p.relatedSlugs ?? [],
+        group: journalTopics.get(p.slug),
       })),
     );
     expect(Math.min(...inboundCounts(graph))).toBeGreaterThanOrEqual(3);

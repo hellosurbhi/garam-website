@@ -115,7 +115,7 @@ export function ApplySuccessPanel({
                   <a
                     href={`/api/go/${show.slug}`}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     className={styles.successTicketButton}
                     data-go-ticket
                     data-event-slug={show.slug}

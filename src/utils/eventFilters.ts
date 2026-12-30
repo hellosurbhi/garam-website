@@ -1,5 +1,4 @@
-import { isDisplayable } from "@/data/events";
-import type { EventEntry } from "@/data/events";
+import { isDisplayable, type EventEntry } from "@/data/events";
 import { showDay } from "@/utils/eventZone";
 import type { DayClock } from "@/utils/eventZone";
 

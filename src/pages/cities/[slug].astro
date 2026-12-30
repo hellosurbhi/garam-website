@@ -26,6 +26,7 @@ import { YOUTUBE_VIDEO_ID } from "@/lib/constants";
 import { getOnSaleEvents, resolveCityBox } from "@/utils/cityBox";
 import { monthDay } from "@/utils/eventDate";
 import { cityLinkGraph } from "@/utils/cityLinks";
+import { buildCityJsonLd } from "@/utils/cityJsonLd";
 
 export function getStaticPaths() {
   const links = cityLinkGraph();
@@ -59,43 +60,11 @@ const onSale = getOnSaleEvents(ticketed);
 
 const cityPageUrl = `https://garammasaladating.com/cities/${city.slug}`;
 
-function buildCityJsonLd(c: CityData): string {
-  const graph: Record<string, unknown>[] = [
-    {
-      "@type": "LocalBusiness",
-      name: "Garam Masala Dating",
-      url: "https://garammasaladating.com",
-      areaServed: c.areaServed,
-    },
-    {
-      "@type": "WebPage",
-      "@id": cityPageUrl,
-      url: cityPageUrl,
-      name: c.titleTag,
-      description,
-      inLanguage: "en-US",
-      isPartOf: {
-        "@type": "WebSite",
-        "@id": "https://garammasaladating.com",
-      },
-    },
-  ];
-
-  if (faqItems && faqItems.length > 0) {
-    graph.push({
-      "@type": "FAQPage",
-      mainEntity: faqItems.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    });
-  }
-
-  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
-}
-
-const cityJsonLd = buildCityJsonLd(city);
+const cityJsonLd = buildCityJsonLd({
+  ...city,
+  metaDescription: description,
+  faqItems,
+});
 const cityEventSchemas = buildEventSchemas(confirmed);
 
 const speakableJsonLd = JSON.stringify({
@@ -188,8 +157,19 @@ const boxProps = {
                 <CityEventTicketEmbed event={event} citySlug={city.slug} />
               ) : (
                 <div class="city-also">
-                  {announcedDetails(event).map((line) => (
-                    <p class="city-also__line">{line}</p>
+                  {announcedDetails(event).map((line, i) => (
+                    <p class="city-also__line">
+                      {i === 0 ? (
+                        <a
+                          href={`/events/${event.slug}`}
+                          class="city-also__show"
+                        >
+                          {line}
+                        </a>
+                      ) : (
+                        line
+                      )}
+                    </p>
                   ))}
                   <p class="city-also__line">{CITY_PAGE.notOnSale}</p>
                 </div>
@@ -278,7 +258,7 @@ const boxProps = {
                 <a
                   href={`/api/go/${event.slug}`}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   class="city-cta city-cta--primary"
                   data-go-ticket
                   data-no-utm-forward={utmOptOut(event)}
@@ -473,6 +453,15 @@ const boxProps = {
     font-size: 16px;
     line-height: 1.5;
     color: var(--charcoal);
+  }
+
+  /* Padding widens the tap area without moving the text. */
+  .city-also__show {
+    display: inline-block;
+    color: inherit;
+    text-underline-offset: 3px;
+    padding-block: 12px;
+    margin-block: -12px;
   }
 
   .city-h1 {

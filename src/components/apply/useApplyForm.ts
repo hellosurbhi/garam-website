@@ -32,7 +32,12 @@ import { verifyTurnstileBestEffort } from "./verifyTurnstile";
 
 function getUrlCityParams() {
   if (typeof window === "undefined") return null;
-  const params = new URLSearchParams(window.location.search);
+  // WHY the part after #: search engines read /apply?city=... as hundreds of
+  // copies of one page. The query form stays for links already shared.
+  const fromHash = new URLSearchParams(window.location.hash.slice(1));
+  const params = fromHash.has("city")
+    ? fromHash
+    : new URLSearchParams(window.location.search);
   const city = params.get("city");
   const state = params.get("state");
   return city ? { city, state: state ?? "" } : null;

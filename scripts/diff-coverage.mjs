@@ -109,6 +109,15 @@ export function importContinuationLinesFor(source) {
 const TYPE_OPEN_RE = /^\s*(export\s+)?(declare\s+)?(type|interface)\s+\w/;
 const REEXPORT_OPEN_RE = /^\s*export\s+(type\s+)?\{[^}]*$/;
 
+// A type alias needs no semicolon, so it also ends where neither this line nor
+// the next one asks for more.
+function aliasEnds(code, source, i) {
+  if (code.endsWith(";")) return true;
+  if (/(=|\||&|\?|:|<|\bextends)$/.test(code)) return false;
+  const next = source.slice(i + 1).find((l) => !/^\s*($|\/\/|\/\*|\*)/.test(l));
+  return !/^\s*([|&?:>=]|extends\b)/.test(next ?? "");
+}
+
 // Interface bodies, type union members and re-export lists are erased or
 // hoisted, so like import lists they can never have a statementMap entry.
 // WHY lines are only added once the block closes: a scan that loses its place
@@ -139,7 +148,7 @@ export function typeOnlyLinesFor(source) {
     }
     const closed = open.closesOnBrace
       ? open.braced && open.depth === 0
-      : open.depth === 0 && code.endsWith(";");
+      : open.depth === 0 && aliasEnds(code, source, i);
     if (!closed) continue;
     for (let line = open.start; line <= i; line++) lines.add(line + 1);
     open = null;

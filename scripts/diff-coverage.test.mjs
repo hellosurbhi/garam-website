@@ -76,3 +76,14 @@ describe("typeOnlyLinesFor", () => {
     expect(found("interface A {\n  b: string;")).toEqual([]);
   });
 });
+
+describe("typeOnlyLinesFor without semicolons", () => {
+  const found = (source) => [...typeOnlyLinesFor(source.split("\n"))];
+
+  it("stops at the end of the alias", () => {
+    expect(found("type A = string\nexport const b = 1;")).toEqual([1]);
+    expect(
+      found("type A =\n  | string\n  // note\n  | number\nrun();"),
+    ).toEqual([1, 2, 3, 4]);
+  });
+});

@@ -890,7 +890,7 @@ export const attachmentPsychologyDesiPosts: JournalPost[] = [
     metaDescription:
       "You're on a date but you're also evaluating the next date, the arranged meeting your mom mentioned and whether you picked the right restaurant. Presence is a superpower. Here's how to build it.",
     datePublished: "2026-12-26",
-    dateModified: "2026-12-26",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You're on a date. You're also thinking about the next date. And the arranged meeting your mom mentioned. And whether you should have gone to the other restaurant. Presence is a superpower.",
@@ -1000,7 +1000,7 @@ export const attachmentPsychologyDesiPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live events are different. At Garam Masala Dating in <a href='/cities/manhattan'>NYC</a>, you are in a room. In real time. With a person who can see your face. There is no optimization available. There is only being present or being absent, and the other person can usually tell the difference. The format forces presence by removing the alternative. Many desi daters who describe themselves as bad at dating turn out to be simply bad at apps and very capable of genuine connection when given a context that requires it. That is what we do every week at City Winery NYC. Tickets at <a href='/'>garammasaladating.com</a>.",
+        text: "Live events are different. At Garam Masala Dating in <a href='/cities/manhattan'>NYC</a>, you are in a room. In real time. With a person who can see your face. There is no optimization available. There is only being present or being absent, and the other person can usually tell the difference. The format forces presence by removing the alternative. Many desi daters who describe themselves as bad at dating turn out to be simply bad at apps and very capable of genuine connection when given a context that requires it. That is what we do at City Winery NYC. Check upcoming dates at <a href='/'>garammasaladating.com</a>.",
       },
     ],
     ctaConfig: {

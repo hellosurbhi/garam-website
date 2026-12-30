@@ -384,7 +384,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The obvious comparison is Muzz, which lists chaperone and ethnicity filtering among its features. If involving a wali in the chat is important to you, look at that closely. Our <a href='/journal/muzz-alternative-south-asian-love'>Muzz alternatives guide</a> sets out other routes, and some people keep both apps for a month and keep whichever gives better conversations.",
+        text: "The obvious comparison is Muzz, which lists chaperone and ethnicity filtering among its features. If sharing your chats with a wali is important to you, look at that closely. Our <a href='/journal/muzz-alternative-south-asian-love'>Muzz alternatives guide</a> sets out other routes, and some people keep both apps for a month and keep whichever gives better conversations.",
       },
       { type: "h2", text: "Setting up a profile that gets good matches" },
       {
@@ -486,7 +486,7 @@ export const q1AppGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want the largest mix and are happy to do the sorting yourself, try Hinge or Bumble. On Bumble anyone can message first and there is a 72 hour window to reply, so it suits people who check their phone often.",
+        text: "If you want a general app and are happy to do the sorting yourself, try Hinge or Bumble. On Bumble anyone can message first and there is a 72 hour window to reply, so it suits people who check their phone often.",
       },
       { type: "h2", text: "What the free version really costs you" },
       {

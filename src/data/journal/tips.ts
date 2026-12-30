@@ -22,7 +22,7 @@ export const tipsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Dating in New York is already an extreme sport. When you add South Asian cultural expectations to the mix, it feels like an impossible puzzle. You are dealing with a dating pool full of people suffering from Peter Pan syndrome\u2014always looking for the next best thing in a city of millions\u2014while simultaneously fielding calls from your mom asking if you\u2019ve met anyone nice yet.",
+        text: "Dating in New York is already an extreme sport. When you add South Asian cultural expectations to the mix, it feels like an impossible puzzle. You are dealing with a dating pool full of people suffering from Peter Pan syndrome, always looking for the next best thing in a city of millions, while simultaneously fielding calls from your mom asking if you\u2019ve met anyone nice yet.",
       },
       {
         type: "p",
@@ -145,7 +145,7 @@ export const tipsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "But when you go with the flow, you usually end up exactly where the other person wants you\u2014which is often in a low-effort situationship that wastes your best years.",
+        text: "But when you go with the flow, you usually end up exactly where the other person wants you, which is often in a low-effort situationship that wastes your best years.",
       },
       {
         type: "h3",

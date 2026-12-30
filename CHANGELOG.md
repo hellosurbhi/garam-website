@@ -93,6 +93,10 @@
 - Unused PostHog preconnects removed: analytics goes through /ingest.
 - Pull request screenshots sample a page type when the whole template changes, so the job finishes inside its time limit.
 
+## content(journal): link the India dating app guide with related India articles (2026-12-30)
+
+- The Hinge in India and India dating culture articles link to `/journal/best-dating-apps-in-india`, and the guide lists both as related reading once they are published.
+
 ## content(journal): second claim correction pass on the 2027 refresh (2026-12-30)
 
 - Removed weekly show promises, unsupported app audience size comparisons, "largest" and "only" style show claims and dating show history firsts. The show is described as one blind date and about 90 minutes.

@@ -32,6 +32,10 @@ describe("linkCityMentions", () => {
     expect(linkCityMentions(blocks)).toEqual(blocks);
   });
 
+  it("does not read estates as states", () => {
+    expect(texts([p("The estates of New York are old.")])[0]).toContain("<a ");
+  });
+
   it("keeps New York in a list of cities", () => {
     expect(texts([p("In New York, New Jersey and Chicago.")])[0]).toContain(
       '<a href="/cities/manhattan">New York</a>',

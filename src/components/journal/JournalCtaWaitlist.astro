@@ -3,25 +3,42 @@ import { JOURNAL_CTA_WAITLIST } from "@/data/copy";
 
 interface Props {
   articleSlug: string;
+  /** City to name in the box and prefill in the signup. */
+  city?: string;
+  /** Analytics location, so each spot is measured on its own. */
+  position?: string;
+  section?: string;
 }
 
-const { articleSlug } = Astro.props;
+const {
+  articleSlug,
+  city,
+  position = "journal_cta2_waitlist",
+  section = "journal",
+} = Astro.props;
+const intro = city
+  ? JOURNAL_CTA_WAITLIST.cityIntro.replace("{city}", city)
+  : JOURNAL_CTA_WAITLIST.intro;
+const label = city
+  ? JOURNAL_CTA_WAITLIST.cityCtaLabel.replace("{city}", city)
+  : JOURNAL_CTA_WAITLIST.ctaLabel;
 ---
 
 <aside class="jcta-waitlist" aria-label="Join the tour notification list">
-  <p class="jcta-waitlist__intro">{JOURNAL_CTA_WAITLIST.intro}</p>
+  <p class="jcta-waitlist__intro">{intro}</p>
   <button
     type="button"
     class="jcta-waitlist__btn"
     data-open-modal="links-spice-modal"
-    data-cta-position="journal_cta2_waitlist"
-    data-cta-text={JOURNAL_CTA_WAITLIST.ctaLabel}
+    data-open-modal-city={city}
+    data-cta-position={position}
+    data-cta-text={label}
     data-article-slug={articleSlug}
     data-ph-capture="waitlist_click"
     data-ph-cta="waitlist"
-    data-ph-section="journal"
+    data-ph-section={section}
   >
-    {JOURNAL_CTA_WAITLIST.ctaLabel}
+    {label}
   </button>
 </aside>
 

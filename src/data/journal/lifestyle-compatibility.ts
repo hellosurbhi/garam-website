@@ -8,7 +8,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "Alcohol in desi dating is more loaded than people admit. Here's how to navigate drinking differences, religious observance and the 'my family doesn't know I drink' situation.",
     datePublished: "2026-11-16",
-    dateModified: "2026-11-16",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You drink. They don't. Or they drink and their family doesn't know. Or they're Muslim and it's more than just a preference. This comes up more than people admit.",
@@ -50,11 +50,11 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Muslim desis, the answer is clear and should be treated as such: Islam prohibits alcohol. This is not a family thing, not a personal preference and not something that changes when they're away from home or on vacation. Asking a Muslim desi 'do you drink?' is a values question. If you drink regularly and enjoy it, that gap is real. It deserves honest assessment, not optimism.",
+        text: "For observant Muslim desis, the answer is clear and should be treated as such: alcohol is prohibited. This goes deeper than a family habit or a passing preference and it does not change when they're away from home or on vacation. Asking a Muslim desi 'do you drink?' is a values question. If you drink regularly and enjoy it, that gap is real. It deserves honest assessment, not optimism.",
       },
       {
         type: "p",
-        text: "For Hindu and Sikh desis, it's more layered. Many families have zero issue with moderate social drinking. Many others hold it as a marker of respectability, especially for women. The aunty who sees you at a bar might say nothing to your face and be texting your mother before she gets home. The reputational dimension of drinking in South Asian communities is still very real in 2026, even for people who've been in the US their entire lives.",
+        text: "For Hindu and Sikh desis, it's more layered. Many families have zero issue with moderate social drinking. Many others hold it as a marker of respectability, especially for women. The aunty who sees you at a bar might say nothing to your face and be texting your mother before she gets home. The reputational dimension of drinking in South Asian communities is still very real in 2027, even for people who've been in the US their entire lives.",
       },
       {
         type: "p",
@@ -86,7 +86,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Most dating events in NYC are at bars. This is a structural problem that doesn't get addressed loudly enough. The 'singles mixer at a rooftop bar' format assumes everyone either drinks or doesn't mind being sidelined while the entire event is organized around alcohol as the social lubricant. For non-drinkers, this is tiring. For observant non-drinkers, it's a near-total exclusion zone.",
+        text: "Many dating events in NYC are at bars. This is a structural problem that doesn't get addressed loudly enough. The 'singles mixer at a rooftop bar' format assumes everyone either drinks or doesn't mind being sidelined while the entire event is organized around alcohol as the social lubricant. For non-drinkers, this is tiring. For observant non-drinkers, it's a near-total exclusion zone.",
       },
       {
         type: "p",
@@ -98,11 +98,11 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
       },
       {
         type: "h3",
-        text: "The comedy club as an actual alternative",
+        text: "A live show as an actual alternative",
       },
       {
         type: "p",
-        text: "Garam Masala Dating is at a comedy club, not a bar. You can drink if you want to. You don't have to. The social lubricant is the show: real performances, actual laughter, shared context being built in real time. The alcohol-optional structure isn't a political statement. It's just a better format when the goal is meeting someone, not drinking near strangers.",
+        text: "Garam Masala Dating is a show, not a bar night. In Manhattan it runs at City Winery, which does serve wine. You can drink if you want to. You don't have to. The social lubricant is the show: real performances, actual laughter, shared context being built in real time. The alcohol-optional structure isn't a political statement. It's just a better format when the goal is meeting someone, not drinking near strangers.",
       },
       {
         type: "h2",
@@ -130,11 +130,11 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "There's a real and growing movement among millennials and Gen Z toward dry dating: intentionally meeting people in contexts where alcohol isn't the default. Part wellness trend, part backlash against the bar-centric format that has dominated dating events for two decades. For desi non-drinkers, this cultural shift is arriving at exactly the right time.",
+        text: "There's a real and growing movement among millennials and Gen Z toward dry dating: intentionally meeting people in contexts where alcohol isn't the default. It fits a wider shift: in <a href='https://news.gallup.com/poll/693362/drinking-rate-new-low-alcohol-concerns-surge.aspx' target='_blank' rel='noopener noreferrer'>Gallup's July 2025 poll</a>, 54% of US adults said they drink, a record low for that survey. For desi non-drinkers, this is good timing.",
       },
       {
         type: "p",
-        text: "Dry dating contexts tend to produce better conversations. When you remove alcohol as the social crutch, people have to be actually interesting to each other. That's a higher bar and a better filter. Shared laughter and shared experience are better predictors of chemistry than shared willingness to drink ever was.",
+        text: "A dry date can change the conversation. Without alcohol as the social crutch, people have to be actually interesting to each other. I'd rather learn whether someone can make me laugh than whether we order the same drink.",
       },
       {
         type: "p",
@@ -153,7 +153,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "How fitness culture and South Asian beauty standards intersect in desi dating. Body image pressure, aunty comments and what actually matters in a partner.",
     datePublished: "2026-11-22",
-    dateModified: "2026-11-22",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The desi dating conversation about body and fitness is complicated by family beauty standards, colorism and the specific pressure on South Asian bodies. Let's be honest about all of it.",
@@ -187,7 +187,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I run Garam Masala Dating in NYC. In six years of putting South Asian singles in front of each other, I've watched how fitness culture shapes who people pursue and what they say about it. The gym bro who won't date someone who 'doesn't take care of themselves.' The woman who's internalized her aunty's comments about weight so thoroughly she can barely eat on a first date. The guy who went from skinny desi kid to fitness influencer and now dates like he's casting a show. These patterns are real and they're worth naming.",
+        text: "I run Garam Masala Dating in NYC. In four years of putting South Asian singles in front of each other, I've watched how fitness culture shapes who people pursue and what they say about it. The gym bro who won't date someone who 'doesn't take care of themselves.' The woman who's internalized her aunty's comments about weight so thoroughly she can barely eat on a first date. The guy who went from skinny desi kid to fitness influencer and now dates like he's casting a show. These patterns are real and they're worth naming.",
       },
       {
         type: "h2",
@@ -290,7 +290,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "Travel compatibility in desi relationships: why PTO allocation between family visits and personal travel creates real conflict and how to negotiate it.",
     datePublished: "2026-11-28",
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You want to do Southeast Asia for three weeks. They want to spend vacation time visiting family in India. This is a real conflict. It comes up every year.",
@@ -302,7 +302,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is travel compatibility really that important in desi relationships?",
-        a: "Yes, more than people realize initially. Most American workers get 10 to 15 days of PTO per year. When one partner allocates most of that to family visits in India, Pakistan or Sri Lanka, there is almost no vacation budget left for personal travel. If the other partner has different travel priorities, that gap creates real annual friction. This isn't a theoretical conflict. It plays out every summer and every winter break.",
+        a: "Yes, more than people realize initially. In March 2026, private industry workers with paid vacation averaged 11 days after one year on the job and 16 after five, according to the Bureau of Labor Statistics. When one partner allocates most of that to family visits in India, Pakistan or Sri Lanka, there is almost no vacation budget left for personal travel. If the other partner has different travel priorities, that gap creates real annual friction. This isn't a theoretical conflict. It plays out every summer and every winter break.",
       },
       {
         q: "How do I assess travel compatibility early in dating?",
@@ -332,7 +332,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Most American workers get 10 to 15 days of paid vacation per year. That sounds like enough until you factor in the family visit to India, Pakistan or Bangladesh that costs at minimum one full week of PTO and often runs closer to two. Add in the holidays, the sick days, the life admin and you're looking at almost no discretionary vacation time left.",
+        text: "In March 2026, private industry workers with paid vacation averaged 11 days after one year on the job and 16 after five, according to <a href='https://www.bls.gov/charts/employee-benefits/paid-leave-sick-vacation-days-by-service-requirement.htm' target='_blank' rel='noopener noreferrer'>Bureau of Labor Statistics data</a>. That sounds like enough until you factor in the family visit to India, Pakistan or Bangladesh that costs at minimum one full week of PTO and often runs closer to two. Add in the holidays, the sick days, the life admin and you're looking at almost no discretionary vacation time left.",
       },
       {
         type: "p",
@@ -431,7 +431,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "Pets in desi dating: why dogs are a dealbreaker in some South Asian families, how to assess compatibility early and what to do when you're pet-attached.",
     datePublished: "2026-12-04",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You love your dog more than you love most people. Your date's mother has never had an animal in the house and the idea makes her physically uncomfortable. Welcome.",
@@ -485,7 +485,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For some Muslim desis, dogs carry specific religious considerations. The classical Islamic position on dogs is nuanced and there is significant scholarly diversity on the subject, but for families with traditional observance, dogs in the home can be a real issue. This is not universal among Muslim desis and many Muslim South Asians in the diaspora keep dogs without any sense of religious conflict. But for families where it matters, it matters significantly, and a partner who doesn't understand that dimension will struggle to navigate it respectfully.",
+        text: "For some Muslim desis, dogs carry specific religious considerations. The classical Islamic position on dogs is nuanced and there is significant scholarly diversity on the subject, but for families with traditional observance, dogs in the home can be a real issue. This is not universal among Muslim desis and some Muslim South Asians in the diaspora keep dogs without any sense of religious conflict. But for families where it matters, it matters significantly, and a partner who doesn't understand that dimension will struggle to navigate it respectfully.",
       },
       {
         type: "h2",
@@ -493,7 +493,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Second-generation desis are among the fastest-growing demographic of pet owners in the United States. The person whose parents never had an animal in their home often gets their first dog the year they get their own apartment. Pets become deeply attached to their adult identity: the thing they chose for themselves, that doesn't require family approval and that offers unconditional attachment in a life where a lot of attachment has felt conditional.",
+        text: "For plenty of second-generation desis, a pet is a first. The person whose parents never had an animal in their home often gets their first dog the year they get their own apartment. Pets become deeply attached to their adult identity: the thing they chose for themselves, that doesn't require family approval and that offers unconditional attachment in a life where a lot of attachment has felt conditional.",
       },
       {
         type: "p",
@@ -563,7 +563,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "Dating a desi who lives with their parents? Here's what it actually means, what to watch for and how to navigate it without making assumptions.",
     datePublished: "2026-12-10",
-    dateModified: "2026-12-10",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "They're 28, they have a good job and they live at home. In desi culture, this is completely normal. Here's how to navigate dating someone in that situation.",
@@ -619,7 +619,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Five years at home versus five years paying market rent in a major city is the difference of $150,000 to $200,000 in net worth, assuming the person at home is actually saving. That's a meaningful number. The cultural practice of living at home until marriage, whatever its original motivations, has real financial logic for second-gen desis in expensive American cities. Don't discount this.",
+        text: "At $2,500 a month, five years of rent comes to $150,000. Someone living at home keeps the part of that they don't spend elsewhere, assuming they are actually saving. That's a meaningful number. The cultural practice of living at home until marriage, whatever its original motivations, has real financial logic for second-gen desis in expensive American cities. Don't discount this.",
       },
       {
         type: "h2",
@@ -972,12 +972,12 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     metaDescription:
       "The desi lifestyle compatibility checklist: daily rhythm, social bandwidth, food, travel, fitness, finances, family and social media. The questions to ask before it matters.",
     datePublished: "2026-12-28",
-    dateModified: "2026-12-28",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You've talked about values. You haven't talked about whether you're a morning person, how much social obligation you can handle or what a perfect Saturday looks like.",
     keyTakeaway:
-      "Lifestyle compatibility in South Asian relationships includes: daily rhythm, social bandwidth, alcohol and food preferences, travel priorities, exercise culture, financial lifestyle and relationship to family. These predict day-to-day happiness more reliably than shared values statements.",
+      "Lifestyle compatibility in South Asian relationships includes: daily rhythm, social bandwidth, alcohol and food preferences, travel priorities, exercise culture, financial lifestyle and relationship to family. Talking through them shows what day-to-day life together would feel like, which shared values statements can miss.",
     relatedSlugs: [
       "pre-marriage-conversation-checklist-desi",
       "desi-dating-communication-styles",
@@ -1052,7 +1052,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The travel compatibility question in desi relationships is fundamentally a PTO allocation question. American workers typically have 10 to 15 vacation days per year. Family visits abroad can eat 7 to 10 of those days in a single trip. What remains for personal travel, couple travel or rest is often very little. If both partners have strong family visit commitments, personal travel may be almost mathematically impossible without unpaid leave. Knowing this early prevents annual conflict.",
+        text: "The travel compatibility question in desi relationships is fundamentally a PTO allocation question. Private industry workers with paid vacation averaged 11 days after one year and 15 after five as of March 2025. Family visits abroad can eat 7 to 10 of those days in a single trip. What remains for personal travel, couple travel or rest is often very little. If both partners have strong family visit commitments, personal travel may be almost mathematically impossible without unpaid leave. Knowing this early prevents annual conflict.",
       },
       {
         type: "p",

@@ -534,12 +534,12 @@ export const outsidePerspectivePosts: JournalPost[] = [
   {
     slug: "black-person-dating-desi-what-i-learned",
     title:
-      "What Dating a Desi Person Taught Me About Culture (A Black Person’s Perspective)",
-    seoTitle: "Black Person Dating Desi: What I Learned",
+      "Black and Desi Couples: What Dating Across These Cultures Teaches You",
+    seoTitle: "Black and Desi Dating: What Couples Learn",
     metaDescription:
       "Two communities that both know what it is like to navigate America as an outsider. Two communities that still do not fully see each other. Here’s what Black-South Asian couples need to know.",
     datePublished: "2026-09-02",
-    dateModified: "2026-12-02",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Two communities that both know what it’s like to navigate America as an outsider. Two communities that somehow still don’t fully see each other.",
@@ -551,7 +551,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
     faqs: [
       {
         q: "What are the unique challenges for Black and South Asian couples?",
-        a: "The most significant challenge is colorism within South Asian communities, which creates a specific kind of bias that Black partners may encounter in their desi partner’s family. Community pressure on both sides is real. And the relationship requires both partners to be honest about what each might face, rather than minimizing or deflecting.",
+        a: "One of the most serious challenges is colorism and anti-Black bias within South Asian communities, which Black partners may encounter in their desi partner’s family. Community pressure on both sides is real. And the relationship requires both partners to be honest about what each might face, rather than minimizing or deflecting.",
       },
       {
         q: "How do I handle colorism in my South Asian partner’s family?",
@@ -772,13 +772,12 @@ export const outsidePerspectivePosts: JournalPost[] = [
   },
   {
     slug: "latino-family-meets-indian-partner-story",
-    title:
-      "My Latino Family’s Reaction to My Indian Partner (And What Actually Helped)",
-    seoTitle: "Latino Family Meets Indian Partner: What Helped",
+    title: "When a Latino Family Meets an Indian Partner: What Actually Helps",
+    seoTitle: "Latino Family Meets Indian Partner: What Helps",
     metaDescription:
-      "Two cultures that are both too much, too loud and too proud of their food. Here’s what actually happened when my Latino family met my Indian partner and what made the difference.",
+      "Two cultures that are both too much, too loud and too proud of their food. Here’s what tends to happen when a Latino family meets an Indian partner and what makes the difference.",
     datePublished: "2026-09-16",
-    dateModified: "2026-12-16",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Two cultures that are both too much, too loud and too proud of their food. You’d think this would be easy. It is not easy.",
@@ -812,11 +811,11 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I run Garam Masala Dating in NYC and I talk to couples across every cultural combination. The Latino-Indian pairing is one of the ones with the most potential for genuine connection and the most friction at the family introduction stage. Here is what actually helped.",
+        text: "I run Garam Masala Dating in NYC and I talk to couples across every cultural combination. The Latino-Indian pairing is one of the ones with the most potential for genuine connection and the most friction at the family introduction stage. Here is what tends to help.",
       },
       {
         type: "h2",
-        text: "The shared values that surprised everyone",
+        text: "The shared values that surprise people",
       },
       {
         type: "p",
@@ -824,7 +823,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The conversation that actually moved my Latino family was not about explaining Indian culture in the abstract. It was about finding the specific points of connection and naming them explicitly. ‘His family is as close as ours. His mother cooked for three days before we arrived. His family asked us where we were going when we left for dinner.’ These are things my family immediately understood because they are things my family does.",
+        text: "The conversation most likely to move a Latino family is not an explanation of Indian culture in the abstract. It names specific points of connection, for example: ‘His family is as close as ours. His mother cooks for days before guests arrive. His family asks where you are going when you leave for dinner.’ A Latino family can understand these immediately because they may well do the same things.",
       },
       {
         type: "h2",
@@ -832,35 +831,35 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The friction was real and specific. Latino directness about emotions, the I love you, the abrazos, the loud declarations, bumped against the more restrained emotional expression in my partner’s family. Not coldness, but a different register. My family interpreted the quieter affect as distance. His family found my family’s expressiveness overwhelming at first.",
+        text: "The friction tends to be specific. A very expressive Latino household, with its I love yous, abrazos and loud declarations, can bump against an Indian family with a more restrained style. Not coldness, but a different register. One side may read the quieter affect as distance and the other may find the expressiveness overwhelming at first. Neither culture is uniform, so check this against your two actual families.",
       },
       {
         type: "p",
-        text: "The wedding tradition question was the other major friction point. My family has specific expectations about Catholic ceremony elements. His family has specific expectations about Hindu ceremony elements. Neither tradition is optional to the people who hold it. We had to have a real conversation about which pieces were non-negotiable, which were preferred and which were actually flexible before any planning could happen.",
+        text: "Wedding traditions are the other common friction point. One family may have firm expectations about Catholic ceremony elements and the other about Hindu ones. Neither tradition is optional to the people who hold it. Sort out which pieces are non-negotiable, which are preferred and which are flexible before any planning happens. Check church rules early, because a Catholic ceremony carries requirements of its own.",
       },
       {
         type: "h2",
-        text: "How the initial resistance played out",
+        text: "How the first resistance often plays out",
       },
       {
         type: "p",
-        text: "My mother’s initial response was concern about whether someone from a different cultural background would really understand our family. She did not say it in those terms but that was the substance of it. The concern was about belonging, about whether this person would be able to participate in the family in the way she imagined a son-in-law would.",
+        text: "A Latino parent’s first concern is often whether someone from a different background will really understand the family. It may not be said in those terms. The worry is about belonging, about whether this person will take part in family life the way they imagined a son-in-law or daughter-in-law would.",
       },
       {
         type: "p",
-        text: "His parents had a different version of the same concern: whether I would engage with their traditions, whether I understood what I was agreeing to in terms of family obligations, whether our children would know where they came from. Both sets of concerns were essentially the same fear in different cultural wrapping. Naming that helped.",
+        text: "Indian parents often have a version of the same concern: whether you will engage with their traditions, whether you understand what you are agreeing to in family obligations, whether your children will know where they came from. Both sets of concerns are essentially the same fear in different cultural wrapping. Naming that helps.",
       },
       {
         type: "h2",
-        text: "What finally moved the needle",
+        text: "What usually moves the needle",
       },
       {
         type: "p",
-        text: "With my family, the thing that moved the needle was my partner showing up for the small things. Not the big family gatherings where everyone is performing. The Tuesday night dinner. The cousin’s school event. The time he helped my uncle move furniture. Showing up for the ordinary moments of family life was what made him feel real to my family rather than a guest they were evaluating.",
+        text: "With the Latino side, what usually moves the needle is the partner showing up for the small things. Not the big family gatherings where everyone is performing. The Tuesday night dinner. The cousin’s school event. Helping an uncle move furniture. Showing up for the ordinary moments of family life is what makes a partner feel real rather than a guest under evaluation.",
       },
       {
         type: "p",
-        text: "With his family, what moved the needle was my genuine curiosity about their traditions. Asking his mother to teach me a recipe. Wanting to understand what Diwali meant to their household specifically. Not performing enthusiasm but actually wanting to know. His family responded to that curiosity because it signaled that I saw their world as worth entering, not just tolerating.",
+        text: "With the Indian side, what usually helps is genuine curiosity about their traditions. Ask a parent to teach you a recipe. Find out what Diwali means in their household specifically. Do not perform enthusiasm, actually want to know. That curiosity signals you see their world as worth entering, not just tolerating.",
       },
       {
         type: "h2",
@@ -868,11 +867,11 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "My family needed to hear that their culture would be part of our life, not a thing he was patient about. They needed to hear that he found our traditions beautiful, not foreign. Specific examples worked better than general reassurances. ‘He knows every word to the song we sing at Christmas’ lands differently than ‘he loves our culture.’",
+        text: "A Latino family needs to hear that their culture will be part of your life together, not something your partner is patient about. They need to hear that your partner finds their traditions beautiful, not foreign. Specific examples work better than general reassurances. ‘He knows every word to the song we sing at Christmas’ lands differently than ‘he loves our culture.’",
       },
       {
         type: "p",
-        text: "His family needed to hear that I would show up for their family events, that I was not going to make their son choose between his family and our marriage and that I was genuinely curious about learning their traditions. They also needed to hear it from him directly, not just from me. His willingness to advocate for our relationship within his family was the thing that reassured them most.",
+        text: "An Indian family needs to hear that you will show up for their events, that you will not make their child choose between family and marriage and that you want to learn their traditions. They should hear it from their own child too, not only from you. That advocacy inside the family is often what reassures them most.",
       },
       {
         type: "h2",
@@ -891,15 +890,15 @@ export const outsidePerspectivePosts: JournalPost[] = [
   {
     slug: "planning-interfaith-wedding-hindu-christian",
     title:
-      "We Planned an Interfaith Hindu-Christian Wedding: Here’s What Nobody Warns You",
+      "Planning an Interfaith Hindu-Christian Wedding: What Nobody Warns You",
     seoTitle: "Interfaith Hindu Christian Wedding: What to Know",
     metaDescription:
-      "Two religious traditions. Four families with opinions. One venue. Three months of negotiation. Here’s the real playbook for planning an interfaith Hindu-Christian wedding.",
+      "Two religious traditions. Four families with opinions. One venue. Months of negotiation. Here’s the real playbook for planning an interfaith Hindu-Christian wedding.",
     datePublished: "2026-09-23",
-    dateModified: "2026-12-23",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Two religious traditions. Four families with opinions. One venue. Three months of negotiation. Here’s the actual playbook.",
+      "Two religious traditions. Four families with opinions. One venue. Months of negotiation. Here’s the actual playbook.",
     relatedSlugs: [
       "hindu-muslim-interfaith-couple-realities",
       "latino-family-meets-indian-partner-story",
@@ -912,7 +911,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         q: "Can you have both a Hindu and a Christian ceremony at the same wedding?",
-        a: "Yes, and many interfaith couples do. The practical question is sequencing and logistics. Two full ceremonies in one day is exhausting for guests and the couple. Many couples do a shorter version of one ceremony on a different day or blend elements from both traditions into a single ceremony with an officiant who can honor both.",
+        a: "Often yes, but check church rules first. The Catholic Church forbids a second religious ceremony to give or renew consent before or after a Catholic wedding (canon 1127) and a Catholic marrying an unbaptized Hindu needs a dispensation. Protestant and Orthodox rules differ by church. After that, the question is sequencing and logistics. Two full ceremonies in one day is exhausting for guests and the couple. Many couples do a shorter version of one ceremony on a different day or blend elements from both traditions into a single ceremony with an officiant who can honor both.",
       },
       {
         q: "How do you handle religious family expectations at an interfaith wedding?",
@@ -950,7 +949,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Every family has non-negotiables. The Hindu family may require the saat phere, the seven circles around the sacred fire. The Christian family may require a church blessing or specific vows. The problem is that families often present preferences as non-negotiables and genuine non-negotiables as negotiable based on what they think they can get.",
+        text: "Every family has non-negotiables. The Hindu family may require the pheras around the sacred fire and the saptapadi, the seven steps (the number of circles varies by community). The Christian family may require a church blessing or specific vows. The problem is that families often present preferences as non-negotiables and genuine non-negotiables as negotiable based on what they think they can get.",
       },
       {
         type: "p",
@@ -970,11 +969,19 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "h2",
+        text: "Church rules and legal paperwork to check first",
+      },
+      {
+        type: "p",
+        text: "Ask the church before you book anything. Under <a href='https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html' target='_blank' rel='noopener noreferrer'>Catholic canon law</a>, a marriage between a Catholic and an unbaptized person is invalid without a dispensation (canon 1086). A Catholic wedding normally follows the Catholic form, and canon 1127 forbids another religious ceremony to give or renew consent before or after it, as well as a joint service where a priest and another minister each ask for consent. A dispensation from the Catholic form is possible for serious difficulties, so raise your plans with the parish early. Other denominations set their own rules. Separately, the legal requirements differ from place to place, so check which paperwork and officiant yours needs and confirm which ceremony is the legal one.",
+      },
+      {
+        type: "h2",
         text: "The officiant question",
       },
       {
         type: "p",
-        text: "For a blended ceremony, the officiant is one of the most important decisions you will make. You need someone who understands both traditions well enough to honor them without caricaturing either. Some interfaith couples use two officiants, a pandit and a priest, in conversation with each other during the ceremony. Some use a single officiant who has training in both traditions. Some have one family’s officiant do the full ceremony with elements of the other tradition incorporated.",
+        text: "For a blended ceremony, the officiant is one of the most important decisions you will make. You need someone who understands both traditions well enough to honor them without caricaturing either. Some interfaith couples use two officiants, such as a pandit and a minister, during one ceremony (a Catholic priest cannot jointly ask for consent with another minister). Some use a single officiant who has training in both traditions. Some have one family’s officiant do the full ceremony with elements of the other tradition incorporated.",
       },
       {
         type: "p",
@@ -998,11 +1005,11 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Interfaith weddings cost more and take longer to plan, not because the traditions are expensive but because there are more decisions to make and more people to align. Budget for additional coordination time, possibly two venue bookings and officiants who specialize in interfaith ceremonies, who charge accordingly.",
+        text: "Interfaith weddings can cost more and take longer to plan, mainly because there are more decisions to make and more people to align. Budget for additional coordination time, possibly two venue bookings and officiants who specialize in interfaith ceremonies, who charge accordingly.",
       },
       {
         type: "p",
-        text: "The timeline reality is that you need more lead time than a single-tradition wedding. Interfaith officiants book up quickly. Venues that can accommodate multiple ceremony types have specific requirements. Family logistics for families who may be traveling from different locations to attend multiple events add complexity. Start planning earlier than you think you need to.",
+        text: "The timeline reality is that you need more lead time than a single-tradition wedding. Church approvals and suitable officiants can take time to arrange. Venues that can accommodate multiple ceremony types have specific requirements. Family logistics for families who may be traveling from different locations to attend multiple events add complexity. Start planning earlier than you think you need to.",
       },
       {
         type: "h2",
@@ -1014,7 +1021,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Most couples report that planning an interfaith wedding, as difficult as it is, clarified their relationship in ways that nothing else had. The hard conversations produce a level of mutual knowledge that comfortable conversations do not. Come to Garam Masala Dating in <a href='/cities/manhattan'>Manhattan</a> to meet others navigating the intersection of culture, family and love. Tickets at <a href='/'>garammasaladating.com</a>.",
+        text: "Planning an interfaith wedding, as difficult as it is, can clarify a relationship. The hard conversations produce a level of mutual knowledge that comfortable conversations do not. Come to Garam Masala Dating in <a href='/cities/manhattan'>Manhattan</a> to meet others navigating the intersection of culture, family and love. Tickets at <a href='/'>garammasaladating.com</a>.",
       },
     ],
   },
@@ -1024,7 +1031,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
     metaDescription:
       "Not monolithic. Not always arranged. Not what Bollywood taught you. Here are 10 things non-Indians consistently get wrong about South Asian dating culture.",
     datePublished: "2026-10-01",
-    dateModified: "2026-10-01",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Not monolithic. Not always arranged. Not what Bollywood taught you. Here’s what’s actually true.",
@@ -1040,7 +1047,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         q: "Are all South Asian people the same culturally?",
-        a: "Absolutely not. South Asia includes India, Pakistan, Bangladesh, Sri Lanka, Nepal, Bhutan and the diaspora communities from each. Within India alone there are dozens of distinct cultures, languages, religious traditions and regional identities. Treating ‘South Asian’ as a single culture is like treating all of Europe as one culture.",
+        a: "Absolutely not. South Asia includes India, Pakistan, Bangladesh, Sri Lanka, Nepal, Bhutan and the Maldives (Afghanistan is often counted too), plus the diaspora communities from each. Within India alone there are dozens of distinct cultures, languages, religious traditions and regional identities. Treating ‘South Asian’ as a single culture is like treating all of Europe as one culture.",
       },
       {
         q: "Why do Indian families get involved in their adult children’s relationships?",
@@ -1074,7 +1081,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "South Asia is home to over a billion people across multiple countries, dozens of major languages, hundreds of regional cultures and several major world religions. A Tamil Brahmin from Chennai has a fundamentally different cultural context from a Punjabi Sikh from Amritsar, who is different again from a Bengali Muslim from Dhaka. Treating South Asian as a single cultural identity flattens an enormous diversity into a caricature.",
+        text: "South Asia is home to about two billion people across multiple countries, dozens of major languages, hundreds of regional cultures and several major world religions. A Tamil Brahmin from Chennai has a fundamentally different cultural context from a Punjabi Sikh from Amritsar, who is different again from a Bengali Muslim from Dhaka. Treating South Asian as a single cultural identity flattens an enormous diversity into a caricature.",
       },
       {
         type: "h3",
@@ -1154,7 +1161,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
     metaDescription:
       "They’re not hiding it. They just assume you already know, or they don’t have the words for it in English. Here are 8 things your Indian partner’s family won’t fully explain.",
     datePublished: "2026-10-08",
-    dateModified: "2026-10-08",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "They’re not hiding it. They just assume you already know, or they don’t have the words for it in English.",
@@ -1228,7 +1235,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Respect for elders in Indian family culture is not just a general attitude. It has specific behavioral expressions: greeting elders first when you enter a room, not crossing your legs toward an elder, deferring to elders in certain conversations, using appropriate forms of address. These are not arbitrary rules. They are a social language. Learning the specific expressions that matter in your partner’s household is worth doing.",
+        text: "Respect for elders in Indian family culture is not just a general attitude. It has specific behavioral expressions: greeting elders first when you enter a room, not pointing your feet at an elder, deferring to elders in certain conversations, using appropriate forms of address. These are not arbitrary rules. They are a social language. Learning the specific expressions that matter in your partner’s household is worth doing.",
       },
       {
         type: "h3",
@@ -1265,12 +1272,12 @@ export const outsidePerspectivePosts: JournalPost[] = [
     title: "Hindu-Muslim Interfaith Couples: The Realities Nobody Talks About",
     seoTitle: "Hindu Muslim Interfaith Couples: Real Talk",
     metaDescription:
-      "The most politically fraught interfaith combination in South Asian culture. And for many couples, the most real. Here’s what Hindu-Muslim interfaith couples actually face.",
+      "One of the most politically fraught interfaith matches in South Asian culture. And for many couples, the most real. Here’s what Hindu-Muslim interfaith couples actually face.",
     datePublished: "2026-10-14",
-    dateModified: "2026-10-14",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "The most politically fraught interfaith combination in South Asian culture. And also, for a lot of couples, the most real.",
+      "One of the most politically fraught interfaith matches in South Asian culture. And also, for a lot of couples, the most real.",
     relatedSlugs: [
       "muslim-dating-south-asian",
       "hindu-dating-expectations",
@@ -1287,7 +1294,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         q: "How do Hindu-Muslim couples handle the wedding ceremony?",
-        a: "There is no universal answer. Some couples do two ceremonies. Some do a civil ceremony that belongs to neither tradition exclusively. Some do one family’s ceremony and incorporate elements of the other. The most important thing is that both partners feel their identity is genuinely honored, not just accommodated.",
+        a: "It depends on where you marry and what each faith allows. Traditional Islamic law generally does not permit a nikah with a Hindu unless that partner converts. A civil marriage needs no conversion, including under India’s Special Marriage Act. Some couples do two ceremonies. Some do a civil ceremony that belongs to neither tradition exclusively. Some do one family’s ceremony and incorporate elements of the other. The most important thing is that both partners feel their identity is genuinely honored, not just accommodated.",
       },
       {
         q: "How do Hindu-Muslim couples handle raising children?",
@@ -1297,7 +1304,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "This is the most politically charged interfaith combination in South Asian culture. Not the most religiously incompatible, Hindu and Muslim traditions share more than the political narrative around them acknowledges. But the most charged, because the relationship does not exist in a vacuum. It exists in a context of partition, communal politics and ongoing tensions in South Asia that neither person in the couple created but both of them carry.",
+        text: "This is one of the most politically charged interfaith matches in South Asian culture. Not the most religiously incompatible, Hindu and Muslim traditions share more than the political narrative around them acknowledges. But the most charged, because the relationship does not exist in a vacuum. It exists in a context of partition, communal politics and ongoing tensions in South Asia that neither person in the couple created but both of them carry.",
       },
       {
         type: "p",
@@ -1357,7 +1364,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Hindu-Muslim wedding ceremony question is genuinely complex. A nikah requires both parties to be Muslim in some traditions, or requires specific conditions to be met. A Hindu wedding ceremony has its own religious requirements. A civil ceremony may be the most neutral option but can feel like a loss of identity for both partners.",
+        text: "The Hindu-Muslim wedding ceremony question is genuinely complex. Traditional Islamic law generally does not allow a nikah between a Muslim and a Hindu unless the Hindu partner converts, and interpretations differ, so ask the imam you actually have in mind. A Hindu ceremony has its own requirements and priests vary. A civil marriage needs no conversion. In India that route is the <a href='https://en.wikipedia.org/wiki/Special_Marriage_Act,_1954' target='_blank' rel='noopener noreferrer'>Special Marriage Act, 1954</a>, which involves advance written notice to a Marriage Officer and a 30 day window for objections. Several Indian states also regulate religious conversion, including conversion linked to marriage, so get local legal advice before anyone converts for a wedding there. A civil ceremony may be the most neutral option but can feel like a loss of identity for both partners.",
       },
       {
         type: "p",
@@ -1377,11 +1384,11 @@ export const outsidePerspectivePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Hindu-Muslim couples who sustain their relationships over the long term share several things: they talked explicitly about religion and its role in their life together very early. They did not wait for the relationship to feel safe enough to have hard conversations, they had them at the beginning and built safety from that foundation. They committed to each other in a way that was not contingent on family or community approval, while still genuinely caring about those relationships.",
+        text: "Hindu-Muslim couples who sustain their relationships over the long term tend to share several things: they talked explicitly about religion and its role in their life together very early. They did not wait for the relationship to feel safe enough to have hard conversations, they had them at the beginning and built safety from that foundation. They committed to each other in a way that was not contingent on family or community approval, while still genuinely caring about those relationships.",
       },
       {
         type: "p",
-        text: "They also, almost universally, found a community that understood them, friends, therapists, interfaith groups or spaces like Garam Masala Dating where South Asian relationships of every kind are treated as real and worthy of engagement. You are not alone in this. Come find your people. Tickets at <a href='/'>garammasaladating.com</a>.",
+        text: "It also helps to find a community that understood them, friends, therapists, interfaith groups or spaces like Garam Masala Dating where South Asian relationships of every kind are treated as real and worthy of engagement. You are not alone in this. Come find your people. Tickets at <a href='/'>garammasaladating.com</a>.",
       },
     ],
   },

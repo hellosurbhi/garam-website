@@ -1,5 +1,13 @@
 # Changelog
 
+## fix(analytics): count show card ticket clicks (2026-12-30)
+
+- Ticket buttons on show cards now send `ticket_click` as well as `checkout_opened`, so Google Analytics receives them. The `ticket_click` count in PostHog rises from this date because these clicks were not in it before.
+
+## fix(analytics): count every YouTube click (2026-12-30)
+
+- Only one YouTube link on the site sent `youtube_click`, the name Google Analytics records. Every link to YouTube sends it now, once per click.
+
 ## fix(ci): PR screenshots list each change once (2026-12-29)
 
 - The description used to show every page that looked different, so one new footer link produced hundreds of pictures. It now lists each distinct change once with the number of pages it is on, one phone picture with BEFORE and AFTER side by side and the desktop view folded away. Limits are 12 items and 16 pictures. Replaying the Toronto show PR gives 12 items and 16 pictures instead of 334 images.
@@ -8,6 +16,20 @@
 - A picture or font file replaced under the same name is now noticed and pictured, including names with spaces or brackets. So is a border that got thicker, even by one pixel.
 - A page that will not load is listed as not pictured while the other pictures still publish.
 - Long sections are cropped to the change itself, restyled content gets the pink box too and FAQ answers are opened before each picture. If the pictures cannot be taken or published, the description says so instead of showing pictures from an older commit.
+
+## content(journal): refresh of the remaining 2026 articles and one next step per article (2026-12-30)
+
+- Older articles were fact-checked and corrected, with a new `dateModified` on the ones that changed. Publish dates and URLs are unchanged.
+- Removed the "whiteboard reveal" from every article and city page: the show ends with an audience vote and the daters deciding on a second date.
+- The divorce article no longer says South Asian divorce rates are rising.
+- Article pages show one next step after the opening paragraph: tickets for the article's city, a city waitlist, social links or the show dates.
+- Rewritten headlines. Revert any whose clicks fall over four weeks.
+  - "Just Got Your Heart Broken? These Bollywood Movies Get It" is now "Heart Broken Movies: 5 Bollywood Films That Get It".
+  - "Bollywood’s Best Breakup Movies for When You Need a Good Cry" is now "Bollywood Breakup Movies for Every Stage of Getting Over It".
+  - "Dating a Hindu as a Non-Hindu: What You Need to Understand" is now "What Hindu Families Expect When You Date Their Child".
+  - "Hindu Dating Expectations: When Religion Shapes Your Love Life" is now "Hindu Dating in America: Caste, Food, Kundali and Family Expectations".
+  - "Healing From a Desi Breakup: Why It Hits Differently" is now "How to Get Over a Breakup When Family Was Involved".
+- Other retitled pages: "What Dating a Desi Person Taught Me About Culture (A Black Person’s Perspective)" is now "Black and Desi Couples: What Dating Across These Cultures Teaches You". "My Latino Family’s Reaction to My Indian Partner (And What Actually Helped)" is now "When a Latino Family Meets an Indian Partner: What Actually Helps". "We Planned an Interfaith Hindu-Christian Wedding: Here’s What Nobody Warns You" is now "Planning an Interfaith Hindu-Christian Wedding: What Nobody Warns You". "When Arranged Introductions Lead to Love: Real Stories No Netflix Edits" is now "When Arranged Introductions Lead to Love, No Netflix Edits". The anxious attachment page now says "Why It Happens" instead of "Why It's So Common".
 
 ## content(journal): link the India dating app guide with related India articles (2026-12-30)
 

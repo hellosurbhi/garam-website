@@ -492,14 +492,14 @@ export const fmCityEventsPosts: JournalPost[] = [
     slug: "desi-singles-events-toronto",
     title: "Desi Singles Events in Toronto: Spring and Summer 2027",
     metaDescription:
-      "Desi singles events in Toronto for 2027: speed dating listings, our April 3 show at Comedy Bar, summer festivals and planning across the GTA.",
+      "Desi singles events in Toronto for 2027: speed dating listings, our show at Comedy Bar, summer festivals and planning across the GTA.",
     datePublished: "2027-03-19",
     dateModified: "2027-03-19",
     author: "Surbhi",
     excerpt:
-      "Toronto has desi speed dating and mixers run by several organizers, and on Saturday, April 3, 2027 our desi comedy dating show comes to Comedy Bar on the Danforth. Line up one dated night for spring and leave room for the outdoor season that follows.",
+      "Toronto has desi speed dating and mixers run by several organizers, and our desi comedy dating show plays Comedy Bar on the Danforth. Line up one dated night for spring and leave room for the outdoor season that follows.",
     keyTakeaway:
-      "For desi singles events in Toronto, check current speed dating and mixer listings for your age group, consider the Garam Masala Dating show at Comedy Bar on the Danforth on April 3, 2027 and look ahead to summer gatherings such as the Festival of South Asia on Gerrard Street East. Confirm dates and plan your trip home first.",
+      "For desi singles events in Toronto, check current speed dating and mixer listings for your age group, consider the Garam Masala Dating show at Comedy Bar on the Danforth and look ahead to summer gatherings such as the Festival of South Asia on Gerrard Street East. Confirm dates and plan your trip home first.",
     relatedSlugs: [
       "indian-singles-events-washington-dc",
       "what-to-wear-desi-singles-event",
@@ -523,9 +523,9 @@ export const fmCityEventsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Toronto has desi speed dating and mixers run by several organizers, and on Saturday, April 3, 2027 our desi comedy dating show comes to Comedy Bar on the Danforth. Line up one dated night for spring and leave room for the outdoor season that follows.",
+        text: "Toronto has desi speed dating and mixers run by several organizers, and our desi comedy dating show plays Comedy Bar on the Danforth. Line up one dated night for spring and leave room for the outdoor season that follows.",
       },
-      { type: "h2", text: "April 3 at Comedy Bar" },
+      { type: "h2", text: "Our show at Comedy Bar" },
       {
         type: "p",
         text: "This is our first time in Toronto. The show is listed from 5 to 7 p.m. Two real singles go on a blind date on stage in front of a live audience. It is an early evening, which leaves time for dinner on the Danforth afterward with the friends you came with or the person you just met. The show is recorded, so read any consent information if you plan to volunteer.",

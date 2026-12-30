@@ -53,7 +53,7 @@ describe("wireTicketCtaTracking", () => {
     wireTicketCtaTracking();
     expect(anchor.dataset.eventId).toBe(eventId);
     click(anchor);
-    expect(capture).toHaveBeenCalledTimes(1);
+    expect(capture).toHaveBeenCalledTimes(2);
     expect(capture).toHaveBeenCalledWith(
       "checkout_opened",
       expect.objectContaining({ event_slug: "test-show" }),
@@ -101,6 +101,24 @@ describe("wireTicketCtaTracking", () => {
       expect.objectContaining({ event_slug: "manhattan-2099-12-31" }),
       expect.objectContaining({ eventId: anchor.dataset.eventId }),
     );
+  });
+
+  it("sends ticket_click for a show card link", () => {
+    const anchor = buildAnchor({ target: "_blank" });
+    wireTicketCtaTracking();
+    click(anchor);
+    expect(capture).toHaveBeenCalledWith(
+      "ticket_click",
+      expect.objectContaining({ event_slug: "manhattan-2099-12-31" }),
+    );
+  });
+
+  it("does not send a second ticket_click when the link already declares it", () => {
+    const anchor = buildAnchor({ target: "_blank" });
+    anchor.dataset.phCapture = "ticket_click";
+    wireTicketCtaTracking();
+    click(anchor);
+    expect(capture).not.toHaveBeenCalledWith("ticket_click", expect.anything());
   });
 
   it("lets a target=_blank click proceed without preventDefault or a loading state", () => {
@@ -152,7 +170,7 @@ describe("wireTicketCtaTracking", () => {
       const anchor = buildAnchor();
       wireTicketCtaTracking();
       click(anchor);
-      expect(capture).toHaveBeenCalledTimes(1);
+      expect(capture).toHaveBeenCalledTimes(2);
 
       const secondEvent = new MouseEvent("click", {
         bubbles: true,
@@ -161,7 +179,7 @@ describe("wireTicketCtaTracking", () => {
       anchor.dispatchEvent(secondEvent);
 
       expect(secondEvent.defaultPrevented).toBe(true);
-      expect(capture).toHaveBeenCalledTimes(1);
+      expect(capture).toHaveBeenCalledTimes(2);
     } finally {
       vi.useRealTimers();
     }

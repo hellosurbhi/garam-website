@@ -80,7 +80,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The whiteboard reveal is the clearest example. Both contestants write down a rating for the date. They flip the boards at the same time. The room erupts. Sometimes it\u2019s a perfect match. Sometimes one board says 9 and the other says 3. There\u2019s nowhere to hide. The audience sees everything. And that honesty, forced by the format, is what makes the connections that do happen feel earned.",
+        text: "The second date decision is the clearest example. The audience votes, then both daters say whether they want to go out again. The room erupts. Sometimes it is a yes from both. Sometimes one says yes and the other says no. There\u2019s nowhere to hide. The audience sees everything. And that honesty, forced by the format, is what makes the connections that do happen feel earned.",
       },
       {
         type: "h2",
@@ -148,7 +148,7 @@ export const corePosts: JournalPost[] = [
     metaDescription:
       "Tired of the same bar scene? Here are the best things to do in NYC if you\u2019re single, from improv shows to rooftop mixers to the #1 desi comedy dating show with 250 people.",
     datePublished: "2026-04-15",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-30",
     relatedSlugs: [
       "south-asian-singles-events-nyc",
       "the-realest-way-to-meet-desi-singles-in-nyc",
@@ -172,7 +172,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         q: "Is Garam Masala Dating free?",
-        a: "Garam Masala Dating is a ticketed event. General admission includes the full live dating show and the singles mixer. Ticket prices vary by show. Buy tickets on Eventbrite or at garammasaladating.com.",
+        a: "Garam Masala Dating is a ticketed event. General admission includes the full live dating show and the singles mixer. Ticket prices vary by show. Find the ticket link for each date at garammasaladating.com.",
       },
     ],
     body: [
@@ -203,7 +203,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Speed dating in NYC has gotten better than its reputation suggests. Companies like DateSwitch and SpeedNY run themed events by age group and interest. You sit, you talk, you rotate. It\u2019s efficient. Some people love that. Others find the timer stressful and the conversations shallow. But at least you\u2019re meeting real humans instead of swiping.",
+        text: "Speed dating in NYC has gotten better than its reputation suggests. Eventbrite usually has NYC speed dating nights sold by age bracket, and some are themed around interests. You sit, you talk, you rotate. It\u2019s efficient. Some people love that. Others find the timer stressful and the conversations shallow. But at least you\u2019re meeting real humans instead of swiping.",
       },
       {
         type: "p",
@@ -235,7 +235,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The whiteboard rating reveal is the moment where both contestants show the room what they scored their date. Sometimes they match. Sometimes one person is at a 9 and the other is at a 4, and the room loses its mind. It\u2019s brutal, it\u2019s honest, and it teaches you something about how differently two people can experience the same conversation.",
+        text: "The end of the date is when the audience votes and the daters answer. Sometimes they agree. Sometimes one person wants a second date and the other does not, and the room loses its mind. It\u2019s brutal, it\u2019s honest, and it teaches you something about how differently two people can experience the same conversation.",
       },
       {
         type: "p",
@@ -267,7 +267,7 @@ export const corePosts: JournalPost[] = [
       { type: "h3", text: "Is Garam Masala Dating free?" },
       {
         type: "p",
-        text: "Garam Masala Dating is a ticketed event. General admission includes the full live dating show and the singles mixer. Ticket prices vary by show. Buy tickets on Eventbrite or at garammasaladating.com.",
+        text: "Garam Masala Dating is a ticketed event. General admission includes the full live dating show and the singles mixer. Ticket prices vary by show. Find the ticket link for each date at garammasaladating.com.",
       },
       {
         type: "p",
@@ -287,7 +287,7 @@ export const corePosts: JournalPost[] = [
     metaDescription:
       "Want to be on the #1 live desi dating show? Here\u2019s exactly how casting works at Garam Masala Dating, what we look for in applications, and what to expect if you get picked.",
     datePublished: "2026-04-14",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-30",
     relatedSlugs: [
       "how-to-prepare-for-a-live-matchmaking-show",
       "what-actually-happens-at-a-live-comedy-dating-show",
@@ -301,7 +301,7 @@ export const corePosts: JournalPost[] = [
     faqs: [
       {
         q: "How do I apply to be on Garam Masala Dating?",
-        a: "Go to garammasaladating.com/apply and fill out the application. It takes about ten minutes. We read every submission and cast based on personality, honesty, and stage potential. No headshots required. No agents. Just be interesting.",
+        a: "Go to garammasaladating.com/apply and fill out the application. You need at least one photo and you can add up to 10, ideally a clear close-up, a full-body shot and a recent solo picture. We read every submission and cast based on personality, honesty and stage potential. No professional headshots. No agents. Just be interesting.",
       },
       {
         q: "Do you have to be South Asian to be a contestant?",
@@ -328,7 +328,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Let me be specific. We are not casting for attractiveness. We are not casting for career prestige. We are not casting for someone who \u201Clooks good on camera.\u201D This is a live show at a comedy club, not a Netflix production. What we need is someone who can hold a conversation, take a joke, and say something genuine when a room full of people is staring at them.",
+        text: "Let me be specific. We are not casting for attractiveness. We are not casting for career prestige. We are not casting for someone who \u201Clooks good on camera.\u201D This is a live comedy show, not a Netflix production. What we need is someone who can hold a conversation, take a joke and say something genuine when a room full of people is staring at them.",
       },
       {
         type: "p",
@@ -336,15 +336,15 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "The application question that eliminates 80% of people",
+        text: "The application question that matters most",
       },
       {
         type: "p",
-        text: "There is one question on the application that separates good candidates from forgettable ones. It\u2019s the one that asks you to describe yourself in a way that your friends would recognize. Most people answer with a resume. We need a personality.",
+        text: "There is one question on the application that separates good candidates from forgettable ones: \u201CWhy would you be a great fit?\u201D Most people answer with a resume. We need a personality.",
       },
       {
         type: "p",
-        text: "The wrong answer sounds like this: \u201CI\u2019m a driven professional who loves to travel, try new restaurants, and spend time with family.\u201D That\u2019s everyone. That is literally every person on every dating app. I\u2019ve read thousands of these applications and I can tell you that sentence appears in at least 40% of them. It tells me nothing.",
+        text: "The wrong answer sounds like this: \u201CI\u2019m a driven professional who loves to travel, try new restaurants and spend time with family.\u201D That is practically every person on every dating app, and I see some version of that sentence in application after application. It tells me nothing.",
       },
       {
         type: "p",
@@ -374,7 +374,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The date runs about 15 minutes. Wyatt and I ask questions, facilitate the conversation, and keep the energy up. You talk to your date. You talk to us. The audience reacts to everything. At the end, you both write a rating on a whiteboard and reveal it to the room at the same time. Whatever number you wrote is now public knowledge.",
+        text: "Wyatt and I ask questions, facilitate the conversation and keep the energy up. You talk to your date. You talk to us. The audience reacts to everything. At the end, the audience votes and you both say whether you want a second date, out loud, in front of the room.",
       },
       {
         type: "p",
@@ -400,7 +400,7 @@ export const corePosts: JournalPost[] = [
       { type: "h3", text: "How do I apply to be on Garam Masala Dating?" },
       {
         type: "p",
-        text: "Go to garammasaladating.com/apply and fill out the application. It takes about ten minutes. We read every submission and cast based on personality, honesty, and stage potential. No headshots required. No agents. Just be interesting.",
+        text: "Go to garammasaladating.com/apply and fill out the application. You need at least one photo and you can add up to 10, ideally a clear close-up, a full-body shot and a recent solo picture. We read every submission and cast based on personality, honesty and stage potential. No professional headshots. No agents. Just be interesting.",
       },
       { type: "h3", text: "Do you have to be South Asian to be a contestant?" },
       {
@@ -419,7 +419,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Think you\u2019d be good on stage? <a href='/apply'>Apply here</a>. The show runs in <a href='/cities/manhattan'>Manhattan</a> and <a href='/cities/jersey-city'>Jersey City</a>, with more cities on the way.",
+        text: "Think you\u2019d be good on stage? <a href='/apply'>Apply here</a>. The show runs in <a href='/cities/manhattan'>Manhattan</a> and tours other cities, including Boston, Philadelphia and Toronto. See <a href='/tickets'>upcoming shows</a>.",
       },
     ],
   },
@@ -568,7 +568,7 @@ export const corePosts: JournalPost[] = [
       "What Actually Happens at a Live Comedy Dating Show (From the Person Running It)",
     seoTitle: "What Happens at a Live Comedy Dating Show",
     metaDescription:
-      "Here\u2019s what actually happens at the #1 desi comedy dating show. Blind dates on stage, audience chaos, whiteboard reveals, and a singles mixer after. From the person who runs it.",
+      "Here\u2019s what actually happens at the #1 desi comedy dating show. Blind dates on stage, audience chaos, audience voting and a singles mixer after. From the person who runs it.",
     datePublished: "2026-04-12",
     dateModified: "2026-12-30",
     relatedSlugs: [
@@ -643,14 +643,14 @@ export const corePosts: JournalPost[] = [
         type: "p",
         text: "I\u2019ve watched contestants completely shift their energy because the room told them to be braver. That doesn\u2019t happen on Hinge.",
       },
-      { type: "h2", text: "The whiteboard reveal" },
+      { type: "h2", text: "The vote and the decision" },
       {
         type: "p",
-        text: "At the end of the date, both contestants rate each other on whiteboards. They write their number, hold the boards up at the same time, and the audience sees everything. There is nowhere to hide. If you gave a 4 and they gave a 9, that\u2019s public information now.",
+        text: "At the end of the date, the audience votes on whether these two should get a second date. Then the daters decide for themselves. There is nowhere to hide. Whatever they say, the whole room hears it.",
       },
       {
         type: "p",
-        text: "The whiteboard reveal is the most electric moment of the night. The room loses its mind every single time. Matching high numbers get a roar. A mismatch gets the most dramatic audience reaction you\u2019ve ever heard. One time someone wrote \u201Ccall me\u201D instead of a number and the crowd genuinely erupted. The reveal forces honesty. You can\u2019t hedge. You can\u2019t ghost. You have to commit to a number and live with it in front of 250 witnesses.",
+        text: "The decision is the most electric moment of the night. The room loses its mind every single time. Two yeses get a roar. A mismatch gets the most dramatic audience reaction you\u2019ve ever heard. It forces honesty. You can\u2019t hedge. You can\u2019t ghost. You have to commit to an answer and live with it in front of 250 witnesses.",
       },
       { type: "h2", text: "The singles mixer after" },
       {
@@ -826,7 +826,7 @@ export const corePosts: JournalPost[] = [
     metaDescription:
       "A guide to South Asian singles events in NYC, from desi mixers to live dating shows. What\u2019s actually worth your time and what to skip.",
     datePublished: "2026-04-10",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-30",
     relatedSlugs: [
       "the-realest-way-to-meet-desi-singles-in-nyc",
       "desi-dating-show-vs-dating-apps",
@@ -834,7 +834,7 @@ export const corePosts: JournalPost[] = [
     ],
     author: "Surbhi",
     excerpt:
-      "Yes, there are South Asian singles events in NYC. And the options have gotten significantly better in the last few years.",
+      "Yes, there are South Asian singles events in NYC. And you have more than one kind to choose from.",
     faqs: [
       {
         q: "What is the best South Asian singles event in NYC?",
@@ -846,13 +846,13 @@ export const corePosts: JournalPost[] = [
       },
       {
         q: "How do I meet South Asian singles in NYC?",
-        a: "Attend a South Asian singles event like Garam Masala Dating, which is in Manhattan. You can also check desi-focused dating apps, cultural meetups, and community events. For live events, visit garammasaladating.com for tickets.",
+        a: "Attend a South Asian singles event like Garam Masala Dating, which is in Manhattan. You can also try desi-focused dating apps such as Dil Mil, cultural events like Diwali parties and garba nights, or professional groups such as NetIP and the South Asian Bar Association of New York. For live events, visit garammasaladating.com for tickets.",
       },
     ],
     body: [
       {
         type: "p",
-        text: "Yes, there are South Asian singles events in NYC. And the options have gotten significantly better in the last few years. From desi singles mixers to speed dating nights to full-blown live dating shows, the scene has grown well beyond awkward banquet hall setups. The best ones don\u2019t feel like networking events. They feel like a night out.",
+        text: "Yes, there are South Asian singles events in NYC. And you have more than one kind to choose from. From desi singles mixers to speed dating nights to full-blown live dating shows, there is far more on offer than awkward banquet hall setups. The best ones don\u2019t feel like networking events. They feel like a night out.",
       },
       {
         type: "h2",
@@ -864,7 +864,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Speed dating events are the most common. You sit across from someone for five minutes, make small talk, rotate, and repeat. Some people love the efficiency. Others find it exhausting and formulaic. The good ones keep the energy up. The bad ones feel like job interviews with cocktails.",
+        text: "Speed dating events are the most common. You sit across from someone for a few minutes, make small talk, rotate and repeat. Some people love the efficiency. Others find it exhausting and formulaic. The good ones keep the energy up. The bad ones feel like job interviews with cocktails.",
       },
       {
         type: "p",
@@ -932,7 +932,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Attend a South Asian singles event like Garam Masala Dating, which is in Manhattan. You can also check desi-focused dating apps, cultural meetups, and community events. For live events, visit garammasaladating.com for tickets.",
+        text: "Attend a South Asian singles event like Garam Masala Dating, which is in Manhattan. You can also try desi-focused dating apps such as Dil Mil, cultural events like Diwali parties and garba nights, or professional groups such as NetIP and the South Asian Bar Association of New York. For live events, visit garammasaladating.com for tickets.",
       },
       {
         type: "p",
@@ -1073,9 +1073,9 @@ export const corePosts: JournalPost[] = [
     slug: "what-we-learned-from-100-desi-blind-dates",
     title: "What We Learned From 100 Desi Blind Dates",
     metaDescription:
-      "After running Garam Masala Dating for over a year and watching hundreds of live blind dates unfold on stage, here's what we actually learned about South Asian dating.",
+      "After years of watching live blind dates unfold on stage at Garam Masala Dating, here's what we actually learned about South Asian dating.",
     datePublished: "2026-04-08",
-    dateModified: "2026-07-08",
+    dateModified: "2026-12-30",
     relatedSlugs: [
       "desi-dating-show-vs-dating-apps",
       "how-to-prepare-for-a-live-matchmaking-show",
@@ -1084,6 +1084,20 @@ export const corePosts: JournalPost[] = [
     author: "Surbhi",
     excerpt:
       "We've watched a lot of first dates. Not through an app, not on a reality show set. Live, on stage, in front of a couple hundred people who have opinions and aren't shy about sharing them.",
+    faqs: [
+      {
+        q: "What makes a first date go well?",
+        a: "On our stage, responding honestly beats arriving with rehearsed answers. The dates that win the room are the ones where people ask something personal or a little risky and stay curious instead of interviewing each other.",
+      },
+      {
+        q: "What should you not ask on a first date?",
+        a: "Avoid leading with a question about work. In our experience it turns a date into an evaluation. Ask about something the other person actually cares about instead.",
+      },
+      {
+        q: "Is the audience harsh on contestants?",
+        a: "No. The crowd tends to root for both people, and when a date is struggling they want someone to rescue it.",
+      },
+    ],
     body: [
       {
         type: "p",
@@ -1091,7 +1105,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "After running Garam Masala Dating for over a year, a few patterns have gotten impossible to ignore.",
+        text: "After years of running Garam Masala Dating, a few patterns have gotten impossible to ignore.",
       },
       {
         type: "h3",

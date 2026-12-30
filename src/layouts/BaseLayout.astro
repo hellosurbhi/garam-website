@@ -136,6 +136,7 @@ const {
         isSocialUrl,
         isTicketVendorUrl,
         trackOutbound,
+        trackYouTubeClick,
         vendorFromUrl,
       } from "@/lib/analytics";
       import {
@@ -312,6 +313,8 @@ const {
             link_domain: domainFromUrl(link.href),
           });
         }
+
+        trackYouTubeClick(link);
 
         // Fire a named ticket_click for all ticket vendor domains
         if (linkType === "ticket_vendor") {

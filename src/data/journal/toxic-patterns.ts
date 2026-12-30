@@ -7,7 +7,7 @@ export const toxicPatternsPosts: JournalPost[] = [
     metaDescription:
       "Gaslighting in desi relationships is often disguised as care, tradition, or respect. Learn to recognize the signs before they cost you your sanity.",
     datePublished: "2026-07-04",
-    dateModified: "2026-09-30",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Gaslighting in desi relationships rarely looks like the textbook version. It comes wrapped in family loyalty, cultural duty, and the language of love, which is exactly what makes it so hard to name.",
@@ -109,7 +109,11 @@ export const toxicPatternsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Then start keeping notes. Not obsessively, just enough to have a record. Dates, what was said, what happened. Gaslighting erodes your confidence in your own memory, and a record gives you something concrete to return to when the doubt creeps in.",
+        text: "Then start keeping notes. Not obsessively, just enough to have a record. Dates, what was said, what happened. Keep the notes somewhere the other person can't access. Gaslighting erodes your confidence in your own memory, and a record gives you something concrete to return to when the doubt creeps in.",
+      },
+      {
+        type: "p",
+        text: "If this is happening to you, you can get confidential help any time from the National Domestic Violence Hotline, which covers emotional abuse too. Call 1-800-799-7233, text START to 88788 or visit <a href='https://www.thehotline.org/' target='_blank' rel='noopener noreferrer'>thehotline.org</a>.",
       },
       {
         type: "p",
@@ -124,7 +128,7 @@ export const toxicPatternsPosts: JournalPost[] = [
     metaDescription:
       "Breadcrumbing in desi dating looks like 'let's see where this goes', indefinitely. Here's how to spot it and stop waiting for commitment that isn't coming.",
     datePublished: "2026-07-05",
-    dateModified: "2026-10-02",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Breadcrumbing in desi dating has a distinct flavor: they're interested enough to keep you around, but the family card is always the reason they can't fully commit, and that reason never expires.",
@@ -226,7 +230,7 @@ export const toxicPatternsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That question is uncomfortable to ask. It risks the relationship. But here's what I've watched play out over and over at Garam Masala Dating: the people who ask that question and get a clear yes go on to build something real. The people who ask and get more vague delay get the information they needed, even if it hurts. And the people who never ask stay in the loop the longest and pay the highest price.",
+        text: "That question is uncomfortable to ask. It risks the relationship. But a clear yes gives you something real to build on, more vague delay is information you need even if it hurts and never asking is how people stay in the loop.",
       },
       {
         type: "p",
@@ -241,7 +245,7 @@ export const toxicPatternsPosts: JournalPost[] = [
     metaDescription:
       "Love bombing in desi culture is hard to spot because cultural intensity looks similar. Here's how to tell the difference between real passion and manipulation.",
     datePublished: "2026-07-06",
-    dateModified: "2026-10-04",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Desi relationships move fast and feel intense, that's not automatically a red flag. But love bombing uses that cultural intensity as cover, and knowing the difference can save you months of confusion.",
@@ -315,7 +319,7 @@ export const toxicPatternsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Every love bombing cycle has a second act that arrives once the bomber feels secure in your attachment. The intensity doesn't maintain, it can't, because it was never sustainable. The calls slow down. The grand gestures stop. The future-talk cools. And if you raise it, the typical response is that you're being needy, or that this is just what a normal relationship looks like after the early excitement.",
+        text: "Love bombing usually has a second act that arrives once the bomber feels secure in your attachment. The intensity doesn't maintain, it can't, because it was never sustainable. The calls slow down. The grand gestures stop. The future-talk cools. And if you raise it, the typical response is that you're being needy, or that this is just what a normal relationship looks like after the early excitement.",
       },
       {
         type: "p",
@@ -347,7 +351,7 @@ export const toxicPatternsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Good relationships make you feel more like yourself over time. If you're a few months in and feeling smaller, more uncertain, less clear about your own preferences, that's information worth taking seriously. Come see a show. Watch what it looks like when two people just actually like each other. It's simpler than the love bombing version. And it lasts longer.",
+        text: "Good relationships make you feel more like yourself over time. If you're a few months in and feeling smaller, more uncertain, less clear about your own preferences, that's information worth taking seriously. Come see a show. Watch what it looks like when two people just actually like each other. It's simpler than the love bombing version.",
       },
     ],
   },
@@ -357,7 +361,7 @@ export const toxicPatternsPosts: JournalPost[] = [
     metaDescription:
       "The desi situationship has a specific shape: fear of community judgment, 'what will people think,' and the settle-or-hold pattern. Here's why brown people stay in it.",
     datePublished: "2026-07-07",
-    dateModified: "2026-10-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "A desi situationship isn't just two people who can't define things, it's two people trapped between fear of commitment and fear of what walking away would look like to everyone watching.",
@@ -447,7 +451,7 @@ export const toxicPatternsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The people who come to Garam Masala Dating fresh off a long situationship are ready to be seen. They're ready to be an actual option, an actual contestant, not a secret. If that sounds familiar, the show is a good place to start. Applications are open, and we will absolutely put you on stage.",
+        text: "The people who come to Garam Masala Dating fresh off a long situationship are ready to be seen. They're ready to be an actual option, an actual contestant, not a secret. If that sounds familiar, the show is a good place to start. You can <a href='/apply'>apply to be a contestant</a> or come as a Stealer, which is how most of our main contestants are found.",
       },
     ],
   },
@@ -458,7 +462,7 @@ export const toxicPatternsPosts: JournalPost[] = [
     metaDescription:
       "Emotional unavailability in desi men: how to tell the difference between cultural conditioning and a genuine red flag that won't change with time or patience.",
     datePublished: "2026-07-08",
-    dateModified: "2026-10-08",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Not every desi man who struggles to open up is emotionally unavailable, some of them are working against decades of conditioning that said feelings are weakness. The question is whether they're doing the work or just waiting for you to stop asking.",
@@ -504,7 +508,7 @@ export const toxicPatternsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Most South Asian households, not all, but most, operate with an implicit masculinity code. Men handle the external: money, safety, logistics. Feelings are managed internally or not at all. Crying is rare and often framed as a loss of control. Vulnerability in men is received, at best, with discomfort; at worst, with contempt. A lot of desi men absorb this without it ever being stated explicitly. It's just the water.",
+        text: "Many South Asian households, not all, operate with an implicit masculinity code. Men handle the external: money, safety, logistics. Feelings are managed internally or not at all. Crying is rare and often framed as a loss of control. Vulnerability in men is received, at best, with discomfort; at worst, with contempt. A lot of desi men absorb this without it ever being stated explicitly. It's just the water.",
       },
       {
         type: "p",
@@ -571,7 +575,7 @@ export const toxicPatternsPosts: JournalPost[] = [
     metaDescription:
       "Ghosting in desi dating has cultural roots in conflict-avoidance, but understanding why it happens doesn't make disappearing acceptable. Here's what's really going on.",
     datePublished: "2026-07-09",
-    dateModified: "2026-10-10",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Ghosting in desi dating isn't random rudeness, it grows directly out of a conflict-avoidance culture that treats the end of a relationship as something to be disappeared from rather than navigated through.",
@@ -582,8 +586,8 @@ export const toxicPatternsPosts: JournalPost[] = [
     ],
     faqs: [
       {
-        q: "Why do desi people ghost more than others?",
-        a: "The premise needs a small qualification, people of all backgrounds ghost. But desi culture's specific emphasis on avoiding conflict and preserving relational harmony, especially in community contexts, does create conditions where disappearing feels easier than the discomfort of a direct conversation about ending things.",
+        q: "Do desi people ghost more than others?",
+        a: "There is no good evidence that desi people ghost more than anyone else, and people of all backgrounds do it. But desi culture's specific emphasis on avoiding conflict and preserving relational harmony, especially in community contexts, does create conditions where disappearing feels easier than the discomfort of a direct conversation about ending things.",
       },
       {
         q: "Is ghosting ever acceptable?",

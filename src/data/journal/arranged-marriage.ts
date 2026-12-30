@@ -127,7 +127,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     metaDescription:
       "A realistic month-by-month guide to the modern arranged marriage process: biodata, first meetings, courtship, and what actually happens at each stage.",
     datePublished: "2026-07-21",
-    dateModified: "2026-07-21",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Nobody gives you a roadmap for the modern arranged marriage process. Here is a realistic month-by-month breakdown of what actually happens, and the pressure points nobody warns you about.",
@@ -161,7 +161,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is a realistic timeline for the modern semi-arranged marriage process as it actually unfolds in South Asian diaspora families in 2026. Not the idealized version. The actual one.",
+        text: "This is a realistic timeline for the modern semi-arranged marriage process as it actually unfolds in South Asian diaspora families in 2027. Not the idealized version. The actual one.",
       },
       {
         type: "h2",
@@ -201,7 +201,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The first meeting is not a date. It is a screening conversation. The goal is to determine whether a date is worth having. Most modern couples know within thirty minutes whether they want to talk again. Trust that signal. The instinct that this person is not a match is rarely wrong at the first meeting stage. The instinct that something might be there is worth following.",
+        text: "The first meeting is not a date. It is a screening conversation. The goal is to determine whether a date is worth having. Most modern couples know within thirty minutes whether they want to talk again. Trust that signal. A clear sense that this person is not a match is a good enough reason to stop at the first meeting stage. The instinct that something might be there is worth following.",
       },
       {
         type: "p",
@@ -488,12 +488,12 @@ export const arrangedMarriagePosts: JournalPost[] = [
     title: "The Modern Biodata: How to Write One That Actually Represents You",
     seoTitle: "The Modern Biodata: How to Write One",
     metaDescription:
-      "How to write a biodata for marriage that goes beyond height and horoscope, what to include, what to skip, and NRI-specific tips for 2026.",
+      "How to write a biodata for marriage that goes beyond height and horoscope, what to include, what to skip and NRI-specific tips for 2027.",
     datePublished: "2026-07-24",
-    dateModified: "2026-07-24",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "The marriage biodata has not changed much since the 1980s. Here is how to write one that tells the other person something real about who you are, without turning it into a dating app profile.",
+      "Most marriage biodatas still read like a form. Here is how to write one that tells the other person something real about who you are, without turning it into a dating app profile.",
     relatedSlugs: [
       "arranged-marriage-timeline",
       "how-to-use-indian-matrimony-sites",
@@ -602,15 +602,14 @@ export const arrangedMarriagePosts: JournalPost[] = [
   },
   {
     slug: "arranged-introductions-lead-to-love",
-    title:
-      "When Arranged Introductions Lead to Love: Real Stories No Netflix Edits",
+    title: "When Arranged Introductions Lead to Love, No Netflix Edits",
     metaDescription:
-      "Real stories of arranged introductions that became genuine love, what made them work, what almost derailed them, and what they have in common.",
+      "Composite stories of arranged introductions that became genuine love: what made them work, what almost derailed them and what they have in common.",
     datePublished: "2026-07-25",
-    dateModified: "2026-07-25",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Arranged introductions that become real love stories are not a myth. They also do not look anything like the Netflix version. Here are the honest ones.",
+      "Arranged introductions that become real love stories are not a myth. They also do not look anything like the Netflix version. These composite stories show the honest one.",
     relatedSlugs: [
       "love-marriage-vs-arranged-marriage-data",
       "arranged-marriage-timeline",
@@ -715,7 +714,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     metaDescription:
       "Arranged marriage for NRIs: the visa question, the 10-person matchmaking trip, cultural expectations gaps, and how to navigate the process from abroad.",
     datePublished: "2026-07-26",
-    dateModified: "2026-07-26",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The arranged marriage process is complicated enough when you live in the same city as your parents. Add international distance, visa timelines, and a two-week 'meeting trip' to India, and it becomes something else entirely.",
@@ -731,7 +730,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         q: "What is the visa question in NRI arranged marriages?",
-        a: "Candidates in India often want to understand visa implications before investing in a process. Will marrying an NRI lead to immigration opportunities? What is the timeline? For the NRI, the question is whether a candidate's interest is in them or in the visa. For the India-based candidate, the question is whether relocation is expected. These are real questions that need real answers early.",
+        a: "Candidates in India often want to understand visa implications before investing in a process. Will marrying an NRI lead to immigration opportunities? What is the timeline? That depends on the country and on the NRI's own status. In the US, a citizen's spouse is an immediate relative with no annual visa cap, while a green card holder's spouse is in a capped category and a spouse of an H-1B worker applies for H-4 status. For the NRI, the question is whether a candidate's interest is in them or in the visa. For the India-based candidate, the question is whether relocation is expected. These are real questions that need real answers early.",
       },
       {
         q: "Should NRIs look for matches in India or in the diaspora?",

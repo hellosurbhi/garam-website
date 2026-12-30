@@ -8,7 +8,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "You've talked about where you'll live. You haven't talked about money, parents moving in, children or religion. Here's the actual checklist for desi couples before marriage.",
     datePublished: "2026-09-20",
-    dateModified: "2026-12-20",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You've talked about where you'll live. You haven't talked about money, children, parents moving in or religion. Time to fix that.",
@@ -126,7 +126,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "How to have all of this without it feeling like an audit: approach it as mutual discovery. 'I want to understand your life so I can understand whether our lives fit together' is not a transaction. It's intimacy. The couples who do this well report that the conversations actually deepened their connection, because genuine understanding of another person's full reality is one of the most intimate things you can offer each other.",
+        text: "How to have all of this without it feeling like an audit: approach it as mutual discovery. 'I want to understand your life so I can understand whether our lives fit together' is not a transaction. It's intimacy. Done well, these conversations tend to deepen your connection, because genuine understanding of another person's full reality is one of the most intimate things you can offer each other.",
       },
     ],
   },
@@ -137,7 +137,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "You've met the parents. Now meet the 47 other people who also have opinions about your relationship. A complete guide to navigating the extended family in desi dating.",
     datePublished: "2026-09-27",
-    dateModified: "2026-12-27",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You've met the parents. Great! Now meet the 47 other people who also have opinions about your relationship.",
@@ -207,11 +207,11 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The chacha or uncle who is the actual decision-maker: every South Asian extended family has one. He's not necessarily the oldest or the loudest. He's the one whose opinion carries weight with the parents. Find him early. Engage him seriously, not just pleasantly. Ask about his work, his perspective, his experience. He wants to be taken seriously. Most people instinctively try to charm the warmest family member. The strategic move is to win the one whose endorsement carries the most weight.",
+        text: "The chacha or uncle who is the actual decision-maker: many South Asian extended families have one. He's not necessarily the oldest or the loudest. He's the one whose opinion carries weight with the parents. Find him early. Engage him seriously, not just pleasantly. Ask about his work, his perspective, his experience. He wants to be taken seriously. Most people instinctively try to charm the warmest family member. The strategic move is to win the one whose endorsement carries the most weight.",
       },
       {
         type: "p",
-        text: "The maasi or auntie who will be your ally: also in every South Asian family. She's perceptive, warm and genuinely wants to see the relationship succeed. She'll tell your partner what the family really thinks after you leave. Find her, be real with her and let her see who you actually are. She will champion you if you give her reason to.",
+        text: "The maasi or auntie who will be your ally: also found in many South Asian families. She's perceptive, warm and genuinely wants to see the relationship succeed. She'll tell your partner what the family really thinks after you leave. Find her, be real with her and let her see who you actually are. She will champion you if you give her reason to.",
       },
       {
         type: "p",
@@ -267,7 +267,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "Six weddings. One question at every table. Here's how to survive desi wedding season as a single person, deflect the aunties and maybe even meet someone.",
     datePublished: "2026-10-04",
-    dateModified: "2026-10-04",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt: "Six weddings. One question. Every table. You can do this.",
     relatedSlugs: [
@@ -278,7 +278,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     faqs: [
       {
         q: "What months are desi wedding season in the US?",
-        a: "The peak is October through February, with particular density in November and January. December has some activity but competes with the holiday travel season. If you're in a large South Asian community, May through June is a secondary season. Essentially: if you're desi and single, there is no safe month.",
+        a: "There is no single official season. In the US, weddings overall cluster from May to October. Families who follow auspicious dates or who hold weddings in India often add a busy stretch from November to February. If you're in a large South Asian community, expect invitations for much of the year.",
       },
       {
         q: "How do you deal with aunties asking about marriage at weddings?",
@@ -296,7 +296,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Desi wedding season is not a season. It's a state of being. From October through February, with a brief rest over nobody's actual holidays, your calendar fills up with shaadis, engagement parties, mehndi nights, sangeets and miscellaneous family events where the fact of your singleness will be treated as a pressing community concern.",
+        text: "Desi wedding season is not a season. It's a state of being. From spring through fall at home, and often in winter for weddings back in India, your calendar fills up with shaadis, engagement parties, mehndi nights, sangeets and miscellaneous family events where the fact of your singleness will be treated as a pressing community concern.",
       },
       {
         type: "p",
@@ -364,11 +364,11 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you have five weddings between October and February, start working in September. Not frantically, not desperately: but actively. Because the best energy to bring to a wedding is genuine social confidence, not the frantic optimism of someone who needs this particular event to produce something. The most attractive version of you at a wedding is the one who is genuinely having a good time.",
+        text: "If you have a run of weddings coming, start a month before the first one. Not frantically, not desperately: but actively. Because the best energy to bring to a wedding is genuine social confidence, not the frantic optimism of someone who needs this particular event to produce something. The most attractive version of you at a wedding is the one who is genuinely having a good time.",
       },
       {
         type: "p",
-        text: "Come to Garam Masala Dating before the season peaks. Meet real South Asian singles in a setting where meeting people is the explicit point. Build your social confidence in a room where everyone else is also there to connect. Then bring that energy to the weddings. The contrast is remarkable. Come find your people in <a href='/cities/manhattan'>Manhattan</a> or <a href='/cities/jersey-city'>Jersey City</a> before the season hits.",
+        text: "Come to Garam Masala Dating before the season peaks. Meet real South Asian singles in a setting where meeting people is the explicit point. Build your social confidence in a room where everyone else is also there to connect. Then bring that energy to the weddings. The contrast is remarkable. Check the <a href='/tickets'>tickets page</a> and come find your people before the season hits.",
       },
     ],
   },
@@ -378,7 +378,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "Your partner's cousin is getting engaged and you're meeting 80 people you've never heard of. Here's exactly what to expect and how to make a great impression.",
     datePublished: "2026-10-11",
-    dateModified: "2026-10-11",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Your partner's cousin is getting engaged. You're meeting 80 people you've never heard of. Bring your A game.",
@@ -506,7 +506,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "You want to move in together. Your family doesn't know you're dating. Here's how South Asian couples actually navigate this and what the research says about it.",
     datePublished: "2026-10-17",
-    dateModified: "2026-10-17",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You want to move in together. Your family doesn't know you're dating. This is a logistical and emotional puzzle and here's how people actually solve it.",
@@ -518,7 +518,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     faqs: [
       {
         q: "Do South Asians move in together before marriage?",
-        a: "Yes, at increasing rates, including in communities and families where it's technically not sanctioned. The public-private disconnect is significant: a substantial number of South Asian couples live together in practice while maintaining the appearance of separate residences for family purposes. It's happening. It just doesn't always get talked about openly.",
+        a: "Plenty do, including in families where it's technically not sanctioned, though there is no reliable figure for South Asian couples. The public and private versions can differ: some couples live together while keeping up the appearance of separate homes for family purposes. It just doesn't always get talked about openly.",
       },
       {
         q: "What does moving in together reveal that dating doesn't?",
@@ -526,21 +526,21 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         q: "Is cohabitation before marriage a predictor of divorce?",
-        a: "The research here is nuanced. Earlier studies showed higher divorce rates for cohabitating couples. More recent research clarifies that the difference largely disappears when you control for intentionality: couples who move in together with a clear marriage intention have similar outcomes to those who don't cohabitate. The 'sliding versus deciding' distinction is the key variable.",
+        a: "It depends on how you get there. A 2023 Institute for Family Studies report on US first marriages from 2010 to 2019 found that 34% of couples who moved in before engagement had divorced or separated, compared with 23% of those who waited until engagement or marriage. The gap narrowed after adjusting for other factors, the study shows an association rather than a cause and it was not specific to South Asian couples.",
       },
       {
         q: "How do South Asian couples tell their families about cohabitation?",
-        a: "Many don't, for a long time. The patterns range from outright cover stories to quiet omission to managed partial disclosure. The couples who eventually have the honest conversation usually report that the fear was worse than the reality. Families that are difficult about it usually come around once the relationship is clearly stable and serious.",
+        a: "Many don't, for a long time. The patterns range from outright cover stories to quiet omission to managed partial disclosure. When you do have the conversation, lead with how serious the relationship is. Some families accept it once the couple is clearly stable and others don't, so plan for both.",
       },
     ],
     body: [
       {
         type: "p",
-        text: "Let's talk about the thing that a lot of South Asian couples are doing and not discussing openly. Moving in together before marriage is happening at significant rates in the second-generation desi community. Not everyone announces it. Not everyone has told their family. But it's happening and the people doing it are navigating something that has real complexity specific to their cultural context.",
+        text: "Let's talk about the thing that a lot of South Asian couples are doing and not discussing openly. Moving in together before marriage is something plenty of second-generation desi couples do. Not everyone announces it. Not everyone has told their family. But it's happening and the people doing it are navigating something that has real complexity specific to their cultural context.",
       },
       {
         type: "p",
-        text: "This isn't a secret or a scandal. It's a practical decision that modern couples make in 2026, regardless of cultural background. The South Asian version of it has specific features: the family management piece, the community visibility concern and the question of what it means for the arranged marriage parallel track if you're still on it. Let's be real about all of it.",
+        text: "This isn't a secret or a scandal. It's a practical decision that modern couples make in 2027, regardless of cultural background. The South Asian version of it has specific features: the family management piece, the community visibility concern and the question of what it means for the arranged marriage parallel track if you're still on it. Let's be real about all of it.",
       },
       {
         type: "h2",
@@ -548,7 +548,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "It's happening at increasing rates even in families where it's not explicitly sanctioned. The rate is higher in urban areas with large desi communities, where there's enough social buffer that living arrangements aren't as scrutinized by extended family. It's lower in smaller communities where everyone knows everyone and living situations are more visible.",
+        text: "There is no solid data on how common this is among South Asians. In general it is easier to do quietly in a big city, where there's enough social buffer that living arrangements aren't scrutinized by extended family, and harder in smaller communities where everyone knows everyone.",
       },
       {
         type: "p",
@@ -584,7 +584,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Lease renewal is the most common catalyst. When the annual decision to resign a separate lease comes up and both people are already sleeping somewhere else most nights, the financial and logistical argument for the fiction gets harder to make.",
+        text: "Lease renewal is the most common catalyst. When the annual decision to re-sign a separate lease comes up and both people are already sleeping somewhere else most nights, the financial and logistical argument for the fiction gets harder to make.",
       },
       {
         type: "p",
@@ -612,11 +612,11 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The older research showed higher divorce rates for couples who cohabitated before marriage. The more recent and more carefully controlled research tells a different story: the variable that matters is intentionality. Couples who move in together with a clear shared intention toward marriage have outcomes essentially equivalent to those who don't cohabitate. Couples who 'slide' into cohabitation without a shared clear intention do show somewhat higher dissolution rates.",
+        text: "A 2023 Institute for Family Studies report by the researchers Scott Stanley and Galena Rhoades looked at US first marriages from 2010 to 2019. Couples who moved in together before getting engaged were more likely to have divorced or separated (34%) than couples who waited until engagement or marriage (23%). The gap shrank after accounting for other differences between the couples, and it shows a link rather than proof that moving in causes divorce. The study was not about South Asian couples.",
       },
       {
         type: "p",
-        text: "The decision versus sliding distinction is the key finding. Did you both decide to live together with a shared understanding of what it means? Or did it just sort of happen because it was convenient and you spent every night there anyway? The first is a relationship decision. The second is a drift. Both produce the same living situation. They produce different relationship dynamics.",
+        text: "The practical takeaway is to decide rather than slide. Did you both choose to live together with a shared understanding of what it means? Or did it just happen because it was convenient and you spent every night there anyway? The first is a relationship decision. The second is a drift. Both produce the same living situation. They can produce different relationship dynamics.",
       },
       {
         type: "h2",
@@ -628,7 +628,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Most families that are initially resistant come around when the relationship proves stable and the couple is clearly serious. The fear is usually that cohabitation means no commitment. Demonstrate commitment in the other ways: meet the extended family, have the marriage timeline conversation with your partner, be visible as a couple. The living situation becomes less alarming in context.",
+        text: "Some families that resist at first come around when the relationship proves stable and the couple is clearly serious. The fear is usually that cohabitation means no commitment. Demonstrate commitment in the other ways: meet the extended family, have the marriage timeline conversation with your partner, be visible as a couple. The living situation becomes less alarming in context.",
       },
     ],
   },
@@ -638,7 +638,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "One by one, they coupled off. Now there's you and an invitation to brunch with four couples. Here's how to handle it with dignity and maybe even turn it into an advantage.",
     datePublished: "2026-10-21",
-    dateModified: "2026-10-21",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "One by one, they coupled off. Now there's you. And you're invited to brunch with four couples. Again.",
@@ -684,7 +684,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The unsolicited setups happen whether you want them or not. Your friends' partners have friends. Those friends are also single. Someone thinks this is a logical equation. They are wrong at least 70% of the time but the setups keep coming because the alternative, doing nothing while you're single, makes your coupled friends feel helpless. The setups are for them as much as for you.",
+        text: "The unsolicited setups happen whether you want them or not. Your friends' partners have friends. Those friends are also single. Someone thinks this is a logical equation. They are often wrong but the setups keep coming because the alternative, doing nothing while you're single, makes your coupled friends feel helpless. The setups are for them as much as for you.",
       },
       {
         type: "p",
@@ -724,7 +724,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The people who go through this period with their identity intact, who don't collapse into anxiety or desperation because everyone else has moved on, consistently report that they end up with more clarity about what they actually want in a partner than their friends who coupled off earlier. Clarity about what you want is an enormous asset in dating. It saves everyone time and it makes you a better partner when you find the right person.",
+        text: "The people who go through this period with their identity intact, who don't collapse into anxiety or desperation because everyone else has moved on, often find that they end up with more clarity about what they actually want in a partner than their friends who coupled off earlier. Clarity about what you want is an enormous asset in dating. It saves everyone time and it makes you a better partner when you find the right person.",
       },
       {
         type: "p",
@@ -879,7 +879,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "Diwali. New clothes. Family everywhere. Many aunties. You, single again. Here's how to survive Diwali week as a South Asian single and maybe even enjoy it.",
     datePublished: "2026-11-11",
-    dateModified: "2026-11-11",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Diwali. New clothes. Lots of family. Many aunties. You, single again. Here's how to survive it and maybe even have a good time.",
@@ -985,7 +985,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Diwali season in any major US city is a social abundance moment for South Asian singles. The events are everywhere: community Diwali celebrations, desi singles nights, cultural events, the Garam Masala Dating shows that run through the season. The South Asian social world is active in ways it isn't in the middle of February.",
+        text: "Diwali season in any major US city is a social abundance moment for South Asian singles. The events are everywhere: community Diwali celebrations, desi singles nights, cultural events, live shows like Garam Masala Dating. The South Asian social world is active in ways it isn't in the middle of February.",
       },
       {
         type: "p",
@@ -993,7 +993,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Come to Garam Masala Dating in the weeks around Diwali. We run shows in <a href='/cities/manhattan'>Manhattan</a> and <a href='/cities/jersey-city'>Jersey City</a> through the season and the Diwali-adjacent shows are always among the most energetic of the year. The new-year energy is real. The willingness to try something new is real. The crowd is dressed beautifully and ready for something good to happen. That's the right environment to be in.",
+        text: "In 2027, Diwali falls on or around October 29. Check the <a href='/tickets'>tickets page</a> for Garam Masala Dating shows near you in the weeks around it. The new year energy is real. The willingness to try something new is real. A room full of people who came to laugh and meet each other is a good environment to be in.",
       },
       {
         type: "h2",

@@ -67,7 +67,9 @@ const showCityInput = collectCity && !cityMode;
     <div data-lc-step="email">
       <h2 class="lc-title">{heading}</h2>
       <p class="lc-subtitle">
-        {subheading}{cityMode && <strong data-lc-city-name />}{cityMode && "."}
+        {subheading}
+        {cityMode && <strong data-lc-city-name />}
+        {cityMode && "."}
       </p>
       <form data-lc-form="email" class="lc-form">
         <input
@@ -79,24 +81,24 @@ const showCityInput = collectCity && !cityMode;
           aria-label="Email address"
         />
         {cityMode && <input type="hidden" data-lc-city />}
-        {
-          showCityInput && (
-            <input
-              type="text"
-              data-lc-city
-              placeholder="Your city (optional)"
-              aria-label="Your city (optional)"
-              autocomplete="address-level2"
-              maxlength="100"
-            />
-          )
-        }
+        {showCityInput && (
+          <input
+            type="text"
+            data-lc-city
+            placeholder="Your city (optional)"
+            aria-label="Your city (optional)"
+            autocomplete="address-level2"
+            maxlength="100"
+          />
+        )}
         <p data-lc-error class="lc-error" hidden aria-live="assertive"></p>
         <button
           type="submit"
           class="lc-submit"
-          data-testid="lead-capture-submit">{submitLabel}</button
+          data-testid="lead-capture-submit"
         >
+          {submitLabel}
+        </button>
       </form>
     </div>
     <!-- Step 2: Phone (optional) -->
@@ -110,11 +112,19 @@ const showCityInput = collectCity && !cityMode;
           placeholder="(555) 123-4567"
           aria-label="Phone number"
         />
-        <p data-lc-phone-error class="lc-error" hidden aria-live="assertive">
-        </p>
-        <button type="submit" class="lc-submit">{phoneSubmitLabel}</button>
+        <p
+          data-lc-phone-error
+          class="lc-error"
+          hidden
+          aria-live="assertive"
+        ></p>
+        <button type="submit" class="lc-submit">
+          {phoneSubmitLabel}
+        </button>
       </form>
-      <button type="button" data-lc-skip class="lc-skip">Maybe later</button>
+      <button type="button" data-lc-skip class="lc-skip">
+        Maybe later
+      </button>
     </div>
     <!-- Step 3: Success -->
     <div
@@ -257,14 +267,17 @@ const showCityInput = collectCity && !cityMode;
     type LeadSubmissionPayload,
   } from "@/lib/leadSubmission";
 
+  // Sources whose signups count in the waitlist funnel.
+  const WAITLIST_SOURCES =
+    /waitlist|notify|city-request|links-page|ticket|journal-article/i;
+
   // Wire up all LeadCaptureModal instances on the page
   document.querySelectorAll<HTMLElement>(".lc-steps").forEach((root) => {
     const dialog = root.closest("dialog") as HTMLDialogElement;
     if (!dialog) return;
 
     const source = root.dataset.lcSource ?? "lead-capture";
-    const isWaitlistSource =
-      /waitlist|notify|city-request|links-page|ticket/i.test(source);
+    const isWaitlistSource = WAITLIST_SOURCES.test(source);
     let leadDocId: LeadCaptureResult | null = null;
     let capturedEmail = "";
 
@@ -529,7 +542,7 @@ const showCityInput = collectCity && !cityMode;
         sourcePage: window.location.pathname,
         ...(modalCity ? { city: modalCity } : {}),
       });
-      if (/waitlist|notify|city-request|links-page|ticket/i.test(modalSource)) {
+      if (WAITLIST_SOURCES.test(modalSource)) {
         trackLeadEvent("waitlist_modal_opened", {
           source: modalSource,
           sourcePage: window.location.pathname,

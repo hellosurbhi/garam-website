@@ -115,7 +115,7 @@ export const casteClassPosts: JournalPost[] = [
     metaDescription:
       "Cross-caste dating in South Asian communities comes with real friction. Here's what to expect, how to have the conversations, and when to hold your ground.",
     datePublished: "2026-07-13",
-    dateModified: "2026-10-18",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Cross-caste couples in desi communities don't just have a relationship, they have a relationship plus a negotiation that never fully ends. Here's what that actually looks like from the inside.",
@@ -174,7 +174,7 @@ export const casteClassPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Cross-caste marriages in South Asian communities have increased steadily over the past two generations, especially in the diaspora. The resistance tends to be loudest in the first generation and quieter in the third. The second generation, people in their twenties and thirties making these choices right now, is doing the hardest work of that transition. The couples who make it tend to have a partner who's genuinely willing to stand for the relationship, and a shared clarity about what kind of family they want to build, separate from the one they came from.",
+        text: "Good numbers on cross-caste marriage in the diaspora are hard to find. In India, the <a href='https://ncaer.org/publication/just-5-of-indian-marriages-are-inter-caste-survey/' target='_blank' rel='noopener noreferrer'>India Human Development Survey</a> found that only about 5% of marriages were inter-caste in 2011 to 2012, unchanged from 2004 to 2005. In <a href='https://www.pewresearch.org/religion/2021/06/29/attitudes-about-caste/' target='_blank' rel='noopener noreferrer'>Pew Research Center's 2021 survey</a>, 62% of Indians said it is very important to stop men in their community from marrying into another caste and 64% said the same about women. Attitudes in your own family may be nothing like that, but it helps to know what some parents and grandparents grew up around. The couples who make it tend to have a partner who's genuinely willing to stand for the relationship, and a shared clarity about what kind of family they want to build, separate from the one they came from.",
       },
       {
         type: "h2",
@@ -316,14 +316,14 @@ export const casteClassPosts: JournalPost[] = [
     metaDescription:
       "Class divides in South Asian dating go far beyond salary. Here's how money shapes who desis swipe on, what families approve, and what actually matters.",
     datePublished: "2026-07-15",
-    dateModified: "2026-10-22",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "South Asian dating culture has always had an economic layer, but in 2026 it looks different than it did for our parents, messier, less honest, and much harder to talk about. Class doesn't disappear when you modernize. It just goes underground.",
+      "South Asian dating culture has always had an economic layer, but in 2027 it looks different than it did for our parents, messier, less honest and much harder to talk about. Class doesn't disappear when you modernize. It just goes underground.",
     body: [
       {
         type: "p",
-        text: "South Asian dating culture has always had an economic layer. The biodata listed income. Families asked about property. Match quality was partly determined by financial equivalence. Our parents' generation didn't pretend this wasn't happening, they built it openly into the process. In 2026, that same economic filter is still operating, but it's gone underground. We call it 'ambition' and 'lifestyle compatibility' and 'knowing someone's worth.' We don't call it class. But that's what it is.",
+        text: "South Asian dating culture has always had an economic layer. The biodata listed income. Families asked about property. Match quality was partly determined by financial equivalence. Our parents' generation didn't pretend this wasn't happening, they built it openly into the process. In 2027, that same economic filter is still operating, but it's gone underground. We call it 'ambition' and 'lifestyle compatibility' and 'knowing someone's worth.' We don't call it class. But that's what it is.",
       },
       {
         type: "p",
@@ -413,7 +413,7 @@ export const casteClassPosts: JournalPost[] = [
     metaDescription:
       "South Asian dating culture links career to worth in ways that hurt everyone. Here's what the doctor-engineer pressure actually costs desi singles.",
     datePublished: "2026-07-16",
-    dateModified: "2026-10-24",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "In desi dating culture, your career isn't just your career, it's your opening bid in a negotiation you didn't know you were in. The doctor-engineer checklist doesn't just shape who parents approve of. It shapes how desi singles see themselves.",
@@ -432,7 +432,7 @@ export const casteClassPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The hierarchy made sense in a specific historical moment. South Asian immigrants in the 1970s and 1980s came to the US primarily through visa categories that required technical or professional skills. Medicine and engineering were pathways to permanent stability in an uncertain new country. That logic was not irrational. But it hardened into culture. The 'safe' career stopped being about immigration and became about status, a signal to the community that this family had arrived. Medicine and engineering stopped being careers and became identity markers. And then those children had to go date.",
+        text: "The hierarchy made sense in a specific historical moment. South Asian immigrants in the 1970s and 1980s who came to the US after the 1965 immigration law often qualified through preferences for skilled professionals. Medicine and engineering were pathways to permanent stability in an uncertain new country. That logic was not irrational. But it hardened into culture. The 'safe' career stopped being about immigration and became about status, a signal to the community that this family had arrived. Medicine and engineering stopped being careers and became identity markers. And then those children had to go date.",
       },
       {
         type: "h2",
@@ -440,7 +440,7 @@ export const casteClassPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For desi men, a prestigious career is often treated as a baseline requirement, the minimum to be considered dateable. For desi women, the equation is more complicated: career is valued, but not to the point of being more accomplished than a potential husband. The same medical degree that makes a desi man maximally attractive can make a desi woman intimidating to families who've internalized the idea that the male partner should be 'the provider.' Women in this situation report fewer matches, comments about being 'too focused on work,' and aunties asking when they're going to 'slow down.' The piece on how parents measure love in salary and status goes deeper on how this plays out.",
+        text: "For desi men, a prestigious career is often treated as a baseline requirement, the minimum to be considered dateable. For desi women, the equation is more complicated: career is valued, but not to the point of being more accomplished than a potential husband. The same medical degree that makes a desi man maximally attractive can make a desi woman intimidating to families who've internalized the idea that the male partner should be 'the provider.' Women in this position can end up hearing comments about being 'too focused on work' and aunties asking when they're going to 'slow down.' The piece on how parents measure love in salary and status goes deeper on how this plays out.",
       },
       {
         type: "h2",
@@ -476,7 +476,7 @@ export const casteClassPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Everything I've seen across four years of live dating and dozens of conversations with desi singles points to the same set of things: emotional availability, self-awareness, genuine curiosity about the other person, and the capacity to repair when something goes wrong. None of these things appear on a biodata. None of them correlate with profession.",
+        text: "Everything I've seen across four years of live dating and dozens of conversations with desi singles points to the same set of things: emotional availability, self-awareness, genuine curiosity about the other person, and the capacity to repair when something goes wrong. None of these things appear on a biodata. A job title will not tell you about any of them.",
       },
       {
         type: "p",
@@ -498,7 +498,7 @@ export const casteClassPosts: JournalPost[] = [
       },
       {
         q: "Do South Asian couples do better when they're both high-earners?",
-        a: "Not necessarily. Relationship outcomes correlate with communication quality, emotional maturity, and shared values, not income level. Couples where both people are high-earning still fall apart at high rates when those other factors aren't in place.",
+        a: "Money does matter: research generally links higher household income with a lower risk of divorce. A job title, though, tells you nothing about how someone communicates or repairs after a fight, which is what you will actually live with.",
       },
     ],
     relatedSlugs: [
@@ -713,7 +713,7 @@ export const casteClassPosts: JournalPost[] = [
     metaDescription:
       "Class shapes South Asian dating from biodata to bank balance, who gets considered, who gets filtered, and what actually matters when you build a life together.",
     datePublished: "2026-07-19",
-    dateModified: "2026-10-30",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The biodata was honest about it. A structured document with income, family status, and profession listed up front, no pretense that class wasn't part of the calculation. Modern desi dating pretends otherwise. But the calculation is still happening. It's just less visible now.",
@@ -756,7 +756,7 @@ export const casteClassPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Class and caste are often correlated but not identical, and conflating them creates confusion. Caste is about lineage. Class is about current economic position. They often travel together because historically, higher castes had more access to education and resources. But they can come apart, a family from a historically lower caste can be extremely wealthy in 2026, and vice versa. When the caste-status premium and the economic-class premium point in opposite directions, families have to choose which hierarchy they're actually applying. Those choices are revealing.",
+        text: "Class and caste are often correlated but not identical, and conflating them creates confusion. Caste is about lineage. Class is about current economic position. They often travel together because historically, higher castes had more access to education and resources. But they can come apart, a family from a historically lower caste can be extremely wealthy in 2027, and vice versa. When the caste-status premium and the economic-class premium point in opposite directions, families have to choose which hierarchy they're actually applying. Those choices are revealing.",
       },
       {
         type: "h2",

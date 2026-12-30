@@ -1,0 +1,33 @@
+---
+/** The first thing an article asks of its reader: exactly one existing box. */
+import JournalCtaSocial from "./JournalCtaSocial.astro";
+import JournalCtaTickets from "./JournalCtaTickets.astro";
+import JournalCtaWaitlist from "./JournalCtaWaitlist.astro";
+import type { ArticleNextStep } from "@/utils/articleNextStep";
+
+interface Props {
+  step: ArticleNextStep;
+  articleSlug: string;
+}
+
+const { step, articleSlug } = Astro.props;
+---
+
+{(step.kind === "ticket" || step.kind === "dates") && (
+  <JournalCtaTickets articleSlug={articleSlug} next={step} />
+)}
+{step.kind === "email" && (
+  <JournalCtaWaitlist
+    articleSlug={articleSlug}
+    city={step.city?.displayName}
+    position="journal_top_waitlist"
+    section="journal_top"
+  />
+)}
+{step.kind === "youtube" && (
+  <JournalCtaSocial
+    articleSlug={articleSlug}
+    position="journal_top_social"
+    section="journal_top"
+  />
+)}

@@ -629,7 +629,7 @@ export const canadaCities: Record<string, CityData> = {
       {
         heading: "What a Garam Masala night in KW looks like",
         paragraphs: [
-          "A UW software engineering senior and a Laurier business grad who have never met, on stage, going on a first date while a room full of people who have shipped code together but never flirted watches with unbearable investment. Comedian hosts, live votes and a mixer in uptown Waterloo where the whiteboard energy finally goes somewhere useful.",
+          "A UW software engineering senior and a Laurier business grad who have never met, on stage, going on a first date while a room full of people who have shipped code together but never flirted watches with unbearable investment. Comedian hosts, live votes and a mixer in uptown Waterloo where the problem solving energy finally goes somewhere useful.",
           "Join the waitlist for first access to KW dates, or apply to be a contestant. Think of it as a co-op posting for your love life.",
         ],
       },

@@ -507,7 +507,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "Love Is Blind is a fascinating social experiment. It is also completely blind to the elements of South Asian dating that would make it genuinely interesting for desi audiences.",
     datePublished: "2026-09-14",
-    dateModified: "2026-12-14",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Love Is Blind is a fascinating social experiment. It is also completely blind to anything that would make it interesting for South Asian singles.",
@@ -570,7 +570,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The show has had South Asian contestants across its seasons. What tends to happen is that the desi contestant has to spend a significant portion of their screen time explaining their cultural context to their partner, to the show's hosts, and sometimes to the audience. The cultural context becomes the storyline. Which is interesting television and also reveals the gap between what the show is designed to capture and what South Asian romantic life actually looks like.",
+        text: "The show has had South Asian contestants: Season 2, for example, featured Deepti Vempati and Abhishek Chatterjee, both Indian American. What tends to happen is that the desi contestant has to spend a significant portion of their screen time explaining their cultural context to their partner, to the show's hosts and sometimes to the audience. The cultural context becomes the storyline. Which is interesting television and also reveals the gap between what the show is designed to capture and what South Asian romantic life actually looks like.",
       },
       {
         type: "p",
@@ -596,7 +596,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         q: "Has Love Is Blind featured South Asian contestants?",
-        a: "Yes, across multiple seasons. Desi contestants often end up spending significant screen time explaining their cultural context to partners and audiences, which reveals that the show's format was not built to accommodate South Asian family dynamics in any integrated way.",
+        a: "Yes. Season 2 featured Deepti Vempati and Abhishek Chatterjee, both Indian American, among others across the franchise. Desi contestants often end up spending significant screen time explaining their cultural context to partners and audiences, which reveals that the show's format was not built to accommodate South Asian family dynamics in any integrated way.",
       },
       {
         q: "Would a South Asian version of Love Is Blind work?",
@@ -896,14 +896,14 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "The airport run, the rain confession, the song that proves devotion: Bollywood sold a love language that doesn't exist in real relationships. Here's what that cost a generation.",
     datePublished: "2026-10-06",
-    dateModified: "2026-10-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The airport run. The song in the rain. The confession in front of everyone. Bollywood sold you a love language that doesn't exist.",
     body: [
       {
         type: "p",
-        text: "The airport run. You have been on flights where you looked back at the gate with a small, involuntary hope, even though you are thirty-one years old and live in New York and your last serious relationship ended via a voice memo. The airport run lives in your head because Shah Rukh Khan did it in 1998 and the entire South Asian internet has been waiting for someone to do it to them ever since. Nobody is doing airport runs. It is a health and safety violation and also it was never real.",
+        text: "The airport run. You have been on flights where you looked back at the gate with a small, involuntary hope, even though you are thirty-one years old and live in New York and your last serious relationship ended via a voice memo. The airport run lives in your head because Hindi films taught a generation that love is proven at the last possible second, like Simran running for that train at the end of Dilwale Dulhania Le Jayenge in 1995. Nobody is doing airport runs. It is a health and safety violation and also it was never real.",
       },
       {
         type: "p",
@@ -915,7 +915,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The airport run (multiple films). The song in the rain (Jab We Met, Kal Ho Na Ho, and about forty others). The confession in front of the entire family at a wedding or engagement (K3G, KKHH, and variants in every romantic comedy of the 1990s and 2000s). The love letter left in a meaningful place. The journey across the country or continent to find the person before it is too late.",
+        text: "The airport run (multiple films). The song in the rain (too many films to count). The confession in front of the entire family at a wedding or engagement (a staple of 1990s and 2000s romantic dramas). The love letter left in a meaningful place. The journey across the country or continent to find the person before it is too late.",
       },
       {
         type: "p",
@@ -931,7 +931,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "These are the things that actually predict relationship satisfaction and longevity. John Gottman's research, which covers forty years of studying couples, identifies the most predictive factor in relationship success as repair attempts. Not intensity. Not grand gestures. The willingness to acknowledge a rupture and try again. The person who is good at repair is the person you want to be with. That person does not necessarily do airport runs.",
+        text: "These are the things that matter for relationship satisfaction and longevity. John Gottman has studied couples for decades. In one study of newlyweds, the couples still married six years later had turned toward each other's bids for attention 86% of the time, compared with 33% for those who had divorced. His work also stresses repair: the willingness to acknowledge a rupture and try again. The person who is good at that is the person you want to be with. That person does not necessarily do airport runs.",
       },
       {
         type: "h2",
@@ -939,7 +939,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "It creates men who think not doing dramatic things means not loving enough. They are invested, they are consistent, they show up every day, and they feel vaguely insufficient because they have not yet done the thing that would prove it. The Bollywood template tells them that love needs to be demonstrated through a moment. The ordinary daily demonstrating does not count in the same way.",
+        text: "It creates men who think not doing dramatic things means not loving enough. They are invested, they are consistent, they show up every day and they feel vaguely insufficient because they have not yet done the thing that would prove it. The Bollywood template tells them that love needs to be demonstrated through a moment. The ordinary daily demonstrating does not count in the same way.",
       },
       {
         type: "p",
@@ -947,7 +947,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "It creates a specific problem in desi relationships that I see constantly. The couple who had a dramatic beginning, real pursuit, real obstacles overcome, real grand gestures performed, and then gradually realizes they cannot actually communicate. The beginning was cinematic. The middle is where they find out whether they have a relationship. The Bollywood template does not prepare you for the middle.",
+        text: "It creates a specific problem in desi relationships that I see constantly. The couple who had a dramatic beginning, real pursuit, real obstacles overcome, real grand gestures performed and then gradually realizes they cannot actually communicate. The beginning was cinematic. The middle is where they find out whether they have a relationship. The Bollywood template does not prepare you for the middle.",
       },
       {
         type: "h2",
@@ -981,7 +981,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         q: "What does research say about what actually makes relationships last?",
-        a: "Gottman's research identifies repair attempts as the strongest predictor of relationship longevity: the willingness to acknowledge when something went wrong and try again. Daily bids for connection and turning toward those bids are also highly predictive. Grand gestures do not appear as significant predictors in the research.",
+        a: "Gottman's research points to everyday responsiveness. In one study of newlyweds, couples still married six years later had turned toward each other's bids for connection 86% of the time, against 33% for those who divorced. Repair after conflict matters too. A grand gesture cannot stand in for either.",
       },
       {
         q: "How do Bollywood expectations affect modern desi dating?",
@@ -1000,18 +1000,18 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "Hasan Minhaj talked about rejection. South Asian standup cracked open conversations the dinner table never could. Here's how comedy shifted the desi dating conversation.",
     datePublished: "2026-11-10",
-    dateModified: "2026-11-10",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Hasan Minhaj talked about rejection. Standup comedy cracked open conversations the dinner table never could.",
     body: [
       {
         type: "p",
-        text: "Homecoming King. If you know, you know. Hasan Minhaj's Netflix special from 2017 is one of the most important pieces of South Asian cultural content produced in the last twenty years, and it is not particularly close. He talked about his parents' marriage. He talked about the first-generation experience of growing up desi in America. He talked about being rejected, humiliatingly, by a white girl's family before prom. And the entire South Asian diaspora exhaled in recognition. This was the conversation that had not been happening. It was happening now, on a stage, in front of millions of people.",
+        text: "Homecoming King. If you know, you know. Hasan Minhaj's Netflix special from 2017 is one of the most important pieces of South Asian cultural content produced in the last twenty years, and it is not particularly close. He talked about his parents' marriage. He talked about the first-generation experience of growing up desi in America. He talked about being rejected, humiliatingly, by a white girl's family before prom. And the entire South Asian diaspora exhaled in recognition. (In 2023 The New Yorker reported that parts of the prom story were embellished, and Minhaj acknowledged changing details.) This was the conversation that had not been happening. It was happening now, on a stage, in front of millions of people.",
       },
       {
         type: "p",
-        text: "Comedy did something that Bollywood could not and Indian Matchmaking would not: it named things without moralizing about them. It put the desi experience, including the dating experience, on stage and said: this is real, this is specific, this is funny because it is true, and you are allowed to laugh at it. That permission changed things.",
+        text: "Comedy did something that Bollywood could not and Indian Matchmaking would not: it named things without moralizing about them. It put the desi experience, including the dating experience, on stage and said: this is real, this is specific, this is funny because it is true and you are allowed to laugh at it. That permission changed things.",
       },
       {
         type: "h2",
@@ -1071,11 +1071,11 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Queer desi dating. It is happening. Queer South Asian people are navigating the intersection of their romantic identities and their family and community expectations in ways that are specific and complex and almost completely absent from the mainstream desi comedy landscape. The material is there. The audience is there. The format exists. The comedians are out there. This is the next frontier of the conversation.",
+        text: "Queer desi dating. It is happening. Queer South Asian people are navigating the intersection of their romantic identities and their family and community expectations in ways that are specific and complex and still rarely front and center in mainstream desi comedy. The material is there. The audience is there. The format exists. The comedians are out there. This is the next frontier of the conversation.",
       },
       {
         type: "p",
-        text: "Desi dating after divorce is also underrepresented. The specific experience of a South Asian person re-entering the dating market after a marriage that ended, with all the community judgment and family complexity that involves, is almost completely absent from the comedy landscape. It should not be. The experience is real and it has material in it that deserves the stage.",
+        text: "Desi dating after divorce is also underrepresented. The specific experience of a South Asian person re-entering the dating market after a marriage that ended, with all the community judgment and family complexity that involves, rarely gets stage time. It should not be. The experience is real and it has material in it that deserves the stage.",
       },
       {
         type: "p",

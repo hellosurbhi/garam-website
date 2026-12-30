@@ -1,56 +1,115 @@
 ---
 import { JOURNAL_CTA_TICKETS } from "@/data/copy";
+import type { ArticleNextStep } from "@/utils/articleNextStep";
+import { vendorFromUrl } from "@/lib/analyticsCapture";
+import { utmOptOut } from "@/utils/eventUrl";
 
 interface Props {
   articleSlug: string;
+  /** Set at the top of an article: one button instead of the closing pair. */
+  next?: Extract<ArticleNextStep, { kind: "ticket" | "dates" }>;
 }
 
-const { articleSlug } = Astro.props;
+const { articleSlug, next } = Astro.props;
+
+const event = next?.kind === "ticket" ? next.event : undefined;
+const fill = (text: string) =>
+  next?.kind === "ticket"
+    ? text
+        .replace("{city}", next.city.displayName)
+        .replace("{date}", next.event.date)
+    : text;
+const top = next && {
+  intro: fill(
+    event ? JOURNAL_CTA_TICKETS.showIntro : JOURNAL_CTA_TICKETS.datesIntro,
+  ),
+  label: fill(
+    event ? JOURNAL_CTA_TICKETS.showLabel : JOURNAL_CTA_TICKETS.datesLabel,
+  ),
+  // Tracked redirect: it also turns a past or canceled show away at click time.
+  href: event ? `/api/go/${event.slug}` : "/tickets",
+};
 ---
 
-<aside class="jcta-tickets" aria-label="Get tickets or apply to the show">
-  <p class="jcta-tickets__intro">
-    {JOURNAL_CTA_TICKETS.introPre}<a
-      href="/tickets"
-      class="jcta-tickets__inline-link"
-      data-ph-capture="ticket_click"
-      data-ph-section="journal_inline"
-      data-article-slug={articleSlug}>{JOURNAL_CTA_TICKETS.introPerformingText}</a
-    >{JOURNAL_CTA_TICKETS.introMid}<a
-      href="/apply"
-      class="jcta-tickets__inline-link"
-      data-ph-capture="apply_click"
-      data-ph-section="journal_inline"
-      data-article-slug={articleSlug}>{JOURNAL_CTA_TICKETS.introApplyText}</a
-    >{JOURNAL_CTA_TICKETS.introPost}
-  </p>
-  <div class="jcta-tickets__btns">
+{top ? (
+  <aside class="jcta-tickets" aria-label={JOURNAL_CTA_TICKETS.nextAriaLabel}>
+    <p class="jcta-tickets__intro">{top.intro}</p>
     <a
-      href="/tickets"
+      href={top.href}
+      target={event ? "_blank" : undefined}
+      rel={event ? "noopener noreferrer" : undefined}
+      data-go-ticket={event ? true : undefined}
+      data-event-slug={event?.slug}
+      data-event-vendor={event && vendorFromUrl(event.url)}
       class="jcta-tickets__btn jcta-tickets__btn--primary"
-      data-cta-position="journal_cta3_tickets"
-      data-cta-text={JOURNAL_CTA_TICKETS.ticketsLabel}
+      data-cta-position="journal_top_tickets"
+      data-cta-text={top.label}
       data-article-slug={articleSlug}
+      data-destination-url={top.href}
+      data-event-city={event?.city}
+      data-event-date={event && (event.isoDate ?? event.date)}
+      data-no-utm-forward={event && utmOptOut(event)}
       data-ph-capture="ticket_click"
       data-ph-cta="tickets"
-      data-ph-section="journal"
+      data-ph-section="journal_top"
     >
-      {JOURNAL_CTA_TICKETS.ticketsLabel}
+      {top.label}
     </a>
-    <a
-      href="/apply"
-      class="jcta-tickets__btn jcta-tickets__btn--secondary"
-      data-cta-position="journal_cta3_tickets"
-      data-cta-text={JOURNAL_CTA_TICKETS.applyLabel}
-      data-article-slug={articleSlug}
-      data-ph-capture="apply_click"
-      data-ph-cta="apply"
-      data-ph-section="journal"
-    >
-      {JOURNAL_CTA_TICKETS.applyLabel}
-    </a>
-  </div>
-</aside>
+  </aside>
+) : (
+  <aside class="jcta-tickets" aria-label="Get tickets or apply to the show">
+    {/* WHY: prettier splits these inline links onto new lines, which adds a
+          space before the comma in "performing near you, or". */}
+    {/* prettier-ignore */}
+    <p class="jcta-tickets__intro">
+        {JOURNAL_CTA_TICKETS.introPre}<a
+          href="/tickets"
+          class="jcta-tickets__inline-link"
+          data-ph-capture="ticket_click"
+          data-ph-section="journal_inline"
+          data-article-slug={articleSlug}>{JOURNAL_CTA_TICKETS.introPerformingText}</a
+        >{JOURNAL_CTA_TICKETS.introMid}<a
+          href="/apply"
+          class="jcta-tickets__inline-link"
+          data-ph-capture="apply_click"
+          data-ph-section="journal_inline"
+          data-article-slug={articleSlug}>{JOURNAL_CTA_TICKETS.introApplyText}</a
+        >{JOURNAL_CTA_TICKETS.introPost}
+      </p>
+    <div class="jcta-tickets__btns">
+      <a
+        href="/tickets"
+        class="jcta-tickets__btn jcta-tickets__btn--primary"
+        data-cta-position="journal_cta3_tickets"
+        data-cta-text={JOURNAL_CTA_TICKETS.ticketsLabel}
+        data-article-slug={articleSlug}
+        data-ph-capture="ticket_click"
+        data-ph-cta="tickets"
+        data-ph-section="journal"
+      >
+        {JOURNAL_CTA_TICKETS.ticketsLabel}
+      </a>
+      <a
+        href="/apply"
+        class="jcta-tickets__btn jcta-tickets__btn--secondary"
+        data-cta-position="journal_cta3_tickets"
+        data-cta-text={JOURNAL_CTA_TICKETS.applyLabel}
+        data-article-slug={articleSlug}
+        data-ph-capture="apply_click"
+        data-ph-cta="apply"
+        data-ph-section="journal"
+      >
+        {JOURNAL_CTA_TICKETS.applyLabel}
+      </a>
+    </div>
+  </aside>
+)}
+
+<script>
+  import { wireTicketCtaTracking } from "@/lib/ticketCtaTracking";
+
+  wireTicketCtaTracking();
+</script>
 
 <style>
   .jcta-tickets {

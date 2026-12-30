@@ -129,7 +129,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "The ABCD vs FOB tension is real in desi dating, but it's more complicated than it looks. Here's what actually bridges the gap, from someone who's seen both sides.",
     datePublished: "2026-04-26",
-    dateModified: "2026-05-15",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The ABCD vs FOB divide in desi dating is one of those things everyone experiences and almost nobody talks about directly. Here's the honest version.",
@@ -149,7 +149,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         q: "Do ABCDs and FOBs date each other?",
-        a: "Yes, and more often than the cultural narrative suggests. The friction is real but overstated. Values, humor, ambition, and genuine attraction routinely override the cultural background difference. The couples who make it work are the ones who are curious about each other's different experiences rather than threatened by them.",
+        a: "Yes. The friction is real but overstated. Values, humor, ambition, and genuine attraction routinely override the cultural background difference. The couples who make it work are the ones who are curious about each other's different experiences rather than threatened by them.",
       },
       {
         q: "Why is there tension between ABCDs and FOBs?",
@@ -199,7 +199,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Curiosity. That's it. The couples I've seen work across this divide, and I've seen plenty at our show, are uniformly characterized by genuine interest in each other's different experiences rather than defensiveness about them. The ABCD who asks real questions about what it was like growing up in Chennai. The FOB who wants to understand what it's actually like to grow up brown in a mostly white suburb. That curiosity is the bridge.",
+        text: "Curiosity. That's it. The couples who work across this divide tend to share a genuine interest in each other's different experiences rather than defensiveness about them. The ABCD who asks real questions about what it was like growing up in Chennai. The FOB who wants to understand what it's actually like to grow up brown in a mostly white suburb. That curiosity is the bridge.",
       },
       {
         type: "p",
@@ -230,7 +230,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "Dating on an H-1B visa adds real complications, timing, geography, family pressure, green card math. Here's how to navigate romance when your status is in flux.",
     datePublished: "2026-04-27",
-    dateModified: "2026-05-17",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Dating on an H-1B means every relationship question comes with a bonus immigration question. It's exhausting but navigable, here's how.",
@@ -242,7 +242,7 @@ export const datingCulturePosts: JournalPost[] = [
     faqs: [
       {
         q: "Does being on an H-1B visa make dating harder?",
-        a: "Yes, in practical ways. The two-year or three-year visa cycle creates timeline pressure that doesn't exist for citizens or green card holders. Geography constraints, the possibility of deportation or transfer, and family pressure about settling down quickly all add layers that make casual dating feel like it has higher stakes.",
+        a: "Yes, in practical ways. H-1B status is approved for up to three years at a time, usually with a six year limit, which creates timeline pressure that doesn't exist for citizens or green card holders. Geography constraints, the possibility of deportation or transfer, and family pressure about settling down quickly all add layers that make casual dating feel like it has higher stakes.",
       },
       {
         q: "Should I tell someone I'm on an H-1B when dating?",
@@ -250,7 +250,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         q: "Can getting married speed up a green card for H-1B holders?",
-        a: "Marriage to a US citizen gets you on the path to a marriage-based green card, which is generally faster than employment-based green card queues. But it's complicated and varies a lot by country of birth and individual circumstances. Consult an immigration attorney if this is a real consideration in your situation.",
+        a: "Marriage to a US citizen makes you an immediate relative, a category with no annual visa cap, so it is generally much faster than the employment-based queues. Marriage to a green card holder is a capped category. But it's complicated and varies a lot by country of birth and individual circumstances. Consult an immigration attorney if this is a real consideration in your situation.",
       },
       {
         q: "Is it a red flag if someone on an H-1B seems very eager to commit quickly?",
@@ -260,7 +260,7 @@ export const datingCulturePosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Dating on an H-1B means every relationship question comes with a bonus immigration question attached. Can we do long distance? Depends on whether my transfer goes through. Are you ready to get serious? Depends on what my visa renewal looks like. Want to meet my family? Sure, but they're in Hyderabad, and I can only go home without risking my status during certain windows. It's a lot. And it's something a surprising number of desi singles in the US are navigating without a map.",
+        text: "Dating on an H-1B means every relationship question comes with a bonus immigration question attached. Can we do long distance? Depends on whether my transfer goes through. Are you ready to get serious? Depends on what my visa renewal looks like. Want to meet my family? Sure, but they're in Hyderabad, and a trip home can mean a new visa stamp, an online presence review and a wait of unknown length. It's a lot. And it's something a surprising number of desi singles in the US are navigating without a map.",
       },
       {
         type: "h2",
@@ -268,11 +268,11 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The clearest complication is timeline pressure. H-1B visas are issued in three-year increments, and the green card backlog for Indian nationals, thanks to per-country caps, can stretch decades. That means many H-1B holders are operating with a compressed sense of urgency that people born here simply don't have. The mental math of \"if I'm going to build a life here, I need to start building it\" gets applied to relationships in ways that can feel jarring to people who don't understand the underlying pressure.",
+        text: "The clearest complication is timeline pressure. H-1B status is generally granted for up to three years and can be extended to six. It can go beyond six once certain green card steps have been reached. Losing the job usually starts a grace period of up to 60 days to find a new sponsor or change status. Meanwhile the green card backlog for Indian nationals, thanks to per-country caps, can stretch decades. That means many H-1B holders are operating with a compressed sense of urgency that people born here simply don't have. The mental math of \"if I'm going to build a life here, I need to start building it\" gets applied to relationships in ways that can feel jarring to people who don't understand the underlying pressure.",
       },
       {
         type: "p",
-        text: "There's also geography. If your job is tied to your visa sponsor, you can't just move cities for a relationship the way a citizen can. Remote work has helped this, but not entirely. The reality is that an H-1B holder who's falling for someone in a different city is calculating risk in a way their partner may not even realize.",
+        text: "There's also geography. If your job is tied to your visa sponsor, moving cities for a relationship takes more than it does for a citizen, often new immigration paperwork from your employer. Remote work has helped this, but not entirely. The reality is that an H-1B holder who's falling for someone in a different city is calculating risk in a way their partner may not even realize.",
       },
       {
         type: "h3",
@@ -431,7 +431,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "Indian and single at 30 with everyone asking questions? Here's the honest perspective on dating in your 30s as a South Asian, you are not behind.",
     datePublished: "2026-04-29",
-    dateModified: "2026-05-21",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "If you're Indian and single at 30, you have heard approximately 4,000 opinions about this. Here's the only one that matters: you're fine.",
@@ -443,7 +443,7 @@ export const datingCulturePosts: JournalPost[] = [
     faqs: [
       {
         q: "Is 30 too old to be single for an Indian person?",
-        a: "No. The cultural pressure that makes 30 feel like a deadline is real, but the deadline itself is invented. People meet partners, build great relationships, and get married at every age. The data on relationship satisfaction actually shows that people who marry later tend to have more stable partnerships.",
+        a: "No. The cultural pressure that makes 30 feel like a deadline is real, but the deadline itself is invented. People meet partners, build great relationships, and get married at every age. Research links very young marriage with a higher risk of divorce, so waiting until you know yourself is not a handicap.",
       },
       {
         q: "How do I deal with Indian parents pressuring me about marriage at 30?",
@@ -473,7 +473,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The specific cruelty of it in 2026 is that you're living a completely different life than the generation that created this timeline. You're probably better educated, more financially independent, more traveled, more self-aware. You have more options than your parents had at your age. The pressure to conform to a timeline built for different circumstances, on top of a life that looks nothing like those circumstances, creates a specific kind of cognitive dissonance that is genuinely exhausting.",
+        text: "The specific cruelty of it in 2027 is that you're living a completely different life than the generation that created this timeline. You're probably better educated, more financially independent, more traveled, more self-aware. You have more options than your parents had at your age. The pressure to conform to a timeline built for different circumstances, on top of a life that looks nothing like those circumstances, creates a specific kind of cognitive dissonance that is genuinely exhausting.",
       },
       {
         type: "h2",
@@ -521,7 +521,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Come to Garam Masala Dating. Apply to be a contestant or just come as an audience member. The room is full of South Asian singles in their late 20s and 30s who are serious about finding someone and completely done with the apps. That energy is very different from a bar or a swipe session. You belong there exactly as you are, no timeline required.",
+        text: "Come to Garam Masala Dating. Apply to be a contestant or just come as an audience member. The show draws a mixed crowd, desi and not, and every show ends with a singles mixer. That is very different from a bar or a swipe session. You belong there exactly as you are, no timeline required.",
       },
     ],
   },
@@ -531,7 +531,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "Modern arranged marriage going into 2027 looks nothing like the old version, and nothing like Indian Matchmaking either. Here's what it actually looks like now.",
     datePublished: "2026-04-30",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Modern arranged marriage has been thoroughly misrepresented, by Netflix, by aunties and by people who've never actually been through one. Here's the real version.",
@@ -727,7 +727,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "From family WhatsApp groups to the shaadi pressure spiral, these 15 desi dating problems are painfully real, and you are not alone in any of them.",
     datePublished: "2026-05-02",
-    dateModified: "2026-05-27",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Some dating problems are universal. These fifteen are distinctly, specifically, painfully desi. You know every single one of them.",
@@ -825,7 +825,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "15. Wondering if you're too picky, too traditional, too modern, too busy, or somehow fundamentally undateable, when actually you just haven't been in the right room yet. That last one has a solution. Come to Garam Masala Dating. The right room exists and it shows up every month in Manhattan.",
+        text: "15. Wondering if you're too picky, too traditional, too modern, too busy, or somehow fundamentally undateable, when actually you just haven't been in the right room yet. That last one has a solution. Come to Garam Masala Dating. The right room exists and you can find the next Manhattan date on our <a href='/tickets'>tickets page</a>.",
       },
     ],
   },
@@ -835,7 +835,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "Aunties asking about marriage? Here are tested, polite, and occasionally devastating responses to the question every South Asian single dreads.",
     datePublished: "2026-05-03",
-    dateModified: "2026-05-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The aunty marriage question is coming. It always comes. Here is the survival guide you need for every family gathering from now until you are successfully married off.",
@@ -1032,7 +1032,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "Interracial dating as a South Asian brings real rewards and real complications. Here's the honest guide to dating outside your culture without losing yourself.",
     datePublished: "2026-05-05",
-    dateModified: "2026-06-02",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Dating outside your culture as a South Asian is more common than ever, and still more complicated than it looks from the outside. Here's the real guide.",
@@ -1118,7 +1118,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I've seen this at Garam Masala Dating, we've had couples from different backgrounds, and the ones who connect are always the ones whose curiosity about each other is bigger than their anxiety about the differences. Come see it live. It's a good reminder of what attraction in action actually looks like, across whatever lines you thought mattered.",
+        text: "Roughly 40 percent of the audience at Garam Masala Dating is not desi. In any mixed pairing, the people who connect tend to be the ones whose curiosity about each other is bigger than their anxiety about the differences. Come see it live. It's a good reminder of what attraction in action actually looks like, across whatever lines you thought mattered.",
       },
     ],
   },
@@ -1129,7 +1129,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "Brown girl dating has a whole layer of unwritten rules that shape everything from who you date to when you tell your family. Here's the honest breakdown.",
     datePublished: "2026-05-06",
-    dateModified: "2026-06-04",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "There's a whole set of unspoken rules that shape how brown girls date, most of which were never actually discussed, just absorbed. Let's talk about them.",
@@ -1153,7 +1153,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         q: "Is it okay for Indian girls to date before marriage?",
-        a: "Yes, and the majority of Indian women in diaspora communities do. Cultural norms are shifting rapidly. The question isn't whether it's okay, it's how to navigate the specific family and community dynamics that make it complicated in your particular situation.",
+        a: "Yes. Many women in diaspora communities date before marriage, openly or privately. The question isn't whether it's okay, it's how to navigate the specific family and community dynamics that make it complicated in your particular situation.",
       },
     ],
     body: [
@@ -1211,7 +1211,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "As I've observed in running Garam Masala Dating, the brown women who come to the show, as contestants or audience, almost uniformly describe the experience as a relief. A room full of people who get the context. A format that rewards authenticity over performance. A community of desi women who are done with the invisible labor and are just trying to find someone good. If that sounds like you, we're here. <a href='/journal/the-only-live-desi-dating-show-in-nyc'>Come to the show</a>.",
+        text: "Garam Masala Dating is one place to step out of that for an evening. A room where plenty of people get the context. A format that rewards authenticity over performance. A singles mixer after every show for people who are trying to find someone good. If that sounds like you, we're here. <a href='/journal/the-only-live-desi-dating-show-in-nyc'>Come to the show</a>.",
       },
     ],
   },
@@ -1222,7 +1222,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "Brown guy dating comes with specific challenges that mainstream dating advice doesn't address. Here's the honest breakdown, and what actually helps.",
     datePublished: "2026-05-07",
-    dateModified: "2026-06-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Brown guys face specific dating challenges that nobody talks about directly. This is the honest conversation about what those challenges actually are.",
@@ -1238,7 +1238,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         q: "What are dating apps like for South Asian men?",
-        a: "Studies consistently show that South Asian men receive fewer matches and messages on general dating apps than most other demographic groups, controlling for other factors. Desi-specific apps help but have their own filtering dynamics. The match gap is real and frustrating for a lot of brown guys who are putting genuine effort in.",
+        a: "Online dating research has found that Asian men are often at a disadvantage in who gets messaged. A 2013 study in the American Journal of Sociology is one example. Data specific to South Asian men is thin. Desi-specific apps help but have their own filtering dynamics. The match gap is real and frustrating for a lot of brown guys who are putting genuine effort in.",
       },
       {
         q: "How do Indian men deal with family pressure around marriage?",
@@ -1252,7 +1252,7 @@ export const datingCulturePosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Brown guys face specific dating challenges that mainstream dating advice doesn't address. The advice assumes an even playing field that doesn't exist. The cultural advice assumes your dating life is about finding a family-approved partner, which also doesn't capture the whole picture. This is the conversation that actually needs to happen about brown guy dating in 2026.",
+        text: "Brown guys face specific dating challenges that mainstream dating advice doesn't address. The advice assumes an even playing field that doesn't exist. The cultural advice assumes your dating life is about finding a family-approved partner, which also doesn't capture the whole picture. This is the conversation that actually needs to happen about brown guy dating in 2027.",
       },
       {
         type: "h2",
@@ -1260,7 +1260,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Research on dating app outcomes is consistent: South Asian men are among the lowest-matched demographic groups on general dating apps. This isn't about being less attractive. It's about how racial preferences and stereotypes play out at the swipe stage, before anyone has had a conversation. The bias operates at the level of the photo and the name, before personality, humor, or actual compatibility enter the picture.",
+        text: "Research on online dating has found racial patterns in who gets a reply, with Asian men often losing out, though little of it looks at South Asian men on their own. This isn't about being less attractive. It's about how racial preferences and stereotypes play out at the swipe stage, before anyone has had a conversation. The bias operates at the level of the photo and the name, before personality, humor, or actual compatibility enter the picture.",
       },
       {
         type: "p",
@@ -1308,7 +1308,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating has been a real corrective for a lot of brown guys who came in deflated from the app experience. The live show format rewards presence, humor, and authenticity, the things brown guys actually have. Come as a contestant. Come as an audience member. See what dating looks like when the playing field is actually level. The <a href='/journal/how-to-get-cast-on-a-live-dating-show'>application process</a> is straightforward, and the room will change how you see what's possible.",
+        text: "If the app experience has left you deflated, try a room instead. The live show format rewards presence, humor, and authenticity, the things brown guys actually have. Come as a contestant. Come as an audience member. See what dating looks like when people meet you before they filter you. The <a href='/journal/how-to-get-cast-on-a-live-dating-show'>application process</a> is straightforward, and the room will change how you see what's possible.",
       },
     ],
   },
@@ -1317,12 +1317,12 @@ export const datingCulturePosts: JournalPost[] = [
     title:
       "Semi-Arranged Marriage: The Modern Middle Ground Nobody Talks About",
     metaDescription:
-      "Semi-arranged marriage is how most modern desis actually end up married, a mix of family introduction and individual choice. Here's how it actually works.",
+      "Semi-arranged marriage is a mix of family introduction and individual choice. Here's how it actually works.",
     datePublished: "2026-05-08",
-    dateModified: "2026-06-08",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Semi-arranged marriage is the model most modern South Asians actually use, and almost nobody talks about it honestly. Here's the real breakdown.",
+      "Semi-arranged marriage is a model many South Asians use and few talk about honestly. Here's the real breakdown.",
     relatedSlugs: [
       "modern-arranged-marriage-2026",
       "rishta-culture-decoded",
@@ -1349,7 +1349,7 @@ export const datingCulturePosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: 'Semi-arranged marriage is the model most modern South Asians actually use, and almost nobody talks about it by name. It doesn\'t fit the romantic narrative ("we fell in love on our own") or the traditional narrative ("families arranged everything"), so it gets described obliquely: "we met through mutual family friends," "my parents introduced us and we decided from there," "it was kind of arranged but kind of not." The honesty in that last description is exactly the middle ground most people are actually living in.',
+        text: 'Semi-arranged marriage is a model many South Asians use and few call by name. It doesn\'t fit the romantic narrative ("we fell in love on our own") or the traditional narrative ("families arranged everything"), so it gets described obliquely: "we met through mutual family friends," "my parents introduced us and we decided from there," "it was kind of arranged but kind of not." The honesty in that last description is exactly the middle ground many people are living in.',
       },
       {
         type: "h2",
@@ -1415,7 +1415,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "Situationships in desi culture have a specific flavor, family pressure, secrecy, and the undefined middle that nobody knows how to name. Here's why we keep getting stuck.",
     datePublished: "2026-05-09",
-    dateModified: "2026-06-10",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Desi situationships are real and they have their own specific flavor, shaped by family dynamics, secrecy, and the cultural awkwardness of defining things. Let's name it.",
@@ -1501,7 +1501,7 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "One of the things I love about Garam Masala Dating is that it makes the direct conversation impossible to avoid. You're on stage. There's an audience. The situation is, by definition, defined. The whiteboard reveals at the end are the anti-situationship. Both people say, publicly and simultaneously, what the date meant to them. As <a href='/journal/what-we-learned-from-100-desi-blind-dates'>our 100 desi blind dates</a> showed us, that forced directness is terrifying and also clarifying in a way that months of undefined texting will never be. Come to the show. Practice saying what you actually think, out loud, to another person. It gets easier.",
+        text: "One of the things I love about Garam Masala Dating is that it makes the direct conversation impossible to avoid. You're on stage. There's an audience. The situation is, by definition, defined. The end of the date is the anti-situationship. The audience votes and then the daters say whether they want a second date. As <a href='/journal/what-we-learned-from-100-desi-blind-dates'>our 100 desi blind dates</a> showed us, that forced directness is terrifying and also clarifying in a way that months of undefined texting will never be. Come to the show. Practice saying what you actually think, out loud, to another person. It gets easier.",
       },
     ],
   },

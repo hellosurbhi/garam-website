@@ -146,9 +146,9 @@ export const communitySinglesPosts: JournalPost[] = [
     slug: "gujarati-singles-events-beyond-garba",
     title: "Gujarati Singles Events: Meeting Partners Beyond the Garba",
     metaDescription:
-      "Gujarati singles events go well beyond garba season. Here\u2019s where the Gujarati diaspora actually meets, what the dating culture looks like, and how to find your people.",
+      "Gujarati singles events go well beyond garba season. Here\u2019s where the Gujarati diaspora actually meets, what the dating culture looks like and how to find your people.",
     datePublished: "2026-06-11",
-    dateModified: "2026-08-15",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Garba is genuinely great for meeting Gujarati singles, but it happens once a year, and you can\u2019t build a relationship on nine nights of dandiya and one too many glasses of chaas.",
@@ -179,7 +179,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For people outside the community, it can be surprising to learn how much of a marriage market Navratri events have historically been. Large garba events in cities like Edison, NJ, Houston, Chicago, and the Bay Area draw thousands of Gujarati diaspora. Parents notice who their kids are dancing with. Introductions get made on the dance floor. Families do reconnaissance. It\u2019s extremely functional and extremely unacknowledged.",
+        text: "For people outside the community, it can be surprising to learn how much of a marriage market Navratri events have historically been. Large garba events in cities like Edison, NJ, Houston, Chicago and the Bay Area draw thousands of Gujarati diaspora. Parents notice who their kids are dancing with. Introductions get made on the dance floor. Families do reconnaissance. It\u2019s extremely functional and extremely unacknowledged.",
       },
       {
         type: "p",
@@ -187,7 +187,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "But garba has limits. It\u2019s loud. It\u2019s crowded. The actual conversation window is about 45 seconds before the music pulls you away. And it\u2019s seasonal. If you miss the two weeks of Navratri events in your city, the next opening is eleven months away. As I\u2019ve written before about <a href='/journal/tired-of-dating-apps-desi-singles-irl-events'>why desi singles are going back to in-person events</a>, the value of IRL isn\u2019t the event itself: it\u2019s the repeated exposure and the community context that builds over time.",
+        text: "But garba has limits. It\u2019s loud. It\u2019s crowded. The actual conversation window is about 45 seconds before the music pulls you away. And it\u2019s seasonal. If you miss the two weeks of Navratri events in your city, the next opening is eleven months away. In 2027, Sharad Navratri begins around September 30. As I\u2019ve written before about <a href='/journal/tired-of-dating-apps-desi-singles-irl-events'>why desi singles are going back to in-person events</a>, the value of IRL isn\u2019t the event itself: it\u2019s the repeated exposure and the community context that builds over time.",
       },
       {
         type: "h2",
@@ -195,15 +195,15 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Guju-specific singles events exist but are more common in cities with very large Gujarati populations: Edison and Parsippany in New Jersey, Fremont and Sunnyvale in the Bay Area, Schaumburg in the Chicago suburbs, Sugar Land near Houston. Outside those corridors, you\u2019re likely looking at broader South Asian singles events rather than Gujarati-specific ones.",
+        text: "Gujarati-specific singles events are easiest to find in places with very large Gujarati populations: Edison and Parsippany in New Jersey, Fremont and Sunnyvale in the Bay Area, Schaumburg in the Chicago suburbs, Sugar Land near Houston. Outside those corridors, you\u2019re likely looking at broader South Asian singles events rather than Gujarati-specific ones.",
       },
       {
         type: "p",
-        text: "The Gujarati Students Association and Gujarati Samaj chapters in major cities occasionally run or co-sponsor singles and social events. These are worth checking even if you\u2019ve been out of college for years: the guest lists tend to skew toward the broader diaspora network rather than strictly current students.",
+        text: "The Gujarati Students Association and Gujarati Samaj chapters in major cities sometimes run or co-sponsor social events. These can be worth checking even if you\u2019ve been out of college for years: the guest lists tend to skew toward the broader diaspora network rather than strictly current students.",
       },
       {
         type: "p",
-        text: "Matrimonial events organized by platforms like Shaadi.com or BharatMatrimony periodically run in-person events in high-density markets. These skew older and more explicitly marriage-focused. Depending on where you are on the spectrum from \u201Ccasually seeing what\u2019s out there\u201D to \u201Cmy parents have a deadline,\u201D this may or may not be the right vibe.",
+        text: "Some third-party organizers also run Indian matchmaking events, often listed on community sites such as Sulekha. These tend to be more explicitly marriage-focused. Depending on where you are on the spectrum from “casually seeing what\u2019s out there” to “my parents have a deadline,” this may or may not be the right vibe.",
       },
       {
         type: "h2",
@@ -211,7 +211,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Community events outside the explicit singles category are often more productive than the events that announce themselves as singles events. Cultural programs, charity galas, community sports leagues (cricket, especially, if you\u2019re in the right city), religious events, and diaspora professional networks all put you in rooms with Gujarati people your age without the pressure-cooker energy of a declared singles night.",
+        text: "Community events outside the explicit singles category are often more productive than the events that announce themselves as singles events. Cultural programs, charity galas, community sports leagues (cricket, especially, if you\u2019re in the right city), religious events and diaspora professional networks all put you in rooms with Gujarati people your age without the pressure-cooker energy of a declared singles night.",
       },
       {
         type: "p",
@@ -231,7 +231,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Yes, primarily in cities with large Gujarati populations: the New Jersey corridor, Bay Area, Chicago suburbs, and Houston. Search Eventbrite with terms like \u201CGujrati singles\u201D or \u201CGujju speed dating\u201D plus your city. Gujarati Samaj chapters and diaspora community organizations occasionally run or announce these events as well.",
+        text: "Yes, primarily in cities with large Gujarati populations: the New Jersey corridor, Bay Area, Chicago suburbs and Houston. Search Eventbrite with terms like \u201CGujarati singles\u201D or \u201CGujju speed dating\u201D plus your city. Gujarati Samaj chapters and diaspora community organizations occasionally run or announce these events as well.",
       },
       {
         type: "h3",
@@ -247,7 +247,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Yes, with caveats. Large Navratri events are one of the most efficient gatherings of Gujarati diaspora singles in any given city. But it\u2019s loud, short on conversation time, and seasonal. Think of it as a top-of-funnel moment rather than a place where relationships start. The conversations that matter usually happen outside the event.",
+        text: "Yes, with caveats. Large Navratri events are one of the most efficient gatherings of Gujarati diaspora singles in any given city. But it\u2019s loud, short on conversation time and seasonal. Think of it as a top-of-funnel moment rather than a place where relationships start. The conversations that matter usually happen outside the event.",
       },
       {
         type: "h3",
@@ -259,13 +259,13 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Ready to meet South Asian singles in person? Get tickets to Garam Masala Dating at garammasaladating.com.",
+        text: "Ready to meet South Asian singles in person? <a href='/tickets'>Get tickets to Garam Masala Dating.</a>",
       },
     ],
     faqs: [
       {
         q: "Are there Gujarati speed dating events?",
-        a: "Yes, primarily in cities with large Gujarati populations: the New Jersey corridor, Bay Area, Chicago suburbs, and Houston. Search Eventbrite with terms like \u2018Gujarati singles\u2019 or \u2018Gujju speed dating\u2019 plus your city. Gujarati Samaj chapters also occasionally run singles events.",
+        a: "Yes, primarily in cities with large Gujarati populations: the New Jersey corridor, Bay Area, Chicago suburbs and Houston. Search Eventbrite with terms like \u2018Gujarati singles\u2019 or \u2018Gujju speed dating\u2019 plus your city. Gujarati Samaj chapters also occasionally run singles events.",
       },
       {
         q: "Do Gujarati families still prefer in-community marriages?",
@@ -273,7 +273,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         q: "Is garba actually a good place to meet Gujarati singles?",
-        a: "Yes, with caveats. Large Navratri events are one of the most efficient gatherings of Gujarati diaspora singles in any given city. But it\u2019s loud, short on conversation time, and seasonal. Think of it as top of funnel rather than where relationships start.",
+        a: "Yes, with caveats. Large Navratri events are one of the most efficient gatherings of Gujarati diaspora singles in any given city. But it\u2019s loud, short on conversation time and seasonal. Think of it as top of funnel rather than where relationships start.",
       },
       {
         q: "What Gujarati dating apps exist?",
@@ -290,16 +290,16 @@ export const communitySinglesPosts: JournalPost[] = [
     slug: "punjabi-dating-culture-beyond-bollywood",
     title: "Punjabi Dating Culture: Beyond the Bollywood Romance",
     metaDescription:
-      "Punjabi dating culture is nothing like the Bollywood version. Here\u2019s what it actually looks like for Punjabi singles navigating family, identity, and modern dating.",
+      "Punjabi dating culture is nothing like the Bollywood version. Here\u2019s what it actually looks like for Punjabi singles navigating family, identity and modern dating.",
     datePublished: "2026-06-12",
-    dateModified: "2026-08-17",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Bollywood has very strong opinions about what Punjabi romance looks like: loud declarations, mustard fields, overbearing but ultimately lovable families, and a wedding that somehow solves everything. The actual experience of being a Punjabi single in the diaspora is more complicated and considerably less choreographed.",
+      "Bollywood has very strong opinions about what Punjabi romance looks like: loud declarations, mustard fields, overbearing but ultimately lovable families and a wedding that somehow solves everything. The actual experience of being a Punjabi single in the diaspora is more complicated and considerably less choreographed.",
     body: [
       {
         type: "p",
-        text: "Bollywood has very strong opinions about what Punjabi romance looks like: loud declarations, mustard fields, overbearing but ultimately lovable families, and a wedding that somehow solves everything. The actual experience of being a Punjabi single in the diaspora is more complicated and considerably less choreographed. The gap between the cinematic version and the lived one is where most Punjabi singles spend their twenties and thirties.",
+        text: "Bollywood has very strong opinions about what Punjabi romance looks like: loud declarations, mustard fields, overbearing but ultimately lovable families and a wedding that somehow solves everything. The actual experience of being a Punjabi single in the diaspora is more complicated and considerably less choreographed. The gap between the cinematic version and the lived one is where most Punjabi singles spend their twenties and thirties.",
       },
       {
         type: "h2",
@@ -307,15 +307,15 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Bollywood Punjabi romance template has a few signature moves. Grand gestures. Family drama that resolves in act three. A belief that love conquers everything, including caste, class, and the opinion of a joint family household. It\u2019s emotionally satisfying cinema. As a dating manual, it is absolutely useless.",
+        text: "The Bollywood Punjabi romance template has a few signature moves. Grand gestures. Family drama that resolves in act three. A belief that love conquers everything, including caste, class and the opinion of a joint family household. It\u2019s emotionally satisfying cinema. As a dating manual, it is absolutely useless.",
       },
       {
         type: "p",
-        text: "What the template misses is the actual texture of Punjabi family expectations around marriage. The preference for Punjabi partners, or at minimum Sikh partners, or at minimum someone the extended family can understand and explain to the neighbors. The role of community reputation in who is considered an acceptable match. The specific version of masculinity and femininity that Punjabi culture exports, and how many Punjabi diaspora singles feel both shaped by it and constrained by it.",
+        text: "What the template misses is the actual texture of Punjabi family expectations around marriage. The preference for Punjabi partners, or at minimum Sikh partners or at minimum someone the extended family can understand and explain to the neighbors. The role of community reputation in who is considered an acceptable match. The specific version of masculinity and femininity that Punjabi culture exports, and how many Punjabi diaspora singles feel both shaped by it and constrained by it.",
       },
       {
         type: "p",
-        text: "The DDLJ version of Punjabi love tells you that your family will eventually come around if you love someone hard enough. The real version is more likely to be a multi-year negotiation that requires both partners to be strategic about timing, framing, and which battles to fight. That\u2019s not bad. It\u2019s just what it actually is.",
+        text: "The DDLJ version of Punjabi love tells you that your family will eventually come around if you love someone hard enough. The real version is more likely to be a multi-year negotiation that requires both partners to be strategic about timing, framing and which battles to fight. That\u2019s not bad. It\u2019s just what it actually is.",
       },
       {
         type: "h2",
@@ -343,7 +343,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Sikh angle shapes dating preferences in ways that are distinct from Hindu Punjabi families. For many Sikh families, a Sikh partner is a baseline expectation, not just a preference. The question of Keshdhari versus clean-shaven, the role of the gurdwara in the wedding ceremony, and the community\u2019s relationship to Punjabi cultural identity all become relevant in ways that require actual conversation, not just a profile bio.",
+        text: "The Sikh angle shapes dating preferences in ways that are distinct from Hindu Punjabi families. For many Sikh families, a Sikh partner is a baseline expectation, not just a preference. The question of Keshdhari versus clean-shaven, the role of the gurdwara in the wedding ceremony and the community\u2019s relationship to Punjabi cultural identity all become relevant in ways that require actual conversation, not just a profile bio.",
       },
       {
         type: "p",
@@ -355,7 +355,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Family networks and gurdwara connections are still the most common entry point, especially for first introductions. But the diaspora has built real infrastructure beyond the family pipeline. Bhangra competitions and cultural events draw Punjabi diaspora in concentrated form. Sikh professional networks, Punjabi culture organizations, and diaspora WhatsApp groups all function as informal matchmaking systems whether they announce it or not.",
+        text: "Family networks and gurdwara connections are still the most common entry point, especially for first introductions. But the diaspora has built real infrastructure beyond the family pipeline. Bhangra competitions and cultural events draw Punjabi diaspora in concentrated form. Sikh professional networks, Punjabi culture organizations and diaspora WhatsApp groups all function as informal matchmaking systems whether they announce it or not.",
       },
       {
         type: "p",
@@ -363,7 +363,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Apps are used widely, with Dil Mil being the most specifically South Asian option. But a lot of Punjabi singles find that apps reward a sanitized self-presentation that doesn\u2019t capture what actually makes them interesting. <a href='/journal/how-to-meet-indian-singles-without-apps'>Meeting Indian singles without apps</a> is genuinely possible and often more satisfying: the community is big enough and connected enough that the people are out there, in rooms you can actually walk into.",
+        text: "Apps are used widely, including Dil Mil, which is built for South Asians. But a lot of Punjabi singles find that apps reward a sanitized self-presentation that doesn\u2019t capture what actually makes them interesting. <a href='/journal/how-to-meet-indian-singles-without-apps'>Meeting Indian singles without apps</a> is genuinely possible and often more satisfying: the community is big enough and connected enough that the people are out there, in rooms you can actually walk into.",
       },
       {
         type: "h2",
@@ -375,7 +375,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Bollywood version of Punjabi romance makes it look like the family is the obstacle and love is the solution. The more honest version is that the family, the culture, and the community are the context. Finding someone who fits into that context is what you actually want, not what you\u2019re being forced into. That\u2019s a different relationship with tradition than the cinematic version acknowledges.",
+        text: "The Bollywood version of Punjabi romance makes it look like the family is the obstacle and love is the solution. The more honest version is that the family, the culture and the community are the context. Finding someone who fits into that context is what you actually want, not what you\u2019re being forced into. That\u2019s a different relationship with tradition than the cinematic version acknowledges.",
       },
       {
         type: "h2",
@@ -387,7 +387,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Punjabi-specific singles events exist but are not common. Most Punjabi singles attend broader South Asian singles events in their cities. In New York, Garam Masala Dating draws a strong Punjabi contingent. In Toronto, Vancouver, and the Bay Area, search Eventbrite and local Punjabi diaspora networks for current events.",
+        text: "Punjabi-specific singles events exist but are not common. Most Punjabi singles attend broader South Asian singles events. In New York, Garam Masala Dating draws a strong Punjabi contingent and the show also plays Comedy Bar Danforth in Toronto. In Vancouver and the Bay Area, search Eventbrite and local Punjabi diaspora networks for current events.",
       },
       {
         type: "h3",
@@ -403,17 +403,17 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "It\u2019s communal, high-visibility, and deeply shaped by family and cultural expectations. It\u2019s also increasingly hybrid, with many Punjabi singles independently dating while managing family timelines. The gap between the Bollywood romance version and the real thing is significant, and most Punjabi singles are navigating that gap on their own.",
+        text: "It\u2019s communal, high-visibility and deeply shaped by family and cultural expectations. It\u2019s also increasingly hybrid, with many Punjabi singles independently dating while managing family timelines. The gap between the Bollywood romance version and the real thing is significant, and most Punjabi singles are navigating that gap on their own.",
       },
       {
         type: "p",
-        text: "Ready to meet your person? Get tickets to Garam Masala Dating at garammasaladating.com.",
+        text: "Ready to meet your person? <a href='/tickets'>Get tickets to Garam Masala Dating.</a>",
       },
     ],
     faqs: [
       {
         q: "Is there Punjabi speed dating or Punjabi singles events?",
-        a: "Punjabi-specific singles events exist but are not common. Most Punjabi singles attend broader South Asian singles events. In New York, Garam Masala Dating draws a strong Punjabi contingent. In Toronto, Vancouver, and the Bay Area, search Eventbrite and local Punjabi diaspora networks for current events.",
+        a: "Punjabi-specific singles events exist but are not common. Most Punjabi singles attend broader South Asian singles events. In New York, Garam Masala Dating draws a strong Punjabi contingent and the show also plays Comedy Bar Danforth in Toronto. In Vancouver and the Bay Area, search Eventbrite and local Punjabi diaspora networks for current events.",
       },
       {
         q: "Do Punjabi families still expect in-community marriages?",
@@ -421,11 +421,11 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         q: "What is Punjabi dating culture really like?",
-        a: "Communal, high-visibility, and deeply shaped by family and cultural expectations. Increasingly hybrid, with many Punjabi singles independently dating while managing family timelines. The gap between Bollywood\u2019s version and reality is significant, and most navigate it on their own.",
+        a: "Communal, high-visibility and deeply shaped by family and cultural expectations. Increasingly hybrid, with many Punjabi singles independently dating while managing family timelines. The gap between Bollywood\u2019s version and reality is significant, and most navigate it on their own.",
       },
       {
         q: "What are the best dating apps for Punjabi singles?",
-        a: "Dil Mil is the most South Asian-focused option and lets you filter by community. Shaadi.com and BharatMatrimony skew more marriage-focused. Mainstream apps like Hinge are widely used but require you to do your own cultural filtering.",
+        a: "Dil Mil is built for South Asians and lets you filter by community. Shaadi.com and BharatMatrimony skew more marriage-focused. Mainstream apps like Hinge are widely used but require you to do your own cultural filtering.",
       },
     ],
     relatedSlugs: [
@@ -441,14 +441,14 @@ export const communitySinglesPosts: JournalPost[] = [
     metaDescription:
       "For Jain singles, shared values aren\u2019t a nice-to-have: they\u2019re foundational. Here\u2019s where to find Jain dating events and what actually matters when matching within the community.",
     datePublished: "2026-06-13",
-    dateModified: "2026-08-19",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Jain singles face a genuinely specific challenge in the dating world: the community is small, the values are non-negotiable for many families, and the events scene is almost entirely nonexistent.",
+      "Jain singles face a genuinely specific challenge in the dating world: the community is small, the values are non-negotiable for many families and the singles events scene is thin.",
     body: [
       {
         type: "p",
-        text: "Jain singles face a genuinely specific challenge in the dating world: the community is small, the values are non-negotiable for many families, and the events scene is almost entirely nonexistent. There is no Jain speed dating circuit. There are no Jain singles events listed on Eventbrite. What there is is a very well-networked community that has historically done its matchmaking entirely through family channels and paryushana-season social gatherings, and a generation of Jain singles who are trying to figure out what comes next.",
+        text: "Jain singles face a genuinely specific challenge in the dating world: the community is small, the values are non-negotiable for many families and the singles events scene is thin. I have not found a regular Jain speed dating circuit. What there is is a very well-networked community that has historically done its matchmaking entirely through family channels and paryushana-season social gatherings, and a generation of Jain singles who are trying to figure out what comes next.",
       },
       {
         type: "h2",
@@ -460,7 +460,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The values dimension is genuinely distinct. Jainism is not just a cultural identity in the way that being \u201CCultural Hindu\u201D functions for many diaspora families. For many Jain families, ahimsa (non-violence), vegetarianism, and the specific ethical framework of Jain practice are not flexible. A partner who isn\u2019t vegetarian is a dealbreaker before anything else gets evaluated. A partner who might not observe Paryushana, or whose family doesn\u2019t understand the significance of Samvatsari Pratikraman, may create friction that compounds over decades.",
+        text: "The values dimension is genuinely distinct. Jainism is not just a cultural identity in the way that being \u201CCultural Hindu\u201D functions for many diaspora families. For many Jain families, ahimsa (non-violence), vegetarianism and the specific ethical framework of Jain practice are not flexible. A partner who isn\u2019t vegetarian is a dealbreaker before anything else gets evaluated. A partner who might not observe Paryushana, or whose family doesn\u2019t understand the significance of Samvatsari Pratikraman, may create friction that compounds over decades.",
       },
       {
         type: "p",
@@ -472,7 +472,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The traditional Jain matchmaking system works through family networks, community elders, and temple social events. Parents circulate biodata through trusted contacts. Introductions happen at religious gatherings. The system is efficient within a narrow parameter set and has produced a lot of happy marriages. It also produces a lot of pressure, a lot of unsuitable matches that are suitable on paper, and almost no room for the actual people involved to figure out whether they like each other before family expectations are already in motion.",
+        text: "The traditional Jain matchmaking system works through family networks, community elders and temple social events. Parents circulate biodata through trusted contacts. Introductions happen at religious gatherings. The system is efficient within a narrow parameter set and has produced a lot of happy marriages. It also produces a lot of pressure, a lot of unsuitable matches that are suitable on paper and almost no room for the actual people involved to figure out whether they like each other before family expectations are already in motion.",
       },
       {
         type: "p",
@@ -488,11 +488,11 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Religious gatherings remain the most common. Paryushana events, Jain Conventions (the biennial North American Jain convention draws tens of thousands and functions as a major social event for young Jains), and local temple programming all create community density. The Young Jains of America organization has historically been one of the more active venues for younger diaspora members to meet, and YJA-adjacent events are worth tracking.",
+        text: "Religious gatherings remain the most common. Paryushana events, local temple programming and the biennial JAINA Convention all create community density. The next JAINA Convention, the 24th, is in Dallas from July 2 to 5, 2027, with more than 4,500 people expected. Young Jains of America (YJA), for ages 14 to 29, runs its own conventions and regional retreats and is one of the more active places for younger diaspora members to meet.",
       },
       {
         type: "p",
-        text: "Jain professional networks are another real pipeline. Organizations like the Jain Professionals Network create concentrated spaces of educated, professionally successful Jain diaspora. The explicit purpose is professional networking. The implicit social function everyone understands is obvious.",
+        text: "Professional and alumni networks are another pipeline. Ask at your local Jain center which young professional groups are active near you. The explicit purpose is professional networking. The implicit social function is obvious.",
       },
       {
         type: "p",
@@ -540,7 +540,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Dedicated Jain speed dating events are extremely rare. Most Jain singles rely on family networks, Jain community gatherings, and matrimonial platforms rather than dedicated singles events. The Young Jains of America conventions and regional events are among the better opportunities for meeting other young Jain diaspora in a social setting.",
+        text: "Dedicated Jain speed dating events are extremely rare. Most Jain singles rely on family networks, Jain community gatherings and matrimonial platforms rather than dedicated singles events. Young Jains of America conventions and regional events (ages 14 to 29) are among the better opportunities for meeting other young Jains, and the JAINA Convention in Dallas runs July 2 to 5, 2027.",
       },
       {
         type: "h3",
@@ -568,13 +568,13 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you\u2019re in NYC and want to meet South Asian singles in person, come to Garam Masala Dating. Get tickets at garammasaladating.com.",
+        text: "If you\u2019re in NYC and want to meet South Asian singles in person, come to Garam Masala Dating. <a href='/tickets'>Get tickets.</a>",
       },
     ],
     faqs: [
       {
         q: "Are there Jain speed dating events?",
-        a: "Dedicated Jain speed dating events are extremely rare. Most Jain singles rely on family networks, Jain community gatherings, and matrimonial platforms. YJA conventions and regional events are among the better opportunities for meeting young Jain diaspora socially.",
+        a: "Dedicated Jain speed dating events are extremely rare. Most Jain singles rely on family networks, Jain community gatherings and matrimonial platforms. YJA conventions and regional events (ages 14 to 29) are among the better opportunities for meeting young Jains, and the JAINA Convention in Dallas runs July 2 to 5, 2027.",
       },
       {
         q: "What apps do Jain singles use for dating?",

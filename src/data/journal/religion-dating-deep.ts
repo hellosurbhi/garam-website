@@ -3,12 +3,12 @@ import type { JournalPost } from "./types";
 export const religionDatingDeepPosts: JournalPost[] = [
   {
     slug: "hindu-non-hindu-couple-guide",
-    title: "Dating a Hindu as a Non-Hindu: What You Need to Understand",
-    seoTitle: "Non-Hindu Dating a Hindu: The Complete Guide",
+    title: "What Hindu Families Expect When You Date Their Child",
+    seoTitle: "Dating a Hindu: Family Expectations for Partners",
     metaDescription:
-      "Dating a Hindu partner and not sure what to expect? This guide covers festivals, family dynamics, vegetarian households and the children conversation.",
+      "Dating a Hindu when you are not Hindu? What parents may ask about conversion, vegetarian kitchens, festivals and raising children, and how to prepare.",
     datePublished: "2026-11-15",
-    dateModified: "2026-11-15",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Hinduism isn't just religion. It's culture, calendar, food, ritual, family expectation and worldview. If you're not Hindu and you're dating someone who is, here's what nobody tells you.",
@@ -17,7 +17,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     faqs: [
       {
         q: "Do I need to convert to Hinduism to marry a Hindu partner?",
-        a: "Not legally, and many Hindu-non-Hindu couples marry without conversion. However, family expectations vary widely. Some families are comfortable with an interfaith marriage; others expect at minimum that the non-Hindu partner participate meaningfully in religious customs and agree to raise children within the faith. The conversion question is often less important to the couple than to the extended family, which is exactly why it needs to be discussed before you meet the parents.",
+        a: "Not for a US civil marriage, and many couples marry without conversion. In India, couples of different faiths can marry under the Special Marriage Act without converting. However, family expectations vary widely. Some families are comfortable with an interfaith marriage; others expect at minimum that the non-Hindu partner participate meaningfully in religious customs and agree to raise children within the faith. The conversion question is often less important to the couple than to the extended family, which is exactly why it needs to be discussed before you meet the parents.",
       },
       {
         q: "What Hindu festivals should a non-Hindu partner know about?",
@@ -29,7 +29,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         q: "How do Hindu families typically respond to a non-Hindu partner?",
-        a: "It depends enormously on region, generation and family. Urban, highly educated Hindu families in the US are often more open to interfaith relationships than first-generation families who arrived in the 1980s. South Indian Brahmin families tend to have stricter expectations than many North Indian or Gujarati families. What most Hindu families assess in a non-Hindu partner is not theological alignment but respect for the culture, willingness to participate in rituals and, crucially, what will happen with grandchildren.",
+        a: "It depends enormously on region, generation and family. Urban, highly educated Hindu families in the US are often more open to interfaith relationships than first-generation families who arrived in the 1980s. How strict a family is varies from household to household, so ask rather than guess from where they are from. What most Hindu families assess in a non-Hindu partner is not theological alignment but respect for the culture, willingness to participate in rituals and, crucially, what will happen with grandchildren.",
       },
     ],
     relatedSlugs: [
@@ -44,7 +44,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I host Garam Masala Dating, a live comedy dating show in NYC that runs primarily for South Asian singles. Non-Hindu partners of Hindu contestants come up in our pre-show conversations constantly. The pattern is predictable: the couple is fine, the extended family is the variable. And the variable usually comes down to three things: festivals, food and children.",
+        text: "I host Garam Masala Dating, a live comedy dating show in NYC with a desi flavor where everyone is welcome. In interfaith couples, the extended family is often the harder part, and it usually comes down to three things: festivals, food and children.",
       },
       {
         type: "h2",
@@ -112,11 +112,11 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinduism across Indian communities is genuinely different by region. South Indian Brahmin families, Tamil, Telugu and Kannada, tend to have stricter observance expectations. Vegetarianism is more common. Temple visits are more regular. The cultural formality around religion is higher. North Indian families vary enormously. Punjabi Hindu families are often much more relaxed. Bengali Hindu families have their own specific rituals (Durga Puja is the equivalent of Diwali in Bengali culture).",
+        text: "Hinduism across Indian communities is genuinely different by region. Some South Indian Brahmin families, whether Tamil, Telugu or Kannada, keep strict observance, with vegetarian homes and regular temple visits, while others are relaxed. North Indian families vary enormously. Punjabi Hindu families are often much more relaxed. Bengali Hindu families have their own specific rituals (Durga Puja is the equivalent of Diwali in Bengali culture).",
       },
       {
         type: "p",
-        text: "Gujarati families, particularly in the US, tend to be both religiously active and socially organized. The Gujarati community network is tight, the events are frequent and the social stakes of those events are real. Rajasthani and Marwari communities tend to be more conservative. Knowing which regional community your partner's family comes from is not optional information. It directly predicts what you will encounter.",
+        text: "Gujarati families, particularly in the US, tend to be both religiously active and socially organized. The Gujarati community network is tight, the events are frequent and the social stakes of those events are real. Rajasthani and Marwari families range from very traditional to very relaxed, so ask. Knowing which regional community your partner's family comes from is not optional information. It shapes what you are likely to encounter.",
       },
       {
         type: "h2",
@@ -285,10 +285,10 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "An honest guide to Muslim-Hindu relationships in America: family tensions, religious logistics, the children question and what couples who succeed actually do.",
     datePublished: "2026-11-27",
-    dateModified: "2026-11-27",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "One of the most loaded interfaith combinations in South Asian culture. Also one of the most common. Here's an honest look at what it actually involves.",
+      "One of the most loaded interfaith combinations in South Asian culture. Here's an honest look at what it actually involves.",
     faqs: [
       {
         q: "Is a Muslim-Hindu relationship accepted by families in the US diaspora?",
@@ -296,7 +296,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         q: "What are the practical religious differences a Muslim-Hindu couple has to navigate?",
-        a: "The practical list is real. Halal food requirements mean a Muslim partner may not eat meat unless it is halal-certified. Hindu festival participation and Islamic observance of Ramadan create competing calendar demands. Puja and prayer practices are different in kind, not just in form. Most of these are navigable with explicit agreements. The food question alone requires a household decision: will you maintain a halal kitchen, a vegetarian kitchen or something else? That is a real logistics conversation.",
+        a: "The practical list is real. Halal food requirements mean a Muslim partner may not eat meat unless it is halal. Hindu festival participation and Islamic observance of Ramadan create competing calendar demands. Puja and prayer practices are different in kind, not just in form. Most of these are navigable with explicit agreements. The food question alone requires a household decision: will you maintain a halal kitchen, a vegetarian kitchen or something else? That is a real logistics conversation.",
       },
       {
         q: "What does a successful Muslim-Hindu couple do differently?",
@@ -315,7 +315,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Muslim-Hindu couples are not rare in America. They are everywhere: in medical programs and law firms and tech companies and at Garam Masala Dating shows in NYC. They are also one of the most charged interfaith combinations in South Asian culture, layered with political history, family trauma and community expectation. Being honest about this is not pessimism. It is the necessary starting point.",
+        text: "Muslim-Hindu couples are part of American life, in medical programs, law firms and tech companies. Theirs is also one of the most charged interfaith combinations in South Asian culture, layered with political history, family trauma and community expectation. Being honest about this is not pessimism. It is the necessary starting point.",
       },
       {
         type: "p",
@@ -343,7 +343,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The practical religious differences between Islam and Hinduism in a shared household are real and require explicit decisions. Food is the most immediate: a practicing Muslim observes halal dietary requirements, which means no pork and meat must be halal-certified. A vegetarian Hindu household cannot simply accommodate this by buying more chicken. The household food system needs a decision: halal kitchen, vegetarian kitchen or separate accommodations.",
+        text: "The practical religious differences between Islam and Hinduism in a shared household are real and require explicit decisions. Food is the most immediate: a practicing Muslim observes halal dietary requirements, which means no pork and meat must be halal (many people look for certification). A vegetarian Hindu household cannot simply accommodate this by buying more chicken. The household food system needs a decision: halal kitchen, vegetarian kitchen or separate accommodations.",
       },
       {
         type: "p",
@@ -395,7 +395,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "None of this is simple. But none of it is impossible either. The Muslim-Hindu relationship is one of the most culturally loaded in South Asian dating and also one of the most common in the US diaspora. The couples who navigate it do so through conversation, not hope. Start those conversations now. City Winery NYC is home to Garam Masala Dating, where you can watch that exact dynamic play out live. Upcoming shows at <a href='/'>garammasaladating.com</a>.",
+        text: "None of this is simple. But none of it is impossible either. The Muslim-Hindu relationship is one of the most culturally loaded in South Asian dating and it is very much part of life in the US diaspora. The couples who navigate it do so through conversation, not hope. Start those conversations now. City Winery NYC is home to Garam Masala Dating, where you can watch that exact dynamic play out live. Upcoming shows at <a href='/'>garammasaladating.com</a>.",
       },
     ],
     ctaConfig: {
@@ -409,7 +409,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "A guide to Jain dating in America: vegetarianism as a dealbreaker, tight community networks, business family culture and what Jain singles actually look for.",
     datePublished: "2026-12-03",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Jains are a small but significant South Asian community. The dating dynamics are specific, the vegetarian requirement is non-negotiable for most families and the community network is tight.",
@@ -422,7 +422,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         q: "How tight is the Jain community network in the US?",
-        a: "Very tight. The Jain community in the US numbers roughly 250,000 people. JAINA (Federation of Jain Associations in North America) and local Jain centers in New Jersey, Chicago, Houston, Los Angeles and the Bay Area are the primary organizational infrastructure. The community is small enough that Jain singles in any given city likely know each other through temple or community events within two degrees of separation. This is both a resource and a constraint: meeting people within the community is easier, but privacy is limited.",
+        a: "Very tight. Estimates of the US Jain community vary, usually up to about 200,000 people. JAINA (Federation of Jain Associations in North America) and local Jain centers in New Jersey, Chicago, Houston, Los Angeles and the Bay Area are the primary organizational infrastructure. The community is small enough that Jain singles in any given city likely know each other through temple or community events within two degrees of separation. This is both a resource and a constraint: meeting people within the community is easier, but privacy is limited.",
       },
       {
         q: "What do Jain families look for in a partner for their child?",
@@ -441,7 +441,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "The Jain community in the United States is small, approximately 250,000 people, but its footprint in South Asian American life is disproportionate. Jain families are heavily represented in business, medicine, law and academia. The community is concentrated in New Jersey, Texas, Illinois and California. And the Jain dating experience is distinct enough from the broader South Asian dating experience that it deserves its own treatment.",
+        text: "The Jain community in the United States is small, with estimates usually running up to about 200,000 people, but its footprint in South Asian American life is disproportionate. Jain families are heavily represented in business, medicine, law and academia. The community is concentrated in New Jersey, Texas, Illinois and California. And the Jain dating experience is distinct enough from the broader South Asian dating experience that it deserves its own treatment.",
       },
       {
         type: "p",
@@ -465,7 +465,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is the thing that most distinguishes Jain dating from South Asian dating more broadly. Vegetarianism in Jainism is not a preference. It is a religious and ethical practice derived directly from ahimsa. Eating animals involves violence against living beings, which is fundamentally incompatible with Jain practice. Many Jain families extend this to five types of root vegetables: potatoes, onions, garlic, carrots and beets. Eating these involves destroying the entire plant, which is considered a greater degree of violence.",
+        text: "This is the thing that most distinguishes Jain dating from South Asian dating more broadly. Vegetarianism in Jainism is not a preference. It is a religious and ethical practice derived directly from ahimsa. Eating animals involves violence against living beings, which is fundamentally incompatible with Jain practice. Many Jain families extend this to root vegetables such as potatoes, onions, garlic, carrots and beets, though strictness varies. Eating these involves destroying the entire plant, which is considered a greater degree of violence.",
       },
       {
         type: "p",
@@ -530,16 +530,16 @@ export const religionDatingDeepPosts: JournalPost[] = [
     title:
       "Christian South Asian Dating: A Community That Often Gets Forgotten",
     metaDescription:
-      "South Asian Christians (Goan, Keralite, Tamil Christian, converted) navigate unique dating dynamics. Here's the guide nobody wrote for them.",
+      "South Asian Christians (Goan, Keralite, Tamil Christian, converted) navigate unique dating dynamics. Here's a guide for them.",
     datePublished: "2026-12-09",
-    dateModified: "2026-12-09",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "South Asian Christians are Goan, Keralite, Tamil Christian, converted. They navigate both South Asian cultural expectations and Christian faith community expectations. It's a specific combination.",
     faqs: [
       {
         q: "Are South Asian Christians a significant community in the US?",
-        a: "Yes, more than most people realize. Indian Christians are approximately 2.3% of India's population, which translates to roughly 28 million people. In the US diaspora, Keralite Christians (Syrian Christians of Kerala) are one of the most significant and well-organized South Asian Christian communities. Goan Catholics, Tamil Christians and communities from northeast India (where Christianity is the majority religion in several states) add to this. South Asian Christian singles in America are navigating a combination of South Asian cultural expectations and Christian faith expectations that has almost no mainstream cultural representation.",
+        a: "Yes, more than most people realize. In India's 2011 census, Christians were about 2.3% of the population, roughly 28 million people. In the US diaspora, Keralite Christians (Syrian Christians of Kerala) are one of the most significant and well-organized South Asian Christian communities. Goan Catholics, Tamil Christians and communities from northeast India (where Christianity is the majority religion in several states) add to this. South Asian Christian singles in America are navigating a combination of South Asian cultural expectations and Christian faith expectations that gets little mainstream cultural representation.",
       },
       {
         q: "How does Christian South Asian dating differ from Hindu South Asian dating?",
@@ -551,7 +551,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         q: "What is the Syrian Christian community in Kerala?",
-        a: "The Syrian Christians of Kerala are one of the world's oldest Christian communities, tracing their conversion to the Apostle Thomas in 52 AD. They pre-date most European Christian communities. In the diaspora, they are organized into several denominations: Mar Thoma Church, Malankara Orthodox, Jacobite Syrian Church and Catholic (Syro-Malabar, Syro-Malankara). These distinctions matter for marriage: inter-denominational marriages within this community can be almost as fraught as interfaith marriages from some families' perspectives.",
+        a: "The Syrian Christians of Kerala are one of the world's oldest Christian communities, tracing their faith by tradition to the Apostle Thomas in 52 AD. They pre-date most European Christian communities. In the diaspora, they are organized into several denominations: Mar Thoma Church, Malankara Orthodox, Jacobite Syrian Church and Catholic (Syro-Malabar, Syro-Malankara). These distinctions matter for marriage: inter-denominational marriages within this community can be almost as fraught as interfaith marriages from some families' perspectives.",
       },
     ],
     relatedSlugs: [
@@ -562,7 +562,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "When South Asian dating is discussed in mainstream media, the assumption is always Hindu, sometimes Muslim and occasionally Sikh. South Asian Christians are a community of tens of millions of people who are almost entirely invisible in the cultural conversation about South Asian dating. This is a problem, because South Asian Christian dating has specific dynamics that neither the 'South Asian dating' conversation nor the 'Christian dating' conversation adequately addresses.",
+        text: "When South Asian dating is discussed in mainstream media, the assumption is always Hindu, sometimes Muslim and occasionally Sikh. South Asian Christians number in the tens of millions, yet they are largely missing from the cultural conversation about South Asian dating. This is a problem, because South Asian Christian dating has specific dynamics that neither the 'South Asian dating' conversation nor the 'Christian dating' conversation adequately addresses.",
       },
       {
         type: "p",
@@ -574,7 +574,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The Syrian Christians of Kerala are the most organized South Asian Christian community in the US diaspora. They trace their history to the conversion of Brahmin families by the Apostle Thomas in 52 AD, making them one of the oldest Christian communities in the world. In the US, they are organized through several denominations (Mar Thoma, Malankara Orthodox, Jacobite Syrian, Catholic) that have distinct theological traditions and, importantly for dating, maintain distinct social networks.",
+        text: "The Syrian Christians of Kerala are the most organized South Asian Christian community in the US diaspora. By tradition they trace their history to the Apostle Thomas converting Brahmin families in 52 AD, making them one of the oldest Christian communities in the world. In the US, they are organized through several denominations (Mar Thoma, Malankara Orthodox, Jacobite Syrian, Catholic) that have distinct theological traditions and, importantly for dating, maintain distinct social networks.",
       },
       {
         type: "p",
@@ -582,7 +582,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Tamil Christians, Dalit Christian communities and communities from Nagaland, Mizoram, Meghalaya and Manipur (where Christianity is demographically dominant) round out the picture. Northeast Indian Christian communities in the US are often culturally distinct from mainland South Asian communities in additional ways that make the 'South Asian' label feel less accurate to them.",
+        text: "Tamil Christians, Dalit Christian communities and communities from Nagaland, Mizoram and Meghalaya (where Christians are the large majority) and Manipur round out the picture. Northeast Indian Christian communities in the US are often culturally distinct from mainland South Asian communities in additional ways that make the 'South Asian' label feel less accurate to them.",
       },
       {
         type: "h2",
@@ -653,7 +653,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "You're culturally Hindu but not religious. Your family disagrees. Here's how to navigate dating when your actual values and your family's expectations don't match.",
     datePublished: "2026-12-15",
-    dateModified: "2026-12-15",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You haven't been to temple in three years. Your parents are planning the next puja. You have no idea how to tell a date that you're essentially agnostic but culturally Hindu.",
@@ -668,7 +668,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         q: "Is there a growing secular South Asian community to date within?",
-        a: "Absolutely. In major US cities, the number of South Asian singles who identify as culturally South Asian but religiously secular is significant and growing. This group spans Hindu, Muslim, Sikh and Christian family backgrounds. They share an experience of carrying cultural identity without theological belief, and that shared experience creates real compatibility. Community events and shows like Garam Masala Dating in NYC attract this demographic specifically.",
+        a: "Absolutely. In major US cities, the number of South Asian singles who identify as culturally South Asian but religiously secular is significant. Pew Research Center's 2022 to 2023 survey found that 15% of Indian American adults are religiously unaffiliated. This group spans Hindu, Muslim, Sikh and Christian family backgrounds. They share an experience of carrying cultural identity without theological belief, and that shared experience creates real compatibility.",
       },
       {
         q: "What if my date is more devout than I expected?",
@@ -755,7 +755,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Here is the good news: you are not as alone in this as the South Asian cultural conversation makes you feel. In major US cities, a significant and growing proportion of South Asian singles in their twenties and thirties identify as culturally South Asian and religiously somewhere between agnostic and entirely non-practicing. This is not a fringe. It is a demographic.",
+        text: "Here is the good news: you are not as alone in this as the South Asian cultural conversation makes you feel. In major US cities, many South Asian singles in their twenties and thirties identify as culturally South Asian and religiously somewhere between agnostic and entirely non-practicing. Pew Research Center's 2022 to 2023 survey found that 15% of Indian American adults are religiously unaffiliated.",
       },
       {
         type: "p",
@@ -779,7 +779,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     metaDescription:
       "How to assess religious compatibility in a South Asian relationship before it becomes a crisis. The actual questions to ask by date three.",
     datePublished: "2026-12-21",
-    dateModified: "2026-12-21",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You both say you're 'spiritual but not religious.' You haven't figured out what that means for your daily life, your holidays, your parents or your kids.",
@@ -811,7 +811,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Religious compatibility is one of the most avoided topics in South Asian dating and one of the most significant predictors of long-term conflict. The avoidance is predictable: religion feels like a sensitive topic, and in early dating, people are inclined to find common ground rather than surface differences. The problem is that the differences, when they exist, do not disappear by being ignored. They compound.",
+        text: "Religious compatibility is one of the most avoided topics in South Asian dating and a common source of long-term conflict. The avoidance is predictable: religion feels like a sensitive topic, and in early dating, people are inclined to find common ground rather than surface differences. The problem is that the differences, when they exist, do not disappear by being ignored. They compound.",
       },
       {
         type: "p",
@@ -823,7 +823,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "'Spiritual but not religious' is the most popular non-answer in modern dating and it is particularly prevalent in South Asian millennial and Gen Z dating circles. It is popular because it feels like a bridge: it acknowledges some kind of inner life while avoiding the specificity that might generate conflict. It is ineffective because it tells the other person almost nothing about what your actual practice looks like.",
+        text: "'Spiritual but not religious' is a very popular non-answer in modern dating, including among South Asian millennials and Gen Z. It is popular because it feels like a bridge: it acknowledges some kind of inner life while avoiding the specificity that might generate conflict. It is ineffective because it tells the other person almost nothing about what your actual practice looks like.",
       },
       {
         type: "p",
@@ -847,7 +847,7 @@ export const religionDatingDeepPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Family means: what does your family expect in terms of religious participation and what does that require of a partner? This is a separate question from your personal practice. Your family's expectations become your partner's reality at family events. If your parents host a weekly Shabbat or a monthly puja or a Eid gathering, your partner is going to be in those spaces. They need to know about this before they are in those spaces for the first time.",
+        text: "Family means: what does your family expect in terms of religious participation and what does that require of a partner? This is a separate question from your personal practice. Your family's expectations become your partner's reality at family events. If your parents host a weekly satsang, a monthly puja or an Eid gathering, your partner is going to be in those spaces. They need to know about this before they are in those spaces for the first time.",
       },
       {
         type: "p",

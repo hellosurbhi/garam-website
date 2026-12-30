@@ -7,14 +7,14 @@ export const tipsPosts: JournalPost[] = [
     metaDescription:
       "Finding love as a South Asian in NYC means getting off the apps and tapping into high-intent, real-world networks. Here\u2019s how to actually cut through the noise.",
     datePublished: "2026-04-01",
-    dateModified: "2026-04-22",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "The apps are exhausting, the aunties are hovering, and the city is massive. Here is how to actually meet people.",
+      "The apps are exhausting, the aunties are hovering and the city is massive. Here is how to actually meet people.",
     body: [
       {
         type: "p",
-        text: "Finding love as a South Asian in NYC means getting off the apps and tapping into high-intent, real-world networks. Stop wasting time on endless swiping with people who just want casual flings. Be unapologetically upfront about wanting a serious relationship, leverage curated community events, and date with strict intention to find your person.",
+        text: "Finding love as a South Asian in NYC means getting off the apps and tapping into high-intent, real-world networks. Stop wasting time on endless swiping with people who just want casual flings. Be unapologetically upfront about wanting a serious relationship, go to curated community events and date with real intention to find your person.",
       },
       {
         type: "h3",
@@ -22,11 +22,11 @@ export const tipsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Dating in New York is already an extreme sport. When you add South Asian cultural expectations to the mix, it feels like an impossible puzzle. You are dealing with a dating pool full of people suffering from Peter Pan syndrome, always looking for the next best thing in a city of millions, while simultaneously fielding calls from your mom asking if you\u2019ve met anyone nice yet.",
+        text: "Dating in New York is already an extreme sport. Add South Asian cultural expectations to the mix and it feels like an impossible puzzle. You are dealing with a dating pool full of people suffering from Peter Pan syndrome, always looking for the next best thing in a city of millions, while simultaneously fielding calls from your mom asking if you\u2019ve met anyone nice yet.",
       },
       {
         type: "p",
-        text: "The apps are exhausting. You match, you have three days of witty banter, you grab a $20 cocktail in the West Village, and then you realize they are emotionally unavailable and \u201Cjust seeing where things go.\u201D",
+        text: "The apps are exhausting. You match, you have three days of witty banter and a $20 cocktail in the West Village, then you realize they are emotionally unavailable and \u201Cjust seeing where things go.\u201D",
       },
       {
         type: "p",
@@ -46,7 +46,7 @@ export const tipsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The illusion of choice in NYC ruins relationships before they start. If you meet someone who actually texts back, makes plans, and respects your time, focus on them. Put the apps away and see it through.",
+        text: "The illusion of choice in NYC ruins relationships before they start. If you meet someone who actually texts back, makes plans and respects your time, focus on them. Put the apps away and see it through.",
       },
       {
         type: "h3",
@@ -54,7 +54,17 @@ export const tipsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "You aren\u2019t going to find your future spouse at a crowded, sticky-floored club at 2 AM, and you probably won\u2019t find them swiping at 11 PM on your couch. Put yourself in rooms where people are actively, intentionally looking to connect. Live events, curated matchmaking mixers, and community gatherings act as a natural filter for people who are serious enough to show up in real life.",
+        text: "You aren\u2019t going to find your future spouse at a crowded, sticky-floored club at 2 AM, and you probably won\u2019t find them swiping at 11 PM on your couch. Put yourself in rooms where people are actively, intentionally looking to connect. Live events, curated matchmaking mixers and community gatherings act as a natural filter for people who are serious enough to show up in real life.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Where can South Asians meet singles in New York in person?",
+        a: "Look at places where people show up on purpose: community and alumni events, classes, run clubs, South Asian singles mixers and live shows. Garam Masala Dating, a live desi comedy dating show with a singles mixer afterwards, is at City Winery NYC in Manhattan, with current dates on its tickets page.",
+      },
+      {
+        q: "How soon should I say I want a serious relationship?",
+        a: "Early, ideally within the first few dates. Say it plainly and calmly. Someone who wants the same thing will not be scared off and someone who does not has saved you months.",
       },
     ],
     relatedSlugs: [
@@ -69,7 +79,7 @@ export const tipsPosts: JournalPost[] = [
     metaDescription:
       "To find a partner before an arranged marriage, treat your dating life with the same urgency your parents treat your biodata. Here\u2019s how to take control of your timeline.",
     datePublished: "2026-04-02",
-    dateModified: "2026-05-15",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The clock is ticking and the biodatas are piling up. A survival guide to taking control of your own timeline.",
@@ -84,7 +94,7 @@ export const tipsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "We all know the feeling. You hit your late twenties, and suddenly the casual hints at family dinners turn into WhatsApp forwards of actual biodatas. The pressure is suffocating. You want to find love organically, but your parents are treating your singleness like a crisis that needs immediate project management.",
+        text: "We all know the feeling. You hit your late twenties and suddenly the casual hints at family dinners turn into WhatsApp forwards of actual biodatas. The pressure is suffocating. You want to find love organically, but your parents are treating your singleness like a crisis that needs immediate project management.",
       },
       {
         type: "p",
@@ -115,6 +125,16 @@ export const tipsPosts: JournalPost[] = [
         text: "If you are hiding from your parents\u2019 matchmaking, your own matchmaking needs to be better. Endless swiping on generic apps isn\u2019t going to cut it. You need to seek out platforms and spaces designed specifically for South Asians who are exhausted by casual dating and are ready to actually build a life with someone.",
       },
     ],
+    faqs: [
+      {
+        q: "How do I ask my parents for more time to find someone?",
+        a: "Pick a calm moment, say that you do want a serious relationship and propose a clear window with a date to check in again. Parents usually find a plan easier to accept than a flat refusal.",
+      },
+      {
+        q: "What if my parents keep sending biodatas anyway?",
+        a: "Agree on rules instead of fighting each one. For example, you will look at a small number of profiles you have approved in advance and nobody contacts a family without your yes. You always keep the right to say no.",
+      },
+    ],
     relatedSlugs: [
       "how-to-find-love-as-a-desi-in-new-york",
       "why-going-with-the-flow-is-ruining-your-dating-life",
@@ -126,7 +146,7 @@ export const tipsPosts: JournalPost[] = [
     metaDescription:
       "\u201CGoing with the flow\u201D is a dating trap that leads directly to dead-end situationships. Replace passive dating with active vetting to find real commitment.",
     datePublished: "2026-04-03",
-    dateModified: "2026-04-22",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Stop pretending you're okay with a situationship. Here's how to date with intention and filter out time-wasters.",
@@ -141,7 +161,7 @@ export const tipsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Modern dating culture has convinced us that caring too much is uncool. We are told to play games, wait three hours to text back, and never admit that we actually want a ring, a house, and a life partner. We just \u201Cgo with the flow.\u201D",
+        text: "Modern dating culture has convinced us that caring too much is uncool. We are told to play games, wait three hours to text back and never admit that we actually want a ring, a house and a life partner. We just \u201Cgo with the flow.\u201D",
       },
       {
         type: "p",
@@ -161,7 +181,7 @@ export const tipsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "By the third date, you should be asking the structural questions. You don\u2019t need to ask them to marry you, but you do need to ask: What are you actually looking for right now? How do you envision your life in five years? If their answer is vague, hesitant, or completely misaligned with yours, you pay the check and you walk away.",
+        text: "By the third date, you should be asking the structural questions. You don\u2019t need to ask them to marry you, but you do need to ask: What are you actually looking for right now? How do you envision your life in five years? If their answer is vague, hesitant or completely misaligned with yours, believe it. Give yourself permission to pay the check and walk away.",
       },
       {
         type: "h3",
@@ -169,7 +189,17 @@ export const tipsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Real commitment starts with how they treat the dating process. If they are willing to dress up, show up on time to a curated event, and engage in real conversation without hiding behind a screen, they are showing you they are serious. Look for the people who are putting in the work.",
+        text: "Real commitment starts with how they treat the dating process. If they are willing to dress up, show up on time to a curated event and engage in real conversation without hiding behind a screen, they are showing you they are serious. Look for the people who are putting in the work.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What should I ask by the third date?",
+        a: "Ask what they are looking for right now and how they picture their life in five years. Follow up on anything that matters to you, such as marriage, children, where to live and family involvement.",
+      },
+      {
+        q: "Is it too intense to say I want marriage?",
+        a: "No. Saying what you want is different from asking this person for it. State your goal, ask about theirs and keep enjoying the date.",
       },
     ],
     relatedSlugs: [

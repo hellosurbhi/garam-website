@@ -88,6 +88,16 @@ export function isSocialUrl(url: string): boolean {
   }
 }
 
+const YOUTUBE_DOMAINS = ["youtube.com", "youtu.be"] as const;
+
+export function isYouTubeUrl(url: string): boolean {
+  try {
+    return matchesDomain(new URL(url).hostname, YOUTUBE_DOMAINS);
+  } catch {
+    return false;
+  }
+}
+
 export function vendorFromUrl(url: string): string {
   const domain = domainFromUrl(url);
   if (!domain) return "";
@@ -239,4 +249,19 @@ export function trackOutbound(
     event_vendor: anchor.dataset.eventVendor || null,
     ...extra,
   });
+}
+
+/**
+ * Fires the named youtube_click for any link to YouTube.
+ *
+ * WHY: Google Analytics records named events only. Without this, a YouTube link
+ * with no data-ph-capture="youtube_click" sends just outbound_link_clicked and
+ * never counts. Skipped when the declarative handler already sends the name.
+ */
+export function trackYouTubeClick(anchor: HTMLAnchorElement): void {
+  if (!isYouTubeUrl(anchor.href)) return;
+  const declared =
+    anchor.closest<HTMLElement>("[data-ph-capture]")?.dataset.phCapture;
+  if (declared === "youtube_click") return;
+  trackOutbound(anchor, {}, "youtube_click");
 }

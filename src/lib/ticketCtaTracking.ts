@@ -150,6 +150,26 @@ export function wireTicketCtaTracking(): void {
           { eventId: anchor.dataset.eventId },
         );
 
+        // WHY: show cards link to the same-origin /api/go redirect, so the
+        // vendor-domain handler in BaseLayout never names these clicks, and
+        // Google Analytics only receives ticket_click. Removing this hides
+        // most ticket clicks from it. Anchors already declaring ticket_click
+        // are skipped so one click is not counted twice.
+        if (
+          anchor.closest<HTMLElement>("[data-ph-capture]")?.dataset
+            .phCapture !== "ticket_click"
+        ) {
+          capture("ticket_click", {
+            event_slug: anchor.dataset.eventSlug,
+            event_city: anchor.dataset.eventCity,
+            event_date: anchor.dataset.eventDate,
+            event_title: anchor.dataset.eventTitle,
+            event_vendor: anchor.dataset.eventVendor,
+            cta_position: anchor.dataset.ctaPosition,
+            cta_text: anchor.dataset.ctaText,
+          });
+        }
+
         if (isModified) return; // let the browser handle new-tab/window clicks
 
         // WHY: target="_blank" anchors (home/tickets/city cards) must NOT

@@ -286,7 +286,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "He’s brilliant, driven and would do anything for his family. He also cannot have a real emotional conversation. Here’s where it comes from and what to actually do.",
     datePublished: "2026-10-12",
-    dateModified: "2026-10-12",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "He’s brilliant. He’s driven. He’d do anything for his family. He cannot have a real emotional conversation to save his life. And you’re exhausted.",
@@ -364,7 +364,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Going silent under pressure. When a conflict escalates past a certain threshold, he shuts down entirely. Stops responding. Goes monosyllabic. This isn’t cruelty. It’s an autonomic response to emotional overwhelm in someone who has no tools for processing it in real time. But it feels like abandonment. Because in a functional sense, it is.",
+        text: "Going silent under pressure. When a conflict escalates past a certain threshold, he shuts down entirely. Stops responding. Goes monosyllabic. This isn’t cruelty. It can be what emotional overwhelm looks like in someone who has no tools for processing it in real time. But it feels like abandonment. Because in a functional sense, it is.",
       },
       {
         type: "p",
@@ -392,7 +392,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Therapy is the most direct path. Specifically therapy that builds emotional vocabulary: the ability to identify, name and tolerate emotional states. This exists. Emotionally focused therapy, somatic approaches and some CBT modalities all help. The desi man who does this work is genuinely transformed. He’s not pretending. The capacity was always there. It just needed development.",
+        text: "Therapy is the most direct path. Specifically therapy that builds emotional vocabulary: the ability to identify, name and tolerate emotional states. This exists. A therapist can suggest an approach that fits, such as emotionally focused therapy for couples. No therapy guarantees a result, but someone who does the work has a real chance to build what was never taught.",
       },
       {
         type: "p",
@@ -422,7 +422,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "You love your culture. You also can’t imagine your mother-in-law having opinions about your kitchen. Here’s how to be upfront about both without it becoming a dealbreaker.",
     datePublished: "2026-10-16",
-    dateModified: "2026-10-16",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You love your culture. You also can’t imagine your mother-in-law having opinions about your kitchen. These are not contradictions. But you need to be upfront about both.",
@@ -446,7 +446,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         q: "Can relationships work between very Americanized and very traditional desi partners?",
-        a: "Yes, but they require explicit conversations about the gap early and ongoing negotiation. The couples who succeed have usually talked honestly about what joint family means in practice, how parental involvement works day to day and who has final say on what. The ones who avoid those conversations usually hit a wall around year two or three.",
+        a: "Yes, but they require explicit conversations about the gap early and ongoing negotiation. The couples who succeed have usually talked honestly about what joint family means in practice, how parental involvement works day to day and who has final say on what. The ones who avoid those conversations often hit a wall later, when the stakes are higher.",
       },
     ],
     body: [
@@ -528,7 +528,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "You can love your heritage and have specific expectations about autonomy. These coexist in millions of successful desi relationships. The key is being clear that your expectations are about structure, not about rejecting the people or the culture. Family close, family loved, family not running your household. That’s a reasonable ask. Say it clearly and early.",
+        text: "You can love your heritage and have specific expectations about autonomy. These coexist in plenty of successful desi relationships. The key is being clear that your expectations are about structure, not about rejecting the people or the culture. Family close, family loved, family not running your household. That’s a reasonable ask. Say it clearly and early.",
       },
       {
         type: "p",
@@ -542,7 +542,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "We have plenty of models for what desi relationships should look like. We don’t have enough examples of what healthy ones actually look like. Here’s the honest version.",
     datePublished: "2026-10-19",
-    dateModified: "2026-10-19",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "We have a lot of models of what desi relationships ‘should’ look like. We don’t have enough models of what healthy ones actually look like.",
@@ -652,7 +652,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "At Garam Masala Dating, the moments I care about most are not the obvious sparks. They’re the moments where two people are laughing together about something specific and unexpected, where they’re genuinely curious about each other’s answers, where you can see the beginning of a real friendship forming in real time. That’s where healthy relationships start. Come see what it looks like at our next show in <a href='/cities/manhattan'>Manhattan</a> or <a href='/cities/jersey-city'>Jersey City</a>.",
+        text: "At Garam Masala Dating, the moments I care about most are not the obvious sparks. They’re the moments where two people are laughing together about something specific and unexpected, where they’re genuinely curious about each other’s answers, where you can see the beginning of a real friendship forming in real time. That’s where healthy relationships start. Come see what it looks like at our next show in <a href='/cities/manhattan'>Manhattan</a>.",
       },
     ],
   },
@@ -662,7 +662,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "The pressure doubles. The pool narrows. The clarity, finally, arrives. Dating after 35 in the South Asian community is its own experience with its own rules.",
     datePublished: "2026-10-22",
-    dateModified: "2026-10-22",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The pressure doubles. The pool narrows. The clarity, finally, arrives. Dating after 35 in the South Asian community is its own thing.",
@@ -686,7 +686,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         q: "What actually works for meeting desi singles after 35?",
-        a: "In-person events are significantly more effective than apps at this stage. The apps (desi matrimony apps specifically) skew younger and optimize for the features that matter less at 35. Live events like Garam Masala Dating or desi community gatherings let you meet real people with the full context of who they are, which is what matters at this stage.",
+        a: "Use more than one route. Apps and matrimony sites give you reach, while live events like Garam Masala Dating and desi community gatherings let you see how someone talks, listens and laughs before you invest weeks in messaging.",
       },
     ],
     body: [
@@ -736,7 +736,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "After 35, a significant portion of the available desi pool has been married before. This changes the conversation in important ways. There’s baggage, yes. There’s also hard-won wisdom about what actually matters in a partnership. People who have been through a marriage that didn’t work know themselves much better than they did going in. That knowledge is valuable.",
+        text: "After 35, you are more likely to meet people who have been married before. This changes the conversation in important ways. There’s baggage, yes. There’s also hard-won wisdom about what actually matters in a partnership. People who have been through a marriage that didn’t work know themselves much better than they did going in. That knowledge is valuable.",
       },
       {
         type: "p",
@@ -764,11 +764,11 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live events rather than app scrolling. The apps optimize for a version of you that is reduced to categories and profile photos. At 35, you’re not a profile. You’re a full human being with a history and a perspective and a personality that comes through in a room. Live events like Garam Masala Dating are where that personality actually lands. We have a significant number of contestants and audience members who are 35-plus and they consistently report that the live format works better for them than anything online.",
+        text: "Live events rather than app scrolling. The apps optimize for a version of you that is reduced to categories and profile photos. At 35, you’re not a profile. You’re a full human being with a history and a perspective and a personality that comes through in a room. Live events like Garam Masala Dating are where that personality actually lands. If apps have worn you out, a room is a different test.",
       },
       {
         type: "p",
-        text: "The people you’ll meet at our shows in <a href='/cities/manhattan'>Manhattan</a>, <a href='/cities/los-angeles'>Los Angeles</a> and <a href='/cities/san-francisco'>San Francisco</a> are often the most interesting people in the desi dating pool. They’ve been around long enough to know who they are. That makes for a completely different quality of connection than anything you’ll find scrolling.",
+        text: "Show dates change, so check <a href='/tickets'>the tickets page</a> for the city nearest you. People who have been around long enough to know who they are can make for a very different quality of connection than scrolling.",
       },
     ],
   },
@@ -778,7 +778,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "Your mother makes dal from scratch. You order DoorDash in 45 seconds. Somehow this is a dealbreaker for some people. Here’s how to navigate it without apologizing.",
     datePublished: "2026-10-25",
-    dateModified: "2026-10-25",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Your mother can make dal from scratch. You can order DoorDash in 45 seconds. And somehow this is a dealbreaker for some people.",
@@ -794,7 +794,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         q: "Do desi men who don’t cook face the same judgment as desi women?",
-        a: "Not remotely. A desi man who doesn’t cook is assumed to be someone whose future wife will cook. A desi woman who doesn’t cook triggers a different set of questions about her domesticity, her work ethic and her readiness for marriage. This double standard is real, it’s 2026 and it is slowly eroding but it has not gone away.",
+        a: "Not remotely. A desi man who doesn’t cook is assumed to be someone whose future wife will cook. A desi woman who doesn’t cook triggers a different set of questions about her domesticity, her work ethic and her readiness for marriage. This double standard is real, it’s 2027 and it is slowly eroding but it has not gone away.",
       },
       {
         q: "How do I handle the cooking question at a family meeting?",
@@ -828,7 +828,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This logic has been around for generations and it made more sense in a world where women were primarily responsible for the domestic sphere. In 2026, when a significant portion of South Asian women are out-earning their partners and have professional lives that are as demanding as any, using cooking competence as a measure of marriage readiness is a category error. But the cultural logic hasn’t fully updated yet.",
+        text: "This logic has been around for generations and it made more sense in a world where women were primarily responsible for the domestic sphere. In 2027, when many South Asian women out-earn their partners or have professional lives that are as demanding as any, using cooking competence as a measure of marriage readiness is a category error. But the cultural logic hasn’t fully updated yet.",
       },
       {
         type: "h2",
@@ -856,7 +856,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is 2026. We have women who are surgeons, software engineers, CEOs and researchers. The idea that their value as a partner is in any way connected to their ability to make sabzi is genuinely absurd. And yet here we are. The expectation is shifting but it hasn’t shifted far enough.",
+        text: "This is 2027. We have women who are surgeons, software engineers, CEOs and researchers. The idea that their value as a partner is in any way connected to their ability to make sabzi is genuinely absurd. And yet here we are. The expectation is shifting but it hasn’t shifted far enough.",
       },
       {
         type: "h2",
@@ -912,7 +912,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "Everyone has opinions about interracial South Asian relationships. Here’s what the research actually says about long-term success and what the thriving couples have in common.",
     datePublished: "2026-10-29",
-    dateModified: "2026-10-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Everyone has an opinion about interracial South Asian relationships. Here’s what the data actually shows.",
@@ -924,7 +924,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     faqs: [
       {
         q: "Do interracial South Asian couples have higher divorce rates?",
-        a: "The research on this is nuanced. Interracial couples in general show somewhat different conflict patterns in early stages but not necessarily lower long-term satisfaction. The most significant predictor for South Asian interracial couples specifically is family acceptance: couples whose families are supportive or neutral have outcomes similar to same-culture couples.",
+        a: "Not as a blanket rule and I have not found a study that isolates South Asians. A 2008 study in Family Relations using 2002 US survey data found higher divorce risk for interracial couples overall, but it varied a lot by pairing and gender. A 2009 study in the Journal of Marriage and Family found interracial marriages less stable than same-group ones, though not consistently.",
       },
       {
         q: "What are the biggest challenges for interracial desi couples?",
@@ -946,7 +946,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I see interracial desi couples at Garam Masala Dating with some regularity: people who met at our show, people who are already together and want to see how our crowd responds to their dynamic, people who are considering it and trying to understand if it works. My observation matches what the research says: it works very well for some people and requires very specific conditions. Here’s what those conditions actually are.",
+        text: "I see interracial desi couples at Garam Masala Dating with some regularity: people who met at our show, people who are already together and want to see how our crowd responds to their dynamic, people who are considering it and trying to understand if it works. My observation is that it works very well for some people and takes real groundwork. Here is what the research can and can’t tell you.",
       },
       {
         type: "h2",
@@ -954,15 +954,15 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Research on interracial relationships consistently shows more conflict in the early stages. This makes sense: you’re navigating two different sets of communication norms, two different sets of assumptions about how relationships work and two different family cultures simultaneously. That’s more friction than a same-culture couple faces at the start.",
+        text: "The findings are mixed. <a href='https://doi.org/10.1111/j.1741-3729.2008.00491.x' target='_blank' rel='noopener noreferrer'>Bratter and King (2008)</a> found that interracial couples overall were more likely to divorce, with White women married to Black or Asian men more at risk than White couples, while some other pairings had similar or lower risk. <a href='https://pure.psu.edu/en/publications/marital-dissolution-among-interracial-couples/' target='_blank' rel='noopener noreferrer'>Zhang and Van Hook (2009)</a> found interracial marriages less stable overall but not consistently: after other factors, their risk looked much like that of the more divorce-prone of the two partners’ own groups.",
       },
       {
         type: "p",
-        text: "But here’s the part that gets left out of most aunty conversations: early-stage conflict does not predict long-term dissatisfaction. The research on relationship satisfaction shows that what actually predicts long-term happiness is attachment style, emotional availability, values alignment and the ability to repair conflict. Cultural background is a secondary factor. Not irrelevant but secondary.",
+        text: "Neither study is about South Asians in particular and both are about marriage averages, not about you. A statistic about a whole group cannot tell you how two specific people will handle conflict, money or family.",
       },
       {
         type: "p",
-        text: "Family support is a significant predictor. Couples whose families accept or are neutral about the relationship have dramatically better outcomes than couples facing active family opposition. This is not unique to interracial couples but the effect is larger for them because the family opposition, when it exists, tends to be more intense.",
+        text: "Support from the people around you does matter. <a href='https://econtent.hogrefe.com/doi/10.1027/1864-9335/a000181' target='_blank' rel='noopener noreferrer'>Research published in Social Psychology in 2014</a> linked less approval and more interference from friends and family to poorer relationship quality. That applies to couples generally, interracial or not.",
       },
       {
         type: "h2",
@@ -978,7 +978,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Community support matters. South Asian communities that have normalized interracial relationships produce better outcomes for those couples than communities where every outing is a social navigation challenge. If both of your families and social circles accept the relationship, you have the external support structure that makes hard times easier. If you’re constantly defending the relationship to everyone around you, that’s an exhausting additional tax on an already complex relationship.",
+        text: "Community support matters. A community that treats interracial relationships as normal is an easier place to be a couple than one where every outing is a social navigation challenge. If both of your families and social circles accept the relationship, you have the external support structure that makes hard times easier. If you’re constantly defending the relationship to everyone around you, that’s an exhausting additional tax on an already complex relationship.",
       },
       {
         type: "h2",
@@ -994,7 +994,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The family question addressed honestly. The interracial desi couples that hit walls in years three and four are usually ones who avoided the family conversation in years one and two. The partner who hasn’t told their parents honestly about the relationship by the time things are serious is deferring a reckoning that gets harder with every month of delay. It needs to happen. The earlier the better.",
+        text: "The family question addressed honestly. The interracial desi couples that hit walls later are often ones who avoided the family conversation in years one and two. The partner who hasn’t told their parents honestly about the relationship by the time things are serious is deferring a reckoning that gets harder with every month of delay. It needs to happen. The earlier the better.",
       },
       {
         type: "h2",
@@ -1006,7 +1006,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The data supports what I observe: interracial desi couples have the tools to build excellent long-term relationships. The tools are curiosity, explicit communication and a willingness to engage honestly with the family dimension rather than hoping it takes care of itself. Those tools are available. The couples who use them thrive.",
+        text: "From what I see, interracial desi couples have the tools to build excellent long-term relationships. The tools are curiosity, explicit communication and a willingness to engage honestly with the family dimension rather than hoping it takes care of itself. Those tools are available. The couples who use them thrive.",
       },
       {
         type: "p",
@@ -1018,12 +1018,12 @@ export const desiCultureValuesPosts: JournalPost[] = [
     slug: "desi-divorce-taboo-and-dating",
     title: "The Desi Divorce Taboo and How It Affects Dating After",
     metaDescription:
-      "South Asian divorce rates are rising. The conversation about it is still stuck in 2005. Here’s what dating after divorce actually looks like in the desi community.",
+      "How South Asian divorce stigma works, how it lands differently on women and men and what dating after divorce actually looks like in the desi community.",
     datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "South Asian divorce rates are rising. The conversation about it is still stuck in 2005. Here’s what dating after divorce actually looks like in the desi community.",
+      "How South Asian divorce stigma works, how it lands differently on women and men and what dating after divorce actually looks like in the desi community.",
     relatedSlugs: [
       "indian-dating-after-divorce",
       "indian-matrimony-after-divorce-second-marriage",
@@ -1040,7 +1040,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         q: "Are South Asian divorce rates actually rising?",
-        a: "Yes, particularly among second-generation South Asians in the US and UK. The rates are still lower than the general population average but they’re increasing. The factors driving it include greater financial independence among women, higher expectations for relationship satisfaction and more access to therapy and support that helps people recognize unhealthy patterns.",
+        a: "I have not found a published figure that tracks a South Asian divorce trend, so be wary of anyone who quotes one. The closest number is from Bowling Green’s National Center for Family and Marriage Research: in 2019 census survey data, Asian women had the lowest first divorce rate of the groups compared. That covers Asian women as a whole, not South Asians specifically.",
       },
       {
         q: "What is dating after divorce like for South Asians specifically?",
@@ -1050,7 +1050,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "South Asian divorce rates are rising. Among second-generation desi Americans, the rate has been climbing for over a decade. More people are ending marriages that aren’t working. More people are choosing their own wellbeing over community expectation. This is, by any reasonable measure, progress.",
+        text: "Divorce happens in South Asian families, whatever the community says out loud. There is no reliable published trend line for South Asians specifically: the <a href='https://www.bgsu.edu/ncfmr/resources/data/family-profiles/FP-25-06.html' target='_blank' rel='noopener noreferrer'>closest federal data analysis</a> looks at Asian women as a whole and found them with the lowest first divorce rate in 2019. A lower rate can also mean a lonelier experience for the people who do leave.",
       },
       {
         type: "p",
@@ -1110,7 +1110,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The matrimony platforms have responded to the demographic reality. Most major South Asian matrimony apps now have divorce-specific filters and profiles that allow for transparent disclosure. ‘Previously married’ has replaced the more loaded ‘divorcee’ in many contexts. The language shift is small but it matters. Language shapes perception.",
+        text: "Matrimony profiles generally ask for marital status, which makes it possible to be upfront from the start. ‘Previously married’ has replaced the more loaded ‘divorcee’ in many contexts. The language shift is small but it matters. Language shapes perception.",
       },
       {
         type: "h2",
@@ -1118,7 +1118,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "More honest than the first time. This is the consistent finding from divorced desi people I talk to. You know yourself much better. You know what a red flag looks like in an early relationship. You know what your actual dealbreakers are versus the ones you thought you had. You are done wasting time on people who aren’t right.",
+        text: "More honest than the first time. This is what I hear from divorced desi people I talk to. You know yourself much better. You know what a red flag looks like in an early relationship. You know what your actual dealbreakers are versus the ones you thought you had. You are done wasting time on people who aren’t right.",
       },
       {
         type: "p",
@@ -1140,7 +1140,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "The second generation swore they’d do it differently. Some things genuinely changed. Some things just got a more modern vocabulary. Here’s the honest assessment.",
     datePublished: "2026-11-04",
-    dateModified: "2026-11-04",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The second generation swore they’d do it differently. Some things genuinely changed. Some things just got a more modern vocabulary.",
@@ -1152,7 +1152,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     faqs: [
       {
         q: "What has actually changed in South Asian dating values?",
-        a: "Love marriage is now broadly accepted among second-generation desis. Therapy is no longer shameful in most urban communities. LGBTQ+ visibility has increased significantly among younger South Asians. Marriage age pressure, while still present, starts later than it did a generation ago. Interracial relationships are more openly accepted. These are real shifts.",
+        a: "From what I see, love marriage and therapy are far easier to talk about among second-generation desis, queer South Asians are more visible and dating outside the community is less shocking than it was. None of this is even across families.",
       },
       {
         q: "What hasn’t changed despite a more modern vocabulary?",
@@ -1170,7 +1170,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "The second generation grew up watching their parents navigate a system that didn’t quite fit and swore they would do it differently. Some of them have. Love marriages are now the assumed default for most urban second-generation desis. Therapy is no longer a scandalous secret in most communities. People are coming out. People are dating across cultures. Real change has happened.",
+        text: "The second generation grew up watching their parents navigate a system that didn’t quite fit and swore they would do it differently. Some of them have. Love marriages are an ordinary expectation for many urban second-generation desis. Therapy is less of a scandalous secret. People are coming out. People are dating across cultures. Real change has happened.",
       },
       {
         type: "p",
@@ -1182,19 +1182,19 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Love marriage is now broadly accepted among second-generation South Asians. The arranged marriage track still exists and still produces successful matches. But it is no longer the default assumption for most urban desi young adults in the US. This is a genuine and significant shift from one generation ago.",
+        text: "Among the second-generation South Asians I meet, love marriage is widely accepted. The arranged marriage track still exists and still produces successful matches. But many urban desi young adults in the US no longer assume it is their path. This is a genuine and significant shift from one generation ago.",
       },
       {
         type: "p",
-        text: "Therapy has gone from shameful secret to normal practice in most urban South Asian communities. The idea that you might need outside help to understand yourself and your relationships is no longer read as weakness or failure. This change is enormous because it means people have better tools for self-understanding and for choosing partners. It means patterns get identified earlier. It means communication skills develop where they once didn’t.",
+        text: "Therapy has moved from shameful secret toward ordinary practice in many urban South Asian circles. The idea that you might need outside help to understand yourself and your relationships is no longer read as weakness or failure. This change is enormous because it means people have better tools for self-understanding and for choosing partners. It means patterns get identified earlier. It means communication skills develop where they once didn’t.",
       },
       {
         type: "p",
-        text: "LGBTQ+ visibility has increased significantly among younger South Asians. Coming out is still hard in most desi families. It is less invisible than it was. Queer desi spaces exist and are growing. The younger generation of South Asians is substantially more accepting of LGBTQ+ identities than their parents’ generation was, across the board.",
+        text: "LGBTQ+ visibility has increased significantly among younger South Asians. Coming out is still hard in most desi families. It is less invisible than it was. Queer desi spaces exist and are growing. The younger generation of South Asians often seems more accepting of LGBTQ+ identities than their parents’ generation, though not in every family.",
       },
       {
         type: "p",
-        text: "Interracial relationships: more families are openly accepting them, not just tolerating them. The families that once would have cut off a child for dating outside the community are rarer. Mixed-culture couples appear in family WhatsApp groups and at family gatherings in ways that would have been genuinely unusual twenty years ago.",
+        text: "Interracial relationships: more families are openly accepting them, not just tolerating them. The families that once would have cut off a child for dating outside the community are rarer. Mixed-culture couples appear in family WhatsApp groups and at family gatherings in ways that would have been genuinely unusual twenty years ago. There is data for part of this: <a href='https://www.pewresearch.org/social-trends/2017/05/18/1-trends-and-patterns-in-intermarriage/' target='_blank' rel='noopener noreferrer'>Pew Research Center found</a> that 46% of US-born Asian newlyweds married someone of a different race or ethnicity in 2015. That figure covers Asian Americans as a whole.",
       },
       {
         type: "h2",
@@ -1250,7 +1250,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Better language for talking about all of it. The emotional vocabulary has improved enormously in one generation. Concepts that had no South Asian community equivalent ten years ago, attachment style, emotional availability, healthy conflict, therapy itself, are now routine in the conversations young desis have with each other. That language is power.",
+        text: "Better language for talking about all of it. The emotional vocabulary has improved enormously in one generation. Concepts many of our parents never had words for, attachment style, emotional availability, healthy conflict, therapy itself, are now routine in the conversations young desis have with each other. That language is power.",
       },
       {
         type: "p",

@@ -42,7 +42,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For something completely different, there is Garam Masala Dating at City Winery NYC in Manhattan. It is the #1 desi comedy dating show, not a stand-up night. Two South Asian singles meet for the first time on stage. Hosts Surbhi and Wyatt run it live, unscripted, in front of a real audience. There is a whiteboard rating reveal. Sometimes there is a connection. Sometimes there is chaos. Either way, 250 people watch it happen. <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>Here is a full breakdown of what actually happens at the show.</a>",
+        text: "For something completely different, there is Garam Masala Dating at City Winery NYC in Manhattan. It is the #1 desi comedy dating show, not a stand-up night. Two South Asian singles meet for the first time on stage. Hosts Surbhi and Wyatt run it live, unscripted, in front of a real audience. The audience votes on whether they should go out again. Sometimes there is a connection. Sometimes there is chaos. Either way, 250 people watch it happen. <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>Here is a full breakdown of what actually happens at the show.</a>",
       },
       {
         type: "h2",
@@ -341,7 +341,7 @@ export const entertainmentPosts: JournalPost[] = [
     metaDescription:
       "Indian Matchmaking made desi dating a cultural moment. Garam Masala Dating made it live, unscripted, and funnier. Here's what happens when the two worlds collide.",
     datePublished: "2026-05-21",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Indian Matchmaking ran three seasons on Netflix and generated more group chat activity than any South Asian-adjacent content in the streaming era. It also raised a question nobody on the show was asking: what if the matchmaking was live, the dates were on stage, and 250 strangers got to watch in real time?",
@@ -372,7 +372,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is not a stand-up show that has a dating segment. The show itself is the comedy. The structure creates the laughs, live blind date, two hosts managing the chaos, a live audience reacting in real time, a whiteboard rating reveal at the end. The comedy is not prepared material. It is what happens when you put two real people in an absurd situation and let the room watch.",
+        text: "Garam Masala Dating is not a stand-up show that has a dating segment. The show itself is the comedy. The structure creates the laughs, live blind date, two hosts managing the chaos, a live audience reacting in real time, an audience vote at the end. The comedy is not prepared material. It is what happens when you put two real people in an absurd situation and let the room watch.",
       },
       {
         type: "p",
@@ -380,11 +380,11 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "h3",
-        text: "The whiteboard moment",
+        text: "The second date decision",
       },
       {
         type: "p",
-        text: "At the end of every date on our show, both contestants write a rating on a whiteboard. They flip at the same time. The room finds out simultaneously. This is the moment the show is structured around, and it is the moment that captures everything about what makes live comedy different from produced television. There is no cut. No producer whispering. No second take. Both numbers are real, both people are surprised or not surprised by what the other wrote, and 250 people see it happen in the same instant they do.",
+        text: "At the end of every date on our show, the audience votes and then the daters say whether they want a second date. The room finds out the moment they answer. This is the moment the show is structured around, and it is the moment that captures everything about what makes live comedy different from produced television. There is no cut. No producer whispering. No second take. Both answers are real, both people are surprised or not surprised by what the other said and 250 people see it happen in the same instant they do.",
       },
       {
         type: "p",
@@ -412,7 +412,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The difference is that Indian Matchmaking includes those stakeholders in the narrative, the parents are on camera, the aunty is coordinating. Garam Masala Dating puts just the two singles on stage. No family, no background checks, no pre-screening by a professional. Two people, two whiteboards, one room full of strangers rooting for them to figure it out. That simplicity is a choice. Sometimes the best thing you can do for desi singles is give them a situation where nobody's family can intervene.",
+        text: "The difference is that Indian Matchmaking includes those stakeholders in the narrative, the parents are on camera, the aunty is coordinating. Garam Masala Dating puts just the two singles on stage. No family, no background checks, no pre-screening by a professional. Two people, one stage, one room full of strangers rooting for them to figure it out. That simplicity is a choice. Sometimes the best thing you can do for desi singles is give them a situation where nobody's family can intervene.",
       },
       {
         type: "h2",
@@ -424,7 +424,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you have watched every season of Indian Matchmaking and spent three years wondering why nobody made the live version, this is it. Come to the show and see what Sima Aunty would look like if she handed the whiteboards to the dates and let 250 strangers watch.",
+        text: "If you have watched every season of Indian Matchmaking and spent three years wondering why nobody made the live version, this is it. Come to the show and see what Sima Aunty would look like if she handed the decision to the dates and let 250 strangers vote.",
       },
     ],
     faqs: [
@@ -438,7 +438,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         q: "What happens at Garam Masala Dating?",
-        a: "Two South Asian singles meet for the first time on stage in front of 250 people. Hosts Surbhi and Wyatt run the date live with no script. At the end, both contestants rate the date on a whiteboard and reveal at the same time. The audience sees everything as it happens.",
+        a: "Two South Asian singles meet for the first time on stage in front of 250 people. Hosts Surbhi and Wyatt run the date live with no script. At the end, the audience votes and then the daters decide whether to go on a second date. The audience sees everything as it happens.",
       },
       {
         q: "How is Garam Masala Dating different from Indian Matchmaking?",

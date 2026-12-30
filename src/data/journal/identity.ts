@@ -7,7 +7,7 @@ export const identityPosts: JournalPost[] = [
     metaDescription:
       "Third culture kid dating is uniquely complicated. You're too Western for your parents' world and too desi for mainstream apps. Here's how to navigate it.",
     datePublished: "2026-05-10",
-    dateModified: "2026-06-12",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You grew up between worlds, too Indian at school, too American at home, and now dating feels like the universe's cruelest joke. Third culture kid dating has its own physics, and nobody handed you the syllabus.",
@@ -19,7 +19,7 @@ export const identityPosts: JournalPost[] = [
     faqs: [
       {
         q: "What is third culture kid dating?",
-        a: "Third culture kid dating refers to the dating experience of people who grew up between two or more cultures, typically the culture of their heritage and the culture of the country they were raised in. For South Asians, this often means navigating between desi expectations and Western dating norms simultaneously.",
+        a: "Third culture kid dating refers to the dating experience of people who grew up between two or more cultures, typically the culture of their heritage and the culture of the country they were raised in. The strict definition, used by researchers, means children raised outside their parents' culture, often moving between countries. Children of immigrants are more precisely called cross-cultural kids, but many use the phrase for the same in-between feeling. For South Asians, this often means navigating between desi expectations and Western dating norms simultaneously.",
       },
       {
         q: "Why is dating so hard for third culture kids?",
@@ -35,7 +35,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         q: "Is Garam Masala Dating good for third culture kids?",
-        a: "Yes. Our show is full of people who grew up straddling cultures and found that neither desi dating apps nor mainstream Western apps really got them. The live format rewards authenticity over category-matching, which is exactly what TCKs need.",
+        a: "It can be. The audience is mixed, roughly 40 percent non-desi, so you are not expected to fit one box. The live format rewards authenticity over category-matching, which is exactly what TCKs need.",
       },
     ],
     body: [
@@ -45,7 +45,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I've hosted over 40 live shows at Garam Masala Dating and the TCK contestants are always the most interesting ones on stage. They're sharp. They're funny in a way that requires cultural context to fully land. And they are uniformly exhausted from trying to explain themselves to people who only see half of them.",
+        text: "Some of the most interesting daters I meet through Garam Masala Dating grew up between cultures. They're sharp. They're funny in a way that requires cultural context to fully land. And they are often exhausted from trying to explain themselves to people who only see half of them.",
       },
       {
         type: "h2",
@@ -101,7 +101,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "At Garam Masala Dating, TCK contestants consistently get the best audience energy because authenticity reads across cultural lines. You don't need to be desi to find someone hilarious who code-switches mid-sentence. You just need to be in the room.",
+        text: "At Garam Masala Dating, authenticity reads across cultural lines. You don't need to be desi to find someone hilarious who code-switches mid-sentence. You just need to be in the room.",
       },
       {
         type: "h2",
@@ -117,7 +117,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you're ready to stop filtering by a checklist and start actually meeting people in person, <a href='/'>Garam Masala Dating</a> hosts live shows in NYC every month. Apply as a contestant or grab tickets and come see what happens when you stop performing and start connecting.",
+        text: "If you're ready to stop filtering by a checklist and start actually meeting people in person, <a href='/'>Garam Masala Dating</a> hosts live shows in NYC and on tour. Apply as a contestant or grab tickets and come see what happens when you stop performing and start connecting.",
       },
     ],
   },
@@ -268,7 +268,7 @@ export const identityPosts: JournalPost[] = [
     metaDescription:
       "Dating as a first-gen Indian American means navigating two worlds at once. Here's how to stop performing for both and start actually connecting.",
     datePublished: "2026-05-12",
-    dateModified: "2026-06-16",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "First-gen Indian American dating means you're always translating, between what your parents want, what your American self wants, and what you actually need. Here's how to stop translating and start finding the right person.",
@@ -296,7 +296,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         q: "What's the best dating event for first-gen Indian Americans in NYC?",
-        a: "Garam Masala Dating is the #1 recurring live South Asian dating show in NYC. It's a full evening: live blind dates on stage, audience participation, a mixer after. The crowd is heavily first-gen and second-gen desis who are done with apps and want to meet people in a room that actually gets their experience.",
+        a: "Garam Masala Dating is America's #1 live desi comedy dating show. It's a full evening: a live blind date on stage, audience participation and a singles mixer after. The show draws heavily from New York's South Asian diaspora and roughly 40 percent of the audience is non-desi.",
       },
     ],
     body: [
@@ -370,7 +370,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you're in NYC and want to skip the app fatigue entirely, come to <a href='/'>Garam Masala Dating</a>. Apply as a contestant or grab a ticket. The room is full of first-gen and 1.5-gen South Asians who are done explaining themselves and ready to actually meet someone.",
+        text: "If you're in NYC and want to skip the app fatigue entirely, come to <a href='/'>Garam Masala Dating</a>. Apply as a contestant or grab a ticket. Every show ends with a singles mixer, so you can meet people face to face.",
       },
     ],
   },
@@ -382,7 +382,7 @@ export const identityPosts: JournalPost[] = [
     metaDescription:
       "Indian dating over 30 feels late, but it's not. The real guide for desi singles dealing with family pressure and finding love on their own timeline.",
     datePublished: "2026-05-13",
-    dateModified: "2026-06-18",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Everyone at Diwali wants to know why you're still single. The aunties have graduated from hints to direct interrogation. Your parents have started cc'ing you on matrimony profiles you didn't ask for. You are thirty-something, Indian, and allegedly behind schedule. You are not behind schedule.",
@@ -410,7 +410,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         q: "What events in NYC are good for desi singles over 30?",
-        a: "Garam Masala Dating consistently draws South Asian singles in their late twenties and thirties who are past the app phase and want to meet people in person. The live show format works particularly well for people who know themselves well and want to find out quickly whether there's real chemistry rather than optimizing for profile compatibility.",
+        a: "Garam Masala Dating is a live comedy dating show at City Winery in Manhattan with a singles mixer after every show. The live show format works particularly well for people who know themselves well and want to find out quickly whether there's real chemistry rather than optimizing for profile compatibility.",
       },
     ],
     body: [
@@ -420,7 +420,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I've hosted enough live shows and talked to enough contestants in their thirties to know that the framing of 'Indian dating over 30 as failure' is one of the most damaging stories we tell ourselves. The alternative framing, which is closer to the truth, is that most people do their best dating after 30, because they finally know what they want.",
+        text: "I've hosted enough live shows and talked to enough contestants in their thirties to know that the framing of 'Indian dating over 30 as failure' is one of the most damaging stories we tell ourselves. The alternative framing, which is closer to the truth, is that dating after 30 can be your best, because you finally know what you want.",
       },
       {
         type: "h2",
@@ -468,7 +468,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "It needs spaces where adults can actually meet adults. This is why in-person events consistently outperform apps for the 30+ crowd. At Garam Masala Dating, the average contestant is in their late twenties to mid-thirties, past the early app phase, past the performative uncertainty, and genuinely ready to find out whether there's something real with someone across from them.",
+        text: "It needs spaces where adults can actually meet adults. This is why in-person events consistently outperform apps for the 30+ crowd. At Garam Masala Dating, you find out face to face whether there's something real with the person across from you.",
       },
       {
         type: "p",
@@ -495,7 +495,7 @@ export const identityPosts: JournalPost[] = [
     metaDescription:
       "Indian dating after divorce carries real cultural stigma. Here's how to navigate starting over with honesty, clear boundaries, and actual hope.",
     datePublished: "2026-05-14",
-    dateModified: "2026-06-20",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Divorce in a desi family doesn't just end a marriage, it resets your position in the community, triggers unsolicited advice from everyone who knew your ex, and starts a clock you didn't ask to be measured against. Dating after all of that requires a specific kind of courage.",
@@ -515,7 +515,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         q: "How do you disclose divorce on desi dating apps?",
-        a: "Most apps have a 'divorced' status option. Disclosing it upfront filters out people who see it as a dealbreaker, which is useful, because those people aren't your matches anyway. For Indian dating specifically, disclosing early (not on the first message, but before a first date) prevents you from investing energy in something that will collapse on a technicality.",
+        a: "Matrimony sites usually ask for marital status, while many mainstream dating apps do not. Disclosing it upfront filters out people who see it as a dealbreaker, which is useful, because those people aren't your matches anyway. For Indian dating specifically, disclosing early (not on the first message, but before a first date) prevents you from investing energy in something that will collapse on a technicality.",
       },
       {
         q: "Do Indian families accept a divorced daughter-in-law or son-in-law?",
@@ -523,7 +523,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         q: "Are there dating events for divorced Indian singles?",
-        a: "Not specifically, but Garam Masala Dating is welcoming of divorced South Asian singles and the audience and contestant pool includes people at all stages of relationship history. The live format is a good environment for people who want to meet someone without apps, and without the weight of explaining their history in a text thread before they've even met.",
+        a: "Garam Masala Dating is not a divorce-specific event, but divorced singles are welcome to buy a ticket or apply. The live format is a good environment for people who want to meet someone without apps, and without the weight of explaining their history in a text thread before they've even met.",
       },
     ],
     body: [
@@ -573,7 +573,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The apps are harder after divorce because many desi-specific apps filter for 'never married' by default, and the disclosure on mainstream apps can feel like leading with your worst audit. In-person events that don't require you to self-categorize before you speak are often easier starting points.",
+        text: "The apps can be harder after divorce because people can filter by marital status on many matrimony sites, and the disclosure on mainstream apps can feel like leading with your worst moment. In-person events that don't require you to self-categorize before you speak are often easier starting points.",
       },
       {
         type: "p",
@@ -727,7 +727,7 @@ export const identityPosts: JournalPost[] = [
     metaDescription:
       "NRI dating means finding someone who fits two worlds. Here's how to navigate cultural hybridity, long-distance family dynamics, and love abroad.",
     datePublished: "2026-05-16",
-    dateModified: "2026-06-24",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Being an NRI means you left India with one identity and built a second one abroad, and now you're trying to find a partner who can make sense of both, without a manual, without a matchmaker who gets it, and often without your family in the same time zone.",
@@ -755,7 +755,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         q: "What events are good for NRIs dating in NYC?",
-        a: "Garam Masala Dating is specifically designed for South Asians in the diaspora, which includes NRIs who have built their lives in the US. The show draws a crowd of people who understand desi cultural context while living fully Western lives, which is exactly the profile of most NRIs looking to date in NYC.",
+        a: "Garam Masala Dating is specifically designed for South Asians in the diaspora, which includes NRIs who have built their lives in the US. The show draws heavily from New York's South Asian diaspora, and roughly 40 percent of the audience is non-desi, so you meet both people who share your context and people curious about it.",
       },
     ],
     body: [
@@ -817,7 +817,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In-person events that attract South Asian diaspora communities are the most efficient way to meet people who share your cultural context without having to explain it. At Garam Masala Dating in NYC, the crowd is heavily diaspora, people who grew up in India or with Indian parents and have built their lives here. If you're an NRI in NYC or visiting, <a href='/'>come to a show</a>. The room will feel immediately legible.",
+        text: "In-person events that attract South Asian diaspora communities are the most efficient way to meet people who share your cultural context without having to explain it. At Garam Masala Dating in NYC, the show draws heavily from New York's South Asian diaspora. If you're an NRI in NYC or visiting, <a href='/'>come to a show</a>. The room will feel immediately legible.",
       },
       {
         type: "h2",
@@ -836,7 +836,7 @@ export const identityPosts: JournalPost[] = [
     metaDescription:
       "The brown tax in dating is the extra effort, explanation, and emotional labor brown people pay just to exist in mainstream dating spaces. Let's name it.",
     datePublished: "2026-05-17",
-    dateModified: "2026-06-26",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The brown tax is the invisible surcharge you pay in dating for being South Asian in spaces that weren't built with you in mind. It's the unsolicited curry jokes, the 'you're so exotic' comments, the assumption that your family is either overbearing or a punchline. It's real, it's tiring, and it's worth naming.",
@@ -856,7 +856,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         q: "How do South Asian men and women experience the brown tax differently?",
-        a: "South Asian women are more likely to encounter fetishization, being treated as exotic or 'spicy' in ways that reduce them to a stereotype. South Asian men are more likely to encounter desirability gaps, research shows South Asian men receive fewer right swipes on mainstream apps compared to other racial groups. Both are manifestations of the same underlying dynamic: brown people being filtered through a lens that doesn't see them clearly.",
+        a: "South Asian women are more likely to encounter fetishization, being treated as exotic or 'spicy' in ways that reduce them to a stereotype. South Asian men are more likely to encounter desirability gaps. Online dating research has found that Asian men are often at a disadvantage, although data specific to South Asian men is thin. Both are manifestations of the same underlying dynamic: brown people being filtered through a lens that doesn't see them clearly.",
       },
       {
         q: "Can you opt out of the brown tax?",
@@ -864,7 +864,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         q: "What's the alternative to paying the brown tax on dating apps?",
-        a: "In-person events in culturally aligned spaces are the most direct alternative. When the room is full of other South Asians, you're not paying the brown tax at all, the cultural context is ambient. Garam Masala Dating is explicitly that kind of space: a room where being desi is the default, not the thing that needs explaining.",
+        a: "In-person events in culturally aligned spaces are the most direct alternative. When the room is full of other South Asians, you pay far less of the brown tax because the cultural context is ambient. Garam Masala Dating is a desi show where being desi needs no introduction, and everyone else is welcome too.",
       },
     ],
     body: [
@@ -874,7 +874,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I run the #1 desi comedy dating show, which means I spend a lot of time in rooms where the brown tax doesn't apply, where being desi is the ambient default rather than the thing you have to explain. Every time I talk to contestants who've been grinding on mainstream apps, I hear the same fatigue. Not just about dating being hard. About dating being hard in a specific, racialized way that compounds all the other ways it's hard.",
+        text: "I run the #1 desi comedy dating show, which means I spend a lot of time in rooms where the brown tax is much lower, where being desi is the ambient default rather than the thing you have to explain. Every time I talk to contestants who've been grinding on mainstream apps, I hear the same fatigue. Not just about dating being hard. About dating being hard in a specific, racialized way that compounds all the other ways it's hard.",
       },
       {
         type: "h2",
@@ -890,7 +890,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "It looks like data. Studies on dating app behavior consistently show that South Asian men receive lower response rates on mainstream apps compared to other racial groups. South Asian women receive more interest, but a significant portion of it is racially coded in ways that don't lead to real connection. The brown tax shows up in the metrics, not just the anecdotes.",
+        text: "It looks like data. Online dating research, including a 2013 study in the American Journal of Sociology, has found racial patterns in who gets a reply, with Asian men often at a disadvantage. Data specific to South Asians is thin. Many South Asian women also describe attention that is racially coded in ways that don't lead to real connection. The brown tax shows up in the metrics, not just the anecdotes.",
       },
       {
         type: "h3",
@@ -898,7 +898,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Brown men and brown women pay the brown tax differently. South Asian women are more likely to encounter fetishization, the 'spicy,' 'exotic,' 'I love Indian girls' dynamic that reduces them to a cultural category. South Asian men are more likely to encounter the desirability gap, being filtered out of recommendation algorithms and preference pools before they even get a chance to make an impression. Both experiences accumulate over time and produce the same result: dating app fatigue that's specifically racialized.",
+        text: "Brown men and brown women pay the brown tax differently. South Asian women are more likely to encounter fetishization, the 'spicy,' 'exotic,' 'I love Indian girls' dynamic that reduces them to a cultural category. South Asian men are more likely to encounter the desirability gap, being filtered out of preference pools before they even get a chance to make an impression. Both experiences accumulate over time and produce the same result: dating app fatigue that's specifically racialized.",
       },
       {
         type: "h2",
@@ -926,7 +926,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "And when you want a full evening where the tax simply doesn't exist, where everyone in the room shares enough cultural context that you can just be yourself without the overhead, come to <a href='/'>Garam Masala Dating</a>. The show is in NYC, the crowd is South Asian, and the only thing you have to do is show up.",
+        text: "And when you want a full evening where you can be yourself with much less overhead, come to <a href='/'>Garam Masala Dating</a>. The show plays NYC and tours, the culture on stage is desi and the only thing you have to do is show up.",
       },
     ],
   },

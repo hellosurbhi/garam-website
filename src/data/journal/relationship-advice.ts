@@ -135,7 +135,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The contestants who score highest are almost never the most impressive on paper. They’re the most present. The most honest. The ones who stopped performing and started connecting. That’s the green flag that actually matters. Not what they do. The quality of attention they give you when you’re in the room.",
+        text: "The contestants the audience roots for are almost never the most impressive on paper. They’re the most present. The most honest. The ones who stopped performing and started connecting. That’s the green flag that actually matters. Not what they do. The quality of attention they give you when you’re in the room.",
       },
       {
         type: "h2",
@@ -348,7 +348,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "Desi long distance relationships carry pressures beyond time zones: visa uncertainty, family pressure on both sides and a decision timeline that never stops ticking.",
     datePublished: "2026-08-30",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You’re in New York. They’re in Bangalore or London or Houston. Your parents are asking when you’re getting married. And you’re still figuring out the time zones.",

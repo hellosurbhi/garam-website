@@ -531,7 +531,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "Modern arranged marriage going into 2027 looks nothing like the old version, and nothing like Indian Matchmaking either. Here's what it actually looks like now.",
     datePublished: "2026-04-30",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Modern arranged marriage has been thoroughly misrepresented, by Netflix, by aunties and by people who've never actually been through one. Here's the real version.",
@@ -835,7 +835,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "Aunties asking about marriage? Here are tested, polite, and occasionally devastating responses to the question every South Asian single dreads.",
     datePublished: "2026-05-03",
-    dateModified: "2026-05-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The aunty marriage question is coming. It always comes. Here is the survival guide you need for every family gathering from now until you are successfully married off.",

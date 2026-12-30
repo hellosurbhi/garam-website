@@ -191,7 +191,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "And if you\u2019re reading this at the end of December thinking you\u2019ve missed it, you haven\u2019t. Winter is still here and Holi arrives on March 22, 2027. <a href='/journal/south-asian-singles-events-nyc'>Find a South Asian singles event in NYC</a>, meet some people without the holiday pressure looming over every interaction and walk into the next Diwali with options instead of desperation. Garam Masala Dating is next at City Winery NYC on January 29, 2027. Come to a show. Apply to be a contestant. Either way, you\u2019re getting ahead of it.",
+        text: "And if December got away from you, you haven\u2019t missed your chance. Winter is still here and Holi arrives on March 22, 2027. <a href='/journal/south-asian-singles-events-nyc'>Find a South Asian singles event in NYC</a>, meet some people without the holiday pressure looming over every interaction and walk into the next Diwali with options instead of desperation. Garam Masala Dating plays City Winery NYC, with dates on the <a href='/tickets'>tickets page</a>. Come to a show. Apply to be a contestant. Either way, you\u2019re getting ahead of it.",
       },
     ],
     faqs: [
@@ -213,7 +213,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         q: "Is Garam Masala Dating open year-round?",
-        a: "Yes. City Winery NYC in Manhattan is home to Garam Masala Dating year-round. The next listed Manhattan show is January 29, 2027. You can buy tickets or apply to be a contestant at garammasaladating.com.",
+        a: "Yes. City Winery NYC in Manhattan is home to Garam Masala Dating year-round. Current Manhattan dates are on the tickets page. You can buy tickets or apply to be a contestant at garammasaladating.com.",
       },
     ],
     relatedSlugs: [
@@ -521,7 +521,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "We have played February before: there was a Manhattan show on February 22, 2026. No February 2027 show is listed yet. The closest dates on the calendar are Boston on January 16, Philadelphia on January 17 and Manhattan on January 29, 2027, so you can get out of the house before the 14th arrives.",
+        text: "We have played February before: there was a Manhattan show on February 22, 2026. No February 2027 show is listed yet. The <a href='/tickets'>tickets page</a> shows every date on sale, so you can get out of the house before the 14th arrives.",
       },
       {
         type: "p",
@@ -551,7 +551,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         q: "Are there Valentine\u2019s Day singles events for South Asians in NYC?",
-        a: "No Valentine\u2019s show is listed for February 2027 yet. The nearest Garam Masala Dating date in NYC is January 29, 2027 at City Winery NYC in Manhattan. Watch real blind dates happen on stage, then stay for the mixer. Tickets at garammasaladating.com.",
+        a: "No Valentine\u2019s show is listed for February 2027 yet. Garam Masala Dating plays City Winery NYC in Manhattan. Watch real blind dates happen on stage, then stay for the mixer. Tickets at garammasaladating.com.",
       },
       {
         q: "Is it okay to be single on Valentine\u2019s Day?",
@@ -559,7 +559,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         q: "How do I meet South Asian singles around Valentine\u2019s Day?",
-        a: "Come to a Garam Masala Dating show or apply to be a contestant. The next listed NYC show is January 29, 2027. You can also look for Valentine\u2019s Day singles events on Eventbrite, filtering for South Asian or desi events in your city.",
+        a: "Come to a Garam Masala Dating show or apply to be a contestant. Current NYC dates are on the tickets page. You can also look for Valentine\u2019s Day singles events on Eventbrite, filtering for South Asian or desi events in your city.",
       },
     ],
     relatedSlugs: [

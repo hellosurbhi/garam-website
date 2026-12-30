@@ -266,7 +266,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         q: "Are there religious differences that matter when an Indian person dates a Latino person?",
-        a: "Potentially. Many Indian families practice Hinduism, Sikhism, Islam, or other traditions with specific marriage expectations. Many Latino families are Catholic with their own strong marriage rules, but do not assume: <a href='https://www.pewresearch.org/religion/2023/04/13/among-u-s-latinos-catholicism-continues-to-decline-but-is-still-the-largest-faith/'>Pew Research</a> found 43% of US Latino adults identified as Catholic and 30% as religiously unaffiliated in 2022. Neither necessarily blocks compatibility, but it\u2019s a real conversation to have before the family introduction rather than after.",
+        a: "Potentially. Many Indian families practice Hinduism, Sikhism, Islam, or other traditions with specific marriage expectations. Many Latino families are Catholic with their own strong marriage rules, but do not assume: <a href='https://www.pewresearch.org/religion/2023/04/13/among-u-s-latinos-catholicism-continues-to-decline-but-is-still-the-largest-faith/' target='_blank' rel='noopener noreferrer'>Pew Research</a> found 43% of US Latino adults identified as Catholic and 30% as religiously unaffiliated in 2022. Neither necessarily blocks compatibility, but it\u2019s a real conversation to have before the family introduction rather than after.",
       },
     ],
     body: [
@@ -567,7 +567,7 @@ export const crossCulturalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If your family is Sikh, religion is worth a direct conversation before the introduction. The <a href='https://www.sikhmissionarysociety.org/sms/smsarticles/advisorypanel/gurmukhsinghsewauk/mixedmarriagesinsikhism/'>Sikh Rehat Maryada</a>, the code of conduct issued by the SGPC, says people who profess other faiths cannot be married by the Anand Karaj. Practice varies between gurdwaras and families, and some couples marry civilly with an Ardas to celebrate. Know where your family and your gurdwara stand before the introduction because it will come up. If your partner is willing to learn about Sikhism with genuine respect, that helps enormously.",
+        text: "If your family is Sikh, religion is worth a direct conversation before the introduction. The <a href='https://www.sikhmissionarysociety.org/sms/smsarticles/advisorypanel/gurmukhsinghsewauk/mixedmarriagesinsikhism/' target='_blank' rel='noopener noreferrer'>Sikh Rehat Maryada</a>, the code of conduct issued by the SGPC, says people who profess other faiths cannot be married by the Anand Karaj. Practice varies between gurdwaras and families, and some couples marry civilly with an Ardas to celebrate. Know where your family and your gurdwara stand before the introduction because it will come up. If your partner is willing to learn about Sikhism with genuine respect, that helps enormously.",
       },
       {
         type: "h2",

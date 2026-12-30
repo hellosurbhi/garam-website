@@ -387,7 +387,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Punjabi-specific singles events exist but are not common. Most Punjabi singles attend broader South Asian singles events. In New York, Garam Masala Dating draws a strong Punjabi contingent and the show comes to Comedy Bar Danforth in Toronto on April 3, 2027. In Vancouver and the Bay Area, search Eventbrite and local Punjabi diaspora networks for current events.",
+        text: "Punjabi-specific singles events exist but are not common. Most Punjabi singles attend broader South Asian singles events. In New York, Garam Masala Dating draws a strong Punjabi contingent and the show also plays Comedy Bar Danforth in Toronto. In Vancouver and the Bay Area, search Eventbrite and local Punjabi diaspora networks for current events.",
       },
       {
         type: "h3",
@@ -413,7 +413,7 @@ export const communitySinglesPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is there Punjabi speed dating or Punjabi singles events?",
-        a: "Punjabi-specific singles events exist but are not common. Most Punjabi singles attend broader South Asian singles events. In New York, Garam Masala Dating draws a strong Punjabi contingent and the show comes to Comedy Bar Danforth in Toronto on April 3, 2027. In Vancouver and the Bay Area, search Eventbrite and local Punjabi diaspora networks for current events.",
+        a: "Punjabi-specific singles events exist but are not common. Most Punjabi singles attend broader South Asian singles events. In New York, Garam Masala Dating draws a strong Punjabi contingent and the show also plays Comedy Bar Danforth in Toronto. In Vancouver and the Bay Area, search Eventbrite and local Punjabi diaspora networks for current events.",
       },
       {
         q: "Do Punjabi families still expect in-community marriages?",

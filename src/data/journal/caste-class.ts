@@ -316,7 +316,7 @@ export const casteClassPosts: JournalPost[] = [
     metaDescription:
       "Class divides in South Asian dating go far beyond salary. Here's how money shapes who desis swipe on, what families approve, and what actually matters.",
     datePublished: "2026-07-15",
-    dateModified: "2026-10-22",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "South Asian dating culture has always had an economic layer, but in 2027 it looks different than it did for our parents, messier, less honest and much harder to talk about. Class doesn't disappear when you modernize. It just goes underground.",
@@ -713,7 +713,7 @@ export const casteClassPosts: JournalPost[] = [
     metaDescription:
       "Class shapes South Asian dating from biodata to bank balance, who gets considered, who gets filtered, and what actually matters when you build a life together.",
     datePublished: "2026-07-19",
-    dateModified: "2026-10-30",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The biodata was honest about it. A structured document with income, family status, and profession listed up front, no pretense that class wasn't part of the calculation. Modern desi dating pretends otherwise. But the calculation is still happening. It's just less visible now.",

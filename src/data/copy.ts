@@ -349,7 +349,7 @@ export const JOURNAL_CTA_TICKETS = {
   ticketsLabel: "Catch Us Live",
   applyLabel: "Apply to Be a Contestant",
   // Top of article. {city} and {date} come from events.ts.
-  showIntro: "Our next {city} show is {date}. Tickets are on sale now.",
+  showIntro: "Tickets are on sale now for our {city} show on {date}.",
   showLabel: "Get {city} Tickets",
   datesIntro:
     "See the show live: real singles, real blind dates and a room full of people watching.",

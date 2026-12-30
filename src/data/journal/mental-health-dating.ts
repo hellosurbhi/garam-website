@@ -130,7 +130,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want a therapist who understands this context, the <a href='https://samhin.org/'>South Asian Mental Health Initiative and Network</a> has a free directory of South Asian providers. If you are in crisis in the US, call or text 988 to reach the Suicide & Crisis Lifeline.",
+        text: "If you want a therapist who understands this context, the <a href='https://samhin.org/' target='_blank' rel='noopener noreferrer'>South Asian Mental Health Initiative and Network</a> has a free directory of South Asian providers. If you are in crisis in the US, call or text 988 to reach the Suicide & Crisis Lifeline.",
       },
       {
         type: "p",
@@ -924,7 +924,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "It helps to know the basic rules. USCIS generally grants H-1B status for up to three years, extendable to a total of six, with further extensions possible in some green card cases. If the job ends, there is a grace period of up to 60 days or until the current validity period ends, whichever is shorter.",
+        text: "It helps to know the basic rules. USCIS generally grants H-1B status for up to three years, extendable to a total of six, with further extensions possible in some green card cases. If the job ends, there may be a grace period of up to 60 days or until the current validity period ends, whichever is shorter. It applies once per validity period and the government can shorten or refuse it, so speak to an immigration lawyer.",
       },
       {
         type: "h2",

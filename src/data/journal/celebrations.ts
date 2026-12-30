@@ -826,7 +826,7 @@ export const celebrationsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "They go completely feral. In the best way. The sangeet crowd is already warmed up. They've been at an event for hours. They are not a cold audience who needs to be won over. When the show starts and the contestants are people they recognize, cousins or friends of the couple, the investment is instant. The room is immediately rooting, reacting and competing to be the one who correctly predicted what rating each person would give.",
+        text: "They go completely feral. In the best way. The sangeet crowd is already warmed up. They've been at an event for hours. They are not a cold audience who needs to be won over. When the show starts and the contestants are people they recognize, cousins or friends of the couple, the investment is instant. The room is immediately rooting, reacting and competing to be the one who correctly predicted whether there will be a second date.",
       },
       {
         type: "p",

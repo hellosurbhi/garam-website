@@ -378,7 +378,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "Your partner's cousin is getting engaged and you're meeting 80 people you've never heard of. Here's exactly what to expect and how to make a great impression.",
     datePublished: "2026-10-11",
-    dateModified: "2026-10-11",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Your partner's cousin is getting engaged. You're meeting 80 people you've never heard of. Bring your A game.",

@@ -1083,7 +1083,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         q: "Where do South Asian singles in Canada meet in person?",
-        a: "The GTA and Vancouver have the biggest community scenes: Bollywood nights, Diwali and Vaisakhi events, university associations and family networks. Garam Masala Dating comes to Toronto for the first time on April 3, 2027 at Comedy Bar on the Danforth, with two real singles on a blind date in front of a live audience.",
+        a: "The GTA and Vancouver have the biggest community scenes: Bollywood nights, Diwali and Vaisakhi events, university associations and family networks. Garam Masala Dating plays Toronto at Comedy Bar on the Danforth, with two real singles on a blind date in front of a live audience.",
       },
       {
         q: "Is Shaadi.com worth it in Canada?",
@@ -1146,7 +1146,7 @@ export const appAlternativesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Every Canadian desi single I talk to describes the same wall: the community is huge, the family network is efficient, and yet meeting someone you actually chose can still be hard. South Asian singles mixers do run in Toronto. Our format is different: a comedy dating show with blind dates on stage and a mixer after. Toronto gets its first Garam Masala Dating show on April 3, 2027 at Comedy Bar on the Danforth. In Vancouver, Surrey and elsewhere, get on your city's list at garammasaladating.com and help decide where we go next.",
+        text: "Every Canadian desi single I talk to describes the same wall: the community is huge, the family network is efficient, and yet meeting someone you actually chose can still be hard. South Asian singles mixers do run in Toronto. Our format is different: a comedy dating show with blind dates on stage and a mixer after. Garam Masala Dating plays Toronto at Comedy Bar on the Danforth. In Vancouver, Surrey and elsewhere, get on your city's list at garammasaladating.com and help decide where we go next.",
       },
     ],
     rankedItems: [

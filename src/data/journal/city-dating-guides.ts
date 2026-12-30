@@ -501,7 +501,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         q: "What South Asian dating events exist in Philadelphia?",
-        a: "South Asian singles events happen periodically and are announced on Eventbrite. Temple communities host cultural events throughout the year. Holi and Diwali celebrations are significant. The University of Pennsylvania and Drexel have active South Asian student organizations that create social events that sometimes include young alumni. Garam Masala Dating returns to Next In Line Comedy in Philadelphia on January 17, 2027. See <a href='/cities/philadelphia'>the Philadelphia page</a> for details.",
+        a: "South Asian singles events happen periodically and are announced on Eventbrite. Temple communities host cultural events throughout the year. Holi and Diwali celebrations are significant. The University of Pennsylvania and Drexel have active South Asian student organizations that create social events that sometimes include young alumni. Garam Masala Dating plays Next In Line Comedy in Philadelphia. See <a href='/cities/philadelphia'>the Philadelphia page</a> for details.",
       },
       {
         q: "What industries drive the South Asian community in Philadelphia?",
@@ -580,7 +580,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "What exists: temple events, cultural celebrations, university social events and periodic South Asian singles mixers. Live dating comedy is no longer only a New York trip either: Garam Masala Dating played Next In Line Comedy in Philadelphia in December 2026 and returns on January 17, 2027. What is still thin is a dependable, frequent calendar of South Asian singles events.",
+        text: "What exists: temple events, cultural celebrations, university social events and periodic South Asian singles mixers. Live dating comedy is no longer only a New York trip either: Garam Masala Dating played Next In Line Comedy in Philadelphia in December 2026. What is still thin is a dependable, frequent calendar of South Asian singles events.",
       },
       {
         type: "p",
@@ -596,7 +596,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating runs events in <a href='/cities/philadelphia'>Philadelphia</a>, with the next one at Next In Line Comedy (1025 Hamilton Street) on January 17, 2027. The home base is <a href='/cities/manhattan'>Manhattan</a> at City Winery NYC. Check the Philadelphia city page for tickets and later dates.",
+        text: "Garam Masala Dating runs events in <a href='/cities/philadelphia'>Philadelphia</a>, at Next In Line Comedy (1025 Hamilton Street). The home base is <a href='/cities/manhattan'>Manhattan</a> at City Winery NYC. Check the Philadelphia city page for tickets and later dates.",
       },
     ],
   },

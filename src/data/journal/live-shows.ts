@@ -74,7 +74,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Full disclosure, this one is mine, so let me tell you exactly what it is and who it is for. Two real singles meet for the first time on stage and go on a blind date in front of 250 people. My co-host Wyatt and I steer the date with stand-up, games and crowd work. The audience votes on a second date. Then the venue flips into a singles mixer and the whole room gets to do what they just watched. City Winery NYC in Manhattan is home base. The 2027 dates confirmed so far are <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco.",
+        text: "Full disclosure, this one is mine, so let me tell you exactly what it is and who it is for. Two real singles meet for the first time on stage and go on a blind date in front of 250 people. My co-host Wyatt and I steer the date with stand-up, games and crowd work. The audience votes on a second date. Then the venue flips into a singles mixer and the whole room gets to do what they just watched. City Winery NYC in Manhattan is home base. The cities announced for 2027 include <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/manhattan'>Manhattan</a> and <a href='/cities/toronto'>Toronto</a>. Past tour stops include Jersey City, Los Angeles and San Francisco.",
       },
       {
         type: "p",
@@ -360,7 +360,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "NYC is the epicenter. City Winery NYC in Manhattan is home base for Garam Masala Dating, with 2027 dates confirmed so far in <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. If your city has no date yet, you can <a href='/cities'>check your city</a> and join the waitlist. The format is spreading for a simple reason: every city has singles and every city has comedians. All it takes is a stage.",
+        text: "NYC is the epicenter. City Winery NYC in Manhattan is home base for Garam Masala Dating, with 2027 shows in <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/manhattan'>Manhattan</a> and <a href='/cities/toronto'>Toronto</a>. Past tour stops include Jersey City, Los Angeles and San Francisco. If your city has no date yet, you can <a href='/cities'>check your city</a> and join the waitlist. The format is spreading for a simple reason: every city has singles and every city has comedians. All it takes is a stage.",
       },
     ],
     ctaConfig: {
@@ -406,7 +406,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "What cities have live dating shows in 2027?",
-        a: "New York City has multiple recurring shows. Garam Masala Dating calls Manhattan home. Its confirmed 2027 dates so far are Boston on January 16, Philadelphia on January 17, Manhattan on January 29 and Toronto on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. Check garammasaladating.com/cities for your city.",
+        a: "New York City has multiple recurring shows. Garam Masala Dating calls Manhattan home. Its announced cities for 2027 include Boston, Philadelphia, Manhattan and Toronto. Past tour stops include Jersey City, Los Angeles and San Francisco. Check garammasaladating.com/cities for your city.",
       },
       {
         q: "How do I get tickets to a live dating show?",
@@ -449,7 +449,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live dating shows are following the audiences. Our 2027 dates confirmed so far are <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. New cities are announced based on where demand is loudest. If your city has no date yet, the <a href='/cities'>city waitlist</a> is literally how we decide where to go next. Waitlist signups are votes.",
+        text: "Live dating shows are following the audiences. The cities we have announced for 2027 include <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/manhattan'>Manhattan</a> and <a href='/cities/toronto'>Toronto</a>. Past tour stops include Jersey City, Los Angeles and San Francisco. New cities are announced based on where demand is loudest. If your city has no date yet, the <a href='/cities'>city waitlist</a> is literally how we decide where to go next. Waitlist signups are votes.",
       },
       {
         type: "h2",
@@ -713,7 +713,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "Are there touring dating shows I can get tickets to?",
-        a: "Yes. Several live dating shows tour multiple cities. Garam Masala Dating runs in NYC and tours. Its confirmed 2027 dates so far are Boston on January 16, Philadelphia on January 17, Manhattan on January 29 and Toronto on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. UpDating tours nationally with blindfolded blind dates. Check each show's site for city dates.",
+        a: "Yes. Several live dating shows tour multiple cities. Garam Masala Dating runs in NYC and tours. Its announced cities for 2027 include Boston, Philadelphia, Manhattan and Toronto. Past tour stops include Jersey City, Los Angeles and San Francisco. UpDating tours nationally with blindfolded blind dates. Check each show's site for city dates.",
       },
       {
         q: "Can you get a refund on dating show tickets?",
@@ -958,7 +958,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want to watch, filmed shows stream anytime. If you want to be in the room, Garam Masala Dating has 2027 dates confirmed so far in <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3, with more announced by demand across <a href='/cities'>300+ cities</a>. <a href='/tickets'>Grab a ticket</a>, or <a href='/apply'>apply to be on stage</a>.",
+        text: "If you want to watch, filmed shows stream anytime. If you want to be in the room, Garam Masala Dating has 2027 shows in <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/manhattan'>Manhattan</a> and <a href='/cities/toronto'>Toronto</a>, with more announced by demand across <a href='/cities'>300+ cities</a>. <a href='/tickets'>Grab a ticket</a>, or <a href='/apply'>apply to be on stage</a>.",
       },
     ],
     ctaConfig: {

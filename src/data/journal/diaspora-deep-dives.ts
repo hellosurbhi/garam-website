@@ -497,7 +497,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Kerala has the highest literacy rate in India, some of the most educated diaspora families in the US and a dating scene that is both more modern and more traditional than you’d expect. Christian Malayali versus Hindu Malayali dynamics, education pressure and the family network explained.",
     datePublished: "2026-09-05",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Kerala has the highest literacy rate in India, some of the most educated diaspora families in the US and a dating scene that is somehow both more modern and more traditional than you’d expect.",
@@ -737,7 +737,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     faqs: [
       {
         q: "Where can I find Punjabi speed dating events in 2027?",
-        a: "Search Eventbrite, Facebook Events and Meetup with terms like “Punjabi speed dating NYC,” “South Asian singles Toronto” or “Punjabi singles events NJ.” Instagram is often where organizers announce events before listing them formally, so following South Asian event accounts in your city matters. Garam Masala Dating, at City Winery NYC in Manhattan, draws a strong Punjabi audience and includes a singles mixer after every show, giving you real conversation time beyond a short rotation. It also comes to Toronto for the first time on April 3, 2027, at Comedy Bar on the Danforth.",
+        a: "Search Eventbrite, Facebook Events and Meetup with terms like “Punjabi speed dating NYC,” “South Asian singles Toronto” or “Punjabi singles events NJ.” Instagram is often where organizers announce events before listing them formally, so following South Asian event accounts in your city matters. Garam Masala Dating, at City Winery NYC in Manhattan, draws a strong Punjabi audience and includes a singles mixer after every show, giving you real conversation time beyond a short rotation. It also plays Toronto, at Comedy Bar on the Danforth.",
       },
       {
         q: "What is Punjabi speed dating actually like versus regular speed dating?",

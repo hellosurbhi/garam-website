@@ -302,7 +302,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is travel compatibility really that important in desi relationships?",
-        a: "Yes, more than people realize initially. In March 2025, private industry workers with paid vacation averaged 11 days after one year on the job and 15 after five, according to the Bureau of Labor Statistics. When one partner allocates most of that to family visits in India, Pakistan or Sri Lanka, there is almost no vacation budget left for personal travel. If the other partner has different travel priorities, that gap creates real annual friction. This isn't a theoretical conflict. It plays out every summer and every winter break.",
+        a: "Yes, more than people realize initially. In March 2026, private industry workers with paid vacation averaged 11 days after one year on the job and 16 after five, according to the Bureau of Labor Statistics. When one partner allocates most of that to family visits in India, Pakistan or Sri Lanka, there is almost no vacation budget left for personal travel. If the other partner has different travel priorities, that gap creates real annual friction. This isn't a theoretical conflict. It plays out every summer and every winter break.",
       },
       {
         q: "How do I assess travel compatibility early in dating?",
@@ -332,7 +332,7 @@ export const lifestyleCompatibilityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In March 2025, private industry workers with paid vacation averaged 11 days after one year on the job and 15 after five, according to <a href='https://www.bls.gov/charts/employee-benefits/paid-leave-sick-vacation-days-by-service-requirement.htm' target='_blank' rel='noopener noreferrer'>Bureau of Labor Statistics data</a>. That sounds like enough until you factor in the family visit to India, Pakistan or Bangladesh that costs at minimum one full week of PTO and often runs closer to two. Add in the holidays, the sick days, the life admin and you're looking at almost no discretionary vacation time left.",
+        text: "In March 2026, private industry workers with paid vacation averaged 11 days after one year on the job and 16 after five, according to <a href='https://www.bls.gov/charts/employee-benefits/paid-leave-sick-vacation-days-by-service-requirement.htm' target='_blank' rel='noopener noreferrer'>Bureau of Labor Statistics data</a>. That sounds like enough until you factor in the family visit to India, Pakistan or Bangladesh that costs at minimum one full week of PTO and often runs closer to two. Add in the holidays, the sick days, the life admin and you're looking at almost no discretionary vacation time left.",
       },
       {
         type: "p",

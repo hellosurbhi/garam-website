@@ -1,7 +1,8 @@
 ---
 import { JOURNAL_CTA_TICKETS } from "@/data/copy";
 import type { ArticleNextStep } from "@/utils/articleNextStep";
-import { buildTicketUrl, utmOptOut } from "@/utils/eventUrl";
+import { vendorFromUrl } from "@/lib/analyticsCapture";
+import { utmOptOut } from "@/utils/eventUrl";
 
 interface Props {
   articleSlug: string;
@@ -25,7 +26,8 @@ const top = next && {
   label: fill(
     event ? JOURNAL_CTA_TICKETS.showLabel : JOURNAL_CTA_TICKETS.datesLabel,
   ),
-  href: event ? buildTicketUrl(event) : "/tickets",
+  // Tracked redirect: it also turns a past or canceled show away at click time.
+  href: event ? `/api/go/${event.slug}` : "/tickets",
 };
 ---
 
@@ -34,13 +36,18 @@ const top = next && {
     <p class="jcta-tickets__intro">{top.intro}</p>
     <a
       href={top.href}
+      target={event ? "_blank" : undefined}
+      rel={event ? "noopener noreferrer" : undefined}
+      data-go-ticket={event ? true : undefined}
+      data-event-slug={event?.slug}
+      data-event-vendor={event && vendorFromUrl(event.url)}
       class="jcta-tickets__btn jcta-tickets__btn--primary"
       data-cta-position="journal_top_tickets"
       data-cta-text={top.label}
       data-article-slug={articleSlug}
       data-destination-url={top.href}
       data-event-city={event?.city}
-      data-event-iso-date={event?.isoDate}
+      data-event-date={event && (event.isoDate ?? event.date)}
       data-no-utm-forward={event && utmOptOut(event)}
       data-ph-capture="ticket_click"
       data-ph-cta="tickets"
@@ -97,6 +104,12 @@ const top = next && {
     </div>
   </aside>
 )}
+
+<script>
+  import { wireTicketCtaTracking } from "@/lib/ticketCtaTracking";
+
+  wireTicketCtaTracking();
+</script>
 
 <style>
   .jcta-tickets {

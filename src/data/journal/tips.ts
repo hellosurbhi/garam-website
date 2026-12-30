@@ -60,7 +60,7 @@ export const tipsPosts: JournalPost[] = [
     faqs: [
       {
         q: "Where can South Asians meet singles in New York in person?",
-        a: "Look at places where people show up on purpose: community and alumni events, classes, run clubs, South Asian singles mixers and live shows. Garam Masala Dating, a live desi comedy dating show with a singles mixer afterwards, is at City Winery NYC in Manhattan, with the next listed date on January 29, 2027.",
+        a: "Look at places where people show up on purpose: community and alumni events, classes, run clubs, South Asian singles mixers and live shows. Garam Masala Dating, a live desi comedy dating show with a singles mixer afterwards, is at City Winery NYC in Manhattan, with current dates on its tickets page.",
       },
       {
         q: "How soon should I say I want a serious relationship?",

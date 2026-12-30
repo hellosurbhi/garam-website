@@ -113,7 +113,7 @@ export const toxicPatternsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If this is happening to you, you can get confidential help any time from the National Domestic Violence Hotline, which covers emotional abuse too. Call 1-800-799-7233, text START to 88788 or visit <a href='https://www.thehotline.org/'>thehotline.org</a>.",
+        text: "If this is happening to you, you can get confidential help any time from the National Domestic Violence Hotline, which covers emotional abuse too. Call 1-800-799-7233, text START to 88788 or visit <a href='https://www.thehotline.org/' target='_blank' rel='noopener noreferrer'>thehotline.org</a>.",
       },
       {
         type: "p",

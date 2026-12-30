@@ -725,7 +725,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Comedy Cellar, at 117 MacDougal Street in the Village, is the gold standard for stand-up in NYC. The room is small enough that you're always close to the stage and the booking is consistently excellent. Weekend lineups are posted late on Tuesday. There is a minimum of two items per person (food or drink, water included), so budget for it. For a first date where you want reliable quality, this is the safe choice.",
+        text: "Comedy Cellar, at 117 MacDougal Street in the Village, is the gold standard for stand-up in NYC. The room is small enough that you're always close to the stage and the booking is consistently excellent. There is a minimum of two items per person (food or drink, water included), so budget for it. For a first date where you want reliable quality, this is the safe choice.",
       },
       {
         type: "p",
@@ -737,7 +737,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "City Winery NYC, at Pier 57 (25 11th Avenue) in Chelsea, is home to Garam Masala Dating, the desi comedy dating show built around live blind dates. For a South Asian first date or any first date where you want something genuinely memorable, this is our pick. The next listed date is January 29, 2027. <a href='/cities/manhattan'>Show details and tickets here.</a>",
+        text: "City Winery NYC, at Pier 57 (25 11th Avenue) in Chelsea, is home to Garam Masala Dating, the desi comedy dating show built around live blind dates. For a South Asian first date or any first date where you want something genuinely memorable, this is our pick. <a href='/cities/manhattan'>Show details and tickets here.</a>",
       },
       {
         type: "h2",

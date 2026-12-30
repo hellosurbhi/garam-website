@@ -419,7 +419,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Think you\u2019d be good on stage? <a href='/apply'>Apply here</a>. The show runs in <a href='/cities/manhattan'>Manhattan</a> and tours other cities, including dates in Boston, Philadelphia and Toronto in 2027. See <a href='/tickets'>upcoming shows</a>.",
+        text: "Think you\u2019d be good on stage? <a href='/apply'>Apply here</a>. The show runs in <a href='/cities/manhattan'>Manhattan</a> and tours other cities, including Boston, Philadelphia and Toronto. See <a href='/tickets'>upcoming shows</a>.",
       },
     ],
   },

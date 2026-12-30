@@ -849,7 +849,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     metaDescription:
       "Denver's South Asian community has quietly become one of the most interesting desi dating scenes in the US. Here's why: the tech and healthcare migration, Aurora's South Asian hub, the Colorado outdoor culture and what makes Denver different.",
     datePublished: "2026-10-09",
-    dateModified: "2027-01-09",
+    dateModified: "2026-10-09",
     author: "Surbhi",
     excerpt:
       "Denver's South Asian community has quietly become one of the most interesting desi dating scenes in the US. Here's why.",

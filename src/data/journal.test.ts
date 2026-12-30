@@ -1,9 +1,10 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   journalPosts,
   journalPostsSorted,
   getPostBySlug,
 } from "./journal/index";
+import { cities } from "./cities";
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -39,6 +40,16 @@ describe("journalPosts", () => {
   it("every post has a dateModified in YYYY-MM-DD format", () => {
     for (const post of journalPosts) {
       expect(post.dateModified).toMatch(ISO_DATE_RE);
+    }
+  });
+
+  it("never reports an update before publication or one that has not happened", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const { slug, datePublished, dateModified } of journalPosts) {
+      // A scheduled post has not been updated yet, so both dates must match.
+      const latest = datePublished > today ? datePublished : today;
+      expect(dateModified >= datePublished, slug).toBe(true);
+      expect(dateModified <= latest, slug).toBe(true);
     }
   });
 
@@ -220,6 +231,135 @@ describe("journalPosts", () => {
       expect(post.appReview.appName.toLowerCase()).not.toContain(
         "garam masala",
       );
+    }
+  });
+});
+
+describe("daily calendar from 2027", () => {
+  const START = "2027-01-01";
+  const END = "2027-03-31";
+  const bySlug = new Map(journalPosts.map((p) => [p.slug, p]));
+  const scheduled = journalPosts.filter((p) => p.datePublished >= START);
+  const visibleText = (post: (typeof journalPosts)[number]) =>
+    [
+      post.title,
+      post.seoTitle ?? "",
+      post.metaDescription,
+      post.excerpt,
+      post.keyTakeaway ?? "",
+      ...post.body.map((b) => b.text),
+      ...(post.faqs ?? []).flatMap((f) => [f.q, f.a]),
+    ].join("\n");
+
+  it("publishes exactly one article on every day of the range", () => {
+    const expected: string[] = [];
+    for (
+      let day = new Date(`${START}T00:00:00Z`);
+      day <= new Date(`${END}T00:00:00Z`);
+      day.setUTCDate(day.getUTCDate() + 1)
+    ) {
+      expected.push(day.toISOString().slice(0, 10));
+    }
+    const inRange = scheduled.filter((p) => p.datePublished <= END);
+    expect(inRange.map((p) => p.datePublished).sort()).toEqual(expected);
+  });
+
+  // WHY: dashes used as punctuation are banned in all site copy. A hyphen is
+  // allowed only inside a compound word, so spaced hyphens fail too. Link
+  // addresses are removed first because they legitimately contain hyphens.
+  // Stripping whole tags instead trips CodeQL's sanitization rule.
+  it("uses no dashes as punctuation", () => {
+    for (const post of scheduled) {
+      // A hyphen written as an entity is judged like a typed one, so that
+      // compounds pass and spaced separators still fail.
+      const text = visibleText(post)
+        .replace(/href=(['"]).*?\1/g, "href")
+        .replace(/&#(?:0*45|x0*2d);/gi, "-");
+      expect(text, post.slug).not.toMatch(
+        /[\u2010-\u2015\u2212]|&(?:[mn]?dash|horbar|minus|hyphen|#0*(?:820[89]|821[0-3]|8722)|#x0*(?:201[0-5]|2212));|--|^-|\s-|-\s/im,
+      );
+    }
+  });
+
+  // WHY: only passages about tickets. Banning every amount would fail a
+  // legitimate article about, say, a scam that took money. Sentences were
+  // judged one at a time at first, which passed "Get tickets. They cost $25."
+  it("quotes no ticket prices", () => {
+    for (const post of scheduled) {
+      const aboutTickets = /ticket|admission|cover charge/i;
+      const passages = [
+        post.title,
+        post.seoTitle ?? "",
+        post.metaDescription,
+        post.excerpt,
+        post.keyTakeaway ?? "",
+        ...post.body.map((b) => b.text),
+        // An answer often prices the thing only its question names.
+        ...(post.faqs ?? []).map((f) => `${f.q} ${f.a}`),
+      ];
+      for (const line of passages.filter((l) => aboutTickets.test(l))) {
+        expect(line, post.slug).not.toMatch(
+          /[$₹£€]\s?\d|\d\s?(?:dollars|USD|rupees)\b/i,
+        );
+      }
+    }
+  });
+
+  it("links only to city pages that exist", () => {
+    for (const post of scheduled) {
+      const inBody = [
+        ...visibleText(post).matchAll(/href=['"]\/cities\/([^'"#?]+)/g),
+      ].map((m) => m[1]);
+      for (const slug of [...inBody, ...(post.ctaConfig?.cityLinks ?? [])]) {
+        expect(cities[slug], `${post.slug} links to "${slug}"`).toBeDefined();
+      }
+    }
+  });
+
+  it.each([
+    ["2026-12-31", 0],
+    ["2027-01-01", 1],
+    ["2027-01-16", 16],
+    ["2027-01-31", 31],
+    ["2027-02-14", 45],
+    ["2027-03-31", 90],
+  ])("on %s shows %i of the new articles", async (today, live) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(`${today}T12:00:00`));
+    vi.resetModules();
+    try {
+      const fresh = await import("./journal/index");
+      const shown = fresh.journalPostsPublished.filter(
+        (p) => p.datePublished >= START && p.datePublished <= END,
+      );
+      const due = scheduled.filter((p) => p.datePublished <= today);
+      expect(due).toHaveLength(live);
+      expect(shown.map((p) => p.slug).sort()).toEqual(
+        due.map((p) => p.slug).sort(),
+      );
+    } finally {
+      vi.useRealTimers();
+      vi.resetModules();
+    }
+  });
+
+  // WHY: a future dated post has no page until its day, so a link to it from
+  // an earlier post is a live 404.
+  it("links only to articles that exist and are already live", () => {
+    for (const post of scheduled) {
+      const inBody = [
+        ...visibleText(post).matchAll(
+          /href=['"](?:https:\/\/(?:www\.)?garammasaladating\.com)?\/journal\/([^'"#?]+)/g,
+        ),
+      ].map((m) => m[1]);
+      for (const slug of [...inBody, ...post.relatedSlugs]) {
+        const target = bySlug.get(slug);
+        expect(target, `${post.slug} links to missing "${slug}"`).toBeDefined();
+        expect(
+          (target?.datePublished ?? "") <= post.datePublished,
+          `${post.slug} links to "${slug}" before it is live`,
+        ).toBe(true);
+      }
     }
   });
 });

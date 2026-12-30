@@ -267,7 +267,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "Six weddings. One question at every table. Here's how to survive desi wedding season as a single person, deflect the aunties and maybe even meet someone.",
     datePublished: "2026-10-04",
-    dateModified: "2027-01-04",
+    dateModified: "2026-10-04",
     author: "Surbhi",
     excerpt: "Six weddings. One question. Every table. You can do this.",
     relatedSlugs: [
@@ -378,7 +378,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "Your partner's cousin is getting engaged and you're meeting 80 people you've never heard of. Here's exactly what to expect and how to make a great impression.",
     datePublished: "2026-10-11",
-    dateModified: "2027-01-11",
+    dateModified: "2026-10-11",
     author: "Surbhi",
     excerpt:
       "Your partner's cousin is getting engaged. You're meeting 80 people you've never heard of. Bring your A game.",
@@ -506,7 +506,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "You want to move in together. Your family doesn't know you're dating. Here's how South Asian couples actually navigate this and what the research says about it.",
     datePublished: "2026-10-17",
-    dateModified: "2027-01-17",
+    dateModified: "2026-10-17",
     author: "Surbhi",
     excerpt:
       "You want to move in together. Your family doesn't know you're dating. This is a logistical and emotional puzzle and here's how people actually solve it.",
@@ -638,7 +638,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "One by one, they coupled off. Now there's you and an invitation to brunch with four couples. Here's how to handle it with dignity and maybe even turn it into an advantage.",
     datePublished: "2026-10-21",
-    dateModified: "2027-01-21",
+    dateModified: "2026-10-21",
     author: "Surbhi",
     excerpt:
       "One by one, they coupled off. Now there's you. And you're invited to brunch with four couples. Again.",
@@ -755,7 +755,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "You found out their family expects them to fund a sibling's education, buy a house in the family name and send money home. You make the same salary. Here's the conversation to have.",
     datePublished: "2026-10-24",
-    dateModified: "2027-01-24",
+    dateModified: "2026-10-24",
     author: "Surbhi",
     excerpt:
       "You found out their family expects them to buy a house in their name, fund a sibling's education and send money home. You make the same salary. This is a conversation.",
@@ -879,7 +879,7 @@ export const relationshipMilestonesPosts: JournalPost[] = [
     metaDescription:
       "Diwali. New clothes. Family everywhere. Many aunties. You, single again. Here's how to survive Diwali week as a South Asian single and maybe even enjoy it.",
     datePublished: "2026-11-11",
-    dateModified: "2027-02-11",
+    dateModified: "2026-11-11",
     author: "Surbhi",
     excerpt:
       "Diwali. New clothes. Lots of family. Many aunties. You, single again. Here's how to survive it and maybe even have a good time.",

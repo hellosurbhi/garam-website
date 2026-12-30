@@ -9,6 +9,20 @@
 - A page that will not load is listed as not pictured while the other pictures still publish.
 - Long sections are cropped to the change itself, restyled content gets the pink box too and FAQ answers are opened before each picture. If the pictures cannot be taken or published, the description says so instead of showing pictures from an older commit.
 
+## content(journal): daily articles for February and March 2027, true update dates (2026-12-29)
+
+- 59 new journal articles, one for every day from Feb 1 to Mar 31 2027, each hidden until its date.
+- Article "updated" dates now come only from the article data. Git history made untouched articles look updated, 93 future dates were reset and the monthly restamping workflow is deleted.
+- Article FAQs are now visible on the page, matching the FAQ search markup. A question the article body already answers is shown once.
+- Corrected older claims that became visible or were linked from the new articles: Bumble messaging rules, the dowry definition, marriage and immigration status, advice when parents threaten, dating event statistics, Muzz user counts, Sikh marriage details, two population and literacy figures and a closed NYC show.
+- Restored the real edit dates on articles the old monthly script had restamped.
+
+## content(journal): daily articles for January 2027 (2026-12-29)
+
+- 31 new journal articles, one for every day from Jan 1 to Jan 31 2027. Existing articles ran out after Dec 31 2026. Each stays hidden until its date.
+- Topics follow Search Console demand: dating apps, meeting in person, parents and family, culture and movies.
+- New tests require one article per day in the range, no dash punctuation and no link to an article that is not live yet.
+
 ## fix(tickets): show-day ticket links, share links and partner labels (2026-12-28)
 
 - A show now counts as past only once its date has ended in its own time zone. The old check used the UTC date, so from 4 PM Pacific (7 PM Eastern) on show day `/api/go` sent buyers back to `/tickets`, which looked like the page reloading. The daily rebuild moved to 09:00 UTC so it runs after midnight Pacific.

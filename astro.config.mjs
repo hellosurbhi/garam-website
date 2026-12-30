@@ -16,10 +16,7 @@ import { isUpcomingEvent } from "./src/utils/cityEvents.ts";
 import { buildEventRedirects } from "./src/utils/eventRedirects.ts";
 import { isSitemapPage, sitemapLastmod } from "./src/utils/sitemap.ts";
 
-const eventRedirects = buildEventRedirects(
-  allEvents,
-  comingSoonEvents.filter((tba) => !allEvents.includes(tba)),
-);
+const eventRedirects = buildEventRedirects(allEvents, comingSoonEvents);
 
 // WHY: a canceled or hidden show keeps its permanent /events page (never-delete
 // rule) so old links still resolve, but it must not be offered to search

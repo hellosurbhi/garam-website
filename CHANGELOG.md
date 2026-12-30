@@ -9,6 +9,8 @@
 - City apply links, ticket tracking links and the sitemap no longer waste
   Google's visits or leave pages out.
 - The sitemap sends no date for an article whose update date is still in the future.
+- "Date to be announced" pages go to their city page, and a film title or a state
+  name is no longer linked as a city.
 
 ## feat(cities): a calmer city page with no jumping (2026-12-29)
 

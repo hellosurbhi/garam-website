@@ -22,6 +22,15 @@ describe("linkCityMentions", () => {
     ]);
   });
 
+  it("skips a film title and New York named as a state", () => {
+    const blocks = [
+      p("We rewatched Namastey London."),
+      p("California, New York, New Jersey and Texas."),
+      p("Families in New Jersey and New York agree."),
+    ];
+    expect(linkCityMentions(blocks)).toEqual(blocks);
+  });
+
   it("leaves headings, linked paragraphs and linked cities alone", () => {
     const blocks: PostBlock[] = [
       { type: "h2", text: "Chicago" },

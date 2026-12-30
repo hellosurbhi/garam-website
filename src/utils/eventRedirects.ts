@@ -44,7 +44,8 @@ export function buildEventRedirects(
       }
     }
   }
-  // WHY temporary: the page comes back once that city has no booked show.
+  // WHY: a "date to be announced" page says less than its city page, and no
+  // page links to it. Temporary, because the address may earn a show later.
   for (const { slug, citySlug } of suppressed) {
     if (!citySlug) continue;
     redirects[`/events/${slug}`] = {

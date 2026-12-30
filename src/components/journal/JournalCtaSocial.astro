@@ -4,9 +4,16 @@ import { SOCIAL_URLS } from "@/data/socials";
 
 interface Props {
   articleSlug: string;
+  /** Analytics location, so each spot is measured on its own. */
+  position?: string;
+  section?: string;
 }
 
-const { articleSlug } = Astro.props;
+const {
+  articleSlug,
+  position = "journal_cta1_social",
+  section = "journal",
+} = Astro.props;
 ---
 
 <aside class="jcta-social" aria-label={JOURNAL_CTA_SOCIAL.ariaLabel}>
@@ -17,12 +24,12 @@ const { articleSlug } = Astro.props;
       class="jcta-social__btn jcta-social__btn--youtube"
       target="_blank"
       rel="noopener noreferrer"
-      data-cta-position="journal_cta1_social"
+      data-cta-position={position}
       data-cta-text={JOURNAL_CTA_SOCIAL.youtubeLabel}
       data-article-slug={articleSlug}
       data-ph-capture="youtube_click"
       data-ph-cta="youtube"
-      data-ph-section="journal"
+      data-ph-section={section}
     >
       {JOURNAL_CTA_SOCIAL.youtubeLabel}
     </a>
@@ -31,12 +38,12 @@ const { articleSlug } = Astro.props;
       class="jcta-social__btn jcta-social__btn--instagram"
       target="_blank"
       rel="noopener noreferrer"
-      data-cta-position="journal_cta1_social"
+      data-cta-position={position}
       data-cta-text={JOURNAL_CTA_SOCIAL.instagramLabel}
       data-article-slug={articleSlug}
       data-ph-capture="instagram_click"
       data-ph-cta="instagram"
-      data-ph-section="journal"
+      data-ph-section={section}
     >
       {JOURNAL_CTA_SOCIAL.instagramLabel}
     </a>

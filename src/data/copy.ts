@@ -334,6 +334,10 @@ export const JOURNAL_CTA_WAITLIST = {
   intro:
     "We're on a national tour and adding new cities fast. Drop your email and we'll let you know when we hit your city!",
   ctaLabel: "Alert Me When You're Near",
+  // {city} is replaced at build time with the article's city.
+  cityIntro:
+    "No {city} tickets are on sale right now. Drop your email and we'll tell you when they are.",
+  cityCtaLabel: "Alert Me About {city}",
 } as const;
 
 export const JOURNAL_CTA_TICKETS = {
@@ -344,6 +348,13 @@ export const JOURNAL_CTA_TICKETS = {
   introPost: " yourself!",
   ticketsLabel: "Catch Us Live",
   applyLabel: "Apply to Be a Contestant",
+  // Top of article. {city} and {date} come from events.ts.
+  showIntro: "Our next {city} show is {date}. Tickets are on sale now.",
+  showLabel: "Get {city} Tickets",
+  datesIntro:
+    "See the show live: real singles, real blind dates and a room full of people watching.",
+  datesLabel: "See Show Dates",
+  nextAriaLabel: "Upcoming shows",
 } as const;
 
 /**

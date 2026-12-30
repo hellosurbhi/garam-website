@@ -114,3 +114,10 @@ describe("typeOnlyLinesFor around block comments", () => {
     expect([...typeOnlyLinesFor(source)]).toEqual([1, 2, 3, 4, 5]);
   });
 });
+
+describe("typeOnlyLinesFor on a .ts generic arrow", () => {
+  it("still finds the declarations after it", () => {
+    const source = ["const id = <T>(x: T) => x;", "type A =", "  | string;"];
+    expect([...typeOnlyLinesFor(source, "a.ts")]).toEqual([2, 3]);
+  });
+});

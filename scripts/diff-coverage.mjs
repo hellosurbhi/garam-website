@@ -112,13 +112,14 @@ export function importContinuationLinesFor(source) {
 // WHY the TypeScript parser and not line patterns: a hand-written scanner kept
 // losing its place (semicolonless aliases, generics, comments), and each slip
 // dropped executable code from the gate.
-export function typeOnlyLinesFor(source) {
+export function typeOnlyLinesFor(source, fileName = "source.ts") {
+  // The parser picks TS or TSX from the name. Reading a .ts file as TSX turns
+  // `<T>(x: T) => x` into an unclosed tag that hides everything after it.
   const file = ts.createSourceFile(
-    "source.tsx",
+    fileName,
     source.join("\n"),
     ts.ScriptTarget.Latest,
     true,
-    ts.ScriptKind.TSX,
   );
   const lineOf = (position) =>
     file.getLineAndCharacterOfPosition(position).line + 1;
@@ -225,7 +226,7 @@ function main() {
     const source = sh(`git show ${headSha}:${file}`).split("\n");
     rescueContinuationLines(lines, covered, source);
     const importLines = importContinuationLinesFor(source);
-    const typeLines = typeOnlyLinesFor(source);
+    const typeLines = typeOnlyLinesFor(source, file);
 
     for (const lineNum of lines) {
       if (

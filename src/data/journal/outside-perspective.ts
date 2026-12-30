@@ -1024,7 +1024,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
     metaDescription:
       "Not monolithic. Not always arranged. Not what Bollywood taught you. Here are 10 things non-Indians consistently get wrong about South Asian dating culture.",
     datePublished: "2026-10-01",
-    dateModified: "2027-01-01",
+    dateModified: "2026-10-01",
     author: "Surbhi",
     excerpt:
       "Not monolithic. Not always arranged. Not what Bollywood taught you. Here’s what’s actually true.",
@@ -1154,7 +1154,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
     metaDescription:
       "They’re not hiding it. They just assume you already know, or they don’t have the words for it in English. Here are 8 things your Indian partner’s family won’t fully explain.",
     datePublished: "2026-10-08",
-    dateModified: "2027-01-08",
+    dateModified: "2026-10-08",
     author: "Surbhi",
     excerpt:
       "They’re not hiding it. They just assume you already know, or they don’t have the words for it in English.",
@@ -1267,7 +1267,7 @@ export const outsidePerspectivePosts: JournalPost[] = [
     metaDescription:
       "The most politically fraught interfaith combination in South Asian culture. And for many couples, the most real. Here’s what Hindu-Muslim interfaith couples actually face.",
     datePublished: "2026-10-14",
-    dateModified: "2027-01-14",
+    dateModified: "2026-10-14",
     author: "Surbhi",
     excerpt:
       "The most politically fraught interfaith combination in South Asian culture. And also, for a lot of couples, the most real.",

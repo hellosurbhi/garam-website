@@ -20,6 +20,7 @@ import { pressItems } from "@/data/press";
 import { SOCIAL_URLS, CREATOR_URLS } from "@/data/socials";
 import { journalPostsPublished } from "@/data/journal";
 import type { PostBlock } from "@/data/journal";
+import { resolveFaqs } from "@/utils/journalFaqs";
 import {
   CORPORATE_COPY,
   AUDIENCE_TIERS,
@@ -133,9 +134,10 @@ export const GET: APIRoute = () => {
         ``,
         blocksToText(p.body),
       ];
-      if (p.faqs && p.faqs.length > 0) {
+      const { extra } = resolveFaqs(p);
+      if (extra.length > 0) {
         parts.push("\n**FAQs:**");
-        parts.push(p.faqs.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n"));
+        parts.push(extra.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n"));
       }
       parts.push(`\nURL: https://garammasaladating.com/journal/${p.slug}`);
       return parts.join("\n");

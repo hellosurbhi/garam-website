@@ -21,7 +21,6 @@ These checks run on a cadence instead of every commit.
 - Daily rebuild: triggers the Vercel deploy hook so scheduled journal articles can publish on their `datePublished` day.
 - Daily post-show emails: sends idempotent post-show emails the morning after a show.
 - Monthly mutation testing: runs Stryker on the 1st of each month.
-- Monthly article freshness refresh: updates stale `dateModified` metadata on the 1st of each month.
 
 The daily rebuild and post-show email workflows are operational jobs, not QA jobs. They stay scheduled because they publish content and contact contestants.
 

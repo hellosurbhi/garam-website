@@ -37,27 +37,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to London?",
-        a: "No date confirmed yet. London is at the top of our international expansion list. Join the waitlist for presale access and casting priority when a venue is confirmed.",
+        a: "There's no London date yet. Join the waitlist and we'll email you as soon as one is booked.",
       },
       {
-        q: "Where will the London show be held?",
-        a: "TBD. We are evaluating venues accessible from Southall, Wembley, East Ham, and the city centre. Waitlist members will be first to know.",
+        q: "Where in London will the show be?",
+        a: "We don't have a venue yet. We want somewhere people can reach from Southall, Wembley and East Ham as easily as from the city centre. The waitlist hears first once it's picked.",
       },
       {
-        q: "Is the show open to attendees from outside Zone 1?",
-        a: "Yes. We are specifically looking at venues accessible to the full London South Asian community, not just the city centre crowd.",
+        q: "I live outside Zone 1. Is the show still for me?",
+        a: "Yes. Most of London's South Asian community lives well outside Zone 1, so we're looking for somewhere that's easy to reach from the suburbs too. The waitlist gets the location as soon as we have it.",
       },
       {
         q: "Is there Asian speed dating in London?",
-        a: "London has a long running circuit of Hindu, Sikh and Muslim speed dating events, and they work for some people. The difference with a live comedy dating show is the room: 90 minutes of stand-up and a live blind date warm everyone up before the mingling starts, so the mixer never has that first-five-minutes silence.",
+        a: "Yes, London has plenty of Hindu, Sikh and Muslim speed dating nights, and they work for some people. Our show is a different kind of evening: about 90 minutes of comedy and a live blind date on stage, then a mixer once everyone has something to talk about.",
       },
       {
         q: "Where do British Asian singles meet in London?",
-        a: "Bollywood brunches, uni society balls long after graduation, Diwali in Trafalgar Square and a packed calendar of desi club nights. Community is everywhere, singles events that feel fun are rare. That gap is exactly what the show fills.",
+        a: "Bollywood brunches, desi club nights, Diwali in Trafalgar Square and uni society reunions years after graduation. There's a lot of community and not many singles nights that are actually fun, which is why we made one.",
       },
       {
-        q: "Will the London show use UK daters or the NYC cast?",
-        a: "London daters. The contestants and the volunteers from the audience are always local, that is what makes each city's show its own. Apply to be a contestant now and you are in the pool when London dates land.",
+        q: "Will the London show have London daters or the New York cast?",
+        a: "London daters. The people on stage and the volunteers from the audience are always local. Apply to be a contestant now if you'd like to be one of them.",
       },
     ],
     sections: [
@@ -120,27 +120,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Birmingham?",
-        a: "No date confirmed yet. Birmingham is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No date for Birmingham yet. Get on the waitlist and you'll be the first to hear when we book one.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Birmingham is home to one of the UK's largest Punjabi and Gujarati communities, and the Handsworth and Sparkhill crowd is fully comfortable with an English-language format. Expect real Brummie energy in the room.",
+        q: "Is the show in English or Punjabi?",
+        a: "English. Birmingham has big Punjabi and Gujarati communities, and everyone from Handsworth to Sparkhill can follow every joke.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Birmingham applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Birmingham?",
+        a: "Yes, apply now. Your application stays active for 12 months and we cast local daters, so Brummies go on stage in Brum.",
       },
       {
         q: "Is there Asian speed dating in Birmingham?",
-        a: "Brum has a long history of Asian marriage events and professional networking mixers, most of them formal to the point of paperwork. A live comedy dating show is the opposite register: entertainment first, mingling after, no biodata exchanged at the door.",
+        a: "There is, and a lot of it is formal marriage events and professional networking mixers. Our night is comedy first and mingling after, and nobody asks for your biodata at the door.",
       },
       {
-        q: "Where do British Asian singles in Birmingham actually meet?",
-        a: "Broad Street and Digbeth nights where the desi crowd self-assembles, uni circles at Aston and UoB, community events in Handsworth and Sparkhill and weddings, endlessly weddings. The second city has the scene. It lacks the singles night.",
+        q: "Where do British Asian singles meet in Birmingham?",
+        a: "On nights out on Broad Street and in Digbeth, in uni circles at Aston and UoB and at community events in Handsworth and Sparkhill. Also weddings. So many weddings.",
       },
       {
-        q: "Which part of Brum would host the show?",
-        a: "Digbeth or the city centre for neutrality and transit. The community spans Handsworth to Small Heath to Solihull, so central wins, and the waitlist postcodes confirm it.",
+        q: "Which part of Birmingham will the show be in?",
+        a: "Nothing is booked yet. We'd pick somewhere central like Digbeth or the city centre, since people would be coming from Handsworth, Small Heath and Solihull. The waitlist hears first.",
       },
     ],
     sections: [
@@ -204,27 +204,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Leicester?",
-        a: "No date confirmed yet. Leicester is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a Leicester date yet. Join the waitlist and we'll let you know the moment we do.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Leicester's Gujarati community on Belgrave Road is one of the most established in Europe. English is the daily professional language for the city's second and third generation British Asians, and the room brings Gujarati warmth with it.",
+        q: "Is the show in English or Gujarati?",
+        a: "It's in English, so you can bring friends from Belgrave Road and friends who have never set foot on it.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Leicester applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be on stage in Leicester?",
+        a: "Yes. Apply whenever you like and we keep your application active for 12 months.",
       },
       {
         q: "Are there singles events for British Asians in Leicester?",
-        a: "Leicester has garba nights, temple socials and community dinners in every direction, but almost nothing built for singles who want to meet outside the family network. A live comedy dating show gives the city a way to date in public without the whole community filing a report.",
+        a: "Leicester has garba nights, temple socials and community dinners, but very little made for singles who want to meet someone outside the family network. Our show is a night out first, so coming along doesn't announce anything to anyone.",
       },
       {
-        q: "Why Leicester instead of just doing London?",
-        a: "Because Leicester's South Asian community is proportionally the biggest in Britain and the most tightly knit. A room this connected reacts louder, votes harder and mingles faster. We think it will be one of the best crowds on the UK tour, full stop.",
+        q: "Why Leicester and not just London?",
+        a: "Because Leicester's South Asian community is big, close and knows how to make noise. A crowd where everyone half knows each other laughs louder and mingles faster. There's no date yet, so join the waitlist if you want one.",
       },
       {
         q: "What ages come to the show?",
-        a: "Mostly 21 to 40, with the mixer skewing to mid 20s and 30s. Couples and married friends come to watch too. Nobody checks your intentions at the door.",
+        a: "Mostly people in their 20s and 30s. Couples and married friends come to watch too, and nobody asks why you're there.",
       },
     ],
     sections: [
@@ -282,27 +282,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Manchester?",
-        a: "No date confirmed yet. Manchester is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. There's no Manchester date booked, so join the waitlist and we'll email you when there is.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Manchester's Pakistani and Indian communities are multigenerational and spread across Rusholme, Longsight, and beyond. The Curry Mile crowd speaks English fluently and brings unmistakable northern warmth to a live room.",
+        q: "Is the show in English?",
+        a: "Yes, all in English. Whether you grew up in Rusholme or Longsight or moved here last year, you won't miss a punchline.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Manchester applicants will be prioritized when we confirm a date.",
+        q: "How do I apply to be a contestant in Manchester?",
+        a: "Fill in the contestant application. It stays active for 12 months and the daters on stage are always local.",
       },
       {
         q: "Is there Asian speed dating in Manchester?",
-        a: "Manchester's Asian singles events appear and vanish with the seasons. A recurring live comedy dating show gives the scene a fixture: same format, new faces, Northern Quarter energy and a mixer that outlasts the format that spawned it.",
+        a: "Now and then. Asian singles events in Manchester tend to pop up and disappear. Ours isn't speed dating: you watch a live blind date with comedians hosting, then stay for the mixer.",
       },
       {
-        q: "Where do British Asian singles in Manchester actually meet?",
-        a: "UoM and MMU circles, Spinningfields and MediaCity offices, Rusholme for food runs and the Northern Quarter where the desi crowd finds itself on weekends. Big scene, no anchor event. We anchor.",
+        q: "Where do British Asian singles meet in Manchester?",
+        a: "Through UoM and MMU circles, offices in Spinningfields and MediaCity, food runs to Rusholme and weekends in the Northern Quarter. There are lots of places to bump into people and not many built for meeting someone.",
       },
       {
-        q: "Will the show pull from Greater Manchester's Asian towns?",
-        a: "Oldham, Bolton, Rochdale and Stockport are all a tram or short drive away, and their young British Asians already do their nights out in town. A central Manchester room is effectively a Greater Manchester room.",
+        q: "Can I come from Oldham, Bolton, Rochdale or Stockport?",
+        a: "Of course. Plenty of you come into town for nights out anyway. Join the waitlist wherever in Greater Manchester you live.",
       },
     ],
     sections: [
@@ -365,27 +365,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Leeds?",
-        a: "No date confirmed yet. Leeds is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Leeds date yet. The waitlist is how you find out first.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Leeds has a large Pakistani community in Harehills and Chapeltown with deep Yorkshire roots. English is the default for the young professional crowd, and that distinctive Leeds directness makes for a brilliant audience.",
+        q: "Is the Leeds show in English?",
+        a: "Yes, the whole show is in English. Bring your Yorkshire honesty for the audience vote.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Leeds applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Leeds?",
+        a: "Yes, and you can do it today. Applications stay active for 12 months, so yours is still there when we cast.",
       },
       {
         q: "Is there Asian speed dating in Leeds?",
-        a: "West Yorkshire's Asian singles events cluster in Bradford and skew matrimonial. Leeds itself, with two big universities and a young professional desi crowd, has nothing singles-first. That gap is the booking.",
+        a: "Not much. Most Asian singles events in West Yorkshire are over in Bradford and lean towards marriage. Our show is a comedy night with a blind date on stage and a mixer after.",
       },
       {
-        q: "Where do British Asian singles in Leeds actually meet?",
-        a: "Leeds and Leeds Beckett campuses, the financial and legal district, Harehills and Beeston community life and Call Lane on weekends. The city centre crowd and the community crowd rarely mix. One room fixes that.",
+        q: "Where do British Asian singles meet in Leeds?",
+        a: "At Leeds and Leeds Beckett, in the offices of the financial and legal district, through community life in Harehills and Beeston and on Call Lane at the weekend. The city centre crowd and the community crowd don't cross paths much.",
       },
       {
-        q: "Would Bradford come over for a Leeds show?",
-        a: "Twenty minutes on the train, so yes, and the reverse holds when Bradford hosts. West Yorkshire works best as a corridor and our routing treats it that way.",
+        q: "Can I come over from Bradford for a Leeds show?",
+        a: "Yes, it's a short train ride. There's no Leeds date yet, so join the waitlist from either side of the line.",
       },
     ],
     sections: [
@@ -449,27 +449,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Bradford?",
-        a: "No date confirmed yet. Bradford is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "Nothing is booked for Bradford yet. Join the waitlist and you'll hear before anyone else.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Bradford has one of the highest proportions of British Pakistanis in the UK, particularly from Mirpuri backgrounds. The community is deeply settled and English-fluent, and the room brings Bradford's no-nonsense honesty to every moment on stage.",
+        q: "Do I need Urdu or Punjabi to follow the show?",
+        a: "No. The show is in English, so everyone in the room gets every joke.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Bradford applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be on stage in Bradford?",
+        a: "Yes. Apply now and your application stays active for 12 months. If you'd rather not plan ahead, the hosts also ask the audience for volunteers on the night.",
       },
       {
         q: "Is there Asian speed dating in Bradford?",
-        a: "Bradford's introduction machinery is families, mosques, mandirs and events with matrimonial intent printed on the flyer. A comedy dating show is the release valve: a public, joyful format where attending does not commit you to anything except a good night.",
+        a: "Most introductions in Bradford come through family, the mosque or mandir or events with marriage printed on the flyer. Our show is a comedy night. Turning up commits you to nothing except a good evening.",
       },
       {
-        q: "Where do British Asian singles in Bradford actually meet?",
-        a: "University of Bradford circles, the tight community networks of Manningham and Great Horton and Leeds nights out when anonymity is required. The desi density is among Britain's highest. The singles infrastructure is zero.",
+        q: "Where do British Asian singles meet in Bradford?",
+        a: "Through University of Bradford circles, close community networks in Manningham and Great Horton and nights out in Leeds when you'd rather not be spotted. There are plenty of people and very few places to meet as a single person.",
       },
       {
-        q: "Will people worry about being seen at the show?",
-        a: "The opposite happens: because the show is entertainment first, attending carries no declaration. Half the room is couples and friend groups, which gives the single half perfect cover and a working mixer.",
+        q: "What if someone I know sees me at the show?",
+        a: "Then they're at a comedy show too. Lots of people come with friends or a partner just to watch, and about 95% of the audience never leaves their seat.",
       },
     ],
     sections: [
@@ -532,27 +532,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Coventry?",
-        a: "No date confirmed yet. Coventry is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Coventry date yet. Add yourself to the waitlist and we'll tell you when that changes.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Coventry's South Asian community spans Foleshill Road's established Punjabi and Gujarati families and Warwick University's international Indian students. English is the shared language across all of them.",
+        q: "Is the show in English?",
+        a: "Yes. English is what Foleshill Road families and Warwick's international students have in common, so that's what the show is in.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Coventry applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Coventry?",
+        a: "Yes. Send in an application any time and it stays active for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Coventry?",
-        a: "Coventry has one of the UK's largest Indian student intakes and zero dating events for it. Warwick and Coventry Uni societies run cultural nights, not singles nights. The distinction is our entire business model.",
+        a: "Hardly any. The Warwick and Coventry Uni societies put on cultural nights, which aren't the same as singles nights. We do the singles night, with comedians and a blind date on stage.",
       },
       {
-        q: "Where do Indian students in Coventry actually meet?",
-        a: "Warwick's campus bubble, Coventry Uni's city centre buildings, Foleshill Road food runs and Birmingham weekends. Two huge student populations a mile apart who basically never mix. One room, both unis, done.",
+        q: "Where do Indian students in Coventry meet each other?",
+        a: "On Warwick's campus, around Coventry Uni's city centre buildings, on food runs to Foleshill Road and on weekends in Birmingham. The two universities are close and their students rarely mix.",
       },
       {
-        q: "Warwick students or Coventry locals, who is this for?",
-        a: "Both, plus the settled Foleshill and Longford communities' second gen singles. The show works precisely because it mixes crowds that share a city and nothing else.",
+        q: "Is the show for Warwick students or Coventry locals?",
+        a: "Both. Students from either university and second generation singles from Foleshill and Longford are all welcome in the same room, and mixing those crowds is half the fun.",
       },
     ],
     sections: [
@@ -609,27 +609,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Glasgow?",
-        a: "No date confirmed yet. Glasgow is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Glasgow date yet. Join the waitlist and we'll be in touch as soon as there's one to share.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English, which is Glasgow's everyday language. The Southside's British Asian community, Pakistani and Indian, is second and third generation and fully at home in English with a Glaswegian accent that absolutely no one complains about.",
+        q: "Is the show in English?",
+        a: "Aye. It's in English, and a Glaswegian accent in the audience is very welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Glasgow applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Glasgow?",
+        a: "Yes. Apply now and we hold your application for 12 months. The daters are always local, so a Glasgow show means Glasgow singles on stage.",
       },
       {
         q: "Is there Asian speed dating in Glasgow?",
-        a: "Scotland's Asian singles events are rare and Edinburgh-shy. Glasgow's Southside community plus two universities is the country's densest desi pool, and it has never had a singles night with actual entertainment attached. First mover, us.",
+        a: "Asian singles events are rare in Scotland. Ours isn't speed dating either: two strangers go on a blind date on stage, the audience votes on a second date and everyone mingles afterwards.",
       },
       {
-        q: "Where do British Asian singles in Glasgow actually meet?",
-        a: "Pollokshields and Southside community life, Glasgow Uni and Strathclyde circles and West End nights where the desi crowd finds itself. Three generations deep and still no dedicated event. That ends with one booking.",
+        q: "Where do British Asian singles meet in Glasgow?",
+        a: "Through community life in Pollokshields and the Southside, at Glasgow Uni and Strathclyde and on nights out in the West End. The community goes back three generations and singles nights are still hard to find.",
       },
       {
-        q: "Will Edinburgh people make the trip?",
-        a: "Fifty minutes on the train and Glasgow's crowds are better craic anyway, which we are legally allowed to say because Glasgow told us. A Scottish show serves the whole central belt.",
+        q: "Can I come through from Edinburgh?",
+        a: "Please do, it's under an hour on the train. There's no Glasgow date yet, so join the waitlist and we'll tell the whole central belt at once.",
       },
     ],
     sections: [
@@ -687,27 +687,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Edinburgh?",
-        a: "No date confirmed yet. Edinburgh is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have an Edinburgh date yet. Join the waitlist to hear the minute we do.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Edinburgh is an English-speaking Scottish city with a strong South Asian student and professional community at the university and in the tech and finance sectors. The Fringe city understands live English-language performance better than almost anywhere.",
+        q: "Is the show in English?",
+        a: "Yes, it's in English. If you've sat through a Fringe show, you already know how to be a good audience.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Edinburgh applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Edinburgh?",
+        a: "Yes. The application is open now and stays active for 12 months, whether you're a student or working in the city.",
       },
       {
         q: "Is there Indian speed dating in Edinburgh?",
-        a: "Edinburgh has a festival for everything except desi singles. The university and tech scene supply the crowd; the city's live format literacy supplies the audience; we supply the missing show.",
+        a: "Edinburgh has a festival for nearly everything, but we haven't found much for desi singles. Our show puts a real blind date on stage with comedians hosting, then opens up a mixer for the audience.",
       },
       {
-        q: "Where do South Asian singles in Edinburgh actually meet?",
-        a: "University of Edinburgh circles, the fintech and consultancy offices, Leith's social scene and August, when the whole city becomes one venue. The other eleven months are our opening.",
+        q: "Where do South Asian singles meet in Edinburgh?",
+        a: "In University of Edinburgh circles, at the fintech and consultancy offices, in Leith on a night out and all through August, when the whole city turns into one big venue. The other eleven months are quieter.",
       },
       {
-        q: "Would the show ever run during the Fringe?",
-        a: "The thought has occurred to us more than once. A dating show in the world's biggest live festival city is either a Fringe run waiting to happen or the best off-season booking in Britain. Possibly both.",
+        q: "Will the show run during the Fringe?",
+        a: "We'd love that, but nothing is planned yet. Join the waitlist and you'll know as soon as Edinburgh has a date, August or otherwise.",
       },
     ],
     sections: [
@@ -764,27 +764,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Nottingham?",
-        a: "No date confirmed yet. Nottingham is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. Nottingham doesn't have a date, and the waitlist is the first place we'll share one.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Nottingham's South Asian community in Hyson Green and the University of Nottingham's large Indian student cohort are all English-comfortable. The city's comedy culture means the audience already knows how to engage with live performance.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, so it works for families from Hyson Green and for University of Nottingham students who arrived in September.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Nottingham applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Nottingham?",
+        a: "Yes. We read every application and yours stays active for 12 months.",
       },
       {
         q: "Is there Asian speed dating in Nottingham?",
-        a: "Nottingham's desi singles get student club nights or Leicester's events up the road. Nothing recurring exists in the city itself, which for two big universities' worth of desi students is a genuine miss.",
+        a: "Not regularly. Desi singles here mostly get student club nights or head to Leicester for events. Our show is a comedy night with a live blind date and a singles mixer afterwards.",
       },
       {
-        q: "Where do British Asian singles in Nottingham actually meet?",
-        a: "UoN and Trent circles, Hyson Green community life and the Lace Market on weekends. The city's desi crowd is younger than most and completely unanchored. An anchor is exactly what a recurring show is.",
+        q: "Where do British Asian singles meet in Nottingham?",
+        a: "In UoN and Trent circles, through community life in Hyson Green and in the Lace Market at weekends. It's a young crowd without one regular night that brings it together.",
       },
       {
-        q: "Nottingham or Leicester first for the East Midlands?",
-        a: "Leicester's community depth versus Nottingham's student energy is a genuine coin flip, so the waitlists decide. The loser hosts second and everyone attends both, because it is a 40 minute drive.",
+        q: "Will the East Midlands show be in Nottingham or Leicester?",
+        a: "We haven't decided. They're a short drive apart, so whichever goes first, the other city can come along. Join the waitlist for the one you'd rather stay local for.",
       },
     ],
     sections: [
@@ -847,27 +847,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Liverpool?",
-        a: "No date confirmed yet. Liverpool is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Liverpool date yet. Join the waitlist and we'll email you when one goes in the diary.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Liverpool is an English-speaking city and the South Asian community here, growing through the university pipeline, is entirely at home in the language. Scousers are also famously expressive, which makes for an energetic room.",
+        q: "Is the show in English?",
+        a: "Yes, all in English. Scousers aren't known for being a quiet audience, and that suits us.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Liverpool applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Liverpool?",
+        a: "Yes. Apply now and your application stays active for 12 months. We look for people who are actually single and happy with a room full of eyes on them.",
       },
       {
         q: "Is there Asian speed dating in Liverpool?",
-        a: "Merseyside's desi singles have never had a dedicated event, and the nearest scene is Manchester's, forty minutes east. Liverpool crowds participate harder than anywhere in Britain, which makes this the show's most natural missing market.",
+        a: "We haven't found a regular one, and the nearest busy scene is Manchester's. Our show is something else anyway: a blind date on stage, comedians steering it and a mixer for the audience after.",
       },
       {
-        q: "Where do South Asian singles in Liverpool actually meet?",
-        a: "The universities, the Royal and Alder Hey hospital cohorts and city centre nights where the desi crowd is scattered thin. Growing community, zero occasions, famous audience culture. The math writes itself.",
+        q: "Where do South Asian singles meet in Liverpool?",
+        a: "At the universities, through the Royal and Alder Hey hospital teams and on nights out in the city centre, where the desi crowd is spread thin. It's a growing community with few occasions to get everyone together.",
       },
       {
-        q: "Is the Liverpool desi community big enough?",
-        a: "Growing fast via the universities and the NHS, and the show sizes to its market. A tight Liverpool room with Scouse audience energy will outperform bigger, politer cities. We would bet the door on it.",
+        q: "Is Liverpool's desi community big enough for a show?",
+        a: "We think so. It keeps growing through the universities and the NHS, and a smaller room that's up for it beats a big polite one. There's no date yet, so the waitlist is where to tell us you're keen.",
       },
     ],
     sections: [
@@ -930,27 +930,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Sheffield?",
-        a: "No date confirmed yet. Sheffield is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Sheffield date yet. Join the waitlist and you'll hear from us first.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Sheffield's South Asian community in Page Hall and Darnall is established and English-fluent, and the engineering and medical students from South Asia at both universities add to the mix. The city's warmth comes through in how the audience participates.",
+        q: "Is the show in English?",
+        a: "Yes. Whether you're from Page Hall or Darnall or studying engineering or medicine at one of the universities, the show is in English and easy to follow.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Sheffield applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Sheffield?",
+        a: "Yes. Apply now and your application stays active for 12 months. Our daters are always local, so Sheffield shows get Sheffield singles.",
       },
       {
         q: "Is there Asian speed dating in Sheffield?",
-        a: "Sheffield's desi singles have community events in Darnall and Page Hall and student nights at two universities, with nothing connecting them. The friendliest city in Britain deserves a night where the friendliness has direction.",
+        a: "Not that connects everyone. There are community events in Darnall and Page Hall and student nights at both universities, and they rarely overlap. Our show is one night out that welcomes both.",
       },
       {
-        q: "Where do British Asian singles in Sheffield actually meet?",
-        a: "Sheffield and Hallam campuses, the hospitals, Abbeydale Road's food scene and London Road on weekends. The scene exists in pieces. A show assembles the pieces monthly.",
+        q: "Where do British Asian singles meet in Sheffield?",
+        a: "On the Sheffield and Hallam campuses, at the hospitals, over food on Abbeydale Road and on London Road at the weekend. The scene exists, just in separate pieces.",
       },
       {
-        q: "Would the show pull from Rotherham and Doncaster?",
-        a: "South Yorkshire moves as one for good events, and the tram-train makes it easy. A Sheffield room is a county room.",
+        q: "Can I come from Rotherham or Doncaster?",
+        a: "Yes, and the tram-train makes it easy from Rotherham. There's no Sheffield date yet, so join the waitlist wherever you are in South Yorkshire.",
       },
     ],
     sections: [
@@ -1007,27 +1007,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Cambridge?",
-        a: "No date confirmed yet. Cambridge is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't booked Cambridge yet. Join the waitlist and we'll email you once there's a date.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Cambridge's South Asian community is predominantly academics, researchers, and tech professionals who work in English daily. The Indian PhD and postdoc community at the university speaks English as their research language. They will also probably overthink the format. We love it.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, which most of Cambridge's South Asian academics, researchers and tech workers already use all day. You're welcome to overthink the format. We'd be disappointed if you didn't.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Cambridge applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Cambridge?",
+        a: "Yes. Apply any time and your application stays active for 12 months, long enough to survive a thesis deadline or two.",
       },
       {
         q: "Is there Indian speed dating in Cambridge?",
-        a: "Cambridge has formal halls, college bops and a tech park's worth of desi engineers, and no dating events for any of them. The smartest square mile in Britain has outsourced its love life to three apps. We are the in-person alternative.",
+        a: "Cambridge has formal halls, college bops and a lot of desi engineers, but we haven't found dating events for them. Most people here are on the same three apps. We're the in-person option.",
       },
       {
-        q: "Where do South Asian singles in Cambridge actually meet?",
-        a: "College and department circles, the Science Park and biotech campuses, Addenbrooke's cohorts and Mill Road's food corridor. The silos here are architectural: literal walls with porters. One neutral room breaks them all.",
+        q: "Where do South Asian singles meet in Cambridge?",
+        a: "Inside their own college or department, at the Science Park and biotech campuses, through Addenbrooke's and over dinner on Mill Road. Everyone stays in their own circle, and some of those circles have actual walls and porters.",
       },
       {
-        q: "Students, academics or tech workers, who comes?",
-        a: "All three, which is the point. The postdoc who never leaves the lab, the Arm engineer who never meets academics and the masters student on a one year clock finally share a guest list.",
+        q: "Is the show for students, academics or tech workers?",
+        a: "All three. The postdoc who never leaves the lab, the engineer who never meets academics and the masters student here for a year can all sit in the same audience.",
       },
     ],
     sections: [
@@ -1084,27 +1084,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Oxford?",
-        a: "No date confirmed yet. Oxford is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No date for Oxford yet. The waitlist gets the news first.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Oxford's South Asian students and professionals speak English at the highest academic level. The Cowley Road community adds a more grounded multicultural energy. Together they make a room that is sharp, engaged, and very opinionated.",
+        q: "Is the show in English?",
+        a: "Yes. The show is in English, for students, professionals and the Cowley Road crowd alike. Strong opinions are welcome at the audience vote.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Oxford applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Oxford?",
+        a: "Yes. We read every application and keep yours active for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Oxford?",
-        a: "Oxford's desi social life is society events and college bars, both of which reset every October. Nothing singles-first exists, and Cowley Road's culture deserves a show that matches its energy.",
+        a: "Not really. Desi social life in Oxford is mostly society events and college bars, and both start from scratch every October. Our show is built for singles: a blind date on stage, then a mixer.",
       },
       {
-        q: "Where do South Asian singles in Oxford actually meet?",
-        a: "College and department loops, the hospitals, the business park employers and Cowley Road, which is the one place Oxford's town and gown desi crowds genuinely overlap. That overlap is our venue brief.",
+        q: "Where do South Asian singles meet in Oxford?",
+        a: "In college and department circles, at the hospitals, at the business park employers and on Cowley Road, the one place where town and gown really overlap.",
       },
       {
-        q: "Town or gown, who is the show for?",
-        a: "Both, and the NHS crowd makes three. Oxford's desi scene splits into worlds that share three streets and no events. One night with all of them in a room is the whole concept.",
+        q: "Is the show for students or for people who live in Oxford?",
+        a: "Both, and the NHS crowd as well. Those groups share a few streets and almost never the same event, so one night with everyone in the room is the idea.",
       },
     ],
     sections: [
@@ -1161,27 +1161,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Southampton?",
-        a: "No date confirmed yet. Southampton is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Southampton date yet. Join the waitlist and we'll let you know when one is confirmed.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Southampton's growing Indian student population from the university is English-comfortable, as are the South Asian professionals in the city's healthcare and tech sectors. The south coast community is smaller but highly engaged.",
+        q: "Is the show in English?",
+        a: "Yes, it's in English. Students at the university and people working in the city's hospitals and tech firms will all follow along fine.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Southampton applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Southampton?",
+        a: "Yes. Apply now and your application stays active for 12 months. On the night the hosts also ask the audience for volunteers.",
       },
       {
         q: "Is there Indian speed dating in Southampton?",
-        a: "The south coast has no desi singles events between Brighton and Bristol. Southampton's growing Indian student and professional base makes it the natural host, and the train-to-London era needs to end.",
+        a: "We haven't found any on this stretch of the south coast. Most people end up taking the train to London for desi events. Ours is a live comedy dating show with a singles mixer afterwards.",
       },
       {
-        q: "Where do South Asian singles in Southampton actually meet?",
-        a: "Southampton and Solent campuses, the hospital trusts, the maritime and tech employers and Portswood's student corridor. The pool refreshes yearly and never gets gathered. Gathering is the product.",
+        q: "Where do South Asian singles meet in Southampton?",
+        a: "On the Southampton and Solent campuses, through the hospital trusts, at the maritime and tech employers and around Portswood. New people arrive every year and there's rarely one night that gathers them.",
       },
       {
-        q: "Would Portsmouth come along the M27?",
-        a: "Twenty five minutes and their own desi student boom says yes. A Southampton show is a Solent show, rivalry suspended for one evening only.",
+        q: "Can I come over from Portsmouth?",
+        a: "Yes, it's a short run along the M27. Join the waitlist and we'll tell both ends of the Solent when a date is set, rivalry on hold for one night.",
       },
     ],
     sections: [
@@ -1238,27 +1238,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Bristol?",
-        a: "No date confirmed yet. Bristol is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Bristol date yet. Join the waitlist and you'll get first word when we have one.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Bristol's South Asian community in Easton speaks English as their everyday language, and the university's Indian student intake adds to the mix. The city's progressive, creative culture means the audience comes ready to engage with something new.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, whether you grew up in Easton or came here for university.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Bristol applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Bristol?",
+        a: "Yes. Apply now and your application stays active for 12 months. We look for people who are single and up for an unpredictable night, which sounds a lot like Bristol.",
       },
       {
         q: "Is there Asian speed dating in Bristol?",
-        a: "Bristol has speed dating for vegans, climbers and vinyl collectors, and nothing for desi singles. In the West Country's most event-literate city, that is an oversight we are professionally obligated to correct.",
+        a: "Bristol seems to have a singles night for every hobby, but we haven't found much for desi singles. Our show covers that with comedy, a live blind date and a mixer.",
       },
       {
-        q: "Where do British Asian singles in Bristol actually meet?",
-        a: "Easton and Stapleton Road community life, UoB and UWE circles, the tech and aerospace employers and Stokes Croft nights. The scene is creative, scattered and anchor-less. Recurring shows are anchors.",
+        q: "Where do British Asian singles meet in Bristol?",
+        a: "Through community life in Easton and on Stapleton Road, at UoB and UWE, at the tech and aerospace employers and on nights out in Stokes Croft. It's a creative, scattered scene.",
       },
       {
-        q: "Will the show fit Bristol's vibe?",
-        a: "A live format with audience participation and zero corporate gloss? This city was the easiest venue conversation on the UK map. Bristol invented this vibe.",
+        q: "Will the show suit Bristol?",
+        a: "We think so. It's live, the audience takes part and there's nothing corporate about it. Join the waitlist and come and judge for yourself once a date is set.",
       },
     ],
     sections: [
@@ -1321,27 +1321,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Wolverhampton?",
-        a: "No date confirmed yet. Wolverhampton is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "Wolverhampton doesn't have a date yet. Join the waitlist and we'll email you when it does.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Wolverhampton's Sikh and South Asian community is one of the most established in the West Midlands, with deep roots in Whitmore Reans and Penn Fields. English is the default for the community's second and third generation.",
+        q: "Is the show in English or Punjabi?",
+        a: "English. Wolverhampton's Sikh and South Asian community has deep roots in Whitmore Reans and Penn Fields, and the second and third generation will be at home with every joke.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Wolverhampton applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Wolverhampton?",
+        a: "Yes. Apply any time. Your application stays active for 12 months and the daters on stage are always local.",
       },
       {
         q: "Is there Asian speed dating in Wolverhampton?",
-        a: "The Black Country's Asian singles get marriage events and Birmingham's calendar. Wolves itself, one of Britain's most Punjabi cities, has no night of its own. That is precisely the kind of wrong we exist to right.",
+        a: "Mostly marriage events, or whatever is on in Birmingham. Our show is a night out first: stand-up, a blind date on stage and a mixer where you can talk to whoever you like.",
       },
       {
-        q: "Where do British Asian singles in Wolves actually meet?",
-        a: "Heath Town and Whitmore Reans community life, the university, Dudley Road's food corridor and Birmingham when anonymity is required. Deep roots, zero singles occasions.",
+        q: "Where do British Asian singles meet in Wolverhampton?",
+        a: "Through community life in Heath Town and Whitmore Reans, at the university, over food on Dudley Road and in Birmingham when you don't want to bump into family.",
       },
       {
-        q: "Wolves show or just attend Birmingham's?",
-        a: "The Black Country deserves better than being Birmingham's plus-one. If the WV postcodes keep signing up, Wolves hosts its own night and Brum can do the commuting for once.",
+        q: "Will Wolverhampton get its own show or should I go to Birmingham?",
+        a: "We'd like Wolves to have its own night. Neither city has a date yet, so join the Wolverhampton waitlist and help make the case.",
       },
     ],
     sections: [
@@ -1398,27 +1398,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Luton?",
-        a: "No date confirmed yet. Luton is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Luton date yet. Sign up to the waitlist and you'll hear as soon as one is booked.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Luton's large Pakistani and Bangladeshi community in Bury Park is English-fluent across generations, and the growing Indian population adds to the mix. The community is fully comfortable with an English-language live format.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, so it works across generations in Bury Park and for Luton's growing Indian community too.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Luton applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Luton?",
+        a: "Yes. Applications are open and yours stays active for 12 months once it's in.",
       },
       {
         q: "Is there Asian speed dating in Luton?",
-        a: "Bury Park's social calendar is community and mosque events, with London's scene thirty minutes south absorbing everything else. Luton's own singles night does not exist. One booking changes that.",
+        a: "Not much in Luton itself. Bury Park's calendar is community and mosque events, and most other nights out end up in London. Our show is comedy and a live blind date, followed by a singles mixer.",
       },
       {
-        q: "Where do British Asian singles in Luton actually meet?",
-        a: "Bury Park's institutions, the university, the airport's employment orbit and Thameslink platforms heading to someone else's event. The community density rivals East London. The calendar does not.",
+        q: "Where do British Asian singles meet in Luton?",
+        a: "Around Bury Park, at the university, through jobs at and around the airport and on the Thameslink to somebody else's event.",
       },
       {
         q: "Why not just go to a London show?",
-        a: "Because the last Thameslink home is a relationship-ending experience, and because Luton's scene deserves its own room. Local shows produce local couples, which is rather the point.",
+        a: "You can, once London has one. But nobody enjoys the last Thameslink home, and couples who meet locally have a much easier second date. Join the Luton waitlist if you'd like a night closer to home.",
       },
     ],
     sections: [
@@ -1475,27 +1475,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Slough?",
-        a: "No date confirmed yet. Slough is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Slough date yet. Join the waitlist and we'll email you when one is set.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Slough's enormous Punjabi and South Asian community, one of the highest proportions in England, speaks English daily alongside Punjabi, Hindi, and Urdu. An English-language show here is the easiest possible bridge between the stage and the audience.",
+        q: "Is the show in English or Punjabi?",
+        a: "English. Lots of people in Slough also speak Punjabi, Hindi or Urdu at home, and English is the one everyone in the room shares.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Slough applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Slough?",
+        a: "Yes. Apply now and your application stays active for 12 months. We cast local singles, so a Slough night gets Slough daters.",
       },
       {
         q: "Is there Indian speed dating in Slough?",
-        a: "Slough has one of England's highest desi concentrations and zero singles events, because London is twenty minutes away and eats every night out. A local show is the correction.",
+        a: "Very little. London is close enough that most nights out end up there. Our show is a live comedy dating night with a singles mixer after.",
       },
       {
-        q: "Where do British Asian singles in Slough actually meet?",
-        a: "The trading estate's employers, the high street's community life, Windsor's bars for a change of scene and the Elizabeth line into London for everything else. Density without occasions, the Home Counties edition.",
+        q: "Where do British Asian singles meet in Slough?",
+        a: "At work on the trading estate, through community life around the high street, in Windsor's bars for a change of scene and on the Elizabeth line into London for everything else.",
       },
       {
-        q: "Would Reading and the Thames Valley crowd come?",
-        a: "The Elizabeth line and the M4 make a Slough show a Thames Valley show by default. Reading's tech desis and Southall's West London crowd are both one easy hop away.",
+        q: "Can I come from Reading or West London?",
+        a: "Yes. The Elizabeth line and the M4 make Slough easy to reach from Reading and from Southall. There's no date yet, so join the waitlist wherever you are in the Thames Valley.",
       },
     ],
     sections: [
@@ -1553,27 +1553,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Reading?",
-        a: "No date confirmed yet. Reading is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Reading date yet. Join the waitlist and we'll tell you first.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Reading's Indian tech professionals at Microsoft, Oracle, and Cisco work in English daily. The Thames Valley corridor's South Asian population is predominantly professional and highly English-comfortable. They also probably have strong opinions about the format.",
+        q: "Is the show in English?",
+        a: "Yes, the show is in English. Reading's tech crowd tends to have strong opinions about the format, which is what the audience vote is for.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Reading applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Reading?",
+        a: "Yes. Put in an application whenever you like. It stays active for 12 months and we read every one.",
       },
       {
         q: "Is there Indian speed dating in Reading?",
-        a: "The Thames Valley's Indian engineers have team lunches, sprint reviews and no dating events. Reading is the corridor's social centre by default, which makes it the natural host for the first one.",
+        a: "Not that we've found. Indian engineers in the Thames Valley get team lunches and sprint reviews, and neither is a great place to meet someone. Our show is a blind date on stage with a singles mixer afterwards.",
       },
       {
-        q: "Where do Indian singles in Reading actually meet?",
-        a: "The tech campuses along the A33 and Thames Valley Park, the university, the Oracle's bars and London trains. Everyone works within two miles of each other and meets nobody. Classic corridor problem.",
+        q: "Where do Indian singles meet in Reading?",
+        a: "On the tech campuses along the A33 and at Thames Valley Park, at the university, in the bars around the Oracle and on trains to London. Everyone works a couple of miles apart and somehow never meets.",
       },
       {
-        q: "Would the show draw from Bracknell and Basingstoke?",
-        a: "The whole M4 and M3 tech belt treats Reading as its night out already. A Reading show formalizes the arrangement with better entertainment.",
+        q: "Can I come from Bracknell or Basingstoke?",
+        a: "Yes. Plenty of people along the M4 and M3 already come to Reading for a night out. Join the waitlist and we'll let you know when there's a show to come to.",
       },
     ],
     sections: [
@@ -1637,27 +1637,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Newcastle?",
-        a: "No date confirmed yet. Newcastle is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "Not yet. There's no Newcastle date, and joining the waitlist is the way to hear first.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Newcastle is an English-speaking city and the South Asian community here, concentrated among university students from India and the established Pakistani community, is fully at home in the language. With Geordie warmth added, the audience energy is something else.",
+        q: "Is the show in English?",
+        a: "Yes. The show is in English for students from India and the long-established Pakistani community alike. Geordie accents in the audience are a bonus.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Newcastle applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Newcastle?",
+        a: "Yes. Apply now and your application stays active for 12 months. We always cast local singles.",
       },
       {
         q: "Is there Asian speed dating in Newcastle?",
-        a: "The Toon has stag legends and student nights, and nothing for its growing desi crowd. Two universities' worth of South Asian students plus the NHS trusts is a real market that nobody has served. First movers again.",
+        a: "We haven't found any made for the city's desi crowd, which keeps growing through two universities and the NHS trusts. Our show is a comedy night with a real blind date and a mixer to finish.",
       },
       {
-        q: "Where do South Asian singles in Newcastle actually meet?",
-        a: "Newcastle and Northumbria campuses, the RVI's medical cohorts and the Diamond Strip on weekends. The desi scene dissolves into the city's general nightlife and never finds itself. One show, one room, found.",
+        q: "Where do South Asian singles meet in Newcastle?",
+        a: "At Newcastle and Northumbria, through the medical teams at the RVI and on the Diamond Strip at weekends, where the desi crowd blends into everyone else's night out.",
       },
       {
-        q: "Will Geordie crowd energy suit the show?",
-        a: "A city that treats every night out as an event and every stranger as a future friend? The mixer will run itself and the audience votes will be audible from Gateshead.",
+        q: "Will a Geordie crowd suit the show?",
+        a: "Very much. A city that treats every night out as an event and every stranger as a future friend is our kind of audience. Join the waitlist and we'll find out together once a date is set.",
       },
     ],
     sections: [
@@ -1721,27 +1721,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Derby?",
-        a: "No date confirmed yet. Derby is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "Derby doesn't have a date yet. Join the waitlist to be told first.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Derby's South Asian community, particularly the Sikh and Indian families in the Normanton Road area, is multigenerational and English-fluent. The Rolls-Royce professional crowd adds another layer of English-comfortable audience.",
+        q: "Is the show in English or Punjabi?",
+        a: "English. The Sikh and Indian families around Normanton Road and the engineers at Rolls-Royce can all follow the same show.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Derby applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Derby?",
+        a: "Yes. Apply now and your application stays active for 12 months. We look for people who are single and comfortable being the centre of attention for a night.",
       },
       {
         q: "Is there Asian speed dating in Derby?",
-        a: "Normanton's community events and Nottingham's calendar are the local options, neither singles-first. Derby's own desi night has never existed, and the East Midlands corridor makes it viable overnight.",
+        a: "Not much. The options are community events in Normanton or whatever is on in Nottingham, and neither is really about singles. Ours is: a live blind date, comedians hosting and a mixer after.",
       },
       {
-        q: "Where do British Asian singles in Derby actually meet?",
-        a: "Normanton Road community life, Rolls-Royce and the engineering employers, the university and Nottingham weekends. The city's desi roots run deep and its singles calendar runs empty.",
+        q: "Where do British Asian singles meet in Derby?",
+        a: "Through community life on Normanton Road, at Rolls-Royce and the other engineering employers, at the university and on weekends in Nottingham.",
       },
       {
-        q: "Derby or Nottingham for the East Midlands show?",
-        a: "Twenty minutes apart, so realistically the corridor shares whichever room books first. Derby's waitlist making noise is the fastest way to host rather than travel.",
+        q: "Will the East Midlands show be in Derby or Nottingham?",
+        a: "Nothing is decided. The two are close enough that people from either can get to the other. Join the Derby waitlist if you'd rather host than travel.",
       },
     ],
     sections: [
@@ -1799,27 +1799,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Middlesbrough?",
-        a: "No date confirmed yet. Middlesbrough is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Middlesbrough date yet. Join the waitlist and we'll email you when we have one.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Middlesbrough's South Asian community, including both the long-established Pakistani families in Gresham and the newer Indian students at Teesside University, is comfortable in English. The North East accent in the audience adds extra charm.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, for long-established Pakistani families in Gresham and newer Indian students at Teesside University alike.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Middlesbrough applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Middlesbrough?",
+        a: "Yes. Apply whenever you like and we keep your application active for 12 months. The hosts also ask for volunteers from the audience on the night.",
       },
       {
         q: "Is there Asian speed dating in Middlesbrough?",
-        a: "Teesside has never had a desi singles event of any description. Teesside University's Indian intake built the audience; the North East's event deficit left the field empty. Empty fields are our favourite venues.",
+        a: "We haven't come across any on Teesside. Our show is a comedy night where two strangers go on a blind date on stage, and the audience gets a singles mixer afterwards.",
       },
       {
-        q: "Where do South Asian singles in Middlesbrough actually meet?",
-        a: "Teesside University circles, James Cook hospital cohorts and Linthorpe Road's food spots. The pool is compact, the alternatives are an hour away in Newcastle and the demand shows up in our DMs regardless.",
+        q: "Where do South Asian singles meet in Middlesbrough?",
+        a: "Through Teesside University, among the staff at James Cook hospital and at the food spots on Linthorpe Road. It's a small pool, and the next big scene is up in Newcastle.",
       },
       {
-        q: "Would a Boro show pull from Durham and Darlington?",
-        a: "The whole Tees Valley plus Durham's students sits within forty minutes. One Boro room serves a region that has never once been served.",
+        q: "Can I come from Durham or Darlington?",
+        a: "Yes. Durham and the rest of the Tees Valley are a short trip from Boro. Join the waitlist and you'll hear the moment a date is set.",
       },
     ],
     sections: [
@@ -1876,27 +1876,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Sunderland?",
-        a: "No date confirmed yet. Sunderland is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Sunderland date yet. The waitlist hears first when there is.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Sunderland's growing Indian student community at the university is English-comfortable by default, having studied in English before arriving. The newer arrivals join an English-speaking city with no language barrier.",
+        q: "Is the show in English?",
+        a: "Yes, it's all in English. If you came to the University of Sunderland from India, you've been studying in it for years already.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Sunderland applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Sunderland?",
+        a: "Yes. Apply now. Your application stays active for 12 months and we read every one.",
       },
       {
         q: "Is there Asian speed dating in Sunderland?",
-        a: "Wearside's desi singles have university circles and a Metro ride to Newcastle. Nothing local, nothing singles-first, which in our routing translates to: available market, motivated crowd.",
+        a: "Not locally, as far as we can tell. Desi singles on Wearside have university circles or a Metro ride to Newcastle. Our show is a live comedy dating night with a mixer at the end.",
       },
       {
-        q: "Where do South Asian singles in Sunderland actually meet?",
-        a: "University of Sunderland's growing Indian cohort, the hospital trust and the city centre's compact social strip. The pool is small and completely unintroduced, which one night fixes.",
+        q: "Where do South Asian singles meet in Sunderland?",
+        a: "Among the university's growing Indian student community, at the hospital trust and around the small strip of bars in the city centre. It's a small pool where most people haven't been introduced yet.",
       },
       {
-        q: "Sunderland or Newcastle for the North East show?",
-        a: "Newcastle has the mass, Sunderland has the underdog turnout. If the Wearside waitlist keeps its pace, the Mackems host and the Toon takes the Metro for once.",
+        q: "Will the North East show be in Sunderland or Newcastle?",
+        a: "Not decided. Newcastle is bigger, but a keen Sunderland crowd could swing it. Join the Wearside waitlist and the Toon can take the Metro for once.",
       },
     ],
     sections: [
@@ -1953,27 +1953,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Swansea?",
-        a: "No date confirmed yet. Swansea is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Swansea date yet. Join the waitlist and we'll let you know when one is booked.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Swansea University's South Asian students are English-comfortable and studying in the language already. Wales operates bilingually in Welsh and English, and the show runs in the latter. The Bay Campus crowd will engage with it fully.",
+        q: "Is the show in English or Welsh?",
+        a: "English. Apologies to the Welsh speakers, the jokes are written in English.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Swansea applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Swansea?",
+        a: "Yes. Apply any time and your application stays active for 12 months. We always put local singles on stage.",
       },
       {
         q: "Is there Indian speed dating in Swansea?",
-        a: "West Wales has no desi singles events at all, and Cardiff's occasional ones are an hour east. Swansea's university-driven desi community deserves a night that does not require the M4.",
+        a: "We haven't found any in West Wales, and the occasional event in Cardiff means a trip along the M4. Our show is a blind date on stage with comedians hosting and a mixer after.",
       },
       {
-        q: "Where do South Asian singles in Swansea actually meet?",
-        a: "Swansea University's Bay and Singleton campuses, Morriston Hospital's cohorts and Wind Street on weekends. Compact scene, gorgeous coastline, zero occasions. Two of three sorted, we bring the third.",
+        q: "Where do South Asian singles meet in Swansea?",
+        a: "On the Bay and Singleton campuses, among the staff at Morriston Hospital and on Wind Street at the weekend. It's a compact scene with a very nice coastline.",
       },
       {
-        q: "Would a Swansea show pull from Cardiff?",
-        a: "If Cardiff can host, Swansea can host. West Wales showing up on the waitlist is how the show goes west of the capital, and the Mumbles mixer potential alone argues for it.",
+        q: "Could Swansea get a show of its own instead of Cardiff?",
+        a: "It could. Neither city has a date yet, and a busy Swansea waitlist is the best argument for coming west of the capital.",
       },
     ],
     sections: [
@@ -2030,27 +2030,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Bath?",
-        a: "No date confirmed yet. Bath is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a date for Bath. Join the waitlist and we'll email you when we do.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Bath's South Asian community is predominantly University of Bath students and professional graduates, all highly English-comfortable. The city's Georgian refinement sets a high bar for any event, and the format meets it.",
+        q: "Is the show in English?",
+        a: "Yes. The show is in English, like everything else at the University of Bath.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Bath applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Bath?",
+        a: "Yes. Apply now and your application stays active for 12 months. We're after people who are single and game for a slightly unpredictable evening.",
       },
       {
         q: "Is there Indian speed dating in Bath?",
-        a: "Bath's social calendar is heritage-grade and dating-poor: nothing desi, nothing singles-first, everything gorgeous. We add the missing category and borrow the architecture as set dressing.",
+        a: "Not that we've seen. Bath has a beautiful social calendar and very little on it for desi singles. Our show is a comedy night with a real first date on stage and a mixer afterwards.",
       },
       {
-        q: "Where do South Asian singles in Bath actually meet?",
-        a: "University of Bath's engineering and management cohorts, the RUH and Bristol's scene twenty minutes away, which absorbs most of the effort. A Bath room keeps one night in the postcode.",
+        q: "Where do South Asian singles meet in Bath?",
+        a: "Through the engineering and management courses at the University of Bath, at the RUH and in Bristol, which is close enough to take most of the nights out.",
       },
       {
-        q: "Bath show or just attend Bristol's?",
-        a: "The cities share a scene and twenty minutes of track, so the first booking serves both. Bath's case is atmosphere: no tour stop will look better in the photos.",
+        q: "Will Bath get its own show or should I go to Bristol?",
+        a: "The two cities are a short train ride apart, so one show can serve both. Neither has a date yet. Join the Bath waitlist if you'd like it on your side.",
       },
     ],
     sections: [
@@ -2107,27 +2107,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Exeter?",
-        a: "No date confirmed yet. Exeter is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Exeter date yet. Join the waitlist and you'll be first to hear.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Exeter University's South Asian students are studying in English and living in an English-speaking city. The Devon setting is quiet but the community, while small, is fully engaged with English-language entertainment.",
+        q: "Is the show in English?",
+        a: "Yes. The show is in English, so if you're studying at Exeter you're already set.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Exeter applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Exeter?",
+        a: "Yes. Apply any time and your application stays active for 12 months. The people on stage are always local.",
       },
       {
         q: "Is there Indian speed dating in Exeter?",
-        a: "The South West peninsula has nothing between Bristol and the sea. Exeter's Russell Group desi cohort dates through apps that suggest people in other counties. A local show resets a pool this size in one evening.",
+        a: "We haven't found any west of Bristol. Dating apps here tend to suggest people in other counties. Our show gets local singles into one room for a comedy night and a mixer.",
       },
       {
-        q: "Where do South Asian singles in Exeter actually meet?",
-        a: "The university's campuses, the RD&E hospital and the quay on sunny weekends. Small scene, complete context, no occasions. The template case for a live format.",
+        q: "Where do South Asian singles meet in Exeter?",
+        a: "On the university's campuses, at the RD&E hospital and down on the quay when the sun is out. It's a small scene where most people already know each other.",
       },
       {
-        q: "Would Plymouth and the peninsula come up?",
-        a: "For the only desi singles night in Devon's history? Plymouth, Torbay and even Cornwall's scattered desis are all within striking distance and demonstrably starved for exactly this.",
+        q: "Can I come up from Plymouth or Cornwall?",
+        a: "Yes, we'd love that. Plymouth, Torbay and Cornwall are all within reach of Exeter. There's no date yet, so join the waitlist and we'll tell the whole peninsula together.",
       },
     ],
     sections: [
@@ -2190,27 +2190,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to York?",
-        a: "No date confirmed yet. York is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "York doesn't have a date yet. Join the waitlist and we'll tell you as soon as it does.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. York University's South Asian students and the city's South Asian healthcare professionals all work and study in English daily. The historic city setting adds atmosphere to an English-language live show.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, for students at the university and the city's South Asian healthcare workers alike.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. York applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in York?",
+        a: "Yes. Applications are open now and stay active for 12 months. If you'd rather decide on the night, the hosts ask the audience for volunteers too.",
       },
       {
         q: "Is there Indian speed dating in York?",
-        a: "York's event economy serves tourists and ghosts, not desi singles. The university's South Asian cohort and the city's young professionals have Leeds twenty five minutes away and nothing at home. One booking changes the home fixture list.",
+        a: "Not really. York's nights out are aimed at tourists and ghost walkers, and most desi singles head to Leeds for anything else. Our show is a comedy night with a blind date on stage and a mixer.",
       },
       {
-        q: "Where do South Asian singles in York actually meet?",
-        a: "The university's Heslington campuses, the hospital and the Micklegate run on weekends. Small pool, high turnover, zero desi occasions between graduation ceremonies.",
+        q: "Where do South Asian singles meet in York?",
+        a: "On the Heslington campuses, at the hospital and along Micklegate at the weekend. It's a small pool that changes every graduation.",
       },
       {
-        q: "York show or Leeds show for this corner of Yorkshire?",
-        a: "Leeds has the mass, York has the setting. Realistically Leeds hosts first and York's waitlist decides whether the medieval walls get their own night after.",
+        q: "Will the show be in York or Leeds?",
+        a: "Neither has a date yet. Leeds is the bigger city, so it will probably go first, and a strong York waitlist decides whether York gets its own night too.",
       },
     ],
     sections: [
@@ -2267,27 +2267,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Durham?",
-        a: "No date confirmed yet. Durham is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Durham date yet. Join the waitlist and we'll email you when there is.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Durham University's South Asian students are studying at one of the UK's most academically demanding institutions, all in English. The collegiate system's diverse intake includes many British Asian and international Indian students who are fully at home in the language.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, whether you're a British Asian student or you came to Durham from India.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Durham applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Durham?",
+        a: "Yes. Apply now and your application stays active for 12 months, well past the end of term.",
       },
       {
         q: "Is there Indian speed dating in Durham?",
-        a: "Durham's colleges run formals, not dating events, and the desi cohort cycles through them meeting the same circles annually. The North East's show routing treats Durham as a prestige stop with a guaranteed sell-out crowd.",
+        a: "Not that we know of. The colleges put on formals, which are not dating events, and you end up meeting the same circles every year. Our show is a live blind date with comedians hosting and a mixer for everyone watching.",
       },
       {
-        q: "Where do South Asian singles in Durham actually meet?",
-        a: "College bars, department clusters and the two streets that constitute the city's nightlife. The collegiate system builds bonds and buries romance. A neutral room does what the colleges structurally cannot.",
+        q: "Where do South Asian singles meet in Durham?",
+        a: "In college bars, within their own departments and on the two streets that count as Durham's nightlife. The college system is great for friendships and less good for meeting someone new.",
       },
       {
-        q: "Would Newcastle students come down?",
-        a: "Fifteen minutes on the train each way, and the rivalry makes the audience votes spicier. A Durham show is a Durham-Newcastle show with better architecture.",
+        q: "Can Newcastle students come down for it?",
+        a: "Yes, it's a quick train ride. Join the waitlist from either city and we'll let you know when a date is set. A little rivalry should liven up the audience vote.",
       },
     ],
     sections: [
@@ -2351,27 +2351,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Norwich?",
-        a: "No date confirmed yet. Norwich is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Norwich date yet. The waitlist is where we'll share one first.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Norwich is an English-speaking city and UEA's South Asian students are studying in the language. The community here is small but close-knit, and an English-language live event is both accessible and genuinely novel for this audience.",
+        q: "Is the show in English?",
+        a: "Yes, the show is in English, the same as your lectures at UEA but with better jokes.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Norwich applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Norwich?",
+        a: "Yes. Apply any time. We read every application and keep yours active for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Norwich?",
-        a: "East Anglia's desi singles have UEA circles and a two hour train to London. Norwich's isolation means the first desi singles night here instantly owns the entire region's calendar.",
+        a: "We haven't found any in East Anglia. Desi singles here have UEA circles or a long train to London. Our show is a comedy night with a live date on stage and a mixer after.",
       },
       {
-        q: "Where do South Asian singles in Norwich actually meet?",
-        a: "UEA's campus, the Norfolk and Norwich hospital and the lanes on weekends. Compact scene, committed residents and zero desi occasions in living memory.",
+        q: "Where do South Asian singles meet in Norwich?",
+        a: "On the UEA campus, at the Norfolk and Norwich hospital and in the Lanes at the weekend. It's a small, close community and most people know each other already.",
       },
       {
-        q: "Does Norwich's isolation help or hurt?",
-        a: "Helps enormously. Nobody passes through Norwich, so everyone in the room chose to be there, and rooms full of people who committed always outperform rooms full of people who wandered in.",
+        q: "Is Norwich too out of the way for a show?",
+        a: "We don't think so. Nobody passes through Norwich by accident, so everyone in the room has chosen to be there, and that makes a great audience. Join the waitlist to hear when a date is set.",
       },
     ],
     sections: [
@@ -2429,27 +2429,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Lancaster?",
-        a: "No date confirmed yet. Lancaster is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "Lancaster has no date yet. Join the waitlist and we'll let you know when that changes.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Lancaster University's South Asian students, particularly from the management school, are English-comfortable and used to participating in English-language academic and social environments. The isolation of the campus makes any English-language social event feel significant.",
+        q: "Is the show in English?",
+        a: "Yes. The show is in English, so management school students and everyone else on campus can follow it.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Lancaster applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Lancaster?",
+        a: "Yes. Apply now and your application stays active for 12 months. We choose people who are single and happy to be watched by a full room.",
       },
       {
         q: "Is there Indian speed dating in Lancaster?",
-        a: "Lancaster's colleges run socials and the city runs quiet. Nothing desi, nothing singles-first, and Manchester is an hour away. The first local show owns the market on arrival.",
+        a: "Not that we've found. The colleges run socials, the city is quiet and Manchester is a long way for a night out. Our show is a blind date on stage, hosted by comedians, with a mixer afterwards.",
       },
       {
-        q: "Where do South Asian singles in Lancaster actually meet?",
-        a: "The campus colleges, the management school's cohorts and the two-street city centre. Everyone knows everyone by week five. New context has to be imported, which is precisely our cargo.",
+        q: "Where do South Asian singles meet in Lancaster?",
+        a: "In the campus colleges, on management school courses and in a city centre that's about two streets long. By week five everyone knows everyone.",
       },
       {
-        q: "Would Preston and the coast come?",
-        a: "Preston's own desi community is twenty minutes south with nothing comparable, so yes. A Lancaster show quietly serves most of north Lancashire.",
+        q: "Can I come from Preston?",
+        a: "Yes. Preston is a short trip south and has a desi community of its own. There's no Lancaster date yet, so join the waitlist and we'll tell you when to book the train.",
       },
     ],
     sections: [
@@ -2512,27 +2512,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Warwick/Leamington Spa?",
-        a: "No date confirmed yet. Warwick/Leamington Spa is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No date yet for Warwick or Leamington Spa. Join the waitlist and we'll email you when one is booked.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Warwick University has one of the highest South Asian student populations in the UK, and the WBS and engineering cohorts work in English daily. The Leamington Spa social scene off campus is fully English-speaking.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, the same language WBS and engineering students use all day, with far fewer slides.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Warwick/Leamington Spa applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply now and your application stays active for 12 months. On the night the hosts ask for audience volunteers as well.",
       },
       {
         q: "Is there Indian speed dating in Leamington Spa?",
-        a: "Warwick's enormous desi cohort has society galas and Diwali on the Piazza, and no dating events whatsoever. Leamington's Parade has the venues. The equation solves itself.",
+        a: "We haven't found any. Warwick's desi students get society galas and Diwali on the Piazza, which are lovely and not really dating events. Our show is a comedy night made for singles.",
       },
       {
-        q: "Where do Warwick desi students actually meet?",
-        a: "The Piazza, the library's endless floors, society circles and Leamington house parties. One of Britain's biggest desi student populations dates through Instagram mutuals and luck.",
+        q: "Where do desi students at Warwick meet each other?",
+        a: "On the Piazza, in the library, through societies and at house parties in Leamington. After that it's mostly Instagram mutuals and luck.",
       },
       {
-        q: "Campus or Leamington for the venue?",
-        a: "Leamington, where the social life already lives. The Parade's venues plus the student housing density means half the audience walks home, which is mixer math we love.",
+        q: "Will the show be on campus or in Leamington?",
+        a: "Nothing is booked yet. Leamington makes sense because that's where the social life already is. The waitlist will hear first.",
       },
     ],
     sections: [
@@ -2596,27 +2596,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Loughborough?",
-        a: "No date confirmed yet. Loughborough is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Loughborough date yet. Join the waitlist and you'll hear from us first.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Loughborough University's South Asian engineering and business students are English-comfortable and academically high achieving. The sports culture campus means the audience is competitive and expressive, which translates brilliantly to a live show format.",
+        q: "Is the show in English?",
+        a: "Yes, all in English. Loughborough is a competitive place, so expect the audience vote to get loud.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Loughborough applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Loughborough?",
+        a: "Yes. Apply any time. Your application stays active for 12 months and we look for people who are single and up for it.",
       },
       {
         q: "Is there Indian speed dating in Loughborough?",
-        a: "Loughborough's calendar is sport, sport and society events. Its desi engineering and business cohorts have Leicester's scene twenty minutes away and nothing on campus. We fix the home schedule.",
+        a: "Not on campus that we know of. The calendar is sport, more sport and society events, and Leicester is where people go for anything else. Our show is a comedy night with a real blind date and a mixer.",
       },
       {
-        q: "Where do Loughborough desi students actually meet?",
-        a: "The engineering buildings, the gym at competitive hours and the three venues everyone rotates through weekly. High fitness, low serendipity.",
+        q: "Where do desi students at Loughborough meet each other?",
+        a: "In the engineering buildings, at the gym and at the same three places everyone goes to every week. Everyone is very fit and chance meetings are rare.",
       },
       {
-        q: "Would Leicester's crowd come up?",
-        a: "The corridor works both ways: Loughborough students already train down for Leicester's Golden Mile. A campus-town show pulls the reverse crowd plus Nottingham's overflow.",
+        q: "Can I come up from Leicester?",
+        a: "Yes. Loughborough students already head down to Leicester's Golden Mile, so it's fair to return the trip. Join the waitlist and we'll let you know when there's a date.",
       },
     ],
     sections: [
@@ -2679,27 +2679,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Stoke-on-Trent?",
-        a: "No date confirmed yet. Stoke-on-Trent is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "Stoke-on-Trent doesn't have a date yet. Join the waitlist and we'll email you when it does.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Stoke's South Asian community, particularly the British Pakistani families in Shelton and Cobridge, is English-fluent and settled across generations. Keele and Staffordshire University students add to the mix.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, for British Pakistani families from Shelton and Cobridge and for Keele and Staffordshire University students alike.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Stoke-on-Trent applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Stoke?",
+        a: "Yes. Apply now and your application stays active for 12 months. The daters are always local, so Stoke singles go on stage in Stoke.",
       },
       {
         q: "Is there Asian speed dating in Stoke?",
-        a: "The Potteries' desi singles have community events in Shelton and Cobridge and a drive to Manchester or Birmingham for everything else. Nothing local, nothing singles-first. That gap is the invitation.",
+        a: "Not much. There are community events in Shelton and Cobridge, and for anything else people drive to Manchester or Birmingham. Our show is a night out built for singles, with comedians and a blind date on stage.",
       },
       {
-        q: "Where do British Asian singles in Stoke actually meet?",
-        a: "Staffordshire and Keele university circles, the Royal Stoke's cohorts and community life in the six towns. The scene is older and deeper than outsiders assume and completely without occasions.",
+        q: "Where do British Asian singles meet in Stoke?",
+        a: "Through Staffordshire and Keele university circles, among staff at the Royal Stoke and in community life across the six towns. The community is older and deeper than outsiders tend to think.",
       },
       {
-        q: "Would a Stoke show pull from the whole corridor?",
-        a: "Stoke sits between Manchester and Birmingham with cheap venues and a motorway junction. The M6 corridor's overlooked desi towns, Crewe to Stafford, all fall within its pull.",
+        q: "Can I come from Crewe or Stafford?",
+        a: "Yes. Stoke is just off the M6 between Manchester and Birmingham, so it's easy to reach from both. Join the waitlist and we'll tell you when a date is set.",
       },
     ],
     sections: [
@@ -2756,27 +2756,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Peterborough?",
-        a: "No date confirmed yet. Peterborough is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Peterborough date yet. Join the waitlist to hear first.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Peterborough's South Asian community, including large Punjabi, Gujarati, and Pakistani populations, is English-fluent across generations. The city's multicultural character means a live English-language event draws from across the community comfortably.",
+        q: "Is the show in English?",
+        a: "Yes. Peterborough has Punjabi, Gujarati and Pakistani communities, and English is the language they all share, so that's what we use.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Peterborough applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Peterborough?",
+        a: "Yes. Apply now. We keep your application active for 12 months and look for people who are single and up for a night they can't predict.",
       },
       {
         q: "Is there Asian speed dating in Peterborough?",
-        a: "Lincoln Road's community life covers everything except singles. Peterborough's desi crowd either takes the fast train to London events or stays home, and the fast train ruins the maths. Local is the answer.",
+        a: "Not much. Lincoln Road has community life covered, just not singles nights, and the alternative is a train to London. Our show is comedy and a live blind date, then a mixer.",
       },
       {
-        q: "Where do British Asian singles in Peterborough actually meet?",
-        a: "Lincoln Road's institutions, the hospital, the logistics and back-office employers and King's Cross-bound trains. Thirty years of community depth, zero singles nights.",
+        q: "Where do British Asian singles meet in Peterborough?",
+        a: "Around Lincoln Road, at the hospital, through logistics and office jobs and on trains heading for King's Cross.",
       },
       {
-        q: "Would Cambridge come up for a Peterborough show?",
-        a: "Fifty minutes by train, and Cambridge's desi tech crowd has nothing of its own yet either. Whichever city hosts first, the other supplies a carriage of attendees.",
+        q: "Can I come up from Cambridge?",
+        a: "Yes, it's under an hour by train. Neither city has a date yet, so join the waitlist for whichever is closer and we'll keep you posted.",
       },
     ],
     sections: [
@@ -2840,27 +2840,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Walsall?",
-        a: "No date confirmed yet. Walsall is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Walsall date yet. Join the waitlist and we'll let you know first.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Walsall's South Asian community, part of the broader West Midlands Punjabi and Sikh belt, is English-fluent and multigenerational. The community sits between Birmingham and Wolverhampton, and a show in Walsall draws from that entire corridor.",
+        q: "Is the show in English or Punjabi?",
+        a: "English. Walsall sits in the middle of the West Midlands Punjabi and Sikh community, and the show is easy to follow whichever generation you are.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Walsall applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Walsall?",
+        a: "Yes. We'd love a Walsall single on stage, so apply. The form lasts 12 months.",
       },
       {
         q: "Is there Asian speed dating in Walsall?",
-        a: "Caldmore's social machinery is thorough and entirely matrimonial. A comedy dating show gives Walsall's singles the plausible deniability of a night out with the functionality of an introduction service, minus the paperwork.",
+        a: "What exists in Caldmore is thorough and mostly about marriage. Our show is a comedy night, so you can say you went for the jokes and still meet someone at the mixer.",
       },
       {
-        q: "Where do British Asian singles in Walsall actually meet?",
-        a: "Caldmore and Palfrey community life, Birmingham's scene twenty minutes down the M6 and family recommendations with terms and conditions. A local singles night has never existed. First mover advantage is real.",
+        q: "Where do British Asian singles meet in Walsall?",
+        a: "Through community life in Caldmore and Palfrey, on nights out in Birmingham and through family recommendations that come with terms and conditions.",
       },
       {
         q: "Why not just go to a Birmingham show?",
-        a: "Many will do both, but a Walsall night means the auntie network's home turf hosts the one event it cannot fully surveil. That alone sells tickets.",
+        a: "You could do both. Neither has a date yet, and a night in Walsall would mean a shorter trip home and a crowd you half know. Join the Walsall waitlist if that appeals.",
       },
     ],
     sections: [
@@ -2923,27 +2923,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Oldham?",
-        a: "No date confirmed yet. Oldham is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Oldham date yet. Join the waitlist and we'll email you the moment one is booked.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Oldham has one of the largest British Pakistani populations in Greater Manchester, long established in Glodwick and the surrounding areas. The community is English-fluent, and the energy Oldham brings to a room is distinctly northern and loud.",
+        q: "Is the show in English?",
+        a: "Yes, it's in English. Bring the volume Oldham is known for, especially when the audience votes.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Oldham applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Oldham?",
+        a: "Yes. Apply now and your application stays active for 12 months. You can also put your hand up on the night when the hosts ask for volunteers.",
       },
       {
         q: "Is there Asian speed dating in Oldham?",
-        a: "Oldham's introductions run through families and mosques, with Manchester's nightlife absorbing whoever opts out. Nothing local serves the second gen singles caught between those systems. That is exactly our lane.",
+        a: "Not really. Introductions here mostly go through family or the mosque, and people who opt out head into Manchester. Our show is for second generation singles who want something in between.",
       },
       {
-        q: "Where do British Asian singles in Oldham actually meet?",
-        a: "Glodwick and Werneth community life, Manchester tram rides and workplaces across Greater Manchester. The community is one of Britain's most concentrated and its singles calendar is empty.",
+        q: "Where do British Asian singles meet in Oldham?",
+        a: "Through community life in Glodwick and Werneth, on the tram into Manchester and at work across Greater Manchester.",
       },
       {
-        q: "Oldham show or Manchester show?",
-        a: "Manchester will host the region's big room, but Oldham's density argues for its own night. Waitlist numbers from OL postcodes are the tiebreaker.",
+        q: "Will the show be in Oldham or Manchester?",
+        a: "Neither has a date yet. Manchester is the obvious big room, but Oldham has a strong case for a night of its own. Join the Oldham waitlist if you'd like it closer to home.",
       },
     ],
     sections: [
@@ -3000,27 +3000,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Blackburn?",
-        a: "No date confirmed yet. Blackburn is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "Blackburn doesn't have a date yet. Join the waitlist and you'll hear before anyone.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Blackburn has one of the highest proportions of British Asians in the north of England, with a large British Pakistani community in the Bastwell and Whalley Range areas. English is the everyday language, and the Lancashire directness makes for a sharp audience.",
+        q: "Is the show in English?",
+        a: "Yes, it's in English. People from Bastwell and Whalley Range will follow every word and have opinions on most of them.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Blackburn applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Blackburn?",
+        a: "Yes. Apply any time. Your application stays active for 12 months and the people on stage are always local.",
       },
       {
         q: "Is there Asian speed dating in Blackburn?",
-        a: "Blackburn with Darwen's proportionally huge desi community runs on family and mosque networks with no singles events at all. Manchester is forty minutes away and might as well be another country on a weeknight. Local is the unlock.",
+        a: "We haven't found any. Most introductions here run through family and mosque networks, and Manchester is a long way on a weeknight. Our show is a comedy night with a blind date on stage and a mixer after.",
       },
       {
-        q: "Where do British Asian singles in Blackburn actually meet?",
-        a: "Whalley Range and Audley community life, the college and workplace circles across East Lancashire. Deep roots, tight networks, zero neutral ground. We supply the neutral ground.",
+        q: "Where do British Asian singles meet in Blackburn?",
+        a: "Through community life in Whalley Range and Audley, at college and at workplaces across East Lancashire. The networks are close, which makes neutral ground hard to find.",
       },
       {
-        q: "Would Burnley and East Lancashire come?",
-        a: "Burnley, Accrington and Preston's desi communities all sit within half an hour and share the same event drought. A Blackburn show is an East Lancashire show by geography.",
+        q: "Can I come from Burnley, Accrington or Preston?",
+        a: "Yes. All three are close to Blackburn. Join the waitlist and we'll let East Lancashire know when a date is set.",
       },
     ],
     sections: [
@@ -3083,27 +3083,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Bolton?",
-        a: "No date confirmed yet. Bolton is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Bolton date yet. Join the waitlist and we'll tell you when one is confirmed.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Bolton's South Asian community, a mix of British Pakistani and Indian families particularly in Great Lever and Halliwell, is English-fluent and well established. The Greater Manchester proximity means the audience has comedy event experience.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, for British Pakistani and Indian families from Great Lever and Halliwell and anyone else who fancies a comedy night.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Bolton applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Bolton?",
+        a: "Yes. Apply now and your application stays active for 12 months. We read every one.",
       },
       {
         q: "Is there Asian speed dating in Bolton?",
-        a: "Bolton's desi social calendar runs through Deane and Daubhill's community institutions, all family formats. The singles get Manchester's orbit or nothing. A hometown show is the third option that never existed.",
+        a: "Not much. Bolton's desi social calendar runs through community events in Deane and Daubhill, and those are family occasions. Singles usually end up in Manchester. Our show is a night built for them.",
       },
       {
-        q: "Where do British Asian singles in Bolton actually meet?",
-        a: "Deane Road's community life, the university, Manchester commutes and weddings where everyone takes notes. The Albert Halls host everything else; it is time they hosted this.",
+        q: "Where do British Asian singles meet in Bolton?",
+        a: "Through community life around Deane Road, at the university, on the commute to Manchester and at weddings, where everyone is quietly taking notes.",
       },
       {
-        q: "Bolton show or just tram into Manchester?",
-        a: "Manchester's room will exist, but Bolton's community density plus the Octagon's live culture makes a genuine local case. BL postcode waitlist numbers decide.",
+        q: "Will Bolton get its own show or should I go into Manchester?",
+        a: "Neither has a date yet. Bolton's community is big enough to make a case for its own night. Join the Bolton waitlist if you'd like to skip the trip into town.",
       },
     ],
     sections: [
@@ -3160,27 +3160,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Huddersfield?",
-        a: "No date confirmed yet. Huddersfield is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Huddersfield date yet. Join the waitlist and we'll email you when there is one.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Huddersfield has a significant British Asian community with roots in the Pakistani and Bangladeshi communities in Deighton and Savile Town. English is the everyday language, and the West Yorkshire crowd brings the same no-nonsense energy as Bradford and Leeds.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, with the same straight-talking West Yorkshire crowd you'd get in Bradford or Leeds.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Huddersfield applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Huddersfield?",
+        a: "Yes. Huddersfield singles can apply now, and the form stays active for 12 months.",
       },
       {
         q: "Is there Asian speed dating in Huddersfield?",
-        a: "Huddersfield sits between three cities' scenes and hosts none of its own. The desi singles commute to Leeds, Bradford or Manchester for events that could fit in a room off the ring road. We book the room.",
+        a: "Not in Huddersfield itself, as far as we can tell. Desi singles travel to Leeds, Bradford or Manchester for events. Our show is a comedy night with a blind date on stage and a singles mixer.",
       },
       {
-        q: "Where do British Asian singles in Huddersfield actually meet?",
-        a: "The university, Birkby and Thornton Lodge community life and other towns' nights out. Corridor towns always underestimate their own pull until the first local event sells through.",
+        q: "Where do British Asian singles meet in Huddersfield?",
+        a: "At the university, through community life in Birkby and Thornton Lodge and on nights out in other people's towns.",
       },
       {
         q: "Why Huddersfield and not just Leeds or Bradford?",
-        a: "Because pass-through towns deserve destination nights, and because a Huddersfield room splits the difference for the whole Kirklees desi crowd. The M62 works in every direction.",
+        a: "Because Huddersfield is always the one doing the travelling. A night here would be easy to reach for everyone in Kirklees. There's no date yet, so join the waitlist if you'd like one.",
       },
     ],
     sections: [
@@ -3238,27 +3238,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Cardiff?",
-        a: "No date confirmed yet. Cardiff is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Cardiff date yet. Join the waitlist and you'll be the first to hear.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Cardiff is the capital of Wales and operates in English as its primary language. The South Asian community here, growing through Cardiff University and the NHS, is English-fluent. The Welsh warmth in the audience is a genuine bonus.",
+        q: "Is the show in English or Welsh?",
+        a: "English. A warm Welsh crowd is very welcome though.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Cardiff applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Cardiff?",
+        a: "Yes. Apply any time and your application stays active for 12 months. We look for people who are single and don't mind a room full of people watching.",
       },
       {
         q: "Is there Asian speed dating in Cardiff?",
-        a: "Wales's Asian singles events are occasional and quiet, which for a capital city with Riverside's community depth and three universities is undersupply on a national scale. The Welsh show starts here.",
+        a: "Only now and then. For a capital with a long-established community in Riverside and three universities, that isn't much. Our show is a live blind date with comedians hosting and a mixer after.",
       },
       {
-        q: "Where do South Asian singles in Cardiff actually meet?",
-        a: "Cardiff Uni and Met circles, the Heath hospital campus, Riverside and City Road's food corridor and Womanby Street on weekends. All the pieces of a scene, no assembling event.",
+        q: "Where do South Asian singles meet in Cardiff?",
+        a: "Through Cardiff Uni and Cardiff Met, at the Heath hospital, over food in Riverside and on City Road and on Womanby Street at the weekend.",
       },
       {
-        q: "Would the valleys and Newport come in?",
-        a: "All of South Wales already treats Cardiff as its night out. A capital show serves Newport, the valleys and Swansea's impatient contingent in one room.",
+        q: "Can I come in from Newport or the Valleys?",
+        a: "Yes. Most of South Wales comes to Cardiff for a night out already, Swansea included. Join the waitlist and we'll let you know when there's a date.",
       },
     ],
     sections: [
@@ -3321,27 +3321,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Belfast?",
-        a: "No date confirmed yet. Belfast is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "There's no Belfast date yet. Join the waitlist and we'll email you when one is set.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Belfast is an English-speaking city and the South Asian community here, growing through Queen's University and the tech and healthcare sectors, is fully English-comfortable. Northern Irish dry humour and South Asian cultural comedy is a combination nobody expected but everyone will enjoy.",
+        q: "Is the show in English?",
+        a: "Yes. The show is in English. Dry Northern Irish humour and desi family jokes should get on very well.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Belfast applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Belfast?",
+        a: "Yes. Apply now and your application stays active for 12 months. The daters are always local.",
       },
       {
         q: "Is there Indian speed dating in Belfast?",
-        a: "Northern Ireland has never had a desi singles event. The community is new, growing through Queen's, Ulster University and the health service, and completely without its own nights. First in the province is a title we collect.",
+        a: "We haven't found any. The community here is young and growing through Queen's, Ulster University and the health service, and it doesn't have many nights of its own yet. Our show is a comedy night made for singles.",
       },
       {
-        q: "Where do South Asian singles in Belfast actually meet?",
-        a: "Queen's and Ulster campuses, the Royal Victoria's cohorts, the growing tech sector and the Cathedral Quarter on weekends. A young community in a city that loves a night out, minus the one night built for them.",
+        q: "Where do South Asian singles meet in Belfast?",
+        a: "At Queen's and Ulster, among staff at the Royal Victoria, in the tech sector and in the Cathedral Quarter at the weekend.",
       },
       {
-        q: "Is the Belfast desi community big enough?",
-        a: "Growing faster than any UK region's from a standing start, and tight in the way new communities are. A compact Belfast room with the city's storytelling culture will punch far above its census weight.",
+        q: "Is Belfast's desi community big enough for a show?",
+        a: "We think so. It's growing quickly and it's close in the way new communities are. Belfast also loves a night out. There's no date yet, so join the waitlist if you'd come.",
       },
     ],
     sections: [
@@ -3398,27 +3398,27 @@ export const ukCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Aberdeen?",
-        a: "No date confirmed yet. Aberdeen is on our UK expansion radar. Join the waitlist to be notified first.",
+        a: "No Aberdeen date yet. Join the waitlist and we'll let you know as soon as there is one.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. Aberdeen's South Asian community is predominantly oil industry professionals and university students, all English-comfortable and working in the language daily. The show fits naturally into an English-speaking Scottish city with a strong professional Indian community.",
+        q: "Is the show in English?",
+        a: "Yes. It's in English, which Aberdeen's South Asian students and oil industry professionals use every day anyway.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Aberdeen applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Aberdeen?",
+        a: "Yes. Apply any time. We keep your application active for 12 months and read every one.",
       },
       {
         q: "Is there Indian speed dating in Aberdeen?",
-        a: "The Granite City's desi singles have university circles, energy sector colleagues and a three hour drive to anything resembling a scene. Nothing local exists, which is exactly the kind of nothing we replace.",
+        a: "Not that we've found. Desi singles here have university circles, colleagues in the energy sector and a long drive to the nearest big scene. Our show is a live comedy dating night with a mixer afterwards.",
       },
       {
-        q: "Where do South Asian singles in Aberdeen actually meet?",
-        a: "Aberdeen and RGU campuses, the energy companies' offices and ARI's medical cohorts. Two distinct desi crowds, students and oil professionals, who share a city and no events.",
+        q: "Where do South Asian singles meet in Aberdeen?",
+        a: "At Aberdeen and RGU, in the energy companies' offices and among the medical staff at ARI. Students and oil professionals share the city and rarely the same events.",
       },
       {
-        q: "Is Aberdeen too remote for the tour?",
-        a: "Remote markets are loyalty markets. When the only desi singles night north of the central belt happens, the whole northeast of Scotland attends and remembers. That kind of room is worth the drive.",
+        q: "Is Aberdeen too far north for the tour?",
+        a: "We hope not. A city that far from the central belt tends to turn up when something finally comes to it. Join the waitlist so we know Aberdeen wants a date.",
       },
     ],
     sections: [

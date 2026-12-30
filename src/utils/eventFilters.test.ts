@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { events } from "@/data/events";
 import {
-  getPastDated,
   getPurchasableUpcoming,
   getUpcomingDated,
   isAwaitingOnSale,
@@ -93,29 +92,5 @@ describe("isAwaitingOnSale", () => {
       false,
     );
     expect(isAwaitingOnSale({}, now)).toBe(false);
-  });
-});
-
-describe("past show listing", () => {
-  it("lists past shows newest first and keeps canceled ones hidden", () => {
-    const show = (slug: string, isoDate: string) => ({
-      ...events[0],
-      slug,
-      isoDate,
-      hidden: false,
-      status: undefined,
-    });
-    const older = show("older", "2026-10-03");
-    const newer = show("newer", "2026-11-14");
-    const canceled = {
-      ...show("canceled", "2026-11-20"),
-      status: "canceled" as const,
-    };
-    const upcoming = show("upcoming", "2027-01-16");
-
-    expect(getPastDated([older, canceled, upcoming, newer], today)).toEqual([
-      newer,
-      older,
-    ]);
   });
 });

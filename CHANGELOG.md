@@ -2,8 +2,7 @@
 
 ## feat(seo): get every page that belongs in Google into Google (2026-12-29)
 
-- Show pages are linked from ticket cards and city pages, and past shows are
-  listed at the bottom of the tickets page.
+- Show pages for upcoming shows are linked from ticket cards and city pages.
 - The first mention of a city in an article links to its page.
 - Automatic related articles stay within the same topic.
 - City apply links, ticket tracking links and the sitemap no longer waste
@@ -11,6 +10,27 @@
 - The sitemap sends no date for an article whose update date is still in the future.
 - "Date to be announced" pages go to their city page, and a film title or a state
   name is no longer linked as a city.
+
+## content: all city and site FAQs rewritten (2026-12-30)
+
+- Every question and answer on the city pages, home, FAQ, desi events, sponsorship, celebrate, corporate and mixer pages is rewritten in plain short English.
+- Claims nothing backs up are gone ("first ever" boasts, promised venues, past gigs, presale promises). Manhattan no longer asks about old venues.
+
+## fix: past and canceled shows are no longer shown (2026-12-30)
+
+- The page for a past or canceled show now sends visitors to that city's page. Nothing on the site says a show was canceled. The record stays in events.ts.
+- "Tickets are on sale now" in city questions is now a link to the tickets.
+
+## content(cities): no venue promises outside New York (2026-12-30)
+
+- Los Angeles, San Francisco, Philadelphia and New Jersey pages no longer name a venue, since it can change between shows. A confirmed date still shows its venue.
+- New Jersey no longer says tickets are on sale for a show that is over.
+
+## fix: popup heading, coverage gate and local browser tests (2026-12-30)
+
+- The close button on the home page popup no longer covers its heading on phones.
+- The coverage check no longer counts type declarations and re-export lists as untested code.
+- The local browser tests for the home and tickets pages no longer fail on a part only the live site can load.
 
 ## feat(cities): a calmer city page with no jumping (2026-12-29)
 
@@ -104,6 +124,15 @@
 - The home hero shows the minutes of a show's start time (a 7:30 show read as 7 PM).
 - Unused PostHog preconnects removed: analytics goes through /ingest.
 - Pull request screenshots sample a page type when the whole template changes, so the job finishes inside its time limit.
+
+## fix(ci): PR screenshots list each change once (2026-12-29)
+
+- The description used to show every page that looked different, so one new footer link produced hundreds of pictures. It now lists each distinct change once with the number of pages it is on, one phone picture with BEFORE and AFTER side by side and the desktop view folded away. Limits are 12 items and 16 pictures. Replaying the Toronto show PR gives 12 items and 16 pictures instead of 334 images.
+- Each page is compared block by block (navigation, each section, footer), so content added higher up no longer marks everything below it as changed. A stylesheet change is checked even when text changed in the same PR, on a sample of pages, and the description says how many were opened.
+- The shader background and other canvas drawings are left out of the pictures because they draw differently on every load.
+- A picture or font file replaced under the same name is now noticed and pictured, including names with spaces or brackets. So is a border that got thicker, even by one pixel.
+- A page that will not load is listed as not pictured while the other pictures still publish.
+- Long sections are cropped to the change itself, restyled content gets the pink box too and FAQ answers are opened before each picture. If the pictures cannot be taken or published, the description says so instead of showing pictures from an older commit.
 
 ## content(journal): link the India dating app guide with related India articles (2026-12-30)
 

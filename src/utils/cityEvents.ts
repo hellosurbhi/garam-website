@@ -16,6 +16,7 @@ import {
 } from "./eventDate";
 import { formatVenueAddress } from "./eventCity";
 import { showDay } from "./eventZone";
+import { vendorFromUrl } from "../lib/analyticsCapture";
 
 /** True when there is somewhere to buy. "" and "#" both mean no link yet. */
 export function hasTicketLink(e: EventEntry): boolean {
@@ -198,7 +199,7 @@ export function resolveCityBadge(
 // broad: dropping a good waitlist answer on a live page costs nothing, keeping
 // a stale one tells visitors there is no date.
 const STALE_PHRASES =
-  /waitlist|presale|\btbd\b|no (confirmed )?date|date (is |has )?(not|n't|yet)|not (yet )?(been )?(confirmed|announced)|(first|next) show|first to know|when we (announce|confirm|land)|is coming to|before tickets go public|stay tuned/i;
+  /waitlist|presale|\btbd\b|no (confirmed )?date|date (is |has )?(not|n't|yet)|not (yet )?(been )?(confirmed|announced)|(first|next) show|first to know|when we (announce|confirm|land)|is coming to|before tickets go public|stay tuned|(announced|listed) with each date/i;
 
 /** Clock times ("7 PM", "7:30 PM") in stored copy go stale when a show moves. */
 const CLOCK_TIME = /\b\d{1,2}(:\d{2})?\s?(am|pm)\b/i;
@@ -293,7 +294,7 @@ export function buildLiveCityCopy(
       ? "Tickets are not on sale yet."
       : soon
         ? `Tickets go on sale ${formatOnSaleDate(live.onSaleAt!, live.timezone)}.`
-        : "Tickets are on sale now.";
+        : `<a href="/api/go/${live.slug}" target="_blank" rel="noopener" data-go-ticket data-event-slug="${live.slug}" data-event-vendor="${vendorFromUrl(live.url)}" data-event-city="${city.displayName}" data-event-date="${live.isoDate}" data-cta-position="city_faq" data-cta-text="Tickets are on sale now">Tickets are on sale now</a>.`;
   const where = venue
     ? [venue, live.venue?.streetAddress].filter(Boolean).join(", ")
     : `${city.displayName}`;

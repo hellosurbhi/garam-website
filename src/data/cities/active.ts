@@ -46,36 +46,36 @@ export const activeCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "How often does Garam Masala Dating run in Manhattan?",
-        a: "Shows are at City Winery NYC in Chelsea. Check our tickets page for the next confirmed date.",
+        q: "How often is the show in Manhattan?",
+        a: "New York is home, so Manhattan gets more shows than any other city. We play City Winery NYC in Chelsea, and upcoming dates are on our tickets page.",
       },
       {
-        q: "Did Garam Masala Dating change venues in Manhattan?",
-        a: "The show has developed at some of New York's most respected comedy rooms, from Broadway Comedy Club to Top Secret Comedy Club, and now calls City Winery NYC in Chelsea home.",
+        q: "When should I get to the Manhattan show?",
+        a: "Doors open 30 minutes early, so come in time to grab a drink and find your seat.",
       },
       {
         q: "What happens at a Garam Masala Dating show?",
-        a: "Real singles go on live dates on stage while the audience watches, reacts, and picks favorites. Before and after the stage portion, the entire room mingles. It is part comedy, part dating, part social event.",
+        a: "Real singles go on blind dates on stage while the audience watches, reacts and picks favorites. Everyone mingles before and after, so you get a comedy show and a mixer in one night.",
       },
       {
         q: "How do I apply to be a contestant on the Manhattan show?",
-        a: "Fill out the application on our apply page. We cast from our active applicant pool for each show. New York applicants are reviewed on a rolling basis.",
+        a: "Fill out the form on our apply page. We read New York applications on a rolling basis and cast each show from that pool.",
       },
       {
-        q: "Is Garam Masala Dating only for South Asian people?",
-        a: "The show is built around the South Asian singles experience, but the audience is open to everyone. Our crowd is desi, culturally adjacent, and genuinely curious.",
+        q: "Do I have to be South Asian to come?",
+        a: "No. The show is about South Asian dating life, but anyone can buy a ticket. The crowd is mostly desi, plus friends, partners and people who are just curious.",
       },
       {
         q: "Is this better than Indian speed dating in NYC?",
-        a: "Different animal. Speed dating is eight awkward mini interviews with a timer. Here you watch real blind dates on stage for 90 minutes, laugh with 250 people and then mingle in a room that is already warmed up. The connections happen because the pressure is gone, not scheduled.",
+        a: "We think so. Speed dating is eight awkward mini interviews with a timer. Here you watch real blind dates for 90 minutes, laugh with a room full of people and then mingle with a room that's already warmed up.",
       },
       {
         q: "Is the show a good date night if I'm not single?",
-        a: "Yes, and about half the room agrees with you. Couples and friend groups come for the comedy and the secondhand adrenaline of watching strangers flirt in public. Singles get the mixer. Everyone gets the show.",
+        a: "Yes. About half the room is couples and friend groups who come for the comedy and the thrill of watching strangers flirt in public. The mixer is there for the singles.",
       },
       {
         q: "Can I come alone?",
-        a: "Please do. Solo attendees have the best mixer outcomes because they actually talk to new people instead of huddling with their friends. The show gives everyone the same 90 minutes of shared material, so you will never be stuck without an opener.",
+        a: "Please do. People who come solo tend to meet the most new faces at the mixer, since they aren't huddled with friends. And after 90 minutes of watching the same dates, everyone has something to talk about.",
       },
     ],
     sections: [
@@ -140,31 +140,31 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "How often does the Jersey City show run?",
-        a: "New dates are posted on our events page as they're confirmed. Follow along there and grab tickets as soon as they go live.",
+        a: "There's no fixed schedule. New dates go up on our tickets page as we book them, and tickets go fast.",
       },
       {
         q: "Is the Jersey City show different from the Manhattan show?",
-        a: "Same format, same hosts, same energy. The difference is geography: this one's in Jersey City, so there's no trip into Manhattan required.",
+        a: "No. Same format, same hosts, same energy. You just skip the trip into Manhattan.",
       },
       {
         q: "Where is the Jersey City show?",
-        a: "In Jersey City, easily accessible from Hoboken, Newport, Weehawken, and the rest of Hudson County. No trip into Manhattan required. Exact venue is posted with each show date on our events page.",
+        a: "In Jersey City, an easy trip from Hoboken, Newport, Weehawken and the rest of Hudson County. The venue is posted with each show date on our tickets page.",
       },
       {
         q: "Can I apply to be a contestant for the JC show?",
-        a: "Yes. Apply on our apply page and note Jersey City as your preferred location. We cast from our applicant pool for each show date.",
+        a: "Yes. Fill out the form on our apply page and pick Jersey City as your preferred location. We cast each show from our applicant pool.",
       },
       {
         q: "Is there Indian speed dating in Jersey City?",
-        a: "Hudson County's desi singles mostly get pointed at Manhattan events. This is the local alternative: a live comedy dating show and mixer on your side of the river, sized so you actually meet the people you noticed across the room.",
+        a: "Not much. Desi singles in Hudson County mostly get pointed at Manhattan events. This is the local option: a live comedy dating show and mixer on your side of the river, small enough that you can actually talk to the person you noticed across the room.",
       },
       {
         q: "Where do South Asian singles in Hudson County meet?",
-        a: "Newport happy hours, India Square on Newark Avenue, Hoboken bar crawls where the desi crowd finds itself by accident. Community is everywhere, but a room built for meeting someone did not exist here until this show.",
+        a: "Newport happy hours, India Square on Newark Avenue and Hoboken bars where the desi crowd finds each other by accident. There's community everywhere, but until this show there was no room built for meeting someone.",
       },
       {
         q: "Is the JC show good for a first date or a group night?",
-        a: "Both. Watching strangers navigate a blind date is elite first date material because it hands you two hours of conversation. Groups love it for the same reason. Singles should stay for the mixer either way.",
+        a: "Both. Watching strangers get through a blind date gives you plenty to talk about afterward, whether you came with a date or with friends. If you're single, stay for the mixer.",
       },
     ],
     sections: [
@@ -228,31 +228,31 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to San Diego?",
-        a: "No date is confirmed yet. We are actively planning our first San Diego show and the waitlist helps us determine timing. Join and you will be first to know.",
+        a: "There's no San Diego date yet. Join the waitlist and we'll email you the day one is booked.",
       },
       {
         q: "How do I get on the San Diego waitlist?",
-        a: "Hit the waitlist button and drop your email. San Diego waitlist members get presale ticket access and casting consideration ahead of the general public when we confirm a UTC or Mira Mesa venue.",
+        a: "Tap the waitlist button and leave your email. People on the waitlist get presale tickets and a first look at casting before anyone else.",
       },
       {
-        q: "Can I apply to be on the show before a date is announced?",
-        a: "Yes. Apply now. Applications stay active for 12 months and San Diego applicants will be prioritized when we confirm a date.",
+        q: "Can I apply before a date is announced?",
+        a: "Yes. Apply now and join the waitlist too. Applications stay active for 12 months and San Diego applicants go to the front of the line once a date is booked.",
       },
       {
-        q: "How many people attend a Garam Masala Dating show?",
-        a: "Our NYC shows sell out at 250 people. Touring shows run 100 to 200 depending on venue.",
+        q: "How many people come to a Garam Masala Dating show?",
+        a: "About 250 in New York, where we sell out. On tour it's 100 to 200, depending on the venue.",
       },
       {
         q: "Is there Indian speed dating in San Diego?",
-        a: "San Diego's desi singles get community events and the occasional LA trek up the 5. No recurring singles night exists here, which for a metro with this much biotech and defense tech talent is a genuine oversight. We correct oversights.",
+        a: "Not regularly. San Diego's desi singles get community events and the occasional drive up the 5 to LA, but no singles night of their own. For a city with this much biotech and defense tech talent, that's a real miss.",
       },
       {
         q: "Where do South Asian singles in San Diego actually meet?",
-        a: "The UTC and Sorrento Valley biotech corridor, UCSD's campus orbit, Mira Mesa's desi commercial strip and community events built for families. Proximity everywhere, occasions nowhere.",
+        a: "Around the UTC and Sorrento Valley biotech offices, at UCSD, on Mira Mesa's desi strip and at community events built for families. Lots of desi people nearby, very few nights meant for meeting one.",
       },
       {
-        q: "Is the LA show close enough for San Diego?",
-        a: "Two hours each way on a Friday is a commitment, and plenty of San Diegans have made it. The waitlist is how you tell us to stop making you. Local numbers bring the local show.",
+        q: "Do I have to drive to LA to see the show?",
+        a: "We'd rather you didn't. Two hours each way is a lot for a night out. Join the San Diego waitlist, because local signups are what bring a local date.",
       },
     ],
     sections: [
@@ -278,14 +278,14 @@ export const activeCities: Record<string, CityData> = {
     displayName: "Los Angeles",
     titleTag: "LA South Asian Dating Show",
     metaDescription:
-      "Garam Masala Dating brings live desi comedy and blind dates to Lyric Hyperion Theater & Cafe in Los Angeles. Find upcoming shows and ticket links.",
+      "Garam Masala Dating brings live desi comedy and blind dates to Los Angeles. Join the waitlist to hear first when the next date is announced.",
     h1: "New York Built It. LA Is Next.",
     status: "active",
     badgeLabel: "Upcoming Show",
     bodyParagraphs: [
       "New York has been doing this for over a year. LA is next.",
       "The Los Angeles South Asian community runs from Artesia to Koreatown to Woodland Hills. Half a million people, dozens of zip codes, and a dating scene that still bottoms out at Dil Mil and temple events. There is a real gap here.",
-      "Garam Masala Dating is bringing its live format to Lyric Hyperion Theater & Cafe. Join the waitlist to hear first when the next date is announced.",
+      "Garam Masala Dating is bringing its live format back to Los Angeles. Join the waitlist to hear first when the next date is announced.",
       "If you want to be a contestant at the LA show, apply below.",
     ],
     ctas: [
@@ -316,31 +316,31 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Los Angeles?",
-        a: "The Los Angeles show is on hold. Join the waitlist on this page to hear first when the next date is announced.",
+        a: "There's no LA date on the calendar yet. Join the waitlist and you'll get an email the day we book one.",
       },
       {
         q: "Where will the LA show be held?",
-        a: "Our last Los Angeles show was at Lyric Hyperion Theater & Cafe, 2106 Hyperion Avenue. Join the waitlist to hear first when the next date and venue are announced.",
+        a: "We don't have a venue yet. It gets booked along with the date, and the waitlist hears about both first.",
       },
       {
         q: "Can I apply to be on the show?",
-        a: "Yes. Apply now. We cast from our active applicant pool for each touring date. LA applicants will be prioritized for the LA show.",
+        a: "Yes, any time. We cast every tour stop from our applicant pool, and LA applicants get first pick for LA.",
       },
       {
-        q: "Is Garam Masala Dating only for South Asian people?",
-        a: "The show focuses on the South Asian singles experience but the audience is open to everyone. Our NYC crowd is desi, culturally adjacent, or genuinely curious.",
+        q: "Do I have to be South Asian to come?",
+        a: "No. The show is about South Asian dating life, but anyone can come. Our New York crowd is desi, desi-adjacent or just curious.",
       },
       {
         q: "Is there Indian speed dating in Los Angeles?",
-        a: "LA gets occasional desi speed dating and Bollywood nights, scattered across a metro that takes 90 minutes to cross. A live comedy dating show gives the whole scene one room and one reason to show up, which matters more here than in any other city we play.",
+        a: "Now and then. LA gets the occasional desi speed dating event or Bollywood night, spread across a city that takes 90 minutes to cross. A live comedy dating show gives everyone one room and one reason to make the drive.",
       },
       {
         q: "Where do South Asian singles in LA actually meet?",
-        a: "Artesia's Little India for food, Culver City and Koreatown happy hours, industry parties if you are lucky and the same three apps everyone else is tired of. Half a million South Asians, no dedicated singles night. That is the gap.",
+        a: "Artesia's Little India for food, happy hours in Culver City and Koreatown, an industry party if you're lucky and the same three apps everyone is tired of. Half a million South Asians and no singles night built for them.",
       },
       {
         q: "Will the LA show have the same energy as New York?",
-        a: "The format travels because the cast is local. LA supplies its own daters, its own volunteers and its own specific chaos. Based on our waitlist, the LA shows skew slightly more entertainment industry and slightly more shameless, which is exactly what the stage wants.",
+        a: "Yes, because the cast is local. LA brings its own daters, its own volunteers and its own kind of chaos.",
       },
     ],
     sections: [
@@ -373,7 +373,7 @@ export const activeCities: Record<string, CityData> = {
     bodyParagraphs: [
       "The Bay Area has more South Asian professionals per square mile than almost anywhere outside of South Asia. The dating scene looks exactly like you would expect: everyone is on the apps, everyone is also always working, and the one IRL event you attended was a networking mixer that should have been an email.",
       "Garam Masala Dating is now running shows in San Francisco. Real singles volunteer for live dates on stage while a packed room watches it unfold. Before and after, the whole crowd mingles. It is part comedy, part dating show, part social event. The format that sells out in New York every few weeks.",
-      "Shows are at The Faight Collective on Haight Street in San Francisco. Grab tickets for the next one. If you want to be on stage instead of in the audience, apply to be a contestant.",
+      "The venue for the next San Francisco show is announced along with the date. Join the waitlist to hear first. If you want to be on stage instead of in the audience, apply to be a contestant.",
     ],
     ctas: [
       {
@@ -386,7 +386,6 @@ export const activeCities: Record<string, CityData> = {
     addressLocality: "San Francisco",
     addressRegion: "CA",
     addressCountry: "US",
-    venueName: "The Faight Collective",
     region: "US West",
     nearbyCities: [
       "san-jose",
@@ -405,27 +404,27 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "How often does Garam Masala Dating run in San Francisco?",
-        a: "We are actively adding SF show dates. Check the tickets section on this page for the latest dates at The Faight Collective on Haight Street.",
+        a: "There's no fixed schedule. We add San Francisco dates as we book them, and each one goes up on our tickets page with its venue.",
       },
       {
         q: "Where is the San Francisco show held?",
-        a: "At The Faight Collective, 473A Haight St, San Francisco. Doors open 30 minutes before showtime.",
+        a: "It changes. Each San Francisco date gets its own venue, and the waitlist hears where as soon as it's booked.",
       },
       {
         q: "I work in tech. Can I apply to be on the show?",
-        a: "Absolutely. Apply now and select San Francisco as your preferred city. Bay Area applicants are prioritized for SF show dates.",
+        a: "Yes, and you won't be the only one. Apply and pick San Francisco as your city. Bay Area applicants get first pick for SF dates.",
       },
       {
         q: "Is there Indian speed dating in San Francisco?",
-        a: "The Bay's desi speed dating events exist and they feel like a series of coffee chats with a bell. Our format warms up the entire room with 90 minutes of live blind dates and comedy first, so the mingling starts itself. Different physics, better outcomes.",
+        a: "There is, and it feels like a round of coffee chats with a bell. We do it differently: 90 minutes of live blind dates and comedy warm up the whole room first, so by the mixer people are already talking.",
       },
       {
         q: "Where do South Asian singles in SF actually meet?",
-        a: "Work, climbing gyms, run clubs and apps whose pools everyone exhausted in 2023. The city's desi singles are surrounded by more single desis than almost anywhere on earth and still report having nowhere to meet. The show is the fix for exactly that.",
+        a: "Work, climbing gyms, run clubs and apps everyone swiped through back in 2023. SF has more single desis than almost anywhere, and they still say there's nowhere to meet. That's the problem this show fixes.",
       },
       {
         q: "Is the SF show worth it if I live in the South Bay or East Bay?",
-        a: "Yes, and you will not be alone: every SF show pulls a caravan from Fremont, Sunnyvale and Oakland. If the trek is genuinely impossible, join the San Jose waitlist too, because South Bay demand decides how fast that show happens.",
+        a: "Yes. People drive in from Fremont, Sunnyvale and Oakland for it. If the trip really is too much, join the San Jose waitlist, because South Bay signups decide how soon that one happens.",
       },
     ],
     sections: [
@@ -438,9 +437,9 @@ export const activeCities: Record<string, CityData> = {
         ],
       },
       {
-        heading: "What the Haight Street show is actually like",
+        heading: "What the San Francisco show is actually like",
         paragraphs: [
-          "The Faight Collective room runs closer and louder than a standard comedy club, which suits this format perfectly. Two Bay Area singles who have never met go on a live first date, hosts Surbhi and Wyatt run the chaos, the audience votes and the mixer after fills the space with people comparing notes on what they just watched. It is the rare SF event where phones stay in pockets because the room is more interesting.",
+          "This format suits a room that runs close and loud. Two Bay Area singles who have never met go on a live first date, hosts Surbhi and Wyatt run the chaos, the audience votes and the mixer after fills the space with people comparing notes on what they just watched. It is the rare SF event where phones stay in pockets because the room is more interesting.",
           "Tickets move fast in this market, so buy early, and if you have ever narrated your own dating life in a sprint retro, apply to be a contestant. The stage was built for you.",
         ],
       },
@@ -485,27 +484,27 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Salt Lake City?",
-        a: "No date is confirmed yet. We are gauging interest through the waitlist. Co-host Wyatt Feegrado is performing in SLC on June 26, which helps us build local awareness.",
+        a: "There's no Salt Lake City date yet. We're using the waitlist to see how many people want one, so join and we'll email you if a show is booked.",
       },
       {
-        q: "Is there a large enough desi community in SLC for this?",
-        a: "The South Asian population in the Salt Lake metro has grown significantly, especially with tech companies and healthcare expanding in the area. The waitlist helps us confirm demand.",
+        q: "Is the desi community in SLC big enough for this?",
+        a: "We think so. Salt Lake's South Asian population has grown a lot as tech and healthcare have expanded here. The waitlist is how we find out for sure.",
       },
       {
-        q: "Can I apply to be a contestant before a date is announced?",
-        a: "Yes. Apply now. Applications stay active for 12 months and SLC applicants will be prioritized when we confirm a date.",
+        q: "Can I apply before a date is announced?",
+        a: "Yes. Apply now and join the waitlist while you're at it. We keep applications active for 12 months, and SLC applicants get priority if a date is booked.",
       },
       {
         q: "Is there Indian speed dating in Salt Lake City?",
-        a: "Utah has never had a desi singles event. The Silicon Slopes tech boom brought the community, the University of Utah keeps feeding it and the first show here becomes the scene's founding story by default.",
+        a: "Not that we've found. The Silicon Slopes tech boom brought the community and the University of Utah keeps adding to it, but nobody has built a singles night for it. The waitlist is how that changes.",
       },
       {
         q: "Where do South Asian singles in SLC actually meet?",
-        a: "Silicon Slopes campuses from Lehi to Draper, University of Utah circles and a community small enough that everyone has met at exactly one Diwali event. Structured occasions are the missing piece.",
+        a: "Silicon Slopes offices from Lehi to Draper, University of Utah circles and that one Diwali party where everybody has already met everybody. What's missing is a night that's actually meant for dating.",
       },
       {
-        q: "Does the show work in a smaller desi market like Utah?",
-        a: "Small markets are our loudest rooms because the night actually matters. When the whole scene shares one room for the first time, the mixer does a year of introductions in an hour.",
+        q: "Does the show work in a smaller desi community like Utah's?",
+        a: "Yes. Smaller cities give us our loudest rooms, because the night matters more. Put the whole scene in one room and the mixer does a year of introductions in an hour.",
       },
     ],
     sections: [
@@ -531,14 +530,14 @@ export const activeCities: Record<string, CityData> = {
     displayName: "Philadelphia",
     titleTag: "Philly Desi Singles Night",
     metaDescription:
-      "Garam Masala Dating is now in Philly. Live desi dating show and mixer at Next In Line Comedy. Penn, Drexel, Main Line, Cherry Hill. Grab tickets.",
+      "Garam Masala Dating is now in Philly. Live desi dating show and mixer in Philadelphia. Penn, Drexel, Main Line, Cherry Hill. Grab tickets.",
     h1: "Live Comedy Dating for South Asian Singles in Philly",
     status: "active",
     badgeLabel: "Upcoming Show",
     bodyParagraphs: [
       "Philadelphia has four major universities, a massive medical community, and a South Asian population that stretches from Center City out to King of Prussia, Exton, and across the bridge into Cherry Hill. Penn, Drexel, Temple, Villanova. The talent pool is deep. The dating scene for desi singles? Not so much.",
       "Garam Masala Dating is now running shows in Philadelphia. Real contestants go on live dates on stage while a packed room watches, reacts, and picks favorites. Before and after, the entire crowd mingles. The format that sells out in New York every few weeks, now in your city.",
-      "Shows are at Next In Line Comedy, 1025 Hamilton Street in Philadelphia. Grab tickets for the next one. The King of Prussia and Main Line suburbs, Cherry Hill, University City, Center City: everyone is welcome and the room is exactly what you think it is.",
+      "The venue for each Philadelphia show is listed with its date. Grab tickets when one is on sale. The King of Prussia and Main Line suburbs, Cherry Hill, University City, Center City: everyone is welcome and the room is exactly what you think it is.",
       "If you want to be on stage instead of in the audience, apply to be a contestant. You already know how to rep your city.",
     ],
     ctas: [
@@ -552,7 +551,6 @@ export const activeCities: Record<string, CityData> = {
     addressLocality: "Philadelphia",
     addressRegion: "PA",
     addressCountry: "US",
-    venueName: "Next In Line Comedy",
     region: "US Northeast",
     nearbyCities: [
       "edison",
@@ -571,27 +569,27 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "Where is the Philadelphia show held?",
-        a: "At Next In Line Comedy, 1025 Hamilton Street, Philadelphia, PA 19123. Check the tickets section on this page for the latest show dates.",
+        a: "It moves around. The venue is listed with each date on our tickets page.",
       },
       {
         q: "Will the show be in Center City or the suburbs?",
-        a: "Next In Line Comedy on Hamilton Street is accessible from Center City, University City, and the surrounding neighborhoods. The Main Line and Cherry Hill are a short drive.",
+        a: "It depends on the show. The venue is listed with each date, so check it before you plan the trip in from Center City, University City, the Main Line or Cherry Hill.",
       },
       {
         q: "How do I apply to be a contestant for the Philly show?",
-        a: "Apply on our apply page and select Philadelphia as your preferred city. Philadelphia applicants are prioritized for Philly show dates.",
+        a: "Fill out the form on our apply page and pick Philadelphia as your city. Philly applicants get first pick for Philly shows.",
       },
       {
         q: "Is there Indian speed dating in Philadelphia?",
-        a: "Rarely, and when it happens it is a quiet room near a university. Philly's desi singles deserve a night with actual energy: live blind dates on stage, a crowd with opinions and a mixer where the ice is already broken. That is this show.",
+        a: "Rarely, and when it does happen it's a quiet room near a university. This show is louder: live blind dates on stage, a crowd with opinions and a mixer where the ice is already broken.",
       },
       {
         q: "Where do South Asian singles in Philly actually meet?",
-        a: "Penn and Drexel grad circles, med campus friend groups, Chinatown Karaoke birthdays and the King of Prussia community events your parents know about before you do. All community, no singles night. We fixed that.",
+        a: "Penn and Drexel grad circles, med school friend groups, karaoke birthdays in Chinatown and the King of Prussia community events your parents hear about before you do. Plenty of community, but no singles night until this one.",
       },
       {
         q: "Is the show worth the trip from the Main Line or Cherry Hill?",
-        a: "The room regularly includes South Jersey and Main Line plates in the parking equation, yes. Hamilton Street is a short ride from 30th Street Station and the mixer alone beats anything running closer to home.",
+        a: "Yes. People regularly drive in from South Jersey and the Main Line, and the mixer alone beats anything closer to home.",
       },
     ],
     sections: [
@@ -603,9 +601,9 @@ export const activeCities: Record<string, CityData> = {
         ],
       },
       {
-        heading: "What the Hamilton Street show is like",
+        heading: "What the Philly show is like",
         paragraphs: [
-          "Next In Line Comedy gives the show a proper standup room: low ceiling, close seats, zero places for a blind date to hide. Two Philly singles meet on stage for the first time, the hosts run the date, the crowd reacts like it has money on the outcome and the mixer after collapses the distance between University City, Fishtown and the suburbs into one bar.",
+          "The show wants a proper standup room: low ceiling, close seats, zero places for a blind date to hide. Two Philly singles meet on stage for the first time, the hosts run the date, the crowd reacts like it has money on the outcome and the mixer after collapses the distance between University City, Fishtown and the suburbs into one bar.",
           "Grab tickets before the next one sells through, or apply to be a contestant and show the city what confident looks like north of Washington Avenue.",
         ],
       },
@@ -656,27 +654,27 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Denver?",
-        a: "No date is confirmed yet. Co-host Wyatt Feegrado is performing at Comedy Works on June 28, and we are using that to gauge Denver interest. Join the waitlist to be notified first.",
+        a: "There's no Denver date yet. Join the waitlist and you'll be the first to hear if we book one.",
       },
       {
         q: "Where would the Denver show be held?",
-        a: "Venue is TBD. We are evaluating comedy clubs and event spaces in the Denver metro area. Waitlist members will be the first to know.",
+        a: "We haven't picked a venue. We're looking at comedy clubs and event spaces around the Denver metro, and the waitlist will hear first.",
       },
       {
-        q: "Can I apply to be a contestant before a Denver date is announced?",
-        a: "Yes. Apply now. Applications stay active for 12 months and Denver applicants will be prioritized when we confirm a date.",
+        q: "Can I apply before a date is announced?",
+        a: "Yes, go ahead and apply, then join the waitlist. Your application stays active for 12 months and Denver applicants are first in line when a date is booked.",
       },
       {
         q: "Is there Indian speed dating in Denver?",
-        a: "Denver's desi singles have community events, hiking groups where everyone is already coupled and no singles night of their own. For a metro pulling this much young tech and aerospace talent, that gap is overdue for closing.",
+        a: "Not really. Denver's desi singles have community events and hiking groups where everyone is already coupled up, but no singles night of their own. For a city pulling in this much young tech and aerospace talent, that's overdue.",
       },
       {
         q: "Where do South Asian singles in Denver actually meet?",
-        a: "The DTC and Boulder tech corridors, Anschutz medical campus, aerospace floors around the metro and trailheads at 6am, which is a friendship venue, not a dating one. The scene needs a room with drinks and intent.",
+        a: "The DTC and Boulder tech offices, the Anschutz medical campus, aerospace jobs around the metro and trailheads at sunrise, which are great for making friends and bad for dating. What's missing is a room with drinks where everyone came to meet someone.",
       },
       {
-        q: "Would Boulder come down for a Denver show?",
-        a: "Boulder's desi grad students and tech workers are 35 minutes away with nothing comparable up the hill. A RiNo or LoDo venue pulls the whole Front Range, and the waitlist numbers say Boulder knows it.",
+        q: "Would people in Boulder come down for a Denver show?",
+        a: "We think so. Boulder's desi grad students and tech workers are 35 minutes away with nothing like this up the hill, and plenty of them are already on the Denver waitlist.",
       },
     ],
     sections: [

@@ -37,27 +37,27 @@ export const southeastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Bangkok?",
-        a: "No date confirmed yet. Bangkok is part of our Southeast Asia expansion. Join the waitlist to be notified first.",
+        a: "No Bangkok date yet. Join the waitlist and we'll let you know when one is booked.",
       },
       {
-        q: "Will the show be in English or Thai?",
-        a: "The show runs in English, which works in Bangkok because the South Asian professional and expat community is comfortable in English.",
+        q: "Is the show in English or Thai?",
+        a: "English. The whole show is in English.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Bangkok applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Bangkok?",
+        a: "Yes, applications are open. They stay active for 12 months, so apply now.",
       },
       {
         q: "Is there Indian speed dating in Bangkok?",
-        a: "Bangkok has expat mixers for every industry and nothing for its century-old desi community plus the new expat wave. A live comedy dating show bridges Phahurat's heritage crowd and the Sukhumvit professionals in one night.",
+        a: "Not that we've found. Bangkok has an expat mixer for every industry, and the show is a comedy night for the desi crowd with a live first date and a mixer.",
       },
       {
-        q: "Where do desi singles in Bangkok actually meet?",
-        a: "Sukhumvit's expat circuit, Phahurat's community institutions, the international firms' offices and each other's Instagram stories. Two desi Bangkoks, zero shared occasions.",
+        q: "Where do desi singles meet in Bangkok?",
+        a: "Sukhumvit's expat scene, community spots around Phahurat, the office and each other's Instagram stories. The show is a chance to meet in person.",
       },
       {
-        q: "Will the show suit the expat crowd or the settled community?",
-        a: "Both by design. The format needs no local context beyond being single, and the mixer thrives on exactly the mix Bangkok's desi scene never engineers on its own.",
+        q: "Is the show for expats or for families who've been here for generations?",
+        a: "Both. You only need to be up for a laugh, and the mixer is a good place for the two crowds to meet.",
       },
     ],
     sections: [
@@ -114,27 +114,27 @@ export const southeastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Chiang Mai?",
-        a: "No date confirmed yet. Chiang Mai is part of our Southeast Asia expansion. Join the waitlist to be notified first.",
+        a: "Chiang Mai isn't booked yet. Join the waitlist and we'll email you the date when there is one.",
       },
       {
-        q: "Is this for digital nomads or long term residents?",
-        a: "Both. The show attracts anyone who is single and interested. Chiang Mai's mix of nomads and residents would create a unique audience.",
+        q: "Is this for digital nomads or long-term residents?",
+        a: "Both. Anyone who wants a fun night out is welcome, whether you've been here a month or ten years.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Chiang Mai applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Chiang Mai?",
+        a: "Yes. A small scene needs brave people, so apply. Your form is good for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Chiang Mai?",
-        a: "Chiang Mai has coworking mixers, crypto meetups and retreats for every ailment, and nothing for the desi nomads and expats who quietly fill them all. A dating show is the event this city's event culture forgot.",
+        a: "We haven't seen any. Chiang Mai has a meetup for nearly everything else. The show is the one it's missing: comedy, a real first date on stage and a mixer.",
       },
       {
-        q: "Where do desi singles in Chiang Mai actually meet?",
-        a: "Nimman's cafes, coworking spaces and the digital nomad event circuit, where everyone is networking and nobody is flirting on the record. We change the record.",
+        q: "Where do desi singles meet in Chiang Mai?",
+        a: "Cafes in Nimman, coworking spaces and nomad meetups where everyone is technically networking. The mixer after the show is for people who'd like to drop the technically.",
       },
       {
-        q: "Is a nomad crowd too transient for a dating show?",
-        a: "Transience is the point: everyone here is between chapters and open to plot developments. The mixer works better when nobody is guarding a five year plan.",
+        q: "I'm only in Chiang Mai for a few months. Should I bother signing up?",
+        a: "Yes. Join the waitlist and we'll email you the date, and you can see then whether you're still in town.",
       },
     ],
     sections: [
@@ -195,27 +195,27 @@ export const southeastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Ho Chi Minh City?",
-        a: "No date confirmed yet. Saigon is part of our Southeast Asia expansion. Join the waitlist to be notified first.",
+        a: "No date for Ho Chi Minh City yet. Join the waitlist and you'll hear as soon as one is set.",
       },
       {
-        q: "Will the show be in English?",
-        a: "Yes. The show runs in English. The South Asian professional community in HCMC is comfortable in English.",
+        q: "Is the show in English?",
+        a: "Yes, all of it, from the first joke to the audience vote.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. HCMC applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Ho Chi Minh City?",
+        a: "Yes, applications are open. Apply now and we'll keep yours active for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Ho Chi Minh City?",
-        a: "Saigon's desi expats have industry happy hours and a community small enough to fit in two group chats. No dating events exist, which makes the first one a community festival with a format.",
+        a: "None that we know of. The show is a comedy night where two singles go on a first date on stage, and everyone gets to mingle at the mixer after.",
       },
       {
-        q: "Where do desi singles in Saigon actually meet?",
-        a: "District 1 and Thao Dien's expat circuits, the IT and manufacturing employers and the same handful of Indian restaurants where everyone waves at everyone. Small pool, full context, no occasions.",
+        q: "Where do desi singles meet in Saigon?",
+        a: "District 1 and Thao Dien, work events and the handful of Indian restaurants where everyone waves at everyone. The show is a night to do more than wave.",
       },
       {
-        q: "Is the HCMC desi community big enough for a show?",
-        a: "Growing fast on the back of IT and manufacturing investment, and small communities produce the most committed rooms. Everyone attends the only event, and everyone remembers it.",
+        q: "Is the desi community here big enough for a show?",
+        a: "We think so. The show works in a small room, and everyone is welcome whether or not they're desi.",
       },
     ],
     sections: [
@@ -273,27 +273,27 @@ export const southeastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Manila?",
-        a: "No date confirmed yet. Manila is part of our Southeast Asia expansion. Join the waitlist to be notified first.",
+        a: "Manila doesn't have a date yet. Join the waitlist and we'll email you when it does.",
       },
       {
         q: "Will the show be in Makati or BGC?",
-        a: "Venue TBD. We are evaluating spaces in Metro Manila accessible to the professional and student communities. Waitlist members will be first to know.",
+        a: "We haven't chosen a venue yet. The waitlist will hear where as soon as it's booked.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Manila applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Manila?",
+        a: "Yes. Apply today and we'll hang on to your Manila application for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Manila?",
-        a: "Manila's desi community spans generations of Sindhi trading families and a new professional wave, with community events for the former and nothing for the latter. A live show serves both and dresses up well, which Manila appreciates.",
+        a: "Not that we've found. The show is a livelier night out: comedians, a first date on stage and a mixer afterwards.",
       },
       {
-        q: "Where do desi singles in Manila actually meet?",
-        a: "Makati and BGC's professional circuits, the international schools' alumni networks, the settled community's institutions and Poblacion on weekends. The scene has layers that never mix. Mixing is the product.",
+        q: "Where do desi singles meet in Manila?",
+        a: "Work in Makati and BGC, school alumni networks, community gatherings and Poblacion on weekends. The show gets those circles into the same room.",
       },
       {
-        q: "Will the show fit Manila's going-out culture?",
-        a: "A city that treats every night out as an occasion and every videoke session as a performance? The audience votes will be operatic and the mixer will have a dress code by popular demand.",
+        q: "What's a night at the show like?",
+        a: "It's a proper night out. You watch a live first date with two comedians hosting, vote on whether they get a second one and then stay for the mixer.",
       },
     ],
     sections: [
@@ -350,27 +350,27 @@ export const southeastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Colombo?",
-        a: "No date confirmed yet. Colombo is part of our South Asia expansion. Join the waitlist to be notified first.",
+        a: "No Colombo date yet. Join the waitlist and we'll tell you when one is booked.",
       },
       {
-        q: "Will the show be in English, Sinhala, or Tamil?",
-        a: "The show runs in English. Colombo's professional and university crowd is comfortable in English, though the hosts may mix in context as needed.",
+        q: "Is the show in English, Sinhala or Tamil?",
+        a: "English. The show runs in English from start to finish.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Colombo applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Colombo?",
+        a: "Yes, applications are open and stay active for 12 months. Apply now and we'll get in touch if you're chosen.",
       },
       {
         q: "Is there speed dating in Colombo?",
-        a: "Colombo's singles events are rare, quiet and instantly reported to three aunties. A live comedy dating show gives the city what it actually wants: a packed event worth dressing for, with the meeting-someone part built in.",
+        a: "Not much that we've found, and whatever there is gets reported to three aunties by morning. A comedy show is better cover: you came for the jokes and stayed for the mixer.",
       },
       {
-        q: "Where do singles in Colombo actually meet?",
-        a: "University circles, the corporate towers of Colombo 2 and 3, Wellawatte and Dehiwala community life and whatever event everyone decides matters that month. The city packs out anything good. We intend to be the thing that is good.",
+        q: "Where do singles meet in Colombo?",
+        a: "University, offices in Colombo 2 and 3, community life in Wellawatte and Dehiwala and whatever event everyone has decided matters this month. We'd like the show to be that event.",
       },
       {
-        q: "Will the show respect Colombo's social sensitivities?",
-        a: "The format is voluntary at every step and the audience just watches and votes. Colombo crowds are famously warm once the lights go down, and the mixer gives cover to everyone who officially came for the comedy.",
+        q: "Is it awkward to go to a dating show in Colombo?",
+        a: "It doesn't have to be. Nobody goes on stage without agreeing, and most people just watch, laugh and vote.",
       },
     ],
     sections: [
@@ -428,27 +428,27 @@ export const southeastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Kandy?",
-        a: "No date confirmed yet. Kandy is on our radar as a unique South Asian tour stop. Join the waitlist to be notified first.",
+        a: "Kandy isn't booked yet. Join the waitlist and we'll email you when there's a date.",
       },
       {
-        q: "Will people drive from Colombo?",
-        a: "Possibly. A show in Kandy would feel like a destination event. The hill country setting and the Peradeniya community make it worth the trip.",
+        q: "Can I come up from Colombo?",
+        a: "Yes, everyone's welcome. A weekend in Kandy is a good excuse anyway.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Kandy applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Kandy?",
+        a: "Yes, and we'd love to hear from hill country singles. Applications last 12 months.",
       },
       {
         q: "Is there speed dating in Kandy?",
-        a: "Kandy has never had a singles event of any kind. Peradeniya's campus community and the hill capital's established families both run on introductions with official channels. We are the unofficial channel with a stage.",
+        a: "None that we know of. Introductions here usually go through family. The show is a comedy night with a real first date on stage and a mixer after.",
       },
       {
-        q: "Where do singles in Kandy actually meet?",
-        a: "Peradeniya's faculties, the hospital, the tuition economy and family networks that predate the republic. A neutral, playful room is genuinely novel here, which is exactly its power.",
+        q: "Where do singles meet in Kandy?",
+        a: "At Peradeniya, at the hospital, through tuition classes and through family. The show is a relaxed room where nobody's family is making the introductions.",
       },
       {
-        q: "Would Colombo people come up for a Kandy show?",
-        a: "The train ride is famously beautiful and Colombo treats Kandy weekends as a genre. A hill capital show with a mixer is the best excuse the intercity express has ever had.",
+        q: "Do I have to take part, or can I just watch?",
+        a: "You can just watch. Most people do, and going on stage is always up to you.",
       },
     ],
     sections: [

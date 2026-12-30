@@ -4,19 +4,40 @@ import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 import { execSync } from "child_process";
 import { journalPostsPublished } from "./src/data/journal/index.ts";
-import { cities } from "./src/data/cities/index.ts";
 import {
   events,
   allEvents,
   comingSoonEvents,
   isDisplayable,
 } from "./src/data/events.ts";
+import { cities } from "./src/data/cities/index.ts";
 import { isUpcomingEvent } from "./src/utils/cityEvents.ts";
 
-import { buildEventRedirects } from "./src/utils/eventRedirects.ts";
+import {
+  buildEndedShowRedirects,
+  buildEventRedirects,
+} from "./src/utils/eventRedirects.ts";
 import { isSitemapPage, sitemapLastmod } from "./src/utils/sitemap.ts";
 
-const eventRedirects = buildEventRedirects(allEvents, comingSoonEvents);
+const aliasRedirects = buildEventRedirects(allEvents, comingSoonEvents);
+// WHY one clock: the redirects here and the pages built later must agree on
+// which shows are over, or a build running past midnight leaves a 404.
+const buildStartedAt = new Date();
+const endedRedirects = buildEndedShowRedirects(
+  allEvents,
+  new Set(Object.keys(cities)),
+  buildStartedAt,
+);
+// An old date of a show that is over goes straight to the city, in one hop.
+const eventRedirects = {
+  ...endedRedirects,
+  ...Object.fromEntries(
+    Object.entries(aliasRedirects).map(([from, to]) => [
+      from,
+      endedRedirects[to.destination] ?? to,
+    ]),
+  ),
+};
 
 // WHY: a canceled or hidden show keeps its permanent /events page (never-delete
 // rule) so old links still resolve, but it must not be offered to search
@@ -118,6 +139,9 @@ export default defineConfig({
   ],
   vite: {
     define: {
+      "import.meta.env.BUILD_STARTED_AT": JSON.stringify(
+        buildStartedAt.toISOString(),
+      ),
       "import.meta.env.BUILD_COMMIT_SHA": JSON.stringify(
         process.env.VERCEL_GIT_COMMIT_SHA ||
           execSync("git rev-parse HEAD", { encoding: "utf8" }).trim(),

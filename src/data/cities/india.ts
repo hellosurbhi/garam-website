@@ -39,27 +39,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Mumbai?",
-        a: "No date confirmed yet. Mumbai is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Mumbai date yet. Join the waitlist and we'll email you as soon as we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs primarily in English with local flavor mixed in. The format adapts to each city.",
+        q: "Will the Mumbai show be in English or Hindi?",
+        a: "It's in English. This is Mumbai, so expect a fair amount of Hindi to sneak in from the crowd.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Mumbai applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Mumbai?",
+        a: "Yes, you can apply now. We keep every application on file for 12 months, so you don't need to wait for a show to be scheduled.",
       },
       {
-        q: "Is there speed dating in Mumbai?",
-        a: "Mumbai has speed dating startups, singles brunches and app-brand pop-ups, and they all fight the same problem: cold rooms. A live comedy dating show warms 250 people together first, which is why the mixer works where the formats before it stalled.",
+        q: "Is this speed dating in Mumbai?",
+        a: "No. Mumbai already has speed dating nights and singles brunches. Here you watch two strangers go on a blind date on stage, and then you meet people yourself at the mixer after.",
       },
       {
         q: "Where do Mumbai singles actually meet?",
-        a: "Bandra's cafes, Lower Parel's offices, comedy clubs three nights a week and apps whose pools somehow feel small in a city of twenty million. The scene has everything except a night that ends in actual introductions.",
+        a: "They mostly meet in Bandra cafes, Lower Parel offices, comedy clubs and on the apps. Our mixer is for the people who are tired of all four.",
       },
       {
-        q: "Which venue scene fits the show?",
-        a: "Mumbai invented India's comedy club circuit, so the rooms exist from Bandra to Lower Parel. The city's stand-up literacy means the crowd work will be the best in India, and we do not say that lightly.",
+        q: "Where in Mumbai will the show be?",
+        a: "We haven't picked a venue. Mumbai has comedy rooms from Bandra to Lower Parel, so there are good options, and the waitlist hears the location first.",
       },
     ],
     sections: [
@@ -116,28 +116,28 @@ export const indiaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to Delhi / New Delhi?",
-        a: "No date confirmed yet. Delhi / New Delhi is on our India expansion radar. Join the waitlist to be notified first.",
+        q: "When is Garam Masala Dating coming to Delhi?",
+        a: "There's nothing booked for Delhi yet. Join the waitlist and you'll get an email the day that changes.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English but the crowd energy is pure Delhi. Hinglish is the room's mother tongue, and if you grew up on a mix of Hindi, Punjabi, and English in the same sentence, you will feel completely at home.",
+        q: "Will the Delhi show be in English or Hindi?",
+        a: "The show is in English. If you grew up putting Hindi, Punjabi and English in one sentence, you'll follow every word and so will everyone around you.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Delhi / New Delhi applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Delhi?",
+        a: "Yes. The application is open now and stays on file for 12 months, so apply whenever you're feeling brave.",
       },
       {
-        q: "Is there speed dating in Delhi?",
-        a: "Delhi's singles events skew exclusive: curated mixers, members-only supper clubs, guest lists. A live comedy dating show is the democratic opposite: buy a ticket, watch two strangers fall for each other and mingle with 250 people who did the same.",
+        q: "Is this speed dating in Delhi?",
+        a: "No, it's a comedy show. Two singles go on a blind date on stage, the audience votes on a second date and everyone is invited to the mixer after. You buy a ticket and you're in, with no guest list.",
       },
       {
         q: "Where do Delhi singles actually meet?",
-        a: "Hauz Khas and CP's bar circuits, DU and JNU orbit networks, office friendships in Gurgaon they pretend are not options and family introductions waiting at home like a deadline. The city has every scene except an honest one.",
+        a: "The usual answers are Hauz Khas and CP bars, college circles from DU and JNU, the office and family introductions. Our show is one more option, and it comes with jokes.",
       },
       {
-        q: "Will the show survive a Delhi audience?",
-        a: "Delhi crowds are the most confident hecklers in India and the format feeds on exactly that. The audience votes will sound like Parliament, and we mean that as the highest compliment available.",
+        q: "Does the Delhi audience get a say in the dates?",
+        a: "Yes. The audience votes on whether the two daters should get a second date, and the hosts talk to the crowd all night. A loud Delhi crowd is exactly what the show needs.",
       },
     ],
     sections: [
@@ -193,28 +193,28 @@ export const indiaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to Gurgaon (Gurugram)?",
-        a: "No date confirmed yet. Gurgaon (Gurugram) is on our India expansion radar. Join the waitlist to be notified first.",
+        q: "When is Garam Masala Dating coming to Gurgaon?",
+        a: "We haven't set a Gurgaon date. Put your email on the waitlist and we'll tell you when we have one.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Gurgaon is the most English-forward part of the NCR, and the Cyber Hub and DLF office crowd is fully English-dominant. Punjabi banter in the audience is guaranteed.",
+        q: "Will the Gurgaon show be in English or Hindi?",
+        a: "It's in English, which suits a city that already works in it all day. The Punjabi commentary from the audience is a bonus.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Gurgaon (Gurugram) applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Gurgaon?",
+        a: "Yes, you can apply today. Applications stay on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Gurgaon?",
-        a: "Gurgaon has after-work mixers that are networking events in disguise and networking events that are nothing in disguise. A dating show is the first Cyber Hub-adjacent night where the agenda is printed on the ticket.",
+        q: "Is this speed dating in Gurgaon?",
+        a: "No. It's also not a networking mixer pretending to be something else. Two singles go on a blind date on stage, and the mixer after is for everyone in the room.",
       },
       {
         q: "Where do Gurgaon singles actually meet?",
-        a: "Cyber Hub on Fridays, office floors the other four days and apps at 1am in Sector 48 apartments. The entire city is single professionals in their prime and somehow nobody has met anybody.",
+        a: "Most people say Cyber Hub on a Friday, the office the rest of the week and the apps late at night. A lot of young professionals live here, and plenty of them still haven't met each other.",
       },
       {
-        q: "Gurgaon or Delhi for the NCR show?",
-        a: "Both, eventually. Gurgaon's case: the audience lives here, the disposable income lives here and nobody wants to cross the border toll after 11pm. The waitlist splits the decision.",
+        q: "Will the NCR show be in Gurgaon or Delhi?",
+        a: "We haven't decided, and we'd like to do both. If you'd rather not cross the border for it, join the Gurgaon waitlist, because signups tell us where people want the show.",
       },
     ],
     sections: [
@@ -271,27 +271,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Noida?",
-        a: "No date confirmed yet. Noida is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Noida doesn't have a date yet. The waitlist is the quickest way to hear when it does.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English with a Hinglish crowd energy. Noida's IT sector skews English-comfortable, and the Sector 18 and Expressway crowd handles it fluently.",
+        q: "Will the Noida show be in English or Hindi?",
+        a: "The show runs in English. The crowd will answer in Hinglish, and that works fine.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Noida applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Noida?",
+        a: "Yes, you can. Apply now and we'll keep your application for 12 months.",
       },
       {
-        q: "Is there speed dating in Noida?",
-        a: "Noida's singles get Sector 18's nightlife and Delhi's events across the border. Nothing homegrown serves the sector city's enormous young workforce. First show, home market.",
+        q: "Is this speed dating in Noida?",
+        a: "No. You watch one blind date happen live on stage, and then there's a mixer where you can talk to whoever you like.",
       },
       {
         q: "Where do Noida singles actually meet?",
-        a: "The Sector 62 and 125 office belts, Amity and the university crowd, Sector 18's mall-and-bar loop and metro rides into Delhi for everything else. The population is young and the calendar is borrowed.",
+        a: "People meet at work in Sector 62 and Sector 125, on campus at Amity, around Sector 18 and on the metro into Delhi for everything else.",
       },
       {
-        q: "Why Noida and not just Delhi?",
-        a: "Because the Blue Line home after midnight is a commitment nobody's love life should depend on. Noida's scene deserves an event that ends within an auto ride of home.",
+        q: "Why would the show come to Noida when Delhi is right there?",
+        a: "Getting home from Delhi after a late show is a trek. Noida has enough young people working and studying here to fill a room of its own.",
       },
     ],
     sections: [
@@ -347,28 +347,28 @@ export const indiaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to Bangalore (Bengaluru)?",
-        a: "No date confirmed yet. Bangalore (Bengaluru) is on our India expansion radar. Join the waitlist to be notified first.",
+        q: "When is Garam Masala Dating coming to Bangalore?",
+        a: "We don't have a Bangalore date to share yet. Join the waitlist and we'll email you when we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Bangalore's tech crowd is the most English-comfortable in India. The Koramangala, Indiranagar, and Whitefield audience will be right at home. Expect Kannada warmth from locals and startup jargon from everyone else.",
+        q: "Will the Bangalore show be in English or Hindi?",
+        a: "It's in English, which nobody in Koramangala, Indiranagar or Whitefield will find difficult. The startup jargon is optional.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Bangalore (Bengaluru) applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Bangalore?",
+        a: "Yes, the application is open. We hold on to it for 12 months, so there's no reason to wait.",
       },
       {
-        q: "Is there speed dating in Bangalore?",
-        a: "Bangalore has tried every singles format the internet suggested: speed dating, board game mixers, hiking groups with subtext. The missing piece was never effort, it was a format that warms the room first. Ninety minutes of live blind dates does exactly that.",
+        q: "Is this speed dating in Bangalore?",
+        a: "No. Bangalore has tried speed dating, board game mixers and hiking groups already. This is a comedy show where two strangers go on a blind date on stage, and by the time the mixer starts the room already has something to talk about.",
       },
       {
         q: "Where do Bangalore singles actually meet?",
-        a: "Koramangala and Indiranagar's breweries, office campuses from Whitefield to Electronic City and apps everyone opens on the commute and closes at the door. Maximum singles density in India, minimum conversion.",
+        a: "They meet at breweries in Koramangala and Indiranagar, on office campuses from Whitefield to Electronic City and on apps they open during the commute.",
       },
       {
-        q: "Will the show handle Bangalore traffic logistics?",
-        a: "Central venue, weekend slot, and we schedule around the city's one universal truth: nobody crosses Silk Board for anything less than love. This is worth it, and the mixer proves it.",
+        q: "Where in Bangalore will the show be?",
+        a: "We haven't booked a venue yet. We know nobody crosses Silk Board for fun, so we'll look for somewhere central, and the waitlist hears the location first.",
       },
     ],
     sections: [
@@ -425,27 +425,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Hyderabad?",
-        a: "No date confirmed yet. Hyderabad is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Hyderabad isn't scheduled yet. Sign up for the waitlist and we'll let you know when it is.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Hyderabad is Telugu and Urdu country, and the Banjara Hills and HITEC City crowd handles English effortlessly. Expect some Telugu wit and Hyderabadi charm in the audience energy.",
+        q: "Will the Hyderabad show be in English or Hindi?",
+        a: "The show is in English. Hyderabad will add its own Telugu and Urdu on top, and we wouldn't want it any other way.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Hyderabad applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Hyderabad?",
+        a: "Yes. You can apply now, and your application stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Hyderabad?",
-        a: "Hyderabad's singles formats never stuck because the city's social culture runs on long conversations, not timed rounds. A live show plus mixer fits the Irani cafe temperament: watch together, laugh together, then talk for hours.",
+        q: "Is this speed dating in Hyderabad?",
+        a: "No, and that should suit a city that likes long conversations. You watch a full blind date on stage and then the mixer has no timer on it.",
       },
       {
         q: "Where do Hyderabad singles actually meet?",
-        a: "HITEC City and Gachibowli's campuses, Jubilee Hills' cafe circuit, university networks and biryani outings where the group is always too big for anything to happen. The city socialises in groups and dates by accident.",
+        a: "People meet on the HITEC City and Gachibowli campuses, in Jubilee Hills cafes and on biryani outings where the group is always too big for anyone to make a move.",
       },
       {
-        q: "Will the show get Hyderabad's bilingual energy?",
-        a: "Telugu, Hindi, English and Dakhni will all fly across the stage and the room will follow every register. The hosts adapt fast and the crowd translates faster.",
+        q: "Can I answer in Telugu or Dakhni if I'm on stage?",
+        a: "You can. The hosts run the show in English, and a crowd that switches between Telugu, Hindi and Dakhni mid-sentence is part of the fun.",
       },
     ],
     sections: [
@@ -508,27 +508,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Chennai?",
-        a: "No date confirmed yet. Chennai is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't announced a Chennai show. The waitlist gets the news before anyone else.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Chennai is predominantly Tamil, and the Anna Nagar, Velachery, and OMR tech crowd is fully English-capable. Expect sharp Tamil humor from the audience.",
+        q: "Will the Chennai show be in English or Hindi?",
+        a: "It's in English. You don't need any Hindi to follow it, and the best heckles will probably be in Tamil anyway.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Chennai applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Chennai?",
+        a: "Yes, you can apply right now. We keep applications for 12 months.",
       },
       {
-        q: "Is there speed dating in Chennai?",
-        a: "Chennai's singles events are sparse and its introduction culture is formidable. A live comedy dating show offers the city a middle path: public, respectable, funny and genuinely useful for meeting someone outside the family pipeline.",
+        q: "Is this speed dating in Chennai?",
+        a: "No. It's a comedy show built around one blind date on stage, with a mixer after. Think of it as a public and fairly respectable way to meet someone your family didn't pick.",
       },
       {
         q: "Where do Chennai singles actually meet?",
-        a: "The OMR tech corridor, Anna University and IIT Madras orbits, Besant Nagar beach evenings and filter coffee dates arranged by intermediaries. The city's warmth is private by default. The show makes one night of it public.",
+        a: "The honest list is short: work on OMR, college circles around Anna University and IIT Madras, evenings at Besant Nagar beach and coffee dates somebody else arranged.",
       },
       {
-        q: "Will the show respect Chennai's culture?",
-        a: "The format is voluntary at every step and the audience just watches and votes, which is culturally identical to a wedding. Chennai will recognise the mechanics instantly and improve on the commentary.",
+        q: "Will I get put on the spot if I'm in the audience?",
+        a: "No. The daters apply to be on stage, and everyone else just watches and votes. If you've sat through a wedding and had opinions about the couple, you already know how to do this.",
       },
     ],
     sections: [
@@ -585,27 +585,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Pune?",
-        a: "No date confirmed yet. Pune is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Pune has no show booked right now. Join the waitlist and you'll hear from us when there's a date.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Pune is Marathi at heart but cosmopolitan in its colleges and IT parks. The FC Road, Koregaon Park, and Baner crowd switches between Marathi, Hindi, and English without breaking stride.",
+        q: "Will the Pune show be in English or Hindi?",
+        a: "It's in English. Pune switches between Marathi, Hindi and English without noticing, so the crowd will do the same.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Pune applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Pune?",
+        a: "Yes. Apply now and we'll keep your application on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Pune?",
-        a: "Pune has student fests, KP's nightlife and a startup event scene, with dating formats appearing and dissolving every season. The city has the youngest median crowd in India and no recurring singles institution. We do recurring.",
+        q: "Is this speed dating in Pune?",
+        a: "No. Pune has fests, Koregaon Park nightlife and startup events, and this is none of those. Two singles go on a blind date on stage, the audience votes and then everyone goes to the mixer.",
       },
       {
         q: "Where do Pune singles actually meet?",
-        a: "KP and Viman Nagar's bar circuit, college networks that dissolve on graduation and Hinjewadi offices two traffic hours from everyone's social life. The scene has all the ingredients and no kitchen.",
+        a: "People meet at bars in Koregaon Park and Viman Nagar, through college friends who scatter after graduation and at Hinjewadi offices that are a long drive from everything else.",
       },
       {
-        q: "Will students or professionals fill the room?",
-        a: "Pune's trick is both: the college crowd and the IT crowd are the same people three years apart. The show's mixed-age room is the city's actual demographic for once.",
+        q: "Is the show for students or working people?",
+        a: "Both are welcome. Pune's college crowd and its IT crowd are mostly the same people a few years apart anyway.",
       },
     ],
     sections: [
@@ -662,27 +662,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Kolkata?",
-        a: "No date confirmed yet. Kolkata is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Kolkata date yet. Leave your email on the waitlist and we'll write when we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Kolkata is the city of Bengali culture and intellectual wit. The South Kolkata and Salt Lake crowd brings a bookish, irony-laced energy to the room. Bengali humor runs deep.",
+        q: "Will the Kolkata show be in English or Hindi?",
+        a: "The show runs in English. We fully expect the sharpest comments from the audience to arrive in Bengali.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Kolkata applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Kolkata?",
+        a: "Yes, you can. The application is open now and we keep it for 12 months.",
       },
       {
-        q: "Is there speed dating in Kolkata?",
-        a: "Kolkata considers timed conversation a category error. The city's adda culture wants depth, digression and debate, which is why a live show plus open-ended mixer fits where speed formats never could.",
+        q: "Is this speed dating in Kolkata?",
+        a: "No, and Kolkata would hate a timer anyway. You get a full blind date to watch and argue about, then a mixer where the adda can go on as long as it likes.",
       },
       {
         q: "Where do Kolkata singles actually meet?",
-        a: "Park Street's institutions, college networks from Presidency to Jadavpur, Sector V's IT crowd and addas where the conversation is brilliant and the romance is perpetually theoretical. The city talks better than anywhere and converts worse.",
+        a: "They meet on Park Street, through college circles from Presidency to Jadavpur, at work in Sector V and at addas where the conversation is brilliant and nobody asks anybody out.",
       },
       {
-        q: "Will the show match Kolkata's cultural standards?",
-        a: "The city that built India's theatre tradition will judge the staging, the wit and the interval planning, and we welcome the scrutiny. A discerning audience makes the format sharper.",
+        q: "Is the show actually funny, or is it a gimmick?",
+        a: "It's a comedy show first. The hosts are comedians, the two daters really are meeting for the first time and the audience votes at the end. A city raised on theatre is welcome to judge us hard.",
       },
     ],
     sections: [
@@ -741,27 +741,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Ahmedabad?",
-        a: "No date confirmed yet. Ahmedabad is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Ahmedabad is not on the calendar yet. Join the waitlist and we'll email you when it is.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Ahmedabad is Gujarati at its core, but the SG Highway and Prahlad Nagar business and IT crowd handles English fluently. Expect Gujarati warmth and some sharp entrepreneurial banter.",
+        q: "Will the Ahmedabad show be in English or Hindi?",
+        a: "It's in English. Gujarati from the audience is welcome, and we expect a lot of it.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Ahmedabad applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Ahmedabad?",
+        a: "Yes. You can apply today, and we hold applications for 12 months.",
       },
       {
-        q: "Is there speed dating in Ahmedabad?",
-        a: "Ahmedabad's social life runs on chai, garba season and family networks with venture-scale efficiency. Singles events barely exist, and a dry state night built on comedy instead of cocktails fits the city perfectly.",
+        q: "Is this speed dating in Ahmedabad?",
+        a: "No. It's a comedy show where two singles go on a blind date on stage, followed by a mixer. The night runs on jokes, so it works fine in a dry state.",
       },
       {
         q: "Where do Ahmedabad singles actually meet?",
-        a: "SG Highway's cafe economy, university circles from CEPT to IIM, Manek Chowk at midnight and nine nights of garba where the whole city flirts in plain sight annually. The other 356 days are our market.",
+        a: "People meet at cafes on SG Highway, in college circles from CEPT to IIM, at Manek Chowk late at night and during nine nights of garba. That leaves a lot of the year open.",
       },
       {
         q: "Does the show work without a bar?",
-        a: "Better, honestly. Dry state rooms listen harder, laugh louder and remember everything. Ahmedabad's chai-fuelled mixer might outperform half our licensed venues.",
+        a: "Yes. The show is two strangers on a blind date and a room full of people laughing, and none of that needs alcohol. Gujarat is a dry state, so the mixer here will be a sober one.",
       },
     ],
     sections: [
@@ -818,27 +818,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Chandigarh?",
-        a: "No date confirmed yet. Chandigarh is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a date for Chandigarh. The waitlist will hear first when we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Chandigarh is the most planned city in India and the cultural capital of Punjab. The Sector 17 and PEC University crowd brings heavy Punjabi energy to an English-language room.",
+        q: "Will the Chandigarh show be in English or Hindi?",
+        a: "The show is in English. The room will be loud and Punjabi, which is the best kind of room.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Chandigarh applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Chandigarh?",
+        a: "Yes, you can apply now. Your application stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Chandigarh?",
-        a: "The tricity's singles have Sector 26's clubs and family networks operating at Punjabi efficiency, with nothing in between. A live show is the in-between, and Chandigarh's event appetite is famously bottomless.",
+        q: "Is this speed dating in Chandigarh?",
+        a: "No. It sits somewhere between a night out in Sector 26 and a family introduction. You watch a blind date on stage, you vote on it and then you meet people at the mixer.",
       },
       {
-        q: "Where do tricity singles actually meet?",
-        a: "Panjab University's orbit, Sector 17 and Elante's retail circuits, Mohali's IT crowd and weddings where the sangeet doubles as a scouting operation. The energy is there. The format was missing.",
+        q: "Where do Chandigarh singles actually meet?",
+        a: "They meet around Panjab University, in Sector 17 and at Elante, at work in Mohali and at weddings where the sangeet doubles as scouting.",
       },
       {
-        q: "Will Mohali and Panchkula count?",
-        a: "The tricity is one scene with three postal systems. One central show serves all of it, and the audience will absolutely self-identify by sector during crowd work.",
+        q: "Can I come from Mohali or Panchkula?",
+        a: "Of course you can. The tricity is one crowd, and a Chandigarh show is meant for all three.",
       },
     ],
     sections: [
@@ -895,27 +895,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Jaipur?",
-        a: "No date confirmed yet. Jaipur is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Jaipur doesn't have a date yet. Join the waitlist and we'll tell you as soon as one is set.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Jaipur is Hindi-speaking Rajasthan, but the Malviya Nagar and C-Scheme crowd handles English easily. Expect the warmth and theatrical flair of a city that grew up surrounded by palaces.",
+        q: "Will the Jaipur show be in English or Hindi?",
+        a: "It's in English. Nobody will mind if Hindi takes over during the audience vote.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Jaipur applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Jaipur?",
+        a: "Yes. Apply whenever you like, because we keep applications for 12 months.",
       },
       {
-        q: "Is there speed dating in Jaipur?",
-        a: "Jaipur hosts the world's weddings and none of its own singles events. The city that stages romance professionally for visitors deserves one night where the romance is local and real.",
+        q: "Is this speed dating in Jaipur?",
+        a: "No. Jaipur hosts plenty of other people's weddings, and this is a night for people who live here. Two local singles go on a blind date on stage and everyone stays for the mixer.",
       },
       {
         q: "Where do Jaipur singles actually meet?",
-        a: "The university belt, C-Scheme and Vaishali Nagar's cafe circuits, the lit fest crowd every January and family introductions the other eleven months. Big student city, traditional machinery, no middle format.",
+        a: "People meet on campus, at cafes in C-Scheme and Vaishali Nagar, at the lit fest in January and through family for the rest of the year.",
       },
       {
-        q: "Will the show use Jaipur's venues properly?",
-        a: "A city with this much heritage staging deserves better than a hotel banquet hall, and we intend to deliver. The Pink City's backdrop game is the strongest in India.",
+        q: "Where in Jaipur will the show be?",
+        a: "We haven't chosen a venue yet. Jaipur has no shortage of beautiful rooms, and the waitlist hears first when we pick one.",
       },
     ],
     sections: [
@@ -972,27 +972,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Lucknow?",
-        a: "No date confirmed yet. Lucknow is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Lucknow show to announce. Sign up for the waitlist and we'll email you when that changes.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Lucknow is the city of Awadhi refinement and Urdu poetry, and even the city's English has a certain elegance to it. Gomti Nagar professionals and Hazratganj evening crowd will be right at home.",
+        q: "Will the Lucknow show be in English or Hindi?",
+        a: "The show runs in English. A little Urdu from the audience would only improve it.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Lucknow applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Lucknow?",
+        a: "Yes, you can. The application is open and stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Lucknow?",
-        a: "Lucknow's tehzeeb makes directness difficult and introductions formal. A live show gives the city of refined manners a format where the charm does the work in public, with an audience appreciating every pehle-aap of it.",
+        q: "Is this speed dating in Lucknow?",
+        a: "No. Nobody is rushed through a table every few minutes. Two people have one proper conversation on stage, and Lucknow knows better than most cities how to enjoy that.",
       },
       {
         q: "Where do Lucknow singles actually meet?",
-        a: "Hazratganj's evening circuit, Lucknow University and the coaching belt, Gomti Nagar's new cafe economy and family networks that consider themselves the only legitimate channel. The city's charm deserves a modern stage.",
+        a: "They meet in Hazratganj in the evenings, at Lucknow University, in the newer cafes of Gomti Nagar and through families who believe introductions are their department.",
       },
       {
-        q: "Will the show honour Lucknow's andaaz?",
-        a: "A city that perfected the art of conversation will elevate the format. Expect the most quotable dates on the India leg and a mixer with actual poetry in it, probably unprompted.",
+        q: "Is the show too blunt for Lucknow?",
+        a: "We don't think so. The dates are real conversations, and a city that prides itself on conversation should be good at them. If someone recites a couplet on stage, we won't stop them.",
       },
     ],
     sections: [
@@ -1054,28 +1054,28 @@ export const indiaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to Kochi (Cochin)?",
-        a: "No date confirmed yet. Kochi (Cochin) is on our India expansion radar. Join the waitlist to be notified first.",
+        q: "When is Garam Masala Dating coming to Kochi?",
+        a: "Kochi isn't booked yet. Add yourself to the waitlist and we'll let you know when it is.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Kochi is Malayalam-first but deeply cosmopolitan. Fort Kochi, Kakkanad, and Infopark professionals speak English daily. Expect Kerala's characteristically dry wit in the crowd reactions.",
+        q: "Will the Kochi show be in English or Hindi?",
+        a: "It's in English. You won't need Hindi, and the dry one-liners in Malayalam from the back row are welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Kochi (Cochin) applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Kochi?",
+        a: "Yes. You can apply now and we keep your application for 12 months.",
       },
       {
-        q: "Is there speed dating in Kochi?",
-        a: "Kochi has a biennale, a metro and an infopark, and no singles events. Kerala's most cosmopolitan city is the obvious place for the state's first live dating show, and the crowd's film literacy guarantees elite reactions.",
+        q: "Is this speed dating in Kochi?",
+        a: "No, it's a live comedy show. Two singles go on a blind date on stage and the audience reacts, which a city that loves its films should be very good at. There's a mixer after.",
       },
       {
         q: "Where do Kochi singles actually meet?",
-        a: "Infopark and Smart City's tech floors, the Fort Kochi cafe and gallery circuit, Panampilly Nagar's restaurants and Gulf-return family networks with opinions. Cosmopolitan scene, conservative machinery, no bridge.",
+        a: "People meet at work in Infopark and Smart City, around the cafes and galleries of Fort Kochi, at restaurants in Panampilly Nagar and through family networks with strong opinions.",
       },
       {
-        q: "Will the show handle Malayalam wit?",
-        a: "Kerala's humour is the driest in India and the hosts know they are walking into the sharpest room on the leg. The daters will get roasted with love and the mixer will quote the best lines for weeks.",
+        q: "Will the hosts keep up with Malayali humour?",
+        a: "They're comedians, so they'll try. Kerala's humour is famously dry, and the daters should expect to be roasted with love by the crowd.",
       },
     ],
     sections: [
@@ -1133,27 +1133,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Goa?",
-        a: "No date confirmed yet. Goa is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't picked a Goa date. Join the waitlist and we'll email you once we have.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Goa runs on Konkani, Portuguese influence, and beach English. The Panaji and Panjim crowd is already fluent in three languages before the show starts. English is the easy one.",
+        q: "Will the Goa show be in English or Hindi?",
+        a: "The show is in English. Most of Goa is juggling Konkani, Hindi and English already, so English is the easy part.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Goa applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Goa?",
+        a: "Yes, you can apply today. We keep applications on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Goa?",
-        a: "Goa has sunset parties, silent discos and beach shacks with live music, and nothing built for its actual residents to meet each other. The tourists cycle through; the locals and the remote-work settlers stay lonely in paradise.",
+        q: "Is this speed dating in Goa?",
+        a: "No. It also isn't another sunset party. It's a comedy show with a blind date on stage and a mixer after, and it's meant for people who actually live here.",
       },
       {
         q: "Where do Goa singles actually meet?",
-        a: "Assagao's cafe scene, coworking spaces full of relocated founders, Panjim's old quarter and parties where everyone is leaving on Sunday. The permanent crowd needs a permanent-crowd event.",
+        a: "They meet at cafes in Assagao, in coworking spaces, around Panjim's old quarter and at parties where half the room flies home on Sunday.",
       },
       {
-        q: "Is this a tourist show or a local show?",
-        a: "Local, emphatically. The daters and the room are Goa's actual residents: the settlers, the returnees and the born-and-raised. Tourists can watch but the love stories stay in the state.",
+        q: "Is this a show for tourists or for locals?",
+        a: "It's for people who live in Goa, whether you were born here, came back or moved for remote work. Visitors are welcome to buy a ticket and watch.",
       },
     ],
     sections: [
@@ -1211,27 +1211,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Indore?",
-        a: "No date confirmed yet. Indore is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Indore has no date yet. The waitlist is where we'll share it first.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Indore is a Malwi-Hindi city but the IIM, IIT, and Brilliant Tutorials crowd makes the room surprisingly cosmopolitan and English-comfortable.",
+        q: "Will the Indore show be in English or Hindi?",
+        a: "It's in English. Hindi will show up in the audience reactions, and that's fine by us.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Indore applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Indore?",
+        a: "Yes. Apply now and your application stays with us for 12 months.",
       },
       {
-        q: "Is there speed dating in Indore?",
-        a: "Indore's social genius runs on food and festivals, not formats. The city that invented midnight Sarafa dining will take to a live dating show instantly, because it is entertainment first and Indore respects entertainment.",
+        q: "Is this speed dating in Indore?",
+        a: "No. It's entertainment first: a comedy show where two singles go on a blind date on stage. The meeting people part happens at the mixer after.",
       },
       {
         q: "Where do Indore singles actually meet?",
-        a: "IIT and IIM Indore's campuses, Vijay Nagar's cafe corridor, Sarafa and Chappan Dukan at midnight and family networks with Malwa-region thoroughness. Big student energy, no singles calendar.",
+        a: "People meet on the IIT and IIM campuses, at cafes in Vijay Nagar and over late-night food at Sarafa and Chappan Dukan.",
       },
       {
-        q: "Will the mixer involve food?",
-        a: "This is Indore. The mixer will be judged against Sarafa's standards and we accept the challenge with humility and a snacks budget.",
+        q: "Will there be food at the mixer?",
+        a: "We don't know yet, because there's no venue. The mixer itself is included with your ticket. We know better than to compete with Sarafa, and the waitlist gets the details first.",
       },
     ],
     sections: [
@@ -1290,28 +1290,28 @@ export const indiaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to Thiruvananthapuram (Trivandrum)?",
-        a: "No date confirmed yet. Thiruvananthapuram (Trivandrum) is on our India expansion radar. Join the waitlist to be notified first.",
+        q: "When is Garam Masala Dating coming to Trivandrum?",
+        a: "We don't have a Trivandrum date yet. Join the waitlist and we'll email you when we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Thiruvananthapuram is the capital of Kerala and speaks Malayalam. The Technopark crowd and the city's civil services community handle English with ease and precision.",
+        q: "Will the Trivandrum show be in English or Hindi?",
+        a: "The show runs in English. You won't need any Hindi, and Malayalam from the audience is welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Thiruvananthapuram (Trivandrum) applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Trivandrum?",
+        a: "Yes. Trivandrum applications are open and each one stays with us for 12 months.",
       },
       {
-        q: "Is there speed dating in Trivandrum?",
-        a: "Kerala's capital has Technopark's thousands, a film-literate crowd and zero singles events. The first show in Trivandrum doubles as the state capital's social experiment, and the city's dry wit will make it legendary.",
+        q: "Is this speed dating in Trivandrum?",
+        a: "No. It's a live comedy show built around one blind date, with a mixer after. You can come just to watch and laugh.",
       },
       {
         q: "Where do Trivandrum singles actually meet?",
-        a: "Technopark's campus, the university and medical college orbits, Kowdiar's cafe pockets and family networks that operate with civil-service precision. Talent everywhere, occasions nowhere.",
+        a: "They meet at Technopark, around the university and the medical college, in the cafes near Kowdiar and through family.",
       },
       {
-        q: "Technopark crowd or city crowd?",
-        a: "Both, and that is the point: the tech campus and the old city barely socialise. One room merges Kerala's future and its establishment for a night.",
+        q: "Is the show just for the Technopark crowd?",
+        a: "No, it's for the whole city. Technopark and the old city rarely end up in the same room, and we'd like this to be the night they do.",
       },
     ],
     sections: [
@@ -1368,27 +1368,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Coimbatore?",
-        a: "No date confirmed yet. Coimbatore is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Coimbatore isn't scheduled yet. Leave your email on the waitlist and you'll hear when it is.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Coimbatore is Tamil through and through. The PSG and Amrita college crowd, plus the city's textile and manufacturing professionals, are fully English-comfortable.",
+        q: "Will the Coimbatore show be in English or Hindi?",
+        a: "It's in English. No Hindi is required, and Tamil from the crowd is expected.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Coimbatore applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Coimbatore?",
+        a: "Yes. You can apply now, and applications stay on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Coimbatore?",
-        a: "Kovai's social calendar is temple festivals, industry expos and family functions. Singles events have never existed here, and the city's engineering-college density makes the absence borderline comic.",
+        q: "Is this speed dating in Coimbatore?",
+        a: "No. It's a comedy show where two singles meet for a blind date on stage. Kovai has a lot of engineering colleges and not many nights like that.",
       },
       {
         q: "Where do Coimbatore singles actually meet?",
-        a: "PSG and the engineering college belt, the textile and manufacturing family businesses, RS Puram's cafe scene and introductions arranged with mill-town thoroughness. The pieces exist, the format does not.",
+        a: "People meet at PSG and the other engineering colleges, through family businesses, at cafes in RS Puram and through introductions that are arranged very thoroughly.",
       },
       {
-        q: "Will the show pull from Tirupur and the belt?",
-        a: "The Kongu belt functions as one economy and will attend as one audience. Tirupur's export crowd and Erode's ag-business families are all within an evening's drive.",
+        q: "Can I come from Tirupur or Erode?",
+        a: "Yes, please do. Both are an evening's drive away, and a Coimbatore show is meant for the whole Kongu belt.",
       },
     ],
     sections: [
@@ -1445,27 +1445,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Nagpur?",
-        a: "No date confirmed yet. Nagpur is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't booked Nagpur yet. Join the waitlist and we'll tell you when we have a date.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Nagpur sits at the center of India and speaks Marathi and Hindi. The VNIT and AIIMS crowd brings a no-nonsense, central India energy to an English-language room.",
+        q: "Will the Nagpur show be in English or Hindi?",
+        a: "The show is in English. Nagpur speaks Marathi and Hindi, and both are welcome from the seats.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Nagpur applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Nagpur?",
+        a: "Yes, you can apply now. We keep it on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Nagpur?",
-        a: "Nagpur gets skipped by every event circuit, singles formats included. The zero mile city sitting out the entire live entertainment boom is exactly the kind of wrong our routing exists to fix.",
+        q: "Is this speed dating in Nagpur?",
+        a: "No. It's a comedy show with a real blind date in the middle of it, and a mixer once it's over.",
       },
       {
         q: "Where do Nagpur singles actually meet?",
-        a: "VNIT and the college belt, Civil Lines' cafe pockets, the MIHAN tech crowd and family networks with Vidarbha-grade coverage. The city has singles and no scene, the purest version of our brief.",
+        a: "They meet at VNIT and the other colleges, in the cafes around Civil Lines, at work in MIHAN and through family.",
       },
       {
-        q: "Why does Nagpur deserve a stop?",
-        a: "Geographic centre of India, orange capital, zero competition and a crowd that shows up hard precisely because nothing ever comes. Overlooked cities are our best rooms and Nagpur is the most overlooked of all.",
+        q: "Why would a touring show stop in Nagpur?",
+        a: "Nagpur sits in the middle of the country and still gets skipped by most tours. We'd rather play a city that's glad to see us, and the waitlist is how you tell us you want it.",
       },
     ],
     sections: [
@@ -1521,28 +1521,28 @@ export const indiaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to Vadodara (Baroda)?",
-        a: "No date confirmed yet. Vadodara (Baroda) is on our India expansion radar. Join the waitlist to be notified first.",
+        q: "When is Garam Masala Dating coming to Vadodara?",
+        a: "Vadodara doesn't have a show date yet. The waitlist gets it first when it does.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Vadodara is Gujarati through and through, with a strong arts tradition from MS University. The Alkapuri and Fatehgunj crowd handles English fluently and brings characteristic Gujarati warmth.",
+        q: "Will the Vadodara show be in English or Hindi?",
+        a: "It's in English. Gujarati from the audience is more than welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Vadodara (Baroda) applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Vadodara?",
+        a: "Yes. Apply when you're ready, because the application stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Vadodara?",
-        a: "Baroda's culture credentials are unmatched in Gujarat and its singles calendar is blank. The city with the state's best fine arts faculty deserves the state's most creative dating format.",
+        q: "Is this speed dating in Vadodara?",
+        a: "No. It's closer to theatre than to speed dating, which should suit Baroda. Two singles go on a blind date on stage and the audience votes on a second one.",
       },
       {
         q: "Where do Baroda singles actually meet?",
-        a: "MS University's faculties, Alkapuri's cafe circuit, the refinery and pharma townships and garba season, Gujarat's annual sanctioned flirting festival. The other ten months need programming.",
+        a: "People meet at MS University, at cafes in Alkapuri, in the refinery and pharma townships and during garba season.",
       },
       {
-        q: "Baroda or Ahmedabad first for Gujarat?",
-        a: "Ahmedabad has the scale, Baroda has the taste. The cultured capital hosting first would be very on brand for it, and the waitlist rivalry between the two is already the best in the state.",
+        q: "Will Gujarat's show be in Baroda or Ahmedabad?",
+        a: "We haven't decided. Ahmedabad is bigger and Baroda has the arts crowd, so join the Baroda waitlist if you want to tip it your way.",
       },
     ],
     sections: [
@@ -1599,27 +1599,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Surat?",
-        a: "No date confirmed yet. Surat is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Surat date yet. Sign up for the waitlist and we'll email you the moment we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Surat is the diamond capital of the world and speaks Gujarati. The city's entrepreneur and textile industry crowd handles English comfortably in a room that understands hustle.",
+        q: "Will the Surat show be in English or Hindi?",
+        a: "The show runs in English. Feel free to react in Gujarati.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Surat applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Surat?",
+        a: "Yes, you can. The application is open and we keep it for 12 months.",
       },
       {
-        q: "Is there speed dating in Surat?",
-        a: "Surat processes ninety percent of the world's diamonds and zero percent of its own singles introductions outside family channels. The imbalance is spectacular and fixable in one night.",
+        q: "Is this speed dating in Surat?",
+        a: "No. In Surat most introductions come through family, and this is a different thing entirely. Two singles go on a blind date on stage, and the audience votes on whether they should go on a second one.",
       },
       {
         q: "Where do Surat singles actually meet?",
-        a: "The diamond and textile business networks, SVNIT's campus, Vesu and Adajan's cafe corridors and khaman stalls at all hours. The city works hard, eats late and dates through intermediaries.",
+        a: "They meet through the diamond and textile business networks, on campus at SVNIT, at cafes in Vesu and Adajan and at khaman stalls at all hours.",
       },
       {
-        q: "Will Surat's business families come?",
-        a: "Surat respects a well-run operation above all things, and the show is exactly that. The business community will audit the format, approve of the efficiency and send their singles the following month.",
+        q: "Is this something Surat's business families would come to?",
+        a: "We hope so. It's a ticketed comedy show with a clear format, and nobody goes on stage unless they applied or volunteered. Come with your cousins and judge the date together.",
       },
     ],
     sections: [
@@ -1682,28 +1682,28 @@ export const indiaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to Visakhapatnam (Vizag)?",
-        a: "No date confirmed yet. Visakhapatnam (Vizag) is on our India expansion radar. Join the waitlist to be notified first.",
+        q: "When is Garam Masala Dating coming to Vizag?",
+        a: "Vizag isn't on the calendar yet. Join the waitlist and we'll let you know when it is.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Vizag is Telugu coast country with a port city's cosmopolitan edge. The NTPC, Navy, and IT corridor crowd handles English professionally.",
+        q: "Will the Vizag show be in English or Hindi?",
+        a: "It's in English. You won't need Hindi, and Telugu from the crowd is welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Visakhapatnam (Vizag) applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Vizag?",
+        a: "Yes. You can apply now and your application stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Vizag?",
-        a: "Vizag's singles have beach walks, university fests and family introductions, in that order of enjoyment and reverse order of outcomes. The coast's first live dating show reorders the list.",
+        q: "Is this speed dating in Vizag?",
+        a: "No. It's a comedy show where you watch one blind date play out on stage. The mixer after is where you get to talk to people yourself.",
       },
       {
         q: "Where do Vizag singles actually meet?",
-        a: "Andhra University and GITAM's campuses, the IT SEZ crowd, Rushikonda and RK Beach evenings and community networks with coastal Andhra reach. The scenery does everything except introduce people.",
+        a: "People meet at Andhra University and GITAM, at work in the IT SEZ and on evening walks at RK Beach and Rushikonda.",
       },
       {
-        q: "Will the show use the coast?",
-        a: "A mixer within sea-breeze distance is non-negotiable in Vizag. No tour stop in India offers a better post-show walk, and we plan the night accordingly.",
+        q: "Will the show be near the beach?",
+        a: "We don't know yet, because there's no venue. We'd love somewhere close enough for a walk on the beach afterwards, and the waitlist hears the location first.",
       },
     ],
     sections: [
@@ -1760,27 +1760,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Bhopal?",
-        a: "No date confirmed yet. Bhopal is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a Bhopal date. Leave your email on the waitlist and we'll send it when we have it.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Bhopal is Hindi and Urdu country in the heart of India. The Arera Colony and New Market crowd brings central India warmth to an English-language format.",
+        q: "Will the Bhopal show be in English or Hindi?",
+        a: "The show is in English. Bhopal's Hindi and Urdu will do the commentary from the seats.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Bhopal applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Bhopal?",
+        a: "Yes, you can apply today. We keep applications for 12 months.",
       },
       {
-        q: "Is there speed dating in Bhopal?",
-        a: "Bhopal's singles calendar is lake walks and family functions. Central India's most charming capital has never hosted a singles event, and its curious, bookish crowd is precisely our audience.",
+        q: "Is this speed dating in Bhopal?",
+        a: "No. It's one blind date on a stage, two comedians hosting it and a room voting on how it went. The mixer comes after.",
       },
       {
         q: "Where do Bhopal singles actually meet?",
-        a: "MANIT and the college belt, New Market and DB Mall circuits, Boat Club evenings and introductions arranged over old-city chai. Charming city, becalmed scene.",
+        a: "They meet at MANIT and the other colleges, around New Market and DB Mall, at Boat Club in the evenings and over chai in the old city when someone arranges it.",
       },
       {
-        q: "Old Bhopal or new Bhopal for the venue?",
-        a: "The lakes split the city and the show should sit where both sides reach: somewhere in the middle, with the Upper Lake close enough for the mixer's inevitable migration.",
+        q: "Will the show be in old Bhopal or new Bhopal?",
+        a: "We haven't picked a venue. We'd want somewhere both sides of the lakes can reach easily, and the waitlist hears first.",
       },
     ],
     sections: [
@@ -1837,28 +1837,28 @@ export const indiaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to Mysore (Mysuru)?",
-        a: "No date confirmed yet. Mysore (Mysuru) is on our India expansion radar. Join the waitlist to be notified first.",
+        q: "When is Garam Masala Dating coming to Mysore?",
+        a: "Mysore has no date yet. Join the waitlist and you'll get an email when that changes.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Mysore is the cultural capital of Karnataka and speaks Kannada. The Mysore University and Infosys campus crowd is English-comfortable, and the city brings a royal, refined energy to the room.",
+        q: "Will the Mysore show be in English or Hindi?",
+        a: "It's in English. Kannada from the audience is welcome, and Hindi isn't needed at all.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Mysore (Mysuru) applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Mysore?",
+        a: "Yes. Apply now and we'll keep your application for 12 months.",
       },
       {
-        q: "Is there speed dating in Mysore?",
-        a: "Mysore chose calm over Bangalore's chaos and lost the events in the bargain. The city's singles deserve one properly staged night without a 145 kilometre drive up the highway.",
+        q: "Is this speed dating in Mysore?",
+        a: "No. It's a comedy show with a blind date on stage and a mixer after. It's the kind of night people usually drive to Bangalore for.",
       },
       {
         q: "Where do Mysore singles actually meet?",
-        a: "The university and Infosys campus orbits, Devaraja Market's morning circuit, yoga shala cohorts full of visitors and family networks with old-Mysore courtliness. Gentle city, empty calendar.",
+        a: "People meet around the university and the Infosys campus, in yoga shalas full of visitors and through family.",
       },
       {
-        q: "Will Bangalore people come down?",
-        a: "Bangaloreans drive to Mysore for dosas alone. A dating show plus mixer is a stronger pull than breakfast, and the highway is finally decent.",
+        q: "Is it worth driving down from Bangalore?",
+        a: "We think so. People already drive to Mysore for the dosas, and this is a full night out with a show and a mixer.",
       },
     ],
     sections: [
@@ -1914,27 +1914,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Dehradun?",
-        a: "No date confirmed yet. Dehradun is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Dehradun show booked. The waitlist is how you'll hear when we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Dehradun is boarding school country and the gateway to Garhwal. The city's decades of English-medium education mean the crowd is at ease in the language, with Garhwali warmth underneath.",
+        q: "Will the Dehradun show be in English or Hindi?",
+        a: "The show runs in English, which a town full of English-medium schools will manage easily. Hindi will turn up in the heckling.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Dehradun applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Dehradun?",
+        a: "Yes, you can. Apply now and it stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Dehradun?",
-        a: "Doon's singles have Rajpur Road cafes, mountain views and each other's unopened DMs. The valley's remote-work wave brought hundreds of eligible people and no event has ever gathered them.",
+        q: "Is this speed dating in Dehradun?",
+        a: "No. It's a live comedy show where two singles go on a blind date, and the mixer after gets everyone into one room. That includes the people who moved to the valley to work from home.",
       },
       {
         q: "Where do Dehradun singles actually meet?",
-        a: "Rajpur Road's cafe economy, the university and boarding school alumni networks, FRI's morning walkers and Mussoorie weekends that everyone takes alone. The valley is full of interesting people quietly working from home.",
+        a: "They meet at cafes on Rajpur Road, through school and college alumni circles, on morning walks at FRI and on Mussoorie weekends.",
       },
       {
-        q: "Would Mussoorie and Rishikesh crowds come down?",
-        a: "The whole valley circuit treats Doon as its base camp. Remote workers from Rishikesh's cafes and Mussoorie's hillsides will absolutely descend for the only event of its kind north of Delhi.",
+        q: "Can I come from Mussoorie or Rishikesh?",
+        a: "Yes. Dehradun is the easy meeting point for the valley, so a show here is for Mussoorie and Rishikesh too.",
       },
     ],
     sections: [
@@ -1991,27 +1991,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Mangalore?",
-        a: "No date confirmed yet. Mangalore is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Mangalore isn't scheduled yet. Join the waitlist and we'll email you when it is.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Mangalore is Tulu and Kannada country with a significant Konkani Catholic community. The city's banking and export crowd speaks English fluently as a professional default.",
+        q: "Will the Mangalore show be in English or Hindi?",
+        a: "It's in English. Mangalore speaks Tulu, Kannada and Konkani, so English is the one language the whole room shares.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Mangalore applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Mangalore?",
+        a: "Yes. The application is open now and we keep it for 12 months.",
       },
       {
-        q: "Is there speed dating in Mangalore?",
-        a: "Mangalore's introductions run through community networks, Bunt, Konkani, Mogaveera, Catholic, each with its own machinery. A live show is the city's first cross-community singles night, which is half the fun of it.",
+        q: "Is this speed dating in Mangalore?",
+        a: "No. It's a comedy show and a mixer, and it's open to everyone. In a city where most introductions stay inside one community, that's half the fun.",
       },
       {
         q: "Where do Mangalore singles actually meet?",
-        a: "NITK Surathkal and the college belt, the hospital and banking sectors, Kadri and Hampankatta's cafe pockets and community events that stay within community lines. The coast's warmth deserves wider circulation.",
+        a: "People meet at NITK Surathkal and the other colleges, at work in the hospitals and banks, in the cafes around Kadri and Hampankatta and at community events.",
       },
       {
-        q: "Will Udupi and Manipal crowds come?",
-        a: "The coastal belt moves as one for anything good, and Manipal's students treat Mangalore as their city trip. One coastal Karnataka room, three towns' worth of energy.",
+        q: "Can I come from Udupi or Manipal?",
+        a: "Yes. Both are a short trip along the coast, and Manipal students come into Mangalore all the time anyway.",
       },
     ],
     sections: [
@@ -2067,27 +2067,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Manipal?",
-        a: "No date confirmed yet. Manipal is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't picked a Manipal date. Get on the waitlist and we'll tell you when we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English because it has to. Manipal is entirely a student city pulling from every corner of India and abroad. English is the only common tongue for a campus where your roommate speaks Malayalam and your lab partner speaks Odia.",
+        q: "Will the Manipal show be in English or Hindi?",
+        a: "The show is in English. On a campus where your roommate speaks Malayalam and your lab partner speaks Odia, it's the only language that works.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Manipal applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Manipal?",
+        a: "Yes, you can apply now if you're 18 or older. We keep applications for 12 months.",
       },
       {
-        q: "Is there speed dating in Manipal?",
-        a: "Manipal is one giant campus with every social format except this one. A town made entirely of students from every state of India is the single densest dating pool on the tour, and it has never been assembled on purpose.",
+        q: "Is this speed dating in Manipal?",
+        a: "No. Two singles go on a blind date on stage while everyone else watches and votes. In a town where everybody already has mutual friends, that could get interesting.",
       },
       {
         q: "Where do Manipal students actually meet?",
-        a: "Tiger Circle's orbit, End Point sunsets, DeeTee on weekends and hostel networks that leak everything. The whole town is a mutual-friends graph waiting for one event to activate it.",
+        a: "They meet around Tiger Circle, at End Point at sunset, at DeeTee on weekends and through hostel gossip that travels faster than the wifi.",
       },
       {
-        q: "Will the show survive a fully student crowd?",
-        a: "Manipal's fest culture trained this audience for exactly this. Expect the loudest votes on the India leg, a volunteer stampede and a mixer that tests the town's curfew diplomacy.",
+        q: "Does the show work with a student crowd?",
+        a: "Yes. A campus town that lives for fest season already knows how to be a loud audience, and a loud audience is what the show runs on.",
       },
     ],
     sections: [
@@ -2143,27 +2143,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Amritsar?",
-        a: "No date confirmed yet. Amritsar is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Amritsar doesn't have a date yet. Join the waitlist and we'll email you once it does.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Amritsar is the heart of Punjab and the Golden Temple city. The crowd speaks Punjabi at full volume and English when necessary, and the room energy is unmistakably Punjabi regardless.",
+        q: "Will the Amritsar show be in English or Hindi?",
+        a: "It's in English. The crowd will be Punjabi at full volume, and the hosts will love that.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Amritsar applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Amritsar?",
+        a: "Yes. You can apply today, and the application stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Amritsar?",
-        a: "Amritsar's introductions run through families with Majha-region thoroughness, and its singles events do not exist. The city's warmth and volume are wasted on a scene with no stage. We supply the stage.",
+        q: "Is this speed dating in Amritsar?",
+        a: "No. In Amritsar most introductions go through family, and this is not that either. It's a comedy show with a blind date on stage and a mixer after.",
       },
       {
         q: "Where do Amritsar singles actually meet?",
-        a: "GNDU's campus, Lawrence and Mall Road's evening circuits, Ranjit Avenue's cafes and weddings where the scouting is the real agenda. Punjab's spiritual capital dates entirely through channels.",
+        a: "People meet at GNDU, on Lawrence Road and Mall Road in the evenings, at cafes on Ranjit Avenue and at weddings where scouting is the real agenda.",
       },
       {
-        q: "Will the diaspora connection matter here?",
-        a: "Enormously. Half of Amritsar has family in Surrey, Brampton or Southall, and our tour map covers all three. An Amritsar show connects the pind to the diaspora circuit properly.",
+        q: "Is this the same show my cousins abroad keep sending me clips of?",
+        a: "Yes, it's the same show. It started in New York and tours, so cousins in Surrey or Southall may well have seen it online.",
       },
     ],
     sections: [
@@ -2219,27 +2219,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Ludhiana?",
-        a: "No date confirmed yet. Ludhiana is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Ludhiana date yet. The waitlist hears first when we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Ludhiana is the Manchester of India and pure Punjab. The crowd is Punjabi-loud and proud, but the language of the stage is English.",
+        q: "Will the Ludhiana show be in English or Hindi?",
+        a: "The show runs in English. The audience is free to be as Punjabi and as loud as it likes.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Ludhiana applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Ludhiana?",
+        a: "Yes, you can. Apply now and we'll keep it on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Ludhiana?",
-        a: "Punjab's biggest city runs singles introductions exclusively through family networks with hosiery-trade efficiency. Nothing modern exists, and the demand from Ludhiana's young business generation is loud in our DMs.",
+        q: "Is this speed dating in Ludhiana?",
+        a: "No. It's a ticketed comedy show where two singles go on a blind date on stage. It has nothing to do with a biodata, and you can come just to watch.",
       },
       {
         q: "Where do Ludhiana singles actually meet?",
-        a: "PAU's campus, Sarabha Nagar and Model Town's cafe circuits, the business families' function calendar and Chandigarh weekends. Industrial capital, agrarian introductions.",
+        a: "They meet at PAU, at cafes in Sarabha Nagar and Model Town, at family functions and on weekends in Chandigarh.",
       },
       {
-        q: "Will the business families approve?",
-        a: "Ludhiana's business community appreciates results and the show delivers them publicly. Once the first match happens, the aunties will claim they invented the format.",
+        q: "Will my family approve of this?",
+        a: "That's between you and them, but it helps that everything happens in public. It's a comedy show with an audience, and nobody goes on stage without agreeing to it. If there's a match, expect an aunty to take the credit.",
       },
     ],
     sections: [
@@ -2296,27 +2296,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Patna?",
-        a: "No date confirmed yet. Patna is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Patna has no show booked yet. Sign up for the waitlist and we'll email you when there's a date.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Patna is Maithili and Bhojpuri country, but the IIT Patna and NIT Patna crowd handles English comfortably. The Boring Road and Dak Bungalow crowd brings a distinctive Bihari wit to the room.",
+        q: "Will the Patna show be in English or Hindi?",
+        a: "It's in English. Hindi and Bhojpuri from the audience are welcome, and Bihari wit usually lands in any language.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Patna applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Patna?",
+        a: "Yes, please. A Patna application stays with us for a full 12 months.",
       },
       {
-        q: "Is there speed dating in Patna?",
-        a: "Patna's singles calendar is zero and its ambition density is the highest in India: half the city is preparing for some exam. One night off from the syllabus, professionally staged, is the easiest ticket sale on the leg.",
+        q: "Is this speed dating in Patna?",
+        a: "No. It's a comedy show built around one blind date on stage. You could also call it a night off from the syllabus.",
       },
       {
         q: "Where do Patna singles actually meet?",
-        a: "Boring Road's coaching-and-cafe economy, Patna University's orbit, the secretariat crowd and family networks that treat introductions as public policy. The city's social life is deferred like its gratification.",
+        a: "People meet around the coaching centres and cafes of Boring Road, at Patna University and through families who treat introductions as serious work.",
       },
       {
-        q: "Will people really take a night off exam prep?",
-        a: "The UPSC aspirants will schedule it as revision for the personality test, and honestly they are not wrong. Structured conversation under pressure in front of an audience is literally the interview round.",
+        q: "Is it worth taking a night off from exam prep?",
+        a: "We think one evening is allowed. The show is about 90 minutes with a mixer after, and watching two people hold a conversation under pressure might even count as interview practice.",
       },
     ],
     sections: [
@@ -2372,27 +2372,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Ranchi?",
-        a: "No date confirmed yet. Ranchi is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't booked a Ranchi show. Join the waitlist and you'll be the first to get the date.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Ranchi is the capital of Jharkhand and sits at a crossroads of Jharkhari, Nagpuri, and Hindi. The IIT ISM and medical college crowd handles English easily in a city that punches above its cultural weight.",
+        q: "Will the Ranchi show be in English or Hindi?",
+        a: "The show is in English. Hindi from the crowd is welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Ranchi applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Ranchi?",
+        a: "Yes, you can apply now. We keep applications on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Ranchi?",
-        a: "Ranchi's event calendar is cricket screenings and college fests. Jharkhand's capital has never hosted a singles night, and BIT Mesra alone could fill the first one.",
+        q: "Is this speed dating in Ranchi?",
+        a: "No. Two singles go on a blind date on stage, comedians host it and the audience votes at the end. Then there's a mixer for everyone.",
       },
       {
         q: "Where do Ranchi singles actually meet?",
-        a: "BIT Mesra's campus, Main Road's cafe pockets, the government and mining sector offices and family networks with full state coverage. Growing city, empty singles calendar.",
+        a: "They meet at BIT Mesra, in the cafes off Main Road, at work in the government and mining offices and through family.",
       },
       {
-        q: "Why is Ranchi on the map?",
-        a: "Because captain cool's hometown deserves an event with actual stakes, and because skipped state capitals produce the most grateful, loudest rooms on any tour.",
+        q: "Why is Ranchi on the list?",
+        a: "State capitals get skipped by touring shows far too often, and Captain Cool's hometown deserves a night with something at stake. The waitlist is how we know Ranchi wants it.",
       },
     ],
     sections: [
@@ -2449,27 +2449,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Bhubaneswar?",
-        a: "No date confirmed yet. Bhubaneswar is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Bhubaneswar isn't on the schedule yet. Leave your email on the waitlist and we'll let you know.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Bhubaneswar is the temple city of Odisha and speaks Odia. The KIIT, XIMB, and IIT Bhubaneswar crowd is English-comfortable, and the city brings an understated Odia warmth to the room.",
+        q: "Will the Bhubaneswar show be in English or Hindi?",
+        a: "It's in English. Odia from the audience is welcome, and nobody needs Hindi to follow along.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Bhubaneswar applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Bhubaneswar?",
+        a: "Yes. The application is open, and we hold on to it for 12 months.",
       },
       {
-        q: "Is there speed dating in Bhubaneswar?",
-        a: "The temple city turned tech hub has hackathons, lit fests and zero singles events. KIIT and the Infocity crowd have been requesting exactly this format for two years of DMs.",
+        q: "Is this speed dating in Bhubaneswar?",
+        a: "No. Bhubaneswar has hackathons and lit fests, and this is a different kind of night. It's a comedy show with a blind date on stage and a mixer after.",
       },
       {
         q: "Where do Bhubaneswar singles actually meet?",
-        a: "KIIT and Utkal's campuses, Infocity and Patia's tech corridor, Esplanade's mall circuit and family networks with pan-Odisha reach. The new city has the crowd, the old city has the culture, nobody has the night.",
+        a: "People meet at KIIT and Utkal, at work in Infocity and Patia, at Esplanade and through family networks that reach across Odisha.",
       },
       {
-        q: "Would Cuttack come over?",
-        a: "The twin city rivalry pauses for good events and the twenty five kilometre drive is nothing. One room, both cities, endless material for the hosts.",
+        q: "Can I come over from Cuttack?",
+        a: "Yes. It's about 25 kilometres, and the hosts will enjoy having both sides of the twin city rivalry in one room.",
       },
     ],
     sections: [
@@ -2525,27 +2525,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Raipur?",
-        a: "No date confirmed yet. Raipur is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Raipur date yet. Join the waitlist and we'll email you as soon as there is one.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Raipur is the capital of Chhattisgarh and speaks Hindi with a Chhattisgarhi accent. The NIT and medical community handles English comfortably in India's fastest growing new state capital.",
+        q: "Will the Raipur show be in English or Hindi?",
+        a: "The show runs in English. Hindi with a Chhattisgarhi accent is welcome from the audience.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Raipur applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Raipur?",
+        a: "Yes. The form is open to Raipur singles and lasts 12 months.",
       },
       {
-        q: "Is there speed dating in Raipur?",
-        a: "Chhattisgarh has never had a singles event. Raipur's growing professional class walks Telibandha Lake in circles, literally and romantically, and the first show here owns the state's calendar instantly.",
+        q: "Is this speed dating in Raipur?",
+        a: "No. It's a comedy show where two singles go on a blind date on stage. It beats another lap around Telibandha Lake.",
       },
       {
         q: "Where do Raipur singles actually meet?",
-        a: "NIT Raipur and the college belt, the steel and administration offices, Telibandha's evening circuit and family networks with old-city thoroughness. A capital city social scene running at district town scale.",
+        a: "They meet at NIT Raipur and the other colleges, at work, on evening walks at Telibandha and through family.",
       },
       {
-        q: "Is Raipur really ready for this?",
-        a: "New capitals grow appetites before institutions, and Raipur's appetite shows in every event that dares to come: sold out, every time. We like those odds.",
+        q: "Is Raipur ready for a dating show?",
+        a: "We think so. It's a comedy show before anything else, and nobody has to do more than watch and vote. If you agree, join the waitlist, because signups are how we decide where to go.",
       },
     ],
     sections: [
@@ -2601,27 +2601,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Guwahati?",
-        a: "No date confirmed yet. Guwahati is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Guwahati doesn't have a date yet. The waitlist gets the email first when it does.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Guwahati is the gateway to Northeast India and speaks Assamese as the common tongue. The IIT Guwahati and Cotton University crowd handles English fluently, and the Northeast's multilingual DNA means code-switching comes naturally.",
+        q: "Will the Guwahati show be in English or Hindi?",
+        a: "It's in English. A city this used to switching languages won't have any trouble, and Assamese from the seats is welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Guwahati applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Guwahati?",
+        a: "Yes. Put your name in from Guwahati and it stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Guwahati?",
-        a: "The Northeast's biggest city has the region's best live music culture and zero singles events. A show here serves seven states' worth of pent-up demand in one Brahmaputra-side room.",
+        q: "Is this speed dating in Guwahati?",
+        a: "No. It's a live show, which should suit a city that turns up for live music. Two singles go on a blind date on stage and there's a mixer after.",
       },
       {
         q: "Where do Guwahati singles actually meet?",
-        a: "IIT and Cotton University circles, the GS Road cafe corridor, gig venues where the crowd is young and the introductions are accidental and family networks across the region. Music scene strong, dating scene silent.",
+        a: "People meet through IIT and Cotton University circles, at cafes along GS Road and at gigs where introductions happen by accident.",
       },
       {
-        q: "Will the show draw from the wider Northeast?",
-        a: "Guwahati is the region's gateway and its youth treat it as the capital of everything. Shillong, Tezpur and beyond will be represented, and the room's diversity will be the best in India.",
+        q: "Can I come from Shillong or elsewhere in the Northeast?",
+        a: "Yes. Guwahati is the gateway to the Northeast, so a show here is for the whole region.",
       },
     ],
     sections: [
@@ -2677,27 +2677,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Shillong?",
-        a: "No date confirmed yet. Shillong is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a Shillong date. Join the waitlist and we'll write to you when we have.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Shillong is the Scotland of the East and the music capital of India. The city speaks Khasi and English with equal confidence. Of all the Indian cities on our list, Shillong is the most English-native.",
+        q: "Will the Shillong show be in English or Hindi?",
+        a: "The show is in English, which Shillong speaks as comfortably as Khasi. You won't need Hindi.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Shillong applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Shillong?",
+        a: "Yes. Shillong singles can apply today, and we keep the form for 12 months.",
       },
       {
-        q: "Is there speed dating in Shillong?",
-        a: "Shillong does live music like nowhere else in India and has never once staged live dating. The overlap between a crowd that fills cafes for bands and a crowd that would fill a hall for this is approximately total.",
+        q: "Is this speed dating in Shillong?",
+        a: "No. It's a live show with a crowd, much like a gig, except the main act is two strangers on a blind date. There's a mixer after.",
       },
       {
         q: "Where do Shillong singles actually meet?",
-        a: "NEHU's campus, Police Bazar's evening loops, Laitumkhrah's cafes and gigs where everyone knows the setlist and nobody makes a move. The music scene is the social scene, and it needs a format with intent.",
+        a: "They meet at NEHU, around Police Bazar in the evenings, in the cafes of Laitumkhrah and at gigs where everyone knows the setlist and nobody makes a move.",
       },
       {
-        q: "Will the show have live music?",
-        a: "In the live music capital, the mixer playlist will be curated with more care than some of our contracts. If a local act opens the night, nobody will be surprised and everybody will be pleased.",
+        q: "Will there be live music at the show?",
+        a: "We can't promise that. The mixer after the show does have music, and in Shillong we know that part has to be good.",
       },
     ],
     sections: [
@@ -2753,27 +2753,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Pondicherry?",
-        a: "No date confirmed yet. Pondicherry is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Pondicherry isn't booked yet. Sign up for the waitlist and you'll hear from us when it is.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Pondicherry carries French colonial DNA and speaks Tamil, French, and English on the same street corner. A show in English in a city with French signage on every wall is the least unusual thing happening here.",
+        q: "Will the Pondicherry show be in English or Hindi?",
+        a: "It's in English. In a town that speaks Tamil, French and English on the same street, that should be no trouble.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Pondicherry applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Pondicherry?",
+        a: "Yes. Apply now and we'll keep it for 12 months.",
       },
       {
-        q: "Is there speed dating in Pondicherry?",
-        a: "Pondy has promenade sunsets, White Town cafes and an atmosphere engineered for romance that nobody local gets to use. The tourists take the ambiance home; the residents deserve one night that uses it properly.",
+        q: "Is this speed dating in Pondicherry?",
+        a: "No. It's a comedy show with a blind date on stage and a mixer after. Pondy's romantic streets are mostly enjoyed by visitors, and this night is for the people who live here.",
       },
       {
         q: "Where do Pondicherry singles actually meet?",
-        a: "Pondicherry University's campus, the Auroville orbit's international crowd, White Town's cafe economy and the promenade, where everyone walks past everyone nightly in respectful silence. The silence is the problem.",
+        a: "People meet at Pondicherry University, around Auroville, in the cafes of White Town and on the promenade, where everyone walks past everyone else every evening.",
       },
       {
-        q: "Local crowd or Auroville crowd?",
-        a: "Both, plus the university, which is the whole point: Pondy's three worlds share four square kilometres and no events. One room, three scenes, one very scenic mixer.",
+        q: "Is it for locals or the Auroville crowd?",
+        a: "It's for both, and for the university too. Those three groups share a small town and rarely end up in the same room.",
       },
     ],
     sections: [
@@ -2829,27 +2829,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Jamshedpur?",
-        a: "No date confirmed yet. Jamshedpur is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Jamshedpur date yet. Leave your email on the waitlist and we'll send it when we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Jamshedpur is Tata's company town and a meeting point of Bengali, Hindi, and Odia. The XLRI and Tata Steel crowd handles English in a city built by a corporate with global ambitions.",
+        q: "Will the Jamshedpur show be in English or Hindi?",
+        a: "The show runs in English. Jamshedpur mixes Hindi, Bengali and Odia every day, so the crowd can pick whichever it likes for heckling.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Jamshedpur applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Jamshedpur?",
+        a: "Yes, you can. The application is open now and stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Jamshedpur?",
-        a: "The Tata township planned parks, schools, hospitals and sports academies, and left romance to chance. Chance is not a strategy. A live show is.",
+        q: "Is this speed dating in Jamshedpur?",
+        a: "No. The town was planned down to its parks and sports academies, but meeting someone was left to chance. This is a comedy show with a blind date on stage and a mixer after.",
       },
       {
         q: "Where do Jamshedpur singles actually meet?",
-        a: "XLRI and NIT circles, the Tata Steel and company township networks, Jubilee Park evenings and community clubs where everyone's fathers are colleagues. Corporate town, corporate introductions.",
+        a: "They meet through XLRI and NIT circles, in the company townships, at Jubilee Park in the evenings and at clubs where everyone's fathers are colleagues.",
       },
       {
-        q: "Will XLRI students dominate the room?",
-        a: "They will try, they are trained negotiators. But the steel city's engineers, doctors and next-gen managers will hold the floor, and the audience vote is one metric XLRI cannot case-crack in advance.",
+        q: "Is the show just for XLRI students?",
+        a: "No. XLRI will show up, but so will the city's engineers, doctors and Tata families. The audience vote is the one thing nobody can prepare for.",
       },
     ],
     sections: [
@@ -2910,28 +2910,28 @@ export const indiaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to Trichy (Tiruchirappalli)?",
-        a: "No date confirmed yet. Trichy (Tiruchirappalli) is on our India expansion radar. Join the waitlist to be notified first.",
+        q: "When is Garam Masala Dating coming to Trichy?",
+        a: "Trichy has no date yet. Join the waitlist and we'll email you when one is set.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Trichy is classical Tamil country and one of the oldest living cities in India. The NIT Trichy and Bharat Electronics crowd speaks English professionally, with the formal precision that the city is known for.",
+        q: "Will the Trichy show be in English or Hindi?",
+        a: "It's in English. Tamil from the crowd is welcome, and Hindi isn't needed.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Trichy (Tiruchirappalli) applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Trichy?",
+        a: "Yes. You can apply now, and we keep applications for 12 months.",
       },
       {
-        q: "Is there speed dating in Trichy?",
-        a: "Central Tamil Nadu's anchor city has NIT Trichy, BHEL townships and temple-town depth, and no singles events in its history. The first one draws from the whole delta.",
+        q: "Is this speed dating in Trichy?",
+        a: "No. It's a comedy show where two singles go on a blind date on stage and the audience votes. You can sit and watch the whole thing without saying a word.",
       },
       {
         q: "Where do Trichy singles actually meet?",
-        a: "NIT and the college belt, the BHEL township's networks, Srirangam's community life and Chennai trips when options run out. The city holds its graduates better than most and gives them nothing to attend.",
+        a: "People meet at NIT and the other colleges, in the BHEL township, through community life in Srirangam and on trips to Chennai.",
       },
       {
-        q: "Will the show respect the temple town side?",
-        a: "Srirangam's heritage and a comedy dating show coexist fine: the format is voluntary, public and warm, which is more than can be said for some rishta meetings.",
+        q: "Is the show too bold for a temple town?",
+        a: "No. Nobody is forced on stage, everything happens in front of an audience and the tone is warm. It's gentler than some rishta meetings.",
       },
     ],
     sections: [
@@ -2993,27 +2993,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Vellore?",
-        a: "No date confirmed yet. Vellore is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't booked Vellore yet. The waitlist will get the date before anyone else.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Vellore is VIT University country and speaks Tamil. The campus pulls students from every state in India, which makes English the default language of the room by necessity.",
+        q: "Will the Vellore show be in English or Hindi?",
+        a: "The show is in English. With students here from every state, it's the language most of the room already shares.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Vellore applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Vellore?",
+        a: "Yes, you can apply now if you're 18 or older. We keep it on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Vellore?",
-        a: "VIT brought thirty thousand students from every state to a town with two hangout streets and no events. The supply-demand imbalance here is the most extreme on the India leg. We arbitrage.",
+        q: "Is this speed dating in Vellore?",
+        a: "No. It's a comedy show with one blind date on stage and a mixer after. In a town with a huge campus and very few places to hang out, it's a new way to spend an evening.",
       },
       {
         q: "Where do VIT students actually meet?",
-        a: "Katpadi's food streets, hostel network effects, CMC's medical crowd across town and fest season, which lasts a week and carries a year of expectations. The other 51 weeks are ours.",
+        a: "They meet on Katpadi's food streets, through hostel friends and during fest season, which lasts about a week.",
       },
       {
-        q: "Will CMC and VIT mix?",
-        a: "The engineering campus and the medical college share a town and famously never meet. One show, both institutions, and the doctors versus engineers audience dynamic writes its own comedy.",
+        q: "Will CMC and VIT both be there?",
+        a: "We hope so. The two campuses share a town and rarely mix, and doctors against engineers in one audience is comedy the hosts won't have to write.",
       },
     ],
     sections: [
@@ -3075,27 +3075,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Warangal?",
-        a: "No date confirmed yet. Warangal is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Warangal isn't scheduled yet. Join the waitlist and we'll tell you when it is.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Warangal is NIT and Telugu country. The engineering college crowd handles English well, and the city brings a Telangana pride to the room.",
+        q: "Will the Warangal show be in English or Hindi?",
+        a: "It's in English. Telugu from the audience is welcome, and you won't need Hindi.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Warangal applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Warangal?",
+        a: "Yes. Apply now and your application stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Warangal?",
-        a: "NIT Warangal's campus bubble contains thousands of singles and zero formats. Telangana's second city has never hosted a singles event, and the first one pops the bubble properly.",
+        q: "Is this speed dating in Warangal?",
+        a: "No. It's a live comedy show where two singles go on a blind date on stage. It also gives the NIT campus a reason to leave the campus.",
       },
       {
         q: "Where do Warangal singles actually meet?",
-        a: "NIT's campus loops, KU's orbit, Hanamkonda's cafe pockets and Hyderabad trips two hours west. The city's young crowd exports its social life wholesale. A home fixture ends that.",
+        a: "People meet on the NIT campus, around Kakatiya University, in the cafes of Hanamkonda and on trips to Hyderabad.",
       },
       {
-        q: "Would Hyderabad crowd trek out?",
-        a: "Some will, for the novelty and the thousand pillars. But this show is Warangal's own: local daters, local votes and a room that does not require the Hyderabad highway.",
+        q: "Is the show for Warangal, or for people driving in from Hyderabad?",
+        a: "It's for Warangal first, with local daters and a local crowd doing the voting. Hyderabad is welcome too, and it's about two hours by road.",
       },
     ],
     sections: [
@@ -3151,27 +3151,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Kanpur?",
-        a: "No date confirmed yet. Kanpur is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have a Kanpur date yet. Sign up for the waitlist and we'll email you when we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Kanpur is the industrial capital of UP and the home of IIT Kanpur. The leather and textile industrialists and the IIT crowd make for a room that handles English comfortably and analytical humor even better.",
+        q: "Will the Kanpur show be in English or Hindi?",
+        a: "The show runs in English. Kanpur's Hindi is funnier than most people's jokes, so please bring it.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Kanpur applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Kanpur?",
+        a: "Yes, you can. Apply now and we'll keep it for 12 months.",
       },
       {
-        q: "Is there speed dating in Kanpur?",
-        a: "Kanpur has IIT, industry and attitude, and no singles events in living memory. The city's humour is UP's sharpest and deserves a format that rewards it publicly.",
+        q: "Is this speed dating in Kanpur?",
+        a: "No. It's a comedy show built around a blind date on stage, and the crowd gets to vote. A city with Kanpur's sense of humour should enjoy having a say.",
       },
       {
         q: "Where do Kanpur singles actually meet?",
-        a: "IIT's campus world, the leather and industrial business families' networks, Swaroop Nagar's cafe pockets and weddings with agendas. The IIT bubble and the city barely wave at each other.",
+        a: "They meet on the IIT campus, through business family networks, in the cafes of Swaroop Nagar and at weddings.",
       },
       {
-        q: "Will IIT Kanpur students actually attend?",
-        a: "A live format with audience voting and public stakes? The campus will treat tickets like placement offers. The real question is whether the city's business crowd out-bids them, and we look forward to the auction.",
+        q: "Is it for IIT Kanpur students or for the city?",
+        a: "It's for both. The campus and the city don't cross paths much, and a show is a good excuse to put them in one room.",
       },
     ],
     sections: [
@@ -3226,28 +3226,28 @@ export const indiaCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When is Garam Masala Dating coming to Allahabad (Prayagraj)?",
-        a: "No date confirmed yet. Allahabad (Prayagraj) is on our India expansion radar. Join the waitlist to be notified first.",
+        q: "When is Garam Masala Dating coming to Prayagraj?",
+        a: "Prayagraj doesn't have a date yet. Join the waitlist and we'll let you know when it does.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Allahabad (Prayagraj) is the city of law, civil services, and literature, and speaks Hindi and Urdu with intellectual seriousness. The IIT Allahabad and Allahabad University crowd handles English in a city that produced some of India's great writers.",
+        q: "Will the Prayagraj show be in English or Hindi?",
+        a: "It's in English. This is a city of writers and lawyers, so we expect very well-argued heckling in Hindi.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Allahabad (Prayagraj) applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Prayagraj?",
+        a: "Yes. The application is open, and it stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Allahabad?",
-        a: "Prayagraj's social life is Civil Lines coffee, UPSC study groups and family functions. The city of aspirants has never had a singles event, and the aspirants deserve one evening the syllabus cannot claim.",
+        q: "Is this speed dating in Allahabad?",
+        a: "No. It's a comedy show where two singles go on a blind date on stage, with a mixer after. You could call it an evening the syllabus can't claim.",
       },
       {
         q: "Where do Allahabad singles actually meet?",
-        a: "Allahabad University's storied campus, the coaching library circuit, Civil Lines' cafe institutions and the high court's junior bar. Everyone is preparing for something. Nobody is prepared for chemistry.",
+        a: "People meet at Allahabad University, in coaching libraries, at the old coffee places in Civil Lines and around the High Court.",
       },
       {
-        q: "Will the show distract the UPSC aspirants?",
-        a: "One evening of structured interpersonal assessment is arguably the best mains preparation available in Prayagraj. We are happy to be cited in the answer copies.",
+        q: "Is it worth a night away from UPSC prep?",
+        a: "We'd say one evening is fair. You get about 90 minutes of comedy and a mixer, and then the syllabus can have you back.",
       },
     ],
     sections: [
@@ -3303,27 +3303,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Varanasi?",
-        a: "No date confirmed yet. Varanasi is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We haven't set a Varanasi date. Leave your email on the waitlist and we'll send it when we have one.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Varanasi is the oldest city in the world and speaks Bhojpuri and Sanskrit. IIT BHU and BHU's massive campus provide a young English-comfortable crowd for a city that has been philosophizing about love and life for 3,000 years.",
+        q: "Will the Varanasi show be in English or Hindi?",
+        a: "The show is in English. Hindi and Bhojpuri from the audience are welcome, and Banarasi commentary is half the reason to come.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Varanasi applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Varanasi?",
+        a: "Yes. Varanasi singles can apply now and we keep applications for 12 months.",
       },
       {
-        q: "Is there speed dating in Varanasi?",
-        a: "The world's oldest living city has hosted every human ritual except a singles event. BHU's enormous campus and the city's young creative crowd make the first one genuinely historic, which is saying something here.",
+        q: "Is this speed dating in Varanasi?",
+        a: "No. Two singles go on a blind date on stage, comedians host it and the audience votes on a second date. There's a mixer after for everyone else.",
       },
       {
         q: "Where do Varanasi singles actually meet?",
-        a: "BHU's sprawling campus, Assi Ghat's cafe and music evenings, the Lanka market circuit and family networks older than most nations. Assi's sunrise concerts prove the crowd shows up. It just needs a format.",
+        a: "They meet on the BHU campus, at Assi Ghat for chai and music in the evenings, around Lanka and through family.",
       },
       {
         q: "Is a dating show appropriate for Kashi?",
-        a: "A city comfortable hosting every stage of human existence can handle two people flirting in public. The format is respectful, voluntary and considerably tamer than a Lanka traffic negotiation.",
+        a: "We think so. Nobody goes on stage without choosing to, and two people talking on a first date is about as tame as public life in Banaras gets.",
       },
     ],
     sections: [
@@ -3379,27 +3379,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Jodhpur?",
-        a: "No date confirmed yet. Jodhpur is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Jodhpur isn't booked yet. The waitlist is where the date goes first.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Jodhpur is Marwari and Rajasthani at heart. The IIT Jodhpur and AIIMS crowd handles English easily in a city famous for the Blue City, its food, and its summer hospitality.",
+        q: "Will the Jodhpur show be in English or Hindi?",
+        a: "It's in English. Hindi and Marwari from the crowd are welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Jodhpur applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Jodhpur?",
+        a: "Yes. You can apply now and we keep it on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Jodhpur?",
-        a: "The Blue City stages destination weddings weekly and has never staged a local singles event. IIT Jodhpur and the law school added a modern crowd; the calendar never noticed. We are the calendar update.",
+        q: "Is this speed dating in Jodhpur?",
+        a: "No. Jodhpur is used to hosting destination weddings, and this one is for locals. It's a comedy show with a blind date on stage and a mixer after.",
       },
       {
         q: "Where do Jodhpur singles actually meet?",
-        a: "IIT and NLU's campuses, the clock tower market circuit, Ratanada's cafes and family networks with Marwari precision. New institutions, old machinery, no bridge.",
+        a: "People meet at IIT and NLU, around the clock tower market, at cafes in Ratanada and through family.",
       },
       {
-        q: "Will the show use the fort views?",
-        a: "A venue without Mehrangarh in eyeline would be professional malpractice in Jodhpur. The mixer backdrop is settled before the venue contract is.",
+        q: "Will there be a view of the fort?",
+        a: "We'd love that, but we haven't booked a venue. The waitlist hears the location first, and we know a Jodhpur night without Mehrangarh in sight would feel wrong.",
       },
     ],
     sections: [
@@ -3455,27 +3455,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Udaipur?",
-        a: "No date confirmed yet. Udaipur is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "We don't have an Udaipur date yet. Join the waitlist and we'll email you when we do.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Udaipur is the City of Lakes and speaks Rajasthani and Hindi. The crowd handles English comfortably, and the city brings a romantic backdrop to a dating show in a place famous for being the most photogenic city in India.",
+        q: "Will the Udaipur show be in English or Hindi?",
+        a: "The show runs in English. Hindi from the audience is welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Udaipur applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Udaipur?",
+        a: "Yes, you can. Apply now and the application stays on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Udaipur?",
-        a: "India's most romantic city hosts a thousand weddings a season and zero local singles events. The irony is complete and commercially actionable.",
+        q: "Is this speed dating in Udaipur?",
+        a: "No. Udaipur hosts weddings all season for people from elsewhere, and this is a night for the people who live here. Two singles go on a blind date on stage and everyone is invited to the mixer.",
       },
       {
         q: "Where do Udaipur singles actually meet?",
-        a: "The lakeside cafe circuit, the hospitality industry that staffs the romance economy, university pockets and family networks with Mewar-grade formality. The city sells love retail and never stocks it locally.",
+        a: "They meet at the lakeside cafes, at work in the hotels that run all those weddings, on campus and through family.",
       },
       {
-        q: "Will the show be lakeside?",
-        a: "Staging a dating show in Udaipur anywhere without lake proximity would be turning down free production value. Pichola earns its billing.",
+        q: "Will the show be by the lake?",
+        a: "We don't know yet. There's no venue booked, though it would be silly to come to Udaipur and ignore Pichola. The waitlist hears the location first.",
       },
     ],
     sections: [
@@ -3531,27 +3531,27 @@ export const indiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Kota?",
-        a: "No date confirmed yet. Kota is on our India expansion radar. Join the waitlist to be notified first.",
+        a: "Kota has no date yet. Sign up for the waitlist and we'll tell you when it does.",
       },
       {
-        q: "Will the show be in English or Hindi?",
-        a: "The show runs in English. Kota is the coaching capital of India and speaks Hindi. The IIT-JEE and NEET aspirant community handles English while also understanding the specific pressure of a city where everyone is competing for the same 500 seats.",
+        q: "Will the Kota show be in English or Hindi?",
+        a: "It's in English. Hindi from the audience is welcome, and nobody will be tested on any of it.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Kota applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Kota?",
+        a: "Yes, you can apply if you're 18 or older. We keep applications on file for 12 months.",
       },
       {
-        q: "Is there speed dating in Kota?",
-        a: "Kota schedules everything except joy. The coaching capital's lakhs of students and thousands of young faculty live on timetables with no social line item. One sanctioned evening changes the whole city's mood.",
+        q: "Is this speed dating in Kota?",
+        a: "No. It's a comedy show where two singles go on a blind date on stage. For once the evening has no timetable beyond the show and the mixer after it.",
       },
       {
-        q: "Who would actually attend in Kota?",
-        a: "The faculty, the older students, the coaching industry's young professional layer and the city's own residents who live around the aspirant economy. Kota is more than its batches, and the more deserves a night.",
+        q: "Who is the show for in Kota?",
+        a: "It's for adults: faculty, older students, the young professionals who work in coaching and people who simply live here. You need to be 18 or older to apply for the stage.",
       },
       {
-        q: "Is a dating show appropriate in the coaching capital?",
-        a: "A city under this much pressure needs pressure valves more than anywhere in India. Ninety minutes of laughter and a mixer is the healthiest event Kota's calendar has ever been offered.",
+        q: "Is a dating show a good idea in a coaching town?",
+        a: "We think a night off is a good idea anywhere. The show is about 90 minutes of laughing with a mixer after, which is a decent break from a timetable.",
       },
     ],
     sections: [

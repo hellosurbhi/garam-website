@@ -148,26 +148,26 @@ export interface CelebrateFaq {
 export const CELEBRATE_FAQS: CelebrateFaq[] = [
   {
     q: "How is this different from the corporate show?",
-    a: "Same format, different energy. The corporate show is for teams and companies. The celebration show is for your people: friends, family, wedding parties, reunion groups. The humor is warmer. The stakes are more personal. The crowd gets more invested.",
+    a: "Same format, different crowd. The corporate show is for teams and companies. This one is for your people: friends, family, wedding parties and reunions. The jokes are warmer and it's more personal, so the room gets more invested.",
   },
   {
-    q: "Can we guarantee specific people go on stage?",
-    a: "Yes. You send us a list of who you want as contestants. We handle the casting, the introductions and the pacing. You just show up.",
+    q: "Can we choose who goes on stage?",
+    a: "Yes. Send us a list of who you want as contestants and we'll handle the casting, the introductions and the pacing. You just show up.",
   },
   {
     q: "What occasions work best?",
-    a: "Bachelor and bachelorette parties are our most popular celebration format. Birthday parties and wedding receptions are close behind. The show works best when there are at least a few single people in the room who are game for it.",
+    a: "Bachelor and bachelorette parties are the most popular, with birthdays and wedding receptions close behind. It works best when a few single people in the room are game to go on stage.",
   },
   {
     q: "How far in advance do we need to book?",
-    a: "Four to six weeks is ideal. We've done it in two. Email contact@garammasaladating.com with your date and we'll check availability.",
+    a: "Four to six weeks is ideal, though we've pulled it off in two. Email contact@garammasaladating.com with your date and we'll check availability.",
   },
   {
-    q: "Is it really completely private with no recording?",
-    a: "Completely. We do not bring cameras or recording equipment. We do not post content from private shows. Nothing from your event ends up online. That's a commitment, not a policy.",
+    q: "Is it really private, with no recording?",
+    a: "Yes. We don't bring cameras and we don't post anything from private shows. Nothing from your event ends up online.",
   },
   {
     q: "What does the flat fee cover?",
-    a: "Everything: Surbhi, Wyatt, the full show, the post-show mixer, custom elements for your occasion, and travel within the NYC metro area. No per-head charges. Email us for a specific quote.",
+    a: "Everything: Surbhi, Wyatt, the full show, the mixer afterward, custom touches for your occasion and travel within the NYC metro area. There are no per-head charges. Email us for a quote.",
   },
 ];

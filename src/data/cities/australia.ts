@@ -43,27 +43,27 @@ export const australiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Sydney?",
-        a: "No date confirmed yet. Sydney is our top priority in Australia. Join the waitlist for presale access and casting priority.",
+        a: "No Sydney date yet. Join the waitlist and we'll email you as soon as one is booked.",
       },
       {
         q: "Where will the Sydney show be held?",
-        a: "TBD. We are looking at venues accessible from Parramatta and Western Sydney as well as the CBD. Waitlist members will be first to know.",
+        a: "We haven't picked a venue. We want somewhere people can reach from both the CBD and Western Sydney, and the waitlist will hear first.",
       },
       {
-        q: "Can I apply to be a contestant before a date is announced?",
-        a: "Yes. Apply now. Applications stay active for 12 months and Sydney applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant before there's a date?",
+        a: "Yes. Applications stay active for 12 months, so apply now and we'll have you ready when Sydney is cast.",
       },
       {
         q: "Is there Indian speed dating in Sydney?",
-        a: "Sydney gets occasional desi speed dating and matrimonial events, mostly around Parramatta, mostly formal. A live comedy dating show runs on the opposite energy: the room laughs together for 90 minutes before anyone has to introduce themselves, so the mixer actually works.",
+        a: "Now and then, mostly around Parramatta and mostly quite formal. Ours is a comedy show: two singles go on a first date on stage, then the whole room meets at the mixer.",
       },
       {
-        q: "Where do South Asian singles in Sydney actually meet?",
-        a: "Harris Park dinners, Diwali at Parramatta, uni society events at UNSW, USyd and UTS and the CBD after-work circuit. The community shows up everywhere except a dedicated singles night, because Australia has never had one like this.",
+        q: "Where do South Asian singles meet in Sydney?",
+        a: "Dinners in Harris Park, Diwali in Parramatta, uni societies at UNSW, USyd and UTS and after-work drinks in the CBD. The show is a night where meeting someone is the point.",
       },
       {
-        q: "Will the show be in the CBD or Western Sydney?",
-        a: "The venue call balances Parramatta's density against CBD transit, and waitlist postcodes are genuine input. Wherever it lands, it will be reachable from both Harris Park and the harbour side of town.",
+        q: "Can I come if I'm not South Asian?",
+        a: "Yes, everyone's welcome. The humour is desi, but an awkward first date is funny to anybody.",
       },
     ],
     sections: [
@@ -120,27 +120,27 @@ export const australiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Melbourne?",
-        a: "No date confirmed yet. Melbourne is neck and neck with Sydney for our first Australian show. Join the waitlist to be notified first.",
+        a: "Melbourne doesn't have a date yet. Join the waitlist and you'll be the first to hear.",
       },
       {
         q: "Where would the Melbourne show be?",
-        a: "Venue TBD. We are evaluating spaces accessible to both the CBD and the growing South Asian suburbs in the south and west. Waitlist members will be first to know.",
+        a: "We don't have a venue yet. We're looking for somewhere easy to reach from the CBD and from the south and west, and the waitlist hears first.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Melbourne applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Melbourne?",
+        a: "Yes. Apply now and your application stays active for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Melbourne?",
-        a: "Rarely, and never with a crowd. Melbourne's strength is live entertainment culture: this is the city of the International Comedy Festival. A dating show built on stand-up and audience voting fits Melbourne better than any city outside New York.",
+        a: "Rarely, from what we've seen. A comedy dating show suits Melbourne better anyway, since this is a city that turns out for stand-up.",
       },
       {
-        q: "Where do South Asian singles in Melbourne actually meet?",
-        a: "Uni societies at Monash, UniMelb, RMIT and Deakin, community events out in Dandenong and Tarneit and the CBD laneway bar circuit. Students meet students and suburbs meet suburbs. Nothing currently mixes the whole scene, which is the point of the show.",
+        q: "Where do South Asian singles meet in Melbourne?",
+        a: "Uni societies at Monash, UniMelb, RMIT and Deakin, community events in Dandenong and Tarneit and bars in the CBD. The show gets students and the suburbs into one room.",
       },
       {
-        q: "Will the show be in the CBD or the suburbs?",
-        a: "Likely central for transit, with timing that works for the west and southeast. Melbourne's desi population is spread from Tarneit to Cranbourne, so the venue call is about making one room reachable for all of it.",
+        q: "Do I have to go on stage?",
+        a: "No. Going on stage is always your choice. Most of the audience just watches and votes on whether the two should see each other again.",
       },
     ],
     sections: [
@@ -198,27 +198,27 @@ export const australiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Brisbane?",
-        a: "No date confirmed yet. Brisbane is on our Australia expansion radar. Join the waitlist to be notified first.",
+        a: "No Brisbane date yet. Join the waitlist and we'll let you know when there is.",
       },
       {
-        q: "Will the show draw from the Gold Coast too?",
-        a: "Yes. Brisbane and the Gold Coast are close enough that shows here would pull from both cities. More new faces in the room.",
+        q: "Can I come up from the Gold Coast?",
+        a: "Yes. It's about an hour up the M1 and everyone's welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Brisbane applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Brisbane?",
+        a: "Yes, applications are open and stay active for 12 months. Apply now and we'll reach out if you're picked for Brisbane.",
       },
       {
         q: "Is there Indian speed dating in Brisbane?",
-        a: "Queensland's desi singles events are basically nonexistent, and Sydney is a nine hour drive. Brisbane's three universities plus the fastest growing Indian community in the state make it the obvious third Australian stop.",
+        a: "Not that we've found. The show is a comedy night with a real first date on stage, and everyone meets at the mixer afterwards.",
       },
       {
-        q: "Where do South Asian singles in Brisbane actually meet?",
-        a: "UQ, QUT and Griffith circles, the hospital systems, Sunnybank's food scene and Fortitude Valley on weekends. Growing scene, warm climate, no anchor event. We anchor.",
+        q: "Where do South Asian singles meet in Brisbane?",
+        a: "UQ, QUT and Griffith, the hospitals, dinner in Sunnybank and the Valley on weekends. The show is one night with all of those crowds together.",
       },
       {
-        q: "Would the show run in the Valley or the CBD?",
-        a: "Fortitude Valley has the venues and the transit. Wherever it lands, Brisbane's version of the mixer runs outdoors half the year, which no northern hemisphere stop can offer.",
+        q: "Would the show be in the Valley or the CBD?",
+        a: "We haven't chosen a venue yet. Join the waitlist and we'll tell you where once it's booked.",
       },
     ],
     sections: [
@@ -275,27 +275,27 @@ export const australiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Perth?",
-        a: "No date confirmed yet. Perth is on our Australia tour map. Join the waitlist to be notified first.",
+        a: "Perth isn't booked yet. Join the waitlist and we'll email you when it is.",
       },
       {
         q: "Will the show be in Canning Vale or the CBD?",
-        a: "Venue TBD. We are evaluating spaces accessible to both the suburban and city South Asian communities. Waitlist members will be first to know.",
+        a: "Not decided. We're after a spot that works for both the suburbs and the city, and the waitlist will know first.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Perth applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Perth?",
+        a: "Yes. Apply now and your application stays active for 12 months. We'll contact you if you're chosen for Perth.",
       },
       {
         q: "Is there Indian speed dating in Perth?",
-        a: "The most isolated major city on earth has no desi singles events and no neighboring city to borrow them from. That makes a Perth show less a tour stop and more a public service, and we are happy to serve.",
+        a: "We haven't come across any. The show is a different sort of night: comedians, a first date on stage and a mixer where you meet everyone else.",
       },
       {
-        q: "Where do South Asian singles in Perth actually meet?",
-        a: "UWA and Curtin circles, the mining and energy employers, Canning Vale and the southeastern suburbs' community life and Northbridge on weekends. Big community, hard isolation, zero occasions.",
+        q: "Where do South Asian singles meet in Perth?",
+        a: "UWA and Curtin, mining and energy jobs, community events around Canning Vale and Northbridge on weekends. The show adds a night made for singles.",
       },
       {
-        q: "Does Perth's isolation change the show?",
-        a: "It supercharges it. When there is no next city to try, the whole scene commits to the one night that exists. Isolated markets have produced our most legendary mixers and Perth will extend the record.",
+        q: "Perth is so far from everywhere. Will you really come?",
+        a: "We want to. There's no date yet, and a long waitlist is the best argument for the flight, so sign up.",
       },
     ],
     sections: [
@@ -352,27 +352,27 @@ export const australiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Adelaide?",
-        a: "No date confirmed yet. Adelaide's growth numbers make it impossible to ignore. Join the waitlist to be notified first.",
+        a: "No date for Adelaide yet. Join the waitlist and you'll hear as soon as one is set.",
       },
       {
         q: "Is this mainly for students?",
-        a: "No. The show attracts singles in their 20s and 30s. Students, graduates, and working professionals are all welcome.",
+        a: "No. Students, recent grads and people well into their careers are all welcome.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Adelaide applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Adelaide?",
+        a: "Yes. Applications are open and stay active for 12 months, so apply whenever you're ready.",
       },
       {
         q: "Is there Indian speed dating in Adelaide?",
-        a: "Adelaide's Indian population boomed and its events calendar never noticed. Student org nights and community festivals exist; singles events do not. The Festival State should recognise the format instantly.",
+        a: "Not that we've seen. There are uni nights and community festivals, but nothing aimed at singles. The show is a first date on stage with a mixer after.",
       },
       {
-        q: "Where do South Asian singles in Adelaide actually meet?",
-        a: "Adelaide Uni, UniSA and Flinders circles, the hospital precinct and Rundle Street weekends. The pool skews young and student-heavy, refreshing yearly and never once gathered.",
+        q: "Where do South Asian singles meet in Adelaide?",
+        a: "Adelaide Uni, UniSA and Flinders, the hospitals and Rundle Street on weekends. The show gives you a reason to actually talk to each other.",
       },
       {
-        q: "Does the young crowd change the show?",
-        a: "It raises the volume. Student-heavy rooms vote louder, volunteer faster and treat the mixer like a festival closing night. Adelaide's version will run on Fringe-trained audience instincts.",
+        q: "What actually happens at the show?",
+        a: "Two singles who've never met go on a first date on stage while two comedians host. The audience votes on a second date, then everyone stays for the mixer.",
       },
     ],
     sections: [
@@ -436,27 +436,27 @@ export const australiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Canberra?",
-        a: "No date confirmed yet. Canberra is on our east coast Australia run radar. Join the waitlist to be notified first.",
+        a: "Canberra doesn't have a date yet. Join the waitlist and we'll email you when it does.",
       },
       {
-        q: "Is the community big enough for this?",
-        a: "Yes. The format works in cities of every size. Canberra's concentrated professional community would create an intimate, high energy show.",
+        q: "Is Canberra's desi community big enough for this?",
+        a: "We think so. The show works in a small room, and between ANU and the public service there are plenty of people who could use a night off.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Canberra applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Canberra?",
+        a: "Yes. Apply now and we'll keep your application active for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Canberra?",
-        a: "The capital has policy roundtables on every topic except this one. ANU's desi cohort and the public service's South Asian professionals have no singles events between them, an oversight we are formally tabling.",
+        a: "Canberra has a roundtable for everything except this, as far as we can tell. The show is a comedy night with a live first date and a mixer after.",
       },
       {
-        q: "Where do South Asian singles in Canberra actually meet?",
-        a: "ANU and UC circles, departmental offices, Braddon's bar strip and Sydney trips when the capital's pace gets unbearable. Two worlds, diplomats and doctorates, no bridge event.",
+        q: "Where do South Asian singles meet in Canberra?",
+        a: "ANU and UC, departmental offices, Braddon bars and weekends in Sydney. A Canberra show saves you the drive.",
       },
       {
-        q: "Is Canberra actually fun enough for this show?",
-        a: "Canberra's boring reputation is maintained by people who have never seen its crowds off duty. A room full of policy brains with one sanctioned night of chaos is a format goldmine.",
+        q: "Isn't Canberra too serious for a comedy dating show?",
+        a: "No. People with serious jobs laugh the loudest when they finally get a night off.",
       },
     ],
     sections: [
@@ -519,27 +519,27 @@ export const australiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to the Gold Coast?",
-        a: "No date confirmed yet. The Gold Coast is part of our Queensland plans. Join the waitlist to be notified first.",
+        a: "No Gold Coast date yet. Join the waitlist and we'll tell you as soon as one is booked.",
       },
       {
-        q: "Will people come from Brisbane?",
-        a: "Yes. An hour between the two cities means shows draw from both. That is part of the strategy for Southeast Queensland.",
+        q: "Can I come down from Brisbane?",
+        a: "Yes, everyone's welcome. The M1 goes both ways.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Gold Coast applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant on the Gold Coast?",
+        a: "Yes, applications are open. Yours stays active for 12 months, so you can apply before there's a date.",
       },
       {
         q: "Is there Indian speed dating on the Gold Coast?",
-        a: "The Coast has singles events for backpackers and nothing for its actual desi residents. Griffith and Bond's students plus the hospitality and health workforces make a real local market hiding behind the tourist one.",
+        a: "Not that we've found. Most singles nights here are aimed at backpackers. The show is for people who actually live on the Coast, with a first date on stage and a mixer after.",
       },
       {
-        q: "Where do South Asian singles on the Gold Coast actually meet?",
-        a: "Griffith and Bond campuses, the hospital and hospitality employers, Southport's growing community and Brisbane trips up the M1. Living in a resort town is oddly lonely, which is the entire brief.",
+        q: "Where do South Asian singles meet on the Gold Coast?",
+        a: "Griffith and Bond, hospital and hospitality jobs, Southport and trips up to Brisbane. The show and mixer are an option closer to home.",
       },
       {
-        q: "Would this pull from Brisbane too?",
-        a: "The M1 flows both ways and the southeast Queensland scene functions as one corridor. Whichever city hosts first, the other sends carloads.",
+        q: "Should I wait for a Gold Coast show or go to Brisbane?",
+        a: "Neither has a date yet. Join the waitlist for both and go to whichever is booked first.",
       },
     ],
     sections: [
@@ -596,27 +596,27 @@ export const australiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Newcastle?",
-        a: "No date confirmed yet. Newcastle is on our NSW expansion list. Join the waitlist to be notified first.",
+        a: "Newcastle isn't booked yet. Join the waitlist and we'll send you the date when we have one.",
       },
       {
-        q: "Will people drive from Sydney?",
-        a: "Possibly in both directions. Newcastle is two hours north of Sydney. The show is designed for the local community but regional attendees are always welcome.",
+        q: "Can I come up from Sydney?",
+        a: "Yes. Everyone's welcome, and it's about two hours up the motorway.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Newcastle AU applicants, including those from the Hunter Valley, will be prioritized when we confirm a date on our NSW expansion tour.",
+        q: "Can I apply to be a contestant in Newcastle?",
+        a: "Yes. Apply now from Newcastle or anywhere in the Hunter, and your application stays active for 12 months.",
       },
       {
-        q: "Is there Indian speed dating in Newcastle NSW?",
-        a: "The Hunter has pub trivia, live music and no desi singles events whatsoever. The University of Newcastle's Indian cohort built the audience; Sydney's two hour distance protects the market. We claim it.",
+        q: "Is there Indian speed dating in Newcastle, NSW?",
+        a: "We haven't found any. The Hunter has pub trivia and live music, and the show adds a live first date with comedians and a mixer.",
       },
       {
-        q: "Where do South Asian singles in Newcastle NSW actually meet?",
-        a: "The university's Callaghan campus, John Hunter Hospital's cohorts and the honeysuckle strip on weekends. Compact scene, no occasions, classic first-mover conditions.",
+        q: "Where do South Asian singles meet in Newcastle, NSW?",
+        a: "The uni at Callaghan, John Hunter Hospital and Honeysuckle on weekends. The show is a chance to meet the people you keep walking past.",
       },
       {
-        q: "Would the Central Coast come up?",
-        a: "Gosford and the Central Coast's scattered desi professionals sit an hour south with even fewer options. A Newcastle show is a Hunter-plus show by default.",
+        q: "Can I come from the Central Coast?",
+        a: "Yes. Gosford is about an hour south and everyone's welcome.",
       },
     ],
     sections: [
@@ -673,27 +673,27 @@ export const australiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Hobart?",
-        a: "No date confirmed yet. Hobart is a unique tour stop candidate. Join the waitlist to be notified first.",
+        a: "Hobart doesn't have a date yet. Join the waitlist and we'll email you when one is set.",
       },
       {
-        q: "Is the community big enough for this?",
-        a: "The format works in communities of every size. Smaller rooms have more intimate energy. The waitlist helps us confirm the demand.",
+        q: "Is Hobart's desi community big enough for this?",
+        a: "We think so, and the waitlist will tell us for sure. The show works in a small room and anyone can come.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Hobart applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Hobart?",
+        a: "Yes, applications are open. They stay active for 12 months, so apply now and we'll reach out if you're picked.",
       },
       {
         q: "Is there Indian speed dating in Hobart?",
-        a: "Tasmania has never hosted a desi singles event. The island's Indian community is its fastest growing demographic and its dating options are two apps and the Spirit of Tasmania. One show changes the whole island's math.",
+        a: "Not that we know of. The show is a comedy night with a real first date on stage, then a mixer where the audience gets to meet.",
       },
       {
-        q: "Where do South Asian singles in Hobart actually meet?",
-        a: "UTAS circles, the Royal Hobart's cohorts, the hospitality industry and Salamanca on weekends. Island-tight community, total context, zero occasions. The purest case on the map.",
+        q: "Where do South Asian singles meet in Hobart?",
+        a: "UTAS, the Royal Hobart, hospitality jobs and Salamanca on weekends. In a city this size you've probably seen each other already, and the mixer is an excuse to say hello.",
       },
       {
-        q: "Is Hobart really worth a tour stop?",
-        a: "The fastest growing desi community proportionally in Australia, on an island with no competing events ever, in a city with MONA-grade appetite for unusual formats. Hobart is not a risk. It is a guaranteed story.",
+        q: "Will you really bring the show to Tasmania?",
+        a: "We'd like to. There's no date yet, so join the waitlist and help us make the case.",
       },
     ],
     sections: [

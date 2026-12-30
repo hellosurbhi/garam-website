@@ -148,23 +148,23 @@ export interface SponsorFaq {
 
 export const SPONSORSHIP_FAQS: SponsorFaq[] = [
   {
-    q: "What's the audience demographic?",
-    a: "70%+ South Asian professionals, 22 to 40, NYC metro. Tech, finance, consulting, medicine, law. Highly active on social media. The other 30% came for the comedy and keep coming back.",
+    q: "Who is in the audience?",
+    a: "More than 70% are South Asian professionals aged 22 to 40 in the NYC metro, working in tech, finance, consulting, medicine and law, and they're very active on social media. The other 30% came for the comedy and keep coming back.",
   },
   {
-    q: "Can I sponsor multiple shows?",
-    a: `Yes. Multi-show discounts available. Email ${CONTACT_EMAIL} for a season proposal.`,
+    q: "Can I sponsor more than one show?",
+    a: `Yes, and there are discounts for sponsoring several. Email ${CONTACT_EMAIL} and we'll put together a season proposal.`,
   },
   {
     q: "What does category exclusivity mean?",
-    a: "One brand per category per show. If you're a dating app, no other dating app is there. Your category is yours for the night.",
+    a: "One brand per category per show. If you're a dating app, you're the only dating app in the room that night.",
   },
   {
     q: "What social media content do sponsors get?",
-    a: "Presenting gets the full package across Instagram, TikTok, and YouTube. Gold gets a post-show feature. Silver gets a mention. Organic reach is typically 100K to 500K+ per show.",
+    a: "It depends on the tier. Presenting sponsors get the full package across Instagram, TikTok and YouTube, Gold gets a feature after the show and Silver gets a mention. Organic reach usually runs 100K to 500K or more per show.",
   },
   {
     q: "How do I get started?",
-    a: `Email ${CONTACT_EMAIL} with your brand, goal and budget. We respond within 48 hours.`,
+    a: `Email ${CONTACT_EMAIL} with your brand, your goal and your budget. We reply within 48 hours.`,
   },
 ];

@@ -613,6 +613,10 @@ const speakableJsonLd = JSON.stringify({
     font-weight: 700;
     color: var(--charcoal);
     margin-bottom: 8px;
+    /* WHY both sides: the close button sits over the right one, and matching
+       the left keeps the heading centred. */
+    padding-inline: 40px;
+    text-wrap: balance;
   }
   .popup-subtitle {
     font-size: 15px;

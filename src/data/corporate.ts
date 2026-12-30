@@ -18,7 +18,8 @@ export const CORPORATE_COPY = {
   ctaHeadline: "Ready to Book?",
   ctaBody:
     "Email us with your date, guest count and venue. We respond within 24 hours with availability and pricing.",
-  ctaNote: 'Subject line "Corporate Show Inquiry" gets you a response within 24 hours.',
+  ctaNote:
+    'Subject line "Corporate Show Inquiry" gets you a response within 24 hours.',
 } as const;
 
 export interface AudienceTier {
@@ -126,30 +127,30 @@ export interface CorporateFaq {
 export const CORPORATE_FAQS: CorporateFaq[] = [
   {
     q: "Do guests have to participate?",
-    a: "No. All participation is voluntary. The show is designed so the whole room is entertained whether someone's on stage or in the back row.",
+    a: "No. Nobody goes on stage unless they volunteer, and the show is just as fun from the back row.",
   },
   {
-    q: "What venues work?",
-    a: "Restaurant private rooms, rooftop bars, coworking spaces, hotel ballrooms. We need seating for your group plus a small stage area. If you need a venue recommendation, email us and we'll help.",
+    q: "What kind of venue do we need?",
+    a: "Restaurant private rooms, rooftop bars, coworking spaces and hotel ballrooms all work. We need seating for your group and space for a small stage. If you don't have a venue yet, email us and we'll help you find one.",
   },
   {
     q: "How far in advance do we need to book?",
-    a: "Four to six weeks is ideal. We've done it in two. Email contact@garammasaladating.com and we'll check availability right away.",
+    a: "Four to six weeks is ideal, though we've pulled it off in two. Email contact@garammasaladating.com and we'll check availability right away.",
   },
   {
     q: "How much does it cost?",
-    a: "Depends on audience size, venue and customization. Email contact@garammasaladating.com with your details and we'll send a custom quote within 24 hours.",
+    a: "It depends on your group size, your venue and how much we customize. Email contact@garammasaladating.com with the details and we'll send a quote within 24 hours.",
   },
   {
     q: "Is the show recorded?",
-    a: "No. We do not record, stream or publish private shows. No cameras capture the event. What happens at your event stays at your event.",
+    a: "No. We don't record, stream or post private shows, and we don't bring cameras.",
   },
   {
     q: "Can you customize the show?",
-    a: "Yes. Company name, team jokes, event themes, cultural moments. We build custom segments around your group. Every private show is different.",
+    a: "Yes. We write segments around your group: your company name, team inside jokes, the event theme, cultural moments. No two private shows are the same.",
   },
   {
-    q: "What happens during the post-show mixer?",
-    a: "After the main show (usually 60 to 90 minutes), Surbhi and Wyatt stay in the room facilitating introductions and playing matchmaker. People are already warmed up from the show so the barriers are down. It runs 30 to 45 minutes.",
+    q: "What happens at the mixer after the show?",
+    a: "Surbhi and Wyatt stay in the room, make introductions and play matchmaker for 30 to 45 minutes. The show itself usually runs 60 to 90 minutes, so by then everyone is warmed up and easy to talk to.",
   },
 ];

@@ -23,16 +23,6 @@ export function getUpcomingDated(
     .sort((a, b) => a.isoDate!.localeCompare(b.isoDate!));
 }
 
-/** Shows that already happened, newest first. Canceled ones stay hidden. */
-export function getPastDated(
-  events: EventEntry[],
-  clock?: DayClock,
-): EventEntry[] {
-  return events
-    .filter((e) => e.isoDate && isDisplayable(e) && !isDatedUpcoming(e, clock))
-    .sort((a, b) => b.isoDate!.localeCompare(a.isoDate!));
-}
-
 /** Announced with an on-sale time that has not arrived yet. */
 export function isAwaitingOnSale(
   event: Pick<EventEntry, "onSaleAt">,

@@ -19,6 +19,7 @@
 import { execSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 const THRESHOLD = 80;
 const COVERAGE_FILE = "coverage/coverage-final.json";
@@ -103,6 +104,46 @@ export function importContinuationLinesFor(source) {
     lines.add(i + 1);
     if (/\}.*from\s*["'][^"']+["']\s*;?\s*$/.test(line)) inImport = false;
   }
+  return lines;
+}
+
+// Interface bodies, type union members and re-export lists are erased or
+// hoisted, so like import lists they can never have a statementMap entry.
+// WHY the TypeScript parser and not line patterns: a hand-written scanner kept
+// losing its place (semicolonless aliases, generics, comments), and each slip
+// dropped executable code from the gate.
+export function typeOnlyLinesFor(source, fileName = "source.ts") {
+  // The parser picks TS or TSX from the name. Reading a .ts file as TSX turns
+  // `<T>(x: T) => x` into an unclosed tag that hides everything after it.
+  const file = ts.createSourceFile(
+    fileName,
+    source.join("\n"),
+    ts.ScriptTarget.Latest,
+    true,
+  );
+  const lineOf = (position) =>
+    file.getLineAndCharacterOfPosition(position).line + 1;
+  const lines = new Set();
+  const visit = (node) => {
+    if (
+      ts.isInterfaceDeclaration(node) ||
+      ts.isTypeAliasDeclaration(node) ||
+      ts.isExportDeclaration(node)
+    ) {
+      const first = lineOf(node.getStart());
+      const last = lineOf(node.end);
+      for (let l = first; l <= last; l++) lines.add(l);
+      // A line shared with code outside the declaration stays in the gate.
+      const before = file.text.slice(0, node.getStart()).split("\n").pop();
+      const after = file.text.slice(node.end).split("\n")[0];
+      if (before.trim()) lines.delete(first);
+      const code = after.replace(/\/\*.*?\*\/|\/\/.*$|\/\*.*$/g, "");
+      if (code.trim()) lines.delete(last);
+      return;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
   return lines;
 }
 
@@ -191,11 +232,13 @@ function main() {
     const source = sh(`git show ${headSha}:${file}`).split("\n");
     rescueContinuationLines(lines, covered, source);
     const importLines = importContinuationLinesFor(source);
+    const typeLines = typeOnlyLinesFor(source, file);
 
     for (const lineNum of lines) {
       if (
         UNINSTRUMENTABLE_RE.test(source[lineNum - 1] ?? "") ||
-        importLines.has(lineNum)
+        importLines.has(lineNum) ||
+        typeLines.has(lineNum)
       ) {
         totalExcluded++;
         continue;

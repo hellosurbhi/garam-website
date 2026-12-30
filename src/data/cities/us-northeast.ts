@@ -6,15 +6,15 @@ export const usNortheastCities: Record<string, CityData> = {
     displayName: "Edison/New Brunswick",
     titleTag: "Live Desi Dating Show in Edison NJ",
     metaDescription:
-      "Garam Masala Dating comes to Edison NJ on July 11. Real South Asian singles on live dates on stage, mixer included. The show that sold out NYC is now in Jersey.",
+      "Garam Masala Dating is coming back to Edison NJ. Real South Asian singles on live dates on stage, mixer included. The show that sold out NYC is now in Jersey.",
     h1: "Single and Desi in Jersey? This Is Your Night.",
     status: "active",
     badgeLabel: "Tickets Live",
     bodyParagraphs: [
       "Your aunties have been asking. Your cousins keep sending biodata over WhatsApp. You have been on Dil Mil long enough to recognize faces from the last shaadi you attended. You are not alone. You are just in the wrong room.",
       "Garam Masala Dating is a live comedy dating show. Real South Asian singles go on actual dates in front of a full room. It is funny, warm and chaotic in the best way and nothing like the apps. The NYC show has been selling out for months.",
-      "On July 11 we are bringing the show to Komic Karma Entertainment in North Brunswick. This is a room built for Jersey desi singles. You can come to watch, to meet people in the crowd or to apply to be a contestant and get on stage.",
-      "Tickets are on sale now. The NYC show sells out weeks in advance. Grab yours from the box above so you are not scrambling the day before, and if you want to be on stage, apply to be a contestant before the spots fill up.",
+      "We are planning the next Jersey show, and the date and venue will be announced together. It is a night built for Jersey desi singles. You can come to watch, to meet people in the crowd or to apply to be a contestant and get on stage.",
+      "Tickets are not on sale yet. The NYC show sells out weeks in advance, so leave your email in the box above to hear first, and if you want to be on stage, apply to be a contestant before the spots fill up.",
     ],
     ctas: [
       { label: "Join the Edison Waitlist", href: "#waitlist" },
@@ -44,28 +44,28 @@ export const usNortheastCities: Record<string, CityData> = {
     ],
     faqItems: [
       {
-        q: "When and where is the Edison show?",
-        a: "Saturday July 11 2026 at Komic Karma Entertainment in North Brunswick NJ. Doors open at 6 PM.",
+        q: "When is the Edison show?",
+        a: "There's no Edison date on the calendar right now. Join the waitlist and we'll email you as soon as one is booked.",
       },
       {
         q: "Can I come just to watch?",
-        a: "Yes. Most people come as audience members. The whole crowd mingles before and after the show. You do not need to be a contestant to have a great night.",
+        a: "Yes, and most people do. Nobody goes on stage without agreeing to it, and the whole room mixes after the show.",
       },
       {
-        q: "What is the format and how much does it cost?",
-        a: "Tickets are budget friendly and shown at checkout on the ticket page above, since pricing shifts with presale tiers. Real South Asian singles go on live dates on stage while the audience watches. There are laughs, moments and a mixer afterward. Think of it as a comedy show where the dates are real.",
+        q: "What is the show and how much are tickets?",
+        a: "Two real South Asian singles go on a blind date on stage, comedians host, the audience votes on a second date and everyone stays for the mixer. Ticket prices are set show by show, so the waitlist will hear the Edison price along with the date.",
       },
       {
         q: "Is there Indian speed dating in Edison or Central Jersey?",
-        a: "Central Jersey gets matrimonial meetups and community mixers, which is not the same thing. This is a comedy show where the dates are real, the crowd votes and the mixer starts with the whole room already laughing. Different energy entirely.",
+        a: "Central Jersey mostly gets matrimonial meetups and community mixers. This is a comedy show instead: a real blind date on stage, a crowd vote and a mixer where everyone is already laughing.",
       },
       {
         q: "Where do desi singles in Edison actually meet?",
-        a: "Oak Tree Road for everything except dating. Weddings, garba season and whoever your mother has shortlisted. The densest South Asian city in America somehow has no singles night, which is precisely why we brought the show here.",
+        a: "Mostly at weddings, during garba season and through whoever your mother has shortlisted. Oak Tree Road covers everything except dating.",
       },
       {
-        q: "Can I come with my cousins or a group?",
-        a: "Group tickets are the Edison default, honestly. Come six deep, watch the dates, argue about the vote and let the mixer sort out which of you actually talks to someone new.",
+        q: "Can I bring my cousins or a group?",
+        a: "Yes, bring everyone. Groups make the audience vote louder, and the mixer is where you find out which of you actually talks to someone new.",
       },
     ],
     sections: [
@@ -79,7 +79,7 @@ export const usNortheastCities: Record<string, CityData> = {
       {
         heading: "What the Central Jersey show night looks like",
         paragraphs: [
-          "The room at Komic Karma in North Brunswick fills with exactly who you would expect: Rutgers grads, pharma and finance commuters, first gen kids whose parents live ten minutes away and do not know they are here. Two local singles go on a real blind date on stage, the crowd reacts in three languages and the mixer after is the rare Central Jersey space where being single is the whole point instead of the problem.",
+          "A Jersey room fills with exactly who you would expect: Rutgers grads, pharma and finance commuters, first gen kids whose parents live ten minutes away and do not know they are here. Two local singles go on a real blind date on stage, the crowd reacts in three languages and the mixer after is the rare Central Jersey space where being single is the whole point instead of the problem.",
           "Tickets go fast and the NYC shows sell out weeks ahead, so do not gamble on the door. Grab a seat, or apply to be a contestant and give Oak Tree Road something new to discuss over chaat.",
         ],
       },
@@ -130,27 +130,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Parsippany?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. Morris County is on our radar given the size of the local desi professional community.",
+        a: "We haven't booked Parsippany yet. Join the waitlist and you'll get an email the day we do.",
       },
       {
         q: "Will the show be in Parsippany or Morristown?",
-        a: "Venue TBD. We are evaluating spaces across the Morris County area. Waitlist members will be the first to know.",
+        a: "Not decided. We're looking at rooms around Morris County, and the waitlist hears the pick before anyone else.",
       },
       {
         q: "Is this for young professionals or families?",
-        a: "The show draws single South Asians in their mid 20s to mid 30s. It is a singles event, not a family event. Everyone in the room is there to meet someone.",
+        a: "It's a singles night, so leave the family at home. Most of the crowd is single and in their mid 20s to mid 30s.",
       },
       {
         q: "Is there Indian speed dating in Morris County?",
-        a: "Not really. Morris County desi social life runs through temples, community halls and family networks, none of which are built for singles. This show is, and it comes without the biodata paperwork.",
+        a: "Not really. Social life here runs through temples, community halls and family networks, and none of those are built for singles. This is, and nobody asks for your biodata.",
       },
       {
         q: "Where do desi singles in Parsippany actually meet?",
-        a: "Mostly in Manhattan, after an hour on Route 280 or NJ Transit. The whole point of a Morris County show is deleting that commute from your dating life.",
+        a: "Mostly in Manhattan, after a drive down Route 280 or a ride on NJ Transit. A Morris County show would take that commute out of your dating life, so join the waitlist if you want one.",
       },
       {
         q: "Will people I know from the community be there?",
-        a: "Statistically, someone will know your cousin. Practically, everyone in the room is there for the same reason you are, which makes it the one desi event where being seen is a feature.",
+        a: "Probably. Someone in the room will know your cousin, but they came for the same reason you did, so nobody has anything on anybody.",
       },
     ],
     sections: [
@@ -216,27 +216,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Boston?",
-        a: "Every announced Boston show is listed on this page with its date, show time and venue. When tickets are open, the link is right there with it.",
+        a: "We don't have a Boston date to share right now. Join the waitlist and we'll email you when one is booked.",
       },
       {
         q: "Will the show be in Cambridge or downtown Boston?",
-        a: "Each show's venue is named with its date when it is announced, so check there before you plan your ride. The room draws from the whole metro: Cambridge, Somerville, Brookline, Back Bay and out along Route 128.",
+        a: "It can change from show to show, so check each date's venue before you plan your ride. Either way the crowd comes from all over: Cambridge, Somerville, Brookline, Back Bay and out along Route 128.",
       },
       {
         q: "Can I apply to be on the Boston show?",
-        a: "Yes. Apply now. Applications stay active for 12 months and Boston applicants are getting priority for Boston shows.",
+        a: "Yes. Fill out the application any time and it stays active for 12 months. We look at Boston applicants first for Boston shows.",
       },
       {
         q: "Is there Indian speed dating in Boston?",
-        a: "Boston's desi speed dating happens in waves around the universities and dies every summer. A live comedy dating show is a sturdier format: the show does the icebreaking for the whole room and the mixer works whether you came from Cambridge or Burlington.",
+        a: "It pops up around the universities and tends to fade every summer. Our show isn't speed dating: two singles go on a blind date on stage, the audience votes and the mixer after does the introducing for you.",
       },
       {
         q: "Where do South Asian singles in Boston actually meet?",
-        a: "Grad school orbits at MIT and Harvard, hospital cohorts, Route 128 tech campuses and community events out in Lexington and Waltham. Every circle is smart, busy and closed. One show puts all of them in the same room with a reason to talk.",
+        a: "Mostly inside their own circles: MIT and Harvard grad programs, hospital cohorts, Route 128 tech campuses and community events in Lexington and Waltham. The show is one of the few nights those circles share a room.",
       },
       {
-        q: "Is the show fun if I am a grad student on a budget?",
-        a: "Tickets run around the price of two Cambridge beers and include the mixer. Per unit of actual human connection, it is the best deal in the metro and we will die on that hill.",
+        q: "Is the show worth it on a grad student budget?",
+        a: "We think so. One ticket covers the 90-minute show and the mixer after, so it's a whole night out. Prices are shown at checkout.",
       },
     ],
     sections: [
@@ -301,27 +301,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Connecticut?",
-        a: "No date confirmed yet. We are evaluating Stamford and Hartford as possible tour stops. Join the waitlist to be notified first.",
+        a: "Not booked yet. We're looking at Stamford and Hartford, so join the waitlist and we'll email you when one of them gets a date.",
       },
       {
         q: "Will the show be in Stamford or Hartford?",
-        a: "TBD. We are looking at venues in both Fairfield County and the Hartford area. Waitlist members will be the first to know.",
+        a: "We haven't chosen. Stamford has Metro North going for it, and where the waitlist signups come from will help decide.",
       },
       {
-        q: "Can I apply to be a contestant before a CT date is announced?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Connecticut applicants will be prioritized when we confirm a date.",
+        q: "Can I apply before a Connecticut show is booked?",
+        a: "Yes, and there's no reason to wait. Applications stay active for 12 months, and we start with Connecticut applicants when we cast a show here.",
       },
       {
         q: "Is there Indian speed dating in Connecticut?",
-        a: "Connecticut's desi singles events are nearly nonexistent, which is why everyone defaults to Manhattan. A Stamford show means the format comes to the Metro North side of the equation for once.",
+        a: "Very little, which is why most people end up going into Manhattan for it. Our show is a different night anyway: a blind date on stage, an audience vote and a mixer after.",
       },
       {
         q: "Where do South Asian singles in Connecticut actually meet?",
-        a: "The honest answer is the 6:52 express to Grand Central. Between Stamford's finance towers, the Hartford insurance corridor and UConn's pipeline, the singles exist. The room for them does not. Yet.",
+        a: "A lot of them meet in New York, one train ride from Stamford. The singles are here, between Stamford's finance offices, the Hartford insurance companies and UConn. What's missing is a night out meant for them.",
       },
       {
-        q: "Would the show be Stamford only or serve Hartford too?",
-        a: "Stamford is the likely anchor because of Metro North and the density, but the waitlist zip codes genuinely steer this. Hartford and New Haven signups push the venue north.",
+        q: "Would a Stamford show work for Hartford and New Haven too?",
+        a: "That's the hope. Stamford is the likely pick because of Metro North, but enough Hartford and New Haven signups on the waitlist would pull the venue north.",
       },
     ],
     sections: [
@@ -381,27 +381,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to New Haven?",
-        a: "No date confirmed yet. We are exploring New Haven as a tour stop. Join the waitlist to be first to know.",
+        a: "Not yet. New Haven is a city we're looking at, and the waitlist is how you'll hear when a date is booked.",
       },
       {
-        q: "Will this draw people from outside New Haven?",
-        a: "Yes. Shows like this pull from the whole region. Expect attendees from Stamford, Hartford, Providence, and beyond. That is the point: new people in the room.",
+        q: "Will people come from outside New Haven?",
+        a: "We expect people from Stamford, Hartford and Providence too. That's good news for you: more faces you haven't already met.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. New Haven area applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in an application whenever you like. It stays active for 12 months, and New Haven applicants get the first look for a show here.",
       },
       {
         q: "Is there Indian speed dating in New Haven?",
-        a: "No recurring one. The Yale South Asian orbit socializes through department events and cultural shows, which are lovely and not dating events. This format fills exactly that gap.",
+        a: "Nothing regular that we know of. The Yale South Asian crowd has department events and cultural shows, which are lovely and are not dating events. This one is.",
       },
       {
         q: "Where do South Asian singles in New Haven actually meet?",
-        a: "Grad school mixers, lab adjacency and the occasional trek to New York. In a city this size the pool feels smaller than it is because the circles never cross. One show crosses them on purpose.",
+        a: "Grad school mixers, the lab next door and the occasional trip to New York. The circles here rarely overlap, so the pool feels smaller than it is.",
       },
       {
         q: "Is this a students-only event?",
-        a: "No. The Yale crowd will be there, but so will the medical community and the settled desi families' single adult kids from Hamden and Woodbridge. Small city, full spectrum.",
+        a: "No. Expect the Yale crowd, people from the medical community and singles who grew up in Hamden and Woodbridge.",
       },
     ],
     sections: [
@@ -460,27 +460,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Providence?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. If demand is there, Providence will get a show.",
+        a: "We don't have a date yet. If enough of Providence joins the waitlist, we'll book one and email you first.",
       },
       {
         q: "Is the South Asian community in Providence big enough for this?",
-        a: "The show draws from the whole region, not just one city. Expect people from across Rhode Island and nearby Connecticut and Massachusetts. That is how smaller markets work best.",
+        a: "Yes, because the room isn't only Providence. We expect people from across Rhode Island and from nearby Connecticut and Massachusetts.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Rhode Island applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill out the application now and it stays good for 12 months. When we cast locally, Rhode Island applicants come first.",
       },
       {
         q: "Is there Indian speed dating in Providence?",
-        a: "Rhode Island has essentially no desi singles events, which makes the math simple: one live show instantly becomes the biggest South Asian singles night in state history. Low bar, happy to clear it spectacularly.",
+        a: "Not much that we've found. A full night works better here anyway: a blind date on stage, a vote and a mixer where the show has already given you something to talk about.",
       },
       {
         q: "Where do South Asian singles in Providence actually meet?",
-        a: "Brown and RISD circles, URI pockets, the hospital systems and the occasional Boston trip. The community is small enough that everyone knows everyone, which is exactly why a show full of new context works so well here.",
+        a: "Around Brown and RISD, at URI, in the hospital systems and on the occasional trip to Boston. It's a small community where everyone knows everyone, so a room with new people in it goes a long way.",
       },
       {
         q: "Is it worth coming from elsewhere in Rhode Island?",
-        a: "The whole state is 45 minutes end to end. Yes. Cranston, Warwick and even the Massachusetts border towns are all closer to a Providence show than to anything comparable in Boston.",
+        a: "Yes. The whole state is about 45 minutes end to end, so Cranston, Warwick and the Massachusetts border towns are all an easy drive.",
       },
     ],
     sections: [
@@ -546,27 +546,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Pittsburgh?",
-        a: "No date confirmed yet. Pittsburgh is on our radar given the CMU and Pitt communities. Join the waitlist to be notified first.",
+        a: "Not booked yet. With CMU and Pitt both here, Pittsburgh is a city we want to play. Join the waitlist and we'll email you when there's a date.",
       },
       {
         q: "Where would the show be held?",
-        a: "Venue TBD. We are looking at spaces accessible to both the campus communities and the suburban professionals. Waitlist members will be first to know.",
+        a: "We haven't picked a room. We want one that's easy to reach from the campuses and the suburbs, and the waitlist hears the choice first.",
       },
       {
         q: "Is this only for grad students?",
-        a: "No. The show draws working professionals and students alike. The crowd in New York skews mid 20s to mid 30s. Anyone who is single and interested is welcome.",
+        a: "No. Students and working professionals both come, and most of our crowd is in their mid 20s to mid 30s. If you're single and curious, you're welcome.",
       },
       {
         q: "Is there Indian speed dating in Pittsburgh?",
-        a: "Occasionally through student orgs, rarely for the professionals who stayed after graduation. A live comedy dating show serves both at once and gives the room a shared experience before anyone has to introduce themselves.",
+        a: "Sometimes through student groups, and rarely for the people who stayed after graduation. The show covers both, and everyone has watched the same date by the time introductions start.",
       },
       {
         q: "Where do South Asian singles in Pittsburgh actually meet?",
-        a: "CMU and Pitt department circles, the robotics and autonomy companies in the Strip, Squirrel Hill and Shadyside coffee shops and a very stretched Hinge radius. The scene is dense with engineers and thin on occasions. We supply the occasion.",
+        a: "CMU and Pitt department circles, the robotics companies in the Strip, coffee shops in Squirrel Hill and Shadyside and a Hinge radius set very wide. Lots of engineers, not many occasions.",
       },
       {
-        q: "Will the crowd be all grad students?",
-        a: "No. Pittsburgh's trick is that people stay: the tech companies, hospitals and universities hold graduates for years. Expect a room that runs from first year PhDs to staff engineers with mortgages in Lawrenceville.",
+        q: "I graduated years ago. Will I be the oldest one there?",
+        a: "No. People stay in Pittsburgh for the tech companies, hospitals and universities, so the room runs from first-year PhDs to staff engineers with a house in Lawrenceville.",
       },
     ],
     sections: [
@@ -632,27 +632,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to State College?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. The size of Penn State's desi community makes this a strong candidate.",
+        a: "No date yet. Penn State has a big desi community, so it's on our list. Join the waitlist and you'll hear as soon as we book it.",
       },
       {
         q: "Is this for students or working professionals?",
-        a: "Both. The show attracts singles in their 20s and 30s. Grad students, undergrads, and local professionals are all welcome.",
+        a: "Both. Undergrads, grad students and people working in town are all welcome, and most of the crowd is in their 20s and 30s.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. State College applicants will be prioritized when we confirm a date.",
+        a: "Yes. Applications are open and stay active for 12 months. If you're one of our State College applicants, you're near the front of the line for a show here.",
       },
       {
         q: "Is there Indian speed dating at Penn State?",
-        a: "Student orgs run occasional mixers, but nothing with a stage, a crowd and a format. In a town where everything happens on campus, a real live dating show is genuinely new territory.",
+        a: "Student groups run the occasional mixer, but nothing with a stage and an audience. This is a live show where two real singles go on a blind date and the room votes on a second one.",
       },
       {
         q: "Where do Indian students at Penn State actually meet?",
-        a: "ISA events, department clusters, apartment parties in the same three complexes and a dating app radius that hits farmland in every direction. Happy Valley density is real. The occasions are not. That is fixable.",
+        a: "ISA events, department friend groups, apartment parties in the same three complexes and a dating app radius that is mostly farmland.",
       },
       {
         q: "Will townies and staff come or just students?",
-        a: "College towns always surprise us: faculty, hospital staff and young professionals show up alongside the student crowd. Single is single, and the mixer does not check enrollment status.",
+        a: "Not just students. We expect faculty, hospital staff and young professionals too, and nobody checks enrollment at the mixer.",
       },
     ],
     sections: [
@@ -717,27 +717,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Buffalo?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. The UB community makes Buffalo a strong candidate for a tour stop.",
+        a: "Not yet. Buffalo is on our list, partly because of UB. Join the waitlist and we'll email you when a date is set.",
       },
       {
-        q: "Will this draw people from Rochester too?",
-        a: "Yes. Shows in smaller upstate markets pull from the broader region. Expect attendees from Rochester, Syracuse, and beyond.",
+        q: "Will people come from Rochester too?",
+        a: "We expect so. Upstate shows pull from the whole region, so plan on meeting people from Rochester and Syracuse as well as Buffalo.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Buffalo applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and your application stays active for 12 months. Buffalo applicants are who we look at first for a local show.",
       },
       {
         q: "Is there Indian speed dating in Buffalo?",
-        a: "Effectively no. Western New York's desi singles rely on UB circles and apps with a lake in the match radius. One live show becomes the region's singles event by default, and we intend to earn the title anyway.",
+        a: "Hardly any. Most desi singles in Western New York rely on UB circles and dating apps. The show is a different kind of night: a live blind date, an audience vote and a mixer after.",
       },
       {
         q: "Where do South Asian singles in Buffalo actually meet?",
-        a: "UB's north campus orbit, Amherst and Williamsville community events and the med campus downtown. Tight circles, long winters, no dedicated singles night. The format was built for exactly this.",
+        a: "Around UB's North Campus, at community events in Amherst and Williamsville and on the medical campus downtown. Tight circles and long winters, with no singles night of their own.",
       },
       {
         q: "Would a Buffalo show run in winter?",
-        a: "We route around lake effect season where we can, but honestly a packed warm room in January is peak Buffalo romance. Bring layers, leave with a number.",
+        a: "It could. We try to avoid lake effect season, but a packed warm room in January is about as romantic as Buffalo gets. The waitlist will hear the date either way.",
       },
     ],
     sections: [
@@ -796,27 +796,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Syracuse?",
-        a: "No date confirmed yet. We are exploring central New York as a tour stop. Join the waitlist to be notified first.",
+        a: "No date yet. Central New York is one of the places we're looking at, and the waitlist gets the news before anyone.",
       },
       {
         q: "Will people come from Rochester or Ithaca?",
-        a: "Yes. Shows in central New York draw from the broader region. That is how the format works best in smaller markets: new people in the room.",
+        a: "Yes, we expect a regional crowd. That works in your favor, because you get a room of people you haven't met.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Syracuse area applicants will be prioritized when we confirm a date.",
+        a: "Yes. Applications are open and stay active for 12 months. If you're one of our Syracuse area applicants, you're near the front of the line for a show here.",
       },
       {
         q: "Is there Indian speed dating in Syracuse?",
-        a: "No. Central New York's desi singles have student org mixers and nothing else. A live comedy dating show would be the first real singles event the 315 has ever had, which is exactly the kind of first we like being.",
+        a: "Not beyond student group mixers, as far as we can tell. The show gives you more to work with: you watch a real blind date together, vote on it and then mix.",
       },
       {
         q: "Where do South Asian singles in Syracuse actually meet?",
-        a: "SU and ESF circles, the hospital systems and whatever Rochester or Albany event is worth the drive that month. The region's desi singles are spread across three cities an hour apart, all waiting for someone to pick a room.",
+        a: "Around SU and ESF, in the hospital systems and at whatever Rochester or Albany event seems worth the drive that month. The singles are spread across three cities about an hour apart.",
       },
       {
         q: "Could one show serve Syracuse, Rochester and Albany together?",
-        a: "That is genuinely on the table. Syracuse sits in the middle, so a central New York date could pull all three waitlists into one very good night. Sign up from whichever city you are in, the numbers decide.",
+        a: "It's on the table. Syracuse sits in the middle, so one central New York date could bring all three waitlists into the same room. Sign up from whichever city you're in.",
       },
     ],
     sections: [
@@ -881,27 +881,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Ithaca?",
-        a: "No date confirmed yet. We are exploring Ithaca as a tour stop given Cornell's strong South Asian community. Join the waitlist.",
+        a: "We haven't booked Ithaca yet. Cornell's South Asian community is the reason we're looking, so join the waitlist and we'll email you when there's a date.",
       },
       {
         q: "Will people come from Syracuse or Binghamton?",
-        a: "Yes. When we come to Ithaca, the show will draw from the broader central New York and Southern Tier region.",
+        a: "We expect so. An Ithaca show should draw from central New York and the Southern Tier, not only from campus.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Ithaca applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in an application whenever you like. It stays active for 12 months, and Ithaca applicants get the first look for a show here.",
       },
       {
         q: "Is there Indian speed dating in Ithaca?",
-        a: "Ithaca has SASA formals and grad mixers, which are community events wearing dating event costumes. A live show with real blind dates on stage is a different species, and in a town this size it becomes the semester's event instantly.",
+        a: "Not really. There are SASA formals and grad mixers, which are community events more than dating events. This is a live show with a real blind date on stage and a mixer after.",
       },
       {
         q: "Where do South Asian singles at Cornell actually meet?",
-        a: "Collegetown parties, department clusters and a dating app radius that includes more waterfalls than people. Cornell's desi community is huge and the town is tiny. The mismatch is the whole problem and the whole opportunity.",
+        a: "Collegetown parties, department friend groups and a dating app radius with more waterfalls in it than people. The community is big and the town is tiny.",
       },
       {
         q: "Is it worth it if I am a PhD student who never leaves the lab?",
-        a: "Especially then. The show hands you 90 minutes of shared social material and a mixer where the openers write themselves. It is the most efficient social event per hour you will attend this year, and we know how much that framing appeals to you.",
+        a: "Yes, maybe more than for anyone. You get 90 minutes of show to talk about, so at the mixer you never have to open with your research.",
       },
     ],
     sections: [
@@ -961,27 +961,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Rochester?",
-        a: "No date confirmed yet. Rochester is on our radar given the RIT and U of R communities. Join the waitlist to be notified first.",
+        a: "Not booked yet. RIT and the U of R put Rochester on our list. Join the waitlist and we'll tell you when a date is set.",
       },
       {
-        q: "Will this draw from Buffalo and Syracuse too?",
-        a: "Yes. Upstate New York shows pull from the broader region. Expect attendees from across western and central New York.",
+        q: "Will people come from Buffalo and Syracuse too?",
+        a: "Most likely. Upstate shows draw from across western and central New York, so expect a few out-of-towners.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Rochester applicants will be prioritized when we confirm a date.",
+        a: "Yes. Fill out the application now and it stays good for 12 months. When we cast locally, Rochester applicants come first.",
       },
       {
         q: "Is there Indian speed dating in Rochester?",
-        a: "Nothing recurring. Rochester's desi singles scene is two universities, a few community organizations and a lot of quiet swiping. One live show would instantly be the biggest desi singles event the Flour City has hosted.",
+        a: "Nothing regular that we know of. The scene is two universities, a few community organizations and a lot of quiet swiping. A live dating show with a mixer is the louder option.",
       },
       {
         q: "Where do South Asian singles in Rochester actually meet?",
-        a: "RIT and U of R circles, Henrietta and Pittsford community events and the occasional Buffalo or Syracuse trip. The pieces exist. The room does not. That is a solvable problem and we solve exactly it.",
+        a: "RIT and U of R circles, community events in Henrietta and Pittsford and the occasional trip to Buffalo or Syracuse.",
       },
       {
         q: "Would Rochester get its own show or share one with Buffalo?",
-        a: "Depends on the waitlists. The cities are an hour apart, so either one strong room in the middle or two smaller nights. Rochester signups arguing for their own show is the most Rochester thing possible and we encourage it.",
+        a: "It depends on the waitlists. The cities are about an hour apart, so it's either one room in the middle or a night in each. If you want Rochester to get its own, sign up from Rochester.",
       },
     ],
     sections: [
@@ -1040,27 +1040,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Albany?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. The Capital Region is on our list of potential tour stops.",
+        a: "No date yet. The Capital Region is on our list of possible stops, and the waitlist is where we'll share the date first.",
       },
       {
-        q: "Will this draw from Saratoga and Troy?",
-        a: "Yes. The show pulls from the whole Capital Region. RPI students, state workers, tech professionals from Clifton Park. Everyone in one room.",
+        q: "Will people come from Saratoga and Clifton Park?",
+        a: "We expect them to. A Capital Region show is for the whole area: RPI students, state workers and tech people from Clifton Park in one room.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Capital Region applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and your application stays active for 12 months. Capital Region applicants are who we look at first for a local show.",
       },
       {
         q: "Is there Indian speed dating in Albany?",
-        a: "The Capital Region has community organizations and festival events, but no singles-first anything. A live comedy dating show would be the region's first, which is exactly the kind of gap we route the tour around.",
+        a: "Not that we've found. There are community organizations and festival events, but nothing aimed at singles. The show is: a blind date on stage, a vote and a mixer.",
       },
       {
         q: "Where do South Asian singles in the Capital Region actually meet?",
-        a: "RPI and UAlbany circles, the state workforce, the nanotech corridor and community events where everyone's parents are also present. The region's desi singles are dispersed across Albany, Troy and Schenectady, waiting for a reason to converge.",
+        a: "Through RPI and UAlbany, state jobs, the nanotech corridor and community events where everyone's parents are also in the room.",
       },
       {
         q: "Would the show pull from Troy and Schenectady too?",
-        a: "Yes. The three cities are twenty minutes apart, and a Capital Region show is planned as one room for all of it. RPI alone guarantees Troy shows up loud.",
+        a: "Yes. The three cities are about twenty minutes apart, so one show covers all of them. We're counting on RPI to bring Troy.",
       },
     ],
     sections: [
@@ -1126,27 +1126,27 @@ export const usNortheastCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Long Island?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. Stony Brook's South Asian student community makes Long Island a strong candidate.",
+        a: "Not booked yet. Stony Brook's South Asian student community has Long Island on our list. Join the waitlist and we'll email you when there's a date.",
       },
       {
         q: "Will the show be on campus or off campus?",
-        a: "Venue TBD. We are evaluating spaces both on and near Stony Brook's campus. Waitlist members will be the first to know.",
+        a: "We haven't decided. We're looking at rooms on and near the Stony Brook campus, and the waitlist will hear which one.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Long Island applicants will be prioritized when we confirm a date.",
+        a: "Yes, and there's no reason to wait. Applications stay active for 12 months, and we start with Long Island applicants when we cast a show here.",
       },
       {
         q: "Is there Indian speed dating on Long Island?",
-        a: "Nassau gets the occasional community mixer, Suffolk gets nothing. For a region with Stony Brook's desi density plus Hicksville's, that is a remarkable gap, and it is the reason Long Island is on this map.",
+        a: "Nassau gets a community mixer now and then, and Suffolk gets very little. The show is a full night instead: a live blind date, an audience vote and a mixer.",
       },
       {
         q: "Where do South Asian singles on Long Island actually meet?",
-        a: "Stony Brook campus circles, Hicksville's desi commercial strip for errands and the LIRR into Penn for actual social life. The island has the population of a major metro and the singles infrastructure of a small town.",
+        a: "On the Stony Brook campus, around Hicksville while running errands and in the city after an LIRR ride to Penn. Most of the actual socializing happens at the far end of that train.",
       },
       {
         q: "Would the show be near campus or closer to Nassau?",
-        a: "Waitlist zip codes decide. A campus-adjacent room guarantees the student crowd, a mid-island venue pulls Hicksville and the LIRR towns. Either way it beats the 10:47 back from Penn Station.",
+        a: "Waitlist zip codes will decide. A room near campus is easier for students, and one mid-island is easier for Hicksville and the LIRR towns.",
       },
     ],
     sections: [

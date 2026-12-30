@@ -1,8 +1,83 @@
 import type { APIRoute } from "astro";
-import { createHmac, timingSafeEqual } from "crypto";
+import { createHash, createHmac, timingSafeEqual } from "crypto";
 import { Resend } from "resend";
+import { getFirestoreAccessToken } from "@/lib/firestoreAdmin";
+import { alertOps } from "@/lib/opsAlert";
 
 export const prerender = false;
+
+/** Upserts the opt-out the email sender reads (sync_suppressions.py). */
+async function recordUnsubscribe(email: string, source: string): Promise<void> {
+  const normalized = email.toLowerCase();
+  const docId = createHash("sha256").update(normalized).digest("hex");
+  const projectId = import.meta.env.PUBLIC_FIREBASE_PROJECT_ID;
+  const token = await getFirestoreAccessToken();
+  const res = await fetch(
+    `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/email_unsubscribes/${docId}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        fields: {
+          email: { stringValue: normalized },
+          source: { stringValue: source },
+          createdAt: { timestampValue: new Date().toISOString() },
+        },
+      }),
+    },
+  );
+  if (!res.ok) throw new Error(`Firestore ${res.status}`);
+}
+
+/**
+ * RFC 8058 one-click unsubscribe. Mail clients (Apple Mail, Gmail) POST here
+ * with the body `List-Unsubscribe=One-Click` when the person taps Unsubscribe
+ * on a message carrying `List-Unsubscribe-Post`. The link is the same signed
+ * `?email=&sig=` pair as GET, signed over the exact email string in the URL.
+ *
+ * WHY Firestore, not just the Resend audience: the email sender reads its
+ * suppression list from `email_unsubscribes` (sync_suppressions.py), because
+ * the Resend audience only covers contestants. WHY admin token: the public
+ * create pattern in capture-lead.ts cannot write a locked collection.
+ * WHY no rate limit and 200 with no redirect: clients retry on non-2xx and
+ * never follow redirects, and a limit could drop a genuine opt-out.
+ */
+export const POST: APIRoute = async ({ request }) => {
+  const url = new URL(request.url);
+  const email = url.searchParams.get("email") ?? "";
+  const sig = url.searchParams.get("sig") ?? "";
+  const secret = import.meta.env.UNSUBSCRIBE_SECRET;
+  if (!secret)
+    return new Response("Server configuration error", { status: 500 });
+  if (!email || !/^[0-9a-fA-F]{64}$/.test(sig)) {
+    return new Response("Invalid link", { status: 400 });
+  }
+  const expected = Buffer.from(
+    createHmac("sha256", secret).update(email).digest("hex"),
+    "hex",
+  );
+  const given = Buffer.from(sig, "hex");
+  if (given.length !== expected.length || !timingSafeEqual(given, expected)) {
+    return new Response("Invalid link", { status: 403 });
+  }
+
+  try {
+    await recordUnsubscribe(email, "one-click");
+  } catch (err) {
+    await alertOps({
+      flow: "ops",
+      stage: "unsubscribe_write",
+      errorMessage: err instanceof Error ? err.message : String(err),
+      context: { email: email.toLowerCase() },
+    }).catch(() => {});
+    // 500 makes the mail client retry instead of believing the opt-out landed.
+    return new Response("Could not record unsubscribe", { status: 500 });
+  }
+  return new Response("Unsubscribed", { status: 200 });
+};
 
 export const GET: APIRoute = async ({ request }) => {
   const url = new URL(request.url);
@@ -71,6 +146,23 @@ export const GET: APIRoute = async ({ request }) => {
     } catch {
       // Contact may not exist in audience; that's fine
     }
+  }
+
+  // WHY: a browser click on the https link must reach the same list the sender
+  // reads, not only the Resend contestant audience (Fable audit 2026-12-25).
+  try {
+    await recordUnsubscribe(email, "link");
+  } catch (err) {
+    await alertOps({
+      flow: "ops",
+      stage: "unsubscribe_write",
+      errorMessage: err instanceof Error ? err.message : String(err),
+      context: { email: email.toLowerCase() },
+    }).catch(() => {});
+    return new Response(
+      page("Error", "We could not record this right now. Please try again."),
+      { status: 500, headers: { "Content-Type": "text/html" } },
+    );
   }
 
   return new Response(

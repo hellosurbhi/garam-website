@@ -508,7 +508,15 @@ export function markupEditSignature(beforeHtml, afterHtml, route = "") {
  * passed its 30 minute limit. Returns null past MAX_DIFF_LINES.
  */
 export function markupEditShape(beforeHtml, afterHtml, route) {
-  const split = (html) => html.replace(/></g, ">\n<").split("\n");
+  // WHY styles stay on one line: their rules decide what is drawn, so they
+  // travel with the <style> tag instead of reading as words.
+  const split = (html) =>
+    html
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, (css) =>
+        css.replace(/\s*\n\s*/g, " "),
+      )
+      .replace(/></g, ">\n<")
+      .split("\n");
   const ops = diffLines(split(beforeHtml), split(afterHtml));
   if (!ops) return null;
   // WHY moves cancel: a box inserted mid-article moves a different number of
@@ -518,13 +526,13 @@ export function markupEditShape(beforeHtml, afterHtml, route) {
     net.set(line, (net.get(line) ?? 0) + (sign === "+" ? 1 : -1));
   }
   const slug = route.split("/").filter(Boolean).pop();
-  const describe = (line) => {
-    const tag = line.match(/^<\/?[a-z][a-z0-9-]*/i)?.[0] ?? "";
-    const classes = line.match(/^<[^>]*?\sclass="([^"]*)"/)?.[1] ?? "";
+  const describeTag = (tagHtml) => {
+    const tag = tagHtml.match(/^<\/?[a-z][a-z0-9-]*/i)[0];
+    const classes = tagHtml.match(/\sclass="([^"]*)"/)?.[1] ?? "";
     // WHY these values are kept: they change what is drawn, so a swapped
     // picture on one page must not hide behind another page's swap.
     let drawn = [
-      ...line.matchAll(
+      ...tagHtml.matchAll(
         /\s(?:src|srcset|sizes|width|height|poster|style)="[^"]*"/g,
       ),
     ]
@@ -532,6 +540,13 @@ export function markupEditShape(beforeHtml, afterHtml, route) {
       .join("");
     if (slug) drawn = drawn.replaceAll(slug, "{slug}");
     return `${tag}.${classes}${drawn}`;
+  };
+  // WHY every tag: "<p>Meet <span class=..>" is one line, and the nested
+  // element is part of the layout too.
+  const describe = (line) => {
+    const tags = line.match(/<\/?[a-z][a-z0-9-]*[^>]*>/gi) ?? [];
+    const css = line.match(/<style\b[^>]*>([\s\S]*?)<\/style>/i)?.[1] ?? "";
+    return tags.map(describeTag).join("") + css;
   };
   // WHY the ops are walked in order: the same blocks added in another order are
   // another layout. The count stays: a block that appears twice is its own.

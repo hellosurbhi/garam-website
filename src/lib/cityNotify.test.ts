@@ -87,4 +87,22 @@ describe("city signup box", () => {
       expect.objectContaining({ source: "city-page" }),
     );
   });
+
+  it("waits on if the clock moved back, then records the new source", () => {
+    vi.useFakeTimers({ now: Date.parse("2027-01-01T00:00:00Z") });
+    const root = mount({
+      at: "2027-01-01T00:00:01Z",
+      heading: "Open",
+      body: "Body",
+      button: "Send",
+      done: "Done",
+      source: "city-page",
+    });
+    vi.setSystemTime(Date.parse("2026-12-31T23:59:50Z"));
+    vi.advanceTimersByTime(1000);
+    expect(root.dataset.phView).toBeUndefined();
+    vi.advanceTimersByTime(10_000);
+    expect(root.dataset.phView).toBe("email_city-page");
+    vi.useRealTimers();
+  });
 });

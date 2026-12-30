@@ -39,14 +39,20 @@ export function wireCityNotify(root: HTMLElement): void {
     write('[data-form="email"] button', opened.button);
     write(".city-notify__done", opened.done);
     source = opened.source;
+    // The view event reads this attribute when the box scrolls into view.
+    root.dataset.phView = `email_${opened.source}`;
   };
   if (root.dataset.opened) {
     const opened = JSON.parse(root.dataset.opened) as NonNullable<
       CityBox["opened"]
     >;
-    const wait = Date.parse(opened.at) - Date.now();
-    if (wait <= 0) showOpened(opened);
-    else if (wait < 2 ** 31) setTimeout(() => showOpened(opened), wait);
+    // WHY rechecked on wake: a clock set back leaves time still to wait.
+    const openWhenDue = () => {
+      const wait = Date.parse(opened.at) - Date.now();
+      if (wait <= 0) showOpened(opened);
+      else if (wait < 2 ** 31) setTimeout(openWhenDue, wait);
+    };
+    openWhenDue();
   }
 
   const steps = root.querySelector<HTMLElement>(".city-notify__steps");

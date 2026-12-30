@@ -278,14 +278,14 @@ export const activeCities: Record<string, CityData> = {
     displayName: "Los Angeles",
     titleTag: "LA South Asian Dating Show",
     metaDescription:
-      "Garam Masala Dating brings live desi comedy and blind dates to Lyric Hyperion Theater & Cafe in Los Angeles. Find upcoming shows and ticket links.",
+      "Garam Masala Dating brings live desi comedy and blind dates to Los Angeles. Join the waitlist to hear first when the next date is announced.",
     h1: "New York Built It. LA Is Next.",
     status: "active",
     badgeLabel: "Upcoming Show",
     bodyParagraphs: [
       "New York has been doing this for over a year. LA is next.",
       "The Los Angeles South Asian community runs from Artesia to Koreatown to Woodland Hills. Half a million people, dozens of zip codes, and a dating scene that still bottoms out at Dil Mil and temple events. There is a real gap here.",
-      "Garam Masala Dating is bringing its live format to Lyric Hyperion Theater & Cafe. Join the waitlist to hear first when the next date is announced.",
+      "Garam Masala Dating is bringing its live format back to Los Angeles. Join the waitlist to hear first when the next date is announced.",
       "If you want to be a contestant at the LA show, apply below.",
     ],
     ctas: [
@@ -320,7 +320,7 @@ export const activeCities: Record<string, CityData> = {
       },
       {
         q: "Where will the LA show be held?",
-        a: "Our last Los Angeles show was at Lyric Hyperion Theater & Cafe, 2106 Hyperion Avenue. Join the waitlist to hear first when the next date and venue are announced.",
+        a: "The venue is not set yet. Join the waitlist to hear first when the next date and venue are announced.",
       },
       {
         q: "Can I apply to be on the show?",
@@ -373,7 +373,7 @@ export const activeCities: Record<string, CityData> = {
     bodyParagraphs: [
       "The Bay Area has more South Asian professionals per square mile than almost anywhere outside of South Asia. The dating scene looks exactly like you would expect: everyone is on the apps, everyone is also always working, and the one IRL event you attended was a networking mixer that should have been an email.",
       "Garam Masala Dating is now running shows in San Francisco. Real singles volunteer for live dates on stage while a packed room watches it unfold. Before and after, the whole crowd mingles. It is part comedy, part dating show, part social event. The format that sells out in New York every few weeks.",
-      "Shows are at The Faight Collective on Haight Street in San Francisco. Grab tickets for the next one. If you want to be on stage instead of in the audience, apply to be a contestant.",
+      "The venue for the next San Francisco show is announced along with the date. Join the waitlist to hear first. If you want to be on stage instead of in the audience, apply to be a contestant.",
     ],
     ctas: [
       {
@@ -386,7 +386,6 @@ export const activeCities: Record<string, CityData> = {
     addressLocality: "San Francisco",
     addressRegion: "CA",
     addressCountry: "US",
-    venueName: "The Faight Collective",
     region: "US West",
     nearbyCities: [
       "san-jose",
@@ -405,11 +404,11 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "How often does Garam Masala Dating run in San Francisco?",
-        a: "We are actively adding SF show dates. Check the tickets section on this page for the latest dates at The Faight Collective on Haight Street.",
+        a: "We are actively adding SF show dates. Check the tickets section on this page for the latest dates and where each one is being held.",
       },
       {
         q: "Where is the San Francisco show held?",
-        a: "At The Faight Collective, 473A Haight St, San Francisco. Doors open 30 minutes before showtime.",
+        a: "The venue is announced with each date, so it can change from one show to the next. Join the waitlist to hear first.",
       },
       {
         q: "I work in tech. Can I apply to be on the show?",
@@ -438,9 +437,9 @@ export const activeCities: Record<string, CityData> = {
         ],
       },
       {
-        heading: "What the Haight Street show is actually like",
+        heading: "What the San Francisco show is actually like",
         paragraphs: [
-          "The Faight Collective room runs closer and louder than a standard comedy club, which suits this format perfectly. Two Bay Area singles who have never met go on a live first date, hosts Surbhi and Wyatt run the chaos, the audience votes and the mixer after fills the space with people comparing notes on what they just watched. It is the rare SF event where phones stay in pockets because the room is more interesting.",
+          "This format suits a room that runs close and loud. Two Bay Area singles who have never met go on a live first date, hosts Surbhi and Wyatt run the chaos, the audience votes and the mixer after fills the space with people comparing notes on what they just watched. It is the rare SF event where phones stay in pockets because the room is more interesting.",
           "Tickets move fast in this market, so buy early, and if you have ever narrated your own dating life in a sprint retro, apply to be a contestant. The stage was built for you.",
         ],
       },
@@ -531,14 +530,14 @@ export const activeCities: Record<string, CityData> = {
     displayName: "Philadelphia",
     titleTag: "Philly Desi Singles Night",
     metaDescription:
-      "Garam Masala Dating is now in Philly. Live desi dating show and mixer at Next In Line Comedy. Penn, Drexel, Main Line, Cherry Hill. Grab tickets.",
+      "Garam Masala Dating is now in Philly. Live desi dating show and mixer in Philadelphia. Penn, Drexel, Main Line, Cherry Hill. Grab tickets.",
     h1: "Live Comedy Dating for South Asian Singles in Philly",
     status: "active",
     badgeLabel: "Upcoming Show",
     bodyParagraphs: [
       "Philadelphia has four major universities, a massive medical community, and a South Asian population that stretches from Center City out to King of Prussia, Exton, and across the bridge into Cherry Hill. Penn, Drexel, Temple, Villanova. The talent pool is deep. The dating scene for desi singles? Not so much.",
       "Garam Masala Dating is now running shows in Philadelphia. Real contestants go on live dates on stage while a packed room watches, reacts, and picks favorites. Before and after, the entire crowd mingles. The format that sells out in New York every few weeks, now in your city.",
-      "Shows are at Next In Line Comedy, 1025 Hamilton Street in Philadelphia. Grab tickets for the next one. The King of Prussia and Main Line suburbs, Cherry Hill, University City, Center City: everyone is welcome and the room is exactly what you think it is.",
+      "The venue for each Philadelphia show is listed with its date. Grab tickets when one is on sale. The King of Prussia and Main Line suburbs, Cherry Hill, University City, Center City: everyone is welcome and the room is exactly what you think it is.",
       "If you want to be on stage instead of in the audience, apply to be a contestant. You already know how to rep your city.",
     ],
     ctas: [
@@ -552,7 +551,6 @@ export const activeCities: Record<string, CityData> = {
     addressLocality: "Philadelphia",
     addressRegion: "PA",
     addressCountry: "US",
-    venueName: "Next In Line Comedy",
     region: "US Northeast",
     nearbyCities: [
       "edison",
@@ -571,11 +569,11 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "Where is the Philadelphia show held?",
-        a: "At Next In Line Comedy, 1025 Hamilton Street, Philadelphia, PA 19123. Check the tickets section on this page for the latest show dates.",
+        a: "The venue is announced with each date, so it can change from one show to the next. Check the tickets section on this page for the latest.",
       },
       {
         q: "Will the show be in Center City or the suburbs?",
-        a: "Next In Line Comedy on Hamilton Street is accessible from Center City, University City, and the surrounding neighborhoods. The Main Line and Cherry Hill are a short drive.",
+        a: "The venue can change from show to show and is listed with each date, so check it before you plan your way in from Center City, University City, the Main Line or Cherry Hill.",
       },
       {
         q: "How do I apply to be a contestant for the Philly show?",
@@ -591,7 +589,7 @@ export const activeCities: Record<string, CityData> = {
       },
       {
         q: "Is the show worth the trip from the Main Line or Cherry Hill?",
-        a: "The room regularly includes South Jersey and Main Line plates in the parking equation, yes. Hamilton Street is a short ride from 30th Street Station and the mixer alone beats anything running closer to home.",
+        a: "The room regularly includes South Jersey and Main Line plates in the parking equation, yes. The mixer alone beats anything running closer to home.",
       },
     ],
     sections: [
@@ -603,9 +601,9 @@ export const activeCities: Record<string, CityData> = {
         ],
       },
       {
-        heading: "What the Hamilton Street show is like",
+        heading: "What the Philly show is like",
         paragraphs: [
-          "Next In Line Comedy gives the show a proper standup room: low ceiling, close seats, zero places for a blind date to hide. Two Philly singles meet on stage for the first time, the hosts run the date, the crowd reacts like it has money on the outcome and the mixer after collapses the distance between University City, Fishtown and the suburbs into one bar.",
+          "The show wants a proper standup room: low ceiling, close seats, zero places for a blind date to hide. Two Philly singles meet on stage for the first time, the hosts run the date, the crowd reacts like it has money on the outcome and the mixer after collapses the distance between University City, Fishtown and the suburbs into one bar.",
           "Grab tickets before the next one sells through, or apply to be a contestant and show the city what confident looks like north of Washington Avenue.",
         ],
       },

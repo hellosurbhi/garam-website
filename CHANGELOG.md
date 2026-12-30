@@ -1,5 +1,10 @@
 # Changelog
 
+## content(cities): no venue promises outside New York (2026-12-30)
+
+- Los Angeles, San Francisco, Philadelphia and New Jersey pages no longer name a venue, since it can change between shows. A confirmed date still shows its venue.
+- New Jersey no longer says tickets are on sale for a show that is over.
+
 ## fix: popup heading, coverage gate and local browser tests (2026-12-30)
 
 - The close button on the home page popup no longer covers its heading on phones.

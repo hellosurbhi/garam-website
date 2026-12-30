@@ -1,5 +1,9 @@
 # Changelog
 
+## fix(analytics): count show card ticket clicks (2026-12-30)
+
+- Ticket buttons on show cards now send `ticket_click` as well as `checkout_opened`, so Google Analytics receives them. The `ticket_click` count in PostHog rises from this date because these clicks were not in it before.
+
 ## fix(analytics): count every YouTube click (2026-12-30)
 
 - Only one YouTube link on the site sent `youtube_click`, the name Google Analytics records. Every link to YouTube sends it now, once per click.

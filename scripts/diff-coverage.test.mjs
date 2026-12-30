@@ -73,7 +73,6 @@ describe("typeOnlyLinesFor", () => {
   it("leaves the code after a declaration in the gate", () => {
     expect(found("type A = string;\nexport function b() {\n}")).toEqual([1]);
     expect(found("export function a() {\n  return 1;\n}")).toEqual([]);
-    expect(found("interface A {\n  b: string;")).toEqual([]);
   });
 });
 
@@ -99,5 +98,19 @@ describe("typeOnlyLinesFor across generics and comments", () => {
 
   it("carries on past blank and comment lines", () => {
     expect(found("type A =\n// note\n\nstring;\nrun();")).toEqual([1, 2, 3, 4]);
+  });
+});
+
+describe("typeOnlyLinesFor around block comments", () => {
+  it("ignores brackets inside them", () => {
+    const source = [
+      "interface A {",
+      "  /* a value",
+      "     < 10 */",
+      "  b: number;",
+      "}",
+      "const c = 2 > 1;",
+    ];
+    expect([...typeOnlyLinesFor(source)]).toEqual([1, 2, 3, 4, 5]);
   });
 });

@@ -19,6 +19,7 @@
 import { execSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 const THRESHOLD = 80;
 const COVERAGE_FILE = "coverage/coverage-final.json";
@@ -106,56 +107,36 @@ export function importContinuationLinesFor(source) {
   return lines;
 }
 
-const TYPE_OPEN_RE = /^\s*(export\s+)?(declare\s+)?(type|interface)\s+\w/;
-const REEXPORT_OPEN_RE = /^\s*export\s+(type\s+)?\{[^}]*$/;
-
-// A type alias needs no semicolon, so it also ends where neither this line nor
-// the next one asks for more.
-function aliasEnds(code, source, i) {
-  if (code.endsWith(";")) return true;
-  if (/(=|\||&|\?|:|<|\bextends)$/.test(code)) return false;
-  const next = source.slice(i + 1).find((l) => !/^\s*($|\/\/|\/\*|\*)/.test(l));
-  return !/^\s*([|&?:>=]|extends\b)/.test(next ?? "");
-}
-
 // Interface bodies, type union members and re-export lists are erased or
 // hoisted, so like import lists they can never have a statementMap entry.
-// WHY lines are only added once the block closes: a scan that loses its place
-// must not drop executable code from the gate.
+// WHY the TypeScript parser and not line patterns: a hand-written scanner kept
+// losing its place (semicolonless aliases, generics, comments), and each slip
+// dropped executable code from the gate.
 export function typeOnlyLinesFor(source) {
+  const file = ts.createSourceFile(
+    "source.tsx",
+    source.join("\n"),
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  const lineOf = (position) =>
+    file.getLineAndCharacterOfPosition(position).line + 1;
   const lines = new Set();
-  let open = null;
-  for (let i = 0; i < source.length; i++) {
-    // Brackets inside strings and comments do not open or close a block.
-    const code = source[i]
-      .replace(/(["'`])(?:\\.|(?!\1).)*\1/g, '""')
-      .replace(/\/\*.*?\*\/|\/\/.*$/g, "")
-      .trimEnd();
-    if (!open) {
-      const isInterface = /\binterface\s/.test(code);
-      if (!TYPE_OPEN_RE.test(code) && !REEXPORT_OPEN_RE.test(code)) continue;
-      open = {
-        start: i,
-        depth: 0,
-        braced: false,
-        closesOnBrace: isInterface || REEXPORT_OPEN_RE.test(code),
-      };
+  const visit = (node) => {
+    if (
+      ts.isInterfaceDeclaration(node) ||
+      ts.isTypeAliasDeclaration(node) ||
+      ts.isExportDeclaration(node)
+    ) {
+      for (let l = lineOf(node.getStart()); l <= lineOf(node.end); l++) {
+        lines.add(l);
+      }
+      return;
     }
-    // A blank or comment line never ends what the line before left open.
-    if (!code.trim()) continue;
-    // The arrow of a function type is not a closing angle bracket.
-    for (const char of code.replaceAll("=>", "")) {
-      if ("{([<".includes(char)) open.depth += 1;
-      if ("})]>".includes(char)) open.depth -= 1;
-      if (char === "{") open.braced = true;
-    }
-    const closed = open.closesOnBrace
-      ? open.braced && open.depth === 0
-      : open.depth === 0 && aliasEnds(code, source, i);
-    if (!closed) continue;
-    for (let line = open.start; line <= i; line++) lines.add(line + 1);
-    open = null;
-  }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
   return lines;
 }
 

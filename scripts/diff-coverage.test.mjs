@@ -87,3 +87,17 @@ describe("typeOnlyLinesFor without semicolons", () => {
     ).toEqual([1, 2, 3, 4]);
   });
 });
+
+describe("typeOnlyLinesFor across generics and comments", () => {
+  const found = (source) => [...typeOnlyLinesFor(source.split("\n"))];
+
+  it("keeps a wrapped generic alias open to its last line", () => {
+    expect(
+      found("type A = B<\n  Option,\n  boolean,\n  () => void\n>;\nrun();"),
+    ).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it("carries on past blank and comment lines", () => {
+    expect(found("type A =\n// note\n\nstring;\nrun();")).toEqual([1, 2, 3, 4]);
+  });
+});

@@ -141,9 +141,12 @@ export function typeOnlyLinesFor(source) {
         closesOnBrace: isInterface || REEXPORT_OPEN_RE.test(code),
       };
     }
-    for (const char of code) {
-      if ("{([".includes(char)) open.depth += 1;
-      if ("})]".includes(char)) open.depth -= 1;
+    // A blank or comment line never ends what the line before left open.
+    if (!code.trim()) continue;
+    // The arrow of a function type is not a closing angle bracket.
+    for (const char of code.replaceAll("=>", "")) {
+      if ("{([<".includes(char)) open.depth += 1;
+      if ("})]>".includes(char)) open.depth -= 1;
       if (char === "{") open.braced = true;
     }
     const closed = open.closesOnBrace

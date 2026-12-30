@@ -1,4 +1,5 @@
 import type { JournalPost } from "./types";
+import { COUPLES_MATCHED } from "../copy";
 
 /**
  * Category and competitor keyword posts: generic "dating show" search
@@ -78,7 +79,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The show has a South Asian heart. The jokes, the aunty references and the arranged marriage material all come from desi dating culture. The audience does not need to. Roughly 30% of any given crowd is non desi, and the mixer after the show is the most efficient way to meet actual singles in New York that I know of. We have matched 13 couples and counting. If your goal is to leave with a number and a story, this is the show built for that.",
+        text: `The show has a South Asian heart. The jokes, the aunty references and the arranged marriage material all come from desi dating culture. The audience does not need to. Roughly 30% of any given crowd is non desi, and the mixer after the show is the most efficient way to meet actual singles in New York that I know of. We have matched ${COUPLES_MATCHED} couples and counting. If your goal is to leave with a number and a story, this is the show built for that.`,
       },
       {
         type: "h2",
@@ -344,7 +345,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "There is also a second effect nobody expects. Ninety minutes of shared laughter bonds the audience itself. Strangers who have been reacting to the same date all night have a built in conversation starter, which is why the shows that end in a singles mixer, like <a href='/tickets'>ours</a>, produce so many connections in the crowd. We have matched 13 couples from the stage, but the mixer numbers are almost certainly higher.",
+        text: `There is also a second effect nobody expects. Ninety minutes of shared laughter bonds the audience itself. Strangers who have been reacting to the same date all night have a built in conversation starter, which is why the shows that end in a singles mixer, like <a href='/tickets'>ours</a>, produce so many connections in the crowd. We have matched ${COUPLES_MATCHED} couples from the stage, but the mixer numbers are almost certainly higher.`,
       },
       {
         type: "h2",

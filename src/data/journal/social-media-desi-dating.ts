@@ -425,7 +425,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "A forum for and about Indian women where only women can post and comment. It is India-focused rather than diaspora-focused, which makes it useful if you are dating Indian nationals or staying closely connected to family back home. Check each community's current rules before you post.",
+        text: "A forum for and about Indian women where posting and commenting are limited to women and non-binary people. It is India-focused rather than diaspora-focused, which makes it useful if you are dating Indian nationals or staying closely connected to family back home. Check each community's current rules before you post.",
       },
       {
         type: "h2",

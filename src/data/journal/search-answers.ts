@@ -640,7 +640,7 @@ export const searchAnswersPosts: JournalPost[] = [
         a: "South Asian mothers are typically the primary relationship managers in family systems, with decades of relational investment and social capital. Their influence reflects the actual role they have played in maintaining family relationships, not just parental authority for its own sake.",
       },
       {
-        q: "Why does my partner listen to their mother about relationships?",
+        q: "Why does my boyfriend listen to his mom about everything?",
         a: "The mother-son bond in many South Asian family structures is the primary emotional bond of the household. Cultural norms position the mother's opinion about a son's partner as legitimate family input rather than parental overreach. This is a structural dynamic, not individual weakness.",
       },
       {

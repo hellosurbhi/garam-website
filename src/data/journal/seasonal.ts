@@ -147,7 +147,7 @@ export const seasonalPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Here\u2019s the thing about cuffing season desi edition: you have to start in July if you want to have any shot by Diwali, which falls on October 29 in 2027. That is not a joke. If you\u2019re still on apps in October hoping to find someone meaningful before the family gatherings, you\u2019re already behind. The timeline compresses and the pressure spikes simultaneously. It\u2019s a genuinely bad combination.",
+        text: "Here\u2019s the thing about cuffing season desi edition: you have to start in July if you want to have any shot by Diwali, which falls on October 28 in New York and October 29 in India in 2027. That is not a joke. If you\u2019re still on apps in October hoping to find someone meaningful before the family gatherings, you\u2019re already behind. The timeline compresses and the pressure spikes simultaneously. It\u2019s a genuinely bad combination.",
       },
       {
         type: "p",

@@ -1411,8 +1411,8 @@ export const appAlternativesPosts: JournalPost[] = [
     ],
     relatedSlugs: [
       "best-indian-dating-apps-ranked",
-      "why-hinge-doesnt-work-for-indians",
-      "is-dil-mil-worth-it",
+      "does-hinge-work-in-india",
+      "dating-culture-in-india-today",
     ],
     rankedItems: [
       { position: 1, name: "Hinge" },

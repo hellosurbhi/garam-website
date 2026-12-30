@@ -24,6 +24,24 @@
 
 **Rule**: Before widening a transitive dependency past its range, install from the lockfile and from the base branch, run the real consumer on real inputs plus one input that hits the changed code (here svgo with `inlineStyles` over child, `:nth-child`, attribute and `:not` selectors) and diff the outputs. Verified identical on 2026-12-25. Remove the override once svgo ships `css-select ^7` (which declares `domutils ^4.0.2`), and re-run `npm audit --audit-level=high --omit=dev`.
 
+## Text patterns cannot read HTML the way a browser does
+
+**What went wrong:** The screenshot tool found file addresses in built pages with regular expressions. Review round after review round turned up another spelling it missed (coded characters, spaces, a `<base>` inside a comment) and each miss meant a replaced picture was never shown.
+**Why:** Each fix added one more pattern for the case just reported, on the assumption that the list of cases was short.
+**Rule:** Read HTML with an HTML parser (`jsdom` here) and addresses with `new URL()`. When a second review finding lands on the same hand-written parser, replace the parser instead of extending it.
+
+## A screenshot report organised by page cannot be read
+
+**What went wrong:** The PR screenshot tool put 334 pictures in one description for a single new show. Two earlier fixes sampled pages and capped the text, and it was still unreadable.
+**Why:** The wrong assumption was that the unit of review is a page. A reviewer reviews changes, and a shared footer or template turns one change into hundreds of pages.
+**Rule:** A report on generated output is keyed by distinct change, with the pages as a count. Compare moved content strip by strip with a row of tolerance, because text that moves by a fraction of a pixel rounds differently from line to line. Never let that tolerance look outside the block, or a thin border slides out of view. Check a reporting tool by replaying a real past PR and reading what it produces, not only with unit tests.
+
+## Opening every accordion from a script left them all closed
+
+**What went wrong:** The screenshot tool set `open` on every FAQ answer before the picture, and the pictures still showed them closed.
+**Why:** The wrong assumption was that setting `open` is silent. It fires a `toggle` event later, and our one-at-a-time accordions answer it by closing the others.
+**Rule:** When a tool changes page state that the page also listens to, stop the page's listener first and check the result in a real browser. A unit test without the page's own scripts cannot show this.
+
 ## A data change that touches a shared template fans out to hundreds of pages and breaks the PR screenshot job
 
 **What went wrong**: Adding Toronto put a new city link into about 600 built pages. The screenshot job photographed all of them, hit its 30-minute limit, and once that was fixed the evidence block was 225k characters against GitHub's 65536 cap.

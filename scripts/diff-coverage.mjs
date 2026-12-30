@@ -106,6 +106,47 @@ export function importContinuationLinesFor(source) {
   return lines;
 }
 
+const TYPE_OPEN_RE = /^\s*(export\s+)?(declare\s+)?(type|interface)\s+\w/;
+const REEXPORT_OPEN_RE = /^\s*export\s+(type\s+)?\{[^}]*$/;
+
+// Interface bodies, type union members and re-export lists are erased or
+// hoisted, so like import lists they can never have a statementMap entry.
+// WHY lines are only added once the block closes: a scan that loses its place
+// must not drop executable code from the gate.
+export function typeOnlyLinesFor(source) {
+  const lines = new Set();
+  let open = null;
+  for (let i = 0; i < source.length; i++) {
+    // Brackets inside strings and comments do not open or close a block.
+    const code = source[i]
+      .replace(/(["'`])(?:\\.|(?!\1).)*\1/g, '""')
+      .replace(/\/\*.*?\*\/|\/\/.*$/g, "")
+      .trimEnd();
+    if (!open) {
+      const isInterface = /\binterface\s/.test(code);
+      if (!TYPE_OPEN_RE.test(code) && !REEXPORT_OPEN_RE.test(code)) continue;
+      open = {
+        start: i,
+        depth: 0,
+        braced: false,
+        closesOnBrace: isInterface || REEXPORT_OPEN_RE.test(code),
+      };
+    }
+    for (const char of code) {
+      if ("{([".includes(char)) open.depth += 1;
+      if ("})]".includes(char)) open.depth -= 1;
+      if (char === "{") open.braced = true;
+    }
+    const closed = open.closesOnBrace
+      ? open.braced && open.depth === 0
+      : open.depth === 0 && code.endsWith(";");
+    if (!closed) continue;
+    for (let line = open.start; line <= i; line++) lines.add(line + 1);
+    open = null;
+  }
+  return lines;
+}
+
 // A line ending in an opener/operator (Prettier wrapped it onto the next
 // line) has no statementMap entry of its own -- v8-to-istanbul attributes
 // the whole multi-line declaration to the line the initializer starts on.
@@ -191,11 +232,13 @@ function main() {
     const source = sh(`git show ${headSha}:${file}`).split("\n");
     rescueContinuationLines(lines, covered, source);
     const importLines = importContinuationLinesFor(source);
+    const typeLines = typeOnlyLinesFor(source);
 
     for (const lineNum of lines) {
       if (
         UNINSTRUMENTABLE_RE.test(source[lineNum - 1] ?? "") ||
-        importLines.has(lineNum)
+        importLines.has(lineNum) ||
+        typeLines.has(lineNum)
       ) {
         totalExcluded++;
         continue;

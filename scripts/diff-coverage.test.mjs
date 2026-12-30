@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 
 import {
   importContinuationLinesFor,
+  typeOnlyLinesFor,
   UNINSTRUMENTABLE_RE,
 } from "./diff-coverage.mjs";
 
@@ -55,5 +56,23 @@ describe("UNINSTRUMENTABLE_RE (opening import line)", () => {
 
   it("does not match a bare named-import continuation line", () => {
     expect(UNINSTRUMENTABLE_RE.test("  escapeHtml,")).toBe(false);
+  });
+});
+
+describe("typeOnlyLinesFor", () => {
+  const found = (source) => [...typeOnlyLinesFor(source.split("\n"))];
+
+  it("covers every line of an interface, union and re-export list", () => {
+    expect(found("export interface A {\n  b: { c: string };\n}")).toEqual([
+      1, 2, 3,
+    ]);
+    expect(found('type A =\n  | "{"\n  | "b";')).toEqual([1, 2, 3]);
+    expect(found('export {\n  a,\n  b,\n} from "./c";')).toEqual([1, 2, 3, 4]);
+  });
+
+  it("leaves the code after a declaration in the gate", () => {
+    expect(found("type A = string;\nexport function b() {\n}")).toEqual([1]);
+    expect(found("export function a() {\n  return 1;\n}")).toEqual([]);
+    expect(found("interface A {\n  b: string;")).toEqual([]);
   });
 });

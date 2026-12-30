@@ -24,6 +24,10 @@ const redirects = new Map([
   ],
 ]);
 
+// WHY a stub: this server only serves files, and a deferred island is rendered
+// by the live adapter. Named one by one so a new island still fails the run.
+const stubbedIslands = new Set(["/_server-islands/WaitlistCities"]);
+
 const contentTypes = {
   ".avif": "image/avif",
   ".css": "text/css; charset=utf-8",
@@ -96,6 +100,12 @@ async function serveFile(req, res, filePath, statusCode = 200) {
 
 const server = createServer(async (req, res) => {
   const urlPath = normalizeUrlPath(req.url);
+
+  if (stubbedIslands.has(urlPath)) {
+    res.writeHead(200, { "content-type": contentTypes[".html"] });
+    res.end("");
+    return;
+  }
 
   if (urlPath === "/api/geo") {
     sendJson(res, 200, {});

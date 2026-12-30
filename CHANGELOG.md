@@ -1,5 +1,11 @@
 # Changelog
 
+## fix: popup heading, coverage gate and local browser tests (2026-12-30)
+
+- The close button on the home page popup no longer covers its heading on phones.
+- The coverage check no longer counts type declarations and re-export lists as untested code.
+- The local browser tests for the home and tickets pages no longer fail on a part only the live site can load.
+
 ## feat(cities): a calmer city page with no jumping (2026-12-29)
 
 - Each city page has one signup box, the video, the article and about half as many links.

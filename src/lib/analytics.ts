@@ -8,6 +8,7 @@ export {
   normalizeDomain,
   TICKET_VENDOR_DOMAINS,
   trackOutbound,
+  trackYouTubeClick,
   vendorFromUrl,
 } from "./analyticsCapture";
 

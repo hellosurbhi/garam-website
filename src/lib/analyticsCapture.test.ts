@@ -1,10 +1,11 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import {
   normalizeDomain,
   domainFromUrl,
   isTicketVendorUrl,
   isSocialUrl,
   vendorFromUrl,
+  trackYouTubeClick,
 } from "./analyticsCapture";
 
 describe("normalizeDomain", () => {
@@ -75,5 +76,45 @@ describe("vendorFromUrl", () => {
 
   it("returns an empty string for an invalid URL", () => {
     expect(vendorFromUrl("not a url")).toBe("");
+  });
+});
+
+describe("trackYouTubeClick", () => {
+  afterEach(() => {
+    delete window.dataLayer;
+  });
+
+  function eventsFor(html: string): unknown[] {
+    const push = vi.fn();
+    window.dataLayer = { push } as unknown as Array<Record<string, unknown>>;
+    const holder = document.createElement("div");
+    holder.innerHTML = html;
+    trackYouTubeClick(holder.querySelector("a")!);
+    return push.mock.calls.map(([entry]) => entry.event);
+  }
+
+  it("sends youtube_click for YouTube links", () => {
+    expect(eventsFor('<a href="https://youtu.be/abc">Watch</a>')).toEqual([
+      "youtube_click",
+    ]);
+    expect(
+      eventsFor(
+        '<a href="https://www.youtube.com/@GaramMasalaDating" data-ph-capture="cta_clicked">Watch</a>',
+      ),
+    ).toEqual(["youtube_click"]);
+  });
+
+  it("does not send it twice when the link already declares it", () => {
+    expect(
+      eventsFor(
+        '<div data-ph-capture="youtube_click"><a href="https://youtu.be/abc">Watch</a></div>',
+      ),
+    ).toEqual([]);
+  });
+
+  it("ignores other sites", () => {
+    expect(eventsFor('<a href="https://instagram.com/x">Follow</a>')).toEqual(
+      [],
+    );
   });
 });

@@ -115,7 +115,9 @@ const pressLinks = pressItems
   <main id="main-content" class="links-page">
     <div class="links-shell">
       <header class="links-header">
-        <p class="links-kicker">Garam Masala Dating</p>
+        <a class="links-kicker" href="/">
+          Garam Masala Dating
+        </a>
         <h1>Shows, casting, episodes.</h1>
       </header>
 
@@ -321,13 +323,22 @@ const pressLinks = pressItems
   }
 
   .links-kicker {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    text-decoration: none;
     font-family: var(--font-body), sans-serif;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--brand-red);
-    margin-bottom: 10px;
+  }
+
+  .links-kicker:hover,
+  .links-kicker:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
   .links-header h1 {

@@ -470,6 +470,17 @@ test.describe("Ticket link integrity", () => {
     }
   });
 
+  test("/links: the brand text returns to the homepage", async ({ page }) => {
+    await page.goto("/links", { waitUntil: "domcontentloaded" });
+    const brand = page.locator("main").getByRole("link", {
+      name: "Garam Masala Dating",
+      exact: true,
+    });
+    await expect(brand).toHaveAttribute("href", "/");
+    await brand.click();
+    await expect(page).toHaveURL(new URL("/", page.url()).href);
+  });
+
   test("/links: event and social links are all valid https URLs", async ({
     page,
   }) => {

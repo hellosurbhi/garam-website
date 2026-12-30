@@ -19,8 +19,11 @@ export interface CityBox {
 }
 
 /** Ticketed shows a visitor can buy right now. */
-export function getOnSaleEvents(ticketed: EventEntry[]): EventEntry[] {
-  return ticketed.filter((e) => !e.soldOut && !isAwaitingOnSale(e));
+export function getOnSaleEvents(
+  ticketed: EventEntry[],
+  now = new Date(),
+): EventEntry[] {
+  return ticketed.filter((e) => !e.soldOut && !isAwaitingOnSale(e, now));
 }
 
 type Words = Omit<CityBox, "source" | "details" | "showHref" | "heading"> & {
@@ -69,10 +72,13 @@ export function resolveCityBox(
   }
 
   const source = "city-page";
-  const onSale = getOnSaleEvents(ticketed);
+  // WHY one reading: a sale opening between two would leave its show in
+  // neither list, and this page is built once.
+  const now = new Date();
+  const onSale = getOnSaleEvents(ticketed, now);
   // Sales can open out of show order, so take the earliest opening.
   const pending = ticketed
-    .filter((e) => !e.soldOut && isAwaitingOnSale(e))
+    .filter((e) => !e.soldOut && isAwaitingOnSale(e, now))
     .sort((a, b) => Date.parse(a.onSaleAt!) - Date.parse(b.onSaleAt!));
   const onSaleBox = (shows: EventEntry[]) => {
     if (shows.length === 1) {

@@ -625,3 +625,22 @@ describe("template-wide layout edits", () => {
     expect(select(routes.slice(0, 5))).toHaveLength(5);
   });
 });
+
+describe("layout changes inside a line or a style block", () => {
+  const shape = (before, after) => markupEditShape(before, after, "/a");
+
+  it("tells nested classes apart", () => {
+    const p = (c) => `<p>Meet <span class="${c}">the hosts</span></p>`;
+    expect(shape("<div></div>", p("small"))).not.toBe(
+      shape("<div></div>", p("huge")),
+    );
+  });
+
+  it("tells style rules apart", () => {
+    const css = (rule) => `<style>\n.hero {\n  ${rule}\n}\n</style>`;
+    const before = css("color: black;");
+    expect(shape(before, css("color: red;"))).not.toBe(
+      shape(before, css("display: none;")),
+    );
+  });
+});

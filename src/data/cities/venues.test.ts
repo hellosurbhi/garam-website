@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { allEvents } from "../events";
+import { isStaleCityAnswer } from "../../utils/cityEvents";
 import { cities } from "./index";
 
 // Manhattan is the home room. Everywhere else the venue changes between shows,
@@ -26,5 +27,21 @@ describe("city copy", () => {
           .map((venue) => `${slug}: ${venue}`);
       });
     expect(found).toEqual([]);
+  });
+});
+
+describe("a city with a booked show", () => {
+  it("answers where it is with the venue, not the no date wording", () => {
+    const city = cities.philadelphia;
+    const stale = (city.faqItems ?? []).filter((item) =>
+      /(announced|listed) with each date/.test(item.a),
+    );
+    expect(stale.length).toBeGreaterThan(0);
+    const live = allEvents.find(
+      (e) => e.citySlug === "philadelphia" && e.venue,
+    )!;
+    for (const item of stale) {
+      expect(isStaleCityAnswer(item.a, live, allEvents)).toBe(true);
+    }
   });
 });

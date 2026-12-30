@@ -198,7 +198,7 @@ export function resolveCityBadge(
 // broad: dropping a good waitlist answer on a live page costs nothing, keeping
 // a stale one tells visitors there is no date.
 const STALE_PHRASES =
-  /waitlist|presale|\btbd\b|no (confirmed )?date|date (is |has )?(not|n't|yet)|not (yet )?(been )?(confirmed|announced)|(first|next) show|first to know|when we (announce|confirm|land)|is coming to|before tickets go public|stay tuned/i;
+  /waitlist|presale|\btbd\b|no (confirmed )?date|date (is |has )?(not|n't|yet)|not (yet )?(been )?(confirmed|announced)|(first|next) show|first to know|when we (announce|confirm|land)|is coming to|before tickets go public|stay tuned|(announced|listed) with each date/i;
 
 /** Clock times ("7 PM", "7:30 PM") in stored copy go stale when a show moves. */
 const CLOCK_TIME = /\b\d{1,2}(:\d{2})?\s?(am|pm)\b/i;

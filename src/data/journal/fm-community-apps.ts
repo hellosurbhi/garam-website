@@ -573,7 +573,7 @@ export const fmCommunityAppsPosts: JournalPost[] = [
       { type: "h2", text: "What if there are hardly any matches?" },
       {
         type: "p",
-        text: "This can happen with any community app, especially outside large cities. Try a wider distance and age range first. Then run a second app beside it. Dil Mil includes Kannada among its communities and lists community filtering as a paid VIP perk. Hinge and Bumble have bigger crowds, and on Bumble either person can now message first.",
+        text: "This can happen with any community app, especially outside large cities. Try a wider distance and age range first. Then run a second app beside it. Dil Mil includes Kannada among its communities and lists community filtering as a paid VIP perk. Hinge and Bumble are mainstream alternatives, and on Bumble either person can now message first.",
       },
       {
         type: "p",
@@ -679,7 +679,7 @@ export const fmCommunityAppsPosts: JournalPost[] = [
       { type: "h2", text: "A bigger pool" },
       {
         type: "p",
-        text: "If being Muslim matters more to you than being Bangladeshi, Muzz and Salams are both built for Muslims. Muzz lets women blur photos and lets members add a chaperone to chats. Salams shows sect and prayer level on profiles and lists its main features as free. My <a href='/journal/salams-app-review'>look at Salams</a> covers who it suits.",
+        text: "If being Muslim matters more to you than being Bangladeshi, Muzz and Salams are both built for Muslims. Muzz lets women blur photos and lets members share weekly chat transcripts with a chaperone. Salams shows sect and prayer level on profiles and lists its main features as free. My <a href='/journal/salams-app-review'>look at Salams</a> covers who it suits.",
       },
       {
         type: "p",
@@ -764,7 +764,7 @@ export const fmCommunityAppsPosts: JournalPost[] = [
       { type: "h2", text: "Muzz: the most controls on paper" },
       {
         type: "p",
-        text: "Muzz is a Muslim marriage app. It offers selfie verification and optional ID verification, lets women blur their photos and blocks screenshots. You can add a chaperone, also called a wali, to chats for free. There are filters for things such as location, profession, ethnicity, language and how practicing someone is, plus voice and video calls. There is a paid Gold level. <a href='/journal/muzz-app-explained'>The Muzz app explained</a> goes through free and paid features.",
+        text: "Muzz is a Muslim marriage app. It offers selfie verification and optional ID verification, lets women blur their photos and blocks screenshots. Chaperone mode shares weekly transcripts of your chats with a wali. There are filters for things such as location, profession, ethnicity, language and how practicing someone is, plus voice and video calls. There is a paid Gold level. <a href='/journal/muzz-app-explained'>The Muzz app explained</a> goes through free and paid features.",
       },
       { type: "h2", text: "Salams: detail about practice" },
       {
@@ -825,7 +825,7 @@ export const fmCommunityAppsPosts: JournalPost[] = [
       },
       {
         q: "Can a wali join my chats?",
-        a: "Muzz offers a chaperone option in chats at no charge. Decide with that person in advance what they will read and when.",
+        a: "Muzz describes chaperone mode as sharing weekly transcripts of your chats with your wali. Decide with that person in advance what they will read.",
       },
       {
         q: "Do I have to be Muslim to use Dil Mil?",
@@ -890,7 +890,7 @@ export const fmCommunityAppsPosts: JournalPost[] = [
       { type: "h2", text: "Wider apps" },
       {
         type: "p",
-        text: "Dil Mil includes Sri Lankan among its backgrounds. General apps such as Hinge can give you more people nearby, with the trade that few will know what Avurudu is. That is not a problem unless you need them to already know. Plenty of good relationships begin with explaining why April has a new year in it.",
+        text: "Dil Mil includes Sri Lankan among its backgrounds. General apps such as Hinge are the mainstream alternative, with the trade that few will know what Avurudu is. That is not a problem unless you need them to already know. Plenty of good relationships begin with explaining why April has a new year in it.",
       },
       { type: "h2", text: "Keeping it off the family group chat" },
       {
@@ -1200,7 +1200,7 @@ export const fmCommunityAppsPosts: JournalPost[] = [
       { type: "h2", text: "Faith filters on bigger apps" },
       {
         type: "p",
-        text: "Dil Mil includes Hindu among its faiths and draws from across South Asia. Hinge lets all users set a religion preference. Aisle, built for Indians who date to marry, says faith is one of the things it matches on. These give you more people and less detail. <a href='/journal/free-indian-dating-apps'>Free Indian dating apps</a> explains what you can do before paying.",
+        text: "Dil Mil includes Hindu among its faiths and draws from across South Asia. Hinge lets all users set a religion preference. Aisle, built for Indians who date to marry, says faith is one of the things it matches on. These offer less community detail. <a href='/journal/free-indian-dating-apps'>Free Indian dating apps</a> explains what you can do before paying.",
       },
       { type: "h2", text: "Matrimony services" },
       {

@@ -22,6 +22,14 @@ describe("articleSlots", () => {
     expect(articleSlots(body)).toEqual([1, 2, 3]);
   });
 
+  it("leaves an early enough break for each later block", () => {
+    const body = blocks("phphphphp");
+    [33, 2, 70, 7, 85, 9, 79, 9, 68].forEach((count, i) => {
+      body[i] = { ...body[i], text: "word ".repeat(count) };
+    });
+    expect(articleSlots(body)).toEqual([1, 3, 5]);
+  });
+
   it("measures position by words, not by block count", () => {
     const body = blocks("pppppppppp");
     body[9] = { type: "p", text: "<a href='/x'>word</a> ".repeat(9) };

@@ -302,7 +302,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge, Bumble and Tinder give you more people and no Gujarati specific structure. If you are open to any partner who respects your home life, that may be all you need. Put the culture in your profile: your favorite farsan, whether you actually enjoy garba or only attend under pressure, the language you speak with your grandparents. Someone who gets it will reply to that.",
+        text: "Hinge, Bumble and Tinder are general apps with no Gujarati specific structure. If you are open to any partner who respects your home life, that may be all you need. Put the culture in your profile: your favorite farsan, whether you actually enjoy garba or only attend under pressure, the language you speak with your grandparents. Someone who gets it will reply to that.",
       },
       {
         type: "h2",
@@ -413,7 +413,7 @@ export const q1CommunityAppsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge, Bumble and Tinder widen the pool and remove the built in context. They work well if you are happy to date outside the community. The trade is that you may spend a third date explaining why your mother has already asked for their surname.",
+        text: "Hinge, Bumble and Tinder are general apps without the built in context. They work well if you are happy to date outside the community. The trade is that you may spend a third date explaining why your mother has already asked for their surname.",
       },
       {
         type: "h2",

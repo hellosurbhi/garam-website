@@ -129,7 +129,7 @@ export const identityPosts: JournalPost[] = [
     metaDescription:
       "Indian tech bro dating in Silicon Valley has a specific set of pitfalls. Here's what's actually going wrong, and how to fix it before your next date.",
     datePublished: "2026-05-11",
-    dateModified: "2026-06-14",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You've optimized your entire life for performance metrics, and then you showed up to a first date and treated it like a system design interview. That's the problem. Let's talk about it.",
@@ -149,7 +149,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         q: "What dating apps work best for Indian tech workers?",
-        a: "Apps optimize for pictures and prompts, which don't capture personality well. Dil Mil has the South Asian filter but a small pool in the Bay. Hinge is broader but often culturally decontextualized. In-person events that attract South Asian professionals tend to produce better outcomes because they let personality, not profile, lead.",
+        a: "Apps optimize for pictures and prompts, which don't capture personality well. Dil Mil has the South Asian filter but a small pool in the Bay. Hinge is broader but often culturally decontextualized. In-person events that attract South Asian professionals are worth adding because they let personality, not profile, lead.",
       },
       {
         q: "How can an Indian tech bro improve his dating life?",
@@ -609,7 +609,7 @@ export const identityPosts: JournalPost[] = [
     metaDescription:
       "LGBTQ South Asian dating means navigating two communities that only see half of you. Here's how queer desis can find their people without disappearing.",
     datePublished: "2026-05-15",
-    dateModified: "2026-06-22",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Queer desis are doing something genuinely hard: building a dating life that honors who they are when they're often the only person in the room who needs to honor two things simultaneously. This is about how to do it without disappearing.",
@@ -707,7 +707,7 @@ export const identityPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Queer desis have often done more explicit identity work than their straight counterparts because they've had to. The process of figuring out who you are, what you want, and how to communicate that to a potential partner, work that straight desis sometimes avoid, tends to produce better dating outcomes once you're actually in the room with someone.",
+        text: "Queer desis have often done more explicit identity work than their straight counterparts because they've had to. The process of figuring out who you are, what you want, and how to communicate that to a potential partner, work that straight desis sometimes avoid, can be a real help once you're actually in the room with someone.",
       },
       {
         type: "p",

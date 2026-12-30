@@ -8,6 +8,9 @@ import { stripHtml } from "@/utils/stripHtml";
  */
 const TARGETS = [0.2, 0.4, 0.6];
 
+/** The furthest through the words each block may sit. */
+const LATEST = [0.3, 0.5, 0.7];
+
 /** A section break wins over a paragraph break only when it is this close. */
 const SECTION_REACH = 0.08;
 
@@ -31,15 +34,30 @@ export function articleSlots(body: PostBlock[]): number[] {
     .map((_, i) => i)
     .filter((i) => i > 0 && body[i - 1].type === "p");
 
+  // WHY planned from the last block back: picking each nearest break in turn
+  // let the first one take the only break the second could use, which pushed
+  // the later asks near the end of a short article.
+  const deadlines: number[] = [];
+  let before = body.length;
+  for (let k = LATEST.length - 1; k >= 0; k -= 1) {
+    const last = safe
+      .filter((i) => i < before && wordsBefore[i] / total <= LATEST[k])
+      .at(-1);
+    deadlines[k] = last ?? before;
+    before = deadlines[k];
+  }
+
   const slots: number[] = [];
   for (const [index, target] of TARGETS.entries()) {
     const distance = (i: number) => Math.abs(wordsBefore[i] / total - target);
     const later = safe.filter((i) => i > (slots.at(-1) ?? 0));
     // Leave one candidate for each block still to be placed.
     const reserved = TARGETS.length - index - 1;
-    const open = later
-      .slice(0, Math.max(1, later.length - reserved))
-      .sort((a, b) => distance(a) - distance(b));
+    const room = later.slice(0, Math.max(1, later.length - reserved));
+    const inTime = room.filter((i) => i <= deadlines[index]);
+    const open = (inTime.length ? inTime : room).sort(
+      (a, b) => distance(a) - distance(b),
+    );
     const sectionEnd = open.find(
       (i) => body[i].type !== "p" && distance(i) <= SECTION_REACH,
     );

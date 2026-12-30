@@ -896,7 +896,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "The airport run, the rain confession, the song that proves devotion: Bollywood sold a love language that doesn't exist in real relationships. Here's what that cost a generation.",
     datePublished: "2026-10-06",
-    dateModified: "2027-01-06",
+    dateModified: "2026-10-06",
     author: "Surbhi",
     excerpt:
       "The airport run. The song in the rain. The confession in front of everyone. Bollywood sold you a love language that doesn't exist.",
@@ -1000,7 +1000,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "Hasan Minhaj talked about rejection. South Asian standup cracked open conversations the dinner table never could. Here's how comedy shifted the desi dating conversation.",
     datePublished: "2026-11-10",
-    dateModified: "2027-02-10",
+    dateModified: "2026-11-10",
     author: "Surbhi",
     excerpt:
       "Hasan Minhaj talked about rejection. Standup comedy cracked open conversations the dinner table never could.",

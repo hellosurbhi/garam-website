@@ -348,7 +348,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "Desi long distance relationships carry pressures beyond time zones: visa uncertainty, family pressure on both sides and a decision timeline that never stops ticking.",
     datePublished: "2026-08-30",
-    dateModified: "2026-11-30",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "You’re in New York. They’re in Bangalore or London or Houston. Your parents are asking when you’re getting married. And you’re still figuring out the time zones.",
@@ -364,7 +364,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         q: "How does immigration status complicate desi long distance?",
-        a: "Significantly. If one partner is on an H-1B or student visa, marriage changes their immigration status in ways that affect job flexibility, location options and timeline urgency. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
+        a: "Significantly. Marrying does not by itself give anyone a new US visa or green card, and it can end some statuses, such as a dependent child’s H-4. If one partner is on an H-1B or student visa, marrying may make someone eligible to apply for a different status, which needs its own application and approval and can affect work, location and timing. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
       },
       {
         q: "How do you handle family pressure during a long distance desi relationship?",
@@ -402,7 +402,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If either partner is on an H-1B visa, a student visa or is navigating any immigration status, the relationship decision is also an immigration decision. Marriage changes visa options, creates sponsorship obligations and sets timelines that the government, not the couple, controls. This is not the romantic part of the conversation but skipping it is how people end up making life-defining choices under deadline pressure instead of genuine readiness.",
+        text: "If either partner is on an H-1B visa, a student visa or is navigating any immigration status, the relationship decision is also an immigration decision. Marrying does not by itself give anyone a new visa, and it can end some statuses. It can also open new visa options, create sponsorship obligations and start timelines that the government, not the couple, controls. This is not the romantic part of the conversation but skipping it is how people end up making life-defining choices under deadline pressure instead of genuine readiness.",
       },
       {
         type: "p",
@@ -470,7 +470,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Significantly. If one partner is on an H-1B or student visa, marriage changes their immigration status in ways that affect job flexibility, location options and timeline urgency. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
+        text: "Significantly. Marrying does not by itself give anyone a new US visa or green card, and it can end some statuses, such as a dependent child’s H-4. If one partner is on an H-1B or student visa, marrying may make someone eligible to apply for a different status, which needs its own application and approval and can affect work, location and timing. Couples need to factor visa expiry, sponsorship requirements and country-specific immigration timelines into the relationship plan. This is not romantic but it’s necessary.",
       },
       {
         type: "h3",
@@ -496,7 +496,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "Do you lead with your complicated family situation or wait? Here’s how to time the disclosure conversation in desi dating without making it a warning label or a hidden secret.",
     datePublished: "2026-09-06",
-    dateModified: "2026-12-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Do you lead with it? Wait until date three? Bury it in conversation? There is no perfect timing. But there is a better one.",
@@ -511,7 +511,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
         a: "Not on the first date but not after you’re emotionally committed either. The right time is when the relationship is becoming serious enough that the information would change how someone thinks about their future with you. That’s usually somewhere between date three and date six, depending on how quickly things are moving.",
       },
       {
-        q: "What counts as ‘family situation’ information you need to disclose?",
+        q: "What counts as family information you need to disclose?",
         a: "Things that will materially affect the relationship: estrangement from family, financial obligations that will continue after marriage, a family member with significant needs you’ll be caring for, parents who expect to live with you eventually or a community match expectation that is genuinely non-negotiable. Not every family complication needs a disclosure conversation. The ones that will affect your partner’s life do.",
       },
       {
@@ -952,7 +952,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "Defining the relationship is already hard. In desi culture it’s layered with arranged marriage pressure, family expectations and a much higher bar for what ‘official’ even means.",
     datePublished: "2026-10-28",
-    dateModified: "2027-01-28",
+    dateModified: "2026-10-28",
     author: "Surbhi",
     excerpt:
       "In America, there’s usually a DTR talk. In desi culture, it’s complicated. Because ‘official’ means something much heavier.",
@@ -1110,7 +1110,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "You said one thing and they heard something completely different. This is not a you problem. Here’s how high-context versus low-context communication creates gaps in desi relationships.",
     datePublished: "2026-10-30",
-    dateModified: "2027-01-30",
+    dateModified: "2026-10-30",
     author: "Surbhi",
     excerpt:
       "You said one thing. They heard something completely different. This is not a you problem. It’s a cultural communication gap that nobody explains.",
@@ -1268,7 +1268,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "You’re not hiding. You’re being strategic. Here’s how to have a great first date in NYC without ending up in an aunty WhatsApp group screenshot.",
     datePublished: "2026-11-01",
-    dateModified: "2027-02-01",
+    dateModified: "2026-11-01",
     author: "Surbhi",
     excerpt:
       "You’re not hiding. You’re being strategic. There’s a difference. Here’s how to have a great first date without ending up in an aunty WhatsApp group screenshot.",
@@ -1428,7 +1428,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "Conflict avoidance is a South Asian love language. And it’s destroying relationships. Here’s how desi couples can actually fight and actually resolve it.",
     datePublished: "2026-11-03",
-    dateModified: "2027-02-03",
+    dateModified: "2026-11-03",
     author: "Surbhi",
     excerpt:
       "Conflict avoidance is basically a South Asian love language. And it’s destroying relationships.",
@@ -1582,7 +1582,7 @@ export const relationshipAdvicePosts: JournalPost[] = [
     metaDescription:
       "You’ve been on four dates and they’ve mentioned what your wedding might look like. Here’s how to navigate desi dating timeline pressure without killing the momentum.",
     datePublished: "2026-11-05",
-    dateModified: "2027-02-05",
+    dateModified: "2026-11-05",
     author: "Surbhi",
     excerpt:
       "You’ve been on four dates. They’ve already casually mentioned what your wedding might look like. Is this love or is this anxiety?",

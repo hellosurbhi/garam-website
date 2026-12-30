@@ -9,7 +9,7 @@ export const datingCulturePosts: JournalPost[] = [
     metaDescription:
       "The step-by-step playbook for telling Indian parents about your partner: who to tell first, exact scripts that work and the mistakes that start family wars.",
     datePublished: "2026-04-25",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "There is no perfect script for telling your Indian parents about a partner, but there is a strategy, and most people skip all of it. Let's fix that.",
@@ -37,13 +37,17 @@ export const datingCulturePosts: JournalPost[] = [
       },
       {
         q: "What if my parents react very badly?",
-        a: "Don't catastrophize on the spot. Let the initial reaction land, give space, and follow up a few days later. Most first reactions are not final positions. If the situation escalates to ultimatums or threats, that's a deeper family dynamic issue that may benefit from therapy or a trusted mediator.",
+        a: "Don't catastrophize on the spot. Let the initial reaction land, give space, and follow up a few days later. Most first reactions are not final positions. Disagreement is different from coercion. If there are threats, violence, confiscated documents or pressure to marry someone, do not confront your family or ask for mediation, which can put you in more danger. Get specialist help first: in the US call the National Domestic Violence Hotline on 1 800 799 7233, in the UK the Forced Marriage Unit on 020 7008 0151, and in immediate danger your emergency number.",
       },
     ],
     body: [
       {
         type: "p",
         text: "There is no perfect script for telling your Indian parents about a partner, but there is a strategy, and most people skip all of it. They either blurt it out at the wrong moment and get a catastrophic reaction, or they wait so long that the secret itself becomes the problem. I've watched this play out at Garam Masala Dating in both directions. The good news is that with some preparation, this conversation is survivable. Even when it's hard.",
+      },
+      {
+        type: "p",
+        text: "One thing comes first. This advice is for families who may be upset but will not hurt you. If there are threats, violence, confiscated documents or pressure to marry someone, do not tell them, confront them or ask anyone to mediate. Get specialist help first: in the US call the National Domestic Violence Hotline on 1 800 799 7233, in the UK the Forced Marriage Unit on 020 7008 0151, and in immediate danger your emergency number.",
       },
       {
         type: "h2",

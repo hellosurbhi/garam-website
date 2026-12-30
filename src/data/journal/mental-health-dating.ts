@@ -978,7 +978,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
     metaDescription:
       "Managing your dating life while managing your family's expectations while managing your own feelings is a full-time job nobody pays you for. Here's what the invisible labor of desi dating actually looks like.",
     datePublished: "2026-11-07",
-    dateModified: "2027-02-07",
+    dateModified: "2026-11-07",
     author: "Surbhi",
     excerpt:
       "Managing your dating life while managing your family’s expectations while managing your own feelings is a full-time job nobody pays you for.",

@@ -372,6 +372,9 @@ export const CITY_FOLLOW = {
   nearbyCtaLabel: "See All Upcoming Shows",
 } as const;
 
+/** Heading above the visible FAQ section on journal articles. */
+export const JOURNAL_FAQ_HEADING = "Common questions";
+
 /** Labels for the visible review verdict box on app review journal posts. */
 export const VERDICT_BOX = {
   eyebrow: "The Verdict",

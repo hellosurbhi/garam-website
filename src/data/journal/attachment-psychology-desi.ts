@@ -10,7 +10,7 @@ export const attachmentPsychologyDesiPosts: JournalPost[] = [
     metaDescription:
       "You check your phone every three minutes after a date. You overanalyze every text. You know this is not good but you can't stop. There's a reason and there's a path forward.",
     datePublished: "2026-11-14",
-    dateModified: "2027-02-14",
+    dateModified: "2026-11-14",
     author: "Surbhi",
     excerpt:
       "You check your phone every three minutes after a date. You overanalyze every text. You know this is not good. But you can't stop. There's a reason for this.",
@@ -138,7 +138,7 @@ export const attachmentPsychologyDesiPosts: JournalPost[] = [
     metaDescription:
       "They're great until things get serious. Then they pull back, go quiet and start talking about needing space. There's a name for this pattern and it has a specific origin in South Asian culture.",
     datePublished: "2026-11-20",
-    dateModified: "2027-02-20",
+    dateModified: "2026-11-20",
     author: "Surbhi",
     excerpt:
       "They're great until things get serious. Then they pull back, go quiet and start talking about needing space. Sound familiar? There's a name for this.",
@@ -262,7 +262,7 @@ export const attachmentPsychologyDesiPosts: JournalPost[] = [
     metaDescription:
       "We talk about anxious and avoidant attachment constantly. We don't talk enough about what the secure version looks like in a South Asian relationship context. Here's the model worth building toward.",
     datePublished: "2026-11-26",
-    dateModified: "2027-02-26",
+    dateModified: "2026-11-26",
     author: "Surbhi",
     excerpt:
       "We talk a lot about anxious and avoidant. We don't talk enough about what the secure version looks like. Here's the model worth having.",
@@ -388,7 +388,7 @@ export const attachmentPsychologyDesiPosts: JournalPost[] = [
     metaDescription:
       "Gary Chapman's five love languages weren't designed with South Asian families in mind. Here's how they actually play out in desi relationships and what you might be missing.",
     datePublished: "2026-12-02",
-    dateModified: "2027-03-02",
+    dateModified: "2026-12-02",
     author: "Surbhi",
     excerpt:
       "Gary Chapman's five love languages were not designed with South Asian families in mind. Here's how they actually work in desi relationships.",
@@ -514,7 +514,7 @@ export const attachmentPsychologyDesiPosts: JournalPost[] = [
     metaDescription:
       "You watched two people build a life under extraordinary pressure with no roadmap. Some of what you learned was beautiful. Some of it you need to unlearn. The honest guide to inherited relationship patterns.",
     datePublished: "2026-12-08",
-    dateModified: "2027-03-08",
+    dateModified: "2026-12-08",
     author: "Surbhi",
     excerpt:
       "You watched two people build a life under extraordinary pressure with no roadmap. Some of what you learned was beautiful. Some of it you need to unlearn.",
@@ -640,7 +640,7 @@ export const attachmentPsychologyDesiPosts: JournalPost[] = [
     metaDescription:
       "The fear of being left runs deep in many desi relationships. It's not weakness. It has a specific origin story rooted in immigrant family experience and community belonging.",
     datePublished: "2026-12-14",
-    dateModified: "2027-03-14",
+    dateModified: "2026-12-14",
     author: "Surbhi",
     excerpt:
       "The fear of being left runs through a lot of desi relationships. It's not weakness. It has a specific origin story. And it can be addressed.",
@@ -764,7 +764,7 @@ export const attachmentPsychologyDesiPosts: JournalPost[] = [
     metaDescription:
       "The men who would benefit most from therapy are often the most resistant to it. In South Asian communities, that resistance has specific cultural logic and specific costs to relationships.",
     datePublished: "2026-12-20",
-    dateModified: "2027-03-20",
+    dateModified: "2026-12-20",
     author: "Surbhi",
     excerpt:
       "The men who would benefit most from therapy are often the most resistant to it. In South Asian communities, that resistance has a specific cultural logic. It also has specific costs.",
@@ -890,7 +890,7 @@ export const attachmentPsychologyDesiPosts: JournalPost[] = [
     metaDescription:
       "You're on a date but you're also evaluating the next date, the arranged meeting your mom mentioned and whether you picked the right restaurant. Presence is a superpower. Here's how to build it.",
     datePublished: "2026-12-26",
-    dateModified: "2027-03-26",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You're on a date. You're also thinking about the next date. And the arranged meeting your mom mentioned. And whether you should have gone to the other restaurant. Presence is a superpower.",
@@ -1000,7 +1000,7 @@ export const attachmentPsychologyDesiPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live events are different. At Garam Masala Dating in <a href='/cities/manhattan'>NYC</a>, you are in a room. In real time. With a person who can see your face. There is no optimization available. There is only being present or being absent, and the other person can usually tell the difference. The format forces presence by removing the alternative. Many desi daters who describe themselves as bad at dating turn out to be simply bad at apps and very capable of genuine connection when given a context that requires it. That is what we do every week at City Winery NYC. Tickets at <a href='/'>garammasaladating.com</a>.",
+        text: "Live events are different. At Garam Masala Dating in <a href='/cities/manhattan'>NYC</a>, you are in a room. In real time. With a person who can see your face. There is no optimization available. There is only being present or being absent, and the other person can usually tell the difference. The format forces presence by removing the alternative. Many desi daters who describe themselves as bad at dating turn out to be simply bad at apps and very capable of genuine connection when given a context that requires it. That is what we do at City Winery NYC. Check upcoming dates at <a href='/'>garammasaladating.com</a>.",
       },
     ],
     ctaConfig: {

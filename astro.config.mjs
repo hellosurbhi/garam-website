@@ -41,30 +41,6 @@ function getGitDate(filePath) {
   }
 }
 
-/**
- * Scan every journal data file, extract slug strings via regex,
- * and map each slug to the git modification date of its source file.
- * Falls back gracefully when git history is unavailable.
- */
-function buildGitDatesMap() {
-  const map = {};
-  const journalFiles = readdirSync("src/data/journal")
-    .filter((f) => f.endsWith(".ts") && f !== "index.ts" && f !== "types.ts")
-    .map((f) => `src/data/journal/${f}`);
-
-  for (const file of journalFiles) {
-    const gitDate = getGitDate(file);
-    if (!gitDate) continue;
-    const content = readFileSync(file, "utf8");
-    for (const [, slug] of content.matchAll(/\bslug:\s*["']([^"']+)["']/g)) {
-      map[slug] = gitDate;
-    }
-  }
-  return map;
-}
-
-const gitDates = buildGitDatesMap();
-
 /** Map each city slug to the git modification date of its source file. */
 function buildCityLastmodMap() {
   const map = {};
@@ -138,35 +114,20 @@ function buildStaticLastmod() {
 
 const staticLastmod = buildStaticLastmod();
 
-/** Vite plugin that exposes the git-dates map as a virtual ES module. */
-function gitDatesPlugin() {
-  const virtualId = "virtual:git-dates";
-  const resolvedId = "\0" + virtualId;
-  return {
-    name: "vite-plugin-git-dates",
-    resolveId(id) {
-      if (id === virtualId) return resolvedId;
-    },
-    load(id) {
-      if (id === resolvedId) {
-        return `export const gitDates = ${JSON.stringify(gitDates)};`;
-      }
-    },
-  };
+/**
+ * WHY: article lastmod comes from the data only. Git history was used before and
+ * reported false updates: Vercel clones shallowly, so untouched files looked new.
+ * Capped at today so a future date is never published.
+ */
+function effectiveDate(dateModified) {
+  return dateModified > TODAY_STR ? TODAY_STR : dateModified;
 }
 
-/** Pick the later of the hardcoded dateModified and the git modification date, capped at today. */
-function effectiveDate(hardcoded, slug) {
-  const git = gitDates[slug];
-  const best = git && git > hardcoded ? git : hardcoded;
-  return best > TODAY_STR ? TODAY_STR : best;
-}
-
-// Build URL → lastmod map using git-aware effective dateModified values
+// Build URL → lastmod map from each article's dateModified
 const contentLastmod = new Map(
   journalPostsPublished.map((p) => [
     `${SITE}/journal/${p.slug}`,
-    new Date(effectiveDate(p.dateModified, p.slug)),
+    new Date(effectiveDate(p.dateModified)),
   ]),
 );
 
@@ -290,7 +251,6 @@ export default defineConfig({
           execSync("git rev-parse HEAD", { encoding: "utf8" }).trim(),
       ),
     },
-    plugins: [gitDatesPlugin()],
     resolve: {
       alias: {
         "@": "/src",

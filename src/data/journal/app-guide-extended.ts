@@ -164,7 +164,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "The complete Dil Mil guide for 2027. How the app works, whether premium is worth it and how to use it alongside Hinge for the best results as a desi single.",
     datePublished: "2026-11-23",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Dil Mil is one of the biggest apps specifically for South Asian singles. Here’s the honest, complete picture: what works, what doesn’t and how to use it well.",
@@ -274,7 +274,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Use Dil Mil when cultural compatibility is a non-negotiable for you and you’re in a city where the pool is large enough to be useful. Use Hinge or Bumble when you want a general app, when you’re open to dating outside the South Asian community or when you’re in a smaller city where Dil Mil’s user base is thin. If you are serious about finding a partner, I would use both.",
+        text: "Use Dil Mil when cultural compatibility is a non-negotiable for you and you’re in a city where the pool is large enough to be useful. Use Hinge or Bumble when you want a general app, when you’re open to dating outside the South Asian community or when Dil Mil is not showing you enough people. If you are serious about finding a partner, I would use both.",
       },
       {
         type: "h2",
@@ -282,7 +282,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The trick is to treat them differently. Dil Mil for cultural-context-first matches: people where the shared background is the starting point. Hinge or Bumble for a broader pool where personality and vibe carry more weight. Spend 15 minutes on each per day maximum. More than that and you’re maintaining an app habit, not looking for a relationship.",
+        text: "The trick is to treat them differently. Dil Mil for cultural-context-first matches: people where the shared background is the starting point. Hinge or Bumble for matches where personality and vibe carry more weight. Spend 15 minutes on each per day maximum. More than that and you’re maintaining an app habit, not looking for a relationship.",
       },
       {
         type: "p",
@@ -319,12 +319,12 @@ export const appGuideExtendedPosts: JournalPost[] = [
       "Bumble vs. Hinge for Desi Singles: Which One Actually Works Better?",
     seoTitle: "Bumble vs Hinge for South Asian Singles: The Verdict",
     metaDescription:
-      "Bumble or Hinge? For South Asian singles the experience on each is genuinely different. Here’s the honest comparison of prompts, messaging, paid features and which app to prioritize.",
+      "Bumble or Hinge for South Asian singles? Either person can now message first on Bumble. How the two compare on prompts, messaging and paid features.",
     datePublished: "2026-11-29",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Both apps have millions of users. One is built around swiping. One is built around commenting on profiles. For desi singles, the experience on each is genuinely different.",
+      "Both apps have millions of users. One lets either match send an opener. One builds the conversation around prompts. For desi singles, the experience on each is different.",
     keyTakeaway:
       "For South Asian singles who want something serious, I would use Hinge as the primary app and Bumble as the secondary. Both have profile prompts, but Hinge lets you comment on one for free before matching, while Bumble charges for a Note sent before you match.",
     body: [
@@ -342,7 +342,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That structural difference matters for how desi singles experience each app. Hinge lets you comment on a specific prompt or photo before matching at no cost. Bumble has profile prompts too. Sending a Note before you match is paid, but once you match, your opening message can pick up on anything in their prompts.",
+        text: "That structural difference matters for how desi singles experience each app. Hinge lets you comment on a specific prompt or photo before matching at no cost. Bumble has profile prompts too. Sending a Note before you match is paid, and that Note counts as your opening message, so you then wait for a reply. If you match without sending one, your first message can pick up on anything in their prompts.",
       },
       {
         type: "h2",
@@ -370,11 +370,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble’s women message first rule is gone, so advice built around it no longer applies. What has not changed is that a first message with nothing specific in it is easy to ignore, whoever sends it.",
+        text: "Since either person can open, nobody has to wait to be written to. That helps women who disliked starting every chat and asks more of men who were used to waiting. In desi dating, where people can be unsure who is meant to make the first move, the honest answer on Bumble is now whoever has something to say.",
       },
       {
         type: "p",
-        text: "Under the old 24 hour rule, I heard from dozens of contestants who matched on Bumble and let the clock run out because they couldn’t figure out what to say to a complete stranger. Hinge makes commenting on a prompt the normal way in. On Bumble, sending a Note before you match is paid. After you match, you can still open by replying to something in their prompts.",
+        text: "Under the old 24 hour rule, I heard from dozens of contestants who matched on Bumble and let the clock run out because they couldn’t figure out what to say to a complete stranger. Hinge makes commenting on a prompt the normal way in. On Bumble, sending a Note before you match is paid. If you did not send one, you can open after matching by replying to something in their prompts. If you did, the Note was your opener and you wait for a reply.",
       },
       {
         type: "h2",
@@ -418,7 +418,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The dual-app strategy that works: Hinge as your primary where you invest real time in prompts and photos. Bumble as a secondary where you swipe a few times a week and message matches the same day you make them. Don’t maintain both apps at full intensity. That’s a part-time job and the mental overhead will make you worse at both.",
+        text: "The dual-app strategy that works: Hinge as your primary where you invest real time in prompts and photos. Bumble as a secondary where you swipe a few times a week and send or answer openers while the match is fresh. Don’t maintain both apps at full intensity. That’s a part-time job and the mental overhead will make you worse at both.",
       },
       {
         type: "p",
@@ -428,11 +428,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is Bumble or Hinge better for South Asian singles?",
-        a: "I would use Hinge first. Commenting on a specific prompt or photo before matching is free, so your cultural personality can start the conversation. Bumble has profile prompts too, but sending a Note before you match is paid.",
+        a: "I would use Hinge first. Commenting on a specific prompt or photo before matching is free, so your cultural personality can start the conversation. Bumble has profile prompts too, but sending a Note before you match is paid. That Note counts as your opening message.",
       },
       {
         q: "Do women still have to message first on Bumble?",
-        a: "No. Since August 2026 either person can send the first message, and the recipient has 72 hours to reply. Hinge still differs because commenting on a specific prompt or photo is free, while Bumble charges for a Note sent before you match. After a match, you can bring up a prompt in an ordinary message on either app.",
+        a: "No. Since August 2026 either person can send the first message, and the recipient has 72 hours to reply. Hinge still differs because commenting on a specific prompt or photo is free, while Bumble charges for a Note sent before you match. A Bumble Note counts as your opening message, so if you sent one you wait for a reply. Otherwise you can bring up a prompt in a message after matching.",
       },
       {
         q: "Which cities have the best Hinge pool for South Asian singles?",
@@ -457,7 +457,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Your first photo is doing more work than any bio you write. Here’s what actually works for South Asian singles on dating apps and what to stop doing immediately.",
     datePublished: "2026-12-05",
-    dateModified: "2027-03-05",
+    dateModified: "2026-12-05",
     author: "Surbhi",
     excerpt:
       "Your first photo is doing more work than any bio you write. Here’s what actually works for South Asian singles on the apps.",
@@ -612,7 +612,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Hi! doesn’t work and neither does a compliment. Here’s how to write a first message on dating apps that actually gets a response from South Asian singles.",
     datePublished: "2026-12-11",
-    dateModified: "2027-03-11",
+    dateModified: "2026-12-11",
     author: "Surbhi",
     excerpt:
       "Hi! Hey! I love hiking too! You’re terrible at this. But most people are. Here’s how to actually write a first message that gets a response.",
@@ -743,7 +743,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Two weeks of texting and still no date? Here’s when to stop and just ask, and how to do it in a way that signals confidence and actually gets a yes.",
     datePublished: "2026-12-17",
-    dateModified: "2027-03-17",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You’ve been texting for two weeks. It’s going great. You haven’t asked them out yet. The longer you wait, the more the chemistry evaporates.",
@@ -752,7 +752,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "I hear some version of this every week at Garam Masala Dating post-show mixers: “We’ve been texting on the app for three weeks. It’s been amazing. I’m just waiting for the right moment.” There is no right moment. The right moment was two weeks ago. The longer you wait, the higher the stakes feel and the less likely either of you is to actually meet.",
+        text: "I hear some version of this at Garam Masala Dating post-show mixers: “We’ve been texting on the app for three weeks. It’s been amazing. I’m just waiting for the right moment.” There is no right moment. The right moment was two weeks ago. The longer you wait, the higher the stakes feel and the less likely either of you is to actually meet.",
       },
       {
         type: "h2",
@@ -877,7 +877,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Three years on Hinge with nothing to show for it? Here’s the real recovery guide for desi singles who are burned out on dating apps and what to do instead.",
     datePublished: "2026-12-23",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You’ve been on Hinge for three years. You recognize your own match queue. You want to quit but you feel like you’ll miss something. You need a break protocol.",
@@ -940,7 +940,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Minimum two weeks off. Delete the apps from your phone: not deactivate, delete. The deactivation option keeps your profile active and you’ll feel the pull to check it. Deleting the app removes the reflex. After two weeks, if you want to come back, reinstall and approach it differently. If you don’t miss it, that’s information too.",
+        text: "Minimum two weeks off. Pause your profile first (Hinge calls it Pause, Bumble calls it Snooze) so new people stop seeing you, then delete the apps from your phone. Uninstalling alone does not hide your profile. Deleting the app removes the reflex. After two weeks, if you want to come back, reinstall and approach it differently. If you don’t miss it, that’s information too.",
       },
       {
         type: "p",
@@ -994,7 +994,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "How long should I take off from dating apps?",
-        a: "Minimum two weeks, ideally a month. Delete the apps from your phone rather than just deactivating your profile. When you come back, make at least one concrete change: new photos, rewritten prompts or a different primary app. Don’t just reinstall and continue the same approach.",
+        a: "Minimum two weeks, ideally a month. Pause your profile visibility first (Hinge Pause or Bumble Snooze), then delete the apps from your phone. When you come back, make at least one concrete change: new photos, rewritten prompts or a different primary app. Don’t just reinstall and continue the same approach.",
       },
       {
         q: "What should I do instead of dating apps when I’m burned out?",

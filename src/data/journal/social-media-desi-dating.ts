@@ -7,7 +7,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "Instagram created a new pre-dating ritual for South Asian singles. Here's how the platform changed desi dating culture and what it means before you've even said hello.",
     datePublished: "2026-11-18",
-    dateModified: "2027-02-18",
+    dateModified: "2026-11-18",
     author: "Surbhi",
     excerpt:
       "Before Instagram, you only knew what someone told you about themselves. Now you've seen six months of their life before you say hello. Dating is different.",
@@ -132,7 +132,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "TikTok has a thriving desi dating content category. Some of it is genuinely useful. Some of it is performed trauma. Here's how to tell the difference.",
     datePublished: "2026-11-24",
-    dateModified: "2027-02-24",
+    dateModified: "2026-11-24",
     author: "Surbhi",
     excerpt:
       "TikTok has a thriving desi dating content category. Some of it is genuinely useful. Some of it is performing trauma for views. Here's how to tell the difference.",
@@ -269,7 +269,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "You have their LinkedIn, their Instagram and their college graduation photos. How deep is too deep for pre-date research as a South Asian single?",
     datePublished: "2026-11-30",
-    dateModified: "2027-02-28",
+    dateModified: "2026-11-30",
     author: "Surbhi",
     excerpt:
       "You have their name. You have their LinkedIn. You have their Instagram back to 2019. You have not technically met them yet. Is this normal? Yes. Is there a limit? Also yes.",
@@ -394,7 +394,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "r/ABCDesis, r/desifemmes and r/datingindia are candid in ways real life isn't. Here's what the conversations reveal about South Asian dating in 2026.",
     datePublished: "2026-12-06",
-    dateModified: "2027-03-06",
+    dateModified: "2026-12-06",
     author: "Surbhi",
     excerpt:
       "r/ABCDesis. r/desifemmes. r/datingindia. These communities are very online and very honest. And the conversations happening there tell you something real about South Asian dating in 2026.",
@@ -534,7 +534,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "You watch their YouTube channel every week. You know their relationship better than most of your friends' relationships. This is actually a problem worth naming.",
     datePublished: "2026-12-12",
-    dateModified: "2027-03-12",
+    dateModified: "2026-12-12",
     author: "Surbhi",
     excerpt:
       "You watch them every week. You know their relationship better than you know most of your friends' relationships. This is actually a bit of a problem.",
@@ -779,7 +779,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "Going Instagram official as a South Asian couple is not just a photo post. It's a community event. Here's how to sequence it so no one finds out before they should.",
     datePublished: "2026-12-24",
-    dateModified: "2027-03-24",
+    dateModified: "2026-12-24",
     author: "Surbhi",
     excerpt:
       "Going Instagram official with a desi partner is not just a digital announcement. It's a community event. Plan accordingly.",
@@ -922,7 +922,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
     metaDescription:
       "Before they meet you, they've already formed an impression. Here's how South Asian singles' online presence shapes their dating reputation and what to do about it.",
     datePublished: "2026-12-30",
-    dateModified: "2027-03-30",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Before they meet you, they've already formed an impression. Your LinkedIn, your Instagram, your old Facebook photos and your Twitter history are all speaking for you.",

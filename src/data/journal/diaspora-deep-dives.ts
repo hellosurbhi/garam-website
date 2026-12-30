@@ -7,7 +7,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "About 650,000 people speak Telugu at home in the US and almost none of the desi dating content is written for them. Here’s the real picture: community dynamics, caste expectations, Andhra vs. Telangana and where Telugu singles actually meet.",
     datePublished: "2026-08-08",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "About 650,000 people speak Telugu at home in the US. Almost none of the desi dating content is written for them. Until now.",
@@ -117,7 +117,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Telugu singles who want to meet people outside the formal community channels, the landscape is expanding. Dil Mil has a significant Telugu user base. Hinge and Bumble are used by Telugu millennials who are dating more independently. And live events like Garam Masala Dating bring South Asian singles together in a context that is energetic, fun and not weighted with the social surveillance of a TANA chapter event.",
+        text: "For Telugu singles who want to meet people outside the formal community channels, the landscape is expanding. Dil Mil is a South Asian option. Hinge and Bumble are used by Telugu millennials who are dating more independently. And live events like Garam Masala Dating bring South Asian singles together in a context that is energetic, fun and not weighted with the social surveillance of a TANA chapter event.",
       },
       {
         type: "h2",
@@ -497,7 +497,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Kerala has the highest literacy rate in India, some of the most educated diaspora families in the US and a dating scene that is both more modern and more traditional than you’d expect. Christian Malayali versus Hindu Malayali dynamics, education pressure and the family network explained.",
     datePublished: "2026-09-05",
-    dateModified: "2026-12-05",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Kerala has the highest literacy rate in India, some of the most educated diaspora families in the US and a dating scene that is somehow both more modern and more traditional than you’d expect.",
@@ -512,7 +512,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "How important is education in Malayali partner selection?",
-        a: "Extremely important. Kerala’s 99% literacy rate and culture of educational achievement follow the diaspora. Malayali families in America tend to be highly educated across generations, concentrated in medicine, nursing, engineering and academia. The expectation for a potential partner is typically a professional with advanced degrees. The medical profession has particularly high status in both Christian and Hindu Malayali communities. A match who is not professionally accomplished in a recognized field is a harder sell to most Malayali families regardless of other qualities.",
+        a: "Extremely important. Kerala’s high literacy rate and culture of educational achievement follow the diaspora. Malayali families in America tend to be highly educated across generations, concentrated in medicine, nursing, engineering and academia. The expectation for a potential partner is typically a professional with advanced degrees. The medical profession has particularly high status in both Christian and Hindu Malayali communities. A match who is not professionally accomplished in a recognized field is a harder sell to most Malayali families regardless of other qualities.",
       },
       {
         q: "What should someone know before dating a Malayali person?",
@@ -962,14 +962,14 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Canada has one of the largest South Asian diaspora populations in the world. The dating scene is different in ways people don’t realize: Brampton versus NYC dynamics, community pressure in a context where South Asians are a major percentage of the population, and what Americans notice immediately.",
     datePublished: "2026-10-02",
-    dateModified: "2027-01-02",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Canada has one of the largest South Asian diaspora populations in the world. The dating scene is different in ways people don’t realize.",
     faqs: [
       {
         q: "How is South Asian dating in Canada different from South Asian dating in the US?",
-        a: "The most significant difference is scale and density. Brampton, Ontario has a South Asian population of over 60%, which means the community dynamics operate at a completely different density than in US cities where South Asians are a smaller minority. The community pressure around dating and marriage operates at a higher intensity because everyone actually does know everyone. Canadian multicultural policy also creates a different relationship to cultural preservation: South Asians in Canada are more often encouraged to maintain cultural practices rather than assimilate, which can mean more traditional family expectations persist longer.",
+        a: "The most significant difference is scale and density. Brampton, Ontario is a city where South Asians were about 52 percent of residents at the 2021 census, which means the community dynamics operate at a completely different density than in US cities where South Asians are a smaller minority. The community pressure around dating and marriage operates at a higher intensity because everyone actually does know everyone. Canadian multicultural policy also creates a different relationship to cultural preservation: South Asians in Canada are more often encouraged to maintain cultural practices rather than assimilate, which can mean more traditional family expectations persist longer.",
       },
       {
         q: "What is the Brampton dating scene like for South Asian singles?",
@@ -992,11 +992,11 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Canada has approximately 1.9 million people of South Asian origin, making it the country with the highest per-capita South Asian diaspora population outside South Asia. This is not a small community tucked into specific urban pockets. In some Canadian cities, South Asians are the demographic reality, not the exception. And the dating dynamics that result are genuinely different from what you see in American cities.",
+        text: "Canada counted nearly 2.6 million South Asians at its 2021 census, making them the country’s largest visible minority group. This is not a small community tucked into specific urban pockets. In some Canadian cities, South Asians are the demographic reality, not the exception. And the dating dynamics that result are genuinely different from what you see in American cities.",
       },
       {
         type: "p",
-        text: "Americans who understand South Asian dating in NYC, the Bay Area or NJ sometimes assume they understand the Canadian version. They usually don’t. The scale difference alone changes everything. When South Asians are 5% of a city, the community dynamics look one way. When they’re 60% of a city, they look completely different.",
+        text: "Americans who understand South Asian dating in NYC, the Bay Area or NJ sometimes assume they understand the Canadian version. They usually don’t. The scale difference alone changes everything. When South Asians are 5% of a city, the community dynamics look one way. When they’re about 52 percent of a city, they look completely different.",
       },
       {
         type: "h2",
@@ -1004,7 +1004,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Brampton, Ontario, known in some circles as Browntown, has a South Asian population that is well over 60% of the total city. It is the most concentrated South Asian community in the Western hemisphere. The Punjabi Sikh community is the largest single group. The community density creates social dynamics that American South Asian cities simply do not have.",
+        text: "Brampton, Ontario, known in some circles as Browntown, had a South Asian population of about 52 percent at the 2021 census. It is one of the most concentrated South Asian communities in North America. The Punjabi Sikh community is the largest single group. The community density creates social dynamics that American South Asian cities simply do not have.",
       },
       {
         type: "p",
@@ -1078,7 +1078,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Marathi Manoos energy follows you to New Jersey. Here’s what Maharashtrian dating culture actually looks like in the diaspora: Mumbai identity, community dynamics, caste layers and what it means to date into a Marathi family.",
     datePublished: "2026-11-06",
-    dateModified: "2027-02-06",
+    dateModified: "2026-11-06",
     author: "Surbhi",
     excerpt:
       "Marathi Manoos energy follows you to New Jersey. Here’s what that means for your love life.",
@@ -1194,7 +1194,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Goan-Americans are Catholic, coastal and often invisible in conversations about South Asian dating. Here’s what makes Goan identity distinct, how Goan dating culture actually works and why the community deserves its own honest examination.",
     datePublished: "2026-11-09",
-    dateModified: "2027-02-09",
+    dateModified: "2026-11-09",
     author: "Surbhi",
     excerpt:
       "Goan-Americans are Catholic, coastal and often invisible in conversations about South Asian dating. Let’s fix that.",

@@ -65,16 +65,6 @@ fixed entries, [x] checkboxes or "Status: Fixed" records to this file. -->
 - **Why deferred:** pre-existing content this session did not write or touch; per provenance-based same-session close-out, only code this session authored gets fixed inline.
 - **Revisit when:** next overnight pass. Fix: replace "Monthly shows with a mixer after." with a non-committal cadence word ("Regular shows with a mixer after." or "Shows run regularly, with a mixer after."), consistent with every other Manhattan-cadence fix in this same file and sitewide.
 
-### [LOW] `diaspora-deep-dives.ts` has 5 curly-quote hrefs instead of straight quotes
-
-- **Date:** 2026-08-27
-- **File:** `src/data/journal/diaspora-deep-dives.ts` (lines 373, 723, 1071, 1187, 1295, pattern `href=’/cities/jersey-city’` instead of `href='/cities/jersey-city'`)
-- **Status:** Open
-- **Severity:** Low
-- **What happened:** 5 anchor tags use curly single quotes (`’`) instead of straight quotes (`'`) around the `href` attribute value. Likely renders as a broken/unquoted attribute in the compiled HTML rather than a working link. Found while fixing an unrelated ambiguous-scope wording bug on these same lines (this session's fix touched only the surrounding prose, not the href markup itself). Confirmed pre-existing via `git diff` (present before this session's commits touched these lines).
-- **Why deferred:** pre-existing content this session did not write; per provenance-based same-session close-out, only code this session authored gets fixed inline.
-- **Revisit when:** next overnight pass. Fix: replace `href=’/cities/jersey-city’` with `href='/cities/jersey-city'` on all 5 lines; verify the anchor renders as a working link afterward (check compiled HTML or a dev-server render of one of the affected articles).
-
 ### [LOW] GitHub issue #210: `ReferenceError: Cannot access uninitialized variable` has no reachable stack trace
 
 - **Date:** 2026-08-26
@@ -847,8 +837,7 @@ Split from a shared checkbox into one line per finding, same pass as above (Fabl
 <!-- fable-routed PR #328 head 5e4d9b64a4dd75ed8ed50b1fd0a6afaacaac8b2c -->
 
 - [ ] MEDIUM: Sitemap lastmod and article modified dates come from per file git history, so editing one article advances every other article in the same file | Why: tells search engines unchanged pages were updated | Files: astro.config.mjs, src/pages/journal/[slug].astro | Plan: take the journal lastmod and article:modified_time from each post's dateModified or datePublished, keep git dates only for non journal pages | Verify: build, then an untouched article in an edited file keeps its old lastmod in the sitemap
-- [ ] MEDIUM: Dozens of journal posts carry a dateModified about three months after datePublished, so already published pages claim an update date in the future | Why: future modified dates look fabricated to search engines | Files: src/data/journal/*.ts, src/data/journal.test.ts | Plan: set each future dateModified on an unrevised post to its datePublished and add a test that dateModified is never later than the later of today and datePublished | Verify: npm test, built JSON-LD shows no future dateModified
 - [ ] MEDIUM: desi-divorce-taboo-and-dating states South Asian divorce rates are rising and have climbed for over a decade with no source | Why: unsupported factual claim on a published page | Files: src/data/journal/desi-culture-values.ts | Plan: cite a primary source that measures the trend or remove the claim in body, takeaway and FAQs, then set dateModified | Verify: npm test, read the built page
 - [ ] MEDIUM: site copy states two different couple counts (13 vs more than 40) | Why: visitors and AI assistants can quote contradicting numbers, owner must say which is true | Files: src/data/copy.ts, src/data/mixers.ts, src/data/cuffing-season.ts | Plan: confirm the real count with the owner, keep one exported constant and use it in all three | Verify: grep for "couples" shows one number
 - [ ] MEDIUM: best-indian-dating-apps-ranked states gender ratios and user counts (Aisle about 70% male, Salams roughly 80% male, 6 million users) with no source found | Why: unverifiable figures on our top page can be quoted by search and AI | Files: src/data/journal/index.ts, src/data/journal/app-alternatives.ts | Plan: locate the article in the journal data (the figures also appear in app-alternatives.ts), verify each figure against a primary source, remove the ones without one | Verify: each remaining figure has a source recorded in the PR
-- [ ] MEDIUM: bumble-vs-hinge-desi-singles still says only women can message first on Bumble with a 24 hour window | Why: Bumble changed this in 2026 (anyone can message first, 72 hours), so the older article contradicts the January free apps article | Files: src/data/journal/app-guide-extended.ts | Plan: rewrite the passages and FAQs that describe women initiating, checked against support.bumble.com article 36679912947229 | Verify: no 24 hour or women first claim remains in the file
+- [ ] MEDIUM: sitemap lastmod for city, event and static pages comes from git history that Vercel clones shallowly | Why: search engines get false updated dates and learn to ignore them | Files: astro.config.mjs | Plan: take lastmod from data fields or omit it where none exists, then remove getGitDate | Verify: built sitemap dates for untouched pages do not change between builds

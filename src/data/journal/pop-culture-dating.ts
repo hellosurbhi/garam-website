@@ -9,7 +9,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "Bollywood raised an entire generation of South Asians on relationship mythology. Some of it was true. A lot of it was chaos. Here's the honest breakdown.",
     datePublished: "2026-08-10",
-    dateModified: "2026-11-10",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Bollywood raised an entire generation of South Asians on relationship mythology. Some of it was true. A lot of it was chaos.",
@@ -145,7 +145,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     ctaConfig: {
       intent: "show",
       topCta: {
-        text: "See this week's shows",
+        text: "See upcoming shows",
         href: "/tickets",
         ctaId: "tickets",
         variant: "primary",
@@ -164,7 +164,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "An entire generation grew up watching SRK run after trains and chase women across Europe. Here's what that did to desi dating expectations going into 2027.",
     datePublished: "2026-08-24",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "An entire generation grew up watching a man run after trains, chase women through Europe and refuse to take no for an answer. And we wonder why desi dating expectations are complicated.",
@@ -227,7 +227,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "At the show, I see this weekly. A contestant who is genuinely interested in their date but describes the connection afterward as \"I don't know, it was fine, but there wasn't a spark.\" The spark they are describing is the cinematic feeling. The background score. The sense that this moment is significant. Real first dates rarely have that. Real first dates are awkward and funny and strange. The chemistry is there, but it does not announce itself.",
+        text: "I see this at the show. A contestant who is genuinely interested in their date but describes the connection afterward as \"I don't know, it was fine, but there wasn't a spark.\" The spark they are describing is the cinematic feeling. The background score. The sense that this moment is significant. Real first dates rarely have that. Real first dates are awkward and funny and strange. The chemistry is there, but it does not announce itself.",
       },
       {
         type: "p",
@@ -621,16 +621,16 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "Indian Matchmaking, Love Is Blind, MAFS, Dil Mil events and Garam Masala Dating: ranked honestly by someone who runs a live South Asian dating show.",
     datePublished: "2026-09-21",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Indian Matchmaking. Love Is Blind. MAFS. Dil Mil events. And the show that's actually happening live in New York every week. Here's the ranking.",
+      "Indian Matchmaking. Love Is Blind. MAFS. Dil Mil events. And the show that's actually happening live in New York. Here's the ranking.",
     rankedItems: [
       { position: 1, name: "Garam Masala Dating (live, NYC)", url: "/tickets" },
       {
         position: 2,
         name: "Indian Matchmaking (Netflix)",
-        url: "https://www.netflix.com/title/81038279",
+        url: "https://www.netflix.com/title/80244565",
       },
       { position: 3, name: "IRL speed dating events" },
       {
@@ -639,7 +639,7 @@ export const popCultureDatingPosts: JournalPost[] = [
         url: "https://www.netflix.com/title/80996601",
       },
       { position: 5, name: "Dil Mil community events" },
-      { position: 6, name: "Married at First Sight (Lifetime)" },
+      { position: 6, name: "Married at First Sight (Peacock)" },
       { position: 7, name: "Shaadi.com events" },
     ],
     body: [
@@ -657,7 +657,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "6. Married at First Sight (Lifetime)",
+        text: "6. Married at First Sight (Peacock)",
       },
       {
         type: "p",
@@ -721,7 +721,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want to try the live format, tickets to this week's show are at <a href='/tickets'>garammasaladating.com/tickets</a>. Come to watch. Stay for the mixer. See what actually happens when South Asian singles are in the same room with the ice already broken.",
+        text: "If you want to try the live format, upcoming dates and tickets are at <a href='/tickets'>garammasaladating.com/tickets</a>. Come to watch. Stay for the mixer. See what actually happens when South Asian singles are in the same room with the ice already broken.",
       },
     ],
     faqs: [
@@ -750,7 +750,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     ctaConfig: {
       intent: "show",
       topCta: {
-        text: "See this week's shows",
+        text: "See upcoming shows",
         href: "/tickets",
         ctaId: "tickets",
         variant: "primary",
@@ -778,7 +778,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "Before Indian Matchmaking, desi parents didn't want to talk about their children's dating life. Now aunties have opinions about biodata formatting. Here's what streaming actually did to South Asian dating culture.",
     datePublished: "2026-09-28",
-    dateModified: "2026-12-28",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Before Indian Matchmaking, desi parents didn't want to talk about their children's dating life. Now aunties have opinions about biodata formatting. Something has shifted.",
@@ -861,7 +861,7 @@ export const popCultureDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "It is the format that the Netflix shows cannot be. And if you have been watching these shows and wondering what the unproduced reality of South Asian dating looks like, the show is the answer. <a href='/tickets'>Come see this week.</a>",
+        text: "It is the format that the Netflix shows cannot be. And if you have been watching these shows and wondering what the unproduced reality of South Asian dating looks like, the show is the answer. <a href='/tickets'>Check upcoming dates.</a>",
       },
     ],
     faqs: [
@@ -896,7 +896,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "The airport run, the rain confession, the song that proves devotion: Bollywood sold a love language that doesn't exist in real relationships. Here's what that cost a generation.",
     datePublished: "2026-10-06",
-    dateModified: "2027-01-06",
+    dateModified: "2026-10-06",
     author: "Surbhi",
     excerpt:
       "The airport run. The song in the rain. The confession in front of everyone. Bollywood sold you a love language that doesn't exist.",
@@ -1000,7 +1000,7 @@ export const popCultureDatingPosts: JournalPost[] = [
     metaDescription:
       "Hasan Minhaj talked about rejection. South Asian standup cracked open conversations the dinner table never could. Here's how comedy shifted the desi dating conversation.",
     datePublished: "2026-11-10",
-    dateModified: "2027-02-10",
+    dateModified: "2026-11-10",
     author: "Surbhi",
     excerpt:
       "Hasan Minhaj talked about rejection. Standup comedy cracked open conversations the dinner table never could.",

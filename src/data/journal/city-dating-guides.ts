@@ -130,7 +130,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     metaDescription:
       "Chicago has a massive Indian population and a dating scene that is both more traditional and more interesting than you'd think. Devon Avenue, the Gujarati community, the Northwestern crowd and what makes Chicago desi dating distinct.",
     datePublished: "2026-08-20",
-    dateModified: "2026-11-20",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Chicago has a massive Indian population and a dating scene that is somehow both more traditional and more interesting than you'd think.",
@@ -220,7 +220,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "South Asian singles in Chicago use the same app landscape as everywhere else: Dil Mil for South Asian-specific matching, Hinge and Bumble for broader dating, BharatMatrimony and Shaadi.com for more family-adjacent matching. The Chicago South Asian user base on apps is real and active. The city's geographic concentration in certain neighborhoods makes app dating more practical than in LA, though less dense than NYC.",
+        text: "South Asian singles in Chicago use the same app landscape as everywhere else: Dil Mil for South Asian-specific matching, Hinge and Bumble for broader dating, BharatMatrimony and Shaadi.com for more family-adjacent matching.",
       },
       {
         type: "p",
@@ -368,7 +368,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     metaDescription:
       "Houston has 300,000 plus South Asians. The dating scene is massive and surprisingly underrated. Here's where the community is, how Texas culture intersects with South Asian dating culture and what makes Houston different.",
     datePublished: "2026-09-03",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Houston has 300,000+ South Asians. The dating scene is massive and surprisingly underrated.",
@@ -470,7 +470,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The apps picture in Houston: Dil Mil has an active Houston user base. Hinge and Bumble are used by South Asian singles across the city and suburbs. The geographic sprawl means filtering by distance is important: a match 25 miles away in Sugar Land and a match 20 miles away in the Heights are both close by Houston standards but represent completely different daily contexts. Talking about neighborhoods and commute patterns early in Houston dating is not premature, it's practical.",
+        text: "The apps picture in Houston: Dil Mil, Hinge and Bumble are all options in Houston. The geographic sprawl means filtering by distance is important: a match 25 miles away in Sugar Land and a match 20 miles away in the Heights are both close by Houston standards but represent completely different daily contexts. Talking about neighborhoods and commute patterns early in Houston dating is not premature, it's practical.",
       },
       {
         type: "p",
@@ -607,7 +607,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     metaDescription:
       "New Jersey has the most concentrated South Asian population in the US by percentage. The dating scene is its own ecosystem and it doesn't run by NYC rules. Here's the real guide to desi NJ.",
     datePublished: "2026-09-17",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "New Jersey has the most concentrated South Asian population in the US by percentage. The dating scene is its own ecosystem and it doesn't run by NYC rules.",
@@ -709,7 +709,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The apps picture in NJ: Dil Mil has a very active NJ user base. Hinge and Bumble are used throughout the suburban NJ desi community. BharatMatrimony and Shaadi.com have significant NJ user bases on the more family-adjacent end. The interesting NJ phenomenon is that app matches and community introductions sometimes converge: you match someone on Hinge and then discover your families are already in the same WhatsApp group. The community is small enough for this to happen more often than you'd expect.",
+        text: "The apps picture in NJ: Dil Mil, Hinge and Bumble are all options in NJ. BharatMatrimony and Shaadi.com sit on the more family-adjacent end. The interesting NJ phenomenon is that app matches and community introductions sometimes converge: you match someone on Hinge and then discover your families are already in the same WhatsApp group. The community is small enough for this to happen more often than you'd expect.",
       },
       {
         type: "p",
@@ -728,7 +728,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     metaDescription:
       "San Diego has a growing South Asian community, a biotech and healthcare industry that draws young professionals and a dating scene that has been quietly developing. Here's the complete guide.",
     datePublished: "2026-09-24",
-    dateModified: "2026-12-24",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "San Diego has a growing South Asian community, a military presence that brings in young professionals and a dating scene that's been quietly developing.",
@@ -834,7 +834,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The apps landscape in San Diego: Dil Mil, Hinge and Bumble all have active San Diego South Asian user bases. The smaller community size means the pool is more limited than LA or the Bay Area, which makes in-person events disproportionately valuable. When the app pool is small, the marginal value of each in-person event that brings the community together is higher. Attending everything that exists is not excessive. It's strategic.",
+        text: "The apps landscape in San Diego: Dil Mil, Hinge and Bumble are all options. In a smaller community, in-person events are especially worth your time. Attending everything that exists is not excessive. It's strategic.",
       },
       {
         type: "p",
@@ -849,7 +849,7 @@ export const cityDatingGuidesPosts: JournalPost[] = [
     metaDescription:
       "Denver's South Asian community has quietly become one of the most interesting desi dating scenes in the US. Here's why: the tech and healthcare migration, Aurora's South Asian hub, the Colorado outdoor culture and what makes Denver different.",
     datePublished: "2026-10-09",
-    dateModified: "2027-01-09",
+    dateModified: "2026-10-09",
     author: "Surbhi",
     excerpt:
       "Denver's South Asian community has quietly become one of the most interesting desi dating scenes in the US. Here's why.",

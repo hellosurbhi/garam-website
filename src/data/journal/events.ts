@@ -8,7 +8,7 @@ export const eventsPosts: JournalPost[] = [
     metaDescription:
       "Tired of Hinge and Dil Mil? Here's how to meet Indian singles in real life, events, shows, and spaces where desis actually connect.",
     datePublished: "2026-05-23",
-    dateModified: "2026-07-08",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Most desi singles I know are on three apps and actively miserable on all of them. There is a better way, and it involves leaving your apartment.",
@@ -56,7 +56,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The other issue is that South Asian representation on mainstream apps is thin. On Hinge in NYC you might see a hundred profiles before you find one that's desi. On Dil Mil it's exclusively South Asian but the pool is smaller and the vibe skews toward people who want a very specific kind of partner. Neither option captures the full range of who desis actually are and what they're actually looking for.",
+        text: "The other issue is fit. Hinge is a general app, so you may have to filter for cultural context yourself. Dil Mil is built for South Asians, but a shared background alone does not make a match. Neither option captures the full range of who desis actually are and what they're actually looking for.",
       },
       {
         type: "p",
@@ -228,20 +228,20 @@ export const eventsPosts: JournalPost[] = [
     slug: "irl-dating-revival",
     title: "The IRL Dating Revival: Why In-Person Events Are Exploding",
     metaDescription:
-      "Dating app burnout is real and more singles are meeting in person. Here's why IRL is back and where to start.",
+      "Eventbrite reported higher attendance at dating events and a 2024 survey found most app users feel burned out. Here is why IRL is back and where to start.",
     datePublished: "2026-05-25",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Swiping is tiring. Connection is the product nobody knows how to sell. And then people started leaving their apartments again.",
     faqs: [
       {
         q: "Are in-person dating events actually growing?",
-        a: "Yes. Eventbrite reported that attendance at singles and dating events on its platform rose 42% from 2022 to 2023, as younger singles looked for alternatives to swiping.",
+        a: "Yes, on the evidence available. Eventbrite reported that attendance at dating and singles events on its US platform rose 42 percent from 2022 to 2023.",
       },
       {
         q: "What is app burnout in dating?",
-        a: "Dating app burnout is the exhaustion and cynicism that comes from sustained, high-volume swiping with low conversion to real connection. It is common among people who have used apps for a long stretch. Symptoms include compulsive checking despite low engagement, cynicism about matches and emotional numbness to rejection.",
+        a: "Dating app burnout is the exhaustion and cynicism that comes from sustained, high-volume swiping with low conversion to real connection. In a 2024 Forbes Health survey of US adults who had used a dating app in the past year, 78 percent said they felt burned out sometimes, often or always. Symptoms include compulsive checking despite low engagement, cynicism about matches, and emotional numbness to rejection.",
       },
       {
         q: "What are the best in-person dating events?",
@@ -249,7 +249,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         q: "Why is IRL dating better than apps?",
-        a: "In-person dating gives you information apps cannot: how someone moves, how they react when they're nervous, whether their energy matches their bio, whether they make you laugh in real life. Apps compress people into a profile. Real life expands them. The growth in singles events suggests plenty of people have reached the same conclusion.",
+        a: "In-person dating gives you information apps cannot: how someone moves, how they react when they're nervous, whether their energy matches their bio, whether they make you laugh in real life. Apps compress people into a profile. Real life expands them. Rising attendance at singles events suggests plenty of people have reached the same conclusion.",
       },
     ],
     relatedSlugs: [
@@ -260,7 +260,7 @@ export const eventsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Swiping is tiring. Connection is the product nobody knows how to sell. And then people started leaving their apartments again. Eventbrite reported that attendance at singles and dating events on its platform rose 42% from 2022 to 2023. That's a lot of single people deciding that swiping is not a life.",
+        text: "Swiping is tiring. Connection is the product nobody knows how to sell. And then people started leaving their apartments again. Eventbrite reported that attendance at dating and singles events on its US platform rose 42 percent from 2022 to 2023. That's a lot of single people deciding that swiping is not a life.",
       },
       {
         type: "p",
@@ -272,7 +272,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Not mild frustration. Burnout, the kind that comes from sustained high-volume activity with consistently low return. Plenty of people still on dating apps are burned out while using them. They haven't quit yet because quitting feels like giving up. But they're exhausted.",
+        text: "Seventy-eight percent. That is the share of dating app users who told a 2024 Forbes Health survey of US adults that they felt burned out sometimes, often or always. Not mild frustration. Burnout, the kind that comes from sustained high-volume activity with consistently low return. Nearly four in five had felt it. Many keep swiping anyway because quitting feels like giving up. But they are exhausted.",
       },
       {
         type: "p",
@@ -280,7 +280,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Burnout is what sits behind the IRL growth. When enough people hit their limit simultaneously, the event calendar fills up. New organizers enter the market. Old formats get updated. What you're seeing now is not a fad, it's a correction.",
+        text: "App burnout is a large part of why in-person events are growing. When enough people hit their limit simultaneously, the event calendar fills up. New organizers enter the market. Old formats get updated. What you're seeing now is not a fad, it's a correction.",
       },
       {
         type: "h2",
@@ -320,7 +320,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For desi singles, the IRL revival is particularly significant because the app experience has historically been worse than average. The mainstream apps have thin South Asian representation. The community-specific apps have smaller pools. The cultural complexity of desi dating, the family expectations, the layered identities, the question of what you're actually looking for versus what you've been told to look for, doesn't compress well into a profile.",
+        text: "For desi singles, the IRL revival is particularly significant because the app experience has historically been worse than average. The mainstream apps are not built around South Asian context. The community-specific apps only cover part of the picture. The cultural complexity of desi dating, the family expectations, the layered identities, the question of what you're actually looking for versus what you've been told to look for, doesn't compress well into a profile.",
       },
       {
         type: "p",
@@ -455,7 +455,7 @@ export const eventsPosts: JournalPost[] = [
     metaDescription:
       "Looking for unique date ideas in 2027? The #1 desi comedy dating show beats dinner and a movie, here's why 250-person blind dates make the best first date.",
     datePublished: "2026-05-27",
-    dateModified: "2026-07-16",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You've done dinner. You've done drinks. You've done the movie neither of you wanted to see because it gave you something to talk about after. There is a better option.",
@@ -569,7 +569,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "As I've argued in <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>what actually happens at the #1 desi comedy dating show</a>, the combination of live entertainment, live blind dates, and a room full of people invested in the outcome produces an atmosphere that is genuinely difficult to replicate anywhere else. Come see it. Bring a date. Or come alone and leave with one. Both outcomes are possible. Tickets at garammasaladating.com.",
+        text: "As I've argued in <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>what actually happens at the #1 desi comedy dating show</a>, the combination of live entertainment, live blind dates, and a room full of people invested in the outcome produces an atmosphere that is genuinely difficult to replicate. Come see it. Bring a date. Or come alone and leave with one. Both outcomes are possible. Tickets at garammasaladating.com.",
       },
     ],
   },

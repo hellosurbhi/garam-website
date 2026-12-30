@@ -14,7 +14,7 @@ export const liveShowsPosts: JournalPost[] = [
     metaDescription:
       "Every live dating show in NYC compared by someone who runs one. UpDating, Tinder Live, Garam Masala Dating and more: formats, prices, what to expect.",
     datePublished: "2026-07-06",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "New York has several live dating shows to choose from, and I say that as someone who runs one of these shows and goes to the others.",
@@ -62,7 +62,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "A live dating show is exactly what it sounds like. Real singles, a real stage, a real audience, zero editing. No producers cutting to a confessional, no season long arc, no waiting for episodes to drop. Someone shoots their shot in front of a room full of people and you are there when it lands or when it spectacularly does not. The format traces back to The Dating Game in the 1960s, but the live comedy version happening in NYC right now is faster, rowdier and much more honest.",
+        text: "A live dating show is exactly what it sounds like. Real singles, a real stage, a real audience, zero editing. No producers cutting to a confessional, no season long arc, no waiting for episodes to drop. Someone shoots their shot in front of a room full of people and you are there when it lands or when it spectacularly does not. The live comedy version happening in NYC right now is fast, rowdy and honest.",
       },
       {
         type: "p",
@@ -136,7 +136,7 @@ export const liveShowsPosts: JournalPost[] = [
     ctaConfig: {
       intent: "show",
       topCta: {
-        text: "See this week's shows",
+        text: "See upcoming shows",
         href: "/tickets",
         ctaId: "tickets",
         variant: "primary",
@@ -163,7 +163,7 @@ export const liveShowsPosts: JournalPost[] = [
     metaDescription:
       "Love Island but live, in a room, with you in it. The dating shows you can actually attend in 2027, how tickets work and how to end up on stage yourself.",
     datePublished: "2026-04-04",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Every summer the same thing happens. Love Island takes over the group chat, everyone picks a couple to defend like a legal client, and then the season ends and leaves a hole in your week where the drama used to live.",
@@ -219,7 +219,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "You also get influence in the room. Love Island viewers vote from home and those votes can change what happens in the villa. At a live show the audience reacts in real time and votes on the spot. At <a href='/tickets'>Garam Masala Dating</a> the crowd decides whether the daters should get a second date, and the room erupts either way. You are not watching the jury. You are the jury.",
+        text: "You also get influence in the room. Love Island viewers vote from home and those votes can change what happens in the villa. At a live show the audience reacts in real time and votes on the spot. At <a href='/tickets'>Garam Masala Dating</a> the audience votes on a second date, then the daters decide, and the room erupts either way. You are not watching from home. You are part of it.",
       },
       {
         type: "h2",
@@ -231,7 +231,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want the blindfolded version, UpDating in NYC has daters build first impressions on voice alone before the big reveal. Different mechanic, same live wire energy. Between the two of us, New York currently has more attendable dating show formats than any city on earth.",
+        text: "If you want the blindfolded version, UpDating in NYC has daters build first impressions on voice alone before the big reveal. Different mechanic, same live wire energy. That gives New York very different formats you can actually attend.",
       },
       {
         type: "h2",
@@ -280,7 +280,7 @@ export const liveShowsPosts: JournalPost[] = [
     metaDescription:
       "A comedy dating show puts real singles on a first date on stage while comedians host and the audience votes. Here's how the format works and why it's exploding.",
     datePublished: "2026-04-05",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "A comedy dating show is a live event where real singles go on an actual first date on stage while comedians host and a full audience watches, reacts and votes. No scripts, no edit, no second takes.",
@@ -332,7 +332,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The DNA goes back to The Dating Game in 1965, the first show to turn courtship into a spectator sport. Much of reality TV then moved dating away from live audiences: villas, pods and production bubbles. The live comedy version is the correction. Comedians started hosting real blind dates on stage in clubs because the material was better than anything they could write, and audiences discovered that watching two real people flirt from thirty feet away beats any edited version of the same thing.",
+        text: "Much of reality TV moves dating away from live audiences: villas, pods and production bubbles. The live comedy version is the correction. Comedians started hosting real blind dates on stage in clubs because the material was better than anything they could write, and audiences discovered that watching two real people flirt from thirty feet away beats any edited version of the same thing.",
       },
       {
         type: "h2",
@@ -393,7 +393,7 @@ export const liveShowsPosts: JournalPost[] = [
     metaDescription:
       "You can't visit the villa, but you can be in the room. Every way to attend a dating show in 2027: live shows, city by city options and how to get cast.",
     datePublished: "2026-04-06",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Somewhere between season four of your favorite dating show and your hundredth app download, a thought arrives: I want to see this happen in real life. You can.",
@@ -425,7 +425,7 @@ export const liveShowsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Somewhere between season four of your favorite dating show and your hundredth app download, a thought arrives: I want to see this happen in real life. You can. Not the villa, that one is a closed set. But real singles going on real dates in front of a live audience happens every week in America, tickets cost less than brunch and I run one of the shows, so consider this the insider map.",
+        text: "Somewhere between season four of your favorite dating show and your hundredth app download, a thought arrives: I want to see this happen in real life. You can. Not the villa, that one is a closed set. But real singles going on real dates in front of a live audience happens in America, tickets cost less than brunch and I run one of the shows, so consider this the insider map.",
       },
       {
         type: "h2",
@@ -506,7 +506,7 @@ export const liveShowsPosts: JournalPost[] = [
     metaDescription:
       "Live dating show vs dating apps, compared by someone who runs one. Why a room full of real singles beats a week of swiping, and where apps still win.",
     datePublished: "2026-07-06",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "I've spent four years watching people meet at a live dating show and four years hearing them complain about the apps. The comparison is not close, but it is not one-sided either.",
@@ -558,7 +558,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Reach: apps win, easily. Convenience: apps win. Information per minute: the show wins by a mile. Cold-start problem: the show solves it, apps make it worse. Odds of an actual conversation: the show, because everyone in the room is single and present. Odds of a second date: whichever one produced a real spark, and sparks happen in rooms, not chat windows. The honest answer is that they are not really competitors. Apps are the top of the funnel. A live show is where the funnel actually converts.",
+        text: "Reach: apps win, easily. Convenience: apps win. Information per minute: the show wins by a mile. Cold-start problem: the show solves it, apps make it worse. Odds of an actual conversation: the show, because everyone is in the same room and there is a mixer after. Odds of a second date: whichever one produced a real spark, and sparks happen in rooms, not chat windows. The honest answer is that they are not really competitors. Apps are the top of the funnel. A live show is where the funnel actually converts.",
       },
       {
         type: "h2",
@@ -696,7 +696,7 @@ export const liveShowsPosts: JournalPost[] = [
     metaDescription:
       "Dating show tickets, explained: which live and touring dating shows sell tickets, what they cost, and how to buy them. Your guide to seeing a real dating show live.",
     datePublished: "2026-07-06",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You cannot buy a ticket to Love Island, but you can absolutely buy a ticket to a real dating show happening on a stage near you. Here's who sells them, what they cost and how it works.",
@@ -728,7 +728,7 @@ export const liveShowsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "You cannot buy a ticket to Love Island, but you can absolutely buy a ticket to a real dating show happening on a stage near you. Here's who sells them, what they cost and how it works, from someone who sells them every week.",
+        text: "You cannot buy a ticket to Love Island, but you can absolutely buy a ticket to a real dating show happening on a stage near you. Here's who sells them, what they cost and how it works, from someone who sells them.",
       },
       {
         type: "h2",
@@ -793,7 +793,7 @@ export const liveShowsPosts: JournalPost[] = [
     metaDescription:
       "An interactive dating show puts real singles on stage and lets the audience react, vote and shape the date live. Here's how the unfiltered, unscripted format works and where to see one.",
     datePublished: "2026-07-06",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Reality dating TV makes you a spectator. An interactive dating show makes you part of the date. That difference is the whole appeal, and it is why the format is spreading.",
@@ -806,7 +806,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "How is an interactive dating show different from a TV dating show?",
-        a: "A TV dating show is recorded, edited and watched on a screen. An interactive dating show is live and unfiltered: the date happens in front of you, the audience votes in real time and there is no edit to hide the awkward moments. You are in the room, not on the couch.",
+        a: "Many television dating shows are recorded, edited and watched on a screen. An interactive dating show is live and unfiltered: the date happens in front of you, the audience votes in real time and there is no edit to hide the awkward moments. You are in the room, not on the couch.",
       },
       {
         q: "Do you have to participate at an interactive dating show?",
@@ -890,10 +890,10 @@ export const liveShowsPosts: JournalPost[] = [
     metaDescription:
       "A desi dating show is a dating show made for South Asian singles. Here's the genre explained: filmed shows like Indian Matchmaking, live desi dating shows you can attend, and where to see one near you.",
     datePublished: "2026-07-06",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Desi dating shows went from nonexistent to a whole genre in a few years. Some you stream, some you can actually walk into. Here's the full map of what a desi dating show is in 2027.",
+      "Some desi dating shows you stream and some you can actually walk into. Here's the full map of what a desi dating show is in 2027.",
     keyTakeaway:
       "A desi dating show is a dating show built for South Asian singles. There are two kinds: filmed shows you stream, like Netflix's Indian Matchmaking, and live desi dating shows you attend in person. Garam Masala Dating is America's #1 live desi comedy dating show, where real South Asian singles date on stage in NYC with a singles mixer after.",
     faqs: [
@@ -926,7 +926,7 @@ export const liveShowsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Desi dating shows went from nonexistent to a whole genre in a few years. Some you stream, some you can actually walk into. Here's the full map of what a desi dating show is in 2027, from someone who runs a live one.",
+        text: "Some desi dating shows you stream and some you can actually walk into. Here's the full map of what a desi dating show is in 2027, from someone who runs a live one.",
       },
       {
         type: "h2",

@@ -7,7 +7,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "Doctor. IIT grad. Nice family. Vegetarian. Good on paper, utterly wrong for you. Why South Asian dating optimizes for family approval over real compatibility and how to stop.",
     datePublished: "2026-08-16",
-    dateModified: "2026-11-16",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Doctor. IIT grad. Nice family. Vegetarian. Good on paper. Utterly wrong for you. You already know this. So why are you still swiping on them?",
@@ -41,7 +41,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I run Garam Masala Dating, a live comedy dating show that puts real desi singles in front of each other every week in NYC. I’ve watched hundreds of people who are technically perfect for each other on paper have absolutely zero chemistry. I’ve also watched people who don’t match on a single traditional criterion completely light up when they meet. The paper is almost never the story.",
+        text: "I run Garam Masala Dating, a live comedy dating show that puts real desi singles in front of each other in NYC. I’ve watched hundreds of people who are technically perfect for each other on paper have absolutely zero chemistry. I’ve also watched people who don’t match on a single traditional criterion completely light up when they meet. The paper is almost never the story.",
       },
       {
         type: "h2",
@@ -157,7 +157,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "South Asian women in their late 20s and 30s are increasingly choosing not to rush. Here’s what’s actually driving it and what it means for the desi dating ecosystem.",
     datePublished: "2026-10-05",
-    dateModified: "2027-01-05",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The aunties are worried. South Asian women in their late 20s and 30s are increasingly choosing not to rush. Here’s what’s driving it.",
@@ -275,7 +275,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The women who are choosing to date later are not settling. They are refusing to settle. Those are different things. And from where I sit watching real connections form at a live dating show in <a href='/cities/manhattan'>Manhattan</a> every week, I can tell you that when they finally find the right person, it’s unmistakable. Worth the wait every single time.",
+        text: "The women who are choosing to date later are not settling. They are refusing to settle. Those are different things. And from where I sit watching real connections form at a live dating show in <a href='/cities/manhattan'>Manhattan</a>, I can tell you that when they finally find the right person, it’s unmistakable. Worth the wait every single time.",
       },
     ],
   },
@@ -286,7 +286,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "He’s brilliant, driven and would do anything for his family. He also cannot have a real emotional conversation. Here’s where it comes from and what to actually do.",
     datePublished: "2026-10-12",
-    dateModified: "2027-01-12",
+    dateModified: "2026-10-12",
     author: "Surbhi",
     excerpt:
       "He’s brilliant. He’s driven. He’d do anything for his family. He cannot have a real emotional conversation to save his life. And you’re exhausted.",
@@ -422,7 +422,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "You love your culture. You also can’t imagine your mother-in-law having opinions about your kitchen. Here’s how to be upfront about both without it becoming a dealbreaker.",
     datePublished: "2026-10-16",
-    dateModified: "2027-01-16",
+    dateModified: "2026-10-16",
     author: "Surbhi",
     excerpt:
       "You love your culture. You also can’t imagine your mother-in-law having opinions about your kitchen. These are not contradictions. But you need to be upfront about both.",
@@ -542,7 +542,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "We have plenty of models for what desi relationships should look like. We don’t have enough examples of what healthy ones actually look like. Here’s the honest version.",
     datePublished: "2026-10-19",
-    dateModified: "2027-01-19",
+    dateModified: "2026-10-19",
     author: "Surbhi",
     excerpt:
       "We have a lot of models of what desi relationships ‘should’ look like. We don’t have enough models of what healthy ones actually look like.",
@@ -662,7 +662,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "The pressure doubles. The pool narrows. The clarity, finally, arrives. Dating after 35 in the South Asian community is its own experience with its own rules.",
     datePublished: "2026-10-22",
-    dateModified: "2027-01-22",
+    dateModified: "2026-10-22",
     author: "Surbhi",
     excerpt:
       "The pressure doubles. The pool narrows. The clarity, finally, arrives. Dating after 35 in the South Asian community is its own thing.",
@@ -778,7 +778,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "Your mother makes dal from scratch. You order DoorDash in 45 seconds. Somehow this is a dealbreaker for some people. Here’s how to navigate it without apologizing.",
     datePublished: "2026-10-25",
-    dateModified: "2027-01-25",
+    dateModified: "2026-10-25",
     author: "Surbhi",
     excerpt:
       "Your mother can make dal from scratch. You can order DoorDash in 45 seconds. And somehow this is a dealbreaker for some people.",
@@ -912,7 +912,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "Everyone has opinions about interracial South Asian relationships. Here’s what the research actually says about long-term success and what the thriving couples have in common.",
     datePublished: "2026-10-29",
-    dateModified: "2027-01-29",
+    dateModified: "2026-10-29",
     author: "Surbhi",
     excerpt:
       "Everyone has an opinion about interracial South Asian relationships. Here’s what the data actually shows.",
@@ -1020,7 +1020,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "South Asian divorce rates are rising. The conversation about it is still stuck in 2005. Here’s what dating after divorce actually looks like in the desi community.",
     datePublished: "2026-10-31",
-    dateModified: "2027-01-31",
+    dateModified: "2026-10-31",
     author: "Surbhi",
     excerpt:
       "South Asian divorce rates are rising. The conversation about it is still stuck in 2005. Here’s what dating after divorce actually looks like in the desi community.",
@@ -1140,7 +1140,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "The second generation swore they’d do it differently. Some things genuinely changed. Some things just got a more modern vocabulary. Here’s the honest assessment.",
     datePublished: "2026-11-04",
-    dateModified: "2027-02-04",
+    dateModified: "2026-11-04",
     author: "Surbhi",
     excerpt:
       "The second generation swore they’d do it differently. Some things genuinely changed. Some things just got a more modern vocabulary.",

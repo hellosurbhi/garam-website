@@ -789,7 +789,7 @@ export const searchAnswersPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "The formal dowry system, meaning a negotiated transfer of wealth from the bride's family to the groom's family as a precondition of marriage, is illegal in India under the Dowry Prohibition Act of 1961. Most diaspora families would tell you they do not practice dowry. Both of these statements can be true at the same time as a set of informal financial expectations existing around marriage that are not called dowry but function in similar ways.",
+        text: "Dowry, meaning property or valuables given or agreed to be given by either side of a marriage in connection with it, is illegal in India under the Dowry Prohibition Act of 1961. Most diaspora families would tell you they do not practice dowry. Both of these statements can be true at the same time as a set of informal financial expectations existing around marriage that are not called dowry but function in similar ways.",
       },
       {
         type: "p",
@@ -875,7 +875,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         q: "What is the difference between dowry and wedding gifts?",
-        a: "Legally, dowry is a pre-marital wealth transfer from the bride's family to the groom's family as a precondition of the marriage. Wedding gifts are voluntary. In practice, the line between expected gifts and informal dowry expectations is often blurry, with significant social pressure attached to what is nominally voluntary.",
+        a: "Under India’s Dowry Prohibition Act, dowry is property or valuable security given or agreed to be given, directly or indirectly, by either side of a marriage to the other in connection with it, whether before, at or any time after the wedding. It covers parents and others too, and it does not include mahr. Voluntary gifts are treated differently, subject to the Act’s rules. In practice, the line between expected gifts and informal dowry expectations is often blurry, with significant social pressure attached to what is nominally voluntary.",
       },
     ],
     relatedSlugs: [
@@ -890,7 +890,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "In a culture where grandchildren are basically a retirement plan, the childfree conversation is going to be a thing. Here's how to have it honestly and early.",
     datePublished: "2026-10-07",
-    dateModified: "2027-01-07",
+    dateModified: "2026-10-07",
     author: "Surbhi",
     excerpt:
       "In a culture where grandchildren are basically a retirement plan, this conversation is going to be a thing. Here's how to actually do it.",
@@ -1009,7 +1009,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "Dating someone who is simultaneously in an arranged introduction process is common in the South Asian diaspora. Here's how to navigate it, what to ask and when it crosses a line.",
     datePublished: "2026-10-13",
-    dateModified: "2027-01-13",
+    dateModified: "2026-10-13",
     author: "Surbhi",
     excerpt:
       "It's happening more than people admit. Here's how to actually navigate it.",
@@ -1123,7 +1123,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "A desi ex who won't move on is often dealing with a relationship nobody in their life knows existed. Clarity and reduced contact are the only real path forward.",
     datePublished: "2026-10-18",
-    dateModified: "2027-01-18",
+    dateModified: "2026-10-18",
     author: "Surbhi",
     excerpt:
       "The breakup happened. The contact hasn't stopped. This is specific and it requires a specific approach.",
@@ -1245,7 +1245,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "The biggest red flags in desi dating look like virtues. Here are 7 specific ones that are easy to miss and costly to ignore.",
     datePublished: "2026-10-23",
-    dateModified: "2027-01-23",
+    dateModified: "2026-10-23",
     author: "Surbhi",
     excerpt:
       "These aren't the obvious red flags. These are the ones that look totally fine until about six months in.",
@@ -1355,7 +1355,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "In desi dating, 'let's see where things go' usually means interested but not sure, still in an arranged parallel process, or waiting to see if you'll stick around. Here's what to do.",
     datePublished: "2026-10-27",
-    dateModified: "2027-01-27",
+    dateModified: "2026-10-27",
     author: "Surbhi",
     excerpt:
       "Four of the most dangerous words in desi dating. Here's what they actually mean and what to do next.",
@@ -1457,7 +1457,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "Garam Masala Dating is right for you if you're single and curious, want to meet South Asian singles in person in NYC or want to be a contestant on a live blind date. Here's the full breakdown.",
     datePublished: "2026-11-02",
-    dateModified: "2027-02-02",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "If you're reading this article, the answer is probably yes. But here's the full breakdown so you can decide for yourself.",
@@ -1587,7 +1587,7 @@ export const searchAnswersPosts: JournalPost[] = [
         variant: "secondary",
       },
       bottomCta: {
-        text: "See this week's shows",
+        text: "See upcoming shows",
         href: "/tickets",
         ctaId: "tickets-bottom",
         variant: "primary",
@@ -1601,7 +1601,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "When your South Asian parents are more enthusiastic about your partner than you are, here's how to examine whether you're discounting a good match or staying in something wrong because approval feels safer.",
     datePublished: "2026-11-08",
-    dateModified: "2027-02-08",
+    dateModified: "2026-11-08",
     author: "Surbhi",
     excerpt:
       "They love them. Your aunties love them. Everyone loves them. You're... fine with them. This is an interesting problem.",
@@ -1700,7 +1700,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "Three years on the apps, nothing clicked. Here's what actually comes next for South Asian singles who are done with Hinge, Dil Mil and the swipe-and-hope model.",
     datePublished: "2026-11-12",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You've swiped until your thumb hurts. You've been on the apps for three years. Nothing has clicked. Here's what's actually next.",
@@ -1729,7 +1729,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The pool problem is also real. The South Asian singles pool on mainstream apps is small and you recirculate through it. After two years on Hinge in New York, you have seen everyone. The algorithm is showing you the same people in a different order.",
+        text: "The pool problem can feel real too. After a long stretch on one app, it can start to feel like the same faces in a different order.",
       },
       {
         type: "h2",
@@ -1753,7 +1753,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Community introductions that are not purely arranged are also working. The semi-arranged model, where a mutual friend or family contact makes an introduction but both people evaluate independently, has a higher conversion rate than apps for many desi singles. The built-in community context provides the background information that apps lack.",
+        text: "Community introductions that are not purely arranged are also working. The semi-arranged model, where a mutual friend or family contact makes an introduction but both people evaluate independently, is one I would add if apps are not working for you. The built-in community context provides the background information that apps lack.",
       },
       {
         type: "p",
@@ -1799,7 +1799,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         q: "Why do dating apps not work well for South Asian singles?",
-        a: "Apps require a performance of the acceptable version of yourself that removes the cultural context that actually matters in desi dating. The pool is small and recirculating. The first dates involve expensive archaeology to establish shared cultural context. The optimization process is oriented away from genuine connection.",
+        a: "Apps require a performance of the acceptable version of yourself that removes the cultural context that actually matters in desi dating. You can end up seeing the same faces. The first dates involve expensive archaeology to establish shared cultural context. The optimization process is oriented away from genuine connection.",
       },
       {
         q: "What are the best in-person alternatives to dating apps for desi singles?",
@@ -1807,7 +1807,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         q: "Is in-person dating better than apps for South Asian singles?",
-        a: "For most desi singles who have been on apps for more than a year without finding what they are looking for, yes. In-person formats allow the cultural context to be present from the start, allow genuine personality to show rather than optimized profiles and compress the getting-to-know-you process in ways that apps cannot replicate.",
+        a: "If you have been on apps for more than a year without finding what you are looking for, I would add them. In-person formats allow the cultural context to be present from the start, allow genuine personality to show rather than optimized profiles and compress the getting-to-know-you process in ways that apps cannot replicate.",
       },
     ],
     relatedSlugs: [

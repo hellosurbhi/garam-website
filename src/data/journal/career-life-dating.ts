@@ -10,7 +10,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "Post-call on hour 28, parents texting about a cardiologist. The honest survival guide for South Asian medical trainees trying to date during residency.",
     datePublished: "2026-11-13",
-    dateModified: "2027-02-13",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You're post-call, sleep-deprived and on hour 28. Your parents are texting about that nice cardiologist from their friend's wedding. Welcome to dating in residency.",
@@ -44,7 +44,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Dating during medical residency as a South Asian person is a specific kind of gauntlet. The schedule is genuinely brutal. The family expectations are genuinely present. The dating pool is genuinely limited. And somewhere in the middle of all of it, you are supposed to be finding a life partner. I run Garam Masala Dating in NYC and I see desi medical professionals navigate this every week. Here is the honest picture.",
+        text: "Dating during medical residency as a South Asian person is a specific kind of gauntlet. The schedule is genuinely brutal. The family expectations are genuinely present. The dating pool is genuinely limited. And somewhere in the middle of all of it, you are supposed to be finding a life partner. I run Garam Masala Dating in NYC and I see desi medical professionals navigate this. Here is the honest picture.",
       },
       {
         type: "h2",
@@ -156,7 +156,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "Forty percent of Silicon Valley engineers are South Asian. You'd think that makes finding a partner easier. You would be wrong. The real picture of desi dating in tech.",
     datePublished: "2026-11-19",
-    dateModified: "2027-02-19",
+    dateModified: "2026-11-19",
     author: "Surbhi",
     excerpt:
       "Forty percent of Silicon Valley engineers are South Asian. You'd think that makes finding a partner easier. You would be wrong.",
@@ -294,7 +294,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "Business school is a dating petri dish. You're isolated, motivated and on a two-year clock. Desi students add family pressure, community networks and the question of whether an MBA partner beats an arranged one.",
     datePublished: "2026-11-25",
-    dateModified: "2027-02-25",
+    dateModified: "2026-11-25",
     author: "Surbhi",
     excerpt:
       "Business school is a dating petri dish. You're isolated, social, motivated and on a two-year clock. Desi students add: family pressure, community network and the question of whether an MBA partner is better than an arranged one.",
@@ -424,7 +424,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "Two ambitious desi people. Two demanding jobs. Two families with opinions about where you should live and when you should have kids. Something has to give. Here's what actually works.",
     datePublished: "2026-12-01",
-    dateModified: "2027-03-01",
+    dateModified: "2026-12-01",
     author: "Surbhi",
     excerpt:
       "Two ambitious people. Two demanding jobs. Two families with opinions about where you should live and when you should have kids. Something has to give.",
@@ -550,7 +550,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "BigLaw associate. Investment banker. Management consultant. Your parents are thrilled. Your dating life is in shambles. The real story behind prestige careers and desi dating.",
     datePublished: "2026-12-07",
-    dateModified: "2027-03-07",
+    dateModified: "2026-12-07",
     author: "Surbhi",
     excerpt:
       "BigLaw associate. Investment banker. Management consultant. Your parents are thrilled. Your dating life is in shambles. Here's why.",
@@ -676,7 +676,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "A $30k/year stipend. A 5-to-7-year program. Parents who don't fully understand why you need a PhD. Somehow you're supposed to find a partner in there. The honest guide to desi dating in grad school.",
     datePublished: "2026-12-13",
-    dateModified: "2027-03-13",
+    dateModified: "2026-12-13",
     author: "Surbhi",
     excerpt:
       "A $30k/year stipend. A 5-to-7-year program. Parents who don't fully understand why you need a PhD. And somehow you're supposed to find a partner in there.",
@@ -806,7 +806,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "You work 80 hours a week. Haven't taken a real vacation since 2022. Your co-founder knows more about your life than anyone you've dated. This is not sustainable. The real guide to founder dating.",
     datePublished: "2026-12-19",
-    dateModified: "2027-03-19",
+    dateModified: "2026-12-19",
     author: "Surbhi",
     excerpt:
       "You work 80 hours a week. You haven't taken a real vacation since 2022. Your co-founder knows more about your life than anyone you've dated. This is not sustainable.",
@@ -930,7 +930,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "You can live anywhere now. That sounds great until the person you like lives in Austin and you're in New York and nobody is moving. How remote work reshaped South Asian dating.",
     datePublished: "2026-12-25",
-    dateModified: "2027-03-25",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You can live anywhere now. That sounds great until you realize the person you like lives in Austin and you're in New York and nobody is moving.",
@@ -964,7 +964,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Remote work reshaped desi dating in specific ways that are still playing out. I run Garam Masala Dating in NYC and I see the effects in our audience every week: people navigating geographic ambiguity, long-distance situations created by remote work and the new question of what &ldquo;where do you live&rdquo; actually means. Here is the honest picture.",
+        text: "Remote work reshaped desi dating in specific ways that are still playing out. I run Garam Masala Dating in NYC and I see the effects in our audience: people navigating geographic ambiguity, long-distance situations created by remote work and the new question of what &ldquo;where do you live&rdquo; actually means. Here is the honest picture.",
       },
       {
         type: "h2",
@@ -1052,7 +1052,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "You left medicine to become a writer. Left banking to start a nonprofit. Your parents have recovered. Your dating pool has opinions. How career changes land in desi dating culture.",
     datePublished: "2026-12-31",
-    dateModified: "2027-03-31",
+    dateModified: "2026-12-31",
     author: "Surbhi",
     excerpt:
       "You left medicine to become a writer. You left banking to start a nonprofit. Your parents have recovered. Your dating pool has... opinions.",

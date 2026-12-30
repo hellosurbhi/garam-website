@@ -1,10 +1,6 @@
 /// <reference types="astro/client" />
 /// <reference types="@testing-library/jest-dom/vitest" />
 
-declare module "virtual:git-dates" {
-  export const gitDates: Record<string, string>;
-}
-
 interface Window {
   dataLayer?: Array<Record<string, unknown>>;
   posthog?: {

@@ -8,7 +8,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "You've done the cocktail bar thing. You've done the dinner thing. Here are the unique date ideas in NYC that actually create chemistry instead of just a pleasant evening.",
     datePublished: "2026-08-06",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You've done the cocktail bar thing. You've done the 'let's grab dinner' thing. NYC has approximately 10,000 better options.",
@@ -78,7 +78,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating at City Winery NYC in Chelsea is the standout option if you want entertainment plus social energy. Real singles on blind dates, 250-person audience, whiteboard reveals and a singles mixer after every show. As a date venue it's genuinely exceptional and unlike anything else in the city. <a href='/cities/manhattan'>Full show details and tickets here.</a>",
+        text: "Garam Masala Dating at City Winery NYC in Chelsea is the standout option if you want entertainment plus social energy. Real singles on blind dates, 250-person audience, whiteboard reveals and a singles mixer after every show. As a date venue it's genuinely good. <a href='/cities/manhattan'>Full show details and tickets here.</a>",
       },
       {
         type: "p",
@@ -168,7 +168,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "The best way to meet someone isn't a bar. It's a room where everyone just shared something together. Here are the live shows in NYC that actually create social connection.",
     datePublished: "2026-08-17",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The best way to meet someone isn't a bar. It's a room where everyone just shared something together.",
@@ -188,7 +188,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         q: "Does Garam Masala Dating have a mixer where you can meet people?",
-        a: "Yes. Every Garam Masala Dating show is followed by a singles mixer where the full audience stays to meet each other. 250 people who just watched the same live dates are now in the same room with a shared experience and a reason to talk. The mixer is included with every ticket.",
+        a: "Yes. Every Garam Masala Dating show is followed by a singles mixer where the full audience stays to meet each other. 250 people who just watched the same blind date are now in the same room with a shared experience and a reason to talk. The mixer is included with every ticket.",
       },
       {
         q: "What is the best live show in NYC to meet South Asian singles?",
@@ -310,7 +310,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Yes. Every Garam Masala Dating show is followed by a singles mixer where the full audience stays to meet each other. 250 people who just watched the same live dates are now in the same room with a shared experience and a reason to talk. The mixer is included with every ticket.",
+        text: "Yes. Every Garam Masala Dating show is followed by a singles mixer where the full audience stays to meet each other. 250 people who just watched the same blind date are now in the same room with a shared experience and a reason to talk. The mixer is included with every ticket.",
       },
       {
         type: "h3",
@@ -655,7 +655,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "A comedy show is one of the best first dates in NYC. If you pick the right one. Here's what's actually worth your time and money for a comedy date in New York.",
     datePublished: "2026-10-15",
-    dateModified: "2027-01-15",
+    dateModified: "2026-10-15",
     author: "Surbhi",
     excerpt:
       "A comedy show is one of the best first dates in existence. If you pick the right one.",
@@ -819,7 +819,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "There's a whole category of NYC experiences between free and concert prices that most people never find. Here are the ticketed events in NYC that are genuinely worth it.",
     datePublished: "2026-10-20",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "There's a whole category of NYC experiences between 'free' and '$200 concert ticket' that most people never find.",
@@ -839,7 +839,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         q: "What is the best value ticketed experience in NYC for singles?",
-        a: "Garam Masala Dating at City Winery NYC in Manhattan. Tickets include the live desi comedy dating show and the singles mixer after. With tickets starting around $15, there is nothing in the city that produces more entertainment, more social opportunity and more genuine fun per dollar.",
+        a: "Garam Masala Dating at City Winery NYC in Manhattan. Tickets include the live desi comedy dating show and the singles mixer after. Tickets start around $15.",
       },
       {
         q: "What are good ticketed experiences in NYC beyond concerts and Broadway?",
@@ -878,6 +878,10 @@ export const nycExperiencesPosts: JournalPost[] = [
       {
         type: "p",
         text: "Live dating shows. Garam Masala Dating at City Winery NYC is one: a 90-minute live show where real singles go on blind dates in front of 250 people, followed by a singles mixer where the whole room meets. Tickets start around $15.",
+      },
+      {
+        type: "p",
+        text: "Museum late nights. The Met stays open late on Fridays and Saturdays. You walk, you react to the same things and the conversation comes from the room instead of from a list of interview questions.",
       },
       {
         type: "p",
@@ -957,7 +961,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating at City Winery NYC in Manhattan. Tickets include the live desi comedy dating show and the singles mixer after. With tickets starting around $15, there is nothing in the city that produces more entertainment, more social opportunity and more genuine fun per dollar.",
+        text: "Garam Masala Dating at City Winery NYC in Manhattan. Tickets include the live desi comedy dating show and the singles mixer after. Tickets start around $15.",
       },
       {
         type: "h3",
@@ -975,7 +979,7 @@ export const nycExperiencesPosts: JournalPost[] = [
     metaDescription:
       "NYC nightlife has more going on than the same three bars in the same three neighborhoods. Here's what the interesting crowd is actually doing on a Friday night going into 2027.",
     datePublished: "2026-10-26",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "NYC nightlife has more going on than the same three bars in the same three neighborhoods. Here's what the interesting crowd is doing.",
@@ -1033,7 +1037,7 @@ export const nycExperiencesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live dating shows. This is NYC's most distinctive contribution to the nightlife landscape and most people outside the city don't know it exists. Garam Masala Dating at City Winery NYC is the largest: 250 people, real singles on blind dates, comedian hosts running the show and a singles mixer after every performance. Tickets go fast every time it's on sale.",
+        text: "Live dating shows. Most people outside the city don't know this format exists. Garam Masala Dating at City Winery NYC is one: 250 people, real singles on a blind date, comedian hosts running the show and a singles mixer after every performance. Tickets go fast every time it's on sale.",
       },
       {
         type: "p",

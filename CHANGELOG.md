@@ -1,10 +1,24 @@
 # Changelog
 
+## content(journal): second claim correction pass on the 2027 refresh (2026-12-30)
+
+- Removed weekly show promises, unsupported app audience size comparisons, "largest" and "only" style show claims and dating show history firsts. The show is described as one blind date and about 90 minutes.
+- Corrected Muzz chaperone mode (weekly chat transcripts to a wali), Bumble Notes counting as the opening message, pausing a profile before deleting an app, the Indian Matchmaking link and the current home of Married at First Sight.
+
 ## content(journal): 2027 refresh of older articles and a new India guide (2026-12-29)
 
 - Older articles that presented 2026 as the current year were fact-checked against live sources, corrected and moved to 2027 with a new `dateModified`. Publish dates and URLs are unchanged.
 - Notable corrections: Yuzu removed from the Indian dating apps ranking (gone from the app stores since August 2026), closed NYC venues removed, and several unsupported statistics taken out.
 - New article `/journal/best-dating-apps-in-india`. The Indian dating apps ranking and the Dil Mil review now answer the searches people use to find them.
+
+## content(journal): daily articles for February and March 2027, true update dates (2026-12-29)
+
+- 59 new journal articles, one for every day from Feb 1 to Mar 31 2027, each hidden until its date.
+- Article "updated" dates now come only from the article data. Git history made untouched articles look updated, 93 future dates were reset and the monthly restamping workflow is deleted.
+- Article FAQs are now visible on the page, matching the FAQ search markup. A question the article body already answers is shown once.
+- Corrected older claims that became visible or were linked from the new articles: Bumble messaging rules, the dowry definition, marriage and immigration status, advice when parents threaten, dating event statistics, Muzz user counts, Sikh marriage details, two population and literacy figures and a closed NYC show.
+- Restored the real edit dates on articles the old monthly script had restamped.
+
 ## content(journal): daily articles for January 2027 (2026-12-29)
 
 - 31 new journal articles, one for every day from Jan 1 to Jan 31 2027. Existing articles ran out after Dec 31 2026. Each stays hidden until its date.

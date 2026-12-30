@@ -7,7 +7,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     metaDescription:
       "Love marriage vs arranged marriage: what the data actually says about divorce rates, satisfaction and how modern arranged marriages work in 2027.",
     datePublished: "2026-07-20",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The love marriage vs arranged marriage debate has been running for decades, and both sides have been using bad data. Here is what the research actually says, and what it cannot tell you.",
@@ -73,7 +73,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The problem is what satisfaction surveys measure. If someone has built their entire social identity around their marriage being good, they will report it as good. Cognitive dissonance is real. Surveys in communities with high stigma around marital unhappiness may overreport satisfaction. Some of the people who would report the lowest scores may have already left, so they are no longer in the sample.",
+        text: "The problem is what satisfaction surveys measure. If someone has built their entire social identity around their marriage being good, they may report it as good. Cognitive dissonance is real. Surveys in communities with high stigma around marital unhappiness may overreport satisfaction. Some of the people who would report the lowest scores may have already left, so a survey of married people would not include them.",
       },
       {
         type: "p",
@@ -836,7 +836,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
     metaDescription:
       "The arranged marriage divorce statistic gets quoted constantly. Here is what India’s figure actually counts, and what success in marriage really means.",
     datePublished: "2026-07-27",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The arranged marriage divorce rate statistic gets shared constantly. It is also one of the most misleading pieces of data in the entire debate. Here is what it actually means.",
@@ -918,7 +918,7 @@ export const arrangedMarriagePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "There is also a population problem: surveys measure the people currently in marriages. They cannot measure the people who left. In communities with high divorce stigma, the people who would report the lowest satisfaction may be more likely to have already left, and they are not in the data. The survey captures the marriages that stayed, then uses the satisfaction of those marriages to argue that the system is successful. The logic is circular.",
+        text: "There is also a population problem: a survey that only includes currently married people cannot measure the people who left. In communities with high divorce stigma, the people who would report the lowest satisfaction may be more likely to have already left, and such a survey does not include them. It captures the marriages that stayed, and using their satisfaction to argue that the system is successful is circular.",
       },
       {
         type: "h2",

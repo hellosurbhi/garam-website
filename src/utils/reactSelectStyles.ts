@@ -8,7 +8,9 @@ type BaseStyles<Option extends SelectOptionBase> = StylesConfig<
 >;
 
 /** Compact pill-shaped selects for the admin filter bar. */
-export function adminSelectStyles<Option extends SelectOptionBase>(): BaseStyles<Option> {
+export function adminSelectStyles<
+  Option extends SelectOptionBase,
+>(): BaseStyles<Option> {
   return {
     control: (base: CSSObjectWithLabel) => ({
       ...base,
@@ -57,7 +59,9 @@ export function adminSelectStyles<Option extends SelectOptionBase>(): BaseStyles
 }
 
 /** Full-size form selects matching the Apply page design. */
-export function formSelectStyles<Option extends SelectOptionBase>(): BaseStyles<Option> {
+export function formSelectStyles<
+  Option extends SelectOptionBase,
+>(): BaseStyles<Option> {
   return {
     control: (base: CSSObjectWithLabel, state) => ({
       ...base,

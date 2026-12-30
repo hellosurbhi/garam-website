@@ -6,10 +6,9 @@
  * before the "Get Tickets" click hands off to the real checkout via
  * /api/go/[slug] (see src/pages/api/go/[slug].ts for the tracked redirect).
  *
- * Generates a static page for every entry in allEvents (confirmed shows +
- * TBA/coming-soon cities), including hidden/sold-out/past ones: these pages
- * are permanent and may be indexed, bookmarked, or shared long after a show
- * happens, so EventTicketCta's state machine (src/components/events/
+ * Generates a static page for every show that can still happen (confirmed +
+ * TBA/coming-soon), including hidden and sold-out ones. Past and canceled
+ * shows redirect to their city page. EventTicketCta's state machine (src/components/events/
  * EventTicketCta.astro) has to handle every one of those states gracefully
  * rather than assuming only "upcoming and on sale" is ever rendered.
  */
@@ -29,6 +28,7 @@ import {
   EVENT_PAGE,
   TESTIMONIALS,
 } from "@/data/copy";
+import { isEndedShow } from "@/utils/eventRedirects";
 import { formatEventLocation, formatVenueAddress } from "@/utils/eventCity";
 import { addMinutesToTime, formatDisplayTime } from "@/utils/eventDate";
 import { buildBreadcrumbJsonLd, BASE } from "@/utils/breadcrumbs";
@@ -54,23 +54,26 @@ export async function getStaticPaths() {
   const token = import.meta.env.EVENTBRITE_API_TOKEN;
 
   return Promise.all(
-    allEvents.map(async (event) => {
-      const shouldFetch =
-        event.ticketSource === "our-eventbrite" &&
-        Boolean(event.eventbriteId) &&
-        Boolean(token);
+    // Ended shows redirect to their city (astro.config.mjs) and get no page.
+    allEvents
+      .filter((e) => !isEndedShow(e))
+      .map(async (event) => {
+        const shouldFetch =
+          event.ticketSource === "our-eventbrite" &&
+          Boolean(event.eventbriteId) &&
+          Boolean(token);
 
-      const content = shouldFetch
-        ? await fetchEventbriteContent(event.eventbriteId!, token)
-        : null;
+        const content = shouldFetch
+          ? await fetchEventbriteContent(event.eventbriteId!, token)
+          : null;
 
-      const description = resolveEventDescription(event.description, content);
+        const description = resolveEventDescription(event.description, content);
 
-      return {
-        params: { slug: event.slug },
-        props: { event, description },
-      };
-    }),
+        return {
+          params: { slug: event.slug },
+          props: { event, description },
+        };
+      }),
   );
 }
 

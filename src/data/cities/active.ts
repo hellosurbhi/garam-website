@@ -316,7 +316,7 @@ export const activeCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Los Angeles?",
-        a: "The Los Angeles show is on hold. Join the waitlist on this page to hear first when the next date is announced.",
+        a: "We have not set the next Los Angeles date yet. Join the waitlist and we will email you as soon as we do.",
       },
       {
         q: "Where will the LA show be held?",

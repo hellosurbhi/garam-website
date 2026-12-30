@@ -1,5 +1,10 @@
 # Changelog
 
+## fix: past and canceled shows are no longer shown (2026-12-30)
+
+- The page for a past or canceled show now sends visitors to that city's page. Nothing on the site says a show was canceled. The record stays in events.ts.
+- "Tickets are on sale now" in city questions is now a link to the tickets.
+
 ## content(cities): no venue promises outside New York (2026-12-30)
 
 - Los Angeles, San Francisco, Philadelphia and New Jersey pages no longer name a venue, since it can change between shows. A confirmed date still shows its venue.

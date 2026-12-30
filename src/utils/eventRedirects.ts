@@ -1,6 +1,33 @@
 import type { EventEntry } from "../data/events";
+import { isEventDatePast } from "./eventDate";
 
-type EventRedirect = { destination: string; status: 308 };
+type EventRedirect = { destination: string; status: 307 | 308 };
+
+/** A show nobody can attend any more: its date has gone or it was called off. */
+export function isEndedShow(event: EventEntry): boolean {
+  return event.status === "canceled" || isEventDatePast(event);
+}
+
+// WHY: visitors are never shown a past or canceled show, so its page sends them
+// to the city instead. The record stays in events.ts. 307 and not permanent, so
+// a browser does not remember it if the show is put back on.
+export function buildEndedShowRedirects(
+  events: readonly EventEntry[],
+  citySlugs: ReadonlySet<string>,
+): Record<string, EventRedirect> {
+  return Object.fromEntries(
+    events.filter(isEndedShow).map((event) => [
+      `/events/${event.slug}`,
+      {
+        destination:
+          event.citySlug && citySlugs.has(event.citySlug)
+            ? `/cities/${event.citySlug}`
+            : "/tickets",
+        status: 307,
+      },
+    ]),
+  );
+}
 
 /** Generate direct redirects without renaming a show's permanent slug. */
 export function buildEventRedirects(

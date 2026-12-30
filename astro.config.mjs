@@ -5,16 +5,31 @@ import vercel from "@astrojs/vercel";
 import { execSync } from "child_process";
 import { readFileSync, readdirSync } from "fs";
 import { journalPostsPublished } from "./src/data/journal/index.ts";
-import { cities } from "./src/data/cities/index.ts";
 import { events, allEvents, isDisplayable } from "./src/data/events.ts";
+import { cities } from "./src/data/cities/index.ts";
 import { isUpcomingEvent } from "./src/utils/cityEvents.ts";
 
 import {
+  buildEndedShowRedirects,
   buildEventRedirects,
   isEventRedirectUrl,
 } from "./src/utils/eventRedirects.ts";
 
-const eventRedirects = buildEventRedirects(allEvents);
+const aliasRedirects = buildEventRedirects(allEvents);
+const endedRedirects = buildEndedShowRedirects(
+  allEvents,
+  new Set(Object.keys(cities)),
+);
+// An old date of a show that is over goes straight to the city, in one hop.
+const eventRedirects = {
+  ...endedRedirects,
+  ...Object.fromEntries(
+    Object.entries(aliasRedirects).map(([from, to]) => [
+      from,
+      endedRedirects[to.destination] ?? to,
+    ]),
+  ),
+};
 
 // WHY: a canceled or hidden show keeps its permanent /events page (never-delete
 // rule) so old links still resolve, but it must not be offered to search

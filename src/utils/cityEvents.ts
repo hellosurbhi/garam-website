@@ -293,7 +293,7 @@ export function buildLiveCityCopy(
       ? "Tickets are not on sale yet."
       : soon
         ? `Tickets go on sale ${formatOnSaleDate(live.onSaleAt!, live.timezone)}.`
-        : "Tickets are on sale now.";
+        : `<a href="/api/go/${live.slug}" target="_blank" rel="noopener">Tickets are on sale now</a>.`;
   const where = venue
     ? [venue, live.venue?.streetAddress].filter(Boolean).join(", ")
     : `${city.displayName}`;

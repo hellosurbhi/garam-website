@@ -31,6 +31,12 @@ describe("linkCityMentions", () => {
     expect(linkCityMentions(blocks)).toEqual(blocks);
   });
 
+  it("keeps New York in a list of cities", () => {
+    expect(texts([p("In New York, New Jersey and Chicago.")])[0]).toContain(
+      '<a href="/cities/manhattan">New York</a>',
+    );
+  });
+
   it("leaves headings, linked paragraphs and linked cities alone", () => {
     const blocks: PostBlock[] = [
       { type: "h2", text: "Chicago" },

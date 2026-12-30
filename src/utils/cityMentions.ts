@@ -4,16 +4,15 @@ import type { PostBlock } from "@/data/journal/types";
 /** More than this and an article reads like a link farm. */
 const MAX_CITIES = 3;
 
-/** In a list beside these, "New York" means the state, not the city. */
+/**
+ * After one of these in a list, "New York" means the state. Only a state before
+ * it counts: "New York, New Jersey, Chicago" is a list of cities.
+ */
 const STATES =
   "California|New Jersey|Texas|Illinois|Pennsylvania|Massachusetts|Virginia|Georgia|Florida|Michigan";
 const STATE_BEFORE = new RegExp(`(?:${STATES}),? (?:and )?$`);
-const STATE_AFTER = new RegExp(`^(?:,| and) (?:${STATES})`);
-
 const isStateName = (text: string, start: number, name: string) =>
-  name === "New York" &&
-  (STATE_BEFORE.test(text.slice(0, start)) ||
-    STATE_AFTER.test(text.slice(start + name.length)));
+  name === "New York" && STATE_BEFORE.test(text.slice(0, start));
 
 /** Other names writers use for a city that has a page. */
 const ALIASES: Record<string, string> = {

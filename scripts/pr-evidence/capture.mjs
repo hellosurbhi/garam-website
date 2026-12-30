@@ -113,8 +113,10 @@ export function stampExtras(skip) {
 }
 
 // Comments, then raw text elements (only their opening tag counts), then tags.
+// WHY no "<" outside quotes and "|$" on unclosed forms: a broken page tail made
+// every "<" rescan the rest of the file, which stalls all captures.
 const SOURCE_TAG =
-  /<!--(?:>|->|[\s\S]*?(?:-->|--!>))|<(script|style|noscript|textarea|title|iframe|noembed|noframes|xmp)(?=[\s/>])([^'">]*(?:(?:"[^"]*"|'[^']*')[^'">]*)*)>([\s\S]*?<\/\1\s*>)|<([a-zA-Z][^\s/>]*)([^'">]*(?:(?:"[^"]*"|'[^']*')[^'">]*)*)>|<\/(main|template|select)(?=[\s/>])[^>]*>/gi;
+  /<!--(?:>|->|[\s\S]*?(?:-->|--!>|$))|<(script|style|noscript|textarea|title|iframe|noembed|noframes|xmp)(?=[\s/>])([^'"<>]*(?:(?:"[^"]*"|'[^']*')[^'"<>]*)*)>([\s\S]*?(?:<\/\1\s*>|$))|<([a-zA-Z][^\s/<>]*)([^'"<>]*(?:(?:"[^"]*"|'[^']*')[^'"<>]*)*)>|<\/(main|template|select)(?=[\s/>])[^<>]*>/gi;
 
 /** Mark every element written in the page source, so stampExtras can tell. */
 export function stampSource(html) {
@@ -124,6 +126,8 @@ export function stampSource(html) {
   // WHY counted tag by tag: "<main" in a script or comment opens nothing, and
   // details kept in a <template> are not on the page.
   const open = { main: 0, template: 0, select: 0 };
+  // WHY noted here: "<html>" in a comment or script is not the root tag.
+  let root = false;
   const marked = html.replace(
     SOURCE_TAG,
     (all, raw, rawRest, body, tag, rest, closed) => {
@@ -136,6 +140,7 @@ export function stampSource(html) {
       if (closed) count(closed.toLowerCase(), -1);
       if (tag) {
         const name = tag.toLowerCase();
+        root ||= name === "html";
         if (name in open) count(name, 1);
         const asked =
           name === "details" && open.main > 0 && !open.template && !open.select;
@@ -145,7 +150,7 @@ export function stampSource(html) {
       return all;
     },
   );
-  if (/<html[\s/>]/i.test(marked)) return marked;
+  if (root) return marked;
   // WHY added: the tag is optional, and stampExtras reads the mark from it.
   return marked.replace(
     /^(\s*(?:<!--[\s\S]*?-->\s*)*(?:<!doctype[^>]*>)?)/i,

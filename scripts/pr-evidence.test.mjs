@@ -3536,3 +3536,26 @@ describe("twenty fifth review round", () => {
     expect(run('import "./w.js";', " module ")).toContain("/a/w.js");
   });
 });
+
+describe("stampSource on unusual source", () => {
+  it("marks the root when the only <html> is in a comment or script", () => {
+    for (const source of [
+      "<!-- example: <html> --><p>a</p>",
+      '<script>const x = "<html>";</script><p>a</p>',
+    ])
+      expect(stampSource(source)).toContain('<html data-pr-src="">');
+  });
+
+  it("keeps a quoted < inside an attribute", () => {
+    expect(stampSource('<p title="a<b">x</p>')).toContain(
+      '<p data-pr-src="" title="a<b">',
+    );
+  });
+
+  it("reads a long run of unfinished tags without rescanning it", () => {
+    const tails = ["<p x=", "<p", "<!-- ", "<script >", "</main "];
+    const started = performance.now();
+    for (const tail of tails) stampSource(tail.repeat(40_000));
+    expect(performance.now() - started).toBeLessThan(2_000);
+  });
+});

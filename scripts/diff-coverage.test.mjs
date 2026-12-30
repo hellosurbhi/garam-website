@@ -123,6 +123,13 @@ describe("typeOnlyLinesFor on a .ts generic arrow", () => {
 });
 
 describe("typeOnlyLinesFor on a shared line", () => {
+  it("still excludes a line that only adds a comment", () => {
+    for (const end of ["/* a */", "// b", "/* c"]) {
+      const source = ["type T =", `  string; ${end}`];
+      expect([...typeOnlyLinesFor(source)]).toEqual([1, 2]);
+    }
+  });
+
   it("keeps the line in the gate when code sits beside the type", () => {
     expect([...typeOnlyLinesFor(["type T =", "  string; doWork();"])]).toEqual([
       1,

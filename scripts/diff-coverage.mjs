@@ -137,7 +137,8 @@ export function typeOnlyLinesFor(source, fileName = "source.ts") {
       const before = file.text.slice(0, node.getStart()).split("\n").pop();
       const after = file.text.slice(node.end).split("\n")[0];
       if (before.trim()) lines.delete(first);
-      if (!/^\s*(\/\/.*)?$/.test(after)) lines.delete(last);
+      const code = after.replace(/\/\*.*?\*\/|\/\/.*$|\/\*.*$/g, "");
+      if (code.trim()) lines.delete(last);
       return;
     }
     ts.forEachChild(node, visit);

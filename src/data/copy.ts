@@ -63,32 +63,31 @@ export const HOME_FAQS: FaqItem[] = [
   {
     q: "What is Garam Masala Dating?",
     short:
-      "Garam Masala Dating is America's #1 live desi comedy dating show. A 90-minute live event where two real singles go on a first date on stage in front of a live audience, hosted by comedians Surbhi and Wyatt.",
-    long: "The show combines stand-up comedy, live matchmaking, and audience participation. Two strangers meet for the first time on stage. They go through a date full of questions, games, and genuine moments with a packed house watching. At the end, the audience votes on whether they should get a second date. Then we throw a singles mixer in the same venue so the audience can continue the magic themselves. It\u2019s part comedy show, part reality TV, part social experiment, and entirely unforgettable.",
+      "Garam Masala Dating is America's #1 live desi comedy dating show. Two real singles go on a first date on stage for 90 minutes while comedians Surbhi and Wyatt host and a live audience watches.",
+    long: "Two strangers meet for the first time on stage and get through a date of questions and games with a packed house watching. At the end the audience votes on whether they should get a second date. Then there\u2019s a singles mixer in the same venue, so the audience gets a turn too.",
   },
   {
     q: "How do I get on stage as a dater?",
     short:
-      'Apply through our <a href="/apply">casting form</a> and we\u2019ll reach out if you\u2019re selected. You can also <a href="/tickets">buy a ticket</a> and steal your way on stage from the audience. We pull brave souls up at every show.',
-    long: "We receive hundreds of applications per season and review every one. We look for people who are genuinely single, comfortable with being the center of attention, and up for an unpredictable night. If you\u2019re not selected in advance, don\u2019t worry. At every show, Surbhi asks the audience for volunteers. Some of our most memorable moments have come from people who decided to raise their hand on the night.",
+      'Fill out our <a href="/apply">casting form</a> and we\u2019ll reach out if you\u2019re picked. Or <a href="/tickets">buy a ticket</a> and volunteer from the audience. We bring a few brave people up at every show.',
+    long: "We get hundreds of applications a season and read every one. We look for people who are actually single, happy to be the center of attention and up for a night they can\u2019t predict. If we don\u2019t pick you ahead of time, Surbhi asks the audience for volunteers at every show, and some of our best moments started with someone raising a hand.",
   },
   {
-    q: "Is the show only for South Asian / desi people?",
+    q: "Do I have to be South Asian to come?",
     short:
-      "Absolutely not. Everyone is welcome. The show has a desi cultural flavor, but love and comedy are universal. We\u2019ve matched people of every background.",
-    long: "Our audience is beautifully mixed. While the show draws heavily from New York\u2019s South Asian diaspora, roughly 40% of our audience at every show is non-desi. Our daters have been from India, Pakistan, Sri Lanka, Bangladesh, the US, the UK, and beyond. If you think love and chaos are interesting regardless of your background, you belong here.",
+      "No. Everyone is welcome. The show has a desi flavor, but you don\u2019t need to be desi to laugh at a first date, and we\u2019ve matched people of every background.",
+    long: "A lot of our crowd comes from New York\u2019s South Asian diaspora, and about 40% of the audience at every show isn\u2019t desi at all. Our daters have come from India, Pakistan, Sri Lanka, Bangladesh, the US, the UK and beyond.",
   },
   {
     q: "Do I have to participate if I buy a ticket?",
     short:
-      "Not at all. Most of our audience comes to watch, drink, and laugh. Participation is entirely voluntary. No one gets pulled up without agreeing.",
-    long: "Audience voting is the only thing everyone does, and that\u2019s just raising your hand. Beyond that, nothing is required. About 95% of attendees watch from their seats the whole evening. The other 5% raise their hands when Surbhi asks for volunteers, and from there it\u2019s their choice entirely.",
+      "No. Most people come to watch, drink and laugh. Nobody gets pulled on stage without saying yes.",
+    long: "The only thing everyone does is vote, and that\u2019s just raising your hand. About 95% of the audience stays seated all night. The other 5% volunteer when Surbhi asks, and it\u2019s always their call.",
   },
   {
     q: "How long is the show and what happens after?",
-    short:
-      "The show runs approximately 90 minutes, followed by a free singles mixer at the same venue where the show took place.",
-    long: "Doors open 30 minutes before showtime. The main show is 90 minutes of live comedy and dating. After the final curtain, we transition into a singles mixer. Same space, music comes on, and the energy from the show carries everyone forward. The mixer runs for about an hour and is included with your ticket. It\u2019s where a surprising number of actual connections happen.",
+    short: "About 90 minutes, then a free singles mixer in the same venue.",
+    long: "Doors open 30 minutes before showtime. When the show ends the music comes on and the room turns into a mixer for about an hour. It\u2019s included with your ticket, and it\u2019s where a surprising number of people actually meet.",
   },
 ];
 

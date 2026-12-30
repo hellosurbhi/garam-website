@@ -24,27 +24,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Auckland?",
-        a: "Auckland is our primary New Zealand target. Join the waitlist to be the first to know when we announce dates.",
+        a: "We don't have an Auckland date yet. Join the waitlist and we'll email you as soon as one is booked.",
       },
       {
-        q: "Is the Auckland show open to all South Asians or just Indians?",
-        a: "The show welcomes everyone in the South Asian community and anyone interested in dating within it. Sri Lankan, Nepali, Pakistani, Bangladeshi, and Indo-Kiwi singles are all welcome.",
+        q: "Is the Auckland show only for Indians?",
+        a: "No. Everyone is welcome, whether you're Indian, Sri Lankan, Nepali, Pakistani, Bangladeshi, Indo-Kiwi or not South Asian at all. The show has a desi flavour, but anyone can come and laugh.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Auckland is our primary New Zealand target so early applications from Sandringham, Papatoetoe, and the wider metro get noticed first.",
+        q: "Can I apply to be a dater on stage in Auckland?",
+        a: "Yes. Fill out the casting form and tell us you're in Auckland. We read every application and get in touch if you're picked.",
       },
       {
         q: "Is there Indian speed dating in Auckland?",
-        a: "Aotearoa's largest desi community has community events, temple calendars and nothing singles-first. New Zealand's first desi dating show starts in Auckland because everything in New Zealand desi life starts in Auckland.",
+        a: "Not from us. Garam Masala Dating is a live comedy show where two strangers go on a blind date on stage, then everyone stays for a singles mixer. Auckland isn't booked so far, so the waitlist is the way to hear about it.",
       },
       {
-        q: "Where do South Asian singles in Auckland actually meet?",
-        a: "Sandringham and Papatoetoe community life, the university and med school circles, tech offices around the CBD and each other's flat viewings, given the housing market. One intentional room beats all of it.",
+        q: "Where do South Asian singles in Auckland meet?",
+        a: "Mostly through community life in Sandringham and Papatoetoe, uni and med school circles, tech jobs in the CBD and friends of friends. Our show adds a night where everyone in the room knows why they came.",
       },
       {
-        q: "Would the show pull from Hamilton and beyond?",
-        a: "For the country's first desi singles night, yes. Hamilton is 90 minutes away and the rest of the North Island's desi crowd already treats Auckland as its capital of everything.",
+        q: "Can I come from Hamilton or elsewhere in New Zealand?",
+        a: "Yes. Anyone can buy a ticket, wherever they live. Join the waitlist so you hear the date early enough to plan the trip.",
       },
     ],
     sections: [
@@ -102,27 +102,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Wellington?",
-        a: "Wellington would be paired with Auckland for a New Zealand tour. Join the waitlist to get notified when dates are confirmed.",
+        a: "No Wellington date yet. Join the waitlist and you'll hear from us the moment we book one.",
       },
       {
-        q: "Is the venue accessible for Wellington's compact downtown?",
-        a: "We look for walkable, central venues near public transit. Wellington's size works in our favour since most of the city is within 15 minutes of the CBD.",
+        q: "Where in Wellington would the show be?",
+        a: "We haven't picked a spot. Wellington is compact, so wherever it lands should be an easy trip from most of the city. People on the waitlist get the details before anyone else.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Wellington applicants are part of our New Zealand tour pool and stand out because the community here is tight enough that great contestants know each other.",
+        q: "Can I apply to be a dater on stage in Wellington?",
+        a: "Yes. Apply through the casting form any time. We look for people who are actually single, fine with being the centre of attention and up for a night they can't predict.",
       },
       {
         q: "Is there Indian speed dating in Wellington?",
-        a: "Wellington has policy consultations on everything except its desi singles scene, which is nonexistent. Victoria University's cohort and the public service's South Asian professionals deserve one night that is not a select committee.",
+        a: "We don't run speed dating. Our show puts two real singles on a blind date on stage with comedians hosting, and the mixer afterwards is where the rest of the room gets to meet. Wellington isn't booked so far, so join the waitlist to hear when it is.",
       },
       {
-        q: "Where do South Asian singles in Wellington actually meet?",
-        a: "Victoria and Massey circles, ministry floors, the tech scene around Cuba Street and Newtown's community pockets. Compact city, tight scene, no occasions. The formula we know best.",
+        q: "Where do South Asian singles in Wellington meet?",
+        a: "Victoria and Massey circles, public service offices, the tech scene around Cuba Street and Newtown's community spots. It's a small city, so you tend to keep meeting the same people.",
       },
       {
-        q: "Auckland or Wellington first for New Zealand?",
-        a: "Auckland has the numbers, Wellington has the compactness and the crowd culture. Waitlist volume decides, and the loser gets the second date of the NZ leg regardless.",
+        q: "Will New Zealand's show be in Auckland or Wellington?",
+        a: "We haven't decided. Auckland has the bigger community and Wellington is easier to get around. Waitlist signups from each city will help us choose.",
       },
     ],
     sections: [
@@ -179,27 +179,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Christchurch?",
-        a: "Christchurch would be part of a New Zealand tour with Auckland and Wellington. Join the waitlist to get notified.",
+        a: "There's no Christchurch date yet. Join the waitlist and we'll let you know when that changes.",
       },
       {
-        q: "Is the community large enough for a full show?",
-        a: "Absolutely. Canterbury's South Asian community has grown significantly since the rebuild. Smaller rooms actually produce better energy and more genuine connections.",
+        q: "Is Christchurch's South Asian community big enough for a show?",
+        a: "We think so. Canterbury's South Asian community has grown a lot since the rebuild, and the show works well in a smaller room.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Christchurch is part of our New Zealand tour and we are actively building a cast from Canterbury's South Asian community.",
+        q: "Can I apply to be a dater on stage in Christchurch?",
+        a: "Yes. Send in the casting form and mention you're in Canterbury. If you'd rather decide on the night, the hosts ask the audience for volunteers at every show.",
       },
       {
         q: "Is there Indian speed dating in Christchurch?",
-        a: "Canterbury's desi community grew through the rebuild and the universities, and its social calendar never grew with it. The South Island has never had a desi singles event. Firsts are our specialty.",
+        a: "That's not what we do. Garam Masala Dating is a 90-minute comedy show built around a real blind date on stage, followed by a mixer for the audience. We haven't booked Christchurch so far, so the waitlist is where to start.",
       },
       {
-        q: "Where do South Asian singles in Christchurch actually meet?",
-        a: "University of Canterbury circles, the hospital, the rebuild-era construction and engineering employers and Riccarton's community pockets. Small scene, big island, no events.",
+        q: "Where do South Asian singles in Christchurch meet?",
+        a: "University of Canterbury circles, the hospital, the engineering and construction jobs that came with the rebuild and community events around Riccarton. After that it's mostly the apps.",
       },
       {
-        q: "Would Dunedin and the South Island come up?",
-        a: "For the island's first desi night, the drive from Dunedin is five hours and people will make it. Otago's students have even fewer options and remarkable commitment.",
+        q: "Can people from Dunedin and the rest of the South Island come?",
+        a: "Of course. Tickets aren't limited to Christchurch locals. Join the waitlist so you get the date early enough to plan the drive.",
       },
     ],
     sections: [
@@ -256,27 +256,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Fiji?",
-        a: "Fiji is on our Pacific Islands tour list. Join the waitlist and we will notify you as soon as we confirm a date.",
+        a: "We haven't set a Fiji date yet. Join the waitlist and we'll email you when we do.",
       },
       {
-        q: "Would the show be in Suva or Nadi?",
-        a: "We are considering both cities. Suva has the larger population centre while Nadi has strong tourism infrastructure. Waitlist numbers from each city will help us decide.",
+        q: "Would the Fiji show be in Suva or Nadi?",
+        a: "We haven't chosen. Suva has more people and Nadi is easier to fly into, so waitlist signups from each will help us decide.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Indo-Fijian applicants from Suva and Nadi are both welcome, and the blend of Pacific Island warmth and Hindi culture makes for exactly the kind of contestant the show is built around.",
+        q: "Can I apply to be a dater on stage in Fiji?",
+        a: "Yes. Fill out the casting form wherever you are in Fiji, Suva and Nadi included. We read every one.",
       },
       {
         q: "Is there Indian speed dating in Fiji?",
-        a: "Indo-Fijian social life runs through family, temple, mosque and community networks nearly 150 years deep. Formal singles events have never existed here. A live show fits the culture's love of a big occasion far better anyway.",
+        a: "Not through us. Our show is a live blind date on stage with comedians hosting and the crowd voting on a second date, then a mixer. Fiji isn't on the calendar so far, so join the waitlist to hear when it is.",
       },
       {
-        q: "Where do Indo-Fijian singles actually meet?",
-        a: "Family functions, festival season, USP's campus in Suva and the diaspora pipeline to Auckland and Sydney. Many of Fiji's singles meet their partners abroad by default. A home event changes the default.",
+        q: "Where do Indo-Fijian singles meet?",
+        a: "Family functions, festival season and the USP campus in Suva. A lot of people end up meeting someone only after moving to Auckland or Sydney.",
       },
       {
-        q: "Suva or Nadi for the show?",
-        a: "Suva has USP and the government crowd, Nadi has the west and the airport. The dream is both ends of Viti Levu in one tour week, and the waitlists decide the order.",
+        q: "Could the show play both Suva and Nadi?",
+        a: "We'd love to do both ends of Viti Levu. Nothing is booked, so join the waitlist from whichever side you're on and we'll see where the interest is.",
       },
     ],
     sections: [
@@ -334,27 +334,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Nadi?",
-        a: "Nadi is part of our Pacific Islands plans. Join the waitlist to be notified when we announce Fiji tour dates.",
+        a: "Nadi doesn't have a date yet. Join the waitlist and we'll tell you as soon as Fiji is booked.",
       },
       {
-        q: "Would the show also draw people from Lautoka and the western coast?",
-        a: "Yes. Nadi and Lautoka are close enough that a show in either city would draw from the entire western Viti Levu Indo-Fijian corridor.",
+        q: "Can people from Lautoka and the west come to a Nadi show?",
+        a: "Yes. Nadi and Lautoka are close, and anyone from western Viti Levu is welcome.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Nadi applicants carry the western Fiji Indo-Fijian identity and we are looking for people whose personalities fill a room the way the Sri Siva Subramaniya Swami temple fills the skyline.",
+        q: "Can I apply to be a dater on stage in Nadi?",
+        a: "Yes. Apply through the casting form and tell us you're in Nadi or the west. We're looking for people who are single and happy to have a room full of people watching their first date.",
       },
       {
         q: "Is there speed dating in Nadi?",
-        a: "Western Viti Levu's social calendar is temple festivals, family functions and the tourism industry's staff parties. Singles events do not exist. The west deserves its own night, not a Suva hand-me-down.",
+        a: "We don't do speed dating. It's a comedy show where two singles meet for the first time on stage and the audience votes on a second date, with a mixer after. Nadi isn't booked so far, so the waitlist is how you'll hear.",
       },
       {
-        q: "Where do Indo-Fijian singles in Nadi actually meet?",
-        a: "The hotels and resorts where half the west works, festival season around the temple and family networks with full coverage. The tourism economy socialises everyone except its own workers.",
+        q: "Where do Indo-Fijian singles in Nadi meet?",
+        a: "At the hotels and resorts where a lot of the west works, during festival season around the temple and through family, who usually know everything already.",
       },
       {
-        q: "Would tourists end up in the audience?",
-        a: "Probably a few curious ones, and the format survives it fine. But the night is built for the west's Indo-Fijian community: local daters, local jokes, local stakes.",
+        q: "Will tourists be in the audience?",
+        a: "Maybe a few, and they're welcome. Anyone can buy a ticket, but the daters on stage are local singles.",
       },
     ],
     sections: [
@@ -410,27 +410,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Lautoka?",
-        a: "Lautoka is part of our Fiji and Pacific Islands tour. Join the waitlist and we will announce dates as soon as they are confirmed.",
+        a: "No date yet for Lautoka. Join the waitlist and we'll email you when Fiji is booked.",
       },
       {
-        q: "How is Lautoka different from a Nadi show?",
-        a: "Lautoka has its own distinct community centred around the sugar industry and the University of Fiji. While both cities share the western Fiji corridor, Lautoka's audience skews toward families and students rooted in the area for generations.",
+        q: "Would Lautoka get its own show or share one with Nadi?",
+        a: "That isn't decided. The two cities are close enough to share a night, and Lautoka has its own crowd around the sugar industry and the University of Fiji. Join the waitlist from Lautoka so we can see the interest there.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Lautoka and the western Viti Levu corridor are part of our Fiji casting pool, and contestants from Sugar City bring an energy that is distinct from anywhere else in the Pacific.",
+        q: "Can I apply to be a dater on stage in Lautoka?",
+        a: "Yes. The casting form is open to anyone in Lautoka and western Viti Levu. Apply now and we'll reach out if you're selected.",
       },
       {
         q: "Is there speed dating in Lautoka?",
-        a: "Sugar City's social life is family, temple, mosque and the mill's long shadow. Singles events have never existed in western Fiji, which makes the first one a genuine community moment.",
+        a: "Not from us. We bring a live show where a real blind date happens on stage and the whole room stays for a mixer after. Lautoka isn't booked so far, so join the waitlist if you'd like it to be.",
       },
       {
-        q: "Where do Indo-Fijian singles in Lautoka actually meet?",
-        a: "Festival season, family functions and the Nadi corridor's tourism employers. The community's depth is generations of girmit history. Its singles calendar is empty. One night fills it.",
+        q: "Where do Indo-Fijian singles in Lautoka meet?",
+        a: "Festival season, family functions, the temple or mosque and jobs along the Nadi corridor. Most introductions still come through family.",
       },
       {
-        q: "Lautoka or Nadi for the western show?",
-        a: "Twenty minutes apart, one corridor, one crowd. Whichever hosts, the other fills half the room, and Sugar City's pride guarantees it argues for home turf.",
+        q: "Would the western Fiji show be in Lautoka or Nadi?",
+        a: "We don't know yet. They're a short drive apart, so both cities can come either way. The waitlist will show us which one wants it more.",
       },
     ],
     sections: [
@@ -485,27 +485,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Nairobi?",
-        a: "Nairobi is our top Africa target. Join the waitlist to be notified as soon as we confirm a date.",
+        a: "We don't have a Nairobi date yet. Join the waitlist and you'll get an email when one is booked.",
       },
       {
-        q: "Is the show designed for the East African born desi community specifically?",
-        a: "The show celebrates all South Asian identities, including the East African born, Indian heritage experience that is specific to Nairobi. Everyone in the desi community is welcome, whether your family has been in Kenya for generations or you relocated recently.",
+        q: "Is the show only for Kenyan-born desis?",
+        a: "No. It's for everyone, whether your family has been in Kenya for generations or you moved to Nairobi last year. You don't have to be South Asian to come either.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Nairobi is our top Africa target and we are actively scouting for contestants from Parklands, Westlands, and the broader East African desi community.",
+        q: "Can I apply to be a dater on stage in Nairobi?",
+        a: "Yes. Fill out the casting form and tell us you're in Nairobi, whether that's Parklands, Westlands or anywhere else. We read every application.",
       },
       {
         q: "Is there Indian speed dating in Nairobi?",
-        a: "Nairobi's century-old desi community has gymkhanas, temple calendars and family networks of legendary efficiency, and zero singles events. East Africa's desi capital deserves the continent's first show.",
+        a: "We don't run speed dating. Garam Masala Dating is a live comedy show with a real first date on stage and a singles mixer afterwards. Nairobi isn't booked so far, so join the waitlist to hear when it is.",
       },
       {
-        q: "Where do desi singles in Nairobi actually meet?",
-        a: "Parklands and Westlands social circuits, the family business networks, Diamond Plaza's food floors and each other's weddings. The community's closeness is its superpower and its dating obstacle simultaneously.",
+        q: "Where do desi singles in Nairobi meet?",
+        a: "Parklands and Westlands social circles, family business networks, the food court at Diamond Plaza and each other's weddings. Everyone knows everyone, which is lovely until you want to date someone new.",
       },
       {
-        q: "Will the show fit Nairobi's community culture?",
-        a: "The gymkhana crowd invented desi social infrastructure in East Africa. A comedy dating show is just the newest wing of a very old building, and the aunties will approve of the format once they see the mixer's results.",
+        q: "Will a comedy dating show go over well with Nairobi's community?",
+        a: "We think so. The jokes are warm, nobody gets pulled on stage without agreeing and the night ends with a mixer the aunties would approve of.",
       },
     ],
     sections: [
@@ -563,27 +563,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Mombasa?",
-        a: "Mombasa is part of our East Africa tour alongside Nairobi. Join the waitlist for date announcements.",
+        a: "No Mombasa date yet. Join the waitlist and we'll email you once the coast is on the calendar.",
       },
       {
-        q: "Would the show draw from the Nyali and Diani beach communities too?",
-        a: "Yes. The show would pull from across the greater Mombasa area including Nyali, Diani, and the historic Old Town, covering the full coastal South Asian community.",
+        q: "Can people from Nyali and Diani come?",
+        a: "Yes. The show is for the whole coast: Old Town, Nyali, Diani and anywhere else you'd travel from.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Mombasa applicants from the Old Town, Nyali, and Diani coastal corridor are all eligible, and the multigenerational Swahili Coast desi identity is exactly what the show celebrates.",
+        q: "Can I apply to be a dater on stage in Mombasa?",
+        a: "Yes. Apply through the casting form and say you're on the coast. We get in touch if you're selected, and the hosts also ask for volunteers from the audience on the night.",
       },
       {
         q: "Is there Indian speed dating in Mombasa?",
-        a: "The coast's desi families have traded across the Indian Ocean for centuries and never once held a singles event. Mombasa's community is smaller than Nairobi's and older than most countries. The first show honours both facts.",
+        a: "Not from us. Our night is a 90-minute comedy show where two strangers go on a first date on stage, then the audience gets its own mixer. Mombasa isn't booked so far, so the waitlist is the place to start.",
       },
       {
-        q: "Where do desi singles in Mombasa actually meet?",
-        a: "Old Town's family networks, Nyali's social circuit and Nairobi trips when the coast feels small. The community context is total, which is exactly what a fresh-format night cuts through.",
+        q: "Where do desi singles in Mombasa meet?",
+        a: "Through Old Town family networks, Nyali's social circle and trips to Nairobi when the coast starts to feel small.",
       },
       {
-        q: "Nairobi or Mombasa for the Kenya show?",
-        a: "Nairobi has the numbers, Mombasa has the setting and the centuries. A coast show after a capital show is the dream Kenya leg, and the waitlists shape the order.",
+        q: "Will Kenya's show be in Nairobi or Mombasa?",
+        a: "That's still open. Nairobi has the bigger community and Mombasa has the coast, and we'd happily do both. Waitlist signups from each city will guide us.",
       },
     ],
     sections: [
@@ -640,27 +640,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Dar es Salaam?",
-        a: "Dar es Salaam is part of our East Africa plans. Join the waitlist to receive updates on confirmed dates.",
+        a: "Dar es Salaam doesn't have a date yet. Join the waitlist and we'll send you the details when it does.",
       },
       {
         q: "Is the show in English or Swahili?",
-        a: "The show is primarily in English, which is widely spoken in Dar's professional and university communities. The hosts adapt to the room, and Swahili is always welcome.",
+        a: "English, mostly. The hosts adapt to the room and Swahili is always welcome.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Dar es Salaam is part of our East Africa tour and we are looking for contestants from Upanga, Oyster Bay, and the wider Tanzanian Indian community who are ready to represent five generations of desi life on the Swahili Coast.",
+        q: "Can I apply to be a dater on stage in Dar es Salaam?",
+        a: "Yes. The casting form is open to anyone in Dar, from Upanga to Oyster Bay and beyond. Apply and we'll contact you if you're picked.",
       },
       {
         q: "Is there Indian speed dating in Dar es Salaam?",
-        a: "Dar's desi community has jamatkhanas, temples and community halls serving five generations, and no singles events in its history. The first one becomes a community institution the night it happens.",
+        a: "We don't do speed dating. We do a live blind date on stage with comedians hosting, an audience vote and a mixer after. Dar isn't booked so far, so join the waitlist and we'll keep you posted.",
       },
       {
-        q: "Where do desi singles in Dar actually meet?",
-        a: "Upanga's community institutions, Oyster Bay's social circuit, the family business networks and weddings, which function as the community's only sanctioned mixer. We add a second one with better jokes.",
+        q: "Where do desi singles in Dar meet?",
+        a: "Community institutions in Upanga, Oyster Bay's social circle, family business networks and weddings, which do most of the matchmaking.",
       },
       {
-        q: "Will the show respect the community's diversity?",
-        a: "Dar's desi community spans Ismaili, Hindu, Sikh and Goan traditions that have shared this city for a century. The show's stage is neutral ground by design, and the mixer is where the traditions have always actually met anyway.",
+        q: "Is the show open to every community in Dar?",
+        a: "Yes. Ismaili, Hindu, Sikh, Goan or none of the above, everyone shares the same room and the same mixer.",
       },
     ],
     sections: [
@@ -718,27 +718,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Johannesburg?",
-        a: "Johannesburg is on our Africa tour list. Join the waitlist to be first in line when dates are announced.",
+        a: "We haven't booked Johannesburg yet. Join the waitlist and you'll hear as soon as we have a date.",
       },
       {
-        q: "Would the show be in Lenasia, Fordsburg, or the northern suburbs?",
-        a: "We look for central venues accessible to the whole Joburg metro. The goal is to bring together people from Lenasia, Fordsburg, Sandton, and beyond in one room.",
+        q: "Where in Joburg would the show be?",
+        a: "We haven't picked a place. We'd want somewhere people from Lenasia, Fordsburg and Sandton can all get to. Waitlist members will hear the details before anyone else.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Joburg is on our Africa tour and we want contestants from Lenasia, Fordsburg, Sandton, and everywhere in between who are ready to bring the resilience and humour of the South African Indian experience to the stage.",
+        q: "Can I apply to be a dater on stage in Johannesburg?",
+        a: "Yes. Fill out the casting form and tell us you're in Joburg. We want people who are single, comfortable in the spotlight and up for an unpredictable night.",
       },
       {
         q: "Is there Indian speed dating in Johannesburg?",
-        a: "Joburg's Indian community has history, humour and heavyweight institutions, and its singles have Lenasia family networks or Sandton's generic scene with nothing in between. The in-between is our entire product.",
+        a: "Not from us. Garam Masala Dating is a comedy show built around a real first date on stage, and the mixer afterwards is where the audience meets each other. Joburg isn't on the calendar so far, so join the waitlist.",
       },
       {
-        q: "Where do desi singles in Joburg actually meet?",
-        a: "Lenasia and Fordsburg community life, Sandton and Rosebank's professional circuit, Wits and UJ circles and family weddings with agendas. One neutral room, all of it, one night.",
+        q: "Where do desi singles in Joburg meet?",
+        a: "Lenasia and Fordsburg community life, work in Sandton and Rosebank, Wits and UJ circles and family weddings where someone always has a plan for you.",
       },
       {
-        q: "Lenasia or Sandton for the venue?",
-        a: "Somewhere both can claim: the show needs the community's depth and the professional crowd's reach in one room, and Joburg's geography makes Rosebank or Braamfontein the likely diplomatic answer.",
+        q: "Is the show for the Lenasia crowd or the Sandton crowd?",
+        a: "Both. The idea is to get people from Lenasia, Fordsburg, Sandton and everywhere between into one room for a night.",
       },
     ],
     sections: [
@@ -801,27 +801,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Durban?",
-        a: "Durban is a top priority on our Africa tour. Join the waitlist to get notified as soon as we confirm dates.",
+        a: "There's no Durban date yet. Join the waitlist and we'll email you the moment there is.",
       },
       {
-        q: "Would the show reflect Durban's specific Indian South African culture?",
-        a: "Absolutely. Durban's Indian identity is distinct, from the language to the food to the humour. The show adapts to every city, and Durban's version would celebrate what makes this community unique.",
+        q: "Will the show feel like Durban or like New York?",
+        a: "Like Durban. The format comes from New York, but the daters and the crowd are local, so the slang, the food talk and the jokes are yours.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Durban is a top priority on our Africa tour and we are specifically looking for contestants from Chatsworth, Phoenix, and Tongaat who can carry the full weight of what it means to be Indian South African on stage in front of their own community.",
+        q: "Can I apply to be a dater on stage in Durban?",
+        a: "Yes. Apply through the casting form, whether you're in Chatsworth, Phoenix, Tongaat or anywhere else in Durban. We read every application.",
       },
       {
         q: "Is there Indian speed dating in Durban?",
-        a: "The largest Indian city outside Asia has weddings, temple festivals and a curry culture with its own literature, and no singles events. Durban is the single most obvious untapped market on the entire world tour.",
+        a: "We don't run speed dating. It's a live show where two singles meet on stage for a first date, the room votes on a second one and everybody mixes afterwards. Durban isn't booked so far, so join the waitlist to hear when it is.",
       },
       {
-        q: "Where do desi singles in Durban actually meet?",
-        a: "Chatsworth and Phoenix community life, UKZN circles, Umhlanga's professional crowd and family networks that have run introductions since 1860. The community's scale means the show could run monthly here from day one.",
+        q: "Where do desi singles in Durban meet?",
+        a: "Chatsworth and Phoenix community life, UKZN circles, work in Umhlanga and family, who have been making introductions for generations.",
       },
       {
-        q: "Will the show get Durban's specific culture?",
-        a: "Durban Indian culture is its own civilisation: the slang, the food, the humour. The show casts local and the hosts learn fast. By interval, the room will have taught us everything we need.",
+        q: "Do the hosts know Durban Indian culture?",
+        a: "They'll learn fast, and they'll have help. The daters are local, and a Durban crowd is not shy about correcting a comedian.",
       },
     ],
     sections: [
@@ -884,27 +884,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Cape Town?",
-        a: "Cape Town is part of our South Africa tour alongside Durban and Johannesburg. Join the waitlist for date announcements.",
+        a: "Cape Town isn't booked yet. Join the waitlist and we'll let you know when we have a date.",
       },
       {
-        q: "Is the Cape Town community large enough for a show?",
-        a: "The community is smaller but highly concentrated among professionals and students. Smaller rooms produce more intimate connections, and the show format thrives in that setting.",
+        q: "Is Cape Town's desi community big enough for a show?",
+        a: "Yes. It's smaller than Durban's or Joburg's, but a smaller room suits this show, and you don't have to be desi to come.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Cape Town is part of our South Africa tour and we are looking for contestants from the UCT and Stellenbosch communities and professionals scattered across the Mother City who are ready to show up for a first of its kind desi night.",
+        q: "Can I apply to be a dater on stage in Cape Town?",
+        a: "Yes. Fill out the casting form and mention Cape Town. Students, professionals and recent arrivals are all welcome to apply.",
       },
       {
         q: "Is there Indian speed dating in Cape Town?",
-        a: "The Mother City has an event for every taste except this one. Cape Town's desi professionals and students are scattered thin across a gorgeous city with no way to find each other. One night, one room, solved.",
+        a: "Not through us. We put on a live comedy dating show: a real blind date on stage, then a mixer where the audience meets. Cape Town isn't booked so far, so the waitlist is how you'll find out.",
       },
       {
-        q: "Where do desi singles in Cape Town actually meet?",
-        a: "UCT and Stellenbosch circles, the tech and finance offices, Rylands' community pocket and braais where everyone brings a plus-one except you. The scatter is the problem. Assembly is the product.",
+        q: "Where do desi singles in Cape Town meet?",
+        a: "UCT and Stellenbosch circles, tech and finance offices, the Rylands community and braais where everyone seems to bring a plus-one except you.",
       },
       {
-        q: "Would Durban and Joburg transplants come?",
-        a: "Half of desi Cape Town is a Durban or Joburg transplant who moved for the mountain and lost the community. This show is specifically for them, and they know who they are.",
+        q: "I moved here from Durban or Joburg. Is this for me?",
+        a: "Very much. A lot of desi Cape Town moved for the mountain and left their community behind, and this is a night to find it again.",
       },
     ],
     sections: [
@@ -961,27 +961,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Mauritius?",
-        a: "Mauritius is on our bucket list tour stops. Join the waitlist and we will notify you as soon as dates are announced.",
+        a: "Mauritius isn't on the calendar yet. Join the waitlist and you'll be among the first to hear when it is.",
       },
       {
-        q: "Would the show be in Port Louis or elsewhere on the island?",
-        a: "Port Louis is the most likely venue city given its central location, but Quatre Bornes and Rose Hill are also options. Waitlist signups help us gauge where the demand is strongest.",
+        q: "Where on the island would the show be?",
+        a: "We haven't decided. Port Louis, Quatre Bornes and Rose Hill are all possible. Waitlist signups will show us where people want it.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Mauritius applications are open across Port Louis, Quatre Bornes, and Rose Hill, and when the whole island knows everyone, being the person on stage at this show is a genuinely big deal.",
+        q: "Can I apply to be a dater on stage in Mauritius?",
+        a: "Yes. The casting form is open across the island. Fair warning: on an island where everyone knows everyone, people will hear about your date.",
       },
       {
         q: "Is there speed dating in Mauritius?",
-        a: "An island that is two-thirds South Asian by descent has never had a desi singles event, because when the community is the majority, nobody thinks to build for it. We noticed the gap from another hemisphere.",
+        a: "We don't do speed dating. Our show is 90 minutes of comedy around a real first date on stage, with a singles mixer after. Mauritius isn't booked so far, so join the waitlist to hear when that changes.",
       },
       {
-        q: "Where do Mauritian singles actually meet?",
-        a: "University of Mauritius circles, the Ebene cybercity offices, family networks with island-wide coverage and weddings that double as the national introduction service. One show gives the island a second service with better pacing.",
+        q: "Where do Mauritian singles meet?",
+        a: "University of Mauritius circles, offices in Ebene, family networks that cover the whole island and weddings, which do a lot of the introducing.",
       },
       {
-        q: "Will the show run in English, French or Creole?",
-        a: "English format, Mauritian energy. The daters will code-switch through three languages in one date and the audience will follow every word, because this is Mauritius and everyone always does.",
+        q: "Is the show in English, French or Creole?",
+        a: "The show runs in English. Daters and the crowd are free to switch into French or Creole, and we expect they will.",
       },
     ],
     sections: [
@@ -1047,27 +1047,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Port of Spain?",
-        a: "Trinidad is the gateway to our Caribbean tour. Join the waitlist to be notified when we announce Port of Spain dates.",
+        a: "No Port of Spain date yet. Join the waitlist and we'll tell you when Trinidad is booked.",
       },
       {
-        q: "Would the show incorporate Trini culture like chutney music?",
-        a: "Absolutely. The show adapts to every city. In Trinidad, the Indo-Trinidadian fusion of chutney, soca, doubles, and Caribbean confidence would be woven into the entire experience.",
+        q: "Will the show have a Trini flavour?",
+        a: "Yes. The daters and the audience are local, so expect chutney, soca and doubles to come up before the date on stage is over.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Port of Spain applicants are part of our Caribbean tour cast and the Indo-Trinidadian contestants who bring chutney energy to a live dating format tend to become the most talked about nights of the tour.",
+        q: "Can I apply to be a dater on stage in Port of Spain?",
+        a: "Yes. Apply through the casting form and tell us you're in Trinidad. We'll reach out if you're selected.",
       },
       {
         q: "Is there Indian speed dating in Trinidad?",
-        a: "Trinidad has fetes for everything and singles events for nothing. Indo-Trinidadian social life runs on family functions, chutney shows and Carnival season, none of which are built for meeting your person on purpose.",
+        a: "Not from us. Garam Masala Dating is a live show where two strangers go on a first date on stage and the audience votes on a second. Trinidad isn't booked so far, so join the waitlist to hear when it is.",
       },
       {
-        q: "Where do Indo-Trinidadian singles actually meet?",
-        a: "UWI St Augustine circles, the office towers of Port of Spain, family weddings and Carnival, where everyone meets everyone and remembers selectively. A show adds intention to a culture that already has all the energy.",
+        q: "Where do Indo-Trinidadian singles meet?",
+        a: "UWI St Augustine circles, offices in Port of Spain, family weddings and Carnival, where everyone meets everyone and remembers about half of it.",
       },
       {
         q: "Will the show feel like a fete?",
-        a: "The audience votes will, guaranteed. The format keeps the dates on stage structured while the room brings soca-season volume, and the mixer afterward is a fete with a purpose.",
+        a: "Parts of it. The date on stage has a format, but the crowd gets loud during the vote and the mixer afterwards is where it turns into a lime.",
       },
     ],
     sections: [
@@ -1130,27 +1130,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to San Fernando?",
-        a: "San Fernando is part of our Trinidad tour alongside Port of Spain. Join the waitlist and we will announce dates as they are confirmed.",
+        a: "San Fernando doesn't have a date yet. Join the waitlist and we'll email you when Trinidad is on the calendar.",
       },
       {
-        q: "How is the San Fernando show different from Port of Spain?",
-        a: "The south has a different energy: more traditional, more deeply rooted in Indo-Trinidadian culture. The show adapts to reflect that, while still bringing the comedy and audience energy the format is known for.",
+        q: "Would a San Fernando show be different from Port of Spain?",
+        a: "Same format, different room. The daters and the crowd would be from the south, so the references and the jokes would be too.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. San Fernando is part of our Trinidad tour and southern Indo-Trinidadian contestants, rooted in chutney culture and Phagwa traditions, are exactly the energy this show is built to showcase.",
+        q: "Can I apply to be a dater on stage in San Fernando?",
+        a: "Yes. Fill out the casting form and say you're from south Trinidad. We read every application.",
       },
       {
         q: "Is there speed dating in San Fernando?",
-        a: "South Trinidad's social life is chutney shows, temple festivals and family networks that predate the oil refinery. Singles events have never existed south of the Caroni. The heartland deserves its own night.",
+        a: "We don't run speed dating. We bring a comedy show with a real blind date on stage and a mixer for everyone after. Nothing is booked for San Fernando so far, so the waitlist is the way to hear.",
       },
       {
-        q: "Where do Indo-Trinidadian singles in the south actually meet?",
-        a: "Family functions, Phagwa and Divali season, the Gulf City liming circuit and Port of Spain trips up the highway. The south has the culture's deepest roots and the emptiest singles calendar.",
+        q: "Where do Indo-Trinidadian singles in the south meet?",
+        a: "Family functions, Phagwa and Divali season, liming at Gulf City and trips up the highway to Port of Spain.",
       },
       {
-        q: "Why San Fernando and not just Port of Spain?",
-        a: "Because the south is the Indo-Trinidadian heartland and heartlands host, they do not commute. A Sando show is a statement the community will hear correctly.",
+        q: "Why not just go to a Port of Spain show?",
+        a: "You could, and you'd be welcome. But the south has its own crowd, and joining the waitlist from San Fernando tells us there's a room to fill there.",
       },
     ],
     sections: [
@@ -1213,27 +1213,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Chaguanas?",
-        a: "Chaguanas is part of our Trinidad and Caribbean plans. Join the waitlist to be notified when we confirm dates.",
+        a: "We haven't booked Chaguanas yet. Join the waitlist and you'll hear when we have a date.",
       },
       {
-        q: "Would the show draw from Couva, Princes Town, and central Trinidad too?",
-        a: "Yes. Chaguanas sits at the geographic centre of Trinidad's Indian corridor, and the show would pull from across central and southern Trinidad.",
+        q: "Can people from Couva, Princes Town and central Trinidad come?",
+        a: "Yes. Chaguanas sits in the middle of everything, so it's an easy trip from most of central and south Trinidad.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Chaguanas sits at the centre of Trinidad's Indian corridor and applicants from here and across central Trinidad bring a community confidence that is unlike anywhere else in the Caribbean.",
+        q: "Can I apply to be a dater on stage in Chaguanas?",
+        a: "Yes. The casting form is open to anyone in Chaguanas and central. Apply now and we'll get in touch if you're picked.",
       },
       {
         q: "Is there speed dating in Chaguanas?",
-        a: "The most Indian city in the Caribbean has never had a singles event, which is the kind of statistic that gets a city bumped up our routing. Central Trinidad hosts, everyone else drives.",
+        a: "Not through us. It's a live comedy dating show: a first date on stage, an audience vote and a singles mixer to finish. Chaguanas isn't booked so far, so join the waitlist.",
       },
       {
-        q: "Where do Indo-Trinidadian singles in central actually meet?",
-        a: "Divali Nagar season, the Chaguanas market economy's family businesses, Price Plaza liming and everyone's weddings. The central corridor has the density of a small country and the singles calendar of a small village.",
+        q: "Where do Indo-Trinidadian singles in central meet?",
+        a: "Divali Nagar season, family businesses around the market, liming at Price Plaza and everyone's weddings.",
       },
       {
-        q: "Would the whole island come to a Chaguanas show?",
-        a: "Central is equidistant from everything, which is why it grew in the first place. Port of Spain, Sando and the east-west corridor all reach Chaguanas in under an hour.",
+        q: "Is Chaguanas easy to reach from the rest of the island?",
+        a: "Yes. It's about as central as Trinidad gets, between Port of Spain and San Fernando.",
       },
     ],
     sections: [
@@ -1296,27 +1296,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Georgetown?",
-        a: "Georgetown is part of our Caribbean tour plans. Join the waitlist to receive updates when dates are confirmed.",
+        a: "Georgetown isn't on the calendar yet. Join the waitlist and we'll send word when it is.",
       },
       {
-        q: "Would the show connect to the Indo-Guyanese diaspora in New York and Toronto?",
-        a: "Yes. The Indo-Guyanese community in Richmond Hill, Queens and the GTA is massive. A Georgetown show naturally connects to that transatlantic network, and we are building in those diaspora cities too.",
+        q: "Is there a show for Guyanese in New York?",
+        a: "The show is based in New York, so Richmond Hill already has it close by. For a Georgetown date, join the waitlist and we'll email you.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Georgetown is part of our Caribbean tour and Indo-Guyanese applicants from the city and the Essequibo coast are welcome, including those with ties to the diaspora communities in Richmond Hill and the GTA.",
+        q: "Can I apply to be a dater on stage in Georgetown?",
+        a: "Yes. Apply through the casting form whether you live in Georgetown, on the Essequibo coast or abroad with plans to be home.",
       },
       {
         q: "Is there speed dating in Georgetown?",
-        a: "Guyana's social calendar is weddings, religious festivals and fundraisers, and the singles get introduced at all three whether they asked or not. A show makes the introduction voluntary, public and actually fun.",
+        a: "We don't do speed dating. Two singles go on a first date on stage, comedians host, the crowd votes and then everyone mixes. Georgetown isn't booked so far, so join the waitlist to hear about it.",
       },
       {
-        q: "Where do Indo-Guyanese singles actually meet?",
-        a: "UG Turkeyen circles, the oil boom's new office economy, family networks along the coast and the diaspora pipeline to Richmond Hill and Toronto. The boom is keeping more young people home. The scene needs to catch up to them.",
+        q: "Where do Indo-Guyanese singles meet?",
+        a: "UG circles at Turkeyen, the new offices that came with the oil boom, family networks along the coast and weddings, where you get introduced whether you asked or not.",
       },
       {
-        q: "Will diaspora Guyanese fly back for this?",
-        a: "Richmond Hill flies home for weddings on weaker pretexts. The first desi dating show in Guyanese history is precisely the event the diaspora group chats were built to mobilise for.",
+        q: "Can I fly home from New York or Toronto for the Georgetown show?",
+        a: "Please do. Anyone can buy a ticket, and joining the waitlist gets you the date early enough to book a flight.",
       },
     ],
     sections: [
@@ -1379,27 +1379,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to New Amsterdam?",
-        a: "New Amsterdam is part of our Guyana and Caribbean tour. Join the waitlist and we will announce dates when confirmed.",
+        a: "No New Amsterdam date yet. Join the waitlist and we'll email you when Guyana is booked.",
       },
       {
-        q: "Would the show draw from the entire Berbice coast?",
-        a: "Yes. The show would pull from New Amsterdam, Corriverton, and the entire Berbice coastal corridor, covering the most densely Indo-Guyanese region in the country.",
+        q: "Can people from the rest of Berbice come?",
+        a: "Yes. Everyone from New Amsterdam to Corriverton is welcome, and so is anyone willing to make the trip.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. New Amsterdam and the Berbice coast are part of our Guyana tour, and contestants from the most densely Indo-Guyanese region in the country bring a rootedness to the stage that the format is built to celebrate.",
+        q: "Can I apply to be a dater on stage in New Amsterdam?",
+        a: "Yes. Fill out the casting form and tell us you're in Berbice. We'll contact you if you're selected.",
       },
       {
         q: "Is there speed dating in Berbice?",
-        a: "Berbice is the cultural heartland of Indo-Guyana and its social calendar is entirely family and faith. A singles event here is unprecedented, which is exactly why it will be remembered.",
+        a: "Not from us. We put on a live show with a real blind date on stage and a mixer afterwards, and it's a lot less awkward than it sounds. Berbice isn't booked so far, so join the waitlist to hear when it is.",
       },
       {
-        q: "Where do Indo-Guyanese singles in Berbice actually meet?",
-        a: "Mandirs and masjids, wedding season along the Corentyne coast and Georgetown or Toronto for anyone chasing more options. The heartland keeps the culture and exports the singles. One night reverses the flow.",
+        q: "Where do Indo-Guyanese singles in Berbice meet?",
+        a: "At the mandir or masjid, during wedding season along the Corentyne and through family. Anyone who wants more options usually heads to Georgetown or Toronto.",
       },
       {
-        q: "Would Georgetown come down for a Berbice show?",
-        a: "The Berbice bridge made the heartland reachable, and heritage pulls: half of Georgetown's Indo-Guyanese families are Berbician two generations back. They will come home for this.",
+        q: "Would people from Georgetown come to a Berbice show?",
+        a: "We hope so. Plenty of Georgetown families have Berbice roots, and a show is a good excuse to come home for a night.",
       },
     ],
     sections: [
@@ -1461,27 +1461,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Paramaribo?",
-        a: "Paramaribo is part of our Caribbean plans. Join the waitlist and we will share dates when they are confirmed.",
+        a: "We don't have a Paramaribo date so far. Join the waitlist and we'll share it as soon as we do.",
       },
       {
-        q: "Would the show connect to the Hindustani Surinamese community in the Netherlands?",
-        a: "Yes. The transatlantic connection between Suriname and the Netherlands is a core part of this community's identity. We are also exploring shows in Amsterdam and The Hague.",
+        q: "Is there a show for Hindustani Surinamese in the Netherlands?",
+        a: "Nothing is booked in Suriname or the Netherlands so far. Join the waitlist and we'll email you when a date is set.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Paramaribo applicants from the Hindustani Surinamese community are welcome, and with family connections stretching to The Hague and Amsterdam, contestants here are often representing two continents at once.",
+        q: "Can I apply to be a dater on stage in Paramaribo?",
+        a: "Yes. The casting form is open to anyone in Paramaribo. Apply and we'll reach out if you're picked.",
       },
       {
         q: "Is there speed dating in Paramaribo?",
-        a: "Hindustani Surinamese social life runs through family networks that span two continents, with introductions processed via Paramaribo and The Hague simultaneously. A singles event has never existed on either end. We start with the original.",
+        a: "We don't run speed dating. Our show is a blind date on stage, hosted by comedians, with a singles mixer when it ends. Paramaribo isn't booked so far, so the waitlist is where to sign up.",
       },
       {
-        q: "Where do Hindustani singles in Paramaribo actually meet?",
-        a: "Family functions, the mandir and masjid calendars, Anton de Kom university circles and the Netherlands pipeline that absorbs half the generation. The community's map has two capitals and no singles night in either.",
+        q: "Where do Hindustani singles in Paramaribo meet?",
+        a: "Family functions, the mandir or masjid, Anton de Kom University circles and, for a lot of people, after moving to the Netherlands.",
       },
       {
-        q: "Will the show work in Dutch and Sarnami?",
-        a: "The format is language-flexible and Paramaribo code-switches for a living. English scaffolding, Sarnami punchlines, Dutch asides: the room will run all three and lose nothing.",
+        q: "Is the show in Dutch, Sarnami or English?",
+        a: "The show runs in English. Daters and the audience can switch into Dutch or Sarnami whenever they like, and the room will keep up.",
       },
     ],
     sections: [
@@ -1544,27 +1544,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Panama City?",
-        a: "Panama City rounds out our Caribbean circuit. Join the waitlist to be notified when dates are confirmed.",
+        a: "Panama City doesn't have a date yet. Join the waitlist and we'll email you when one is set.",
       },
       {
-        q: "Is there enough of a South Asian community in Panama for a show?",
-        a: "The community is small but tightly connected through banking, Canal Zone industries, and Caribbean Hindustani networks. Smaller shows create more intimate, memorable experiences.",
+        q: "Is Panama's South Asian community big enough for a show?",
+        a: "It's small, and that's fine. The show works in a small room, and it's open to everyone, South Asian or not.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. Panama City is part of our Caribbean circuit and applicants from the banking and Canal Zone communities, as well as Caribbean Hindustani settlers, are all eligible to apply.",
+        q: "Can I apply to be a dater on stage in Panama City?",
+        a: "Yes. Apply through the casting form and tell us you're in Panama City. We read every application.",
       },
       {
         q: "Is there Indian speed dating in Panama City?",
-        a: "Panama's desi community is a trading and banking network with social life to match: business dinners and community events, nothing singles-first. A small market with a big-city skyline is exactly our kind of booking.",
+        a: "Not from us. It's a live comedy show with a real first date on stage and a mixer for the audience after. Nothing is booked in Panama so far, so join the waitlist to hear when that changes.",
       },
       {
-        q: "Where do desi singles in Panama City actually meet?",
-        a: "The banking district's towers, the free zone trading community's family networks and Casco Viejo's weekend circuit. Small scene, high polish, zero occasions.",
+        q: "Where do desi singles in Panama City meet?",
+        a: "Through work in the banking district, the trading families of the free zone and weekends in Casco Viejo.",
       },
       {
-        q: "Is Panama's desi community really big enough?",
-        a: "It is compact and completely unserved, and the regional pull matters: desi professionals from across Central America treat Panama City as their hub. The first show becomes a regional summit by default.",
+        q: "Can I come from elsewhere in Central America?",
+        a: "Yes, tickets are open to anyone. Join the waitlist and you'll get the date with enough notice to book travel.",
       },
     ],
     sections: [
@@ -1627,27 +1627,27 @@ export const internationalOtherCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to San Juan?",
-        a: "San Juan is part of our Caribbean expansion. Join the waitlist and we will notify you when dates are locked in.",
+        a: "No San Juan date yet. Join the waitlist and we'll let you know when Puerto Rico is booked.",
       },
       {
-        q: "Can people fly in from the mainland US without a passport?",
-        a: "Yes. Puerto Rico is a US territory, so no passport or visa is needed. A weekend trip from New York, Miami, or Houston to attend the show is an easy sell.",
+        q: "Do I need a passport to fly in from the mainland US?",
+        a: "No. Puerto Rico is a US territory, so US citizens can fly in from the mainland without one.",
       },
       {
-        q: "Can I apply to be a contestant on stage?",
-        a: "Yes. Use the apply link on this page to submit your application. San Juan is part of our Caribbean expansion and we are looking for contestants from the UPR medical community, Act 60 transplants, and South Asian professionals across the island who are ready to be part of the first desi dating show Puerto Rico has ever seen.",
+        q: "Can I apply to be a dater on stage in San Juan?",
+        a: "Yes. Fill out the casting form and tell us you're on the island. Med students, doctors, remote workers and everyone else are welcome to apply.",
       },
       {
         q: "Is there Indian speed dating in San Juan?",
-        a: "Puerto Rico's small desi community has never had an event of its own, and the mainland scene is a flight away. The island's first desi dating show doubles as its first desi census.",
+        a: "We don't do speed dating. We do a 90-minute comedy show where two strangers have their first date on stage, then a mixer for the whole room. San Juan isn't booked so far, so join the waitlist.",
       },
       {
-        q: "Where do desi singles in San Juan actually meet?",
-        a: "The UPR medical campus, the Act 60 remote-work crowd in Condado and Dorado and the handful of Indian restaurants where everyone nods at everyone. Recognition without introduction, the classic small-scene bind.",
+        q: "Where do desi singles in San Juan meet?",
+        a: "The UPR medical campus, the remote-work crowd in Condado and Dorado and the few Indian restaurants where everyone nods at everyone.",
       },
       {
-        q: "Does a mainland-style show translate to the island?",
-        a: "The format travels anywhere there are singles and a stage, and San Juan adds what no mainland stop has: a mixer that walks out onto a Caribbean beach in a US jurisdiction. The logistics are absurdly in our favour.",
+        q: "Is the San Juan show the same as the mainland one?",
+        a: "Yes, same format: a blind date on stage, comedian hosts, an audience vote and a mixer after.",
       },
     ],
     sections: [

@@ -37,27 +37,27 @@ export const eastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Tokyo?",
-        a: "No date confirmed yet. Tokyo is part of our East Asia expansion. Join the waitlist to be notified first.",
+        a: "No Tokyo date yet. Join the waitlist and we'll email you when one is booked.",
       },
       {
-        q: "Will the show be in English or Japanese?",
-        a: "The show runs in English. Tokyo's South Asian professional community is comfortable in English.",
+        q: "Is the show in English or Japanese?",
+        a: "English. The hosts and daters do the whole show in English.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Tokyo applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Tokyo?",
+        a: "Yes, please do. Tokyo singles can apply today and we keep the form for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Tokyo?",
-        a: "Tokyo has konkatsu culture for the Japanese market and nothing equivalent for its 40,000-plus Indian residents. Nishi-Kasai's community and the Roppongi expat crowd both date in a vacuum. We fill vacuums.",
+        a: "Not that we've found. Tokyo has plenty of konkatsu events, but none aimed at the Indian community. The show is a comedy night with a first date on stage and a mixer.",
       },
       {
-        q: "Where do desi singles in Tokyo actually meet?",
-        a: "Nishi-Kasai's community events, the IT employers' floors, international meetups in Roppongi and Shibuya and each other's workplace lunch groups. The scene is bigger than anyone realises and completely unassembled.",
+        q: "Where do desi singles meet in Tokyo?",
+        a: "Community events in Nishi-Kasai, the office, international meetups in Roppongi and Shibuya and the work lunch group. The show brings those circles into one room.",
       },
       {
-        q: "Will the show run in English?",
-        a: "Yes, with whatever Hindi, Tamil and Japanese the daters bring. Tokyo's desi crowd code-switches for a living. The show will keep up.",
+        q: "Do I need to speak Hindi to follow the show?",
+        a: "No. It's in English. Daters might drop in some Hindi, Tamil or Japanese, and the laughter will tell you what you missed.",
       },
     ],
     sections: [
@@ -114,27 +114,27 @@ export const eastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Osaka?",
-        a: "No date confirmed yet. Osaka is part of our East Asia expansion. Join the waitlist to be notified first.",
+        a: "Osaka isn't booked yet. Join the waitlist and you'll hear when it is.",
       },
       {
-        q: "Will people come from Kyoto and Kobe?",
-        a: "Yes. A Kansai show would draw from across the region. The train connections make Osaka, Kyoto, Kobe, and Nara all accessible.",
+        q: "Can I come from Kyoto or Kobe?",
+        a: "Yes. Everyone's welcome, and Osaka is a short train ride from Kyoto, Kobe and Nara.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Osaka applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Osaka?",
+        a: "Yes, applications are open and stay active for 12 months. Apply now and we'll contact you if you're chosen.",
       },
       {
         q: "Is there Indian speed dating in Osaka?",
-        a: "Kansai's desi community has no events between Diwali gatherings, and Tokyo's scene is a Shinkansen ticket away. An Osaka show would be Kansai's first ever desi singles night, in the Japanese city most likely to enjoy it loudly.",
+        a: "We haven't found any in Kansai. The show is a live first date with two comedians hosting, and the mixer after is where you meet people.",
       },
       {
-        q: "Where do desi singles in Osaka actually meet?",
-        a: "The IT and manufacturing employers, Osaka University circles and the international meetup circuit around Umeda and Namba. Small scene, warm city, zero occasions.",
+        q: "Where do desi singles meet in Osaka?",
+        a: "At work, around Osaka University and at international meetups in Umeda and Namba. The show is a night with a desi sense of humour and a mixer to follow.",
       },
       {
-        q: "Why does the show fit Osaka specifically?",
-        a: "Osaka is Japan's comedy capital: the city invented manzai and treats laughing in public as a civic duty. A comedy dating show lands here the way it lands nowhere else in Japan.",
+        q: "Why would a comedy dating show suit Osaka?",
+        a: "Because Osaka is Japan's comedy city and the home of manzai. A crowd that loves to laugh is all this show needs.",
       },
     ],
     sections: [
@@ -191,27 +191,27 @@ export const eastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Nagoya?",
-        a: "No date confirmed yet. Nagoya is part of our East Asia expansion. Join the waitlist to be notified first.",
+        a: "No date for Nagoya yet. Join the waitlist and we'll let you know.",
       },
       {
-        q: "Will people come from Toyota City and Hamamatsu?",
-        a: "Yes. A Chubu region show would draw from across the automotive corridor. The shinkansen makes access easy.",
+        q: "Can I come from Toyota City or Hamamatsu?",
+        a: "Yes. Everyone's welcome and the trains make it an easy trip in.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Nagoya applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Nagoya?",
+        a: "Yes. Apply now, and your application stays active for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Nagoya?",
-        a: "Nagoya's desi engineers have company dorms, long shifts and no community events at all. The automotive corridor imported the workforce and skipped the social layer entirely. That is our exact specialty.",
+        a: "None that we know of. The show is a comedy night where two singles go on a first date on stage, followed by a mixer for everyone.",
       },
       {
-        q: "Where do desi singles in Nagoya actually meet?",
-        a: "The automotive and supplier campuses, Nagoya University circles and the small international meetup scene around Sakae. The honest answer is mostly nowhere, which is why Nagoya is on this list.",
+        q: "Where do desi singles meet in Nagoya?",
+        a: "Honestly, mostly at work, plus Nagoya University and a few international meetups around Sakae. The show is one more place, and a livelier one.",
       },
       {
-        q: "Would Toyota City engineers make it in?",
-        a: "The Meitetsu line runs straight in and the alternative is another night in the dormitory. Toyota City, Kariya and the whole supplier belt will be in the room.",
+        q: "I work in Toyota City. Is it worth the trip?",
+        a: "We think so. It's a train ride in for a comedy show, a live first date and a mixer, which beats another night in the dorm.",
       },
     ],
     sections: [
@@ -269,27 +269,27 @@ export const eastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Seoul?",
-        a: "No date confirmed yet. Seoul is part of our East Asia expansion. Join the waitlist to be notified first.",
+        a: "Seoul doesn't have a date yet. Join the waitlist and we'll email you when it does.",
       },
       {
-        q: "Will the show be in English or Korean?",
-        a: "The show runs in English. Seoul's South Asian professional and student community is comfortable in English.",
+        q: "Is the show in English or Korean?",
+        a: "English, start to finish.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Seoul applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Seoul?",
+        a: "Yes, applications are open. Yours stays active for 12 months, so apply now.",
       },
       {
         q: "Is there Indian speed dating in Seoul?",
-        a: "Korea's sogaeting culture runs on introductions desi residents never receive. Seoul's Indian engineers, researchers and students have no scene of their own, and the first show becomes it overnight.",
+        a: "Not that we've found. Sogaeting runs on introductions, and those are hard to come by when you're new here. The show and mixer skip the introductions.",
       },
       {
-        q: "Where do desi singles in Seoul actually meet?",
-        a: "Samsung and LG campuses, SNU and KAIST-adjacent circles, Itaewon's international strip and the Indian restaurant cluster everyone rotates through. Small scene, high isolation, ready audience.",
+        q: "Where do desi singles meet in Seoul?",
+        a: "Work, university circles, Itaewon and the same few Indian restaurants everyone ends up at. The show is a new place to run into each other.",
       },
       {
-        q: "Will the show work with Seoul's intense work culture?",
-        a: "One Saturday night against a culture of overtime is exactly the trade this crowd wants. Booked far enough ahead, the calendar defense holds, and the mixer rewards everyone who defended it.",
+        q: "I work long hours. How much time does the show take?",
+        a: "About 90 minutes, plus the mixer afterwards if you want to stay. It's one evening.",
       },
     ],
     sections: [
@@ -346,27 +346,27 @@ export const eastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Taipei?",
-        a: "No date confirmed yet. Taipei is part of our East Asia expansion. Join the waitlist to be notified first.",
+        a: "Taipei isn't booked yet. Join the waitlist and we'll send you the date when it is.",
       },
       {
-        q: "Will people come from Hsinchu?",
-        a: "Yes. The HSR connects Hsinchu and Taipei in under an hour. A Taipei show would draw from the entire semiconductor corridor.",
+        q: "Can I come from Hsinchu?",
+        a: "Yes. Everyone's welcome and the HSR gets you to Taipei in under an hour.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Taipei applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Taipei?",
+        a: "Yes. Taipei applications are open and we keep each one for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Taipei?",
-        a: "Taiwan's desi community grew with the semiconductor boom and its social calendar never started. Taipei's international meetups are generalist; nothing serves the Indian engineers and students specifically. First show, whole market.",
+        a: "We haven't found one. Taipei's international meetups are for everybody, and the show is a comedy night with a desi sense of humour, a first date on stage and a mixer.",
       },
       {
-        q: "Where do desi singles in Taipei actually meet?",
-        a: "The tech employers, NTU circles, the Indian restaurant cluster near Zhongshan and the same expat bars everyone cycles through. The scene is at the exact size where one event assembles all of it.",
+        q: "Where do desi singles meet in Taipei?",
+        a: "At the tech companies, around NTU, at the Indian restaurants near Zhongshan and at the same expat bars as everyone else. The show gets them all in one room.",
       },
       {
-        q: "Would the Hsinchu crowd come up?",
-        a: "The high speed rail makes it thirty minutes, and Hsinchu's engineers have even fewer options. A Taipei show is a whole-island show, and the HSR schedule is our co-organizer.",
+        q: "I live in Hsinchu. Which waitlist should I join?",
+        a: "Both, if you'd go to either. Neither city has a date yet, and each waitlist gets an email when its city does.",
       },
     ],
     sections: [
@@ -423,27 +423,27 @@ export const eastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Hsinchu?",
-        a: "No date confirmed yet. Hsinchu is part of our East Asia expansion. Join the waitlist to be notified first.",
+        a: "No Hsinchu date yet. Join the waitlist and you'll hear as soon as there is one.",
       },
       {
-        q: "Will people come from Taipei?",
-        a: "Yes. The HSR connects the two cities in under an hour. A Hsinchu show would draw from the broader semiconductor corridor and Taipei.",
+        q: "Can people from Taipei come?",
+        a: "Yes, everyone's welcome. The HSR makes it a quick trip in either direction.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Hsinchu applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Hsinchu?",
+        a: "Yes, applications are open and stay active for 12 months. Apply now and we'll reach out if you're picked.",
       },
       {
         q: "Is there Indian speed dating in Hsinchu?",
-        a: "Hsinchu has the world's most advanced fabs and zero social events for the desi engineers who staff them. The imbalance is almost artistic. We correct it with a stage and a mixer.",
+        a: "Not that we know of. The show is a comedy night with a real first date on stage, then a mixer for the audience.",
       },
       {
-        q: "Where do desi singles in Hsinchu actually meet?",
-        a: "The science park's campuses, NTHU and NCTU circles and the weekend HSR to Taipei. Shift schedules and cleanroom hours do the rest of the damage. A local night is the only real fix.",
+        q: "Where do desi singles meet in Hsinchu?",
+        a: "The science park, the universities and the weekend train to Taipei. Shift work doesn't help. A show in Hsinchu saves you the train.",
       },
       {
-        q: "Hsinchu show or Taipei show?",
-        a: "Whichever waitlist wins hosts first, and the HSR carries the other city in. Hsinchu's case: the engineers outnumber Taipei's desi crowd and deserve a night that does not require a train.",
+        q: "Will the show be in Hsinchu or Taipei?",
+        a: "We haven't decided. Join the waitlist for the city you'd rather go to, since sign-ups help us pick.",
       },
     ],
     sections: [
@@ -500,27 +500,27 @@ export const eastAsiaCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Hong Kong?",
-        a: "No date confirmed yet. Hong Kong is part of our East Asia expansion. Join the waitlist to be notified first.",
+        a: "Hong Kong doesn't have a date yet. Join the waitlist and we'll email you when one is booked.",
       },
       {
         q: "Will the show be in Wan Chai or Tsim Sha Tsui?",
-        a: "Venue TBD. We are evaluating spaces in both areas. Waitlist members will be first to know.",
+        a: "We haven't picked a venue. The waitlist will be told first.",
       },
       {
-        q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Hong Kong applicants will be prioritized when we confirm a date.",
+        q: "Can I apply to be a contestant in Hong Kong?",
+        a: "Yes. Send the form from either side of the harbour and it stays on file for 12 months.",
       },
       {
         q: "Is there Indian speed dating in Hong Kong?",
-        a: "Hong Kong has speed dating for its finance crowd and nothing for a South Asian community 80,000 strong with 160 years of history. The gap between community depth and event supply here is the widest in Asia.",
+        a: "There's speed dating for the finance crowd, but we haven't found a desi one. The show is a comedy night with a first date on stage and a mixer afterwards.",
       },
       {
-        q: "Where do desi singles in Hong Kong actually meet?",
-        a: "The banks and law firms of Central, HKU and HKUST circles, Tsim Sha Tsui's community institutions and LKF on weekends. Heritage families and expat professionals share a tiny territory and no events.",
+        q: "Where do desi singles meet in Hong Kong?",
+        a: "Offices in Central, HKU and HKUST, community spots in Tsim Sha Tsui and LKF on weekends. The show puts families who've been here for generations and recent arrivals in one room.",
       },
       {
-        q: "Island side or Kowloon side for the show?",
-        a: "The MTR makes it academic, but the symbolism matters: a venue reachable from both TST's heritage community and Central's towers, because this show is for both.",
+        q: "Is the show for people who grew up here or for expats?",
+        a: "Both. If your family has been in Hong Kong for generations or you moved here last year, you're welcome.",
       },
     ],
     sections: [

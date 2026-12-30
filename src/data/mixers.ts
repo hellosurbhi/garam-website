@@ -93,27 +93,27 @@ export const SINGLES_MIXERS = {
   faqs: [
     {
       q: "Do I have to get on stage at a singles mixer?",
-      a: 'No. Our singles mixers have no stage and no spotlight. That is the live comedy dating show\'s job, and being a contestant there is a completely separate, optional thing. If you are curious about that too, you can <a href="/apply">apply here</a>.',
+      a: 'No. Mixers have no stage and no spotlight. Going on stage only happens at our live comedy dating show, and only if you <a href="/apply">apply</a> for it.',
     },
     {
       q: "Is there a cover charge?",
-      a: "No. Entry is free, and the first 50 singles through the door get two free drinks. Bring yourself.",
+      a: "No, it's free to get in. The first 50 singles through the door also get two free drinks.",
     },
     {
       q: "Do I need to come with a group?",
-      a: "Most people show up solo. That is kind of the point. You will end up talking to people you do not already know.",
+      a: "No. Most people come solo, which makes it easier to talk to someone you don't already know.",
     },
     {
       q: "Who actually comes to these mixers?",
-      a: "Singles in New York City, mostly in their twenties and thirties, who want to meet someone in person instead of swiping. Many of them have also come to a Garam Masala Dating show.",
+      a: "Singles in New York City, mostly in their twenties and thirties, who'd rather meet someone in person than swipe. A lot of them have been to a Garam Masala Dating show too.",
     },
     {
       q: "How is this different from a random singles event?",
-      a: "We are the team behind the number one live comedy dating show, not a mixer company running a random event. We have a track record: more than 40 couples set up this year.",
+      a: "It's run by the team behind the number one live comedy dating show, and matchmaking is what we do. We've set up more than 40 couples this year.",
     },
     {
       q: "What happens after I sign up?",
-      a: "You get sent straight to the event page with the exact time and address, and we will email you the details too.",
+      a: "You go straight to the event page, which has the exact time and address. We email you the details too.",
     },
   ] satisfies MixerFaq[],
 };

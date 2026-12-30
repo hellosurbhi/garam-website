@@ -1,5 +1,10 @@
 # Changelog
 
+## content: all city and site FAQs rewritten (2026-12-30)
+
+- Every question and answer on the city pages, home, FAQ, desi events, sponsorship, celebrate, corporate and mixer pages is rewritten in plain short English.
+- Claims nothing backs up are gone ("first ever" boasts, promised venues, past gigs, presale promises). Manhattan no longer asks about old venues.
+
 ## fix: past and canceled shows are no longer shown (2026-12-30)
 
 - The page for a past or canceled show now sends visitors to that city's page. Nothing on the site says a show was canceled. The record stays in events.ts.

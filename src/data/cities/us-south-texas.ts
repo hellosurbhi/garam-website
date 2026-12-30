@@ -46,27 +46,27 @@ export const usSouthTexasCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Dallas?",
-        a: "No date confirmed yet. DFW is a priority market. Join the waitlist and you will be first in line for presale tickets and casting.",
+        a: "We don't have a Dallas date to share right now. Join the waitlist and we'll email you when one is booked.",
       },
       {
         q: "Where in DFW will the show be?",
-        a: "We are looking at venues in Dallas and Plano. Waitlist members get presale access and casting priority when a venue is confirmed.",
+        a: "We'll share the venue as soon as it's locked in, and the waitlist hears first.",
       },
       {
-        q: "Can people in Plano, Irving, and Richardson attend?",
-        a: "Yes. The Dallas show is built for the entire metro South Asian community, including the suburbs.",
+        q: "Can people in Plano, Irving and Richardson come?",
+        a: "Yes. It's a show for all of DFW, suburbs included.",
       },
       {
         q: "Is there Indian speed dating in Dallas?",
-        a: "DFW gets the occasional desi speed dating night and matrimonial meetup, usually heavy on biodata energy. A live comedy dating show is a different animal: entertainment first, then a mixer where the whole room is already laughing and talking before anyone has to be brave.",
+        a: "Now and then, along with matrimonial meetups that feel like a biodata exchange. This is a comedy show first: two real singles on a blind date on stage, then a mixer where everyone is already laughing and talking.",
       },
       {
         q: "Where do South Asian singles in DFW actually meet?",
-        a: "Garba season, Diwali melas, cricket leagues, temple youth groups that everyone aged out of a decade ago and the same three apps. The community infrastructure is elite. The singles infrastructure is missing. That is the gap the show fills.",
+        a: "Garba season, Diwali melas, cricket leagues, the same three apps and temple youth groups everyone aged out of ten years ago. DFW is great at community and has very little just for singles.",
       },
       {
         q: "What will Dallas tickets cost?",
-        a: "Ticket prices vary by venue and city, and touring stops are priced for the local market. Waitlist members get presale pricing and first pick of seats before tickets go public.",
+        a: "Prices are set for each show and you'll see them at checkout. Your ticket covers the show and the mixer after.",
       },
     ],
     sections: [
@@ -131,27 +131,27 @@ export const usSouthTexasCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Houston?",
-        a: "No date confirmed yet. Houston is a top priority. Join the waitlist to hear first when a date and venue are locked.",
+        a: "Not booked yet. Houston is high on our list. Join the waitlist and we'll email you when a date and venue are set.",
       },
       {
-        q: "Will the show be near the Hillcroft corridor or Sugar Land?",
-        a: "Venue TBD. We are aware of the desi communities in Sugar Land, Hillcroft, and Katy and are looking at accessible central venues.",
+        q: "Will the show be near Hillcroft or Sugar Land?",
+        a: "We haven't picked a venue. The community is spread across Sugar Land, Hillcroft and Katy, so we're looking for somewhere central. The waitlist hears first.",
       },
       {
         q: "How do I get on the Houston waitlist?",
-        a: "Click the waitlist button and enter your email. You will receive presale access and casting opportunities before tickets go public.",
+        a: "Enter your email in the waitlist form. We'll write when Houston has a date and when tickets and casting open.",
       },
       {
         q: "Is there Indian speed dating in Houston?",
-        a: "Houston sees occasional desi speed dating and matrimonial events, and they trend formal. This is the opposite: a comedy show where two real singles date on stage, the crowd votes and the mixer afterward does what speed dating promises without the timer stress.",
+        a: "Occasionally, alongside matrimonial events, and both run formal. Here two real singles date on stage, the crowd votes and the mixer does what speed dating promises without a timer.",
       },
       {
         q: "Where do desi singles in Houston actually meet?",
-        a: "The Hillcroft corridor for food, Sugar Land and Katy for community events, the med center for 80 hour weeks that kill your social life. Houston has the largest South Asian scene in Texas and no recurring singles night to show for it. Yet.",
+        a: "Hillcroft for food, Sugar Land and Katy for community events and the med center for 80-hour weeks that leave no time for any of it.",
       },
       {
         q: "Is the show only for Indian singles?",
-        a: "No. Houston's South Asian community spans Indian, Pakistani, Bangladeshi and Sri Lankan roots and our stage and audience reflect all of it, plus the non desi friends who come for the comedy and stay for the chaos.",
+        a: "No. Houston's South Asian community has Indian, Pakistani, Bangladeshi and Sri Lankan roots and all of it is welcome on stage and in the audience. So are friends who aren't desi and just want a comedy show.",
       },
     ],
     sections: [
@@ -217,27 +217,27 @@ export const usSouthTexasCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Austin?",
-        a: "No date confirmed yet. Austin is a priority. Join the waitlist for presale access and casting priority.",
+        a: "We don't have an Austin date right now. Join the waitlist and we'll email you as soon as one is booked.",
       },
       {
         q: "Is this show only for South Asian people?",
-        a: "The show centers on South Asian singles but the audience is open to everyone. Austin's tech crowd is already one of the most mixed in Texas, and the room tends to be desi, culturally adjacent, or genuinely curious about the format.",
+        a: "No. The daters on stage are South Asian singles, and the audience is open to everyone. Bring your friends.",
       },
       {
-        q: "Can I apply to be on the show before an Austin date is announced?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Austin applicants will be prioritized when we confirm a date.",
+        q: "Can I apply before an Austin show is booked?",
+        a: "Yes. Fill out the application now and it stays good for 12 months. When we cast locally, Austin applicants come first.",
       },
       {
         q: "Is there Indian speed dating in Austin?",
-        a: "Barely. Austin's desi singles scene runs on tech happy hours and the occasional Bollywood night, with speed dating almost nonexistent. A live comedy dating show lands here exactly because the city loves live formats and has nowhere for its South Asian singles to actually meet.",
+        a: "Barely. The desi singles scene here is mostly tech happy hours and the occasional Bollywood night. A live comedy dating show suits a city that already loves going out to see things live.",
       },
       {
         q: "Where do South Asian singles in Austin hang out?",
-        a: "The Domain bars, Rainey Street, cricket leagues, UT South Asian orgs and tech campus affinity groups. Plenty of proximity, no intentional singles space. That is the gap.",
+        a: "Bars at the Domain, Rainey Street, cricket leagues, South Asian groups at UT and affinity groups at the tech companies. Lots of places to be near each other, none meant for meeting.",
       },
       {
         q: "Will the show feel like Austin or like an import?",
-        a: "Every stop is cast locally, so the daters, the volunteers and the roast material are Austin's own. New York built the format. Austin supplies the weird.",
+        a: "Like Austin. Every stop is cast locally, so the daters, the volunteers and the jokes come from here.",
       },
     ],
     sections: [
@@ -303,27 +303,27 @@ export const usSouthTexasCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to San Antonio?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. San Antonio's medical and military communities make it a strong candidate.",
+        a: "Not booked yet. San Antonio's medical and military communities have it on our list. Join the waitlist to hear when there's a date.",
       },
       {
         q: "Where would the show be held?",
-        a: "Venue TBD. We are evaluating spaces accessible to the Stone Oak, Alamo Heights, and UTSA communities. Waitlist members will be first to know.",
+        a: "No venue yet. We're looking for one that's easy from Stone Oak, Alamo Heights and UTSA, and the waitlist will hear first.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. San Antonio applicants will be prioritized when we confirm a date.",
+        a: "Yes. Applications are open and stay active for 12 months. If you're one of our San Antonio applicants, you're near the front of the line for a show here.",
       },
       {
         q: "Is there Indian speed dating in San Antonio?",
-        a: "San Antonio's desi singles get community gatherings and a drive up I-35 for anything else. A local show ends the Austin dependency and gives the Medical Center crowd a night that fits between shifts.",
+        a: "Not much. Desi singles here get community gatherings and a drive up I-35 to Austin for anything else. The show is a blind date on stage, an audience vote and a mixer, with no highway involved.",
       },
       {
         q: "Where do South Asian singles in San Antonio actually meet?",
-        a: "The South Texas Medical Center, UTSA and UT Health circles, the military medicine community and Stone Oak family events. Everyone is busy saving lives or serving, and nobody built them a social scene. We travel.",
+        a: "The South Texas Medical Center, UTSA and UT Health circles, the military medicine community and family events in Stone Oak.",
       },
       {
         q: "Will the military desi community fit in here?",
-        a: "Completely. San Antonio's military medicine ecosystem includes a real South Asian contingent, and a live show is the rare event that works whether you have been in town three weeks or thirty years.",
+        a: "Yes. A live show works the same whether you've been in town three weeks or thirty years, and nobody needs to know anyone to enjoy it.",
       },
     ],
     sections: [
@@ -382,27 +382,27 @@ export const usSouthTexasCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to College Station?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. The size of A&M's desi community makes this a strong candidate.",
+        a: "No date yet. A&M's desi community is big enough that College Station is on our list. Join the waitlist and we'll tell you when it's booked.",
       },
       {
         q: "Is this for students or working professionals?",
-        a: "Both. The show attracts singles in their 20s and 30s. Grad students, undergrads, and professionals in the area are all welcome.",
+        a: "Both. Undergrads, grad students and people working in the area are welcome, and most of the crowd is in their 20s and 30s.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. College Station applicants will be prioritized when we confirm a date.",
+        a: "Yes. Apply any time and your application stays active for 12 months. College Station applicants are who we look at first for a local show.",
       },
       {
         q: "Is there Indian speed dating in College Station?",
-        a: "Aggieland has grad mixers and ISA events, which produce study partners at a 100% rate and dates at approximately zero. A live show with real blind dates is the missing format, and isolated campuses are where it hits hardest.",
+        a: "Not really. There are grad mixers and ISA events, which are good for finding study partners. A real blind date on stage is a different thing.",
       },
       {
         q: "Where do Texas A&M desi students actually meet?",
-        a: "Zachry's engineering floors, the MSC, Northgate on weekends and apartment complexes that are unofficially Indian graduate housing. Massive pool, zero visibility, one hour and a half from any alternative. Prime conditions for us.",
+        a: "In Zachry, at the MSC, on Northgate on weekends and in the apartment complexes that are unofficially Indian grad housing.",
       },
       {
         q: "Would Aggies actually volunteer to date on stage?",
-        a: "Aggies invented half the audience participation traditions in Texas. Yes. The volunteer problem in College Station will be too many hands, and we are prepared for that.",
+        a: "We'd bet on it. We ask the audience for volunteers at every show, and Aggies aren't known for sitting quietly.",
       },
     ],
     sections: [
@@ -462,27 +462,27 @@ export const usSouthTexasCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to Oklahoma City?",
-        a: "No date confirmed yet. We are gauging interest through the waitlist. The OU and OSU communities make OKC a candidate.",
+        a: "Not yet. OU and OSU are why Oklahoma City is on our list. Join the waitlist to hear when there's a date.",
       },
       {
         q: "Will people come from Norman and Stillwater?",
-        a: "Yes. OKC shows would draw from the broader Oklahoma metro including Norman, Stillwater, and Edmond.",
+        a: "We expect so, and from Edmond too. An OKC show is meant for the whole area.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. Oklahoma applicants will be prioritized when we confirm a date.",
+        a: "Yes, and there's no reason to wait. Applications stay active for 12 months, and we start with Oklahoma applicants when we cast a show here.",
       },
       {
         q: "Is there Indian speed dating in Oklahoma City?",
-        a: "Oklahoma has never had a desi singles event. Between OU, OSU and the OKC professional scene, the audience exists. The first show becomes the community's calendar anchor by default.",
+        a: "Not that we've found. The singles are here, between OU, OSU and people working in the city. The show gives them a night: a blind date on stage, a vote and a mixer.",
       },
       {
         q: "Where do South Asian singles in OKC actually meet?",
-        a: "OU Health circles, Norman's campus orbit, Edmond community events and Paseo district weekends. The scene is scattered across a metro and two college towns, all within an hour of one central room.",
+        a: "OU Health circles, around campus in Norman, community events in Edmond and weekends in the Paseo. The scene is spread over one metro and two college towns.",
       },
       {
-        q: "Would Norman and Stillwater both show up?",
-        a: "A bedlam-neutral OKC venue is the diplomatic answer, and yes. The rivalry pauses for exactly one night, or becomes the best audience vote dynamic on the entire tour.",
+        q: "Will the OU and OSU crowds get along for one night?",
+        a: "We'll find out. Either the rivalry takes the night off or it makes the audience vote a lot more fun.",
       },
     ],
     sections: [
@@ -548,27 +548,27 @@ export const usSouthTexasCities: Record<string, CityData> = {
     faqItems: [
       {
         q: "When is Garam Masala Dating coming to New Orleans?",
-        a: "No date confirmed yet. NOLA is a unique tour stop candidate. Join the waitlist to be notified first.",
+        a: "No date yet. New Orleans would be a special stop for us. Join the waitlist and we'll email you when it's booked.",
       },
       {
         q: "Is the desi community in New Orleans big enough for this?",
-        a: "The show draws from the broader region and the cultural energy of NOLA makes up for size. Expect attendees from across Louisiana and nearby states.",
+        a: "It's small, but the show draws from the wider region too. We expect people from across Louisiana and nearby states.",
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now. Applications stay active for 12 months. New Orleans applicants will be prioritized when we confirm a date.",
+        a: "Yes. Send in an application whenever you like. It stays active for 12 months, and New Orleans applicants get the first look for a show here.",
       },
       {
         q: "Is there Indian speed dating in New Orleans?",
-        a: "NOLA has an event for everything except this. The desi community is small, the city's appetite for live formats is infinite and the first desi dating show here will be a cultural event more than a singles event. Both is the goal.",
+        a: "New Orleans has an event for almost everything, but we haven't found this one. The community is small and the city loves a live show, so a comedy dating night should fit right in.",
       },
       {
         q: "Where do South Asian singles in New Orleans actually meet?",
-        a: "Tulane and LSU Health circles, Ochsner's medical machine, Metairie community events and festival season, where everyone meets everyone and remembers nothing. A show gives the scene one intentional night with name recall.",
+        a: "Tulane and LSU Health circles, Ochsner, community events in Metairie and festival season, where everyone meets everyone and remembers none of it.",
       },
       {
         q: "Will the show have NOLA flavor?",
-        a: "The format stays, the city seasons it. Expect a second line energy in the audience votes and a mixer that does not acknowledge closing time, because this is New Orleans and neither will we.",
+        a: "Yes. The format stays the same and the daters and crowd are local, so the night ends up sounding like New Orleans.",
       },
     ],
     sections: [

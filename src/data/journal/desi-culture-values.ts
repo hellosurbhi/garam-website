@@ -7,7 +7,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "Doctor. IIT grad. Nice family. Vegetarian. Good on paper, utterly wrong for you. Why South Asian dating optimizes for family approval over real compatibility and how to stop.",
     datePublished: "2026-08-16",
-    dateModified: "2026-11-16",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Doctor. IIT grad. Nice family. Vegetarian. Good on paper. Utterly wrong for you. You already know this. So why are you still swiping on them?",
@@ -41,7 +41,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I run Garam Masala Dating, a live comedy dating show that puts real desi singles in front of each other every week in NYC. I’ve watched hundreds of people who are technically perfect for each other on paper have absolutely zero chemistry. I’ve also watched people who don’t match on a single traditional criterion completely light up when they meet. The paper is almost never the story.",
+        text: "I run Garam Masala Dating, a live comedy dating show that puts real desi singles in front of each other in NYC. I’ve watched hundreds of people who are technically perfect for each other on paper have absolutely zero chemistry. I’ve also watched people who don’t match on a single traditional criterion completely light up when they meet. The paper is almost never the story.",
       },
       {
         type: "h2",
@@ -157,7 +157,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
     metaDescription:
       "South Asian women in their late 20s and 30s are increasingly choosing not to rush. Here’s what’s actually driving it and what it means for the desi dating ecosystem.",
     datePublished: "2026-10-05",
-    dateModified: "2026-10-05",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "The aunties are worried. South Asian women in their late 20s and 30s are increasingly choosing not to rush. Here’s what’s driving it.",
@@ -275,7 +275,7 @@ export const desiCultureValuesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The women who are choosing to date later are not settling. They are refusing to settle. Those are different things. And from where I sit watching real connections form at a live dating show in <a href='/cities/manhattan'>Manhattan</a> every week, I can tell you that when they finally find the right person, it’s unmistakable. Worth the wait every single time.",
+        text: "The women who are choosing to date later are not settling. They are refusing to settle. Those are different things. And from where I sit watching real connections form at a live dating show in <a href='/cities/manhattan'>Manhattan</a>, I can tell you that when they finally find the right person, it’s unmistakable. Worth the wait every single time.",
       },
     ],
   },

@@ -273,7 +273,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
     metaDescription:
       "You watched your immigrant parents navigate marriage in a country that did not always welcome them. You absorbed more than you know. Here's how to see those patterns clearly.",
     datePublished: "2026-08-21",
-    dateModified: "2026-11-21",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You watched them navigate a marriage across cultures, with different relationship models than their parents, in a country that didn't always welcome them. You absorbed everything.",
@@ -383,7 +383,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "You have more choices than they did. You can build a relationship that is pragmatic and emotionally open. That is stable and romantically alive. That honors the community and also honors your own inner life. That is not a departure from what they built. It is what they built it for, so you could go further. Come talk about all of this with people who get it. Garam Masala Dating is in <a href='/cities/manhattan'>NYC</a> every week. Tickets at <a href='/'>garammasaladating.com</a>.",
+        text: "You have more choices than they did. You can build a relationship that is pragmatic and emotionally open. That is stable and romantically alive. That honors the community and also honors your own inner life. That is not a departure from what they built. It is what they built it for, so you could go further. Come talk about all of this with people who get it. Garam Masala Dating calls <a href='/cities/manhattan'>NYC</a> home. Check upcoming dates at <a href='/'>garammasaladating.com</a>.",
       },
     ],
   },
@@ -630,7 +630,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
     metaDescription:
       "This is not about choosing your partner over your family. It's about making sure your family doesn't become the reason you never find one. Here's how to actually set limits that hold.",
     datePublished: "2026-09-11",
-    dateModified: "2026-12-11",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "This is not about choosing your partner over your family. It’s about making sure your family doesn’t become the reason you never find one.",
@@ -736,7 +736,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is worth naming directly: not holding your own limits has a real cost, and it is a cost paid primarily by you. Come talk to South Asians navigating exactly this. Garam Masala Dating in <a href='/cities/manhattan'>NYC</a> is every week at City Winery NYC. Tickets at <a href='/'>garammasaladating.com</a>.",
+        text: "This is worth naming directly: not holding your own limits has a real cost, and it is a cost paid primarily by you. Come talk to South Asians navigating exactly this. Garam Masala Dating plays at City Winery NYC in <a href='/cities/manhattan'>Manhattan</a>. Check upcoming dates at <a href='/'>garammasaladating.com</a>.",
       },
     ],
   },
@@ -978,7 +978,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
     metaDescription:
       "Managing your dating life while managing your family's expectations while managing your own feelings is a full-time job nobody pays you for. Here's what the invisible labor of desi dating actually looks like.",
     datePublished: "2026-11-07",
-    dateModified: "2026-11-07",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Managing your dating life while managing your family’s expectations while managing your own feelings is a full-time job nobody pays you for.",
@@ -1088,7 +1088,7 @@ export const mentalHealthDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That is what Garam Masala Dating offers in <a href='/cities/manhattan'>NYC</a> every week. A room full of South Asian singles who get it. Who have done the same cognitive math and arrived at the same exhaustion and are still trying anyway. Tickets at <a href='/'>garammasaladating.com</a>.",
+        text: "That is what Garam Masala Dating offers in <a href='/cities/manhattan'>NYC</a>. A room full of South Asian singles who get it. Who have done the same cognitive math and arrived at the same exhaustion and are still trying anyway. Check upcoming dates at <a href='/'>garammasaladating.com</a>.",
       },
     ],
   },

@@ -111,19 +111,19 @@ export const bollywoodPosts: JournalPost[] = [
   },
   {
     slug: "bollywood-movies-dating-2026",
-    title: "Bollywood Movies That Actually Show What Dating Is Like in 2026",
-    seoTitle: "Bollywood Movies About Modern Dating 2026",
+    title: "Bollywood Movies That Actually Show What Dating Is Like in 2027",
+    seoTitle: "Bollywood Movies About Modern Dating 2027",
     metaDescription:
       "Forget 90s fantasy. These modern Bollywood films actually get what dating looks like now, apps, independence, ambiguity, and choosing yourself.",
     datePublished: "2026-06-15",
-    dateModified: "2026-08-23",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Most Bollywood dating content is a fantasy from a decade that no longer exists. But a handful of recent films get it right, the app fatigue, the blurry boundaries, the question of what you actually want.",
     body: [
       {
         type: "p",
-        text: "Most Bollywood dating content is a fantasy from a decade that no longer exists. The hero sees the heroine once and knows. They sing a song on a Swiss hillside. They fight a disapproving family. Love conquers all. Credits roll. None of that maps onto what desi dating actually looks like in 2026, which involves app fatigue, situationships, long-distance complications, and the very real question of whether you even want to be in a relationship right now.",
+        text: "Most Bollywood dating content is a fantasy from a decade that no longer exists. The hero sees the heroine once and knows. They sing a song on a Swiss hillside. They fight a disapproving family. Love conquers all. Credits roll. None of that maps onto what desi dating actually looks like going into 2027, which involves app fatigue, situationships, long-distance complications and the very real question of whether you even want to be in a relationship right now.",
       },
       {
         type: "h2",
@@ -131,7 +131,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Gehraiyaan is messy in the exact ways modern relationships are messy. Alisha is financially stuck, emotionally unfulfilled, and in a relationship that\u2019s comfortable but not growing. When she falls for Zain, the film doesn\u2019t frame it as destiny. It frames it as two people making a bad decision because their actual lives aren\u2019t working. That\u2019s a remarkably accurate portrait of how emotional affairs start in 2026: not because someone is evil, but because they\u2019re lonely in a situation that looks fine from the outside.",
+        text: "Gehraiyaan is messy in the exact ways modern relationships are messy. Alisha is financially stuck, emotionally unfulfilled and in a relationship that\u2019s comfortable but not growing. When she falls for Zain, the film doesn\u2019t frame it as destiny. It frames it as two people making a bad decision because their actual lives aren\u2019t working. That\u2019s a remarkably accurate portrait of how emotional affairs start now: not because someone is evil, but because they\u2019re lonely in a situation that looks fine from the outside.",
       },
       {
         type: "p",
@@ -147,7 +147,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is the core tension of desi dating apps right now. You build a profile that performs the acceptable version of yourself. Then you go on a date with someone who swiped on that performance. Then you have to figure out whether the real version of you is someone they\u2019d also choose. Tamasha got there before the apps did.",
+        text: "This is the core tension of desi dating apps right now. You build a profile that performs the acceptable version of yourself. Then you go on a date with someone who swiped on that performance. Then you have to figure out whether the real version of you is someone they\u2019d also choose. Tamasha understood that problem early.",
       },
       {
         type: "h2",
@@ -159,7 +159,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That balance, both people choosing, not one person pursuing while the other yields, is genuinely rare in Bollywood. It\u2019s also exactly what dating in 2026 looks like when it\u2019s working.",
+        text: "That balance, both people choosing, not one person pursuing while the other yields, is genuinely rare in Bollywood. It\u2019s also exactly what dating looks like now when it\u2019s working.",
       },
       {
         type: "h2",
@@ -171,11 +171,11 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That negotiation is the reality for most South Asian singles in 2026. You\u2019re not just choosing a person. You\u2019re choosing their people. Rocky Aur Rani Kii Prem Kahaani is the most accurate mainstream Bollywood depiction of that process I\u2019ve seen in years.",
+        text: "That negotiation is the reality for most South Asian singles going into 2027. You\u2019re not just choosing a person. You\u2019re choosing their people. Rocky Aur Rani Kii Prem Kahaani is the most accurate mainstream Bollywood depiction of that process I\u2019ve seen in years.",
       },
       {
         type: "h2",
-        text: "What makes a dating film feel real in 2026",
+        text: "What makes a dating film feel real in 2027",
       },
       {
         type: "p",
@@ -197,7 +197,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         q: "Do Bollywood movies show online dating or apps?",
-        a: "Very few. Bollywood has been slow to incorporate dating apps as a narrative element. Gehraiyaan touches on modern relationship patterns without centering apps. The digital dating reality is mostly absent from Bollywood's mainstream output as of 2026.",
+        a: "Some do, though apps are still a small part of mainstream Bollywood as of late 2026. Gehraiyaan looks at modern relationship patterns without centering apps. Kho Gaye Hum Kahan (2023) goes further, with a main character who is a serial dater on Tinder.",
       },
       {
         q: "Why doesn't Bollywood reflect modern South Asian dating?",
@@ -487,7 +487,7 @@ export const bollywoodPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you\u2019re navigating the arranged vs. love marriage question right now, read about <a href='/journal/modern-arranged-marriage-2026'>what modern arranged marriage actually looks like in 2026</a>, because it\u2019s changed significantly from what any of these films show.",
+        text: "If you\u2019re navigating the arranged vs. love marriage question right now, read about <a href='/journal/modern-arranged-marriage-2026'>what modern arranged marriage actually looks like in 2027</a>, because it\u2019s changed significantly from what any of these films show.",
       },
       {
         type: "p",

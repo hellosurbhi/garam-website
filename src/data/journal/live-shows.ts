@@ -9,21 +9,21 @@ import type { JournalPost } from "./types";
 export const liveShowsPosts: JournalPost[] = [
   {
     slug: "live-dating-shows-nyc-2026",
-    title: "Live Dating Shows in NYC: Every Show Compared (2026)",
-    seoTitle: "Live Dating Shows in NYC: The 2026 Guide",
+    title: "Live Dating Shows in NYC: Every Show Compared (2027)",
+    seoTitle: "Live Dating Shows in NYC: The 2027 Guide",
     metaDescription:
       "Every live dating show in NYC compared by someone who runs one. UpDating, Tinder Live, Garam Masala Dating and more: formats, prices, what to expect.",
     datePublished: "2026-07-06",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "New York is the live dating show capital of the world. Nowhere else can you watch strangers fall for each other on stage on any given week, and I say that as someone who runs one of these shows and goes to all the others.",
+      "New York has several live dating shows to choose from, and I say that as someone who runs one of these shows and goes to the others.",
     keyTakeaway:
-      "NYC's main live dating shows are Garam Masala Dating (a desi comedy dating show and singles mixer, open to everyone), UpDating (blindfolded blind dates) and Tinder Live (a comedy show about dating apps). Garam Masala Dating is the only one built so the audience gets to date too.",
+      "NYC's main live dating shows are Garam Masala Dating (a desi comedy dating show and singles mixer, open to everyone), UpDating (blindfolded blind dates) and Tinder Live (a comedy show about dating apps). Garam Masala Dating ends the night with a singles mixer so the audience can date too.",
     faqs: [
       {
         q: "What live dating shows are running in NYC right now?",
-        a: "The main recurring live dating shows in NYC are Garam Masala Dating (a comedy dating show and singles mixer focused on South Asian daters, open to everyone), UpDating (blind dates where the daters wear blindfolds) and Tinder Live with Lane Moore (a comedy show built around swiping through real dating apps on stage). Beyond those, comedy clubs and bars host one-off dating formats throughout the year.",
+        a: "The main recurring live dating shows in NYC are Garam Masala Dating (a comedy dating show and singles mixer focused on South Asian daters, open to everyone), UpDating (blind dates where the daters wear blindfolds) and Tinder Live with Lane Moore (a touring comedy show that plays New York, built around swiping through real dating apps on stage). Beyond those, comedy clubs and bars host one-off dating formats throughout the year.",
       },
       {
         q: "What is the difference between UpDating and Garam Masala Dating?",
@@ -31,7 +31,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "How much do live dating show tickets cost in NYC?",
-        a: "Most live dating shows in NYC run between $15 and $40 depending on the venue and how early you buy. Garam Masala Dating tickets start around $15 and the after show singles mixer is included with your ticket.",
+        a: "Most live dating shows in NYC run between about $15 and $45 depending on the venue and how early you buy. Garam Masala Dating tickets start around $15 and the after show singles mixer is included with your ticket.",
       },
       {
         q: "Can I get pulled on stage at a live dating show?",
@@ -50,7 +50,7 @@ export const liveShowsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "New York is the live dating show capital of the world. Nowhere else can you watch strangers fall for each other on stage on any given week, and I say that as someone who runs one of these shows and goes to all the others. This is the guide I wish existed when people ask me, usually mid mixer with a drink in hand, what else is out there.",
+        text: "New York has several live dating shows to choose from, and I say that as someone who runs one of these shows and goes to the others. This is the guide I wish existed when people ask me, usually mid mixer with a drink in hand, what else is out there.",
       },
       {
         type: "p",
@@ -62,7 +62,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "A live dating show is exactly what it sounds like. Real singles, a real stage, a real audience, zero editing. No producers cutting to a confessional, no season long arc, no waiting for episodes to drop. Someone shoots their shot in front of a room full of people and you are there when it lands or when it spectacularly does not. The format traces back to The Dating Game in the 1960s, but the live comedy version happening in NYC right now is faster, rowdier and much more honest.",
+        text: "A live dating show is exactly what it sounds like. Real singles, a real stage, a real audience, zero editing. No producers cutting to a confessional, no season long arc, no waiting for episodes to drop. Someone shoots their shot in front of a room full of people and you are there when it lands or when it spectacularly does not. The live comedy version happening in NYC right now is fast, rowdy and honest.",
       },
       {
         type: "p",
@@ -74,7 +74,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Full disclosure, this one is mine, so let me tell you exactly what it is and who it is for. Two real singles meet for the first time on stage and go on a blind date in front of 250 people. My co-host Wyatt and I steer the date with stand-up, games and crowd work. The audience votes on a second date. Then the venue flips into a singles mixer and the whole room gets to do what they just watched. City Winery NYC in Manhattan is home base, and the show tours to <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/edison'>Edison</a>, <a href='/cities/los-angeles'>Los Angeles</a> and <a href='/cities/san-francisco'>San Francisco</a>.",
+        text: "Full disclosure, this one is mine, so let me tell you exactly what it is and who it is for. Two real singles meet for the first time on stage and go on a blind date in front of 250 people. My co-host Wyatt and I steer the date with stand-up, games and crowd work. The audience votes on a second date. Then the venue flips into a singles mixer and the whole room gets to do what they just watched. City Winery NYC in Manhattan is home base. The 2027 dates confirmed so far are <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco.",
       },
       {
         type: "p",
@@ -86,11 +86,11 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "UpDating is the longest running blindfolded dating show in NYC, created by comedians Harrison Forman and Brandon Berman. The gimmick is great: two daters sit on stage wearing blindfolds, so their first impressions are built entirely on voice and personality. The audience sees everything. The daters see nothing. At the reveal, the room loses its mind every single time.",
+        text: "UpDating is a blindfolded dating show created by comedians Harrison Forman and Brandon Berman, with New York dates at The Loft at City Winery. The gimmick is great: two daters sit on stage wearing blindfolds, so their first impressions are built entirely on voice and personality. The audience sees everything. The daters see nothing. At the reveal, the room loses its mind every single time.",
       },
       {
         type: "p",
-        text: "I have respect for what UpDating built. It proved New York would show up for live dating as entertainment. Where it differs from us: the night is designed around watching the daters rather than getting the audience mingling, and the vibe is general NYC rather than culturally specific. If you want pure spectator sport, UpDating delivers. If you want to be a participant in the room's romantic economy, that is our lane.",
+        text: "I have respect for what UpDating built. It proved New York would show up for live dating as entertainment. Where it differs from us: its night centers on the blindfolded date with some audience participation, and the vibe is general NYC rather than culturally specific. If that blindfold premise is what grabs you, UpDating delivers. If you want a singles mixer built around South Asian daters, that is our lane.",
       },
       {
         type: "h2",
@@ -98,11 +98,15 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Tinder Live is comedian Lane Moore swiping through real dating app profiles on a giant screen while the audience votes on matches and drafts messages together. Nobody goes on an actual date on stage. It is a comedy show about dating apps rather than a dating show, and it is very funny. Moore has been running it for over a decade and tours it nationally.",
+        text: "Tinder Live is comedian Lane Moore swiping through real dating app profiles on a giant screen while the audience votes on matches and drafts messages together. Nobody goes on an actual date on stage. It is a comedy show about dating apps rather than a dating show, and it is very funny. Moore has run it for years, with a long-running monthly residency in New York and tour dates across the US and Canada.",
       },
       {
         type: "p",
         text: "Go if you want to laugh at the apps you are trapped in. Do not go expecting to meet someone, because the format is a performance, not a mixer. It pairs well with a group of friends who have strong opinions about bios.",
+      },
+      {
+        type: "p",
+        text: "Also on the calendar: Love Isn't Blind, a touring live dating show where the men can't speak, lists a Brooklyn date at littlefield on March 5, 2027.",
       },
       {
         type: "h2",
@@ -118,7 +122,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want to watch chaos with zero chance of participating, UpDating. If you want comedy about dating rather than actual dating, Tinder Live. If you want a show that ends with you actually meeting people, and especially if you are South Asian or curious about the culture, <a href='/tickets'>come to Garam Masala Dating</a>. Bring friends to any of them. Live dating shows are the rare night out that works as a date, a friend hang or a solo mission.",
+        text: "If you want blindfolded dates with some audience participation, UpDating. If you want comedy about dating rather than actual dating, Tinder Live. If you want a show that ends with you actually meeting people, and especially if you are South Asian or curious about the culture, <a href='/tickets'>come to Garam Masala Dating</a>. Bring friends to any of them. Live dating shows are the rare night out that works as a date, a friend hang or a solo mission.",
       },
       {
         type: "h2",
@@ -126,13 +130,13 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Every show on this list sells through its own site or Eventbrite. Ours sell out most weeks, so <a href='/tickets'>grab tickets early</a>. And if reading this made you think you should be the one on stage instead of in the seats, <a href='/apply'>apply to be a contestant</a>. We cast from the audience at every single show.",
+        text: "Each show sells tickets through its own listing, so check the organizer or venue page (UpDating sells its City Winery dates through the venue). Ours do sell out, so <a href='/tickets'>grab tickets early</a>. And if reading this made you think you should be the one on stage instead of in the seats, <a href='/apply'>apply to be a contestant</a>. We cast from the audience at every single show.",
       },
     ],
     ctaConfig: {
       intent: "show",
       topCta: {
-        text: "See this week's shows",
+        text: "See upcoming shows",
         href: "/tickets",
         ctaId: "tickets",
         variant: "primary",
@@ -157,22 +161,22 @@ export const liveShowsPosts: JournalPost[] = [
     title: "Shows Like Love Island You Can Actually Attend in Person",
     seoTitle: "Shows Like Love Island You Can Attend in Person",
     metaDescription:
-      "Love Island but live, in a room, with you in it. The dating shows you can actually attend in 2026, how tickets work and how to end up on stage yourself.",
+      "Love Island but live, in a room, with you in it. The dating shows you can actually attend in 2027, how tickets work and how to end up on stage yourself.",
     datePublished: "2026-04-04",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Every summer the same thing happens. Love Island takes over the group chat, everyone picks a couple to defend like a legal client, and then the season ends and leaves a hole in your week where the drama used to live.",
     keyTakeaway:
-      "You cannot attend Love Island, which films on a closed set, but you can attend a live dating show, which is the in-person version of reality dating TV. Real singles date on stage while you watch, react and vote. In NYC, Garam Masala Dating and UpDating both run this format with tickets from around $15.",
+      "Most reality dating TV films out of public reach, apart from occasional finales and special events, but you can attend a live dating show, which is the in-person version of reality dating TV. Real singles date on stage while you watch, react and vote. In NYC, Garam Masala Dating and UpDating both run this format with tickets from around $15.",
     faqs: [
       {
         q: "Can you attend Love Island in person?",
-        a: "No. Love Island films on a closed villa set with no studio audience, so there is no way to attend a taping. The closest in person equivalent is a live dating show, where real singles date on stage in front of an audience that reacts and votes in real time.",
+        a: "Not the regular episodes. Love Island films on a closed villa set. Some dating franchises do hold special audience events, such as the live audience at Netflix's Love Is Blind season 6 reunion. The closest in person equivalent is a live dating show, where real singles date on stage in front of an audience that reacts and votes in real time.",
       },
       {
         q: "What dating shows can you actually attend?",
-        a: "Live dating shows are built for audiences. In NYC that includes Garam Masala Dating, a live comedy dating show where two singles go on a blind date on stage in front of 250 people followed by a singles mixer, and UpDating, where daters wear blindfolds. Tickets are typically $15 to $40 and sell through Eventbrite or the show's own site.",
+        a: "Live dating shows are built for audiences. In NYC that includes Garam Masala Dating, a live comedy dating show where two singles go on a blind date on stage in front of 250 people followed by a singles mixer, and UpDating, where daters wear blindfolds. Tickets typically run $15 to $45 and sell through the show's or venue's ticket page.",
       },
       {
         q: "Is there a live version of Love Island?",
@@ -180,7 +184,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "How do I get on a dating show like Love Island?",
-        a: "TV shows cast through long application processes and months of filming. Live dating shows cast continuously and the barrier is much lower. Garam Masala Dating takes applications year round at garammasaladating.com/apply and also casts volunteers directly from the audience at every show.",
+        a: "TV shows cast through their own producers’ application processes. Live dating shows cast continuously and the barrier is much lower. Garam Masala Dating takes applications year round at garammasaladating.com/apply and also casts volunteers directly from the audience at every show.",
       },
     ],
     relatedSlugs: [
@@ -203,7 +207,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Love Island, Love Is Blind, Too Hot to Handle, The Bachelor: all of them film on closed sets. No audience, no visitors, no tickets. The drama you watch was shot months ago and shaped by an edit. Even the reunion specials mostly tape without a public audience. The entire genre is designed to be consumed through a screen, which is wild when you realize the thing that makes it addictive, real people risking real rejection, works even better with a crowd in the room.",
+        text: "Love Island, Love Is Blind, Too Hot to Handle, The Bachelor: they mostly film on closed sets, and you cannot just buy a ticket to a regular episode. Some franchises open a reunion or a group date to audience applications, but those are special occasions. What you watch is shaped by an edit. The entire genre is designed to be consumed through a screen, which is wild when you realize the thing that makes it addictive, real people risking real rejection, works even better with a crowd in the room.",
       },
       {
         type: "h2",
@@ -215,7 +219,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "You also get the part Love Island only simulates: influence. Islanders get dumped by public vote after the fact. At a live show the audience reacts in real time and votes on the spot. At <a href='/tickets'>Garam Masala Dating</a> the crowd decides whether the daters should get a second date, and the room erupts either way. You are not watching the jury. You are the jury.",
+        text: "You also get influence in the room. Love Island viewers vote from home and those votes can change what happens in the villa. At a live show the audience reacts in real time and votes on the spot. At <a href='/tickets'>Garam Masala Dating</a> the audience votes on a second date, then the daters decide, and the room erupts either way. You are not watching from home. You are part of it.",
       },
       {
         type: "h2",
@@ -227,7 +231,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want the blindfolded version, UpDating in NYC has daters build first impressions on voice alone before the big reveal. Different mechanic, same live wire energy. Between the two of us, New York currently has more attendable dating show formats than any city on earth.",
+        text: "If you want the blindfolded version, UpDating in NYC has daters build first impressions on voice alone before the big reveal. Different mechanic, same live wire energy. That gives New York very different formats you can actually attend.",
       },
       {
         type: "h2",
@@ -235,7 +239,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "You might be right. TV casting is a months long funnel with psych evals and NDAs. Live show casting is a form and a conversation. We read every application at <a href='/apply'>garammasaladating.com/apply</a>, and we also pull volunteers from the audience at every show, which means buying a ticket is technically the shortest path to being on a dating show in America. Several of our best dates started as someone in row four raising a hand.",
+        text: "You might be right. TV casting is a formal process run by a production company. Live show casting is a form and a conversation. We read every application at <a href='/apply'>garammasaladating.com/apply</a>, and we also pull volunteers from the audience at every show, which means buying a ticket is a very direct way onto the stage. Several of our best dates started as someone in row four raising a hand.",
       },
       {
         type: "h2",
@@ -276,7 +280,7 @@ export const liveShowsPosts: JournalPost[] = [
     metaDescription:
       "A comedy dating show puts real singles on a first date on stage while comedians host and the audience votes. Here's how the format works and why it's exploding.",
     datePublished: "2026-04-05",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "A comedy dating show is a live event where real singles go on an actual first date on stage while comedians host and a full audience watches, reacts and votes. No scripts, no edit, no second takes.",
@@ -328,7 +332,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The DNA goes back to The Dating Game in 1965, the first show to turn courtship into a spectator sport. Reality TV spent the next sixty years moving dating further from the audience: villas, pods, production bubbles, six month NDAs. The live comedy version is the correction. Comedians started hosting real blind dates on stage in clubs because the material was better than anything they could write, and audiences discovered that watching two real people flirt from thirty feet away beats any edited version of the same thing.",
+        text: "Much of reality TV moves dating away from live audiences: villas, pods and production bubbles. The live comedy version is the correction. Comedians started hosting real blind dates on stage in clubs because the material was better than anything they could write, and audiences discovered that watching two real people flirt from thirty feet away beats any edited version of the same thing.",
       },
       {
         type: "h2",
@@ -348,7 +352,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Expect stand-up from the hosts, at least one date that goes gloriously off the rails, audience voting and a lot of crowd work. Come with friends or come alone, both work. Drinks are usually available. Nobody makes you participate, though at our show the bravest audience members can volunteer to steal their way on stage, and some of our most legendary dates started exactly that way. Tickets for most comedy dating shows run $15 to $40. The night usually stretches past the listed runtime because nobody wants to leave.",
+        text: "Expect stand-up from the hosts, at least one date that goes gloriously off the rails, audience voting and a lot of crowd work. Come with friends or come alone, both work. Drinks are usually available. Nobody makes you participate, though at our show the bravest audience members can volunteer to steal their way on stage, and some of our most legendary dates started exactly that way. Tickets for most comedy dating shows run $15 to $45. The night usually stretches past the listed runtime because nobody wants to leave.",
       },
       {
         type: "h2",
@@ -356,7 +360,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "NYC is the epicenter. City Winery NYC in Manhattan is home base for Garam Masala Dating, with shows in <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/los-angeles'>Los Angeles</a> and <a href='/cities/san-francisco'>San Francisco</a>, with a desi flavor and an audience that is fully mixed. Other cities are joining the map fast, and if yours is not on it yet you can <a href='/cities'>check your city</a> and join the waitlist. The format is spreading for a simple reason: every city has singles and every city has comedians. All it takes is a stage.",
+        text: "NYC is the epicenter. City Winery NYC in Manhattan is home base for Garam Masala Dating, with 2027 dates confirmed so far in <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. If your city has no date yet, you can <a href='/cities'>check your city</a> and join the waitlist. The format is spreading for a simple reason: every city has singles and every city has comedians. All it takes is a stage.",
       },
     ],
     ctaConfig: {
@@ -384,33 +388,33 @@ export const liveShowsPosts: JournalPost[] = [
   },
   {
     slug: "dating-shows-you-can-attend-2026",
-    title: "Dating Shows You Can Actually Attend in 2026",
-    seoTitle: "Dating Shows You Can Attend in 2026",
+    title: "Dating Shows You Can Actually Attend in 2027",
+    seoTitle: "Dating Shows You Can Attend in 2027",
     metaDescription:
-      "You can't visit the villa, but you can be in the room. Every way to attend a dating show in 2026: live shows, city by city options and how to get cast.",
+      "You can't visit the villa, but you can be in the room. Every way to attend a dating show in 2027: live shows, city by city options and how to get cast.",
     datePublished: "2026-04-06",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Somewhere between season four of your favorite dating show and your hundredth app download, a thought arrives: I want to see this happen in real life. You can.",
     keyTakeaway:
-      "Reality dating shows film on closed sets you cannot attend, but live dating shows are built for audiences. In 2026 the deepest scene is NYC, home to Garam Masala Dating, with shows in Jersey City, Boston, Philadelphia, LA and San Francisco. Tickets run about $15 to $40, and you can apply to be a dater.",
+      "Reality dating shows mostly film on closed sets, but live dating shows are built for audiences. Going into 2027 you can see one in NYC, home to Garam Masala Dating, which has 2027 dates in Boston, Philadelphia, Manhattan and Toronto. Tickets run about $15 to $45, and you can apply to be a dater.",
     faqs: [
       {
         q: "Can you attend a dating show taping?",
-        a: "Reality dating shows like Love Island and Love Is Blind film on closed sets with no audience. The way to watch real dating as live entertainment is a live dating show, a format built specifically for audiences where real singles date on stage. NYC has multiple recurring shows and the format is spreading to other cities.",
+        a: "Regular episodes of reality dating shows like Love Island and Love Is Blind film on closed sets, though special events such as a reunion can include an audience, usually by application. The way to watch real dating as live entertainment is a live dating show, a format built specifically for audiences where real singles date on stage. NYC has multiple recurring shows and the format is spreading to other cities.",
       },
       {
-        q: "What cities have live dating shows in 2026?",
-        a: "New York City has the deepest scene. Garam Masala Dating calls Manhattan home and has expanded to Jersey City, Boston, Philadelphia, Edison, Los Angeles and San Francisco, growing city by city based on waitlist demand. Check garammasaladating.com/cities for your city.",
+        q: "What cities have live dating shows in 2027?",
+        a: "New York City has multiple recurring shows. Garam Masala Dating calls Manhattan home. Its confirmed 2027 dates so far are Boston on January 16, Philadelphia on January 17, Manhattan on January 29 and Toronto on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. Check garammasaladating.com/cities for your city.",
       },
       {
         q: "How do I get tickets to a live dating show?",
-        a: "Tickets sell through Eventbrite or the show's own website, typically $15 to $40. Popular shows sell out in advance, so buying early matters. Garam Masala Dating tickets are at garammasaladating.com/tickets.",
+        a: "Tickets sell through the show's or venue's ticket page, typically $15 to $45. Popular shows sell out in advance, so buying early matters. Garam Masala Dating tickets are at garammasaladating.com/tickets.",
       },
       {
         q: "How do I get cast on a dating show?",
-        a: "For TV, expect a long application process and months of filming. For live shows the funnel is short: Garam Masala Dating casts from an online application at garammasaladating.com/apply and pulls volunteers from the audience at every show. Attending is genuinely the fastest route to being on stage.",
+        a: "For TV, expect an application process run by the show’s producers. For live shows the funnel is short: Garam Masala Dating casts from an online application at garammasaladating.com/apply and pulls volunteers from the audience at every show. Attending puts you in the room where volunteers are picked.",
       },
     ],
     relatedSlugs: [
@@ -421,7 +425,7 @@ export const liveShowsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Somewhere between season four of your favorite dating show and your hundredth app download, a thought arrives: I want to see this happen in real life. You can. Not the villa, that one is a closed set guarded like a military installation. But real singles going on real dates in front of a live audience happens every week in America, tickets cost less than brunch and I run one of the shows, so consider this the insider map.",
+        text: "Somewhere between season four of your favorite dating show and your hundredth app download, a thought arrives: I want to see this happen in real life. You can. Not the villa, that one is a closed set. But real singles going on real dates in front of a live audience happens in America, tickets cost less than brunch and I run one of the shows, so consider this the insider map.",
       },
       {
         type: "h2",
@@ -429,15 +433,15 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Option one, be an audience member at a live dating show. This is the accessible one and what most of this guide covers. Option two, get cast as a dater, which at the live shows is far easier than television. Option three, TV audience tapings, which barely exist for dating formats anymore since the genre moved to closed sets and streaming. And before you file the live show under consolation prize, consider what it has over the televised version: no edit, real stakes and a crowd that shapes the date in real time.",
+        text: "Option one, be an audience member at a live dating show. This is the accessible one and what most of this guide covers. Option two, get cast as a dater, which at the live shows is far easier than television. Option three, apply for a TV audience event such as a reunion or a group date, which only comes up occasionally. And before you file the live show under consolation prize, consider what it has over the televised version: no edit, real stakes and a crowd that shapes the date in real time.",
       },
       {
         type: "h2",
-        text: "New York: the live dating institution",
+        text: "New York: where to start",
       },
       {
         type: "p",
-        text: "NYC is the only city where live dating has become a genuine institution. <a href='/cities/manhattan'>Garam Masala Dating calls Manhattan home</a>: two real singles on a blind date on stage, comedian hosts, 250 person crowd, audience vote and a singles mixer after where the room gets to shoot its own shots. UpDating runs blindfolded dates for a pure spectator experience. Tinder Live turns app swiping into a comedy show. You could see a different live dating format three weekends in a row without leaving the city.",
+        text: "If you are in NYC, you have several live formats to choose from. <a href='/cities/manhattan'>Garam Masala Dating calls Manhattan home</a>: two real singles on a blind date on stage, comedian hosts, 250 person crowd, audience vote and a singles mixer after where the room gets to shoot its own shots. UpDating runs blindfolded dates with some audience participation. Tinder Live turns app swiping into a comedy show.",
       },
       {
         type: "h2",
@@ -445,7 +449,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Live dating shows are following the audiences. Our own tour map currently includes <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/edison'>Edison</a>, <a href='/cities/los-angeles'>Los Angeles</a> and <a href='/cities/san-francisco'>San Francisco</a>, with new cities announced based on where demand is loudest. If your city is not on that list, the <a href='/cities'>city waitlist</a> is literally how we decide where to go next. Waitlist signups are votes.",
+        text: "Live dating shows are following the audiences. Our 2027 dates confirmed so far are <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. New cities are announced based on where demand is loudest. If your city has no date yet, the <a href='/cities'>city waitlist</a> is literally how we decide where to go next. Waitlist signups are votes.",
       },
       {
         type: "h2",
@@ -502,16 +506,16 @@ export const liveShowsPosts: JournalPost[] = [
     metaDescription:
       "Live dating show vs dating apps, compared by someone who runs one. Why a room full of real singles beats a week of swiping, and where apps still win.",
     datePublished: "2026-07-06",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "I've spent four years watching people meet at a live dating show and four years hearing them complain about the apps. The comparison is not close, but it is not one-sided either.",
     keyTakeaway:
-      "For actually meeting someone in person, a live dating show beats dating apps: a room of real singles plus 90 minutes of shared laughter does the icebreaking that apps never can. Apps still win on reach and convenience. Most people who succeed use both, apps for volume and live events like Garam Masala Dating for real connection.",
+      "For actually meeting someone in person, a live dating show beats dating apps: a room of real singles plus 90 minutes of shared laughter does the icebreaking that apps never can. Apps still win on reach and convenience. I would use both, apps for volume and live events like Garam Masala Dating for real connection.",
     faqs: [
       {
         q: "Are live dating shows better than dating apps?",
-        a: "For actually meeting someone in person, yes. A live dating show plus a mixer gives you a room of real singles who chose to be there, with 90 minutes of shared experience doing the icebreaking. Apps win on pure volume and convenience, but they filter people before chemistry can happen. Most people who succeed use both: apps for reach, live events for real connection.",
+        a: "For actually meeting someone in person, yes. A live dating show plus a mixer gives you a room of real singles who chose to be there, with 90 minutes of shared experience doing the icebreaking. Apps win on pure volume and convenience, but they filter people before chemistry can happen. I would use both: apps for reach, live events for real connection.",
       },
       {
         q: "What is the difference between a live dating show and speed dating?",
@@ -554,7 +558,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Reach: apps win, easily. Convenience: apps win. Information per minute: the show wins by a mile. Cold-start problem: the show solves it, apps make it worse. Odds of an actual conversation: the show, because everyone in the room is single and present. Odds of a second date: whichever one produced a real spark, and sparks happen in rooms, not chat windows. The honest answer is that they are not really competitors. Apps are the top of the funnel. A live show is where the funnel actually converts.",
+        text: "Reach: apps win, easily. Convenience: apps win. Information per minute: the show wins by a mile. Cold-start problem: the show solves it, apps make it worse. Odds of an actual conversation: the show, because everyone is in the same room and there is a mixer after. Odds of a second date: whichever one produced a real spark, and sparks happen in rooms, not chat windows. The honest answer is that they are not really competitors. Apps are the top of the funnel. A live show is where the funnel actually converts.",
       },
       {
         type: "h2",
@@ -591,11 +595,11 @@ export const liveShowsPosts: JournalPost[] = [
   {
     slug: "blind-date-show-what-to-expect",
     title: "Going to a Blind Date Show? Here's Exactly What to Expect",
-    seoTitle: "Blind Date Show: What to Expect (2026)",
+    seoTitle: "Blind Date Show: What to Expect (2027)",
     metaDescription:
       "Buying tickets to a blind date show? Here's exactly what happens, what the audience does, whether you'll get pulled on stage and how to have the best night.",
     datePublished: "2026-07-06",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "You bought a ticket to a blind date show, or you're about to, and you want to know what you're walking into. Good instinct. Here is the honest, full rundown from the person running one.",
@@ -616,7 +620,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "How much are blind date show tickets?",
-        a: "Most live dating shows run $15 to $40. Garam Masala Dating tickets start around $15 and include the post-show singles mixer. Buy early because popular shows sell out.",
+        a: "Most live dating shows run $15 to $45. Garam Masala Dating tickets start around $15 and include the post-show singles mixer. Buy early because popular shows sell out.",
       },
     ],
     relatedSlugs: [
@@ -687,33 +691,33 @@ export const liveShowsPosts: JournalPost[] = [
   },
   {
     slug: "dating-show-tickets",
-    title: "Dating Show Tickets: How to Buy Them and What They Cost in 2026",
-    seoTitle: "Dating Show Tickets: Prices & How to Buy (2026)",
+    title: "Dating Show Tickets: How to Buy Them and What They Cost in 2027",
+    seoTitle: "Dating Show Tickets: Prices & How to Buy (2027)",
     metaDescription:
       "Dating show tickets, explained: which live and touring dating shows sell tickets, what they cost, and how to buy them. Your guide to seeing a real dating show live.",
     datePublished: "2026-07-06",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You cannot buy a ticket to Love Island, but you can absolutely buy a ticket to a real dating show happening on a stage near you. Here's who sells them, what they cost and how it works.",
     keyTakeaway:
-      "Dating show tickets are sold by live dating shows, which unlike TV dating shows are built for audiences. Most run $15 to $40 through Eventbrite, Ticketmaster or the show's own site. In NYC, Garam Masala Dating sells tickets from around $15, mixer included, and touring shows post new city dates as they're confirmed.",
+      "Dating show tickets are sold by live dating shows, which are built for a ticketed audience. Most run $15 to $45 through the venue's or the show's own ticket page. In NYC, Garam Masala Dating sells tickets from around $15, mixer included, and touring shows post new city dates as they're confirmed.",
     faqs: [
       {
         q: "How much are dating show tickets?",
-        a: "Live dating show tickets typically run $15 to $40 depending on the show and how early you buy. Garam Masala Dating tickets start around $15 and include the post-show singles mixer. TV dating shows like Love Island do not sell tickets because they film on closed sets.",
+        a: "Live dating show tickets typically run $15 to $45 depending on the show and how early you buy. Garam Masala Dating tickets start around $15 and include the post-show singles mixer. TV dating shows like Love Island do not sell tickets to regular filming, though some take audience applications for special events.",
       },
       {
         q: "Where do you buy dating show tickets?",
-        a: "Through the show's ticketing platform, usually Eventbrite, Ticketmaster or the show's own website. Garam Masala Dating tickets are at garammasaladating.com/tickets. Popular shows sell out in advance, so buy early.",
+        a: "Through the ticket page listed by the show, which may be the venue's box office, a ticketing platform or the show's own website. Garam Masala Dating tickets are at garammasaladating.com/tickets. Popular shows sell out in advance, so buy early.",
       },
       {
         q: "Are there touring dating shows I can get tickets to?",
-        a: "Yes. Several live dating shows tour multiple cities. Garam Masala Dating runs in NYC and tours Jersey City, Boston, Philadelphia, Edison, Los Angeles and San Francisco, adding cities based on demand. UpDating tours nationally with blindfolded blind dates. Check each show's site for city dates.",
+        a: "Yes. Several live dating shows tour multiple cities. Garam Masala Dating runs in NYC and tours. Its confirmed 2027 dates so far are Boston on January 16, Philadelphia on January 17, Manhattan on January 29 and Toronto on April 3. Past tour stops include Jersey City, Los Angeles and San Francisco. UpDating tours nationally with blindfolded blind dates. Check each show's site for city dates.",
       },
       {
         q: "Can you get a refund on dating show tickets?",
-        a: "Refund policies depend on the ticketing platform and the show. Most live dating shows follow the standard Eventbrite or Ticketmaster policy for the event. Check the specific event listing before you buy.",
+        a: "Refund policies depend on the ticketing platform and the show. Most live dating shows follow the ticket seller's policy for the event. Check the specific event listing before you buy.",
       },
     ],
     relatedSlugs: [
@@ -724,7 +728,7 @@ export const liveShowsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "You cannot buy a ticket to Love Island, but you can absolutely buy a ticket to a real dating show happening on a stage near you. Here's who sells them, what they cost and how it works, from someone who sells them every week.",
+        text: "You cannot buy a ticket to Love Island, but you can absolutely buy a ticket to a real dating show happening on a stage near you. Here's who sells them, what they cost and how it works, from someone who sells them.",
       },
       {
         type: "h2",
@@ -732,7 +736,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "TV dating shows do not sell tickets, they film on closed sets. The dating shows you can buy tickets to are live shows built for audiences: Garam Masala Dating in NYC, UpDating touring nationally, Tinder Live and a rotating set of comedy-club formats. If a show puts real singles on a real stage in front of a real crowd, it sells tickets. If it airs on Netflix, it does not.",
+        text: "TV dating shows mostly film on closed sets, but some invite the public by application instead of selling tickets. Bachelor Nation has taken applications to be in the audience at a group date, and Peacock has offered free admission to a Love Island USA reunion taping. The dating shows you can buy tickets to are live shows built for audiences: Garam Masala Dating in NYC, UpDating touring nationally, Tinder Live and a rotating set of comedy-club formats. If a show puts real singles on a real stage in front of a real crowd, it sells tickets. A Netflix series does not usually sell tickets to its regular filming.",
       },
       {
         type: "h2",
@@ -740,7 +744,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Expect $15 to $40 for most live dating shows, with price driven by the venue, the city and how early you buy. Garam Masala Dating tickets start around $15 and include the singles mixer after the show, which is where a lot of the audience actually meets people. Front-section and couples' seats go first, so early buyers get the better experience for the same money.",
+        text: "Expect $15 to $45 for most live dating shows, with price driven by the venue, the city and how early you buy. Garam Masala Dating tickets start around $15 and include the singles mixer after the show, which is where a lot of the audience actually meets people. Front-section and couples' seats go first, so early buyers get the better experience for the same money.",
       },
       {
         type: "h2",
@@ -748,7 +752,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Tickets sell through Eventbrite, Ticketmaster or the show's own site. For <a href='/tickets'>Garam Masala Dating the link is always at garammasaladating.com/tickets</a>. The one rule that matters: buy early. Live dating shows are small rooms, usually 100 to 250 seats, and the good ones sell out days ahead. Waiting for the door is how you miss the show.",
+        text: "Tickets sell through the venue's box office, a ticketing platform or the show's own site. For <a href='/tickets'>Garam Masala Dating the link is always at garammasaladating.com/tickets</a>. The one rule that matters: buy early. Live dating shows play small rooms, and popular dates can sell out before show day. Waiting for the door is how you miss the show.",
       },
       {
         type: "h2",
@@ -785,11 +789,11 @@ export const liveShowsPosts: JournalPost[] = [
   {
     slug: "interactive-dating-show",
     title: "Interactive Dating Shows: The Live Format Where the Audience Plays",
-    seoTitle: "Interactive Dating Shows Explained (2026)",
+    seoTitle: "Interactive Dating Shows Explained (2027)",
     metaDescription:
       "An interactive dating show puts real singles on stage and lets the audience react, vote and shape the date live. Here's how the unfiltered, unscripted format works and where to see one.",
     datePublished: "2026-07-06",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Reality dating TV makes you a spectator. An interactive dating show makes you part of the date. That difference is the whole appeal, and it is why the format is spreading.",
@@ -798,11 +802,11 @@ export const liveShowsPosts: JournalPost[] = [
     faqs: [
       {
         q: "What is an interactive dating show?",
-        a: "An interactive dating show is a live event where real singles go on a date on stage and the audience participates: reacting, voting on whether the pair should get a second date, and sometimes volunteering to join in. Unlike TV dating shows, nothing is edited and the crowd directly shapes the night. Garam Masala Dating is one example.",
+        a: "An interactive dating show is a live event where real singles go on a date on stage and the audience participates: reacting, voting on whether the pair should get a second date and sometimes volunteering to join in. Nothing is edited and the crowd directly shapes the night. Garam Masala Dating is one example.",
       },
       {
         q: "How is an interactive dating show different from a TV dating show?",
-        a: "A TV dating show is filmed months ahead, edited into an arc and consumed on a screen. An interactive dating show is live and unfiltered: the date happens in front of you, the audience votes in real time, and there is no edit to hide the awkward moments. You are in the room, not on the couch.",
+        a: "Many television dating shows are recorded, edited and watched on a screen. An interactive dating show is live and unfiltered: the date happens in front of you, the audience votes in real time and there is no edit to hide the awkward moments. You are in the room, not on the couch.",
       },
       {
         q: "Do you have to participate at an interactive dating show?",
@@ -810,7 +814,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "Where can I see an interactive dating show?",
-        a: "In NYC, Garam Masala Dating runs a live interactive comedy dating show, with a singles mixer after. It also tours other cities. UpDating runs an interactive blindfolded version nationally. Tickets for most interactive dating shows run $15 to $40.",
+        a: "In NYC, Garam Masala Dating runs a live interactive comedy dating show, with a singles mixer after. It also tours other cities. UpDating runs an interactive blindfolded version nationally. Tickets for most interactive dating shows run $15 to $45.",
       },
     ],
     relatedSlugs: [
@@ -853,7 +857,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "NYC has the deepest interactive dating show scene. Garam Masala Dating runs a singles mixer after every show and tours other cities, and UpDating runs an interactive blindfolded format nationally. If you have only ever watched dating shows on a screen, one live interactive night will ruin the couch version for you. <a href='/tickets'>Grab a ticket</a> and see why.",
+        text: "In NYC, Garam Masala Dating runs a singles mixer after every show and tours other cities, and UpDating runs an interactive blindfolded format nationally. If you have only ever watched dating shows on a screen, one live interactive night will ruin the couch version for you. <a href='/tickets'>Grab a ticket</a> and see why.",
       },
     ],
     ctaConfig: {
@@ -881,15 +885,15 @@ export const liveShowsPosts: JournalPost[] = [
   },
   {
     slug: "what-is-a-desi-dating-show",
-    title: "What Is a Desi Dating Show? The Genre, Explained (2026)",
-    seoTitle: "What Is a Desi Dating Show? (2026 Guide)",
+    title: "What Is a Desi Dating Show? The Genre, Explained (2027)",
+    seoTitle: "What Is a Desi Dating Show? (2027 Guide)",
     metaDescription:
       "A desi dating show is a dating show made for South Asian singles. Here's the genre explained: filmed shows like Indian Matchmaking, live desi dating shows you can attend, and where to see one near you.",
     datePublished: "2026-07-06",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Desi dating shows went from nonexistent to a whole genre in a few years. Some you stream, one you can actually walk into. Here's the full map of what a desi dating show is in 2026.",
+      "Some desi dating shows you stream and some you can actually walk into. Here's the full map of what a desi dating show is in 2027.",
     keyTakeaway:
       "A desi dating show is a dating show built for South Asian singles. There are two kinds: filmed shows you stream, like Netflix's Indian Matchmaking, and live desi dating shows you attend in person. Garam Masala Dating is America's #1 live desi comedy dating show, where real South Asian singles date on stage in NYC with a singles mixer after.",
     faqs: [
@@ -899,11 +903,11 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         q: "Is there a live desi dating show I can attend?",
-        a: "Yes. Garam Masala Dating is America's #1 live desi comedy dating show. Real South Asian singles go on blind dates on stage in front of a 250-person audience, in Manhattan and touring other cities, with a singles mixer after every show. Filmed desi dating shows, by contrast, cannot be attended.",
+        a: "Yes. Garam Masala Dating is America's #1 live desi comedy dating show. Real South Asian singles go on blind dates on stage in front of a 250-person audience, in Manhattan and touring other cities, with a singles mixer after every show.",
       },
       {
         q: "Where can I see a desi dating show in NYC?",
-        a: "Garam Masala Dating runs a live desi dating show in Manhattan at City Winery NYC, with a singles mixer after. Tickets start around $15 at garammasaladating.com/tickets. It is the only live, ticketed desi dating show in New York City.",
+        a: "Garam Masala Dating runs a live desi dating show in Manhattan at City Winery NYC, with a singles mixer after. Tickets start around $15 at garammasaladating.com/tickets.",
       },
       {
         q: "Is a desi dating show only for South Asian people?",
@@ -922,7 +926,7 @@ export const liveShowsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Desi dating shows went from nonexistent to a whole genre in a few years. Some you stream, one you can actually walk into. Here's the full map of what a desi dating show is in 2026, from someone who runs the live one.",
+        text: "Some desi dating shows you stream and some you can actually walk into. Here's the full map of what a desi dating show is in 2027, from someone who runs a live one.",
       },
       {
         type: "h2",
@@ -946,7 +950,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "You cannot attend a filmed show, it wrapped months ago on a closed set. You can attend a live one this week. At <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>Garam Masala Dating</a>, two real South Asian singles go on a blind date on stage, comedians host, 250 people react and vote, and then the venue turns into a singles mixer where the audience gets to meet each other too. There is no edit, no villain manufactured in post, and a nonzero chance you leave with a number. A screen cannot do that.",
+        text: "A filmed show reaches you through a screen. A live one you can attend. At <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>Garam Masala Dating</a>, two real South Asian singles go on a blind date on stage, comedians host, 250 people react and vote and then the venue turns into a singles mixer where the audience gets to meet each other too. There is no edit, no villain manufactured in post and a nonzero chance you leave with a number. A screen cannot do that.",
       },
       {
         type: "h2",
@@ -954,7 +958,7 @@ export const liveShowsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want to watch, filmed shows stream anytime. If you want to be in the room, Garam Masala Dating runs in <a href='/cities/manhattan'>Manhattan</a> with shows in <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/boston'>Boston</a>, <a href='/cities/philadelphia'>Philadelphia</a>, <a href='/cities/los-angeles'>Los Angeles</a> and <a href='/cities/san-francisco'>San Francisco</a>, and it is expanding by demand across <a href='/cities'>300+ cities</a>. It is the only live, ticketed desi dating show in America. <a href='/tickets'>Grab a ticket</a>, or <a href='/apply'>apply to be on stage</a>.",
+        text: "If you want to watch, filmed shows stream anytime. If you want to be in the room, Garam Masala Dating has 2027 dates confirmed so far in <a href='/cities/boston'>Boston</a> on January 16, <a href='/cities/philadelphia'>Philadelphia</a> on January 17, <a href='/cities/manhattan'>Manhattan</a> on January 29 and <a href='/cities/toronto'>Toronto</a> on April 3, with more announced by demand across <a href='/cities'>300+ cities</a>. <a href='/tickets'>Grab a ticket</a>, or <a href='/apply'>apply to be on stage</a>.",
       },
     ],
     ctaConfig: {

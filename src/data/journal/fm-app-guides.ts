@@ -319,7 +319,7 @@ export const fmAppGuidesPosts: JournalPost[] = [
       { type: "h2", text: "General apps and faith based apps" },
       {
         type: "p",
-        text: "Hinge, Bumble and Tinder have large mixed audiences, which helps if you live outside the big Asian centres or are open to dating anyone. Muslim singles often start with Muzz, where matching and chatting are free and there is a chaperone option and women can blur their photos. Sikh and Hindu singles who care about community may want a matrimony site alongside a general app.",
+        text: "Hinge, Bumble and Tinder are general apps, which suits you if you are open to dating anyone. Muslim singles often start with Muzz, where matching and chatting are free and chaperone mode can send a wali weekly chat transcripts. Women can blur their photos. Sikh and Hindu singles who care about community may want a matrimony site alongside a general app.",
       },
       { type: "h2", text: "A simple way to choose" },
       {

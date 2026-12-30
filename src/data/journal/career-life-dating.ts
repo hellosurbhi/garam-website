@@ -10,7 +10,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "Post-call on hour 28, parents texting about a cardiologist. The honest survival guide for South Asian medical trainees trying to date during residency.",
     datePublished: "2026-11-13",
-    dateModified: "2026-11-13",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You're post-call, sleep-deprived and on hour 28. Your parents are texting about that nice cardiologist from their friend's wedding. Welcome to dating in residency.",
@@ -44,7 +44,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Dating during medical residency as a South Asian person is a specific kind of gauntlet. The schedule is genuinely brutal. The family expectations are genuinely present. The dating pool is genuinely limited. And somewhere in the middle of all of it, you are supposed to be finding a life partner. I run Garam Masala Dating in NYC and I see desi medical professionals navigate this every week. Here is the honest picture.",
+        text: "Dating during medical residency as a South Asian person is a specific kind of gauntlet. The schedule is genuinely brutal. The family expectations are genuinely present. The dating pool is genuinely limited. And somewhere in the middle of all of it, you are supposed to be finding a life partner. I run Garam Masala Dating in NYC and I see desi medical professionals navigate this. Here is the honest picture.",
       },
       {
         type: "h2",
@@ -930,7 +930,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
     metaDescription:
       "You can live anywhere now. That sounds great until the person you like lives in Austin and you're in New York and nobody is moving. How remote work reshaped South Asian dating.",
     datePublished: "2026-12-25",
-    dateModified: "2026-12-25",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You can live anywhere now. That sounds great until you realize the person you like lives in Austin and you're in New York and nobody is moving.",
@@ -964,7 +964,7 @@ export const careerLifeDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Remote work reshaped desi dating in specific ways that are still playing out. I run Garam Masala Dating in NYC and I see the effects in our audience every week: people navigating geographic ambiguity, long-distance situations created by remote work and the new question of what &ldquo;where do you live&rdquo; actually means. Here is the honest picture.",
+        text: "Remote work reshaped desi dating in specific ways that are still playing out. I run Garam Masala Dating in NYC and I see the effects in our audience: people navigating geographic ambiguity, long-distance situations created by remote work and the new question of what &ldquo;where do you live&rdquo; actually means. Here is the honest picture.",
       },
       {
         type: "h2",

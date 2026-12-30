@@ -8,7 +8,7 @@ export const eventsPosts: JournalPost[] = [
     metaDescription:
       "Tired of Hinge and Dil Mil? Here's how to meet Indian singles in real life, events, shows, and spaces where desis actually connect.",
     datePublished: "2026-05-23",
-    dateModified: "2026-07-08",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Most desi singles I know are on three apps and actively miserable on all of them. There is a better way, and it involves leaving your apartment.",
@@ -56,7 +56,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The other issue is that South Asian representation on mainstream apps is thin. On Hinge in NYC you might see a hundred profiles before you find one that's desi. On Dil Mil it's exclusively South Asian but the pool is smaller and the vibe skews toward people who want a very specific kind of partner. Neither option captures the full range of who desis actually are and what they're actually looking for.",
+        text: "The other issue is fit. Hinge is a general app, so you may have to filter for cultural context yourself. Dil Mil is built for South Asians, but a shared background alone does not make a match. Neither option captures the full range of who desis actually are and what they're actually looking for.",
       },
       {
         type: "p",
@@ -230,10 +230,10 @@ export const eventsPosts: JournalPost[] = [
     metaDescription:
       "Eventbrite reported higher attendance at dating events and a 2024 survey found most app users feel burned out. Here is why IRL is back and where to start.",
     datePublished: "2026-05-25",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "App downloads are up. Match rates are down. Connection is the product nobody knows how to sell. And then people started leaving their apartments again.",
+      "Swiping is tiring. Connection is the product nobody knows how to sell. And then people started leaving their apartments again.",
     faqs: [
       {
         q: "Are in-person dating events actually growing?",
@@ -260,7 +260,7 @@ export const eventsPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "App downloads are up. Match rates are down. Connection is the product nobody knows how to sell. And then people started leaving their apartments again. Eventbrite reported that attendance at dating and singles events on its US platform rose 42 percent from 2022 to 2023. That's a lot of single people deciding that swiping is not a life.",
+        text: "Swiping is tiring. Connection is the product nobody knows how to sell. And then people started leaving their apartments again. Eventbrite reported that attendance at dating and singles events on its US platform rose 42 percent from 2022 to 2023. That's a lot of single people deciding that swiping is not a life.",
       },
       {
         type: "p",
@@ -268,7 +268,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "The app burnout number that should stop you cold",
+        text: "The app burnout behind the shift",
       },
       {
         type: "p",
@@ -320,7 +320,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For desi singles, the IRL revival is particularly significant because the app experience has historically been worse than average. The mainstream apps have thin South Asian representation. The community-specific apps have smaller pools. The cultural complexity of desi dating, the family expectations, the layered identities, the question of what you're actually looking for versus what you've been told to look for, doesn't compress well into a profile.",
+        text: "For desi singles, the IRL revival is particularly significant because the app experience has historically been worse than average. The mainstream apps are not built around South Asian context. The community-specific apps only cover part of the picture. The cultural complexity of desi dating, the family expectations, the layered identities, the question of what you're actually looking for versus what you've been told to look for, doesn't compress well into a profile.",
       },
       {
         type: "p",
@@ -328,7 +328,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The IRL wave is not going back. Rising attendance is a signal, not a spike. Widespread app burnout means there's a large and growing population of people who are ready for a different approach. The question is whether you're going to wait for the apps to fix themselves, which they won't, the incentives won't change, or whether you're going to walk into a room. We make it easy. Tickets to Garam Masala Dating are at garammasaladating.com.",
+        text: "The IRL wave is not going back. There's a large population of burned out app users who are ready for a different approach. The question is whether you're going to wait for the apps to fix themselves, which they won't, the incentives won't change, or whether you're going to walk into a room. We make it easy. Tickets to Garam Masala Dating are at garammasaladating.com.",
       },
     ],
   },
@@ -450,18 +450,18 @@ export const eventsPosts: JournalPost[] = [
   },
   {
     slug: "comedy-dating-show-unique-date-idea",
-    title: "Why a Live Comedy Dating Show Is the Most Unique Date Idea in 2026",
+    title: "Why a Live Comedy Dating Show Is the Most Unique Date Idea in 2027",
     seoTitle: "Live Comedy Dating Show: Best Date Idea",
     metaDescription:
-      "Looking for unique date ideas in 2026? The #1 desi comedy dating show beats dinner and a movie, here's why 250-person blind dates make the best first date.",
+      "Looking for unique date ideas in 2027? The #1 desi comedy dating show beats dinner and a movie, here's why 250-person blind dates make the best first date.",
     datePublished: "2026-05-27",
-    dateModified: "2026-07-16",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You've done dinner. You've done drinks. You've done the movie neither of you wanted to see because it gave you something to talk about after. There is a better option.",
     faqs: [
       {
-        q: "What is a unique date idea in NYC in 2026?",
+        q: "What is a unique date idea in NYC in 2027?",
         a: "The #1 desi comedy dating show is one of the most genuinely unique date ideas in NYC right now. Garam Masala Dating puts two real singles on a blind date on stage in front of 250 people at City Winery NYC in Manhattan. Going as a date to watch other people date is a shared experience that generates conversation, laughter, and connection that dinner alone won't. Tickets at garammasaladating.com.",
       },
       {
@@ -557,7 +557,7 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "Why 2026 is the year to stop waiting for the perfect date idea",
+        text: "Why 2027 is the year to stop waiting for the perfect date idea",
       },
       {
         type: "p",
@@ -565,11 +565,11 @@ export const eventsPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "That's a good thing to say. Especially in 2026, when most of dating is still happening through the flattest possible medium. Getting someone off their phone and into a room where something genuinely funny and human is happening is an act of care. It's also just more fun than Olive Garden. Both are true simultaneously.",
+        text: "That's a good thing to say. Especially going into 2027, when most of dating is still happening through the flattest possible medium. Getting someone off their phone and into a room where something genuinely funny and human is happening is an act of care. It's also just more fun than Olive Garden. Both are true simultaneously.",
       },
       {
         type: "p",
-        text: "As I've argued in <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>what actually happens at the #1 desi comedy dating show</a>, the combination of live entertainment, live blind dates, and a room full of people invested in the outcome produces an atmosphere that is genuinely difficult to replicate anywhere else. Come see it. Bring a date. Or come alone and leave with one. Both outcomes are possible. Tickets at garammasaladating.com.",
+        text: "As I've argued in <a href='/journal/what-actually-happens-at-a-live-comedy-dating-show'>what actually happens at the #1 desi comedy dating show</a>, the combination of live entertainment, live blind dates, and a room full of people invested in the outcome produces an atmosphere that is genuinely difficult to replicate. Come see it. Bring a date. Or come alone and leave with one. Both outcomes are possible. Tickets at garammasaladating.com.",
       },
     ],
   },

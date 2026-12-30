@@ -7,7 +7,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Tamil, Telugu, Kannada, Malayalam dating culture explained, family expectations, thali traditions, sambandhi networks, and why courtship looks different below the Vindhyas.",
     datePublished: "2026-07-28",
-    dateModified: "2026-11-17",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "South Indian dating culture is not a monolith, but it shares a few things across Tamil, Telugu, Kannada, and Malayalam communities that non-South Indians consistently misread. The family involvement starts earlier, the expectations are more precisely defined, and the word 'casual' does not translate the same way.",
@@ -26,7 +26,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "Do South Indians use dating apps?",
-        a: "Yes, extensively. Bumble, Hinge, and Dil Mil have large South Indian user bases in cities like Houston, New Jersey, and the Bay Area. Matrimonial sites like BharatMatrimony remain dominant for marriage-oriented matches and are widely used by Tamil, Telugu, and Malayalam families. South Indian singles often use apps while simultaneously managing parental pressure to go through 'proper' channels.",
+        a: "Yes. South Indian singles use Bumble, Hinge and Dil Mil. Matrimonial sites like BharatMatrimony remain dominant for marriage-oriented matches and are widely used by Tamil, Telugu, and Malayalam families. South Indian singles often use apps while simultaneously managing parental pressure to go through 'proper' channels.",
       },
       {
         q: "What should I know before dating someone from a South Indian family?",
@@ -93,7 +93,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "South Indian diaspora dating in 2025 is a study in contradictions. The official position in many families is that you meet someone through proper channels, matrimonial sites, family introductions, community events, and proceed toward marriage. The lived reality is that South Indian singles are on Hinge, Bumble, and Dil Mil in significant numbers, attending events like ours, and navigating modern dating in exactly the way their cousins in Chennai are also doing quietly.",
+        text: "South Indian diaspora dating in 2025 is a study in contradictions. The official position in many families is that you meet someone through proper channels, matrimonial sites, family introductions, community events, and proceed toward marriage. The lived reality is that South Indian singles are on Hinge, Bumble and Dil Mil, attending events like ours, and navigating modern dating in exactly the way their cousins in Chennai are also doing quietly.",
       },
       {
         type: "p",
@@ -128,7 +128,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Maharashtrian dating culture decoded, pragmatic family values, community dynamics, and how Marathi singles navigate love between tradition and modern life.",
     datePublished: "2026-07-29",
-    dateModified: "2026-11-19",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Marathi dating culture has a reputation for being no-nonsense, and that reputation is largely earned. But 'practical' does not mean unromantic, it means the romance is built on something you can actually stand on.",
@@ -147,7 +147,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "Do Marathi people use matrimonial sites or dating apps?",
-        a: "Both. Shaadi.com and BharatMatrimony are widely used by Marathi families for marriage-oriented matching, often filtering by subregion and subcaste. Dating apps like Bumble and Hinge are used by younger Marathi singles in cities. Dil Mil has a Marathi user base but is smaller than Tamil or Punjabi segments. Many Marathi singles navigate both simultaneously.",
+        a: "Both. Shaadi.com and BharatMatrimony are widely used by Marathi families for marriage-oriented matching, often filtering by subregion and subcaste. Dating apps like Bumble and Hinge are used by younger Marathi singles in cities. Dil Mil is a South Asian option too. Many Marathi singles navigate both simultaneously.",
       },
       {
         q: "What should someone know before dating a Marathi person?",
@@ -210,7 +210,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Caste still operates as a background variable in many Marathi families, particularly among Brahmin families where subcaste matching may be expected. This is not universally true, many urban Marathi families are explicitly caste-neutral, but it's worth understanding as a possible factor rather than being caught off guard. For a fuller picture of how caste intersects with modern South Asian dating, the piece on <a href='/journal/caste-dating-2026'>caste in dating in 2026</a> goes into the dynamics honestly.",
+        text: "Caste still operates as a background variable in many Marathi families, particularly among Brahmin families where subcaste matching may be expected. This is not universally true, many urban Marathi families are explicitly caste-neutral, but it's worth understanding as a possible factor rather than being caught off guard. For a fuller picture of how caste intersects with modern South Asian dating, the piece on <a href='/journal/caste-dating-2026'>caste in dating in 2027</a> goes into the dynamics honestly.",
       },
       {
         type: "h2",
@@ -365,7 +365,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
     metaDescription:
       "Pakistani dating in America decoded, navigating conservative family expectations, American dating norms, religious values, and community judgment with honesty.",
     datePublished: "2026-07-31",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Pakistani dating in America is a study in dual citizenship, not the legal kind, but the cultural kind. You're simultaneously navigating what your family expects, what your religion teaches, what American dating culture assumes, and what you actually want.",
@@ -388,7 +388,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         q: "What dating apps do Pakistani singles use in America?",
-        a: "Muzz (formerly Muzmatch) is the largest Muslim-focused dating app and has a significant Pakistani user base. Salams is another option positioned more explicitly around Islamic values. Dil Mil has Pakistani users but skews more Hindu South Asian in its user base. Mainstream apps like Hinge and Bumble are used by Pakistani singles who are operating more independently of family expectations. BharatMatrimony is used by some, though it skews Hindu; Shaadi.com is more cross-community.",
+        a: "Muzz (formerly Muzmatch) is a widely known Muslim-focused app. Salams is another option positioned more explicitly around Islamic values. Mainstream apps like Hinge and Bumble are used by Pakistani singles who are operating more independently of family expectations. Some families also use BharatMatrimony or Shaadi.com.",
       },
     ],
     relatedSlugs: [
@@ -668,7 +668,7 @@ export const communityDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The most honest thing to say about caste in dating is that claiming 'we don't care about caste' and actually not caring about caste are different things. Families that say they don't care sometimes discover they do care when a real match emerges. Understanding this in advance, having the explicit conversation with your family before you're in the middle of it, is useful even if uncomfortable. The full picture of how caste functions in modern South Asian dating is worth examining directly; the piece on <a href='/journal/caste-dating-2026'>caste in dating in 2026</a> does that without softening it.",
+        text: "The most honest thing to say about caste in dating is that claiming 'we don't care about caste' and actually not caring about caste are different things. Families that say they don't care sometimes discover they do care when a real match emerges. Understanding this in advance, having the explicit conversation with your family before you're in the middle of it, is useful even if uncomfortable. The full picture of how caste functions in modern South Asian dating is worth examining directly; the piece on <a href='/journal/caste-dating-2026'>caste in dating in 2027</a> does that without softening it.",
       },
       {
         type: "h2",

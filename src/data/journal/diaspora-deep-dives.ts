@@ -5,12 +5,12 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     slug: "telugu-dating-america",
     title: "Telugu Singles in America: The Dating Landscape Nobody Covers",
     metaDescription:
-      "There are 1.4 million Telugu-speaking people in the US and almost none of the desi dating content is written for them. Here’s the real picture: community dynamics, caste expectations, Andhra vs. Telangana, and where Telugu singles actually meet.",
+      "About 650,000 people speak Telugu at home in the US and almost none of the desi dating content is written for them. Here’s the real picture: community dynamics, caste expectations, Andhra vs. Telangana and where Telugu singles actually meet.",
     datePublished: "2026-08-08",
-    dateModified: "2026-11-08",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "There are 1.4 million Telugu-speaking people in the US. Almost none of the desi dating content is written for them. Until now.",
+      "About 650,000 people speak Telugu at home in the US. Almost none of the desi dating content is written for them. Until now.",
     faqs: [
       {
         q: "What are the biggest dating challenges for Telugu singles in America?",
@@ -37,7 +37,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "There are 1.4 million Telugu-speaking people in the United States. They are the second-largest South Asian language group in the country after Hindi speakers. They are heavily concentrated in tech, medicine and engineering. They have built one of the most organized diaspora communities in American history. And almost none of the desi dating content that exists is written for them.",
+        text: "About 650,000 people speak Telugu at home in the United States, according to 2025 American Community Survey figures. That makes Telugu one of the largest South Asian language groups in the country, behind Hindi. They are heavily concentrated in tech, medicine and engineering. They have built one of the most organized diaspora communities in American history. And almost none of the desi dating content that exists is written for them.",
       },
       {
         type: "p",
@@ -109,7 +109,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "TANA (Telugu Association of North America) and ATA (American Telugu Association) are the two major organized bodies of the Telugu diaspora. They run biennial conventions that draw tens of thousands of Telugu-Americans, cultural programs, youth events and regional chapter activities throughout the year. For Telugu singles, these organizations are the most socially sanctioned context for meeting potential partners outside of direct family introduction.",
+        text: "TANA (Telugu Association of North America) and ATA (American Telugu Association) are the two major organized bodies of the Telugu diaspora. They run biennial conventions that draw thousands of Telugu-Americans, cultural programs, youth events and regional chapter activities throughout the year. For Telugu singles, these organizations are the most socially sanctioned context for meeting potential partners outside of direct family introduction.",
       },
       {
         type: "p",
@@ -117,11 +117,11 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Telugu singles who want to meet people outside the formal community channels, the landscape is expanding. Dil Mil has a significant Telugu user base. Hinge and Bumble are used by Telugu millennials who are dating more independently. And live events like Garam Masala Dating bring South Asian singles together in a context that is energetic, fun and not weighted with the social surveillance of a TANA chapter event.",
+        text: "For Telugu singles who want to meet people outside the formal community channels, the landscape is expanding. Dil Mil is a South Asian option. Hinge and Bumble are used by Telugu millennials who are dating more independently. And live events like Garam Masala Dating bring South Asian singles together in a context that is energetic, fun and not weighted with the social surveillance of a TANA chapter event.",
       },
       {
         type: "h2",
-        text: "Love marriage versus arranged marriage in 2026",
+        text: "Love marriage versus arranged marriage in 2027",
       },
       {
         type: "p",
@@ -129,7 +129,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "What’s happening right now, in 2026, is a hybrid that most Telugu families are navigating without a clear script. The children introduce someone they met on an app. The parents run background checks through the community network. Everyone pretends the process was organic. The match works or it doesn’t. This is not dishonest, it’s pragmatic, but it requires everyone involved to be somewhat comfortable with the ambiguity of which system is actually in charge.",
+        text: "What’s happening right now, going into 2027, is a hybrid that most Telugu families are navigating without a clear script. The children introduce someone they met on an app. The parents run background checks through the community network. Everyone pretends the process was organic. The match works or it doesn’t. This is not dishonest, it’s pragmatic, but it requires everyone involved to be somewhat comfortable with the ambiguity of which system is actually in charge.",
       },
       {
         type: "p",
@@ -139,12 +139,12 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
   },
   {
     slug: "pakistani-diaspora-dating-usa",
-    title: "Pakistani-American Dating in 2026: What’s Changed and What Hasn’t",
-    seoTitle: "Pakistani American Dating: The 2026 Guide",
+    title: "Pakistani-American Dating in 2027: What’s Changed and What Hasn’t",
+    seoTitle: "Pakistani American Dating: The 2027 Guide",
     metaDescription:
       "The Pakistani-American dating scene has its own rules, its own pressures and its own very specific brand of family involvement. Here’s the actual picture: halal dating, biraderi, city-by-city dynamics and what second-gen Pakistani singles are actually doing.",
     datePublished: "2026-08-15",
-    dateModified: "2026-11-15",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "The Pakistani-American dating scene has its own rules, its own pressures and its own very specific brand of family involvement. Here’s the actual picture.",
@@ -174,7 +174,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Pakistani-American dating in 2026 is not a single thing. It’s a spectrum that runs from strictly halal courtship with family involvement from day one all the way to people who date exactly like their non-Pakistani friends do while managing a completely different presentation at home. The gap between those two ends is large and the middle is complicated.",
+        text: "Pakistani-American dating going into 2027 is not a single thing. It’s a spectrum that runs from strictly halal courtship with family involvement from day one all the way to people who date exactly like their non-Pakistani friends do while managing a completely different presentation at home. The gap between those two ends is large and the middle is complicated.",
       },
       {
         type: "p",
@@ -222,7 +222,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Most Pakistani-American singles in 2026 are somewhere in between these poles. They use apps. They meet in public. They avoid discussing the person they’re seeing until things become serious enough to involve family. They are doing something that is not quite traditional Pakistani courtship and not quite American secular dating. It’s a hybrid that doesn’t have a clean name.",
+        text: "Most Pakistani-American singles going into 2027 are somewhere in between these poles. They use apps. They meet in public. They avoid discussing the person they’re seeing until things become serious enough to involve family. They are doing something that is not quite traditional Pakistani courtship and not quite American secular dating. It’s a hybrid that doesn’t have a clean name.",
       },
       {
         type: "p",
@@ -254,7 +254,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is a pan-South Asian space that includes Pakistani-American singles who want a night where they can be themselves without managing two audiences at once. Come to a show in Manhattan or <a href='/cities/jersey-city'>Jersey City</a>. The community understands the context. You don’t have to explain everything.",
+        text: "Garam Masala Dating is a pan-South Asian space that includes Pakistani-American singles who want a night where they can be themselves without managing two audiences at once. Come to a show in Manhattan, and watch the <a href='/cities/jersey-city'>Jersey City page</a> for dates there. The community understands the context. You don’t have to explain everything.",
       },
     ],
   },
@@ -728,7 +728,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
     slug: "punjabi-speed-dating-guide",
     title: "Punjabi Speed Dating: Why It’s Having a Moment and What to Expect",
     metaDescription:
-      "Speed dating is having a revival and Punjabi singles are leading the charge. Here’s what to expect, what to wear, how to follow up and why in-person beats apps for Punjabi singles in 2026.",
+      "Speed dating is having a revival and Punjabi singles are leading the charge. Here’s what to expect, what to wear, how to follow up and why in-person beats apps for Punjabi singles in 2027.",
     datePublished: "2026-09-19",
     dateModified: "2026-12-19",
     author: "Surbhi",
@@ -736,7 +736,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       "Speed dating is having a revival. And Punjabi singles are leading the charge. Here’s everything you need to know before you walk in.",
     faqs: [
       {
-        q: "Where can I find Punjabi speed dating events in 2026?",
+        q: "Where can I find Punjabi speed dating events in 2027?",
         a: "Search Eventbrite, Facebook Events and Meetup with terms like “Punjabi speed dating NYC,” “South Asian singles Toronto” or “Punjabi singles events NJ.” Instagram is often where organizers announce events before listing them formally, so following South Asian event accounts in your city matters. Garam Masala Dating, at City Winery NYC in Manhattan, draws a strong Punjabi audience and includes a singles mixer after every show, giving you real conversation time beyond a three-minute rotation.",
       },
       {
@@ -812,7 +812,7 @@ export const diasporaDeepDivesPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "Events worth knowing about in 2026",
+        text: "Events worth knowing about in 2027",
       },
       {
         type: "p",

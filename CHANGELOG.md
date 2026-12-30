@@ -1,5 +1,9 @@
 # Changelog
 
+## Homepage link on the links page (2026-12-30)
+
+The Garam Masala Dating name above the headline now opens the homepage in the same tab.
+
 ## fix(ci): PR screenshots list each change once (2026-12-29)
 
 - The description used to show every page that looked different, so one new footer link produced hundreds of pictures. It now lists each distinct change once with the number of pages it is on, one phone picture with BEFORE and AFTER side by side and the desktop view folded away. Limits are 12 items and 16 pictures. Replaying the Toronto show PR gives 12 items and 16 pictures instead of 334 images.

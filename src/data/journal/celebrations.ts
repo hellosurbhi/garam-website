@@ -14,7 +14,7 @@ export const celebrationsPosts: JournalPost[] = [
     excerpt:
       "You've been to 14 birthday dinners this year and you remember exactly zero of them. The good news: there is a category of birthday entertainment that adults actually talk about the next morning, and it is not the thing you're picturing.",
     keyTakeaway:
-      "A live comedy dating show is the most unique birthday party entertainment idea for adults in 2026: the birthday person picks which single friends go on stage, the room plays matchmaker and it runs 60 to 90 minutes with no planning required.",
+      "A live comedy dating show is the most unique birthday party entertainment idea for adults in 2027: the birthday person picks which single friends go on stage, the room plays matchmaker and it runs 60 to 90 minutes with no planning required.",
     body: [
       {
         type: "p",
@@ -329,7 +329,7 @@ export const celebrationsPosts: JournalPost[] = [
     excerpt:
       "Retirement parties have a format problem. Someone makes a speech, someone makes a slideshow, someone gives a gift card and the retiree smiles through all of it with the expression of a person who is genuinely glad it's over. There is a better option and it doesn't involve a single PowerPoint slide.",
     keyTakeaway:
-      "The best retirement party entertainment in 2026 is a private live comedy dating show where the retiree nominates their kids, grandkids and single friends to go on stage. The whole room plays matchmaker. No recording. No planning. One flat fee.",
+      "The best retirement party entertainment in 2027 is a private live comedy dating show where the retiree nominates their kids, grandkids and single friends to go on stage. The whole room plays matchmaker. No recording. No planning. One flat fee.",
     body: [
       {
         type: "p",
@@ -629,7 +629,7 @@ export const celebrationsPosts: JournalPost[] = [
     excerpt:
       "The roka is a beautiful event. The couple is officially official. The families are together. The food is great. And then, about 45 minutes in, everyone has had the same four conversations and is waiting for something to happen. Here is what that something should be.",
     keyTakeaway:
-      "The most unique roka ceremony activity in 2026 is a private live dating show where the couple nominates their single friends and cousins as contestants. The whole room celebrates the couple while giving their single friends hope. No recording. Flat fee.",
+      "The most unique roka ceremony activity in 2027 is a private live dating show where the couple nominates their single friends and cousins as contestants. The whole room celebrates the couple while giving their single friends hope. No recording. Flat fee.",
     body: [
       {
         type: "p",
@@ -771,14 +771,14 @@ export const celebrationsPosts: JournalPost[] = [
     title: "Sangeet Entertainment Ideas Beyond the Choreographed Dance",
     seoTitle: "Sangeet Entertainment Ideas That Are Actually Exciting",
     metaDescription:
-      "Looking for sangeet entertainment ideas that aren't just group choreography? A live comedy dating show is the most fun sangeet activity of 2026. No rehearsal needed.",
+      "Looking for sangeet entertainment ideas that aren't just group choreography? A live comedy dating show is the most fun sangeet activity of 2027. No rehearsal needed.",
     datePublished: "2026-08-06",
     dateModified: "2026-08-06",
     author: "Surbhi Maheshwari",
     excerpt:
       "Sangeet choreography is a beautiful tradition and also the entertainment format where the audience has memorized every beat of the formula. The first performance: lovely. The third: great effort. The seventh: someone in the back row is on their phone. There is a way to make your sangeet the one people actually talk about.",
     keyTakeaway:
-      "The most unique sangeet entertainment idea for 2026 is a live comedy dating show where single family members and friends go on real blind dates on stage. The whole family watches and cheers. No rehearsal needed. No recording. Flat fee.",
+      "The most unique sangeet entertainment idea for 2027 is a live comedy dating show where single family members and friends go on real blind dates on stage. The whole family watches and cheers. No rehearsal needed. No recording. Flat fee.",
     body: [
       {
         type: "p",
@@ -928,7 +928,7 @@ export const celebrationsPosts: JournalPost[] = [
     excerpt:
       "Indian wedding receptions have perfected the art of keeping 300 people occupied without anyone ever being truly surprised. The DJ plays. The food is incredible. The couple looks beautiful. And two hours after dinner, half the guests are calculating how early they can leave without it being obvious. Here is how to be the wedding reception that none of them leave.",
     keyTakeaway:
-      "The best Indian wedding reception entertainment in 2026 is a private live comedy dating show booked as an after-dinner activity. The couple nominates single guests as contestants. The whole reception plays matchmaker. No recording. Flat fee.",
+      "The best Indian wedding reception entertainment in 2027 is a private live comedy dating show booked as an after-dinner activity. The couple nominates single guests as contestants. The whole reception plays matchmaker. No recording. Flat fee.",
     body: [
       {
         type: "p",
@@ -1078,7 +1078,7 @@ export const celebrationsPosts: JournalPost[] = [
     excerpt:
       "Every wedding reception has a DJ. Most wedding receptions have a photo booth. Some have a band. A few have a lawn game situation that makes sense in theory and collects exactly zero participants by 8pm. Here is the one reception entertainment idea that guests actually talk about at the next wedding.",
     keyTakeaway:
-      "The most unique wedding reception entertainment idea in 2026 is a private live comedy dating show booked as an after-dinner activity. The couple nominates single guests as contestants. The whole room plays matchmaker. No recording. Flat fee.",
+      "The most unique wedding reception entertainment idea in 2027 is a private live comedy dating show booked as an after-dinner activity. The couple nominates single guests as contestants. The whole room plays matchmaker. No recording. Flat fee.",
     body: [
       {
         type: "p",
@@ -1179,7 +1179,7 @@ export const celebrationsPosts: JournalPost[] = [
     ],
     faqs: [
       {
-        q: "What is the best entertainment idea for a wedding reception in 2026?",
+        q: "What is the best entertainment idea for a wedding reception in 2027?",
         a: "A private live comedy dating show booked as an after-dinner activity. The couple nominates single guests as contestants. The whole room plays matchmaker for 60 to 90 minutes. No recording. Flat fee. Works for any size reception. Request a quote at /celebrate.",
       },
       {

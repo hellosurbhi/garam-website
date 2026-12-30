@@ -9,6 +9,17 @@
 - A page that will not load is listed as not pictured while the other pictures still publish.
 - Long sections are cropped to the change itself, restyled content gets the pink box too and FAQ answers are opened before each picture. If the pictures cannot be taken or published, the description says so instead of showing pictures from an older commit.
 
+## content(journal): second claim correction pass on the 2027 refresh (2026-12-30)
+
+- Removed weekly show promises, unsupported app audience size comparisons, "largest" and "only" style show claims and dating show history firsts. The show is described as one blind date and about 90 minutes.
+- Corrected Muzz chaperone mode (weekly chat transcripts to a wali), Bumble Notes counting as the opening message, pausing a profile before deleting an app, the Indian Matchmaking link and the current home of Married at First Sight.
+
+## content(journal): 2027 refresh of older articles and a new India guide (2026-12-29)
+
+- Older articles that presented 2026 as the current year were fact-checked against live sources, corrected and moved to 2027 with a new `dateModified`. Publish dates and URLs are unchanged.
+- Notable corrections: Yuzu removed from the Indian dating apps ranking (gone from the app stores since August 2026), closed NYC venues removed, and several unsupported statistics taken out.
+- New article `/journal/best-dating-apps-in-india`. The Indian dating apps ranking and the Dil Mil review now answer the searches people use to find them.
+
 ## content(journal): daily articles for February and March 2027, true update dates (2026-12-29)
 
 - 59 new journal articles, one for every day from Feb 1 to Mar 31 2027, each hidden until its date.

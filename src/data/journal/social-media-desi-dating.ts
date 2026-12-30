@@ -227,7 +227,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "What desi TikTok reveals about where South Asian dating is in 2026",
+        text: "What desi TikTok reveals about where South Asian dating is going into 2027",
       },
       {
         type: "p",
@@ -654,18 +654,18 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
   },
   {
     slug: "whatsapp-aunty-matchmaking-2026",
-    title: "WhatsApp Aunty Matchmaking in 2026: How the Network Actually Works",
+    title: "WhatsApp Aunty Matchmaking in 2027: How the Network Actually Works",
     metaDescription:
-      "The WhatsApp aunty matchmaking network has no algorithm. It has aunties. Here's how South Asian informal matchmaking via group chats actually works in 2026.",
+      "The WhatsApp aunty matchmaking network has no algorithm. It has aunties. Here's how South Asian informal matchmaking via group chats actually works going into 2027.",
     datePublished: "2026-12-18",
-    dateModified: "2026-12-18",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
-      "There is a massive, informal, completely analog matchmaking network operating via WhatsApp group chats. It has no algorithm. It has aunties. It works surprisingly often.",
+      "There is a massive, informal, completely analog matchmaking network operating via WhatsApp group chats. It has no algorithm. It has aunties, and it runs on trust.",
     body: [
       {
         type: "p",
-        text: "While you're optimizing your Hinge profile and arguing about Dil Mil's algorithm, there is a parallel matchmaking infrastructure operating entirely through WhatsApp group chats. It has no machine learning. It has no user interface. It has aunties, biodata PDFs and a frankly impressive success rate in the communities where it's active.",
+        text: "While you're optimizing your Hinge profile and arguing about Dil Mil's algorithm, there is a parallel matchmaking infrastructure operating entirely through WhatsApp group chats. It has no machine learning. It has no user interface. It has aunties, biodata PDFs and a level of trust that apps would love to have in the communities where it’s active.",
       },
       {
         type: "h2",
@@ -697,11 +697,11 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In traditional South Asian communities, the aunty network has a success rate that apps genuinely can't match. The reason is not magic but intention: the people being matched have already been filtered through a community trust network. The aunty knows both families. She is vouching not just for the match but for her own judgment. That social accountability creates a different quality of introduction than a swipe match.",
+        text: "Nobody publishes numbers on this, so be wary of anyone who quotes a success rate. What the aunty network has that apps don’t is not magic but intention: the people being matched have already been filtered through a community trust network. The aunty knows both families. She is vouching not just for the match but for her own judgment. That social accountability creates a different quality of introduction than a swipe match.",
       },
       {
         type: "p",
-        text: "For South Asian singles who are marriage-track and whose families are active participants in their search, the aunty network is often more efficient than any app. The filter is not algorithmic but it's often more accurate for the specific compatibility criteria that matter in those communities.",
+        text: "For South Asian singles who are marriage-track and whose families are active participants in their search, the aunty network can be more efficient than an app. The filter is not algorithmic but it can be more accurate for the specific compatibility criteria that matter in those communities.",
       },
       {
         type: "h2",
@@ -741,11 +741,11 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The aunty WhatsApp network and apps like Dil Mil are competing in the same space without acknowledging it. Both are trying to surface culturally aligned South Asian singles with marriage intent. Dil Mil uses an algorithm and a subscription fee. The aunty network uses social relationships and chai. The Dil Mil experience is more private, more scalable and available in cities where the aunty network doesn't reach. The aunty network has better social accountability and often better quality control within the specific community.",
+        text: "The aunty WhatsApp network and apps like Dil Mil are competing in the same space without acknowledging it. Both are trying to surface culturally aligned South Asian singles with marriage intent. Dil Mil uses an algorithm and paid premium tiers. The aunty network uses social relationships and chai. The Dil Mil experience is more private, more scalable and available in cities where the aunty network doesn't reach. The aunty network has better social accountability and often better quality control within the specific community.",
       },
       {
         type: "p",
-        text: "The most pragmatic South Asian singles in 2026 use both without hierarchy. <a href='/journal/dil-mil-complete-guide-2026'>Dil Mil for scale and privacy.</a> The aunty network for community-vouched introductions that no app can generate.",
+        text: "The most pragmatic South Asian singles use both without hierarchy. <a href='/journal/dil-mil-complete-guide-2026'>Dil Mil for scale and privacy.</a> The aunty network for community-vouched introductions that no app can generate.",
       },
     ],
     faqs: [
@@ -755,7 +755,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         q: "Is the aunty matchmaking network more effective than dating apps?",
-        a: "In traditional South Asian communities with active aunty networks, the success rate can be higher than apps because the social accountability of the matchmaker creates better-quality introductions. But it's community-specific: it works where the network is active and where community criteria are important to both parties.",
+        a: "There are no published numbers comparing the two. What an active aunty network can offer is an introduction vouched for by someone who knows the families. It is community-specific: it works where the network is active and where community criteria are important to both parties.",
       },
       {
         q: "How do I stop my biodata from being shared without my permission?",
@@ -1007,7 +1007,7 @@ export const socialMediaDesiDatingPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "What a good online presence looks like for a desi single in 2026",
+        text: "What a good online presence looks like for a desi single in 2027",
       },
       {
         type: "p",

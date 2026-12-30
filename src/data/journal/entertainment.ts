@@ -3,18 +3,18 @@ import type { JournalPost } from "./types";
 export const entertainmentPosts: JournalPost[] = [
   {
     slug: "indian-comedy-shows-nyc-2026",
-    title: "Indian Comedy Shows in NYC: The Complete Guide for 2026",
+    title: "Indian Comedy Shows in NYC: The Complete Guide for 2027",
     metaDescription:
-      "The best Indian comedy shows in NYC for 2026, from stand-up nights to the #1 live South Asian dating show in the city. Find your night out.",
+      "The best Indian comedy shows in NYC for 2027, from stand-up nights to the #1 live South Asian dating show in the city. Find your night out.",
     datePublished: "2026-05-18",
-    dateModified: "2026-06-28",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "New York has a real South Asian comedy scene in 2026, and it is nothing like the one your parents accidentally ended up at because they thought it was a Diwali potluck. Here is every Indian comedy show worth knowing about, and one that is unlike anything else in the city.",
+      "Going into 2027, New York has a real South Asian comedy scene, and it is nothing like the one your parents accidentally ended up at because they thought it was a Diwali potluck. Here is every Indian comedy show worth knowing about, plus the live dating show we run.",
     body: [
       {
         type: "p",
-        text: "New York has a real South Asian comedy scene in 2026, and it is nothing like the one your parents accidentally ended up at because they thought it was a Diwali potluck. There are actual rooms, actual lineups, actual audiences who show up because they want to laugh and not just because someone's cousin organized it on WhatsApp. Here is every Indian comedy show worth knowing about, and one that is unlike anything else in the city.",
+        text: "Going into 2027, New York has a real South Asian comedy scene, and it is nothing like the one your parents accidentally ended up at because they thought it was a Diwali potluck. There are actual rooms, actual lineups, actual audiences who show up because they want to laugh and not just because someone's cousin organized it on WhatsApp. Here is every Indian comedy show worth knowing about, plus the live dating show we run.",
       },
       {
         type: "h2",
@@ -26,7 +26,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The other thing worth knowing is that Indian comedy in NYC is not monolithic. You have traditional stand-up nights that happen to skew South Asian, roast formats, storytelling shows, and then, in a category entirely its own, Garam Masala Dating, which is the #1 desi comedy dating show where real South Asian singles go on blind dates on stage in front of 250 people. Different nights serve different moods. Figure out what you are actually looking for before you commit.",
+        text: "The other thing worth knowing is that Indian comedy in NYC is not monolithic. You have traditional stand-up nights that happen to skew South Asian, roast formats, storytelling shows and then Garam Masala Dating, which is the #1 desi comedy dating show where real South Asian singles go on blind dates on stage in front of 250 people. Different nights serve different moods. Figure out what you are actually looking for before you commit.",
       },
       {
         type: "h2",
@@ -34,7 +34,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Laughing Lassi has been the most visible desi comedy brand in the city, with coverage in TimeOut and The New Yorker. They run irregularly but draw serious comics and decent crowds. If you follow them on Instagram, you will know when the next show is. Shows sell out, so buy early.",
+        text: "Laughing Lassi has been the most visible desi comedy brand in the city, with coverage in Time Out. In 2026 it listed monthly Friday shows at Broadway Comedy Club on West 53rd Street. Check its ticket page or Instagram for the next date.",
       },
       {
         type: "p",
@@ -66,7 +66,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "TimeOut NYC covers South Asian comedy more consistently than it used to. Their events calendar is worth checking monthly if you do not want to manage eight Instagram follows. For Garam Masala Dating specifically, tickets go through Eventbrite and the link is always at garammasaladating.com. We sell out fast, so if you see dates up, do not wait.",
+        text: "TimeOut NYC covers South Asian comedy more consistently than it used to. Their events calendar is worth checking monthly if you do not want to manage eight Instagram follows. For Garam Masala Dating specifically, the ticket link is always at garammasaladating.com. We sell out fast, so if you see dates up, do not wait.",
       },
       {
         type: "h2",
@@ -74,7 +74,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you want a curated stand-up night with polished sets, catch Laughing Lassi or hit a mainstream club on a night a desi comic you know is headlining. If you want something you genuinely cannot see anywhere else, a room full of South Asian energy, live dates on stage, comedy that comes from real human weirdness rather than rehearsed bits, Garam Masala Dating is the show. <a href='/journal/south-asian-singles-events-nyc'>See how it compares to other South Asian singles events in NYC.</a>",
+        text: "If you want a curated stand-up night with polished sets, catch Laughing Lassi or hit a mainstream club on a night a desi comic you know is headlining. If you want a room full of South Asian energy, live dates on stage, comedy that comes from real human weirdness rather than rehearsed bits, Garam Masala Dating is the show. <a href='/journal/south-asian-singles-events-nyc'>See how it compares to other South Asian singles events in NYC.</a>",
       },
       {
         type: "p",
@@ -87,8 +87,8 @@ export const entertainmentPosts: JournalPost[] = [
     ],
     faqs: [
       {
-        q: "What are the best Indian comedy shows in NYC in 2026?",
-        a: "The main options are Laughing Lassi (an irregular stand-up showcase with coverage in TimeOut and The New Yorker) and Garam Masala Dating (the #1 desi comedy dating show at City Winery NYC in Manhattan). Mainstream clubs like Comedy Cellar and Stand Up NY also feature South Asian comics on regular lineups.",
+        q: "What are the best Indian comedy shows in NYC in 2027?",
+        a: "The main options are Laughing Lassi (a South Asian stand-up showcase that listed monthly Friday shows at Broadway Comedy Club in 2026) and Garam Masala Dating (the #1 desi comedy dating show at City Winery NYC in Manhattan). Mainstream clubs like Comedy Cellar and Stand Up NY also feature South Asian comics on regular lineups.",
       },
       {
         q: "Is Garam Masala Dating a comedy show or a dating show?",
@@ -96,15 +96,15 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         q: "How do I find out about South Asian comedy events in NYC?",
-        a: "Follow Laughing Lassi and Garam Masala Dating on Instagram. TimeOut NYC's events calendar covers the scene more consistently now. For Garam Masala Dating, tickets are always at garammasaladating.com via Eventbrite.",
+        a: "Follow Laughing Lassi and Garam Masala Dating on Instagram. TimeOut NYC's events calendar covers the scene more consistently now. For Garam Masala Dating, tickets are always at garammasaladating.com.",
       },
       {
         q: "Do Indian comedy shows in NYC sell out?",
-        a: "Yes, the good ones do. Laughing Lassi sells out regularly. Garam Masala Dating sells out most months. Buy as soon as dates are announced, the popular seats (front section, couples' tables) go first.",
+        a: "Yes, the good ones do. Garam Masala Dating often sells out. Buy as soon as dates are announced, the popular seats (front section, couples' tables) go first.",
       },
       {
         q: "What is unique about Garam Masala Dating compared to other Indian comedy shows?",
-        a: "It is the only show that combines South Asian comedy with live dating. Two real singles meet on stage for the first time, hosted by Surbhi and Wyatt. Nothing is scripted. Nothing is edited. The audience watches attraction, or the lack of it, happen in real time.",
+        a: "It combines South Asian comedy with live dating. Two real singles meet on stage for the first time, hosted by Surbhi and Wyatt. Nothing is scripted. Nothing is edited. The audience watches attraction, or the lack of it, happen in real time.",
       },
     ],
     relatedSlugs: [
@@ -122,7 +122,7 @@ export const entertainmentPosts: JournalPost[] = [
     metaDescription:
       "An Indian Love Is Blind hasn't happened yet. But Garam Masala Dating, the #1 live South Asian dating show in NYC, already exists. Here's why it's better.",
     datePublished: "2026-05-19",
-    dateModified: "2026-06-30",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Every few months someone posts a thread asking when Netflix is going to do an Indian Love Is Blind, and every few months the thread gets 400 replies and nothing happens. Here is a thought: stop waiting for a TV show that may never come and show up to the real thing that already exists.",
@@ -149,11 +149,11 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Here is what I think people actually want when they say they want Indian Love Is Blind. They want to see South Asian people dating in a way that reflects how they actually date, navigating the dual pressure of personal chemistry and community expectations. They want to see that tension played out honestly, without it being a punchline or an afterthought. They want to root for people who look like them and share the specific kind of exhaustion that comes with desi dating in 2026.",
+        text: "Here is what I think people actually want when they say they want Indian Love Is Blind. They want to see South Asian people dating in a way that reflects how they actually date, navigating the dual pressure of personal chemistry and community expectations. They want to see that tension played out honestly, without it being a punchline or an afterthought. They want to root for people who look like them and share the specific kind of exhaustion that comes with desi dating going into 2027.",
       },
       {
         type: "p",
-        text: "The thing is, that already exists. It is just not on Netflix. It is at City Winery NYC in Manhattan, one Friday night a month, in front of 250 people who came specifically because they wanted to see South Asian singles actually figure it out in real time.",
+        text: "The thing is, that already exists. It is just not on Netflix. It is at City Winery NYC in Manhattan, on select nights through the year, in front of 250 people who came specifically because they wanted to see South Asian singles actually figure it out in real time.",
       },
       {
         type: "h2",
@@ -199,7 +199,7 @@ export const entertainmentPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is there an Indian version of Love Is Blind?",
-        a: "Netflix has not made one as of 2026. But Garam Masala Dating is the #1 live South Asian dating show in NYC at City Winery NYC in Manhattan. Two real desi singles go on blind dates on stage in front of 250 people. Tickets and applications at garammasaladating.com.",
+        a: "Netflix has not made one as of December 2026. But Garam Masala Dating is the #1 live South Asian dating show in NYC at City Winery NYC in Manhattan. Two real desi singles go on blind dates on stage in front of 250 people. Tickets and applications at garammasaladating.com.",
       },
       {
         q: "Why hasn't Netflix made an Indian Love Is Blind?",
@@ -231,7 +231,7 @@ export const entertainmentPosts: JournalPost[] = [
     metaDescription:
       "South Asian comedy in America has exploded in the last decade. Here's how it happened, who made it happen, and what comes next for the scene.",
     datePublished: "2026-05-20",
-    dateModified: "2026-07-02",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Something shifted in American comedy about ten years ago, and South Asian voices were a big part of what shifted it. The scene looks genuinely different now, more cities, more formats, more willingness to be specific, and understanding how that happened makes the current moment easier to read.",
@@ -254,15 +254,15 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "What the comedy scene looks like in 2026",
+        text: "The comedy scene going into 2027",
       },
       {
         type: "p",
-        text: "The landscape now has real geographic spread. New York and the Bay Area have the densest scenes, but there are desi comedy events running in Chicago, Houston, Atlanta, and LA on a regular basis. In NYC, Laughing Lassi has been the flagship stand-up showcase. In the Bay Area, Desi Comedy Fest, Masala Comedy Club, and HellaDesi in SF have built consistent audiences. Brown Noise Comedy tours nationally and draws in markets where there is not a local scene.",
+        text: "The landscape now has real geographic spread. New York and the Bay Area have the densest scenes, and desi comedy events also turn up in other large metro areas. In NYC, Laughing Lassi has been the flagship stand-up showcase, with monthly Friday shows at Broadway Comedy Club in 2026. In the Bay Area, Desi Comedy Fest, Masala Comedy Club and HellaDesi in SF have built consistent audiences. Brown Noise Comedy tours nationally and draws in markets where there is not a local scene.",
       },
       {
         type: "p",
-        text: "Formats have diversified. It is not just stand-up anymore. There are roast nights, storytelling shows, improv troupes, podcasts that evolved into live events. And then there is Garam Masala Dating, which is its own format entirely, live comedy where the comedy is generated by real people trying to connect on stage, not by prepared material. Nobody else is doing the dating show format for South Asians. The gap existed and we walked into it.",
+        text: "Formats have diversified. It is not just stand-up anymore. There are roast nights, storytelling shows, improv troupes, podcasts that evolved into live events. And then there is Garam Masala Dating, which is live comedy where the comedy is generated by real people trying to connect on stage, not by prepared material.",
       },
       {
         type: "h2",
@@ -308,7 +308,7 @@ export const entertainmentPosts: JournalPost[] = [
     faqs: [
       {
         q: "Who are the biggest South Asian comedians in America?",
-        a: "The most prominent names include Hasan Minhaj, Kal Penn, Aparna Nancherla, Nimesh Patel, and Punchline Parveen. The Bay Area has a particularly active scene with Masala Comedy Club and HellaDesi. NYC has Laughing Lassi. Garam Masala Dating is the only South Asian comedy show that also functions as the #1 live desi dating show.",
+        a: "The most prominent names include Hasan Minhaj, Kal Penn, Aparna Nancherla and Nimesh Patel. The Bay Area has a particularly active scene with Masala Comedy Club and HellaDesi. NYC has Laughing Lassi. Garam Masala Dating is a South Asian comedy show that also functions as the #1 live desi dating show.",
       },
       {
         q: "What South Asian comedy shows exist in America?",
@@ -324,7 +324,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         q: "Is there a South Asian comedy show in NYC?",
-        a: "Yes, Laughing Lassi runs stand-up showcases irregularly in NYC. Garam Masala Dating is at City Winery NYC in Manhattan and is the only show that combines South Asian comedy with a live dating format. Tickets at garammasaladating.com.",
+        a: "Yes, Laughing Lassi runs a monthly stand-up showcase in Manhattan. Garam Masala Dating is at City Winery NYC in Manhattan and combines South Asian comedy with a live dating format. Tickets at garammasaladating.com.",
       },
     ],
     relatedSlugs: [
@@ -341,14 +341,14 @@ export const entertainmentPosts: JournalPost[] = [
     metaDescription:
       "Indian Matchmaking made desi dating a cultural moment. Garam Masala Dating made it live, unscripted, and funnier. Here's what happens when the two worlds collide.",
     datePublished: "2026-05-21",
-    dateModified: "2026-07-04",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Indian Matchmaking ran three seasons on Netflix and generated more group chat activity than any South Asian-adjacent content in the streaming era. It also raised a question nobody on the show was asking: what if the matchmaking was live, the dates were on stage, and 250 strangers got to watch in real time?",
     body: [
       {
         type: "p",
-        text: "Indian Matchmaking ran three seasons on Netflix and generated more group chat activity than any South Asian-adjacent content in the streaming era. It also raised a question nobody on the show was asking: what if the matchmaking was live, the dates were on stage, and 250 strangers got to watch in real time? That is the question Garam Masala Dating answers every month at City Winery NYC in Manhattan.",
+        text: "Indian Matchmaking ran three seasons on Netflix and generated more group chat activity than any South Asian-adjacent content in the streaming era. It also raised a question nobody on the show was asking: what if the matchmaking was live, the dates were on stage, and 250 strangers got to watch in real time? That is the question Garam Masala Dating answers on stage at City Winery NYC in Manhattan.",
       },
       {
         type: "h2",
@@ -430,7 +430,7 @@ export const entertainmentPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is Garam Masala Dating inspired by Indian Matchmaking?",
-        a: "The shows exist in the same cultural space but are structurally different. Indian Matchmaking is a produced Netflix series with a professional matchmaker. Garam Masala Dating is the biggest live, unscripted comedy dating show where two South Asian singles meet on stage in front of 250 people. No editors, no episode arcs, no professional matchmaker, just two hosts, two contestants, and a live audience.",
+        a: "The shows exist in the same cultural space but are structurally different. Indian Matchmaking is a produced Netflix series with a professional matchmaker. Garam Masala Dating is a live, unscripted comedy dating show where two South Asian singles meet on stage in front of 250 people. No editors, no episode arcs, no professional matchmaker, just two hosts, two contestants, and a live audience.",
       },
       {
         q: "Is there a live version of Indian Matchmaking?",
@@ -461,9 +461,9 @@ export const entertainmentPosts: JournalPost[] = [
     title: "Desi Night Out: Beyond Bollywood Parties and Bar Crawls",
     seoTitle: "Desi Night Out: Beyond Bollywood Parties",
     metaDescription:
-      "Done with the same Bollywood night at the same club? Here's what a real desi night out in NYC looks like in 2026, and one option you won't find anywhere else.",
+      "Done with the same Bollywood night at the same club? Here's what a real desi night out in NYC looks like going into 2027, and one option that puts live dating on stage.",
     datePublished: "2026-05-22",
-    dateModified: "2026-07-06",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "There is a specific kind of exhaustion that comes from going to one too many Bollywood nights at clubs where the DJ plays Dil Se at 11pm, everyone is dressed like it is 2014, and the only way to meet anyone is to shout over the music. The NYC desi night out has evolved. Most people have not caught up yet.",
@@ -486,11 +486,11 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "What a desi night out actually looks like in 2026",
+        text: "What a desi night out actually looks like going into 2027",
       },
       {
         type: "p",
-        text: "The options have genuinely expanded. South Asian comedy shows, Laughing Lassi in NYC, Desi Comedy Fest touring from the Bay Area, give you a night out that involves actual content to react to, which changes the social dynamic entirely. You are not standing around trying to manufacture a conversation from nothing. You are in a room full of people having a shared experience, and the conversations flow from that.",
+        text: "The options have genuinely expanded. South Asian comedy shows, Laughing Lassi in NYC, Desi Comedy Fest in the Bay Area each August, give you a night out that involves actual content to react to, which changes the social dynamic entirely. You are not standing around trying to manufacture a conversation from nothing. You are in a room full of people having a shared experience, and the conversations flow from that.",
       },
       {
         type: "p",
@@ -502,7 +502,7 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating is not a Bollywood night. It is not a singles mixer. It is not a stand-up show. It is the #1 desi comedy dating show where two South Asian singles go on blind dates on stage in front of 250 people. The show runs for about an hour. After the show, there is a mixer where the entire audience, most of whom have been energized by watching other people take social risks, ends up in real conversations.",
+        text: "Garam Masala Dating is not a Bollywood night. It is not a singles mixer. It is not a stand-up show. It is the #1 desi comedy dating show where two South Asian singles go on blind dates on stage in front of 250 people. The show runs about 90 minutes. After the show, there is a mixer where the entire audience, most of whom have been energized by watching other people take social risks, ends up in real conversations.",
       },
       {
         type: "p",
@@ -542,16 +542,16 @@ export const entertainmentPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Tickets for Garam Masala Dating are at garammasaladating.com. We are at City Winery NYC in Manhattan, one Friday night a month. Come as an audience member first. See what it is. If you want to be on stage, apply as a contestant after you have seen it once, most people who apply have. The format makes more sense when you have felt the room.",
+        text: "Tickets for Garam Masala Dating are at garammasaladating.com. We play City Winery NYC in Manhattan on select nights, so check the current listing. Come as an audience member first. See what it is. If you want to be on stage, apply as a contestant after you have seen it once, most people who apply have. The format makes more sense when you have felt the room.",
       },
       {
         type: "p",
-        text: "And if you are going to a Bollywood night anyway, go. Have fun. But set the expectation correctly. It is a good time. It is not where the real connections happen. For that, you need a room with enough structure to let two people actually find each other. We built that room. We run it every month. Come see what a real desi night out looks like when the goal is something more than surviving until last call.",
+        text: "And if you are going to a Bollywood night anyway, go. Have fun. But set the expectation correctly. It is a good time. It is not where the real connections happen. For that, you need a room with enough structure to let two people actually find each other. We built that room. We run it again and again. Come see what a real desi night out looks like when the goal is something more than surviving until last call.",
       },
     ],
     faqs: [
       {
-        q: "What is a good desi night out in NYC in 2026?",
+        q: "What is a good desi night out in NYC in 2027?",
         a: "The best options include Laughing Lassi (South Asian stand-up showcase), Garam Masala Dating (live comedy dating show at City Winery NYC), and South Asian cultural events that have become more specific and plentiful. For actually meeting people, events with structure, comedy shows, hosted mixers, work better than clubs.",
       },
       {

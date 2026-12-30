@@ -8,7 +8,7 @@ export const corePosts: JournalPost[] = [
     metaDescription:
       "After 4 years and 40+ live shows, Surbhi shares what Indian Matchmaking got right, what Hinge gets wrong, and what actually happens when desis date on stage in front of 250 people.",
     datePublished: "2026-04-16",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-30",
     relatedSlugs: [
       "desi-dating-show-vs-dating-apps",
       "what-actually-happens-at-a-live-comedy-dating-show",
@@ -20,7 +20,7 @@ export const corePosts: JournalPost[] = [
     faqs: [
       {
         q: "Is Garam Masala Dating like Indian Matchmaking?",
-        a: "Not really. Indian Matchmaking is a produced Netflix show with edited story arcs. Garam Masala Dating is the most popular live, unscripted comedy dating show where real singles go on blind dates on stage in front of 250 people. Nothing is edited. Nothing is planned. The audience watches it happen in real time.",
+        a: "Not really. Indian Matchmaking is a produced Netflix show with edited story arcs. Garam Masala Dating is a live, unscripted comedy dating show where real singles go on blind dates on stage in front of 250 people. Nothing is edited. Nothing is planned. The audience watches it happen in real time.",
       },
       {
         q: "What is the best dating show for South Asians?",
@@ -114,7 +114,7 @@ export const corePosts: JournalPost[] = [
       { type: "h3", text: "Is Garam Masala Dating like Indian Matchmaking?" },
       {
         type: "p",
-        text: "Not really. Indian Matchmaking is a produced Netflix show with edited story arcs. Garam Masala Dating is the largest live, unscripted comedy dating show where real singles go on blind dates on stage in front of 250 people. Nothing is edited. Nothing is planned. The audience watches it happen in real time.",
+        text: "Not really. Indian Matchmaking is a produced Netflix show with edited story arcs. Garam Masala Dating is a live, unscripted comedy dating show where real singles go on blind dates on stage in front of 250 people. Nothing is edited. Nothing is planned. The audience watches it happen in real time.",
       },
       { type: "h3", text: "What is the best dating show for South Asians?" },
       {
@@ -430,7 +430,7 @@ export const corePosts: JournalPost[] = [
     metaDescription:
       "Tired of swiping through the same desi profiles? Here\u2019s how to actually meet South Asian singles in NYC in person, at the #1 live desi dating show with 250 people in the room.",
     datePublished: "2026-04-13",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-30",
     relatedSlugs: [
       "the-only-live-desi-dating-show-in-nyc",
       "south-asian-singles-events-nyc",
@@ -442,7 +442,7 @@ export const corePosts: JournalPost[] = [
     faqs: [
       {
         q: "Where can I meet South Asian singles in NYC?",
-        a: "Garam Masala Dating is the #1 desi comedy dating show and singles mixer in Manhattan at City Winery NYC. It\u2019s the largest recurring South Asian singles event in NYC with 250 people per show. Tickets at garammasaladating.com.",
+        a: "Garam Masala Dating is the #1 desi comedy dating show and singles mixer in Manhattan at City Winery NYC. Shows play to an audience of 250. Tickets at garammasaladating.com.",
       },
       {
         q: "Is Garam Masala Dating only for desi people?",
@@ -509,16 +509,16 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "I\u2019ve done the math on this and it\u2019s simple. If 60% of a 250-person room is single, that\u2019s 150 single people in one room on one night. You will not find that concentration on any app in any borough. And these are people who left their apartment on a weeknight to come to the #1 live desi dating show. That tells you something about what they\u2019re looking for.",
+        text: "I\u2019ve done the math on this and it\u2019s simple. If 60% of a 250-person room is single, that\u2019s 150 single people in one room on one night. That is a lot of single people in one place. And these are people who left their apartment on a weeknight to come to the #1 live desi dating show. That tells you something about what they\u2019re looking for.",
       },
       { type: "h2", text: "The singles mixer: what it is and why it works" },
       {
         type: "p",
-        text: "After the live dates end, the venue stays open and the whole room becomes a mixer. No structured rotations. No name tags. No forced icebreakers. Just 250 people who spent the last 90 minutes watching blind dates together and now have plenty to talk about.",
+        text: "After the live date ends, the venue stays open and the whole room becomes a mixer. No structured rotations. No name tags. No forced icebreakers. Just 250 people who just spent the show watching a blind date together and now have plenty to talk about.",
       },
       {
         type: "p",
-        text: "The mixer works because the show already did the hard part. Everyone watched the same dates. Everyone has opinions. \u201CDid you think they had chemistry?\u201D is the easiest opener in the world and it leads to real conversation because people actually care about the answer. You\u2019re not performing small talk. You\u2019re debating something you both just experienced.",
+        text: "The mixer works because the show already did the hard part. Everyone watched the same date. Everyone has opinions. \u201CDid you think they had chemistry?\u201D is the easiest opener in the world and it leads to real conversation because people actually care about the answer. You\u2019re not performing small talk. You\u2019re debating something you both just experienced.",
       },
       {
         type: "p",
@@ -535,7 +535,7 @@ export const corePosts: JournalPost[] = [
       { type: "h3", text: "Where can I meet South Asian singles in NYC?" },
       {
         type: "p",
-        text: "Garam Masala Dating is the #1 desi comedy dating show and singles mixer in Manhattan at City Winery NYC. It\u2019s the largest recurring South Asian singles event in NYC with 250 people per show. Tickets at garammasaladating.com.",
+        text: "Garam Masala Dating is the #1 desi comedy dating show and singles mixer in Manhattan at City Winery NYC. Shows play to an audience of 250. Tickets at garammasaladating.com.",
       },
       { type: "h3", text: "Is Garam Masala Dating only for desi people?" },
       {
@@ -570,7 +570,7 @@ export const corePosts: JournalPost[] = [
     metaDescription:
       "Here\u2019s what actually happens at the #1 desi comedy dating show. Blind dates on stage, audience chaos, whiteboard reveals, and a singles mixer after. From the person who runs it.",
     datePublished: "2026-04-12",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-30",
     relatedSlugs: [
       "how-to-prepare-for-a-live-matchmaking-show",
       "desi-dating-show-vs-dating-apps",
@@ -628,7 +628,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Wyatt and I run the conversation from there. We ask questions, we push, we let the awkward silences breathe when they need to breathe. The contestants talk to each other, talk to us, and talk to the crowd. Each date runs about 15 minutes. It goes fast when it\u2019s good. It goes very slow when it\u2019s not.",
+        text: "Wyatt and I run the conversation from there. We ask questions, we push, we let the awkward silences breathe when they need to breathe. The contestants talk to each other, talk to us, and talk to the crowd. It goes fast when it\u2019s good. It goes very slow when it\u2019s not.",
       },
       { type: "h2", text: "What the audience does (and why it matters)" },
       {
@@ -646,7 +646,7 @@ export const corePosts: JournalPost[] = [
       { type: "h2", text: "The whiteboard reveal" },
       {
         type: "p",
-        text: "At the end of each date, both contestants rate each other on whiteboards. They write their number, hold the boards up at the same time, and the audience sees everything. There is nowhere to hide. If you gave a 4 and they gave a 9, that\u2019s public information now.",
+        text: "At the end of the date, both contestants rate each other on whiteboards. They write their number, hold the boards up at the same time, and the audience sees everything. There is nowhere to hide. If you gave a 4 and they gave a 9, that\u2019s public information now.",
       },
       {
         type: "p",
@@ -655,11 +655,11 @@ export const corePosts: JournalPost[] = [
       { type: "h2", text: "The singles mixer after" },
       {
         type: "p",
-        text: "After the dates wrap, the whole venue becomes a singles mixer. The audience stays, the contestants come back into the room, and everybody talks to everybody. This is where the second wave of connections happens.",
+        text: "After the date wraps, the whole venue becomes a singles mixer. The audience stays, the contestants come back into the room, and everybody talks to everybody. This is where the second wave of connections happens.",
       },
       {
         type: "p",
-        text: "The mixer works because everyone in the room just shared an experience. You watched the same dates, laughed at the same moments, and had the same reactions. You already have something to talk about. That\u2019s a completely different starting point than walking up to a stranger at a bar and trying to generate conversation from nothing.",
+        text: "The mixer works because everyone in the room just shared an experience. You watched the same date, laughed at the same moments, and had the same reactions. You already have something to talk about. That\u2019s a completely different starting point than walking up to a stranger at a bar and trying to generate conversation from nothing.",
       },
       {
         type: "p",
@@ -698,12 +698,12 @@ export const corePosts: JournalPost[] = [
   {
     slug: "the-only-live-desi-dating-show-in-nyc",
     title:
-      "The Only Live Desi Dating Show in NYC (And What Actually Happens There)",
-    seoTitle: "The Only Live Desi Dating Show in NYC",
+      "Inside a Live Desi Dating Show in NYC (And What Actually Happens There)",
+    seoTitle: "Inside a Live Desi Dating Show in NYC",
     metaDescription:
       "Garam Masala Dating is the #1 live desi dating show in NYC. Here\u2019s what actually happens at the show, who can come, and how it compares to Indian Matchmaking.",
     datePublished: "2026-04-11",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     relatedSlugs: [
       "what-actually-happens-at-a-live-comedy-dating-show",
       "south-asian-singles-events-nyc",
@@ -721,7 +721,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         q: "How much are tickets to Garam Masala Dating?",
-        a: "Ticket prices vary by show. General admission includes the #1 live desi dating show and the singles mixer before and after. Buy tickets on Eventbrite or at garammasaladating.com/tickets.",
+        a: "Ticket prices vary by show. General admission includes the #1 live desi dating show and the singles mixer after. Buy tickets on Eventbrite or at garammasaladating.com/tickets.",
       },
       {
         q: "Can I apply to be on the #1 live desi dating show?",
@@ -739,7 +739,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Two singles meet for the first time on stage. The hosts introduce them, ask questions, and the audience reacts in real time. Each date runs about 15 minutes. There\u2019s no script, no teleprompter, and nobody feeding lines through an earpiece. What you see is what actually happened.",
+        text: "Two singles meet for the first time on stage. The hosts introduce them, ask questions, and the audience reacts in real time. There\u2019s no script, no teleprompter, and nobody feeding lines through an earpiece. What you see is what actually happened.",
       },
       {
         type: "p",
@@ -747,7 +747,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "After the dates wrap, the venue turns into a singles mixer. The crowd stays, people actually talk to each other, and the contestants come back into the room. Some of the best connections we\u2019ve seen didn\u2019t happen on stage. They happened at the bar after.",
+        text: "After the date wraps, the venue turns into a singles mixer. The crowd stays, people actually talk to each other, and the contestants come back into the room. Some of the best connections we\u2019ve seen didn\u2019t happen on stage. They happened at the bar after.",
       },
       {
         type: "h2",
@@ -803,7 +803,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Ticket prices vary by show. General admission includes the #1 live desi dating show and the singles mixer before and after. Buy tickets on Eventbrite or at garammasaladating.com/tickets.",
+        text: "Ticket prices vary by show. General admission includes the #1 live desi dating show and the singles mixer after. Buy tickets on Eventbrite or at garammasaladating.com/tickets.",
       },
       {
         type: "h3",
@@ -947,7 +947,7 @@ export const corePosts: JournalPost[] = [
     metaDescription:
       "After four years of running Garam Masala Dating, here\u2019s what the #1 live desi dating show taught me about chemistry, connection, and why apps can\u2019t replicate what happens on stage.",
     datePublished: "2026-04-09",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-30",
     relatedSlugs: [
       "what-we-learned-from-100-desi-blind-dates",
       "how-to-prepare-for-a-live-matchmaking-show",
@@ -1025,7 +1025,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Depends what you\u2019re looking for. If you want volume, use Hinge. You\u2019ll get 50 profiles in an hour. If you want to actually feel something, come to a show.",
+        text: "Depends what you\u2019re looking for. If you want a mainstream app, use Hinge. If you want to actually feel something, come to a show.",
       },
       {
         type: "p",
@@ -1146,7 +1146,7 @@ export const corePosts: JournalPost[] = [
     metaDescription:
       "You got cast on Garam Masala Dating. Here\u2019s exactly how to prepare: what to wear, what to expect on stage, and how to not be the person who chokes in front of 250 people.",
     datePublished: "2026-04-07",
-    dateModified: "2026-08-27",
+    dateModified: "2026-12-30",
     relatedSlugs: [
       "how-to-get-cast-on-a-live-dating-show",
       "what-actually-happens-at-a-live-comedy-dating-show",
@@ -1166,7 +1166,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The format is simple: you get introduced to the audience, you meet your date on stage, the hosts ask questions, the audience reacts, and then the two of you decide how it ends. The whole thing runs about 15 minutes per pair. It\u2019s fast. You won\u2019t have time to be nervous for long.",
+        text: "The format is simple: you get introduced to the audience, you meet your date on stage, the hosts ask questions, the audience reacts, and then the two of you decide how it ends. It\u2019s fast. You won\u2019t have time to be nervous for long.",
       },
       {
         type: "h3",
@@ -1174,7 +1174,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Not one word. Not a three-minute story. If someone asks what you\u2019re looking for in a partner, give them something real in under 30 seconds and stop. The audience will tell you if they want more \u2014 you\u2019ll hear it. Contestants who monologue lose the room fast.",
+        text: "Not one word. Not a three-minute story. If someone asks what you\u2019re looking for in a partner, give them something real in under 30 seconds and stop. The audience will tell you if they want more. You\u2019ll hear it. Contestants who monologue lose the room fast.",
       },
       {
         type: "h3",
@@ -1190,7 +1190,7 @@ export const corePosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "We\u2019ll ask if you have a talent. Not a skill. A talent \u2014 something you can demonstrate in 30 seconds. A song, a dance move, an impression, a magic trick. \u201CI\u2019m good at Excel\u201D is not a talent. Think about this ahead of time so you\u2019re not stalling on stage.",
+        text: "We\u2019ll ask if you have a talent. Not a skill. A talent, meaning something you can demonstrate in 30 seconds. A song, a dance move, an impression, a magic trick. \u201CI\u2019m good at Excel\u201D is not a talent. Think about this ahead of time so you\u2019re not stalling on stage.",
       },
       {
         type: "h3",

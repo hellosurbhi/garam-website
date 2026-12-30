@@ -3,9 +3,9 @@ import type { JournalPost } from "./types";
 export const casteClassPosts: JournalPost[] = [
   {
     slug: "caste-dating-2026",
-    title: "Caste and Dating in 2026: The Elephant in Every Desi Living Room",
+    title: "Caste and Dating in 2027: The Elephant in Every Desi Living Room",
     metaDescription:
-      "Caste still shapes South Asian dating in 2026, in parents' questions, app filters, and unspoken assumptions. Here's what's actually happening.",
+      "Caste still shapes South Asian dating going into 2027, in parents' questions, app filters and unspoken assumptions. Here's what's actually happening.",
     datePublished: "2026-07-12",
     dateModified: "2026-10-16",
     author: "Surbhi",
@@ -14,7 +14,7 @@ export const casteClassPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "Nobody puts caste on their Hinge profile. But it shows up anyway, in the questions parents ask after a first date, in the last name you do or don't mention, in the pause before someone says 'my family is traditional.' Caste is still very much in the room. In 2026, it just wears different clothes.",
+        text: "Nobody puts caste on their Hinge profile. But it shows up anyway, in the questions parents ask after a first date, in the last name you do or don't mention, in the pause before someone says 'my family is traditional.' Caste is still very much in the room. These days, it just wears different clothes.",
       },
       {
         type: "p",
@@ -74,7 +74,7 @@ export const casteClassPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "Come see what desi dating actually looks like in 2026",
+        text: "Come see what desi dating actually looks like going into 2027",
       },
       {
         type: "p",

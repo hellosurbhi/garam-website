@@ -3,12 +3,12 @@ import type { JournalPost } from "./types";
 export const communitySinglesPosts: JournalPost[] = [
   {
     slug: "sikh-speed-dating-events",
-    title: "Sikh Speed Dating: Where to Find Sikh Singles Events in 2026",
-    seoTitle: "Sikh Speed Dating Events 2026",
+    title: "Sikh Speed Dating: Where to Find Sikh Singles Events in 2027",
+    seoTitle: "Sikh Speed Dating Events 2027",
     metaDescription:
       "Looking for Sikh speed dating or Sikh singles events? Here\u2019s where to actually find them, what to expect, and why live events beat apps for Sikh dating.",
     datePublished: "2026-06-10",
-    dateModified: "2026-08-13",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Sikh speed dating events are genuinely rare, which is wild given how large and tight-knit the global Sikh diaspora is. Here\u2019s why that gap exists and where to actually find events worth attending.",
@@ -87,7 +87,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Yes, though it\u2019s not common. Sikh-specific speed dating events exist in cities with large Sikh diaspora populations like Toronto, Vancouver, the Bay Area, and the New York metro area. Some are organized by cultural community groups, others by third-party event companies. Search Eventbrite or Instagram with your city plus \u201CSikh singles\u201D to find current listings.",
+        text: "Yes, though it\u2019s not common. You will find occasional Sikh-specific speed dating listings, including online sessions and events around cities with large Sikh communities like Toronto. Some are organized by cultural community groups, others by third-party event companies. Search Eventbrite or Instagram with your city plus \u201CSikh singles\u201D to find current listings.",
       },
       {
         type: "h3",
@@ -111,7 +111,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Expect a mix of formats: structured speed dating rotations, open mixer time, or both. Organizers in established markets like Toronto tend to run more polished events. Newer events in smaller cities might be rougher around the edges. Come with realistic expectations, an openness to conversation, and the understanding that three minutes is just enough time to know whether you want more time.",
+        text: "Expect a mix of formats: structured speed dating rotations, open mixer time or both. Quality varies from one organizer to the next, and some events are rougher around the edges than others. Come with realistic expectations, an openness to conversation and the understanding that three minutes is just enough time to know whether you want more time.",
       },
       {
         type: "p",
@@ -121,7 +121,7 @@ export const communitySinglesPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is there such a thing as Sikh speed dating?",
-        a: "Yes, though it\u2019s not common. Sikh-specific speed dating events exist in cities with large Sikh diaspora populations like Toronto, Vancouver, the Bay Area, and the New York metro area. Search Eventbrite or Instagram with your city plus \u2018Sikh singles\u2019 to find current listings.",
+        a: "Yes, though it\u2019s not common. You will find occasional Sikh-specific speed dating listings, including online sessions and events around cities with large Sikh communities like Toronto. Search Eventbrite or Instagram with your city plus \u2018Sikh singles\u2019 to find current listings.",
       },
       {
         q: "Where do Sikh singles meet people if they want to date within the community?",
@@ -133,7 +133,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         q: "What should I expect at a Sikh singles event?",
-        a: "A mix of structured speed dating rotations, open mixer time, or both. Established markets like Toronto run polished events. Come with realistic expectations and openness to conversation. Three minutes is just enough time to know whether you want more.",
+        a: "A mix of structured speed dating rotations, open mixer time or both. Quality varies from one organizer to the next. Come with realistic expectations and openness to conversation. Three minutes is just enough time to know whether you want more.",
       },
     ],
     relatedSlugs: [
@@ -215,7 +215,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In New York, Garam Masala Dating consistently draws a diverse South Asian crowd including a strong Gujarati contingent. It\u2019s not Gujarati-specific, but the format (the biggest live comedy dating show followed by a mixer) is genuinely fun rather than awkward, which changes the energy in the room completely. People arrive as an audience and stay to meet each other.",
+        text: "In New York, Garam Masala Dating consistently draws a diverse South Asian crowd including a strong Gujarati contingent. It\u2019s not Gujarati-specific, but the format (America's #1 live desi comedy dating show followed by a mixer) is genuinely fun rather than awkward, which changes the energy in the room completely. People arrive as an audience and stay to meet each other.",
       },
       {
         type: "p",
@@ -347,7 +347,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Hindu Punjabi families, the conversation often centers more on caste, professional background, and whether the other family is \u201Cour type of people\u201D (a phrase that is doing a lot of work and everyone in the room understands completely). As I explored in <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2026</a>, the shape of family involvement in South Asian dating has evolved but not disappeared. It\u2019s just more negotiated now.",
+        text: "For Hindu Punjabi families, the conversation often centers more on caste, professional background and whether the other family is \u201Cour type of people\u201D (a phrase that is doing a lot of work and everyone in the room understands completely). As I explored in <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2027</a>, the shape of family involvement in South Asian dating has evolved but not disappeared. It\u2019s just more negotiated now.",
       },
       {
         type: "h2",
@@ -359,7 +359,7 @@ export const communitySinglesPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For Punjabi singles who want to meet people outside the family referral system, South Asian singles events have become a real option. Events like Garam Masala Dating in NYC draw a mixed South Asian crowd with a consistently strong Punjabi contingent. The format (the biggest live comedy dating show followed by a mixer) creates a social context that\u2019s genuinely fun rather than an awkward biodata exchange. More importantly, it puts you in a room with people who get the cultural context without needing it explained.",
+        text: "For Punjabi singles who want to meet people outside the family referral system, South Asian singles events have become a real option. Events like Garam Masala Dating in NYC draw a mixed South Asian crowd with a consistently strong Punjabi contingent. The format (America's #1 live desi comedy dating show followed by a mixer) creates a social context that\u2019s genuinely fun rather than an awkward biodata exchange. More importantly, it puts you in a room with people who get the cultural context without needing it explained.",
       },
       {
         type: "p",

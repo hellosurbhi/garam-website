@@ -1378,7 +1378,7 @@ If the ambiguity matters there too, rename both with Surbhi's approval on the ex
 - Em dash in the `1f0a217` commit message body: won't fix. That commit is already on origin, so rewriting its message means amending a published commit and force-pushing. The rule stands for future commit messages.
 - 2026-08-13T19:10Z | resolved=unretryable-no-diff | tier=E | primary=ALL | reason=RC_143 | fallback_used=NONE | commit=38cb5df | diff_sha=6ade649dbb262cb1294f3a55a01d603b15ec09f93217ea52b1579b01af756d3b
 - 2026-08-13T19:11Z | resolved=unretryable-no-diff | tier=E | primary=ALL | reason=OUTAGE | fallback_used=NONE | commit=38cb5df | diff_sha=6ade649dbb262cb1294f3a55a01d603b15ec09f93217ea52b1579b01af756d3b
-- 2026-08-14T08:26Z | tier=E | primary=ALL | reason=OUTAGE | fallback_used=NONE | commit=e4b2b9a | diff_sha=63f7b57cf4b49691cc79e120859dc072641a01a10d1745cd7228035dbdf3e515
+- 2026-08-14T08:26Z | resolved=unretryable-no-diff | tier=E | primary=ALL | reason=OUTAGE | fallback_used=NONE | commit=e4b2b9a | diff_sha=63f7b57cf4b49691cc79e120859dc072641a01a10d1745cd7228035dbdf3e515
 
 ### Codex (2026-08-14T19:29Z)
 

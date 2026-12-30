@@ -309,7 +309,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "They are patient with a long arc. Family positions on intercaste relationships, like family positions on most things, tend to shift over time rather than in a single conversation. The couples who survive the early friction are usually the ones who have committed to the long arc without giving up on the family relationships in the process. Read <a href='/journal/caste-dating-2026'>more about caste and dating in 2026</a> and the specific dynamics of <a href='/journal/dating-across-castes'>dating across castes</a> for deeper context.",
+        text: "They are patient with a long arc. Family positions on intercaste relationships, like family positions on most things, tend to shift over time rather than in a single conversation. The couples who survive the early friction are usually the ones who have committed to the long arc without giving up on the family relationships in the process. Read <a href='/journal/caste-dating-2026'>more about caste and dating in 2027</a> and the specific dynamics of <a href='/journal/dating-across-castes'>dating across castes</a> for deeper context.",
       },
     ],
     faqs: [
@@ -1082,7 +1082,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "For more context on how the modern arranged process works, read about <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2026</a>.",
+        text: "For more context on how the modern arranged process works, read about <a href='/journal/modern-arranged-marriage-2026'>modern arranged marriage in 2027</a>.",
       },
       {
         type: "h2",
@@ -1457,7 +1457,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "Garam Masala Dating is right for you if you're single and curious, want to meet South Asian singles in person in NYC or want to be a contestant on a live blind date. Here's the full breakdown.",
     datePublished: "2026-11-02",
-    dateModified: "2026-11-02",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "If you're reading this article, the answer is probably yes. But here's the full breakdown so you can decide for yourself.",
@@ -1587,7 +1587,7 @@ export const searchAnswersPosts: JournalPost[] = [
         variant: "secondary",
       },
       bottomCta: {
-        text: "See this week's shows",
+        text: "See upcoming shows",
         href: "/tickets",
         ctaId: "tickets-bottom",
         variant: "primary",
@@ -1700,7 +1700,7 @@ export const searchAnswersPosts: JournalPost[] = [
     metaDescription:
       "Three years on the apps, nothing clicked. Here's what actually comes next for South Asian singles who are done with Hinge, Dil Mil and the swipe-and-hope model.",
     datePublished: "2026-11-12",
-    dateModified: "2026-11-12",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You've swiped until your thumb hurts. You've been on the apps for three years. Nothing has clicked. Here's what's actually next.",
@@ -1729,7 +1729,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The pool problem is also real. The South Asian singles pool on mainstream apps is small and you recirculate through it. After two years on Hinge in New York, you have seen everyone. The algorithm is showing you the same people in a different order.",
+        text: "The pool problem can feel real too. After a long stretch on one app, it can start to feel like the same faces in a different order.",
       },
       {
         type: "h2",
@@ -1753,7 +1753,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Community introductions that are not purely arranged are also working. The semi-arranged model, where a mutual friend or family contact makes an introduction but both people evaluate independently, has a higher conversion rate than apps for many desi singles. The built-in community context provides the background information that apps lack.",
+        text: "Community introductions that are not purely arranged are also working. The semi-arranged model, where a mutual friend or family contact makes an introduction but both people evaluate independently, is one I would add if apps are not working for you. The built-in community context provides the background information that apps lack.",
       },
       {
         type: "p",
@@ -1777,7 +1777,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Garam Masala Dating calls <a href='/cities/manhattan'>Manhattan</a> home and tours to <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/los-angeles'>Los Angeles</a> and other cities across the US. The format is a comedy dating show followed by a singles mixer. It is the only live format specifically designed for South Asian singles that also includes a built-in social event afterward. Most people who come once come back. Read about <a href='/journal/the-realest-way-to-meet-desi-singles-in-nyc'>the realest way to meet desi singles in NYC</a> for the full comparison of options.",
+        text: "Garam Masala Dating calls <a href='/cities/manhattan'>Manhattan</a> home and tours to <a href='/cities/jersey-city'>Jersey City</a>, <a href='/cities/los-angeles'>Los Angeles</a> and other cities across the US. The format is a comedy dating show followed by a singles mixer. It is a live format designed for South Asian singles, with a built-in social event afterward. Read about <a href='/journal/the-realest-way-to-meet-desi-singles-in-nyc'>the realest way to meet desi singles in NYC</a> for the full comparison of options.",
       },
       {
         type: "p",
@@ -1799,7 +1799,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         q: "Why do dating apps not work well for South Asian singles?",
-        a: "Apps require a performance of the acceptable version of yourself that removes the cultural context that actually matters in desi dating. The pool is small and recirculating. The first dates involve expensive archaeology to establish shared cultural context. The optimization process is oriented away from genuine connection.",
+        a: "Apps require a performance of the acceptable version of yourself that removes the cultural context that actually matters in desi dating. You can end up seeing the same faces. The first dates involve expensive archaeology to establish shared cultural context. The optimization process is oriented away from genuine connection.",
       },
       {
         q: "What are the best in-person alternatives to dating apps for desi singles?",
@@ -1807,7 +1807,7 @@ export const searchAnswersPosts: JournalPost[] = [
       },
       {
         q: "Is in-person dating better than apps for South Asian singles?",
-        a: "For most desi singles who have been on apps for more than a year without finding what they are looking for, yes. In-person formats allow the cultural context to be present from the start, allow genuine personality to show rather than optimized profiles and compress the getting-to-know-you process in ways that apps cannot replicate.",
+        a: "If you have been on apps for more than a year without finding what you are looking for, I would add them. In-person formats allow the cultural context to be present from the start, allow genuine personality to show rather than optimized profiles and compress the getting-to-know-you process in ways that apps cannot replicate.",
       },
     ],
     relatedSlugs: [

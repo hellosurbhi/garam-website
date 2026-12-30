@@ -4,11 +4,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
   {
     slug: "hinge-profile-tips-south-asian",
     title: "Hinge Profile Tips That Actually Work for South Asian Singles",
-    seoTitle: "Hinge Profile Tips for South Asian Singles 2026",
+    seoTitle: "Hinge Profile Tips for South Asian Singles 2027",
     metaDescription:
       "South Asian singles are blending into the Hinge background with generic prompts. Here’s how to actually stand out with profile tips built for desi daters.",
     datePublished: "2026-11-17",
-    dateModified: "2026-11-17",
+    dateModified: "2026-12-29",
     author: "Surbhi",
     excerpt:
       "Your profile says you “love to travel” and “are close with your family.” So does everyone else on the app. Here’s how to actually stand out.",
@@ -41,7 +41,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The most overused prompts in desi Hinge profiles: “I’m looking for my person.” “My family is my world.” “I love traveling and trying new food.” “I want someone who can keep up with my humor.” These are not bad sentiments. They are just things that apply to 80% of the app. Replace them with something that could only apply to you.",
+        text: "The most overused prompts in desi Hinge profiles: “I’m looking for my person.” “My family is my world.” “I love traveling and trying new food.” “I want someone who can keep up with my humor.” These are not bad sentiments. They are just things that could apply to almost anyone. Replace them with something that could only apply to you.",
       },
       {
         type: "h3",
@@ -53,7 +53,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge has a prompt called “The most spontaneous thing I’ve ever done.” South Asian singles often skip it because spontaneity can feel at odds with the structured, family-forward identity they want to project. But if you do have a real answer, it’s one of the highest-performing prompts on the app for generating messages. The bar for “spontaneous” is lower than you think.",
+        text: "Don’t skip the playful prompts, even if spontaneity feels at odds with a structured, family forward image. If you have a real story, use it. A specific, slightly unexpected answer gives someone an easy way to start the conversation.",
       },
       {
         type: "h2",
@@ -97,7 +97,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The photos that generate the most matches show the person doing something they actually like. At a comedy show. At a cricket match. In a kitchen that looks like a real kitchen someone cooks in. In a city street that is recognizably somewhere. These photos do two things: they signal personality and they give the other person something to ask about.",
+        text: "The strongest photos show the person doing something they actually like. At a comedy show. At a cricket match. In a kitchen that looks like a real kitchen someone cooks in. In a city street that is recognizably somewhere. These photos do two things: they signal personality and they give the other person something to ask about.",
       },
       {
         type: "h3",
@@ -121,11 +121,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge uses your Like patterns and the Likes you receive to determine whose profile to show yours to. Profiles that get engagement quickly after being updated tend to get broader distribution. This means that when you refresh your profile, the first 24 to 48 hours matter disproportionately. Make your changes count and don’t update in small daily increments.",
+        text: "Hinge says it recommends profiles using information such as your age, location, stated preferences and who you like, skip or match with. Its Most Compatible feature also looks at recent activity and gives you about one new pick a day, which expires after 24 hours. That means careless Likes teach the app the wrong thing. Like the people you would actually meet.",
       },
       {
         type: "p",
-        text: "The more tactical point: Hinge’s algorithm rewards profiles that receive comments rather than just Likes. A comment means someone engaged with your content enough to type something. Write prompts that beg for a follow-up question. That’s not manipulating the algorithm. That’s good writing, and it also makes the conversations that result better.",
+        text: "The more tactical point: Hinge says a Like with a comment is more likely to get a response. So comment on something specific, and write prompts that beg for a follow up question. That’s good writing, and it also makes the conversations that result better.",
       },
       {
         type: "p",
@@ -143,11 +143,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "How many photos should a South Asian single have on Hinge?",
-        a: "The maximum Hinge allows is six photos and you should use all six. Profiles with more photos get more engagement. Your first photo should be a clear, context-rich solo shot. Group photos belong in the fourth position or later. No formal headshots as your opener.",
+        a: "Hinge asks for four to six photos, depending on where you are, plus three prompt answers. Use all six slots if you have six good photos. Your first photo should be a clear, context-rich solo shot. Group photos belong in the fourth position or later. No formal headshots as your opener.",
       },
       {
         q: "Why is my Hinge match rate low even with a complete profile?",
-        a: "A complete profile is not the same as a compelling one. If your prompts are generic and your first photo is a headshot, you’re invisible. Rewrite every prompt to be specific to your actual life. Update your photos with context-driven shots. Give the algorithm 48 hours after updating before drawing conclusions.",
+        a: "A complete profile is not the same as a compelling one. If your prompts are generic and your first photo is a headshot, you’re invisible. Rewrite every prompt to be specific to your actual life. Update your photos with context-driven shots. Then give it a couple of weeks and send Likes with comments before drawing conclusions.",
       },
     ],
     relatedSlugs: [
@@ -158,18 +158,18 @@ export const appGuideExtendedPosts: JournalPost[] = [
   },
   {
     slug: "dil-mil-complete-guide-2026",
-    title: "Dil Mil in 2026: The Complete Guide for South Asian Singles",
+    title: "Dil Mil in 2027: The Complete Guide for South Asian Singles",
     seoTitle:
-      "Dil Mil Complete Guide 2026: Everything South Asian Singles Need to Know",
+      "Dil Mil Complete Guide 2027: Everything South Asian Singles Need to Know",
     metaDescription:
-      "The complete Dil Mil guide for 2026. How the app works, whether premium is worth it and how to use it alongside Hinge for the best results as a desi single.",
+      "The complete Dil Mil guide for 2027. How the app works, whether premium is worth it and how to use it alongside Hinge for the best results as a desi single.",
     datePublished: "2026-11-23",
-    dateModified: "2026-11-23",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
-      "Dil Mil is the biggest app specifically for South Asian singles. Here’s the honest, complete picture: what works, what doesn’t and how to use it well.",
+      "Dil Mil is one of the biggest apps specifically for South Asian singles. Here’s the honest, complete picture: what works, what doesn’t and how to use it well.",
     keyTakeaway:
-      "Dil Mil works best in cities with large South Asian populations: NYC, Bay Area, Chicago and NJ. It surfaces a different pool than Hinge or Bumble because users have opted into South Asian identity as a filter. Premium features are worth it in high-density markets. Treat it as a complement to general apps, not a replacement.",
+      "Dil Mil works best in cities with large South Asian populations: NYC, Bay Area, Chicago and NJ. It surfaces a different pool than Hinge or Bumble because it is built around South Asian singles. Premium features are worth it in high-density markets. Treat it as a complement to general apps, not a replacement.",
     appReview: {
       appName: "Dil Mil",
       operatingSystem: "iOS, Android",
@@ -177,9 +177,8 @@ export const appGuideExtendedPosts: JournalPost[] = [
       ratingValue: 3.5,
       pros: [
         "South Asian-specific user base",
-        "Filter by religion and community",
+        "Community, career and education filters on the paid tier",
         "Higher intent from users who self-select for cultural compatibility",
-        "Growing user base in major US cities",
       ],
       cons: [
         "Smaller pool in mid-size or smaller cities",
@@ -195,11 +194,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "h2",
-        text: "What Dil Mil actually is in 2026",
+        text: "What Dil Mil actually is in 2027",
       },
       {
         type: "p",
-        text: "Dil Mil is the dominant South Asian dating app in the US and UK. It has around a million users and was built specifically for South Asian singles and their diaspora. Unlike Hinge or Bumble, which cast a wide net and happen to have South Asian users, Dil Mil requires you to identify as South Asian or South Asian-interested to get on the platform. That opt-in is the whole point.",
+        text: "Dil Mil is one of the biggest South Asian dating apps. The company says it has 4 million users and has made over 30 million matches, across the US, Canada, the UK, Australia, India and elsewhere. Unlike Hinge or Bumble, which cast a wide net and happen to have South Asian users, Dil Mil is built specifically for South Asian singles. That focus is the whole point.",
       },
       {
         type: "p",
@@ -211,7 +210,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Profile setup on Dil Mil is more detailed than Hinge. You’re asked for your religion, your community, your height and your hometown in India or wherever your family is from. You can choose to fill in all of it or leave some fields blank. My advice: fill in what you’re actually open to being asked about and leave nothing that will give a false impression. The community filter in particular is something other users will use to find you, so be intentional.",
+        text: "Dil Mil profiles carry more cultural detail than a typical general app, including things like religion and community. My advice: fill in what you’re actually open to being asked about and leave nothing that will give a false impression. Other people can use these details to decide whether to reach out, so be intentional.",
       },
       {
         type: "h2",
@@ -219,7 +218,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Dil Mil uses a swipe-based matching system similar to Hinge but with heavier weighting on the community and religion filters. If you’ve set your community to visible, you’ll appear in more filtered searches. The algorithm also factors in mutual Like patterns and how active your profile is. Accounts that log in daily get more distribution than dormant ones, which matters in smaller markets where the pool is thin.",
+        text: "Dil Mil is a swipe based app, and the company says matching takes your profile, interests and preference filters into account, including things like community, religion and education. It does not publish how much weight each one gets, so ignore anyone who claims to know the formula. What you control is a complete, honest profile and filters that match what you actually want.",
       },
       {
         type: "h3",
@@ -227,7 +226,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The community filter is the most controversial feature on Dil Mil. It lets you filter for or against specific South Asian communities: Gujarati, Punjabi, Tamil, Sindhi and so on. A lot of users feel uncomfortable with it for the same reason they’re uncomfortable with caste: it replicates a hierarchy they’ve spent their whole life pushing against. Others use it practically, knowing that shared community usually means shared references and an easier first conversation. You get to decide what it means for you.",
+        text: "The community filter is the most debated feature on Dil Mil. It is part of the paid VIP Elite tier, alongside career and education filters, and it lets you narrow by South Asian community. A lot of users feel uncomfortable with it for the same reason they’re uncomfortable with caste: it replicates a hierarchy they’ve spent their whole life pushing against. Others use it practically, knowing that shared community often means shared references and an easier first conversation. You get to decide what it means for you.",
       },
       {
         type: "h2",
@@ -235,7 +234,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The free version of Dil Mil lets you browse and Like profiles but limits how many Likes you can send per day. Premium removes that limit, lets you see who already Liked you and gives you access to advanced filters. It runs roughly $20 to $35 per month depending on your subscription length.",
+        text: "The free version of Dil Mil lets you browse and Like profiles but caps how many Likes you can send each day. The paid tier, VIP Elite, removes the cap and adds instant matching with people who already liked you, community, career and education filters, rewinds, a location switch and a monthly boost. As of December 2026, Dil Mil’s VIP Elite page lists $39.99 for one month, $79.99 for three months and $119.99 for six, with a 25% discount for buying on the web. App store prices vary, so check the checkout screen.",
       },
       {
         type: "h3",
@@ -267,7 +266,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Hinge, by contrast, has a wider range of intentions. You’ll find people who are casually dating, people who are seriously looking and people who downloaded the app because their friend told them to. The pool is bigger but noisier. Neither is better. They just serve different moments in the search.",
+        text: "Hinge, by contrast, is a general app, so expect a wider range of intentions: people who are casually dating, people who are seriously looking and people who downloaded it because a friend told them to. Neither is better. They just serve different moments in the search.",
       },
       {
         type: "h2",
@@ -275,7 +274,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Use Dil Mil when cultural compatibility is a non-negotiable for you and you’re in a city where the pool is large enough to be useful. Use Hinge or Bumble when you want volume, when you’re open to dating outside the South Asian community or when you’re in a smaller city where Dil Mil’s user base is thin. Most people who are serious about finding a partner use both.",
+        text: "Use Dil Mil when cultural compatibility is a non-negotiable for you and you’re in a city where the pool is large enough to be useful. Use Hinge or Bumble when you want a general app, when you’re open to dating outside the South Asian community or when Dil Mil is not showing you enough people. If you are serious about finding a partner, I would use both.",
       },
       {
         type: "h2",
@@ -283,7 +282,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "The trick is to treat them differently. Dil Mil for cultural-context-first matches: people where the shared background is the starting point. Hinge or Bumble for a broader pool where personality and vibe carry more weight. Spend 15 minutes on each per day maximum. More than that and you’re maintaining an app habit, not looking for a relationship.",
+        text: "The trick is to treat them differently. Dil Mil for cultural-context-first matches: people where the shared background is the starting point. Hinge or Bumble for matches where personality and vibe carry more weight. Spend 15 minutes on each per day maximum. More than that and you’re maintaining an app habit, not looking for a relationship.",
       },
       {
         type: "p",
@@ -292,20 +291,20 @@ export const appGuideExtendedPosts: JournalPost[] = [
     ],
     faqs: [
       {
-        q: "Is Dil Mil worth using in 2026?",
+        q: "Is Dil Mil worth using in 2027?",
         a: "Yes, if you’re in a city with a large South Asian population like NYC, the Bay Area, Chicago, Houston or NJ. The self-selected pool means higher average intent. In smaller markets the user base is thin enough that the premium unlock won’t save you from a small pool.",
       },
       {
         q: "How is Dil Mil different from Hinge for South Asian singles?",
-        a: "Dil Mil requires users to identify as South Asian or South Asian-interested. That opt-in creates a pool with shared cultural context baked in. Hinge has a much larger pool but no cultural filter. Dil Mil tends to skew more marriage-forward. Most serious searchers use both.",
+        a: "Dil Mil is built specifically for South Asian singles, so the pool shares more cultural context from the start. Hinge is a general app with free ethnicity and religion preferences, but not Dil Mil’s South Asian community filters. If you are serious about finding a partner, I would use both.",
       },
       {
         q: "Is Dil Mil premium worth it?",
-        a: "In high-density markets: yes. Premium lets you see who already Liked you and removes the daily Like limit, which meaningfully speeds up the matching process. In smaller cities where the pool is the constraint rather than access, the upgrade is harder to justify.",
+        a: "In high-density markets: yes. VIP Elite lets you match instantly with people who already liked you and removes the daily Like limit, which meaningfully speeds up the matching process. In smaller cities where the pool is the constraint rather than access, the upgrade is harder to justify.",
       },
       {
         q: "Should I use the community filter on Dil Mil?",
-        a: "It depends on what you want. If shared community is genuinely important to you, use it. If you find it uncomfortable for the same reasons caste-based filtering is uncomfortable, turn it off. It’s not required and leaving it open expands your pool significantly.",
+        a: "It depends on what you want, and you need VIP Elite to use it. If shared community is genuinely important to you, use it. If you find it uncomfortable for the same reasons caste-based filtering is uncomfortable, leave it off. It’s not required and leaving it open expands your pool significantly.",
       },
     ],
     relatedSlugs: [
@@ -320,14 +319,14 @@ export const appGuideExtendedPosts: JournalPost[] = [
       "Bumble vs. Hinge for Desi Singles: Which One Actually Works Better?",
     seoTitle: "Bumble vs Hinge for South Asian Singles: The Verdict",
     metaDescription:
-      "Bumble or Hinge for South Asian singles? Either person can now message first on Bumble. How it compares with Hinge prompts, pool and paid features.",
+      "Bumble or Hinge for South Asian singles? Either person can now message first on Bumble. How the two compare on prompts, messaging and paid features.",
     datePublished: "2026-11-29",
-    dateModified: "2026-12-29",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "Both apps have millions of users. One lets either match send an opener. One builds the conversation around prompts. For desi singles, the experience on each is different.",
     keyTakeaway:
-      "For South Asian singles, Hinge generally outperforms Bumble for serious relationship intent because conversations start from a specific prompt or photo, which lets more cultural personality show. Bumble is better for higher-volume matching in dense cities. Use Hinge as your primary and Bumble as secondary.",
+      "For South Asian singles who want something serious, I would use Hinge as the primary app and Bumble as the secondary. Both have profile prompts, but Hinge lets you comment on one for free before matching, while Bumble charges for a Note sent before you match.",
     body: [
       {
         type: "p",
@@ -339,11 +338,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble is a swipe app where either person in a match can send the first message, a change announced in August 2026 that ended the women message first rule. The other person has 72 hours to reply and the chat opens when they do. Hinge is a prompt based app where you Like or comment on specific elements of someone’s profile: a photo, an answer to a prompt, a voice note. The conversation starts around something specific rather than out of thin air.",
+        text: "Bumble is a swipe app that for years required women to send the first message in heterosexual matches. That ended in August 2026: either person can now send one opening message, the chat opens when the other person replies and they have 72 hours to do it. On Hinge you Like or comment on specific elements of someone’s profile: a photo, an answer to a prompt, a voice note. The conversation starts around something specific rather than out of thin air.",
       },
       {
         type: "p",
-        text: "That structural difference matters a lot for how desi singles experience each app. Hinge puts the hook in front of you. Bumble has prompts too, but an opener often has to find its own hook, and the reply window is 72 hours.",
+        text: "That structural difference matters for how desi singles experience each app. Hinge lets you comment on a specific prompt or photo before matching at no cost. Bumble has profile prompts too. Sending a Note before you match is paid, and that Note counts as your opening message, so you then wait for a reply. If you match without sending one, your first message can pick up on anything in their prompts.",
       },
       {
         type: "h2",
@@ -355,7 +354,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In high-density South Asian metros, both apps have workable pools. NYC and the Bay Area have enough South Asian users on both Bumble and Hinge that you’re unlikely to exhaust either within a few weeks. Hinge skews slightly higher intent in these markets. Bumble has a larger raw user base but more noise.",
+        text: "NYC and the Bay Area have large South Asian communities, so both apps are worth trying there. Run both for a few weeks and keep the one that gives you better conversations.",
       },
       {
         type: "h3",
@@ -363,11 +362,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "In Chicago and NJ the South Asian community is large and active on both apps. Houston has a particularly strong desi presence on Hinge. In these markets the Hinge pool is often better because the community skews more family-forward and Hinge’s prompt format lets that come through. Bumble in these cities is larger but you’ll scroll more before finding matches where cultural context is obvious from the profile.",
+        text: "Chicago, New Jersey and Houston also have large South Asian communities. I would start with Hinge there, where your first comment can speak to cultural context, and add Bumble if you want more options.",
       },
       {
         type: "h2",
-        text: "Who messages first in desi dating",
+        text: "Who messages first in desi dating culture",
       },
       {
         type: "p",
@@ -375,7 +374,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "A longer window does not write the message for you. Pick one detail from their profile and ask about it. Hinge makes that easier because you reply to a specific prompt or photo from the start.",
+        text: "Under the old 24 hour rule, I heard from dozens of contestants who matched on Bumble and let the clock run out because they couldn’t figure out what to say to a complete stranger. Hinge makes commenting on a prompt the normal way in. On Bumble, sending a Note before you match is paid. If you did not send one, you can open after matching by replying to something in their prompts. If you did, the Note was your opener and you wait for a reply.",
       },
       {
         type: "h2",
@@ -383,11 +382,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "This is the real reason Hinge outperforms Bumble for South Asian singles who want something serious. A well-written Hinge prompt can communicate cultural context, family values, humor and intent all in one sentence. “The one thing my family will never agree on” is a Hinge prompt that a desi single can answer in a way that immediately signals their whole world. Bumble has prompts as well, though Hinge puts them at the center of the profile.",
+        text: "This is why I point South Asian singles who want something serious toward Hinge first. A well-written prompt answer can communicate cultural context, family values, humor and intent in one sentence. An answer about the one thing your family will never agree on can signal your whole world, and someone can comment on it for free before you have matched.",
       },
       {
         type: "p",
-        text: "Bumble gives you photos, a bio and profile prompts, and you can send a note about a photo or prompt. Fill the prompts in, because a bare bio says little before someone swipes. Hinge’s conversation-starting format means the profile has more texture and conversations start with more specificity.",
+        text: "Bumble profiles have prompts too, alongside your bio and photos, so fill them in. The practical difference is the first move: on Hinge, a free comment on a prompt or photo can start things before you match.",
       },
       {
         type: "h2",
@@ -395,11 +394,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Bumble tends to attract people who want agency and a modern dating dynamic. Either match can make the first move, which suits people who like being direct. But Bumble also has a reputation, fairly or not, for more casual intent than Hinge. In desi dating specifically where intent is a frequent topic of conversation, that reputation matters.",
+        text: "Intent comes up constantly in desi dating, and no app settles it for you. Say what you are looking for on your profile and ask your match early.",
       },
       {
         type: "p",
-        text: "Hinge markets itself as “designed to be deleted.” The brand positioning is relationship-forward and it has attracted a user base that skews more seriously intentioned than Bumble in most markets. For South Asian singles who are done with casual and are actively looking for a partner, Hinge is usually the better fit as a primary app.",
+        text: "Hinge markets itself as “designed to be deleted.” That is brand positioning, not a promise about who you will match with. If you are done with casual and actively looking for a partner, I would still make it your primary app.",
       },
       {
         type: "h2",
@@ -407,11 +406,11 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Every Hinge member gets one free Rose a week, and extra Roses cost money. Paid subscriptions add things such as unlimited likes, seeing all your incoming likes at once and extra filters. The Rose is useful because it signals stronger interest than a normal Like, and you do not need to pay to send your weekly one.",
+        text: "Hinge gives everyone one free Rose a week to send to a standout profile. Seeing everyone who Liked you at once takes Hinge+ or HingeX. The Rose is genuinely useful because it signals strong interest above the normal Like. For South Asian singles who are selective, one intentional Rose a week does more than a pile of Likes to people you’re lukewarm about.",
       },
       {
         type: "p",
-        text: "Bumble’s paid features include SuperSwipes and advanced filters. Fix your profile and your first message before you pay for anything.",
+        text: "Bumble’s paid features include SuperSwipes and advanced filters. The SuperSwipe is less powerful than Hinge’s Rose in my experience. If matches keep expiring, fixing your profile and first message is more sustainable than paying.",
       },
       {
         type: "h2",
@@ -429,19 +428,19 @@ export const appGuideExtendedPosts: JournalPost[] = [
     faqs: [
       {
         q: "Is Bumble or Hinge better for South Asian singles?",
-        a: "Hinge generally outperforms Bumble for South Asian singles looking for serious relationships. The prompt format lets cultural personality come through more than a short bio can. Bumble has a larger raw user base but more noise. Either person can now send the first message there.",
+        a: "I would use Hinge first. Commenting on a specific prompt or photo before matching is free, so your cultural personality can start the conversation. Bumble has profile prompts too, but sending a Note before you match is paid. That Note counts as your opening message.",
       },
       {
         q: "Do women still have to message first on Bumble?",
-        a: "No. Since August 2026 either person in a match can send the first message. The other person has 72 hours to reply, and the chat opens when they do.",
+        a: "No. Since August 2026 either person can send the first message, and the recipient has 72 hours to reply. Hinge still differs because commenting on a specific prompt or photo is free, while Bumble charges for a Note sent before you match. A Bumble Note counts as your opening message, so if you sent one you wait for a reply. Otherwise you can bring up a prompt in a message after matching.",
       },
       {
         q: "Which cities have the best Hinge pool for South Asian singles?",
-        a: "NYC, the Bay Area, Chicago, Houston and NJ all have strong South Asian pools on Hinge. NYC and the Bay Area have the highest density. Houston has a particularly active desi Hinge community. Smaller markets have thinner pools but both apps still function as a useful starting point.",
+        a: "NYC, the Bay Area, Chicago, Houston and NJ all have large South Asian communities, which makes them good places to try Hinge. In smaller markets expect thinner pools, though both apps can still be a useful starting point.",
       },
       {
         q: "Should I pay for Hinge or Bumble as a South Asian single?",
-        a: "Start free. Every Hinge member gets one free Rose a week, so there is no need to pay for that. Pay only when you can name the limit that is stopping you, on the app where your best conversations happen.",
+        a: "Start free: Hinge includes one Rose a week. If you still want to pay for one, I would pay for Hinge in a city with a large South Asian community.",
       },
     ],
     relatedSlugs: [
@@ -744,7 +743,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Two weeks of texting and still no date? Here’s when to stop and just ask, and how to do it in a way that signals confidence and actually gets a yes.",
     datePublished: "2026-12-17",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You’ve been texting for two weeks. It’s going great. You haven’t asked them out yet. The longer you wait, the more the chemistry evaporates.",
@@ -753,7 +752,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     body: [
       {
         type: "p",
-        text: "I hear some version of this every week at Garam Masala Dating post-show mixers: “We’ve been texting on the app for three weeks. It’s been amazing. I’m just waiting for the right moment.” There is no right moment. The right moment was two weeks ago. The longer you wait, the higher the stakes feel and the less likely either of you is to actually meet.",
+        text: "I hear some version of this at Garam Masala Dating post-show mixers: “We’ve been texting on the app for three weeks. It’s been amazing. I’m just waiting for the right moment.” There is no right moment. The right moment was two weeks ago. The longer you wait, the higher the stakes feel and the less likely either of you is to actually meet.",
       },
       {
         type: "h2",
@@ -878,7 +877,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
     metaDescription:
       "Three years on Hinge with nothing to show for it? Here’s the real recovery guide for desi singles who are burned out on dating apps and what to do instead.",
     datePublished: "2026-12-23",
-    dateModified: "2026-12-23",
+    dateModified: "2026-12-30",
     author: "Surbhi",
     excerpt:
       "You’ve been on Hinge for three years. You recognize your own match queue. You want to quit but you feel like you’ll miss something. You need a break protocol.",
@@ -941,7 +940,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Minimum two weeks off. Delete the apps from your phone: not deactivate, delete. The deactivation option keeps your profile active and you’ll feel the pull to check it. Deleting the app removes the reflex. After two weeks, if you want to come back, reinstall and approach it differently. If you don’t miss it, that’s information too.",
+        text: "Minimum two weeks off. Pause your profile first (Hinge calls it Pause, Bumble calls it Snooze) so new people stop seeing you, then delete the apps from your phone. Uninstalling alone does not hide your profile. Deleting the app removes the reflex. After two weeks, if you want to come back, reinstall and approach it differently. If you don’t miss it, that’s information too.",
       },
       {
         type: "p",
@@ -957,7 +956,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "If you’re in New York, <a href='/cities/manhattan'>Garam Masala Dating in Manhattan</a> is worth experiencing firsthand. You don’t need to apply to be a contestant. Come as an audience member, watch three real blind dates happen on stage and stay for the mixer. It’s the most effective reset for app burnout I’ve seen because it reminds you that the point is a real person, not a perfect profile.",
+        text: "If you’re in New York, <a href='/cities/manhattan'>Garam Masala Dating in Manhattan</a> is worth experiencing firsthand. You don’t need to apply to be a contestant. Come as an audience member, watch a real blind date happen on stage and stay for the mixer. It’s the most effective reset for app burnout I’ve seen because it reminds you that the point is a real person, not a perfect profile.",
       },
       {
         type: "h2",
@@ -995,7 +994,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "How long should I take off from dating apps?",
-        a: "Minimum two weeks, ideally a month. Delete the apps from your phone rather than just deactivating your profile. When you come back, make at least one concrete change: new photos, rewritten prompts or a different primary app. Don’t just reinstall and continue the same approach.",
+        a: "Minimum two weeks, ideally a month. Pause your profile visibility first (Hinge Pause or Bumble Snooze), then delete the apps from your phone. When you come back, make at least one concrete change: new photos, rewritten prompts or a different primary app. Don’t just reinstall and continue the same approach.",
       },
       {
         q: "What should I do instead of dating apps when I’m burned out?",
@@ -1052,7 +1051,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         type: "p",
-        text: "Suggest it after five to seven good app exchanges when you’re both clearly interested but haven’t met yet. FaceTime or Google Meet work better than Zoom for casual conversations because they’re lower-friction: no link, no passcode, no waiting room. Suggest a 30-minute window on a weekday evening. Weekends feel more like a commitment. Evenings are natural conversation time.",
+        text: "Suggest it after five to seven good app exchanges when you’re both clearly interested but haven’t met yet. FaceTime is the low friction choice if you both have iPhones. Google Meet works across phones and usually takes just a link. Suggest a 30-minute window on a weekday evening. Weekends feel more like a commitment. Evenings are natural conversation time.",
       },
       {
         type: "p",
@@ -1138,7 +1137,7 @@ export const appGuideExtendedPosts: JournalPost[] = [
       },
       {
         q: "How do I ask for a video date without it feeling weird?",
-        a: "Frame it as a natural next step: “Before we meet up I’d love to do a quick call first: are you free Tuesday evening?” Most people in 2026 find this completely normal and appreciate the intention behind it. Suggest a specific time rather than leaving it open-ended.",
+        a: "Frame it as a natural next step: “Before we meet up I’d love to do a quick call first: are you free Tuesday evening?” Plenty of people see a quick call as normal and appreciate the intention behind it. Suggest a specific time rather than leaving it open-ended.",
       },
     ],
     relatedSlugs: [

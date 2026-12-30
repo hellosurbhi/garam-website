@@ -199,7 +199,7 @@ export const europeCities: Record<string, CityData> = {
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply whenever you like and we'll keep your application for 12 months. You do have to be single, that's the main rule.",
+        a: "Yes. Apply whenever you like and we'll keep your application for 12 months. You do have to be single and at least 18.",
       },
       {
         q: "Is there Indian speed dating in Rotterdam?",
@@ -746,7 +746,7 @@ export const europeCities: Record<string, CityData> = {
       },
       {
         q: "Can I apply to be a contestant?",
-        a: "Yes. Apply now and we'll keep your application for 12 months. Being single is the only must.",
+        a: "Yes. Apply now and we'll keep your application for 12 months. You need to be single and at least 18.",
       },
       {
         q: "Is there Indian speed dating in Antwerp?",

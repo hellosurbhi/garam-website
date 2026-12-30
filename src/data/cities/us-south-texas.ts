@@ -221,7 +221,7 @@ export const usSouthTexasCities: Record<string, CityData> = {
       },
       {
         q: "Is this show only for South Asian people?",
-        a: "No. The daters on stage are South Asian singles, and the audience is open to everyone. Bring your friends.",
+        a: "No. The show is about South Asian dating life, and everyone is welcome to watch or apply. Bring your friends.",
       },
       {
         q: "Can I apply before an Austin show is booked?",

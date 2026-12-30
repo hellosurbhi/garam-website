@@ -93,7 +93,7 @@ export const SINGLES_MIXERS = {
   faqs: [
     {
       q: "Do I have to get on stage at a singles mixer?",
-      a: 'No. Mixers have no stage and no spotlight. Going on stage only happens at our live comedy dating show, and only if you <a href="/apply">apply</a> for it.',
+      a: 'No. Mixers have no stage and no spotlight. Going on stage only happens at our live comedy dating show, and only if you want to. You can <a href="/apply">apply</a> ahead or volunteer from the audience.',
     },
     {
       q: "Is there a cover charge?",

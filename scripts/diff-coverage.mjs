@@ -130,9 +130,14 @@ export function typeOnlyLinesFor(source, fileName = "source.ts") {
       ts.isTypeAliasDeclaration(node) ||
       ts.isExportDeclaration(node)
     ) {
-      for (let l = lineOf(node.getStart()); l <= lineOf(node.end); l++) {
-        lines.add(l);
-      }
+      const first = lineOf(node.getStart());
+      const last = lineOf(node.end);
+      for (let l = first; l <= last; l++) lines.add(l);
+      // A line shared with code outside the declaration stays in the gate.
+      const before = file.text.slice(0, node.getStart()).split("\n").pop();
+      const after = file.text.slice(node.end).split("\n")[0];
+      if (before.trim()) lines.delete(first);
+      if (!/^\s*(\/\/.*)?$/.test(after)) lines.delete(last);
       return;
     }
     ts.forEachChild(node, visit);

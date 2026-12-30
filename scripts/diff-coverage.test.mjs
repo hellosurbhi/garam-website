@@ -121,3 +121,11 @@ describe("typeOnlyLinesFor on a .ts generic arrow", () => {
     expect([...typeOnlyLinesFor(source, "a.ts")]).toEqual([2, 3]);
   });
 });
+
+describe("typeOnlyLinesFor on a shared line", () => {
+  it("keeps the line in the gate when code sits beside the type", () => {
+    expect([...typeOnlyLinesFor(["type T =", "  string; doWork();"])]).toEqual([
+      1,
+    ]);
+  });
+});

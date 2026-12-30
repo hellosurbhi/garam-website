@@ -10,7 +10,9 @@ const MAX_CITIES = 3;
  */
 const STATES =
   "California|New Jersey|Texas|Illinois|Pennsylvania|Massachusetts|Virginia|Georgia|Florida|Michigan";
-const STATE_BEFORE = new RegExp(`(?:${STATES}),? (?:and )?$`);
+const STATE_BEFORE = new RegExp(
+  `(?:(?:${STATES}),? (?:and )?|[Ss]tates (?:of|like|such as|including) )$`,
+);
 const isStateName = (text: string, start: number, name: string) =>
   name === "New York" && STATE_BEFORE.test(text.slice(0, start));
 

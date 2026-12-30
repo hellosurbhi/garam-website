@@ -27,6 +27,7 @@ describe("linkCityMentions", () => {
       p("We rewatched Namastey London."),
       p("California, New York, New Jersey and Texas."),
       p("Families in New Jersey and New York agree."),
+      p("The states of New York and California differ."),
     ];
     expect(linkCityMentions(blocks)).toEqual(blocks);
   });
